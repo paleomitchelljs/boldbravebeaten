@@ -1,6 +1,6 @@
 # To do
 
-Last updated at commit: 841452fa
+Last updated at commit: ba63b687
 
 Keep this a short list: open items only, a line or two each. Tick things off, add new ones, and refresh the commit
 line after every push (`git log -1 --format=%h`). What was done, and the detail behind each item below, is in
