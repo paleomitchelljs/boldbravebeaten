@@ -41,7 +41,8 @@ most. Each breaks a design goal or removes a decision:
 | 4 | **Plate's costs are in the wrong place.** It slows arm actions, drains stamina while standing still, and makes dodging hopeless. History puts the cost in walking, running and breathing | Realism; it also removes a tactical lever ("make the knight walk") |
 | 5 | **No morale and no yielding.** Every fight ends at the last body | Realism (most historical fights end when one side breaks); fun (slog); it cuts combat off from the talking setting |
 
-Below are 16 findings, each with the evidence, why it matters, and a concrete proposal. The "Order of work" section near the end gives an
+Below are 16 findings on melee (Part I) and ten on the systems that meet it (Part II: XP, stealth into combat,
+missiles and cover, magic's holds, healing, objectives, stamina, the AI, progression), each with the evidence, why it matters, and a concrete proposal. The "Order of work" section near the end gives an
 order of work and says what to sim for each step.
 
 ---
@@ -648,6 +649,225 @@ then find vitals and gaps on the helpless, and the unskilled don't. This also ma
 
 ---
 
+# Part II: where combat meets the rest of the game
+
+The brief widened (the user, 2026-11-29): melee stays the focus, but other systems are open to comment where they
+mesh with it. These ten findings are about what feeds into a fight, what comes out of one, and what surrounds it.
+Each was checked in the code. The numbers are probes, as in Part I.
+
+## 17. XP comes only from fights won, which undercuts sneaking and talking
+
+**Now.** XP is granted in `Battle` at a won fight: every foe's `xp`, killed or not (`src/game/battle.js`). Quests give
+XP too. Sneaking past a group or talking it down gives nothing. A party that avoids a fight is poorer for it.
+
+**Why it matters.** The philosophy makes combat, sneaking and talking "three settings of equal standing". XP is the
+one reward every player feels, and it currently teaches them to fight. That will push players against the lethal
+combat this document is trying to make. If every fight can kill a hero, the game must not pay only for fighting.
+
+**Proposal: pay for the obstacle, not the method.** An encounter's XP is earned when it is *resolved*, by any of:
+
+- killed;
+- routed or yielded (§9);
+- sneaked past without being noticed;
+- talked down or bargained with;
+- led into a trap or into another faction.
+
+Data: the encounter's `xp` moves from the foes to the group, and the explore layer calls the same `grantXP` when a
+group is passed or pacified. A small extra for *knowledge* (the first time the party learns a creature's weakness or
+resistance) rewards the "knowledge matters more than level" line of the philosophy.
+
+## 18. The ambush is only a head start, and sleepers wake as one
+
+**Now.**
+
+- An ambush starts the foes 10-20 ticks late (`clock.surprise` × `ambushFactor`).
+- Until they act, their passive defence is "unaware" (3 instead of 6).
+- Sleeping groups are found and approached in the explore layer, but the fight begins with everyone awake on the
+  clock.
+
+There is no way to kill a sentry silently, or to cut a sleeper's throat, and have the rest stay asleep.
+
+**Why it matters.** This is the single best place for the sneaking setting to matter *in* combat. Historically it is
+how a great many fights were won: night attacks, killing sentries, the knife in the dark. With §1's mortal wounds, a
+helpless body struck by a dagger at the neck is dead, at any level. Stealth becomes a hard counter to a fortified
+camp, and sentries, dogs, light and alarm bells become its counters. That is encounter-design balance.
+
+**Proposal: a quiet phase before the fight.**
+
+- While a group is unaware or asleep, the party acts on the explore map in *quiet time*: each action is a step or a
+  blow.
+- A blow at a **sleeping** body uses the passive `down` (0) and is helpless: `pierceNeed` −∞, so the point is in at
+  a gap.
+- A blow at an **unaware** waking body uses `unaware` (3).
+- Each blow, and each body that falls, makes a **noise check**: the striker's Stealth against the best Perception
+  among the foes that could hear it, at a TN by distance and the weapon (a dagger quiet, an axe loud, a body in mail
+  louder).
+- On a failed check the fight begins: the woken roll in normally, and the still-sleeping are woken by the alarm one
+  beat later (`joinDistance` already does the rest).
+- Data: `game.quiet` (noise TN by weapon class and armor; sleep depth by creature trait). Dogs and geese have
+  `alarm` traits. Monsters with no sleep have none.
+
+## 19. Bodies don't block missiles or spells
+
+**Now.** `Terrain.lineCheck` tests only terrain features: walls, solid features, winds, darkness. Creatures are never
+in the way. An archer behind three friends shoots a foe locked in melee with one of them, at no risk and at no
+penalty. A spell bolt passes through bodies the same way.
+
+**Why it matters.**
+
+- *Realism.* Shooting into a melee was dangerous and rare. Archers in battle shot before the lines met or at the
+  flanks. A man in front of you is cover.
+- *Strategy.* Today formation means little to missiles. The front line protects nothing from arrows, and the back
+  line can shoot anything it sees. This is the main reason a line-and-archers formation is less interesting than it
+  should be.
+
+**Proposal.**
+
+- **Soft cover.** Each creature on the line of a missile or bolt, other than the shooter and the target, gives −2 to
+  the shot's contest, up to −4.
+- **Shooting into a melee.** A shot that misses a target who is adjacent to one of the shooter's friends, by a margin
+  of 3 or less, strikes that friend instead (a roll by share if there are several), at the margin it missed by.
+- **Covering with a shield**: an ally between the shooter and the target, with a shield, can cover against the missile
+  as they can against a blow today (`defense.cover`). This is the pavise and the shield-wall against arrows.
+- The AI already sees lines, so it would learn to step aside, or to shoot only when the line is clear.
+
+## 20. Paralysis plus a helpless body is a guaranteed kill; with §1 it becomes an assassination spell
+
+**Now.** Bind alone paralyzes a foe for one beat (CON resists). Paralysed means `helpless`, so a point needs no
+margin to pass armor (`pierceNeed` −∞) and goes in past the P mitigation. Under today's severity cap that leaves a
+severity-3 wound. Under §1 it is mortal or worse: a 3-point spell plus a dagger kills a fully armored knight of any
+level.
+
+**Position.** Magic that holds a body still *should* open its armor: that is the knight's real weak point (§6, §7).
+It should not be cheaper and surer than wrestling the knight down. Two changes keep it strong but costed:
+
+- Paralysis makes the body **held**, not helpless: gaps open (aim cost 0, §6), but the point still meets the
+  padding's P mitigation.
+- A Bind spell's strength sets how long the hold lasts, and every blow on the body is a fresh CON roll to break it.
+
+The pin, the throw and the Bind spell then all do the same job (setting up the dagger) by different settings. That is
+the differentiation the philosophy asks for.
+
+## 21. Spell bolts can't be defended; arrows can't be dodged; the missile catalog is thin
+
+**Now.**
+
+- An ordinary shield can't block a spell bolt, and dodging is melee-only (`defense.dodgeMeleeOnly`,
+  `defense.blockSpells: false`). A bolt that is cast lands, with a CON or WIL resist for conditions only.
+- Arrows can be blocked (a shield blocks them 0.85-0.94 of the time) but not dodged.
+- The ranged catalog is two bows, broadhead and bodkin, and the giant's boulder. There are no crossbows, slings,
+  javelins or throwing axes.
+
+**Why it matters.** Undefendable damage makes the caster a target that ignores the defensive game, which is fine when
+bolts are weak against armor, as they are now. But with §1 and §2 the defensive game becomes the heart of melee. A
+bolt that skips it will look either useless (if armor stops it) or dominant (if it ever reaches 12 points).
+
+**Proposal.**
+
+- Give bolts the same **body cover** as §19. Let a Strong (gathered) bolt be **dodged** at −2: its gathering is the
+  telegraph.
+- Keep shields unable to catch magic. That is a good hard counter for an enchanted shield.
+- **Missile catalog (data only).** The historical answers to armor and shields are worth having, because each serves
+  a different encounter:
+
+  | Missile | What it is for |
+  |---|---|
+  | **Crossbow** (slow to span, high punch) | the anti-plate missile at short range; ruinous to reload in melee |
+  | **Sling** (blunt; lead or stone) | winds and breaks bone through mail and padding; nothing against plate's spread |
+  | **Javelin / pilum** (thrown, 1-2 a fight) | a hit on a shield lodges in it: the shield's blocks are at −2 until a 5-tick action pulls it out or the shield is dropped |
+  | **Throwing axe or dart** | a short-range opener for skirmishers |
+
+## 22. Healing leaves no marks, and thrust wounds never fester
+
+**Now.** A long rest rolls d6 for the worst wound only: 1 worse, 2 nothing, 3-6 a step better (`src/rules/recovery.js`).
+Wounds don't touch attributes (step E). A severity-3 wound takes about a week to mend. Once mended, nothing remains.
+
+**Why it matters.** The philosophy wants preparation and knowledge to matter. Medicine is the exploring-setting skill
+that answers combat's wounds, and today it only shortens the wait. Historically, wounds marked a body. Nine of the 28
+Towton skulls had *healed* earlier wounds: veterans ([summary][towton-mhn]). Deep point wounds to the body killed days
+later through infection more often than on the field.
+
+**Proposal.**
+
+- **Lasting injuries.** A severity-3 or worse wound to a limb or the head, healed without a surgeon (or on a heal roll
+  of 1), leaves an **injury**: a lasting −1 to one attribute or a small penalty (a limp: −1 square a move; a stiff
+  hand: +1 tick on parries). Surgeons and Physicians prevent it. Rare herbs or magic can mend it. Data:
+  `wounds.lasting` by place.
+- **Festering.** A point wound to the torso of severity 2 or more must be tended within a day. If not, the next long
+  rest rolls against fever (CON against a TN; a failure worsens the wound a step). This makes §2's "points kill later"
+  true over days as well as beats, and gives Medicine, herbs and the town healer a real role.
+
+## 23. Encounters have only one objective
+
+**Now.** A fight ends when one side is down, has fled out of reach, or has escaped. Every encounter is "kill or be
+killed" unless the party runs.
+
+**Why it matters.** Balance from encounter design needs encounter variety. With lethal wounds and morale, the
+designer can say "you can't win this fight, but you don't have to." Objectives let a level-1 party do something in a
+giant's lair, and let a level-10 party face a horde it cannot kill.
+
+**Proposal.** Encounters in `places.yaml` may carry an **objective**:
+
+- **reach** a square (and leave by it);
+- **hold** a square for N beats;
+- **free** or **carry** a person (a captive with its own stats; carrying uses the grappling and movement rules);
+- **take** an object;
+- **break** the foes' morale (§9);
+- **silence** them before the alarm (§18).
+
+The fight ends when the objective is met or fails. XP comes with the objective (§17). The tier tool (`tools/tiers.js`)
+measures M against the objective, not against a wipe.
+
+## 24. Weariness on top of fatigue on top of vigor: three stamina penalties in one fight
+
+**Now.** A fighter's stamina is taxed three ways:
+
+- the pool itself, with fatigue adding 20-40% to an action's ticks below half and a quarter;
+- `vigor`, which scales damage from ×1.25 to ×0.75 with stamina;
+- `weariness`, which takes 0.25 off the maximum per point spent, plus 1/32 an hour awake, up to 75%.
+
+**Position.** The three-way stack is hard for a player to read, and it punishes the same thing three times. Keep
+**fatigue** (ticks and, per §13, the contest) and **weariness** (it makes camp a decision, a good exploring-layer
+link). Remove **vigor** (§13).
+
+Show the player the weary maximum on the battle screen ("tired: 26 of 35"), so the cost of pressing on is visible
+before the next fight.
+
+## 25. The AI will need to learn the new choices
+
+**Now.** The AI scores every option by `hitValue`: the expectation over margins, places and defences, through the
+same `foresee` the preview uses. That design is a strength. Every rule proposed here goes through `Combat` functions
+the AI already reads, so the AI learns them without special cases.
+
+**The parts it won't learn by itself, and should be planned with the rules:**
+
+- **Guards (§3a).** The AI must pick a guard: the one that breaks the foe's guard, or that covers the foe's best
+  blow. It is a one-ply choice by `hitValue`, the same as today's blow choice. Mooks keep one fixed guard (§5's
+  uncertainty).
+- **Morale (§9).** The AI must know that killing the leader or dropping the first foe fast is worth more than its
+  damage, and that a wavering foe isn't a threat. That is a `worth` term in `hitValue`, the same way conditions carry
+  one now.
+- **Shooting into a melee (§19).** It must count the chance of hitting a friend.
+- **The afterblow (§2).** It must count the chance of being struck back.
+
+## 26. Progression: power still comes from levels through the skill gap
+
+**Now.** Skills give +1 a rank, linearly, and feed the defence contest at share 1. Skill points are the only thing
+that grows with level (feats come from training). The probes in §4 show that this linear gap is what makes a level-10
+fighter untouchable by a level-1.
+
+**Why it matters.** The philosophy says power comes from reacting more, lasting longer and mitigating damage, and
+that gear, preparation and knowledge matter more than level. Today skill rank is the main lever, and rank is level.
+
+**Proposal.** §4's diminishing skill curve is the fix. In the same direction:
+
+- **Feats as options, not numbers.** The guards and master strokes (§3) give the melee trees real options, as the
+  magic trees have.
+- **Gear as answers to settings.** The missiles (§21), the pavise (§19), and armor's gaps (§6) all add choices that
+  depend on what the party expects to meet. That is the preparation the philosophy names.
+
+---
+
 ## Order of work, and what to sim
 
 Each step is small enough for one branch and one report. Numbers that come out of a step go to `rules.yaml` or
@@ -663,6 +883,18 @@ Each step is small enough for one branch and one report. Numbers that come out o
 | 6 | §3 guards, Vor, master strokes, blind defence | new `data/guards.yaml`, feats; new state in `combat.js`; AI scoring | new `sim/guards.js`; AI against AI; and a human playtest | Decisions per exchange go up; the AI picks guards that break the opponent's ≥ 60% |
 | 7 | §9 morale and yield | data (`monsters.yaml morale`); a check hook; a parley entry | `sim/crawl.js` fight length and mop-up time | Median fight shorter; a third or more of humanoid fights end by break or yield |
 | 8 | §11 location mods; §12 sweep, whirlwind and fend; §13 fatigue; §15 | data mostly | `sim/locations.js` | Leg share up against shields; head share up for giants |
+
+Part II's findings fit into this order:
+
+- §17 (XP for the obstacle) and §23 (objectives) go with step 7, morale, since all three change how a fight ends.
+- §18 (the quiet phase) goes with step 1: it is only decisive once a helpless blow can kill.
+- §19 (body cover) and §21 (bolts and missiles) are a step of their own after step 4. Sim them with
+  `sim/party-arena.js` on a map with a front line.
+- §20 (paralysis) must land with step 1, or the mortal band turns Bind into a one-spell kill.
+- §22 (lasting injuries, festering) is exploring-layer work with no fight sim. Judge it by
+  `sim/crawl.js` days to recover.
+- §24 goes with step 8 (§13).
+- §25 runs alongside each step.
 
 Step 6 is the biggest and the riskiest for the AI, which will need to learn guards. I'd prototype it as a duel-only
 mode on the GM table (`gm.html`) before putting it in the game.

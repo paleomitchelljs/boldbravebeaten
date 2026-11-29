@@ -7,7 +7,8 @@ line after every push (`git log -1 --format=%h`). What was done, and the detail 
 `archive/docs/HANDOFF-to-2026-11-09.md` (the list up to that day, 1,070 lines) and in git.
 
 ## Now: the core overhaul (begun 2026-11-14)
-- [ ] **Combat review** (`combat-enhancement.md`, 2026-11-29): adversarial review of melee, 16 findings with an order of
+- [ ] **Combat review** (`combat-enhancement.md`, 2026-11-29): adversarial review of melee (16 findings) and of the systems that meet it (10 more:
+  XP, ambush, missiles and cover, healing, objectives) with an order of
   work (severity 4-5, gaps in plate, plate costs, skill curve, stop/kill wounds, guards and Vor, morale). For the user to
   accept or reject item by item; nothing changed in the rules. Probes: `sim/probe-blows.js`, `sim/probe-defence.js`.
 - [ ] **The plan** (`docs/OVERHAUL.md`, 2026-11-14): replaces rules where `docs/PLAN.md` tuned them. Steps A to K; reports
