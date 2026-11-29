@@ -352,7 +352,7 @@
         if (bandages > 0) {
           const holder = members.find((x) => x.inventory.bandages > 0);
           holder.inventory.bandages--; bandages--;
-        } else for (const w of C.wounds(c)) if (w.bleed > 0) w.sev = Math.min(3, w.sev + 1);
+        } else for (const w of C.wounds(c)) if (w.bleed > 0) w.sev = Math.max(w.sev, Math.min(3, w.sev + 1));
         C.bindWounds(c);
       }
       const helpers = members.filter((x) => C.isActive(x) && G.Skills);

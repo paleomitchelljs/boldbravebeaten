@@ -335,7 +335,8 @@
   function oddsBreakdown(f, t) {
     const hit = f.hit;
     const names = (G.CONFIG.locations && G.CONFIG.locations.names) || {};
-    const sev = [1, 2, 3].filter((i) => hit.sev[i] >= 0.005).map((i) => `severity ${i} ${pct(hit.sev[i])}`);
+    const sevName = (i) => (i >= C.destroySev() ? 'destroyed' : i >= C.mortalSev() ? 'mortal' : `severity ${i}`);
+    const sev = hit.sev.map((p, i) => i).filter((i) => i > 0 && hit.sev[i] >= 0.005).map((i) => `${sevName(i)} ${pct(hit.sev[i])}`);
     const where = Object.entries(hit.places || {}).sort((x, y) => y[1] - x[1]).filter(([, p]) => p >= 0.005).map(([l, p]) => `${(names[l] || l).toLowerCase()} ${pct(p)}`);
     const rows = [];
     rows.push(`If it lands untouched: ${sev.length ? `a wound: ${sev.join(', ')}` : 'no wound'}${where.length ? ` (at the ${where.join(', ')})` : ''}; bleeding ${hit.bleed.toFixed(1)}; ${hit.stamina.toFixed(1)} stamina; armor wear ${hit.wear.toFixed(1)}. A vital wound ${pct(hit.vital)}; ${f.down ? `kills ${pct(hit.kill)}` : `puts them down ${pct(hit.down)}${hit.collapse > 0.005 ? `, winds them to a collapse ${pct(hit.collapse)}` : ''}${hit.kill > 0.005 ? ` (kills ${pct(hit.kill)})` : ''}`}.`);
@@ -375,7 +376,7 @@
     if (c.status.dead) return 'dead';
     if (!C.isActive(c)) {
       const r = C.collapsed(c) ? Combat.comesRoundAt(enc, c) : null;
-      return r != null && isFinite(r) ? `collapsed: up at beat ${r + 1}` : C.collapsed(c) ? 'collapsed' : C.isDown(c) ? `down${C.bleeding(c) ? ', bleeding' : ''}` : 'unconscious';
+      return r != null && isFinite(r) ? `collapsed: up at beat ${r + 1}` : C.collapsed(c) ? 'collapsed' : C.isDying(c) ? `dying${c.status.dying != null && !c.hero ? `: ${c.status.dying} beat${c.status.dying === 1 ? '' : 's'} left` : ''}` : C.isDown(c) ? `down${C.bleeding(c) ? ', bleeding' : ''}` : 'unconscious';
     }
     return null;
   }

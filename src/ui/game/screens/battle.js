@@ -203,6 +203,8 @@
         flip: near ? near.x < p.x : c.side !== 'party', face: near ? { x: near.x + ox, y: near.y + oy } : null, down, alpha: c.status.dead ? 0.6 : down ? 0.8 : 1, speed: 9, phase: id.length, fight: true,
         bar: C.maxStamina(c) ? c.stamina / C.maxStamina(c) : 0,
         ring: id === actor ? 'rgba(255,224,130,0.95)' : candidate ? 'rgba(255,110,95,0.4)' : null,
+        // A dying body's clock (wounds.mortal), on the map: beats left.
+        label: C.isDying(c) && c.status.dying != null && !c.hero ? `✝${c.status.dying}` : null,
       });
     }
     // Groups and people on the map who are not (yet) in the fight stand where they are.
@@ -475,6 +477,7 @@
       it.d ? h('span', { class: 'tl-lands num', title: `${what} lands in ${lands}` }, `in ${lands}`) : null,
       waits ? h('span', { class: 'tl-wait', title: 'Waiting' }, '…') : null,
       !it.up && !c.status.dead && C.collapsed(c) ? h('span', { class: 'init-up num' }, `up b${(Combat.comesRoundAt(enc, c) || 0) + 1}`) : null,
+      C.isDying(c) && c.status.dying != null && !c.hero ? h('span', { class: 'init-up num', title: 'Dying: beats left to tend the mortal wound' }, `dying ${c.status.dying}`) : null,
       wounds ? h('span', { class: 'init-wound num', title: 'Wound boxes filled' }, `${C.woundLoad(c)}/${C.boxes(c)}`) : null));
     }
     if (!beatShown) out.push(h('span', { class: 'tl-beat', title: `The beat at tick ${enc.nextBeat}` }, `beat +${beatAt}`));

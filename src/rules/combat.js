@@ -1290,8 +1290,10 @@
     if (passesThrough(attacker, target, option)) v[0] = v[1] = v[2] = 0;
     const st = target.status;
     const prone = st.prone;
-    // A paralyzed body (helpless) gives up its gaps as a pinned one does.
-    const pinned = C.isPinned(target) || G.Effects.has(target, 'helpless');
+    // A pinned body gives up its gaps and its armor; a paralyzed one (helpless) only its gaps: the point gets through
+    // at any margin but still meets the padding's P mitigation (combat-enhancement.md §20, PROVISIONAL).
+    const pinned = C.isPinned(target);
+    const open = pinned || G.Effects.has(target, 'helpless');
     if (!flags.carried && isCramped(attacker, option, flags.distance)) {
       if (CONFIG.range.closeRule === 'blunt') {
         const total = v[0] + v[1] + v[2];
@@ -1319,8 +1321,8 @@
     if (G.Conditions) ['P', 'S', 'B'].forEach((k, i) => { v[i] = Math.max(0, v[i] - G.Conditions.mitigation(target, k, attacker)); });
 
     const weapon = option.weaponType ? WEAPONS[option.weaponType] : null;
-    const coupDeGrace = weapon && weapon.dagger && C.rank(attacker, 'coup_de_grace') && (prone || pinned);
-    const base = { v: v.slice(), prone, pinned, weapon, coupDeGrace };
+    const coupDeGrace = weapon && weapon.dagger && C.rank(attacker, 'coup_de_grace') && (prone || open);
+    const base = { v: v.slice(), prone, pinned, open, weapon, coupDeGrace, maxSev: C.maxSevFrom(attacker) };
     const memo = flags.memo || new Map();
     const at = (loc, m) => hitAt(attacker, target, option, base, loc, m, memo);
     // One margin and one place (applyHit, and each branch of hitOutcomes): the blow as it falls.
@@ -1382,13 +1384,13 @@
   // piece over all of it. m: the blow's margin. memo keeps armorHit's work for a place and a way (through or turned)
   // within one computeHit or hitOutcomes.
   function hitAt(attacker, target, option, base, loc, m, memo) {
-    const { v, prone, pinned, weapon, coupDeGrace } = base;
+    const { v, prone, pinned, open, weapon, coupDeGrace, maxSev } = base;
     const L = CONFIG.locations;
     const armorLoc = loc || (L ? L.order[0] : null);
     const piece = armorLoc ? C.armorAt(target, armorLoc) : target.armor;
     // A body down or collapsed keeps its armor; Coup de Grace finds the gap in it.
     const armored = !!(piece && piece.durability > 0 && !coupDeGrace);
-    const ctx = { v, prone, pinned, weapon, armored, piece, loc, ai: armorLoc ? C.armorInfo(target, armorLoc) : C.armorInfo(target) };
+    const ctx = { v, prone, pinned, open, weapon, armored, piece, loc, ai: armorLoc ? C.armorInfo(target, armorLoc) : C.armorInfo(target) };
     const need = pierceNeed(attacker, option, ctx);
     const way = need == null ? null : m >= need ? 'through' : 'turned';
     const key = (loc || '') + '|' + way;
@@ -1405,12 +1407,13 @@
     res.vitalAt = vitalThreshold(target, option, res, loc, pinned);
     const reach = res.vitalKind === 'S' ? res.cut : res.point;
     res.vital = reach > 0 && m >= res.vitalAt;
+    res.maxSev = maxSev;
     return woundOutcome(target, option, res, loc);
   }
 
   // The expectation over several outcomes [{w, h}] (weights summing to 1): margins and places. The points, the
   // severity, bleeding, winding, downP and killP are expected values; besides them sevP (the chance of each severity,
-  // 0 to 3), vitalP (the chance of a vital wound) and throughP (the chance a point gets through armor).
+  // 0 to 5), vitalP (the chance of a vital wound) and throughP (the chance a point gets through armor).
   function blendMany(parts, target) {
     const out = Object.assign({}, parts[0].h);
     const keys = ['point', 'cut', 'crush', 'blunt', 'stamina', 'pts', 'sev', 'bleed', 'winding', 'downP', 'killP', 'durLoss', 'converted'];
@@ -1420,7 +1423,7 @@
     out.mitigated = {};
     for (const k of ['P', 'S', 'B']) out.mitigated[k] = sum((h) => h.mitigated[k]);
     out.armored = parts.some((p) => p.h.armored);
-    out.sevP = [0, 0, 0, 0]; out.vitalP = 0; out.throughP = 0;
+    out.sevP = new Array(CONFIG.wounds.severity.length + 1).fill(0); out.vitalP = 0; out.throughP = 0;
     let pointed = 0;
     for (const p of parts) {
       const h = p.h;
@@ -1448,12 +1451,12 @@
 
   // CONFIG.pierce: the margin at or above which a point gets through the armor where it lands (its punch as a share
   // of the armor's resist, + perMargin a point of margin, reaching 1), less what helps (Find the Gap, Spot Weakness, a
-  // prone target, a half-sword thrust); −Infinity for a pinned or helpless body. null: no point, or no armor there.
+  // prone target, a half-sword thrust); −Infinity for a pinned or helpless body (its gaps are open). null: no point, or no armor there.
   function pierceNeed(attacker, option, ctx) {
     const P = CONFIG.pierce;
     const pierce = ctx.ai.pierce;
     if (!ctx.armored || !(ctx.v[0] > 0) || option.spell || !pierce) return null;
-    if (ctx.pinned || !(pierce.resist > 0)) return -Infinity;
+    if (ctx.open || !(pierce.resist > 0)) return -Infinity;
     let bonus = 0;
     for (const [f, b] of Object.entries(P.feats || {})) if (C.rank(attacker, f)) bonus += b;
     if (ctx.prone) bonus += P.prone || 0;
@@ -1571,14 +1574,16 @@
   // (a spell that lands nowhere in particular wounds the torso).
   function woundOutcome(target, option, res, loc) {
     const K = CONFIG.wounds;
-    let sev = res.pts > 0 ? C.severityOf(target, res.pts) : 0;
-    if (res.vital && res.pts > 0) sev = Math.min(3, sev + 1);
+    // The worst a striker can deal (wounds.destroy: only a body bigger than a man destroys); a vital wound a step worse.
+    const top = res.maxSev || C.maxSevFrom(null);
+    let sev = res.pts > 0 ? Math.min(top, C.severityOf(target, res.pts)) : 0;
+    if (res.vital && res.pts > 0) sev = Math.min(top, sev + 1);
     res.sev = sev;
     res.bleed = sev > 0 && !res.noBleed ? bleedOf(target, option, res, sev) : 0;
     const ws = res.blunt > 0 && !C.tireless(target) ? C.severityOf(target, res.blunt) : 0;
     res.winding = ws > 0 ? K.winding[Math.min(K.winding.length, ws) - 1] : 0;
     res.downP = downChance(target, loc || 'torso', sev);
-    res.killP = sev > 0 && C.isDown(target) && !target.hero ? 1 : 0;
+    res.killP = sev > 0 && !target.hero && (C.isDown(target) || killsAt(target, loc || 'torso', sev)) ? 1 : 0;
     return res;
   }
 
@@ -1595,9 +1600,17 @@
     return Math.max(0, Math.round(n / sizeOf(target)));
   }
 
-  // Would a wound of this severity here call for a shock check (a severity-3 wound not already down by itself)?
+  // Does a wound of this severity here kill outright (wounds.places[place].dead: a mortal head wound, a destroyed
+  // torso; a tireless body broken by a mortal wound)?
+  function killsAt(target, place, sev) {
+    const P = CONFIG.wounds.places[place] || {};
+    return (P.dead != null && sev >= P.dead) || (C.tireless(target) && sev >= C.mortalSev());
+  }
+
+  // Would a wound of this severity here call for a shock check (a severity-3 wound not already down by itself; a
+  // mortal one downs without a check)?
   function needsShock(target, place, sev) {
-    if (!(sev >= 3) || C.tireless(target) || C.isDown(target) || target.status.dead) return false;
+    if (sev !== 3 || C.tireless(target) || C.isDown(target) || target.status.dead) return false;
     if (C.woundLoad(target) + sev >= C.boxes(target)) return false;
     const P = CONFIG.wounds.places[place] || {};
     return !(P.down != null && sev >= P.down);
@@ -1608,9 +1621,9 @@
   function downChance(target, place, sev) {
     if (!(sev > 0) || target.status.dead) return 0;
     if (C.isDown(target)) return 1;
-    if (C.woundLoad(target) + sev >= C.boxes(target)) return 1;
+    if (C.woundLoad(target) + Math.min(3, sev) >= C.boxes(target) || sev >= C.mortalSev()) return 1;
     const P = CONFIG.wounds.places[place] || {};
-    if (P.down != null && sev >= P.down) return 1;
+    if ((P.down != null && sev >= P.down) || (P.dead != null && sev >= P.dead)) return 1;
     if (!needsShock(target, place, sev)) return 0;
     const die = CONFIG.maneuver.die;
     return Math.max(0, Math.min(1, (CONFIG.wounds.shock - C.attr(target, 'CON') - 1) / die));
@@ -3206,6 +3219,8 @@
     for (const id of enc.ids) {
       const c = chars[id];
       if (c.status.dead) continue;
+      dyingBeat(enc, c);
+      if (c.status.dead) continue;
       beatBody(enc, c);
       // Conditions: damage over time, then each counts down a beat.
       if (G.Conditions) for (const line of G.Conditions.beat(c)) log(enc, line, 'bleed');
@@ -3285,6 +3300,21 @@
     }
   }
 
+  // A dying body's clock (wounds.mortal; combat-enhancement.md §10): a beat less, and dead at none, unless its mortal
+  // wound was mended below mortal first (a Bandage's Medicine, a healing spell). A hero (hero mode) never dies of it.
+  function dyingBeat(enc, c) {
+    if (!C.isDying(c)) { c.status.dying = null; return; }
+    if (c.hero) return;
+    if (c.status.dying == null) c.status.dying = C.dyingBeats(c);
+    c.status.dying -= 1;
+    if (c.status.dying > 0) { log(enc, `${c.name} is dying (${c.status.dying} beat${c.status.dying === 1 ? '' : 's'} left).`, 'bleed'); return; }
+    c.status.dead = true;
+    c.status.unconscious = true;
+    c.status.dying = null;
+    c.status.diedBeat = enc.beat;
+    log(enc, `${c.name} dies of the wound.`, 'death');
+  }
+
   // A beat of a body's wounds: bleeding is blood lost (wounds.bleed.harm a point of bleeding, less CON's share: harm on
   // one wound of blood loss at the torso, which fills the boxes and can take the body down), and a torso wound costs
   // stamina (wounds.places.torso.stamina, by the torso's severity; pain doesn't touch it). A body already down loses
@@ -3302,10 +3332,34 @@
 
   // The fight is over (CONFIG.wounds.bleed.survive): a body down and still bleeding is bound by its own side if one of
   // them stands, else it bleeds out unless d10 + CON reaches survive + its bleeding. Hero mode: a hero never dies.
+  // A dying body (a mortal wound) first: the best Medicine of its side still standing tends it once (tendWound, the
+  // wound not tended already); mended below mortal it lives, else, or with no one standing, it dies.
   async function settleFallen(enc, chars, roller) {
     const B = CONFIG.wounds.bleed;
     const standing = {};
-    for (const id of enc.ids) if (chars[id] && C.isActive(chars[id])) standing[chars[id].side] = true;
+    const medic = {};
+    const medicine = (a) => C.skill(a, 'medicine') + Math.floor((C.attr(a, 'INT') + C.attr(a, 'WIS')) / 4);
+    for (const id of enc.ids) {
+      const a = chars[id];
+      if (!a || !C.isActive(a)) continue;
+      standing[a.side] = true;
+      if (!a.conjured && (!medic[a.side] || medicine(a) > medicine(medic[a.side]))) medic[a.side] = a;
+    }
+    for (const id of enc.ids) {
+      const c = chars[id];
+      if (!c || !C.isDying(c) || c.conjured) continue;
+      if (c.hero) continue;
+      const m = medic[c.side];
+      if (m) {
+        C.bindWounds(c);
+        const words = await tendWound(roller || (async (o) => [1 + Math.floor(Math.random() * o.sides)]), m, c);
+        if (!C.isDying(c)) { c.status.dying = null; log(enc, `${m.name} tends ${c.name} where they lie${words}: they will live.`, 'defend'); continue; }
+        log(enc, `${m.name} tends ${c.name}${words || ' (the wound was tended already)'}, but cannot save them.`, 'death');
+      } else log(enc, `${c.name} dies where they lie, with no one to tend the wound.`, 'death');
+      c.status.dead = true;
+      c.status.dying = null;
+      c.status.diedBeat = enc.beat;
+    }
     for (const id of enc.ids) {
       const c = chars[id];
       if (!c || !C.isDown(c) || c.conjured || !(C.bleeding(c) > 0)) continue;
@@ -3330,6 +3384,7 @@
       // A collapse ends with the fight: they come round, winded.
       if (C.collapsed(c)) C.comeRound(c, 1);
       c.status.collapsed = null;
+      c.status.dying = null;
       c.status.prone = false;
       c.status.grapple = null;
       c.status.webbed = 0;
@@ -3384,21 +3439,23 @@
     let load = C.woundLoad(target), up = 1;
     for (const w of wounds) {
       const P = CONFIG.wounds.places[w.place] || {};
-      if (load + w.sev >= C.boxes(target) || (P.down != null && w.sev >= P.down)) { up = 0; break; }
-      if (w.sev >= 3 && !C.tireless(target)) up *= 1 - Math.max(0, Math.min(1, (CONFIG.wounds.shock - C.attr(target, 'CON') - 1) / CONFIG.maneuver.die));
-      load += w.sev;
+      // A wound that kills outright (a mortal head wound, a destroyed torso).
+      if (killsAt(target, w.place, w.sev)) return { down: 1, kill: target.hero ? 0 : 1 };
+      if (load + Math.min(3, w.sev) >= C.boxes(target) || (P.down != null && w.sev >= P.down) || w.sev >= C.mortalSev()) { up = 0; break; }
+      if (w.sev === 3 && !C.tireless(target)) up *= 1 - Math.max(0, Math.min(1, (CONFIG.wounds.shock - C.attr(target, 'CON') - 1) / CONFIG.maneuver.die));
+      load += Math.min(3, w.sev);
     }
     // A tireless body that goes down is broken past use.
     return { down: 1 - up, kill: C.tireless(target) ? 1 - up : 0 };
   }
 
   // What the outcomes add up to on this target: sev (the chance of each severity of the worst wound the blow leaves,
-  // 0 to 3), the expected bleeding and stamina (winding), wear, the chances of a vital wound, of putting them down
+  // 0 to 5), the expected bleeding and stamina (winding), wear, the chances of a vital wound, of putting them down
   // (wounds), of a collapse (stamina gone, standing), of dropping them (either) and of a kill; through and turned: the
   // chances a point gets through the armor or is turned (null for a blow with no point against armor); places: the
   // chance a wound lands at each place.
   function sumOutcomes(target, list) {
-    const res = { sev: [0, 0, 0, 0], sevMean: 0, bleed: 0, stamina: 0, wear: 0, vital: 0, down: 0, collapse: 0, drop: 0, kill: 0, places: {}, through: null, turned: null };
+    const res = { sev: new Array(CONFIG.wounds.severity.length + 1).fill(0), sevMean: 0, bleed: 0, stamina: 0, wear: 0, vital: 0, down: 0, collapse: 0, drop: 0, kill: 0, places: {}, through: null, turned: null };
     const out = !C.isActive(target);
     for (const o of list) {
       const worst = o.wounds.reduce((m, w) => Math.max(m, w.sev), 0);
@@ -3445,7 +3502,7 @@
   //        attacker's clock will be, and react: whether they could still react then (CONFIG.clock.overreach);
   //   open: the target can't react when it lands (too far ahead of it), so it lands undefended.
   // Returns null for a blow that does no harm by these rules (rust, web), else
-  //   hit: on a blow nobody defends: sumOutcomes' sev (the chance of each severity, 0–3), sevMean, bleed, stamina,
+  //   hit: on a blow nobody defends: sumOutcomes' sev (the chance of each severity, 0–5), sevMean, bleed, stamina,
   //        wear (armor durability), places, and the chances vital, down, collapse, drop, kill, through, turned;
   //        margins [{m, p}] (the contest against the passive number);
   //   defences: each the target could put up: { kind, name, odds (theirs, to stop it), ap, stamina, spent, absorb

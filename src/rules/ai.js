@@ -112,6 +112,8 @@
       if (P.fell != null && !target.status.prone) v += atLeast(P.fell) * 8;
       if (Array.isArray(P.stun) && !C.tireless(target)) v += (atLeast(1) - atLeast(P.stun.length + 1)) * 6;
     }
+    // A mortal wound (wounds.mortal) is a death unless someone kneels beside them in time.
+    if (h.sevP && !target.hero && !C.tireless(target) && C.isActive(target)) v += 30 * Math.max(0, h.sevP.slice(C.mortalSev()).reduce((t, x) => t + x, 0) - (h.killP || 0));
     // Down, and a kill, at the odds over the margins and the shock check.
     const dp = h.downP || 0;
     v += 55 * dp + 60 * (h.killP || 0);
@@ -1268,8 +1270,11 @@
     // 4. Bandage, re-arm.
     const band = la.other.find((o) => o.type === 'bandage' && o.affordable);
     if (band && C.bleedLoss(c) >= 1 && band.targets.some((t) => t.id === id)) return { actor: id, type: 'bandage', target: id };
-    // A friend down and bleeding beside me, with no foe in reach of me: bind them, so they live if we lose.
-    const fallen = band && band.targets.find((t) => t.id !== id && chars[t.id] && chars[t.id].side === c.side && C.isDown(chars[t.id]) && C.bleeding(chars[t.id]) > 0);
+    // A friend down and bleeding beside me, with no foe in reach of me: bind them, so they live if we lose. A dying
+    // friend (a mortal wound not yet tended) first: their clock is running.
+    const dying = (t) => C.isDying(chars[t.id]) && C.wounds(chars[t.id]).some((w) => w.sev >= C.mortalSev() && !w.tended);
+    const friendIn = (t) => t.id !== id && chars[t.id] && chars[t.id].side === c.side;
+    const fallen = band && (band.targets.find((t) => friendIn(t) && !chars[t.id].hero && dying(t)) || band.targets.find((t) => friendIn(t) && C.isDown(chars[t.id]) && C.bleeding(chars[t.id]) > 0));
     if (fallen && !foes.some((f) => enc.pos[f] && Combat.dist(enc.pos[f], enc.pos[id]) <= Math.max(1, meleeReach(chars[f])))) return { actor: id, type: 'bandage', target: fallen.id };
     // Cauterize when there is no bandage to be had and the bleeding costs more than the burn.
     const burn = la.other.find((o) => o.type === 'cauterize' && o.affordable && o.targets.some((t) => t.id === id));

@@ -371,7 +371,9 @@ test('Athletics: Bull Rush follows the shove; Charge adds to the next blow; Unst
   const u = armed('Ram', null, 'party'), gd = armed('Guard', 'longsword', 'enemy');
   u.feats.unstoppable = 1; u.base.CON = 30; u.stamina = 300;
   const h = await field([[u, 2, 1], [gd, 1, 1]]);
-  assert.equal(await Clock.act(h.enc, h.chars, { actor: u.id, type: 'move', to: { x: 5, y: 1 } }, io(recorder(['leaves']), [10, 10, 1, 1, 1, 1])), null);
+  // (The guard rolls 6: the thrust lands by 2, a severity-3 wound CON 30 shrugs off. By 6 it would be vital, and a
+  // vital thrust on the bare torso is mortal whatever the CON: wounds.mortal.)
+  assert.equal(await Clock.act(h.enc, h.chars, { actor: u.id, type: 'move', to: { x: 5, y: 1 } }, io(recorder(['leaves']), [6, 10, 1, 1, 1, 1])), null);
   assert.deepEqual(h.enc.pos[u.id], { x: 5, y: 1 });
 });
 

@@ -19,7 +19,7 @@
 
   // A wound a step worse; dies of their wounds once the boxes are full (hero mode: never).
   function worsen(c, w, lines, why) {
-    w.sev = Math.min(3, w.sev + 1);
+    w.sev = Math.max(w.sev, Math.min(3, w.sev + 1));
     lines.push(`${why}: the ${placeOf(w)} wound worsens (${w.sev}).`);
     if (C.woundLoad(c) >= C.boxes(c) && !c.hero) {
       c.status.dead = true;

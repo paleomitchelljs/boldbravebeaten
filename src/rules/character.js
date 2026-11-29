@@ -1026,7 +1026,7 @@
       stamina: staminaCost(c, a.stamina, null, red), reach: 1, minRange: 1, maxRange: CONFIG.range.maneuverMax,
       closePenalty: false, damage: dmg, label: a.name,
       // A fist or a boot winds and bruises; it breaks nothing without the feat (CONFIG.unarmed).
-      staminaOnly: (kind === 'punch' || kind === 'kick') && !!(CONFIG.unarmed && CONFIG.unarmed.attrFeat) && !rank(c, CONFIG.unarmed.attrFeat),
+      staminaOnly: (kind === 'punch' || kind === 'kick') && !!(CONFIG.unarmed && CONFIG.unarmed.attrFeat) && !rank(c, CONFIG.unarmed.attrFeat) && !(sizeOf(c) > (CONFIG.unarmed.minSize == null ? Infinity : CONFIG.unarmed.minSize)),
     };
   }
 
@@ -1110,8 +1110,31 @@
   function boxes(c) {
     return Math.max(1, Math.round(WK().boxes * sizeOf(c)));
   }
+  // A wound counts as at most 3 in the boxes: a mortal or destroyed wound is the outcome itself (wounds.mortal).
   function woundLoad(c) {
-    return wounds(c).reduce((t, w) => t + w.sev, 0);
+    return wounds(c).reduce((t, w) => t + Math.min(3, w.sev), 0);
+  }
+  // The severity that is mortal, and the one that is destroyed (wounds.mortal, wounds.destroy; Infinity: none).
+  function mortalSev() {
+    return (WK().mortal && WK().mortal.sev) || Infinity;
+  }
+  function destroySev() {
+    return (WK().destroy && WK().destroy.sev) || Infinity;
+  }
+  // The worst severity a striker of this size can deal (wounds.destroy.size: only a bigger body destroys).
+  function maxSevFrom(attacker) {
+    const T = WK().severity.length, D = WK().destroy;
+    if (!D || !(D.sev <= T)) return T;
+    return attacker && sizeOf(attacker) > (D.size || 1) ? T : Math.min(T, D.sev - 1);
+  }
+  // Dying (wounds.mortal; combat-enhancement.md §10): down with a mortal wound, the clock running.
+  function isDying(c) {
+    return !!(c && isDown(c) && !tireless(c) && wounds(c).some((w) => w.sev >= mortalSev()));
+  }
+  // Beats a dying body has, from CON.
+  function dyingBeats(c) {
+    const M = WK().mortal || {};
+    return (M.beats || 0) + Math.floor(attr(c, 'CON') / (M.conPer || 99));
   }
   // The severity `pts` points past the armor make in this body (0: a scratch).
   function severityOf(c, pts) {
@@ -1176,17 +1199,24 @@
     const out = { wound: null, down: false, dead: false, shock: null };
     if (!(w.sev > 0) || c.status.dead) return out;
     const wasDown = isDown(c);
-    const wd = { place: w.place || 'torso', sev: Math.min(3, w.sev), kind: w.kind || 'harm', bleed: tireless(c) ? 0 : Math.max(0, w.bleed || 0), pts: w.pts || 0 };
+    const wd = { place: w.place || 'torso', sev: Math.min(WK().severity.length, w.sev), kind: w.kind || 'harm', bleed: tireless(c) ? 0 : Math.max(0, w.bleed || 0), pts: w.pts || 0 };
     if (w.vital) wd.vital = true;
+    const P = WK().places[wd.place] || {};
+    // A destroyed limb is gone (wounds.destroy); the body goes down dying.
+    if (wd.sev >= destroySev() && P.dead == null) wd.lost = true;
     wounds(c).push(wd);
     out.wound = wd;
+    // A wound at the place's `dead` severity kills outright (a mortal head wound, a destroyed torso).
+    if (P.dead != null && wd.sev >= P.dead && !c.hero) {
+      c.status.dead = true; c.status.unconscious = true; c.status.down = false; c.status.prone = true; out.dead = true;
+      return out;
+    }
     if (wasDown) {
       if (!c.hero && !sameBlow) { c.status.dead = true; c.status.unconscious = true; out.dead = true; }
       return out;
     }
-    const P = WK().places[wd.place] || {};
-    let down = woundLoad(c) >= boxes(c) || (P.down != null && wd.sev >= P.down);
-    if (!down && wd.sev >= 3 && shock != null && !tireless(c)) {
+    let down = woundLoad(c) >= boxes(c) || (P.down != null && wd.sev >= P.down) || wd.sev >= mortalSev() || (P.dead != null && wd.sev >= P.dead);
+    if (!down && wd.sev === 3 && shock != null && !tireless(c)) {
       const need = WK().shock;
       const held = shock + attr(c, 'CON') >= need;
       out.shock = { roll: shock, need, held };
@@ -1197,6 +1227,7 @@
       out.down = !c.status.dead;
       out.dead = c.status.dead;
     }
+    if (isDying(c)) { out.dying = true; if (c.status.dying == null) c.status.dying = dyingBeats(c); }
     return out;
   }
 
@@ -1239,14 +1270,16 @@
       mended += by;
       if (w.bleed) w.bleed = Math.min(w.bleed, w.sev);
       w.pts = w.sev > 0 ? WK().severity[w.sev - 1] * sizeOf(c) : 0;
+      if (w.sev < destroySev()) delete w.lost;
     }
     c.wounds = wounds(c).filter((w) => w.sev > 0);
     if (isDown(c) && woundLoad(c) < boxes(c) && !downedByPlace(c)) comeRound(c);
+    if (!isDying(c)) c.status.dying = null;
     return mended;
   }
-  // A wound that keeps the body down whatever the boxes say (a head wound at its `down` severity).
+  // A wound that keeps the body down whatever the boxes say (a head wound at its `down` severity, a mortal wound).
   function downedByPlace(c) {
-    return Object.entries(WK().places).some(([p, P]) => P.down != null && worstAt(c, p) >= P.down);
+    return wounds(c).some((w) => w.sev >= mortalSev()) || Object.entries(WK().places).some(([p, P]) => P.down != null && worstAt(c, p) >= P.down);
   }
   // Bind: every wound stops bleeding. Returns the bleeding stopped.
   function bindWounds(c) {
@@ -1272,6 +1305,8 @@
     if (P.drop != null && w.sev >= P.drop) bits.push('dropped what it held');
     if (P.fell != null && w.sev >= P.fell) bits.push("can't stand");
     if (P.down != null && w.sev >= P.down) bits.push('down');
+    if (w.lost) bits.push('the limb is lost');
+    if (w.sev >= mortalSev() && !(P.dead != null && w.sev >= P.dead)) bits.push('mortal');
     return bits.join(', ');
   }
   function describeWounds(c) {
@@ -1339,7 +1374,7 @@
     conditioning, attr, attrMax, combatAttr, armorInfo, armorPieces, armorAt, armorUniform, shieldInfo, shieldReady, wieldedWeapon, offhandWeapon,
     maxStamina, clampStamina, freshStamina, wearyBeat, wearyTime, regen, fatigueShare, spdFactor, armorTicks, quickTicks, tempo, ticksFor, leadOf, moveTicks, squaresIn, pace, exposesMotion, handsBusy, castingHands, weaponStrain, inRange, optionKey, strOffset, staminaCost, effectiveWeight, isLightWeapon,
     strBonus, weaponDamage, mainIndex, attackOptions, actionCost, ammoLeft, gearWarnings, tireless, webTax,
-    sizeOf, wounds, boxes, woundLoad, severityOf, bleeding, bleedLoss, grit, painAt, woundEffect, worstAt, cannotStand, isDown, addWound, harm, mendWounds, bindWounds, healAll, describeWounds,
+    sizeOf, wounds, boxes, woundLoad, mortalSev, destroySev, maxSevFrom, isDying, dyingBeats, severityOf, bleeding, bleedLoss, grit, painAt, woundEffect, worstAt, cannotStand, isDown, addWound, harm, mendWounds, bindWounds, healAll, describeWounds,
     updateCondition, isActive, collapsed, comeRound, beatRegen,
     grapple, holding, isHeld, isPinned, inClinch,
     gearSources, gearSum, damageMult, weaponStrike, weaponTicksLess,
