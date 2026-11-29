@@ -6,17 +6,18 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **World** (`docs/world/PLAN.md`), in phase order 1-5. Melee and magic wait unless the user says.
+Active track: **World** (`docs/world/PLAN.md`), phases 1-5 in order. Melee and magic wait unless the user says.
 
-1. World 1.2: ask the user D1-D9 (`docs/world/OVERWORLD.md` §1) with AskUserQuestion, recommendations first.
-   Record answers in OVERWORLD.md §1, tick 1.2.
-2. Then 1.3-1.10 in order.
-3. Blocked on a ruling: ask it, then continue. Blocked on spend (phase 2): ask for a budget.
+1. World 1.3: settlement tiers. In `OVERWORLD.md` §3, give every name in §2 a tier (walked, menu, village, hamlet)
+   and a stamp (size in squares on the 64 grid, culture). Fill missing coordinates from
+   `notes/bible/brief/data_cities.md`.
+2. Then 1.4-1.10 in order (1.6a: rescale and simplify).
+3. Blocked on a ruling: ask, then continue. Phase 2 spend: ask for a budget.
 
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 1.2 rulings D1-D9. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 1.3 settlement tiers. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 

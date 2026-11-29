@@ -3,7 +3,7 @@
 Plans in `dungeons/<id>.md` from the template. Bible: `notes/bible/drafts/`. Prototype notes (archived):
 `archive/docs/world/{temple,exeomo,orc-valley}-build-notes.md`.
 
-Order: start ring, then re-themes, then by tier.
+Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves; Ihizingo, salted fields), then by tier.
 
 | # | Dungeon | Bible | Tiers | Existing | Plan | Built |
 |---|---|---|---|---|---|---|

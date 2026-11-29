@@ -5,11 +5,12 @@ Cite the bible; don't copy its plot. Tick with commit. Leftovers to `HANDOFF.md`
 
 ## Phase 1. Overworld layout (`OVERWORLD.md`)
 - [x] 1.1 Site register (§2). 2026-11-29.
-- [ ] 1.2 **Ruling** D1-D9 (§1).
+- [x] 1.2 Rulings D1-D9 (§1). 2026-11-29.
 - [ ] 1.3 Settlement tiers (§3).
 - [ ] 1.4 Roads as `road:` links (§4).
 - [ ] 1.5 Terrain classes per region (§5).
 - [ ] 1.6 Levels from nearest starting city (§6).
+- [ ] 1.6a Rescale and simplify (§1a): slots 64, rivers ≥ 3, smoothing, site nudges.
 - [ ] 1.7 Entrances table (§7).
 - [ ] 1.8 Followers' homes and conditions (§8).
 - [ ] 1.9 Keep slots (§9).
@@ -28,7 +29,8 @@ Cite the bible; don't copy its plot. Tick with commit. Leftovers to `HANDOFF.md`
 - [ ] 3.2 `tools/worldgen.js`: multi-home levels, keep slots, new terrain.
 - [ ] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
 - [ ] 3.4 Menu towns for §3; walked cities in order.
-- [ ] 3.5 **Start**: `data/start.yaml` `place`/`go`, home, respawn (D2).
+- [ ] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
+- [ ] 3.5a Rename ids (D9) with a save migration.
 - [ ] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed).
 - [ ] 3.7 Encounters and wanderers by region and tier.
 - [ ] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).

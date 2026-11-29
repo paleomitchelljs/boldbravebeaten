@@ -1,23 +1,35 @@
 # Overworld layout (phase 1)
 
-Draft 2026-11-29. §2 done; rest waits on §1.
+Draft 2026-11-29. §1, §2 done.
 
 Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40 × 40 squares (8/°, ≈14 km a square).
 [x,y] from the slot's NW corner.
 
-## 1. Rulings
+## 1. Rulings (all ruled 2026-11-29)
 
-| # | Question | Recommendation |
+| # | Question | Ruling |
 |---|---|---|
-| D1 | Scale | Keep 40. Overworld = travel layer: outdoor step costs `game.travelStepMinutes` ≈ 20. Sites open onto walking-scale local maps (towns 100-120, dungeon areas 40-90). If slots crowd (bz_5_2, bz_2_7): 60, no more. |
-| D2 | Start | Isdi. Zhomelonga and Iitanii later as New Game options. |
-| D3 | Shiwgoiwo | Retire. Its green -> Karvar outskirts. Home and respawn -> Isdi. |
-| D4 | Sarnak fort on Eyenuma | Recast as raided froglok ruin Chejeumu (bz_5_10), sarnak raiders, Tier I-II. |
-| D5 | Spectres' island | Drop. Spectres -> Ngoumigami's Dune Town. |
-| D6 | High pass canyon | Re-route onto the High Road: Karvar -> Third Stone -> Sharjavar -> orc valley -> Eyenuma. |
-| D7 | Minotaur labyrinth | Move to bz_4_9. Old gorge -> the Frost Line (Tsitnii -> ice fortress). |
-| D8 | Hero names Jabiku, Spawnee clash with bible villains' names/sprites | Rename the heroes; recolour the villains. |
-| D9 | City ids/names | Keep ids. Display names: Migbo, Iitanii, Isdi. Muawea a menu town. Temple maze "The Maze". |
+| D1 | Scale | Open world, walked; no travel layer. Rescale up, simplify geography (§1a). |
+| D1a | Slot size | 64 × 64. |
+| D1b | Rivers kept | Strahler order ≥ 3; streams dropped. |
+| D1c | Outdoor step | 10 s, as indoors. |
+| D2 | Start | Choice of all three at New Game: Isdi, Zhomelonga, Iitanii. Each needs a Tier I ring. |
+| D3 | Shiwgoiwo | Retired. Green -> Karvar outskirts. Home and respawn = the chosen start city. |
+| D4 | Sarnak fort | Recast in place as Chejeumu (bz_5_10), sarnak raiders, Tier I-II. |
+| D5 | Spectres' island | Dropped. Spectres -> Ngoumigami's Dune Town. |
+| D6 | High pass | Re-routed onto the High Road. |
+| D7 | Labyrinth | Moved to bz_4_9. Old gorge -> Frost Line. |
+| D8 | Name clashes | Hero Jabiku = the bible's Jabiku, recruitable after Ritromgago. Spawnee stays. Kawe gets a new sprite (user makes it: `ART.md` figures). |
+| D9 | Ids | Rename ids and names: Migbo, Iitanii, Isdi; Muawea a menu town; temple maze "The Maze". Save migration. |
+
+## 1a. D1: what it means
+- Every place walked at step scale.
+- 64 × 64 slots (12.8 squares a degree). Towns and dungeons entered by gate/door onto their own maps.
+- Geography gamified: true coordinates a guide. Sites nudged to play spacing (each start ring 1-2 places apart).
+- Simplify the raster: smooth relief, merge small lakes, rivers order ≥ 3, ranges as barriers with named passes,
+  regions as broad bands.
+- Trim or merge empty slots.
+- Slot [x,y] figures in §2 are on the 40 grid: scale × 1.6.
 
 ## 2. Site register
 
@@ -115,7 +127,7 @@ Distance to the nearest starting city. Dungeon tiers (bible §8) set their place
 | (fill after D1-D7) | | | | Karvar cellars -> Deep Den; Ingouma deep -> Tithe Road; salt caves -> Ritromgago |
 
 ## 8. Followers
-All heroes shown at New Game; the rest wait at home. Start ring (Isdi, Karvar) holds three.
+All heroes shown at New Game; the rest wait at home. Each start ring holds three (Isdi/Karvar; Zhomelonga; Iitanii): §8 rows to add in 1.8.
 
 | Hero | Home | Condition |
 |---|---|---|
@@ -125,8 +137,8 @@ All heroes shown at New Game; the rest wait at home. Start ring (Isdi, Karvar) h
 | Kalavar | orc camp | bought out, pit duel, or freed |
 | Crusader | Iitanii, Ibrati Lodge | Lodge standing |
 | Jadier | Zhomelonga | free |
-| Jabiku | D8 | D8 |
-| Spawnee | Ixiumu (D8) | free |
+| Jabiku | Ritromgago | after Ritromgago (ally) |
+| Spawnee | Ixiumu | free |
 | Tevax | trial only | — |
 
 Later: heroes found in the world (Arvir, orc slave pen).

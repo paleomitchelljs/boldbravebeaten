@@ -3,7 +3,6 @@
 Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Rulings
-- [ ] D1-D9 (`OVERWORLD.md` §1). D3 settles "Shiwgoiwo stays home?".
 - [ ] PixelLab budget for phase 2 (balance 7663, 2026-11-29).
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
@@ -14,6 +13,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   return place.
 - [ ] Merchant and trainer NPCs can't be triggered in town.
 - [ ] Heroes found in the world (Arvir, orc slave pen) (`OVERWORLD.md` §8).
+- [ ] Kawe sprite: the user to make (D8).
 - [ ] D-pad movement exploring; fight camera should follow a move's reach.
 - [ ] Kalavar's east/west walls flipped; kobold den entered north then walked south.
 

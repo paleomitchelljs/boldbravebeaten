@@ -29,5 +29,8 @@ Gnoll burrows, Ingouma's crown in water, Ihizingo's trench rings, Inggomi's burn
 library roofs in sand, Shegambea's walls in rain, ice fortress, labyrinth mouth. Exist: orc camp, temple pyramid,
 Exeomo caldera.
 
+## Figures (the user makes; never generated)
+- Kawe, vampire elf, Black Moon mistress (D8).
+
 ## Total
 ≈550-800. Firm up in 2.1.
