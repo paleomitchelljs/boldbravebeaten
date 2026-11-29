@@ -3,6 +3,9 @@
 Begun 2026-11-29. W1 only. Source: `notes/bible/` (brief §4 regions, §8 dungeons, §9 cities; `work/decisions.md`).
 Cite the bible; don't copy its plot. Tick with commit. Leftovers to `HANDOFF.md`.
 
+**The bible wins** (the user, 2026-11-29): all existing world content may be redrawn, renamed or dropped. Keep old
+work only where it already fits. Saves: migrate where cheap, else bump the version and start fresh.
+
 ## Phase 1. Overworld layout (`OVERWORLD.md`)
 - [x] 1.1 Site register (§2). 2026-11-29.
 - [x] 1.2 Rulings D1-D9 (§1). 2026-11-29.
@@ -14,7 +17,9 @@ Cite the bible; don't copy its plot. Tick with commit. Leftovers to `HANDOFF.md`
 - [ ] 1.7 Entrances table (§7).
 - [ ] 1.8 Followers' homes and conditions (§8).
 - [ ] 1.9 Keep slots (§9).
-- [ ] 1.10 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
+- [ ] 1.10 Content audit -> `AUDIT.md`: every world item in `data/` (places, maps, towns, citizens, NPCs, quests,
+  factions, encounters, monster names) v the bible: keep, rename, redraw or drop.
+- [ ] 1.11 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
 
 ## Phase 2. Overworld art (`ART.md`)
 - [ ] 2.1 Finish the list: item, existing set, estimate.

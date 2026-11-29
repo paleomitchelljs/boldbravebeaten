@@ -1,6 +1,6 @@
 # Overworld layout (phase 1)
 
-Draft 2026-11-29. §1, §2 done.
+Draft 2026-11-29. §1, §2 done. The bible wins: "keep" below means kept only if it fits.
 
 Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40 × 40 squares (8/°, ≈14 km a square).
 [x,y] from the slot's NW corner.

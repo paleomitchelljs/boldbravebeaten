@@ -27,6 +27,8 @@ Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track
   longer, mitigate; never more HP. Armor king in melee. Magic learned, risky, feat-heavy. Train anytime out of combat.
 - Balance is differentiation, not parity. Hard counters fine. Every style needs a setting. Combat, sneaking, talking
   are equal settings.
+- The bible wins: any existing place, map, name, NPC, quest or faction may be redrawn, renamed or dropped to match
+  it (the user, 2026-11-29).
 - No setting in code. Content in `data/`. Game bible: `notes/bible/` (local, git-ignored; repo is public). Cite it;
   don't paste its plot into committed docs.
 - Design docs (Philosophy, Mechanics Outline, Specifics) are drafts.

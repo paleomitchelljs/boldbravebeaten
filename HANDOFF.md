@@ -11,7 +11,7 @@ Active track: **World** (`docs/world/PLAN.md`), phases 1-5 in order. Melee and m
 1. World 1.3: settlement tiers. In `OVERWORLD.md` §3, give every name in §2 a tier (walked, menu, village, hamlet)
    and a stamp (size in squares on the 64 grid, culture). Fill missing coordinates from
    `notes/bible/brief/data_cities.md`.
-2. Then 1.4-1.10 in order (1.6a: rescale and simplify).
+2. Then 1.4-1.11 (1.10 content audit, 1.11 preview). The bible wins: rename, redraw or drop old content freely.
 3. Blocked on a ruling: ask, then continue. Phase 2 spend: ask for a budget.
 
 ## Tracks
