@@ -1,5 +1,16 @@
 # Simulation findings
 
+## Combat review step 1: mortal wounds and the dying clock (2026-11-29; `docs/overhaul/review-1-report.md`)
+
+Seed 4242, party of 3; before is `c6bae5ac`. Undefended blows (`sim/probe-blows.js`): the hill giant's club downs a
+plate knight 0.45/0.36 (level 1/10) → 1.00 (mortal); a bare rapier thrust is mortal 6% (its vital share); a
+two-handed swing on the unarmored 0.54 → 1.00 mortal. Tiers (`tools/tiers.js --n 24`): ogre M 1.22 → 1.38, cave
+troll 1.89 → 2.00, hill giant 2.58 → 2.53, fire giant 3.08 → 3.30 (noise). Duelist against two-hander
+(`sim/styles.js --n 10`): open 23 → 21%, close 3 → 9%; unarmored against a two-hander in heavy armor 80%, against an
+unarmored one 40 → 0% open. Crawls: temple court cleared 18 → 18 of 30, heroes down 0.29 → 0.44 and dead 0.03 → 0.08 a
+fight (mostly dying of a mortal wound; the scalewards' two-handed beak 0 → 4% of blows landed, maybe the AI's new mortal
+weight); ember hall 20 → 23 cleared, dead 0.02 → 0.02.
+
 ## Overhaul step F: the clock (2026-11-16; `docs/overhaul/F-report.md`)
 
 Seed 4242, party of 3; before is main at 5e30e958 (A to E merged).

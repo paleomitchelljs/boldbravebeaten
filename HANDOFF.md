@@ -11,7 +11,16 @@ line after every push (`git log -1 --format=%h`). What was done, and the detail 
   XP, ambush, missiles and cover, healing, objectives), and a steel man against them
   (Part III) whose "What survives" table is the current recommendation with an order of
   work (severity 4-5, gaps in plate, plate costs, skill curve, stop/kill wounds, guards and Vor, morale). For the user to
-  accept or reject item by item; nothing changed in the rules. Probes: `sim/probe-blows.js`, `sim/probe-defence.js`.
+  accept or reject item by item. Probes: `sim/probe-blows.js`, `sim/probe-defence.js`.
+  - [x] Step 1 built 2026-11-29 on `claude/modest-babbage-rzwymd` (`docs/overhaul/review-1-report.md`, FINDINGS top): mortal (4)
+    and destroyed (5, strikers of size > 1 only) wounds, the dying clock (2 + CON/4 beats), §20 paralysis opens gaps but not
+    padding, §8 big fists break bone. All PROVISIONAL; for the user to rule on.
+  - [ ] From step 1: court deaths 0.03 -> 0.08 a fight (the scalewards' two-handed beak 0 -> 4% of blows: AI weight or rule,
+    not checked); tiers flat (tiers.js counts fights lost, not heroes dead: maybe the wrong measure); unarmored duelist v
+    unarmored two-hander 40 -> 0%; a lost limb heals with its wound (a lasting loss would contradict the step-E ruling).
+  - [ ] Step 1's leftovers: §18 the quiet phase; §20's fresh CON roll on each blow against a held body. Next in the order: step 2
+    (§6 gaps, §7 STR-ratio grappling: plan step H).
+  - [ ] `tests/ui-node.test.js` doesn't finish in the cloud container (base commit too; timed out at 15 minutes). The rest pass.
 - [ ] **The plan** (`docs/OVERHAUL.md`, 2026-11-14): replaces rules where `docs/PLAN.md` tuned them. Steps A to K; reports
   land in `docs/overhaul/<step>-report.md`. First wave, each on its own branch and worktree (`overhaul/A-blow`,
   `B-space`, `C-traps`, `D-sims`): A one contest per blow and four locations, B distance, reach and flanking, C traps as
