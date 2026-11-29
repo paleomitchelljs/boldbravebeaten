@@ -8,7 +8,8 @@ line after every push (`git log -1 --format=%h`). What was done, and the detail 
 
 ## Now: the core overhaul (begun 2026-11-14)
 - [ ] **Combat review** (`combat-enhancement.md`, 2026-11-29): adversarial review of melee (16 findings) and of the systems that meet it (10 more:
-  XP, ambush, missiles and cover, healing, objectives) with an order of
+  XP, ambush, missiles and cover, healing, objectives), and a steel man against them
+  (Part III) whose "What survives" table is the current recommendation with an order of
   work (severity 4-5, gaps in plate, plate costs, skill curve, stop/kill wounds, guards and Vor, morale). For the user to
   accept or reject item by item; nothing changed in the rules. Probes: `sim/probe-blows.js`, `sim/probe-defence.js`.
 - [ ] **The plan** (`docs/OVERHAUL.md`, 2026-11-14): replaces rules where `docs/PLAN.md` tuned them. Steps A to K; reports

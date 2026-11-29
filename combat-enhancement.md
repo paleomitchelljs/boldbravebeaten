@@ -41,7 +41,8 @@ most. Each breaks a design goal or removes a decision:
 | 4 | **Plate's costs are in the wrong place.** It slows arm actions, drains stamina while standing still, and makes dodging hopeless. History puts the cost in walking, running and breathing | Realism; it also removes a tactical lever ("make the knight walk") |
 | 5 | **No morale and no yielding.** Every fight ends at the last body | Realism (most historical fights end when one side breaks); fun (slog); it cuts combat off from the talking setting |
 
-Below are 16 findings on melee (Part I) and ten on the systems that meet it (Part II: XP, stealth into combat,
+Part III argues the case against all of it and revises the recommendations; read its "What survives" table
+before acting on any single finding. Below are 16 findings on melee (Part I) and ten on the systems that meet it (Part II: XP, stealth into combat,
 missiles and cover, magic's holds, healing, objectives, stamina, the AI, progression), each with the evidence, why it matters, and a concrete proposal. The "Order of work" section near the end gives an
 order of work and says what to sim for each step.
 
@@ -868,7 +869,330 @@ that gear, preparation and knowledge matter more than level. Today skill rank is
 
 ---
 
+# Part III: the case against (a steel man)
+
+This is the strongest argument I can build against Parts I and II, made as if by someone who wants the current
+system kept. Each item ends with a **verdict**: whether the argument changes my recommendation, and how. Where I still
+hold the position, I say so. Where the argument wins, the recommendation changes here, and this part overrides the
+earlier text.
+
+## A. The case against the whole review
+
+**A1. It is the wrong unit of realism.** HEMA is a discipline of the single duel: two people, one weapon each,
+distances of centimetres, tempi of a fraction of a second. This game is a party of 3-6 against groups, run by one
+player on a grid of arm's-length squares, in the style of old first-person CRPGs. The historical analogue of a party
+fight is a skirmish, and in a skirmish the duel's refinements (guards, *Vor*, master strokes) mattered least.
+Position, numbers, armor and nerve decided. Those are exactly what the current system already models well: reach,
+flanking, overreach, armor, and the clock. Importing the duel's layer adds the realism of the wrong scale.
+
+**A2. The review was written blind, and the plan already covers much of it.** The user asked for an assessment "free
+of the context of what has been done". That is a good way to find problems, and a bad way to propose fixes.
+`docs/OVERHAUL.md` already plans several of the same things, some in a different direction:
+
+| This review | Already planned |
+|---|---|
+| one skill for the dodge (§4) | step I |
+| scaling the skill gap (§4) | step I's die question, after step A's margin report |
+| foes that flee or yield on CHA (§9) | step I's table |
+| surprise on WIS (§18) | step I |
+| cuts as limb-disablers (§2) | step G's damage-by-role table |
+| the dagger-in-a-pin finish against plate and its gear answers (§6, §7) | step H |
+
+Step G also **keeps the sweep "as the cut's and the crush's answer to numbers"**, directly against §12. A blind review
+that proposes the same changes in a different shape costs a decision for nothing. One that reverses a planned rule
+without engaging its reason is noise.
+
+**A3. The numbers attacked were reached by measurement; the proposals have none.** Plate's regeneration was tuned in
+the arena because plate was losing by exhaustion. The beat of 14 was chosen against 20 on measured waiting time.
+Grappling costs, the sweep and the vital thresholds all have sim evidence in `sim/FINDINGS.md`. The review treats each
+as a mistake on first principles. Every overhaul step so far that raised realism also raised deaths: step A took
+valley deaths from 0.53 to 0.61 a fight, and step B to 0.69. Twenty-six untested changes, several of which make every
+blow deadlier (§1, §2, §4's lucky hit, §14), are a wager that the party survives a combination no one has measured.
+
+**A4. The historical evidence is weaker than it is presented.**
+
+- Towton and Visby are massacres of routed or ill-equipped men, and the bone record keeps what reached bone.
+- HEMA tournament double-hit rates come from people who do not fear death, using blunt weapons, under rules that
+  score touches.
+- The treatises are prescriptive (what a master teaches), not a record of what happened in fights.
+- Williams's joule figures reach the review through secondary summaries that disagree on what they include.
+
+None of this supports precise mechanics. Some of it supports nothing at all.
+
+**A5. Variance compounds over a dungeon day.** About six fights come between long rests, and a fallen hero has to be
+recruited again in the village. A CRPG's fun relies on recoverable mistakes. Mortal wounds, lucky hits, afterblows and
+friendly fire each add a tail. Together they make one bad roll end a day's run, and the player's lesson becomes "save
+often", not "fight better".
+
+**Verdict.**
+
+- **A2 wins.** Where the review and the overhaul plan agree, the plan's step owns the change, and this review is input
+  to that step's report, not a separate track. Where they disagree (the sweep), the plan's reason stands until a sim
+  says otherwise.
+- **A3 wins on process.** No more than one of the deadly-making changes per step, each measured against deaths a fight
+  and the overhaul's tempo targets before the next one.
+- **A1 is half right.** It argues against §3 (guards and *Vor*), and I demote §3 below. It does not argue against §1,
+  §5, §6 or §9, which are skirmish-scale facts: mass, armor, gaps and nerve.
+- **A4 is fair on precision and wrong on direction.** I never tuned to a joule. I would still bet the house that a
+  sword thrust does not pierce a breastplate, and that most fights end when someone runs.
+- **A5 is the strongest general point.** It changes §1, §4 and §19 below.
+
+## B. The case against each recommendation
+
+**§1 Severity 4-5.**
+
+- *Against.* The cap at 3 with 6 boxes is what makes down before dead a pillar. Every hero who goes down can be saved,
+  which is where the drama of lethal combat lives for a player. The giant already counters plate: it downs a plate
+  knight 36-45% of the time per blow and every time on the second, and it knocks back, knocks down, crushes shields
+  and can't be parried. The tier tool measures it as hard.
+- A "destroyed" band skips the dying moment that §10 wants. It makes the giant fight a coin flip on one block roll,
+  where positioning stops mattering.
+- Worst of all, it makes two-handers mortal against the unarmored. With §4 shrinking the dodge, the duelist (a whole
+  style) has no setting left. That breaks "every style needs a use somewhere".
+- Test 1 is already met: a bare stab downs 54% of the time at any level.
+
+*Verdict: modified.* I hold that a giant's 30-point club must be decisive on a man; 36% is not "absolutely destroys".
+But:
+
+- *destroyed* applies only to blows from bodies of size above 1. Man-sized weapons top out at *mortal*: dying, and
+  saveable.
+- §1 and §4 must not land in the same step. The duelist mirror and the duelist against a two-hander must keep a
+  setting where the duelist wins (`sim/styles.js`), or the mortal band's threshold rises.
+
+**§2 Stop or kill, and the afterblow.**
+
+- *Against.* Cuts already disable: the arm drops at severity 3, the leg fells, and a cut carries into the next place.
+  Step G plans the rest.
+- The afterblow reaction is another prompt on every hit, across 3-6 heroes.
+- Doubles favour the side with more bodies to trade, which is nearly always the foes. Mooks are plentiful and heroes
+  are scarce, so a rule that trades a hero for a goblin is a tax on the player.
+- A thrust lead weakens the duelist again.
+
+*Verdict: partly conceded.* Move the stop-or-kill split into step G, where it belongs. **Drop the afterblow reaction.**
+Keep only what already exists (a committed blow completes) and show it. Drop the thrust lead. I keep the "points
+fester, cuts stop" asymmetry in some form (§22's festering is the cheaper version).
+
+**§3 Guards, *Vor*, master strokes, blind defence.**
+
+- *Against.* This is A1 in full.
+- HEMA guards mean things in continuous space (lines, angles, closing a line by a hand's width) that a square grid
+  and a ten-tick clock can't represent. Reduced to tags with a "breaks" table, they are rock-paper-scissors. The
+  equilibrium of rock-paper-scissors is a mixed strategy, which is randomness wearing a costume. Against an AI it
+  becomes either exploitable pattern-reading or opaque.
+- The current decision space is positional and economic (reach, the clock, stamina, flanking, whom to hit), which is
+  what party-scale CRPGs do well.
+- Blind defence (§3d) makes the reaction prompt's odds a guess, so the player feels cheated by numbers they couldn't
+  read.
+- Multiply the states by six heroes and the battle screen is a cockpit.
+
+*Verdict: largely conceded.* I demote §3 from "first after §1" to **an experiment on the GM table** (`gm.html`), for
+duels and named foes only, judged by a human playtest rather than a sim. I still hold that the core exchange is thin,
+but A1 is right that a party game's depth should come from the party's positions. The cheaper answers already in the
+plan, Feint and Read Intent (step I's Anticipation), carry the "reading" role. Blind defence is dropped.
+
+**§4 The skill curve, one skill per defence, defensive load, the lucky hit.**
+
+- *Against.* A dodge of 0.99 against a level-1 is the reward for investment. Skill points are trained and paid for,
+  as gear is. A level-10 fencer *should* walk through militia, and the designer handles it by not sending militia, or
+  by sending numbers.
+- Overreach and flanking already wear down a lone defender, so defensive load double-counts.
+- A 1% lucky hit, with mortal wounds, over thousands of blows in a campaign, is a guaranteed random hero death from a
+  rat. That is A5 in its purest form.
+
+*Verdict: split.*
+
+- **The lucky hit is dropped.** The argument wins outright.
+- **Defensive load is dropped**, pending step F's swarm measures. The plan's target, a level-8 hero losing near N = 4,
+  is already met by overreach.
+- **The diminishing curve and one skill per defence stand.** Both are already the plan's (step I). On the "reward for
+  investment" point I hold my position: the philosophy says level matters less than gear, preparation and knowledge,
+  and a linear skill gap *is* level.
+
+**§5 Plate's costs.**
+
+- *Against.* Askew et al. measured walking and running, not fighting. They didn't measure heat over a long fight,
+  where armor stops a body shedding heat even standing still, so the regeneration penalty at rest has a case.
+- Above all, they didn't measure the helmet. A visored helm narrows vision and muffles hearing, and *that* is a
+  reason to dodge and react badly in plate, whatever the weight.
+- Plate already beats mail 65% to 13% (step A). Moving its costs to the legs makes it stronger in most fights, and
+  "everyone in plate" becomes the dominant build wherever plate can be bought.
+
+*Verdict: modified.* The helmet argument is good, and it is the better model: put the reaction and dodge penalty on
+the **head piece** (a visored helm −2 to dodge and to cover others; an open helm or a coif nothing), not on the
+weight. The weight's cost stays in movement and heavy actions, and a small at-rest heat penalty remains in fights
+longer than N beats. Measure plate against mail again (`sim/duels.js`). If plate's lead grows, raise the movement
+cost rather than restore the arm ticks.
+
+**§6 Gaps instead of penetration.**
+
+- *Against.* The punch-against-resist roll with a margin already models a found gap: a 10% chance that an undefended
+  longsword thrust gets through is "an armpit, sometimes".
+- An explicit gap aim is another menu entry for the player and the AI to reason about.
+- Making plate impenetrable without a setup makes plate mirrors long grappling slogs: clinch, hold, pin, throw, stand,
+  repeated. Ringen im Harnisch is realistic and tedious in a click-driven UI. Step H's target (the plate mirror ends in
+  12 rounds in 90% of fights) exists because it times out now.
+
+*Verdict: mostly held, with one change.* This is the change I am most confident of historically, and step H already
+wants the same answers to plate. The UI point is right, though: make the gap the **automatic result** of a point with
+enough margin against plate (as contest `shift` is today), plus an aimed option only for the half-sword, not a new
+menu entry on every thrust. Judge it by step H's 12-round target.
+
+**§7 Cheaper grappling.**
+
+- *Against.* Grappling was priced to stop pin-locks. A pinned body is helpless to the dagger. Cheap pins make any
+  high-STR brute a kill machine, and monsters with `grip` (a giant's 5) become worse still.
+
+*Verdict: modified.* No flat halving. Cost by the STR ratio only, so wrestling a weaker body is cheap and a stronger
+one ruinous. Fold it into step H's pin-and-dagger target.
+
+**§8 Giants' tempo, fists, getting under the swing.**
+
+- *Against.* A slower giant is a weaker giant, and the user wants giants to destroy. Large animals are not slow
+  strikers: tip speed grows with limb length. "Under the swing" gives a counter that may trivialise giants for agile
+  builds.
+- On the fist I have no good argument. The winding-only punch is a rule for untrained humans, and applying it to a
+  STR-28 giant is a data slip.
+
+*Verdict: modified.* Keep the ticks as they are. Lengthen only the **lead** (the telegraph), which gives a window to
+react without making the giant hit less often. Keep the cramped club inside reach 2, but give the giant its stomp and
+grab there, as §8 said. The fist fix stands.
+
+**§9 Morale and yielding.**
+
+- *Against.* Fleeing foes are the real slog of CRPGs: chasing a goblin across the map for its loot, or letting it go
+  and meeting it again as a wanderer.
+- A yield that opens a parley mid-fight is a modal interruption.
+- Heroes immune to morale is an asymmetry that weakens the realism argument.
+- Players will farm yields for ransom.
+
+*Verdict: held, with fixes.* This is in step I's own table, so the principle is the plan's.
+
+- A foe that breaks and gets out of sight is **gone**: its XP is earned (§17) and its loot is lost.
+- A yield waits until the fight ends: it is a parley afterwards, not a pause.
+- Ransom is capped by the faction's standing.
+- The asymmetry is honest: the player decides their heroes' nerve.
+
+**§10 The dying clock.**
+
+- *Against.* Bandaging in a fight while foes act is suicide. The survival roll after the fight already captures the
+  outcome with less UI. A countdown forces the player into a rescue that the AI never has to make in return.
+
+*Verdict: held, narrowed.* Only mortal wounds (§1) start a clock. Other down bodies keep today's rule after the fight.
+The AI can bandage its own leader, which is symmetric enough.
+
+**§11 Location by cover and height.**
+
+- *Against.* Visby's leg wounds reflect particular weapons and an ill-armored levy, and Towton's head wounds reflect
+  a rout and the skulls that survived (the review said so itself).
+- Moving shield share to the legs makes shields worse.
+- It complicates the preview.
+
+*Verdict: held, at low priority.* The height half is physics, not archaeology: a wolf can't reach a man's head. The
+shield half can wait for a sim on shields' worth.
+
+**§12 Dropping the sweep and Whirlwind.**
+
+- *Against.* The user ruled the sweep in (R8), and step G keeps it as the answer to numbers.
+- Without it, and with any loss of the lone defender's odds, the swarm wins further.
+
+*Verdict: conceded.* Withdrawn until step G's measures show the sweep isn't needed against numbers. Whirlwind is a
+capstone, not physics: it is fair game for the fantasy it is.
+
+**§13 and §24, vigor.**
+
+- *Against.* Vigor is the only attacker's reason to stay fresh beyond ticks. It rewards finishing fast, which is the
+  treatises' advice.
+
+*Verdict: held, narrowed.* Narrow it to ×0.9-×1.1. The tick cost of fatigue already rewards finishing fast.
+
+**§14 Skill in undefended margins.**
+
+- *Against.* It double-counts skill, and kills on the held and the sleeping are already near-certain.
+
+*Verdict: conceded* for the held and the sleeping. It stays only for the *unaware but standing* case, if anywhere: a
+step I question (DEX as precision is already in its table).
+
+**§17 XP for the obstacle.**
+
+- *Against.* Sneaking past leaves the obstacle in place. Pay for passing it and again for killing it later, and the
+  game pays twice.
+
+*Verdict: held, with once-per-group.* An encounter's XP is paid once, by whichever way first resolves it.
+
+**§18 The quiet phase.**
+
+- *Against.* It makes every camp a stealth puzzle with one best answer (kill them in their sleep). One noise check is
+  a single point of failure. It is a new mode with its own UI.
+- Realism cuts both ways: if sleepers die to a knife, the party's own camp, where wanderers come (`camp.wanderingChance`),
+  becomes a death trap for heroes.
+
+*Verdict: held, and the symmetry is accepted as a feature.* A watch kept through the night (step I gives it to WIL)
+becomes a real decision. The "one best answer" is answered by encounter design: dogs, light, sentries in pairs and
+bells. Limit the quiet phase to the first blow or two before an alarm roll, to bound the UI.
+
+**§19 Body cover and friendly fire.**
+
+- *Against.* Friendly fire is among the most hated mechanics in CRPGs. Most of this game's maps are dungeon
+  corridors, where a front line blocks every shot, so the archer and the caster as styles collapse indoors. That
+  again breaks "every style needs a setting".
+
+*Verdict: modified.* Soft cover only, −1 a body, capped at −2. Friendly fire only on a shot at a foe *adjacent* to a
+friend, shown in the shot's odds before it is taken. Measure ranged builds in the corridor places (`sim/crawl.js
+temple`) before and after. If they fall more than a style's worth, cover goes.
+
+**§20 Paralysis opening armor.**
+
+- *Against.* Magic is meant to be risky, feat-heavy and powerful. A hard counter to the armored knight is exactly the
+  differentiation the philosophy wants. Bind is resisted by CON and lasts one beat.
+
+*Verdict: held.* The argument is right that Bind *should* counter knights, and my change keeps that: gaps open. It
+only stops a three-point spell being a surer kill than the whole wrestling tree. It is needed only if §1's mortal band
+lands.
+
+**§21 Defending against bolts.**
+
+- *Against.* Casters are the setting where armor and defence don't help. Making bolts defendable erodes that.
+
+*Verdict: conceded.* Bolts stay undefendable. Only the soft body cover of §19 applies to them. The missile catalog is
+content, and stands.
+
+**§22 Lasting injuries.**
+
+- *Against.* The user ruled in step E that wounds don't touch attributes, and that was a deliberate choice. Lasting
+  stat loss for scarce heroes, whom it takes hours to grow, drives save-scumming.
+
+*Verdict: conceded.* Lasting injuries are withdrawn. They contradict a recorded ruling for little gain. Festering
+stays as an exploring-layer cost, which worsens a wound and never an attribute.
+
+**§23 Objectives**, **§25 the AI**, **§26 progression.**
+
+- *Against.* Objectives are content cost more than rule cost. The AI and progression points add nothing beyond §3 and
+  §4.
+
+*Verdict: held.* Objectives are cheap to the engine and the main tool of encounter-design balance. The other two stand
+or fall with §3 and §4.
+
+## C. What survives
+
+After the case against, the recommendations rank like this. "Plan" means fold the change into that overhaul step's
+report rather than run it separately.
+
+| Keep (high confidence) | Keep, modified | Experimental | Withdrawn |
+|---|---|---|---|
+| §6 gaps (plan: H) | §1 mortal band; destroyed only for big bodies; not in the same step as §4 | §3 guards and *Vor*: GM table, duels and named foes only | §2 afterblow reaction; thrust lead |
+| §8 giant fists | §5 penalty on the helm, weight on the legs | §11 shield half | §4 lucky hit; defensive load |
+| §9 morale (plan: I) | §7 STR-ratio grappling | | §12 drop the sweep |
+| §17 XP for the obstacle | §8 giant lead, not ticks | | §14 except unaware-but-standing |
+| §20 paralysis holds | §10 clock for mortal wounds only | | §21 dodging bolts |
+| §23 objectives | §13 vigor narrowed | | §22 lasting injuries |
+| §4 curve and one skill (plan: I) | §18 quiet phase, bounded | | §3d blind defence |
+| | §19 soft cover; friendly fire adjacent only | | |
+
+---
+
 ## Order of work, and what to sim
+
+Part III revises this table: where they differ, Part III's verdicts and its "What survives" table win.
 
 Each step is small enough for one branch and one report. Numbers that come out of a step go to `rules.yaml` or
 `config.js` as PROVISIONAL, with the evidence in `sim/FINDINGS.md`, as the working rules ask.
