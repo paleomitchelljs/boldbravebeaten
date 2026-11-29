@@ -295,7 +295,7 @@
     return `${p.wound >= 0.1 ? `wound ~${p.wound}` : p.stamina ? `~${p.stamina} stamina` : 'stopped'}${gap ? ` · gap ${gap[1]}` : / bursts/.test(p.text) ? ' · bursts' : ''}`;
   }
 
-  // ---- The odds (docs/PLAN.md step 7): Combat.foresee in words ------------------------------------------------
+  // ---- The odds (archive/docs/melee/history/PLAN-tuning.md step 7): Combat.foresee in words ------------------------------------------------
   const pct = (x) => `${Math.round(Math.max(0, Math.min(1, x)) * 100)}%`;
   // A number of points: whole from one up, one decimal under it (".4"), nothing under .15.
   const pts = (x) => (x >= 0.95 ? String(Math.round(x)) : x >= 0.15 ? x.toFixed(1).replace(/^0/, '') : null);

@@ -628,7 +628,7 @@
     return G.Effects.has(c, 'tireless');
   }
 
-  // ---- The clock (CONFIG.clock; docs/OVERHAUL.md step F) ---------------------------------------------------------
+  // ---- The clock (CONFIG.clock; archive/docs/melee/OVERHAUL.md step F) ---------------------------------------------------------
   // What an action costs in ticks: its base (data.js) × the weapon's speed and strain × the SPD factor × gear's
   // costMult ÷ the body's tempo; less a Quick feat's ticks and a weapon's ticksLess; plus armor, gear and conditions'
   // ticks, webs and an arm wound; then fatigue's share of the whole. Rounded once, at the end; never under min.
@@ -1093,7 +1093,7 @@
     return { ticks, lead: leadOf(ticks, share), stamina: staminaCost(c, stBase, null, red) + web };
   }
 
-  // ---- Wounds and life (CONFIG.wounds; docs/OVERHAUL.md step E) -------------------------------------------------
+  // ---- Wounds and life (CONFIG.wounds; archive/docs/melee/OVERHAUL.md step E) -------------------------------------------------
   // A wound is { place, sev 1–3, kind, bleed, pts }: pts the points past the armor it stands for. A body holds
   // wounds.boxes × size of severity; filling them, a head wound at its `down` severity, or a severity-3 wound that
   // shock doesn't resist takes it down: out of the fight, keeping its armor. Struck again while down, it dies; left
@@ -1127,7 +1127,7 @@
     if (!D || !(D.sev <= T)) return T;
     return attacker && sizeOf(attacker) > (D.size || 1) ? T : Math.min(T, D.sev - 1);
   }
-  // Dying (wounds.mortal; combat-enhancement.md §10): down with a mortal wound, the clock running.
+  // Dying (wounds.mortal; archive/docs/melee/combat-enhancement.md §10): down with a mortal wound, the clock running.
   function isDying(c) {
     return !!(c && isDown(c) && !tireless(c) && wounds(c).some((w) => w.sev >= mortalSev()));
   }

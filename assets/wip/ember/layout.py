@@ -1,4 +1,4 @@
-# The fire-goblin mine's maps (assets/ideas/ember-mine.md), painted with rectangles and lines so the rows stay
+# The fire-goblin mine's maps (archive/docs/world/exeomo-build-notes.md), painted with rectangles and lines so the rows stay
 # rectangular and the walls two squares thick. `python3 layout.py` prints each map's rows as YAML; `--png DIR` also
 # draws a coloured preview of each. The maps stay data: paste the rows into data/places.yaml and hand-edit there.
 # Letters: # wall, . floor, $ lava, ) stone bridge, / stair steps, ' murder hole, ; rubble, + door; the rest are legend.

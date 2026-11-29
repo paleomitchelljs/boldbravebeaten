@@ -1,13 +1,13 @@
 # Gear trial: one weapon on the froglok
 
 Status: **planned, not started** (2026-11-24). Answers whether weapons can be drawn as their own layer on a figure,
-the first step of `potential_equipment_art.md`. One weapon, one figure, before building anything general.
+the first step of `archive/docs/magic/equipment-art.md`. One weapon, one figure, before building anything general.
 
 ## The question
 
 Can PixelLab's Equipment creator (website only, experimental) give a weapon layer that sits in the figure's hand on
 every frame, closely enough to draw over the bare body in the game? It takes a character's frames and an item
-description and returns the item alone on each frame, with no anchor data. `potential_equipment_art.md` assumed
+description and returns the item alone on each frame, with no anchor data. `archive/docs/magic/equipment-art.md` assumed
 PixelLab could not give aligned layers and planned a magenta rod to find anchors. This tests that assumption.
 
 A second question, free once the layer exists: can the layer serve as the magenta rod? A line fitted to the blade on
@@ -95,7 +95,7 @@ than baking.
 - **Go:** write the hero pipeline from the trial's numbers: which hero bodies, and which weapon classes. A one-handed
   weapon fits a fist; two-handed weapons and swings need body clips posed for them. Say whether layers or anchors
   (step 4) are the cheaper source.
-- **No go:** weapons stay baked per figure, as now. Record why here and in `potential_equipment_art.md`.
+- **No go:** weapons stay baked per figure, as now. Record why here and in `archive/docs/magic/equipment-art.md`.
 
 ## What the trial leaves open
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Party size (docs/OVERHAUL.md step D): how a place goes for parties of 1 to 6, so encounter scaling can be judged.
+ * Party size (archive/docs/melee/OVERHAUL.md step D): how a place goes for parties of 1 to 6, so encounter scaling can be judged.
  * A crawl as sim/crawl.js does it (the place's groups nearest first, on the dungeon map, groups in earshot joining,
  * rest and repair between fights, never retreating) for each size.
  *

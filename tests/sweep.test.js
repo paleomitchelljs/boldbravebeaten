@@ -1,4 +1,4 @@
-// The swing's setting (docs/PLAN.md R8, step 6; CONFIG.sweep): a swung edge or head that drops its target, or passes
+// The swing's setting (archive/docs/melee/history/PLAN-tuning.md R8, step 6; CONFIG.sweep): a swung edge or head that drops its target, or passes
 // it, carries on into one more foe in reach beside the first, at reduced force, and that foe defends as against any blow.
 const test = require('node:test');
 const assert = require('node:assert/strict');

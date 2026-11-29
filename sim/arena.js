@@ -46,7 +46,7 @@ const ARMOR = {
 };
 const ARMOR_FEATS = new Set(['light_armor_training', 'mail_mobility', 'mail_endurance', 'plate_mobility', 'plate_endurance']);
 
-// The fighting strategies (rebuilt 2026-11-14, docs/OVERHAUL.md step D): each is one of sim/lib.js's archetypes, or a
+// The fighting strategies (rebuilt 2026-11-14, archive/docs/melee/OVERHAUL.md step D): each is one of sim/lib.js's archetypes, or a
 // start.yaml hero's plan (attributes, weapons, skills, feats, nouns), so it names only feats and skills that exist (the
 // old lists named retired ones and fought without them). The mind mage (Enchanter) is gone: no hero or archetype
 // plans one.

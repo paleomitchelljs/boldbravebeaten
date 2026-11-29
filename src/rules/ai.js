@@ -1,7 +1,7 @@
 /*
  * The policy for computer-controlled combatants, also used by the simulator. It only uses
  * information the character could see: a blow hidden by Feint is judged by what the attacker
- * might be doing, not what they are doing. The timeline is in plain sight (docs/OVERHAUL.md step F): everyone's
+ * might be doing, not what they are doing. The timeline is in plain sight (archive/docs/melee/OVERHAUL.md step F): everyone's
  * clock, and a foe's committed action and when it lands, but never what a foe means to do next.
  *
  * choose() is called each time the fighter's clock comes up, for one action. Each decision, in order:
@@ -185,7 +185,7 @@
   // half the time with its best defence (aiming makes that easier for it). Returns { loc (null: unaimed), v, ratio
   // (its worth over an unaimed blow's) }, or null when every location is the same (no wound tables, and a full
   // harness or bare skin).
-  // With `enc` (R6, docs/PLAN.md step 4): what the attacker can see of whether the target can still react. Its body
+  // With `enc` (R6, archive/docs/melee/history/PLAN-tuning.md step 4): what the attacker can see of whether the target can still react. Its body
   // (prone, held, collapsed, caught off guard, not seeing the blow: Combat.aimGuarded) and its clock it sees: a target
   // too far ahead to react when the blow lands puts up no defence, so every place lands; one that can react pays the
   // guarded aim.
@@ -1086,7 +1086,7 @@
       }
       return { at: Combat.projectedPos(enc, f), reach, cost: worst * (Combat.canReact(enc, chars, f) ? 0.5 : 0) * wary };
     }).filter((p) => p.reach) : [];
-    // The approach budget (docs/PLAN.md step 5): a move that ends inside the reach of a foe leaves the mover its
+    // The approach budget (archive/docs/melee/history/PLAN-tuning.md step 5): a move that ends inside the reach of a foe leaves the mover its
     // ticks ahead; past overreach, the blow it walks into lands unmet. Short of that, stop at the edge and come in with
     // time to meet it. What the mover sees: the foes' reach and clocks.
     const defT = cheapestDefence(enc, chars, c);
@@ -1307,7 +1307,7 @@
       const canReach = la.move && Math.abs(altPref.d - near.d) <= la.move.maxSquares;
       const hereBetter = bestRate(c, target, alt, near.d) > 0 && altR > Math.max(nowR, 0) * 1.5 + 0.5;
       const thereBetter = canReach && altPref.net > Math.max(nowPref.net, nowR) * 1.5 + 0.5;
-      // Never trade the weapon in hand down for the sidearm without a reason (docs/PLAN.md step 5): the foe is inside
+      // Never trade the weapon in hand down for the sidearm without a reason (archive/docs/melee/history/PLAN-tuning.md step 5): the foe is inside
       // its reach.min (a spear, a bow up close), or nothing it does can hurt the foe (immune to it). A worn or broken
       // weapon is no weapon (C.wieldedWeapon), so re-arming covers that. Going back up to the primary needs none.
       const down = swap.type === 'drawSidearm' && C.wieldedWeapon(c);
@@ -1318,7 +1318,7 @@
       }
     }
 
-    // 5a. Drive a foe onto ground I can see will hurt it: a pit, lava, or a live trap my side knows (docs/OVERHAUL.md
+    // 5a. Drive a foe onto ground I can see will hurt it: a pit, lava, or a live trap my side knows (archive/docs/melee/OVERHAUL.md
     // step C). Worth more than a blow when the shove is likely to go.
     const shoveOn = la.maneuvers.find((m) => m.type === 'shove' && m.affordable);
     if (shoveOn && enc.tiles) {

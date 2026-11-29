@@ -1,5 +1,5 @@
 /*
- * Magic (PROVISIONAL; the spell words of 2026-11-08, docs/PROPOSALS.md §4).
+ * Magic (PROVISIONAL; the spell words of 2026-11-08, archive/docs/melee/history/PROPOSALS.md §4).
  *
  * A spell is a verb and a noun, 1 to 3 words: a verb alone (Bind, Move, See), a verb and a noun, either with one
  * modifier, or Summon + Bind + a noun. Cost = the sum of the words' costs. Verbs and modifiers are studied (Magic:

@@ -1,4 +1,4 @@
-# Places: the town and the dungeons. See docs/DATA.md for the full field list.
+# Places: the town and the dungeons. See docs/guide/DATA.md for the full field list.
 #
 # A town has locations (each with people to talk to and services) and exits to dungeons.
 # A dungeon has a map (one string per row), a legend for the letters on it, the encounters those
@@ -9,7 +9,7 @@
 #   locked {tn, forceTn, key, alt}    picking (lockpicking), forcing (loud), a key item, or alt actions
 #   secret {tn}                       looks like wall until found (perception; searching helps)
 #   trap   {tn, tell, trigger, effect, reset, knownTo, disarm, bypass, how, text, reveal, sprite}: found by degrees,
-#          sprung as a blow through the combat engine, hidden terrain in a fight (docs/DATA.md "A trap")
+#          sprung as a blow through the combat engine, hidden terrain in a fight (docs/guide/DATA.md "A trap")
 #   monster {encounter, asleep}       a group; see encounters below
 #   chest  {loot, tn, trap}           tn = lockpicking to open without breaking it; trap = a trap on its lid (trigger: lid)
 #   pickup {good} / note {text} / npc {npc} / shrine {heal}
@@ -355,7 +355,7 @@ orc_mines:
     - {w: 3, nothing: true}
   secrets: []
 
-# ---- The temple (prototype dungeon 1; plan in assets/ideas/temple-dungeon.md) ----------------------------------------
+# ---- The temple (prototype dungeon 1; plan in archive/docs/world/temple-build-notes.md) ----------------------------------------
 temple_court:
   name: The Temple Court
   kind: dungeon
@@ -880,7 +880,7 @@ temple_wall:
   wandering: []
   secrets: []
 
-# ---- The fire-goblin mine (prototype dungeon 2; plan in assets/ideas/ember-mine.md). Maps laid out by
+# ---- The fire-goblin mine (prototype dungeon 2; plan in archive/docs/world/exeomo-build-notes.md). Maps laid out by
 # assets/wip/ember/layout.py, then hand-edited here; the Cinder Hall instead follows the flame goblins' half of a
 # published adventure's goblin map (assets/wip/ember/hall/ traces it; the PDF is local only). ---------------------
 # TUNED DOWN FOR TESTING (the user, 2026-11-04): every encounter and wanderer here is one foe, not a group. The groups
@@ -971,7 +971,7 @@ ember_hall:
     o: {kind: prop, sprite: gob_timber, solid: false, label: "A timber frame shoring up the rock"}
     # The way in (north-west): a stair down to a ledge round a lava pool, under a murder hole.
     "<": {kind: stairs, to: bz_5_8, at: M, sprite: door, wall: true, label: "Back up the stair and out"}
-    # Traps (docs/DATA.md "A trap"). The goblins know their own and step where it is safe.
+    # Traps (docs/guide/DATA.md "A trap"). The goblins know their own and step where it is safe.
     A: {kind: trap, sprite: blade, on: "/", tn: 9, disarm: 9, trigger: wire, knownTo: [cinder_goblins], label: "A slot in the rock across the stair", tell: "a dark slot runs along the rock at chest height, its lip rubbed bright", how: "A wire across the step pulls a blade on a chain out of the slot.", effect: {blow: {name: "The blade", damage: [0, 10, 4], motion: swing, aim: torso, wound: {kind: S, vital: 0.1, bleed: 1}}}, reset: {minutes: 10, beats: 2}, text: "A blade on a chain swings out of the slot at chest height."}
     B: {kind: trap, sprite: spiketrap, tn: 10, disarm: 8, trigger: plate, knownTo: [cinder_goblins], label: "A square of floor ringed with soot", tell: "one square of the cavern floor is cleaner than the rest, and the goblins' tracks go round it", how: "A plate in the floor drives a bed of iron spikes up through holes in it.", effect: {blow: {name: "Iron spikes", damage: [4, 0, 1], motion: thrust, punch: 1.2, aim: legs, wound: {kind: P, vital: 0.1, bleed: 1}}, block: false}, reset: {minutes: 1, beats: 1}, bypass: [leap, edge, spring, mark], text: "Iron spikes stab up through the floor."}
     F: {kind: trap, sprite: vent, tn: 9, disarm: 11, trigger: plate, knownTo: [cinder_goblins], label: "A crack in the floor, warm to the touch", tell: "a crack in the floor breathes warm air that smells of sulphur", how: "A plate opens a vent onto the fire below: a jet of flame, and the floor round it burning for a while.", effect: {element: {noun: fire, mag: 4, name: "A jet of fire"}, radius: 1, terrain: hot, terrainRadius: 1, beats: 3, block: false}, reset: {minutes: 30}, bypass: [leap, spring, mark], text: "Fire roars up out of the crack."}

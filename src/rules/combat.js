@@ -1,7 +1,7 @@
 /*
  * Combat engine: the clock, actions, reactions, resolution, damage.
  *
- * Terms (docs/OVERHAUL.md step F; CONFIG.clock):
+ * Terms (archive/docs/melee/OVERHAUL.md step F; CONFIG.clock):
  *   Tick      the unit of time. Every fighter has a clock, in ticks; whoever's clock is lowest acts next.
  *   Action    one thing done: its ticks go on the actor's clock. Its lead passes before it takes effect (a quick
  *             thrust has next to none; a power blow, a drawn bow, a gathered spell a real one, in which others act and
@@ -179,7 +179,7 @@
     if (hit.length && !A.resisted) log(enc, `${c.name}'s ${A.name || 'aura'} falls on ${hit.map((o) => chars[o].name).join(', ')}${A.stamina ? ` (−${A.stamina} stamina` : ' ('}${A.cond ? `${A.stamina ? ', ' : ''}${CONFIG.conditions[A.cond].name.toLowerCase()}` : ''}).`, 'hit');
   }
 
-  // ---- The clock (CONFIG.clock; docs/OVERHAUL.md step F) ------------------------------------------------
+  // ---- The clock (CONFIG.clock; archive/docs/melee/OVERHAUL.md step F) ------------------------------------------------
   // Every fighter has a clock, in ticks: the tick at which it next chooses an action. Whoever's clock is lowest acts
   // next (ties: higher SPD, gear's `init`, then a d10 rolled once at the start). An action's ticks go on the actor's
   // clock; its lead (Character.leadOf) passes before it takes effect, and others act in between (enc.pending). A
@@ -1291,7 +1291,7 @@
     const st = target.status;
     const prone = st.prone;
     // A pinned body gives up its gaps and its armor; a paralyzed one (helpless) only its gaps: the point gets through
-    // at any margin but still meets the padding's P mitigation (combat-enhancement.md §20, PROVISIONAL).
+    // at any margin but still meets the padding's P mitigation (archive/docs/melee/combat-enhancement.md §20, PROVISIONAL).
     const pinned = C.isPinned(target);
     const open = pinned || G.Effects.has(target, 'helpless');
     if (!flags.carried && isCramped(attacker, option, flags.distance)) {
@@ -1694,7 +1694,7 @@
     return el !== 'life';
   }
 
-  // ---- The contest (rules.yaml contest; docs/OVERHAUL.md step A) ----------------------------------------------
+  // ---- The contest (rules.yaml contest; archive/docs/melee/OVERHAUL.md step A) ----------------------------------------------
   // One opposed roll decides a blow; its margin (the attacker's total less the defender's) is what the blow does. A
   // blow met by a defence: defenseCheck's roll. A blow nobody defends: the attacker's d10 + strike bonus against a
   // fixed passive number (contest.passive) by what the target can do about it (passiveKey).
@@ -1987,7 +1987,7 @@
     return out;
   }
 
-  // R6 (docs/PLAN.md; rules.yaml locations.aim.guarded): can the one meeting this blow still move to cover a small
+  // R6 (archive/docs/melee/history/PLAN-tuning.md; rules.yaml locations.aim.guarded): can the one meeting this blow still move to cover a small
   // target? Not if prone, down or collapsed, held or pinned, caught off guard (the surprised side before its first
   // action), or not seeing the blow. Too far ahead to react is the other case, and needs no test here: a defender who
   // can't react puts up no defence, so no aim penalty is paid at all.
@@ -3300,7 +3300,7 @@
     }
   }
 
-  // A dying body's clock (wounds.mortal; combat-enhancement.md §10): a beat less, and dead at none, unless its mortal
+  // A dying body's clock (wounds.mortal; archive/docs/melee/combat-enhancement.md §10): a beat less, and dead at none, unless its mortal
   // wound was mended below mortal first (a Bandage's Medicine, a healing spell). A hero (hero mode) never dies of it.
   function dyingBeat(enc, c) {
     if (!C.isDying(c)) { c.status.dying = null; return; }
@@ -3399,7 +3399,7 @@
     }
   }
 
-  // ---- What a blow will likely do (docs/PLAN.md step 7: the battle panel tells you the odds) -------------------
+  // ---- What a blow will likely do (archive/docs/melee/history/PLAN-tuning.md step 7: the battle panel tells you the odds) -------------------
   // The rolls applyHit makes, as a distribution rather than one throw: the contest's margin (given), where it lands
   // (the location roll, a gap found at a high margin) and the cut that carries on. Each landed blow is computeHit at
   // that place and margin; nothing here is a second model of the blow, only its dice laid out. The shock check is

@@ -74,7 +74,7 @@
   }
 
   // A condition that moves STR, DEX or SPD moves maximum stamina (it reads current attributes): current stamina never
-  // stands above it, and is not raised when the maximum rises (docs/REVIEW.md §2.3, settled in step 3).
+  // stands above it, and is not raised when the maximum rises (archive/docs/melee/history/REVIEW.md §2.3, settled in step 3).
   function clamp(c) {
     if (G.Character && G.Character.clampStamina && c && c.base) G.Character.clampStamina(c);
   }

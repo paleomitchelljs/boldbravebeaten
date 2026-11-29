@@ -1,4 +1,4 @@
-// Space (docs/OVERHAUL.md step B): reach and range by rounded Euclidean distance, a move counting every second
+// Space (archive/docs/melee/OVERHAUL.md step B): reach and range by rounded Euclidean distance, a move counting every second
 // diagonal as two squares, reach 1–3 in the data, and flanking with no facing.
 const test = require('node:test');
 const assert = require('node:assert/strict');

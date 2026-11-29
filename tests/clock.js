@@ -1,4 +1,4 @@
-// Helpers for tests on the clock (docs/OVERHAUL.md step F): start a fight, make someone the one to act, let committed
+// Helpers for tests on the clock (archive/docs/melee/OVERHAUL.md step F): start a fight, make someone the one to act, let committed
 // actions land, wait out a beat.
 const B = require('./load');
 const { Combat, CONFIG, Character: C } = B;

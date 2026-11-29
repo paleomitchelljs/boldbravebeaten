@@ -97,7 +97,7 @@ leg dodge, can't-stand, bandage/cauterize/joint lock/sap/overchannel/constrict/r
 (`charsheet.js`, `screens/battle.js`, `views/battle.js`, `views/sheet.js`, `views/roster.js`, `bits.js`, `overlays.js`,
 `screens/town.js`, `screens/explore.js`, `screens/create.js`, `views/lore.js`, `views/rules.js`, `bench.js`); data
 (`rules.yaml`, `monsters.yaml`, `armor.yaml`, `weapons.yaml`, `enchantments.yaml`, `items.yaml`, `feats.yaml`,
-`places.yaml`); `docs/DATA.md`; sims (`metrics.js`, `spiral.js`, `gauntlet.js`, `locations.js`, `run.js`,
+`places.yaml`); `docs/guide/DATA.md`; sims (`metrics.js`, `spiral.js`, `gauntlet.js`, `locations.js`, `run.js`,
 `variants.json`); `tools/tiers.js`; tests.
 
 ### Deleted

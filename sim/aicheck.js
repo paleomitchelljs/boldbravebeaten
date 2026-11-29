@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Is it the AI or the rule? (docs/OVERHAUL.md step D.) A change to a hero that a sim says hurts may hurt because the
+ * Is it the AI or the rule? (archive/docs/melee/OVERHAUL.md step D.) A change to a hero that a sim says hurts may hurt because the
  * rule is bad, or because the AI plays the change badly. This runs the paired duels of sim/feats.js (a start.yaml hero
  * grown to a level, the gear ladder, against the other presets of that level and three monsters for it, the same seeds
  * in every arm) four ways:
@@ -31,7 +31,7 @@
  *   node sim/aicheck.js spd|anticipation|rally [--n 40] [--seed 700] [--jobs 4] [--json file]
  *   node sim/aicheck.js --hero Beren --level 3 --change attr:SPD|skill:anticipation|feat:rally|lab:rally --pin hide|noBareApproach
  *
- * The three named checks are HANDOFF.md's step-9 "AI findings": +1 SPD on Beren at level 3 (−9.9 ± 3.5), +1
+ * The three named checks are the melee HANDOFF's (docs/melee/HANDOFF.md) step-9 "AI findings": +1 SPD on Beren at level 3 (−9.9 ± 3.5), +1
  * Anticipation on Beren at level 3 (−6.8 ± 1.9), Rally held by Cyrus at level 5 (the lab hero, −11.7 ± 4.2).
  */
 'use strict';

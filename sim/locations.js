@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Hit locations (docs/PROPOSALS.md §2): what a landed blow does to each harness, by weapon and motion.
+ * Hit locations (archive/docs/melee/history/PROPOSALS.md §2): what a landed blow does to each harness, by weapon and motion.
  * Every blow lands (no defence); armor is fresh before each one. Prints the mean CON and other attribute
  * damage, stamina, and how often the blow is vital, per harness.
  *

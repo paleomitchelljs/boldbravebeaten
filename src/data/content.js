@@ -315,7 +315,7 @@
       }
     }
 
-    // A trap (docs/DATA.md "A trap"; rules.yaml game.traps): its tell, trigger, effect, reset, knownTo, disarm, bypass.
+    // A trap (docs/guide/DATA.md "A trap"; rules.yaml game.traps): its tell, trigger, effect, reset, knownTo, disarm, bypass.
     const trapOk = (at, t, lid) => {
       const K = (G.CONFIG.game || {}).traps || {};
       const num = (v) => typeof v === 'number' && isFinite(v);

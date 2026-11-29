@@ -1,4 +1,4 @@
-// Stamina as a pool you manage (docs/PLAN.md step 2; rulings R1 to R3; step E's plain numbers): regeneration every
+// Stamina as a pool you manage (archive/docs/melee/history/PLAN-tuning.md step 2; rulings R1 to R3; step E's plain numbers): regeneration every
 // round, spent actions instead of "too exhausted" (with CONFIG.stamina.spent null, refused), and a collapse that ends,
 // sooner with WIL.
 const test = require('node:test');

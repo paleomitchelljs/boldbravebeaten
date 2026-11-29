@@ -1,5 +1,5 @@
 // Mortal and destroyed wounds, the dying clock, the giant's fist and paralysis that opens the gaps but not the
-// padding (combat-enhancement.md §1, §8, §10 and §20, as its Part III modified them; PROVISIONAL).
+// padding (archive/docs/melee/combat-enhancement.md §1, §8, §10 and §20, as its Part III modified them; PROVISIONAL).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const L = require('../sim/lib.js');

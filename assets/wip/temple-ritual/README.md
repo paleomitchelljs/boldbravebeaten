@@ -1,6 +1,6 @@
 # The ritual chamber (2026-10-24)
 
-The plan (`assets/ideas/temple-dungeon.md`): level 3, "about a quarter of the size of the main courtyard", "a large room
+The plan (`archive/docs/world/temple-build-notes.md`): level 3, "about a quarter of the size of the main courtyard", "a large room
 with a pool of water in the center", entered one way by falling from the sewers into the shallow water, left by the
 stair to the palace, with "an orb with the avatar of fear inside". The user's reference
 (`assets/ideas/refs/ritual-chamber-reference.png`): walls of dusky rose stone with pointed green niches, a dark teal

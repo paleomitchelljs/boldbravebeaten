@@ -1,0 +1,42 @@
+# World plan: W1 to the bible
+
+Begun 2026-11-29. W1 only. Source: `notes/bible/` (brief §4 regions, §8 dungeons, §9 cities; `work/decisions.md`).
+Cite the bible; don't copy its plot. Tick with commit. Leftovers to `HANDOFF.md`.
+
+## Phase 1. Overworld layout (`OVERWORLD.md`)
+- [x] 1.1 Site register (§2). 2026-11-29.
+- [ ] 1.2 **Ruling** D1-D9 (§1).
+- [ ] 1.3 Settlement tiers (§3).
+- [ ] 1.4 Roads as `road:` links (§4).
+- [ ] 1.5 Terrain classes per region (§5).
+- [ ] 1.6 Levels from nearest starting city (§6).
+- [ ] 1.7 Entrances table (§7).
+- [ ] 1.8 Followers' homes and conditions (§8).
+- [ ] 1.9 Keep slots (§9).
+- [ ] 1.10 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
+
+## Phase 2. Overworld art (`ART.md`)
+- [ ] 2.1 Finish the list: item, existing set, estimate.
+- [ ] 2.2 **Ruling** budget. Record in `docs/guide/PIXELLAB.md`.
+- [ ] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look.
+- [ ] 2.4 Settlements: city wall set, building kits by culture, village props.
+- [ ] 2.5 Dungeon doors as seen outside.
+- [ ] 2.6 Screenshot each region; log spend in `assets/wip/w1/README.md`.
+
+## Phase 3. Build the overworld
+- [ ] 3.1 `w1-layout.yaml`: sites per §2, §7; retire old ones.
+- [ ] 3.2 `tools/worldgen.js`: multi-home levels, keep slots, new terrain.
+- [ ] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
+- [ ] 3.4 Menu towns for §3; walked cities in order.
+- [ ] 3.5 **Start**: `data/start.yaml` `place`/`go`, home, respawn (D2).
+- [ ] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed).
+- [ ] 3.7 Encounters and wanderers by region and tier.
+- [ ] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).
+- [ ] 3.9 Update `METHOD.md`; regenerate `w1-gaps.md`.
+
+## Phase 4. Dungeon plans (`DUNGEONS.md`)
+- [ ] 4.1 One plan per dungeon from the template, in order.
+- [ ] 4.2 **Ruling** per plan.
+
+## Phase 5. Build dungeons
+- [ ] 5.1 In order, one branch each: maps, data, encounters, art, checks, sims. Tick plan and `DUNGEONS.md` row.

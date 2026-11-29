@@ -78,7 +78,7 @@ figure).
 | A gnome crossbowman (Watchman Tibb) | `ember_gnomes` `W` | the bald old man at 0.8× |
 | The rest of the mine's cast | `ember-mine.md` §3 | see there |
 
-## The orc valley (2026-11-08; assets/ideas/orc-valley.md)
+## The orc valley (2026-11-08; archive/docs/world/orc-valley-build-notes.md)
 
 | What | Where | Now | Kind |
 |---|---|---|---|

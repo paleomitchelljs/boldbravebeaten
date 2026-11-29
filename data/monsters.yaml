@@ -1,11 +1,11 @@
 # Monsters. attrs may exceed the human cap. natural = natural weapons (weapons.yaml). group lists a pack.
 # traits are mechanical hooks: pack, regrow, resist, tireless, tempo, staminaMult, size, aura, and so on.
-# resist is by damage keyword (docs/DATA.md, Damage keywords): {P, S, B, fire, mind, life, ...}; 0 immune, 1.5 weak.
+# resist is by damage keyword (docs/guide/DATA.md, Damage keywords): {P, S, B, fire, mind, life, ...}; 0 immune, 1.5 weak.
 
 # faction: whose standing a kill costs; xp: per creature; glyph: how it shows in the first-person view;
 # loot: a table in items.yaml rolled when it dies (its carried gear is also left on the body).
 # level: the place it is made for; tier: what it is meant to be against heroes of that level (1 very weak … 5 boss,
-# 6 epic; docs/DATA.md, tools/tiers.js); parts: body parts cut from it (items.yaml goods of kind part).
+# 6 epic; docs/guide/DATA.md, tools/tiers.js); parts: body parts cut from it (items.yaml goods of kind part).
 
 wolf:
   name: Wolf
@@ -836,7 +836,7 @@ smugglerBoss:
   feats: {quick_thrust: 1, riposte: 1}
   keepUnarmed: true
 
-# ---- The fire-goblin mine (assets/ideas/ember-mine.md). Art is stand-in until the user makes the figures: the orange
+# ---- The fire-goblin mine (archive/docs/world/exeomo-build-notes.md). Art is stand-in until the user makes the figures: the orange
 # goblin for fire goblins, the green one for miners, the orc warrior for the champions, the golem in fire colours for
 # the elementals, the avatar in fire colours for the efreet, the old man for gnomes, Singe for the drake.
 fireGoblin:
@@ -1157,7 +1157,7 @@ clockworkSpider:
   armorItem: {type: leather, coverage: full}
   traits: {tireless: true, golem: true, resist: {fire: 0.5, mind: 0, life: 0}}
   feats: {}
-# The deep mine (assets/ideas/ember-mine.md §5): the fire giants' basalt citadel round the dragon's lair. First guesses;
+# The deep mine (archive/docs/world/exeomo-build-notes.md §5): the fire giants' basalt citadel round the dragon's lair. First guesses;
 # encounter tuning is deferred. The giants fight bare-fisted unless armed; every one of them shrugs off fire.
 fireGiant:
   name: Fire giant
@@ -1328,7 +1328,7 @@ dragonLord:
   nouns: [fire]
   traits: {tempo: 1.8, size: 4, flying: true, dragon: true, grip: 6, resist: {fire: 0, mind: 0.5}}
   feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, mod_far: 1, toughness: 4}
-# The orc valley (assets/ideas/orc-valley.md): the legion, its officers and its court. First guesses: encounter tuning
+# The orc valley (archive/docs/world/orc-valley-build-notes.md): the legion, its officers and its court. First guesses: encounter tuning
 # is deferred.
 orcLegionnaire:
   name: Orc legionnaire

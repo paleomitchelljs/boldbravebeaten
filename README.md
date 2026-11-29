@@ -48,7 +48,7 @@ On a phone: open the Pages site in Safari, Share → Add to Home Screen. It then
 
 ```
 index.html  bench.html  gm.html
-data/            all content, YAML (docs/DATA.md)
+data/            all content, YAML (docs/guide/DATA.md)
 src/data/        YAML reader/writer; content loader and validator
 src/rules/       combat and magic engine (no DOM)
 src/game/        world, exploring, parley, factions, economy, loot, saves (no DOM)
@@ -56,6 +56,7 @@ src/ui/game/     the game's screens, first-person view, paper doll
 src/ui/bench/    the test bench;   src/ui/views/ and app.js: the GM table and the battle screen
 tools/           validate, bundle, encounters   sim/  rules experiments   archive/  the testbed's old notes and results
 tests/           node --test (rules, content, game, every screen rendered in a fake DOM)
+docs/            guide/ (files, tools, PixelLab, data schema), world/, melee/, magic/: each track a PLAN and a HANDOFF
 ```
 
 ## Tests and checks

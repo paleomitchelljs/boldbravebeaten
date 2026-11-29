@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * What a feat, an attribute point or a skill rank is worth (step 9 of docs/PLAN.md).
+ * What a feat, an attribute point or a skill rank is worth (step 9 of archive/docs/melee/history/PLAN-tuning.md).
  *
  * A preset hero at a level (World.settle along its start.yaml plan, the gear ladder of sim/grow.js) fights the same foes
  * on the same seeds with and without one change, so the two runs share their dice and the difference is not the luck of

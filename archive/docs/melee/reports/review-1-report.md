@@ -1,6 +1,6 @@
 # Combat review, step 1: mortal wounds and the dying clock (2026-11-29)
 
-The first step of `combat-enhancement.md`'s order of work, in the form Part III left it. It is one change that makes
+The first step of `archive/docs/melee/combat-enhancement.md`'s order of work, in the form Part III left it. It is one change that makes
 blows deadlier (A3: one per step). All of it is PROVISIONAL and listed in `CONFIG.provisional`.
 
 ## What changed

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * The death spiral (docs/OVERHAUL.md step E): a preset hero against its twin, who starts the fight with one wound
+ * The death spiral (archive/docs/melee/OVERHAUL.md step E): a preset hero against its twin, who starts the fight with one wound
  * (CONFIG.wounds) at the arms or the legs, of severity k (k = 0..3; not bleeding, as if bound). The wounded twin's win
  * rate by k should be clearly below half and fall with k, for arm and leg wounds alike. k = 0 is a mirror match (about
  * half, a check on the sim). AI on both sides, a 12 x 6 room, as sim/duels.js. Each cell is the wounded twin's wins /

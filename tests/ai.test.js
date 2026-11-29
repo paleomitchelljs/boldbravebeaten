@@ -1,4 +1,4 @@
-// The AI plays the game the player plays (docs/PLAN.md step 5). One test or seeded fight for each fault fixed: the
+// The AI plays the game the player plays (archive/docs/melee/history/PLAN-tuning.md step 5). One test or seeded fight for each fault fixed: the
 // approach budget, trading a weapon down, blows at a body immune to them, stand-offs, the feat actions, overchannel;
 // and that what it reads of the other side is what its character could see. The seeded fights are ones in which the
 // AI before step 5 showed the fault (sim/metrics.js counts it; see sim/FINDINGS.md "The AI plays the game").

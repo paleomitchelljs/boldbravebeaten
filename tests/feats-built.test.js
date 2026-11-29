@@ -1,4 +1,4 @@
-// Feats that were on the sheet but did nothing, now built (feat trees overhaul, phase 2; docs/PROPOSALS.md §3).
+// Feats that were on the sheet but did nothing, now built (feat trees overhaul, phase 2; archive/docs/melee/history/PROPOSALS.md §3).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const B = require('./load');

@@ -1,5 +1,5 @@
 // sim/lib.js's archetypes name only feats and skills that exist, and each builds holding what it asked for
-// (a retired id used to be skipped without a word; docs/PLAN.md step 9).
+// (a retired id used to be skipped without a word; archive/docs/melee/history/PLAN-tuning.md step 9).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const B = require('./load');

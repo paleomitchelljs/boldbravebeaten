@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * The swing's setting (docs/PLAN.md R8, step 6): does a longsword's swing get chosen against two or more unarmored
+ * The swing's setting (archive/docs/melee/history/PLAN-tuning.md R8, step 6): does a longsword's swing get chosen against two or more unarmored
  * foes, and still not against armor? One hero with a longsword (Beren's preset at level 1, with and without his
  * shield) against N level-1 bandits (foes.yaml) whose armor is set to none, padded or mail, everywhere. AI on both
  * sides; the game's open arena; each fight fresh, no bandages.

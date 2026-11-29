@@ -1,4 +1,4 @@
-// Traps as terrain (docs/OVERHAUL.md step C): found by degrees, passed in several ways, sprung as a blow through the
+// Traps as terrain (archive/docs/melee/OVERHAUL.md step C): found by degrees, passed in several ways, sprung as a blow through the
 // combat engine on whoever is on the square by marching order, and carried into a fight as hidden terrain.
 const test = require('node:test');
 const assert = require('node:assert/strict');

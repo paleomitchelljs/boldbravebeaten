@@ -1,4 +1,4 @@
-// Step 8 of docs/PLAN.md (costs now in ticks: step F), standing orders for reactions, the end-of-fight account.
+// Step 8 of archive/docs/melee/history/PLAN-tuning.md (costs now in ticks: step F), standing orders for reactions, the end-of-fight account.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const B = require('./load');

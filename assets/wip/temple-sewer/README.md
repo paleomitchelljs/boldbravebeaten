@@ -1,6 +1,6 @@
 # The sewers (2026-10-24)
 
-The plan (`assets/ideas/temple-dungeon.md`): "dark gray stone, and natural stone, for the most part carved in organic
+The plan (`archive/docs/world/temple-build-notes.md`): "dark gray stone, and natural stone, for the most part carved in organic
 twists", "rank water, slimy water" in "shallow channels", "stone walkways around the edges and many plank bridges
 crossing those waters. The plank bridges should be the only passable way." The user's references
 (`assets/ideas/refs/sewer-reference-slime.jpg`, `sewer-reference-platforms.jpg`): walls of bright green slime, dark

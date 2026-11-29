@@ -9,7 +9,7 @@ enemyGear:
   metal: [[[2, bronze], [3, iron]], [[1, bronze], [4, iron], [1, steel]], [[3, iron], [3, steel]]]
   origin: [[[1, common]], [[18, common], [1, elven], [1, dwarven]], [[8, common], [1, elven], [1, dwarven]]]
 
-# ---- The contest (PROVISIONAL, docs/OVERHAUL.md step A) -------------------------------------------------------
+# ---- The contest (PROVISIONAL, archive/docs/melee/OVERHAUL.md step A) -------------------------------------------------------
 # One opposed roll decides a blow: the attacker's d10 + strike bonus against the defender's d10 + defence bonus
 # (Combat.defenseNumbers). Its margin (the attacker's total less the defender's) is what the blow does with the armor
 # and the body: whether a point gets through (CONFIG.pierce.perMargin), whether the wound is vital (wounds
@@ -21,7 +21,7 @@ contest:
   passive: {ready: 6, unaware: 3, prone: 3, held: 2, down: 0}
   shift: 6
 
-# ---- Hit locations (PROVISIONAL, the user's choice: docs/PROPOSALS.md §2, step 1; four since step A) -------------
+# ---- Hit locations (PROVISIONAL, the user's choice: archive/docs/melee/history/PROPOSALS.md §2, step 1; four since step A) -------------
 # A body is four locations, which are also the four armor slots. An armor piece `covers` some of them (an item without
 # `covers` reads its coverage keyword below). share: the part of the body each is, so the part of the blows an
 # unaimed blow lands there, and the part of a type's weight, penalties and durability a piece covering it carries
@@ -35,13 +35,13 @@ locations:
   names: {head: Head, torso: Torso, arms: Arms, legs: Legs}
   share: {head: 0.08, torso: 0.40, arms: 0.23, legs: 0.29}
   coverage: {full: [head, torso, arms, legs], half: [torso, arms, legs], partial: [torso], halfHead: [head, torso, arms, legs], partialHead: [head, torso]}
-  # halfHead, partialHead: PROVISIONAL (docs/PLAN.md R7, step 4): half and partial with head cover of the same
+  # halfHead, partialHead: PROVISIONAL (archive/docs/melee/history/PLAN-tuning.md R7, step 4): half and partial with head cover of the same
   # type (a coif, a cap, a helm), for the foe templates and humanoid monsters that wear armor.
   next: {head: [torso], torso: [arms, head, legs], arms: [torso, head], legs: [legs, torso]}
   # aim: a blow aimed at a location (decl.location; none = unaimed, rolled) lands there if it lands, and pays
   # `penalty` off its contest (a thrust `thrustLess` less: a point is placed more easily); a shield blocks blows aimed
   # at what it covers more easily (+`block`).
-  # guarded: PROVISIONAL (docs/PLAN.md R6, step 4): what the aim costs against a defender who can still react
+  # guarded: PROVISIONAL (archive/docs/melee/history/PLAN-tuning.md R6, step 4): what the aim costs against a defender who can still react
   # (standing, free, aware: Combat.aimGuarded) and defends; small targets are markedly dearer, so the head is
   # something you set up (a knockdown, a hold, an unseen blow, a foe who has overreached). `penalty` is the cost against
   # one who can't (prone, collapsed, held, caught off guard, not seeing the blow) or doesn't defend.
@@ -54,11 +54,11 @@ locations:
     limb: 7     # step E: a limb takes a severity-3 wound's worth (wounds.severity) before a cut carries on
     from: [head, arms, legs]
 
-# ---- Wounds and life (PROVISIONAL, docs/OVERHAUL.md step E) -------------------------------------------------------
+# ---- Wounds and life (PROVISIONAL, archive/docs/melee/OVERHAUL.md step E) -------------------------------------------------------
 # A blow that gets past the armor leaves a wound: {place, severity 1-3, kind, bleed}. No rolls per point.
 #   boxes     the severity a man-sized body holds; filling them takes it down. A big body holds boxes x size.
 #   severity  points past the armor (piercing, cutting, bone broken) for severity 1 to 5; x size for a big body.
-#             PROVISIONAL (combat-enhancement.md §1, as Part III modified it): 4 is mortal, 5 destroyed. The boxes
+#             PROVISIONAL (archive/docs/melee/combat-enhancement.md §1, as Part III modified it): 4 is mortal, 5 destroyed. The boxes
 #             count a wound as at most 3: a mortal or destroyed wound skips the box arithmetic and is the outcome.
 #   mortal    sev: the severity that is mortal: down at once (no shock check) and dying (§10): the body dies after
 #             beats + floor(CON / conPer) beats unless the wound is mended below it first (a Bandage's Medicine, a
@@ -148,9 +148,9 @@ game:
   # ---- Progression --------------------------------------------------------
   # XP needed to reach level n = xpBase * n * (n - 1) / 2 (so 60, 180, 360, 600…).
   xpBase: 60
-  # PROVISIONAL (ruling R10, docs/PLAN.md, 2026-11-11): 20, up from 10; the cap is a ceiling on the XP curve (11,400 XP
+  # PROVISIONAL (ruling R10, archive/docs/melee/history/PLAN-tuning.md, 2026-11-11): 20, up from 10; the cap is a ceiling on the XP curve (11,400 XP
   # at level 20), not a cap on a build (skills stay 0-10, the cost of the points is the limit). The curve and the XP
-  # question are in docs/FEATS-AUDIT.md §5.
+  # question are in archive/docs/melee/FEATS-AUDIT.md §5.
   maxLevel: 20
   # Training costs no gold (the user, 2026-11-07): skills and feats are trained whenever the party isn't fighting;
   # levels are the only limit.
@@ -186,7 +186,7 @@ game:
   # px a square (the art's own size), between the bounds; a screen too narrow for minCols at that size shrinks the
   # squares instead and shows more rows. chromeW/chromeH: px of the window the map can't have (gutters; top bar and log); maxW: the page's own width (css .game).
   view: {cell: 64, minCols: 11, maxCols: 21, minRows: 8, maxRows: 16, chromeW: 24, chromeH: 140, maxW: 1150}
-  # Standing orders for reactions (docs/PLAN.md step 8, src/game/orders.js): every hero's start. A hero's own c.orders
+  # Standing orders for reactions (archive/docs/melee/history/PLAN-tuning.md step 8, src/game/orders.js): every hero's start. A hero's own c.orders
   # (set on the battle screen or the sheet) override these key by key. PROVISIONAL.
   #   block "on"|"off" (quoted: YAML reads a bare on or off as a boolean) · parry thrusts|all|off · dodge unarmored|always|off · opportunity strike|ask|off
   #   ask matters|every|never: a prompt only for a blow whose chance of dropping the hero, if nothing stops it, is `drop`
@@ -218,7 +218,7 @@ game:
     "*": {name: Third terrace, tile: tier3, color: "#bab286"}
     "&": {name: Top terrace, tile: tier4, color: "#bab286"}
     "|": {name: Dais, tile: dais, color: "#c8b67a"}            # a raised platform you walk on (the palace's throne)
-    # The fire-goblin mine (assets/ideas/ember-mine.md). Lava: nobody walks in, but a shove or a fall puts you there.
+    # The fire-goblin mine (archive/docs/world/exeomo-build-notes.md). Lava: nobody walks in, but a shove or a fall puts you there.
     "$": {name: Lava, walk: false, fight: lava, tile: lava, color: "#c8401a"}
     ")": {name: Stone bridge, under: "$", tile: bridge, color: "#4a4440"}
     "/": {name: Stair, tile: steps, color: "#3a3634"}          # cut steps you walk up or down (a winding stair)
@@ -273,8 +273,8 @@ game:
     "∻": {name: Mossy grass, tile: moss, color: "#4a6a2a"}      # between the jungle floor and the grassland
   passivePenalty: 3          # passive perception is this much worse than a deliberate search
   searchBonus: 3             # ...and a search this much better than a plain check
-  # ---- Traps (PROVISIONAL, docs/OVERHAUL.md step C; src/rules/traps.js, src/game/explore.js) ---------------------
-  # A trap is a legend entry (docs/DATA.md "A trap"): tell, trigger, effect, reset, knownTo, disarm, bypass.
+  # ---- Traps (PROVISIONAL, archive/docs/melee/OVERHAUL.md step C; src/rules/traps.js, src/game/explore.js) ---------------------
+  # A trap is a legend entry (docs/guide/DATA.md "A trap"): tell, trigger, effect, reset, knownTo, disarm, bypass.
   #   notice   squares away, in sight, at which a passing party gets a first look at a trap (a second beside it)
   #   find     the Perception margin (total - the trap's tn) each degree of finding needs: the tell (something is off
   #            here, no square), the square, the square and its working (what it does and every way past). Knowing

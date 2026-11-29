@@ -361,7 +361,7 @@
       capstone: true
       ranks: [master]
       requires: [["sweep:1"], ["cleave:1"]]
-      effect: "A two-handed weapon's swing becomes a Whirlwind: the same AP and half again the stamina, and the blow lands on every foe it reaches (the others at three quarters of its force), each defending for itself (docs/PROPOSALS.md 3.2; CONFIG.whirlwind)"
+      effect: "A two-handed weapon's swing becomes a Whirlwind: the same AP and half again the stamina, and the blow lands on every foe it reaches (the others at three quarters of its force), each defending for itself (archive/docs/melee/history/PROPOSALS.md 3.2; CONFIG.whirlwind)"
       auto: true
     juggernaut:
       name: Juggernaut

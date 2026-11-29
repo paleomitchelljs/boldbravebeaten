@@ -132,7 +132,7 @@ Loot entries: `{w: 3, gold: [5, 20]}`, `{w: 2, good: salve, n: [1, 2]}`, `{w: 1,
 | `blockSpells` | shield enchantment | can block spell bolts (ordinary shields can't) |
 | `mitBonus: {P, S, B}`, `resistBonus` | armor enchantment | + mitigation, + the punch a point needs to burst it |
 
-**A spell word** (`spells.yaml`; docs/PROPOSALS.md §4). A verb is `{kind: verb, cost, feat, name}`, plus `alone` (what
+**A spell word** (`spells.yaml`; archive/docs/melee/history/PROPOSALS.md §4). A verb is `{kind: verb, cost, feat, name}`, plus `alone` (what
 it does with no noun) and `pairs` (a second verb it takes: Summon + Bind). A modifier is `{kind: mod, cost, feat, name,
 shapes}` with what it changes (`mag`, `radius`, `length`, `ap`, `rangeMult`, `beatsMult`, `area`, `hidden`,
 `delayed`). A noun is `{kind: noun, cost, element, name, onHit, does}`; `does` says what each verb makes of it:
@@ -270,7 +270,7 @@ court in daylight; default `game.lightRadius`).
 A fight on the map keeps the map's ground (water, shallows, rubble), and every other group that is awake, within
 `game.joinDistance` of the party or of the group fought, in sight, and inside the slice joins it from where it stood.
 
-**A trap** (a `trap` legend entry, or a chest's `trap`; PROVISIONAL, docs/OVERHAUL.md step C; numbers in `rules.yaml
+**A trap** (a `trap` legend entry, or a chest's `trap`; PROVISIONAL, archive/docs/melee/OVERHAUL.md step C; numbers in `rules.yaml
 game.traps`). It is one object exploring and fighting:
 
 ```yaml

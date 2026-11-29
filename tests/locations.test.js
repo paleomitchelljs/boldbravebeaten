@@ -1,4 +1,4 @@
-// Armor by hit location (the user's choice, docs/PROPOSALS.md §2, step 1): pieces, the location roll, carry-through.
+// Armor by hit location (the user's choice, archive/docs/melee/history/PROPOSALS.md §2, step 1): pieces, the location roll, carry-through.
 const test = require('node:test');
 const assert = require('node:assert');
 const B = require('./load');

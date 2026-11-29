@@ -1,5 +1,5 @@
 /*
- * Standing orders for reactions (docs/PLAN.md step 8). A hero's reactions (a block, parry or dodge when a blow comes, a
+ * Standing orders for reactions (archive/docs/melee/history/PLAN-tuning.md step 8). A hero's reactions (a block, parry or dodge when a blow comes, a
  * free strike at a foe passing, covering an ally) were each a pop-up. Now each hero carries orders (c.orders), set
  * before or during a fight, that answer for them; the player is asked only for a blow that matters.
  *

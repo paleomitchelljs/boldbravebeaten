@@ -1,7 +1,7 @@
 # Step F report: the clock (2026-11-16)
 
 Branch `overhaul/F-clock`, from main at 5e30e958. F1 (rules, AI, sims), F2 (the battle screen's timeline) and F3 (saves,
-the exploring layer's callers, `docs/DATA.md`) are all in.
+the exploring layer's callers, `docs/guide/DATA.md`) are all in.
 
 ## For the user to confirm: the terminology
 
@@ -58,7 +58,7 @@ the clock afresh where everyone stands. `tests/save.test.js` checks a version-8 
 **Data.** `data.js` MOTIONS and ACTIONS carry `ticks` and `lead`; shields `blockTicks`; bows `shootTicks` and
 `draw.ticks`; spells' shapes and modifiers `ticks` (Strong is `gather`); enchantments `ticksLess` and `effects.ticks`;
 monsters' `traits.tempo` (was `apMult`); the silk sash `ticks: -2`; `rules.yaml` arm wounds `ticks`; every `rounds:` is
-`beats:`, terrain `perRound` is `perBeat`. `docs/DATA.md` follows.
+`beats:`, terrain `perRound` is `perBeat`. `docs/guide/DATA.md` follows.
 
 **Deleted config keys:** `apScale`, `apDisplay`, `costScale`, `apStep`, `apBase`, `apDie`, `apSpdDivisor`,
 `apSpdContinuous`, `apCurve`, `moveAP`, `wholeTurnAction`, `defer`, `armorActionAP`, `quickCut`, `moveScale`,

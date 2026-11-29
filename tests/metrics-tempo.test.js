@@ -1,4 +1,4 @@
-// The tempo measures of sim/metrics.js (docs/OVERHAUL.md step D): the observer changes no fight, the clock adapter
+// The tempo measures of sim/metrics.js (archive/docs/melee/OVERHAUL.md step D): the observer changes no fight, the clock adapter
 // books every tick it sees (step F), and the counts are consistent.
 const test = require('node:test');
 const assert = require('node:assert/strict');

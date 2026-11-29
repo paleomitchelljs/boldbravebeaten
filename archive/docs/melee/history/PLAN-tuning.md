@@ -51,7 +51,7 @@ These turn the design goals into numbers a sim can report. They are my proposals
 ## Prompt 1: baseline and a metrics report
 
 ```text
-Read docs/PLAN.md (the scope note, the targets table and this step). You are doing step 1 only. Change no rule.
+Read archive/docs/melee/history/PLAN-tuning.md (the scope note, the targets table and this step). You are doing step 1 only. Change no rule.
 
 Goal: make the plan's targets measurable, and record where the game stands today.
 
@@ -79,7 +79,7 @@ baseline table and anything in it that contradicts the plan's assumptions.
 ## Prompt 2: stamina as a pool you manage
 
 ```text
-Read docs/PLAN.md (rulings R1 to R3, the targets, this step) and the "Baseline for the tuning plan" section of
+Read archive/docs/melee/history/PLAN-tuning.md (rulings R1 to R3, the targets, this step) and the "Baseline for the tuning plan" section of
 sim/FINDINGS.md. You are doing step 2 only.
 
 The design goal: stamina is the moment-to-moment energy pool. It comes back quickly, it is what blocked and
@@ -120,7 +120,7 @@ you had to make that the plan did not cover.
 ## Prompt 3: wounds that weaken (the death spiral)
 
 ```text
-Read docs/PLAN.md (rulings R4 and R5, the targets, this step) and the newest sections of sim/FINDINGS.md,
+Read archive/docs/melee/history/PLAN-tuning.md (rulings R4 and R5, the targets, this step) and the newest sections of sim/FINDINGS.md,
 including "The crawl baseline; the swing nobody uses". You are doing step 3 only.
 
 The design goal: taking unmitigated damage makes you fundamentally weaker; attributes heal slowly. Today a
@@ -140,7 +140,7 @@ Build, PROVISIONAL, behind config keys in data/rules.yaml or config.js, listed i
    Unarmed blows without Heavy Hands still take stamina only (the user's ruling, 2026-11-10).
 3. Make sure every formula reads current attributes, so a wound shows at once: the AP pool and move from SPD,
    damage and strain from STR, parry and gap rolls from DEX, maximum stamina. List any that read the unwounded
-   value and say whether that is intended. docs/REVIEW.md section 2 item 3 (conditions and wounds changing
+   value and say whether that is intended. archive/docs/melee/history/REVIEW.md section 2 item 3 (conditions and wounds changing
    maximum stamina without clamping the current value) is the known loose end: settle it here.
 4. The golems and other tireless bodies: FINDINGS says a cut on a tireless body goes to STR/DEX/SPD by
    location and little reaches CON. With R4 a point would do the same. Decide the simplest rule that keeps
@@ -158,7 +158,7 @@ padded, in the form of the table in "The swing nobody uses".
 ## Prompt 4: the head
 
 ```text
-Read docs/PLAN.md (rulings R6 and R7, this step) and sim/FINDINGS.md's newest sections. Step 4 only.
+Read archive/docs/melee/history/PLAN-tuning.md (rulings R6 and R7, this step) and sim/FINDINGS.md's newest sections. Step 4 only.
 
 The problem: blows land on the head 41 to 58% of the time although it is 8% of the body, because aiming there
 costs a thrust 1 (rules.yaml locations.aim: penalty 2, thrustLess 1), vital wounds there count double, the
@@ -189,7 +189,7 @@ than one.
 ## Prompt 5: the AI plays the game the player plays
 
 ```text
-Read docs/PLAN.md (this step) and HANDOFF.md's "Rules and AI" section. Step 5 only. No rule changes.
+Read archive/docs/melee/history/PLAN-tuning.md (this step) and HANDOFF.md's "Rules and AI" section. Step 5 only. No rule changes.
 
 The sims are only as good as the AI. Known faults (HANDOFF and FINDINGS): it uses none of the newer actions
 (Vanish, Rally, Command, To Your Feet, Demoralize, Name the Weakness, Feign); it never overchannels; it drops a
@@ -216,7 +216,7 @@ Finish as CLAUDE.md says. Report which faults are fixed, which are not and why.
 ## Prompt 6: re-tune fights on the new rules
 
 ```text
-Read docs/PLAN.md (ruling R8, the targets, this step) and everything in sim/FINDINGS.md dated 2026-11-09 or
+Read archive/docs/melee/history/PLAN-tuning.md (ruling R8, the targets, this step) and everything in sim/FINDINGS.md dated 2026-11-09 or
 later. Step 6 only.
 
 Steps 2 to 5 changed stamina, wounds, the head and the AI. Now bring the fights to the plan's targets by tuning
@@ -253,7 +253,7 @@ Finish as CLAUDE.md says. The sims here are long: run them one at a time, never 
 ## Prompt 7: the battle panel tells you the odds
 
 ```text
-Read docs/PLAN.md (this step). Step 7 only: UI, no rule changes.
+Read archive/docs/melee/history/PLAN-tuning.md (this step). Step 7 only: UI, no rule changes.
 
 The player cannot see what the engine knows. A blow can involve a defence roll, a location, a gap roll,
 pass-through, a vital roll, attribute dice, knockback and shield break; the panel shows expected harm on a hit
@@ -286,7 +286,7 @@ Finish as CLAUDE.md says.
 ## Prompt 8: fewer clicks, rounder numbers
 
 ```text
-Read docs/PLAN.md (ruling R9, this step). Step 8 only.
+Read archive/docs/melee/history/PLAN-tuning.md (ruling R9, this step). Step 8 only.
 
 Rounds are fast; a player's turn is not. Costs like 2.3 and 6.9 AP are hard to plan with, and "Always ask" puts
 a pop-up on every blow at the party.
@@ -314,14 +314,14 @@ could not. Finish as CLAUDE.md says.
 ## Prompt 9: feats
 
 ```text
-Read docs/PLAN.md (ruling R10, this step), data/feats.yaml's header, data/skills.yaml and rules.yaml's skills
+Read archive/docs/melee/history/PLAN-tuning.md (ruling R10, this step), data/feats.yaml's header, data/skills.yaml and rules.yaml's skills
 section. Step 9 only. Magic items, loot and parley content are out of scope; magic feats are in scope only where
 they touch a fight.
 
 The design goal: classless, freeform trees; feats give large benefits, numbers come from skills; power comes
 from reacting more, lasting longer and mitigating, never from a bigger pool; no caps but the cost of the points.
 
-1. Audit every combat-facing feat (groups body, combat, magic) into a table in docs/FEATS-AUDIT.md: what it
+1. Audit every combat-facing feat (groups body, combat, magic) into a table in archive/docs/melee/FEATS-AUDIT.md: what it
    does in code, whether it is built (25 are `auto: false`; branch capstones such as Striker, Fencer, Assassin,
    Reaper, Technique and Runner are not built), and whether steps 2 to 8 changed its worth. Flag feats that are
    only a number (they belong in a skill, per the user's ruling of 2026-11-07), feats nobody would take, and
@@ -351,6 +351,6 @@ Finish as CLAUDE.md says. Report the audit's headline numbers, the feats changed
 ## After the nine
 
 - One short current-rules page, generated from or checked against `CONFIG` and `rules.yaml`, to replace the
-  Mechanics Outline and Specifics as the description of play. `docs/REVIEW.md`, `docs/PROPOSALS.md` and
-  `docs/TODO-FIXES.md` move to `archive/docs/`.
+  Mechanics Outline and Specifics as the description of play. `archive/docs/melee/history/REVIEW.md`, `archive/docs/melee/history/PROPOSALS.md` and
+  `archive/docs/melee/history/TODO-FIXES.md` move to `archive/docs/`.
 - Then, and only when the world is settled enough: magic items (slots, charges, rarity) and parley.

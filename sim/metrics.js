@@ -1,5 +1,5 @@
 /*
- * The tuning plan's metrics (docs/PLAN.md, targets table), gathered from a fight without changing it.
+ * The tuning plan's metrics (archive/docs/melee/history/PLAN-tuning.md, targets table), gathered from a fight without changing it.
  *
  *   const M = Metrics.create();            // one per place or pairing
  *   const w = M.watch(enc, chars, heroIds); // when a fight starts (sets enc.onHit, chaining any observer already there)
@@ -21,7 +21,7 @@
  *                   many were on the side that won (they come round after it)
  *   wound           a fighter alive at the end with more wounds than at the start (step E: a survivor carries a wound)
  *   blows landed    each blow that reaches the body or armor (Combat.applyHit), by action and by location
- *   tempo           (docs/OVERHAUL.md step D, step F's "before"): see tempoWatch below
+ *   tempo           (archive/docs/melee/OVERHAUL.md step D, step F's "before"): see tempoWatch below
  *
  * Nothing here changes a fight: the watcher reads state and the log, and calls only functions that read
  * (tests/metrics-tempo.test.js checks that a watched fight ends exactly as an unwatched one).
@@ -154,7 +154,7 @@ function watch(M, enc, chars, heroIds) {
   };
 }
 
-// What the AI did (docs/PLAN.md step 5), read from the declarations as they are made: nothing here changes a fight.
+// What the AI did (archive/docs/melee/history/PLAN-tuning.md step 5), read from the declarations as they are made: nothing here changes a fight.
 //   intoReach       moves that come in from outside a standing foe's melee reach to inside it; "bare": the mover too far
 //                   ahead on the clock to react (CONFIG.clock.overreach) while one of those foes has a blow worth fearing
 //                   there (AI.hitValue 10 or more): it walked in and can't meet it
@@ -269,7 +269,7 @@ function aiWatch(A, enc, chars) {
 }
 
 
-// ---- Tempo (docs/OVERHAUL.md step D, restated in ticks for step F) --------------------------------------------------
+// ---- Tempo (archive/docs/melee/OVERHAUL.md step D, restated in ticks for step F) --------------------------------------------------
 // The measures read time through a clock adapter. On step F's clock, per fighter, in ticks:
 //   own      the ticks of its own actions (an action's ticks, and what a block or parry rebounds onto it)
 //   react    the ticks of its reactions (defences, covers, opportunity strikes, ripostes)

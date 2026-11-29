@@ -174,7 +174,7 @@ P['ember_jail'] = dict(name='The Goblin Jail', level=4, look=LOOK_MASONRY,
   wandering='')
 
 def out():
-    lines = ['', '# ---- The fire-goblin mine (prototype dungeon 2; plan in assets/ideas/ember-mine.md). Maps laid out by',
+    lines = ['', '# ---- The fire-goblin mine (prototype dungeon 2; plan in archive/docs/world/exeomo-build-notes.md). Maps laid out by',
              '# assets/wip/ember/layout.py, then hand-edited here. ----------------------------------------------------------']
     for pid, d in P.items():
         m = layout.MAPS[pid]()

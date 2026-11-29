@@ -1,6 +1,6 @@
 # The fire-goblin mine's art (2026-10-31)
 
-Plan: `assets/ideas/ember-mine.md`. Maps: `layout.py` (seeded into data/places.yaml by `places.py`). Tiles:
+Plan: `archive/docs/world/exeomo-build-notes.md`. Maps: `layout.py` (seeded into data/places.yaml by `places.py`). Tiles:
 `build.py` makes art/worldtiles/ember/ from the sheets here (downloaded with curl from
 `https://api.pixellab.ai/mcp/tilesets/<id>/image?inline=true` and `/metadata`). All PixelLab pro, 64 px, high
 top-down, 25 generations a cliff set and 25 the lava set.

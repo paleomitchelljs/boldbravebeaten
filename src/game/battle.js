@@ -439,7 +439,7 @@
     return out;
   }
 
-  // ---- What a fight cost (docs/PLAN.md step 8) ------------------------------------------------------------------------
+  // ---- What a fight cost (archive/docs/melee/history/PLAN-tuning.md step 8) ------------------------------------------------------------------------
   // The party as it stood when the fight began (snapshot), the wounds it took by location as the blows landed (watch),
   // and the one-panel account at the end (summary): who was hurt and where, stamina and weariness, gear worn.
   const gearOf = (c) => {

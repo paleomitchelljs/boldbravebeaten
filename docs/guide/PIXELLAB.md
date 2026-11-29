@@ -1,0 +1,32 @@
+# PixelLab
+
+## Access
+- MCP `pixellab` (`mcp__pixellab__*`; load via ToolSearch). Help and prices: `search_help(tool=...)` (free).
+  Balance: `get_balance`.
+- Free tools: `pixelart_workbench(argv=['describe','start'])`, `vfx_workbench`.
+- Jobs async: start, `wait_for_jobs`. Pull: `node tools/pixellab-pull.js` or `assets/wip/<set>/fetch.sh`/`pull.sh`
+  (ids in `ids.txt`).
+- Output ours to publish (terms 3.3); not for training other models.
+
+## Rules
+- Never `create_character`. Never generate or animate characters, except the ledger's list, in order
+  (`docs/guide/ANIMATION-LEDGER.md`).
+- Tiles, props, kits, objects, pixel edits: fine, within budget.
+- Spend only within a user-set budget. Stop at its check-in.
+- Log spend: world `assets/wip/w1/README.md`, towns `assets/wip/cities/README.md`, figures the ledger.
+- Re-pull overwrites hand-patched frames in five folders (ledger lists them): copy first.
+- Known-good: tiles 64 px high top-down, `create_tiles_pro` 25-tile sets; kits view 90, walls 2 squares at 48.19°;
+  big props 256-px `create_1_direction_object`.
+
+## Budget
+Allowance 10,000 a cycle. Resets 2026-12-24.
+
+| Date | Budget | Spent | Balance |
+|---|---|---|---|
+| 2026-11-24 | tiles + animations, stop 7730 | 1378 | 8352 |
+| 2026-11-24 | world art ≤ 1000 | 161 | 8191 |
+| 2026-11-24 | towns ≈ 700 (Zhomelonga pilot) | 50 | 7905 |
+| 2026-11-25 | world art pass 2 | 177 | 7728 (past check-in) |
+| 2026-11-29 | — | — | **7663** |
+
+**No open budget.** World phase 2.2 asks for one.

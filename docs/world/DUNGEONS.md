@@ -1,0 +1,43 @@
+# Dungeons (phases 4-5)
+
+Plans in `dungeons/<id>.md` from the template. Bible: `notes/bible/drafts/`. Prototype notes (archived):
+`archive/docs/world/{temple,exeomo,orc-valley}-build-notes.md`.
+
+Order: start ring, then re-themes, then by tier.
+
+| # | Dungeon | Bible | Tiers | Existing | Plan | Built |
+|---|---|---|---|---|---|---|
+| 1 | High Road pass | `dungeons_road_wastes.md`; `cities_southeast.md` Sharjavar | I-II | `orc_castle`, `orc_mines` | [ ] | [ ] |
+| 2 | Karvar cellars | `dungeons_road_wastes.md` Smaller perils | I | `mill_cellars` | [ ] | [ ] |
+| 3 | Lost temple | `dungeons_road_wastes.md` | I-III | `temple_*` (7) | [ ] | [ ] |
+| 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [ ] | [ ] |
+| 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [ ] | [ ] |
+| 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [ ] | [ ] |
+| 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [ ] | [ ] |
+| 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [ ] | [ ] |
+| 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | [ ] | [ ] |
+| 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [ ] | [ ] |
+| 11 | Ritromgago | `dungeons_dead.md` | II-IV | — | [ ] | [ ] |
+| 12 | Ngoumigami | `dungeons_dead.md` | III | — | [ ] | [ ] |
+| 13 | Shegambea | `dungeons_dead.md` | III-IV | — | [ ] | [ ] |
+| 14 | Ice fortress | `dungeons_highlands.md` | III-IV | — | [ ] | [ ] |
+
+## Template
+
+```markdown
+# <Dungeon>
+Status: draft | ruled <date> | building | built <commit>. Bible: <file, section>.
+
+## Areas
+| Area | Tier | Footprint | Place id | Exists | Denizens | Set-piece |
+## Entrances and links
+## Three settings (per area: combat, sneaking, talking; allies and standing)
+## Reused
+## Monsters and NPCs
+| Who | Id | Sprite (have / need: one line) | Target M |
+## Art (never create_character)
+## Quests and flags
+## Sims: tiers.js --enc, crawl.js, pace.js (≈ a day an area)
+## Checklist
+- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+```

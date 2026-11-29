@@ -2,7 +2,7 @@
 
 The user: "I'd like to try the second courtyard with the step pyramid. The game screenshot shows the style and general
 idea of the pyramid in the courtyard" (`assets/ideas/refs/pyramid-court-reference.jpg`: tall tiers carved all over in
-bands of relief, flat tops, a flight of steps running up along a face). The plan (`assets/ideas/temple-dungeon.md`):
+bands of relief, flat tops, a flight of steps running up along a face). The plan (`archive/docs/world/temple-build-notes.md`):
 "four tiers", tier 1 stairs in the north-west corner, tier 2 in the south-east, tier 3 in the north-west, tier 4
 "centrally located on the south face", "a very small altar" and a well on top.
 

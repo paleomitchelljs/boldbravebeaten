@@ -1,4 +1,4 @@
-# The magic grammar (the user, 2026-11-08; docs/PROPOSALS.md §4): a spell is a verb and a noun (1 to 3 words with a
+# The magic grammar (the user, 2026-11-08; archive/docs/melee/history/PROPOSALS.md §4): a spell is a verb and a noun (1 to 3 words with a
 # modifier, or a second verb: Summon + Bind). The verb says what happens, the noun what it happens to; nouns carry the
 # theme. Verbs and modifiers are studied (feat = the feat that teaches them); nouns are found in the world (c.nouns).
 # Cost = the sum of the words' costs.

@@ -1,7 +1,7 @@
 /*
- * Traps (PROVISIONAL, docs/OVERHAUL.md step C): a trap is a thing in the world with a tell, a trigger, an effect and
+ * Traps (PROVISIONAL, archive/docs/melee/OVERHAUL.md step C): a trap is a thing in the world with a tell, a trigger, an effect and
  * ways past, and it is the same object exploring and fighting. Its definition is a places.yaml legend entry (kind
- * trap, or a chest's `trap`; docs/DATA.md has the schema); its numbers are rules.yaml game.traps.
+ * trap, or a chest's `trap`; docs/guide/DATA.md has the schema); its numbers are rules.yaml game.traps.
  *
  * This is the rules side, with no world in it: the blow a sprung trap strikes (through Combat.applyHit, so armor,
  * shield and location count), the getting clear of it by one who knows it is coming, the ground it leaves, who knows

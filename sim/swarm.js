@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Action economy (docs/PLAN.md targets): one hero grown along its start.yaml plan to level 8 (as tools/tiers.js grows
+ * Action economy (archive/docs/melee/history/PLAN-tuning.md targets): one hero grown along its start.yaml plan to level 8 (as tools/tiers.js grows
  * them: sim/grow.js), against N level-1 foes from foes.yaml (one template a fight, all N of it), N = 1..6. The target:
  * the hero loses by about N = 4. AI on both sides; the game's open arena (11 x 7); each fight fresh, no bandages.
  *

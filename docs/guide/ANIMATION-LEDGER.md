@@ -163,7 +163,7 @@ wired in `data/art.yaml` and seen drawing in headless Chrome. Left, all free:
 
 The user, 2026-10-31: "pick up generating the still missing animations from before as well as the animations for
 these new characters." Balance at the start: 2190 generations (refill 2026-11-24). Same methods as above. Order, by
-what the next dungeon (the fire-goblin mine, `assets/ideas/ember-mine.md`) needs first:
+what the next dungeon (the fire-goblin mine, `archive/docs/world/exeomo-build-notes.md`) needs first:
 
 1. [x] Goblin, orange (the fire goblin) and green: walk ×8 (orange has N, S), claw strike ×5, death, idle ×5.
 2. [x] Singe (the red drake): strike ×5 (bite), death. Flight N/S if the hovering wingbeat doesn't serve.
@@ -300,7 +300,7 @@ person, the gnoll's white state; the efreeti's idle (it floats, so its `Float` p
 
 The user: "Please go ahead and animate Nagafen: he's the centre piece of the mine", and, of the fire giants, "If we have
 an obvious need for a simple variant, like an armored fire giant, please go ahead and generate it." 1358 generations
-at the start, 964 at the end (394, tiles and props included). Plan of the places: `assets/ideas/ember-mine.md` §5.
+at the start, 964 at the end (394, tiles and props included). Plan of the places: `archive/docs/world/exeomo-build-notes.md` §5.
 
 | Character | Clip | How | Charged |
 |---|---|---|---|

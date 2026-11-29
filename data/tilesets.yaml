@@ -747,7 +747,7 @@ outside_swamp:
     pyr_stair_r2: [../temple/pyramid-props.png, 275, 0, 67, 124, 0, -24]
     fern_small: [../temple/court-props.png, 256, 0, 64, 56]
 
-# The fire-goblin mine (assets/ideas/ember-mine.md; prompts and build in assets/wip/ember/): black basalt tunnels and
+# The fire-goblin mine (archive/docs/world/exeomo-build-notes.md; prompts and build in assets/wip/ember/): black basalt tunnels and
 # lava; grey goblin masonry (the castle, the barracks, the jail); the gnomes' dark mottled stone. Each wall is a
 # PixelLab cliff set over its own plain floor (the same 25-tile layout as the temple's), its tops toned down.
 ember_basalt:

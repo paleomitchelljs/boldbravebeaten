@@ -1,7 +1,7 @@
-// The battle panel's odds (docs/PLAN.md step 7): Combat.foresee lays out the dice of one blow from what the attacker
+// The battle panel's odds (archive/docs/melee/history/PLAN-tuning.md step 7): Combat.foresee lays out the dice of one blow from what the attacker
 // can see. Each number it gives is checked here against many seeded resolutions of the same blow through the engine
 // (resolveAction: the contest and its margin, the location, a gap found, the vital wound, the wound's severity and
-// the shock check: docs/OVERHAUL.md step E).
+// the shock check: archive/docs/melee/OVERHAUL.md step E).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const B = require('./load');

@@ -1,6 +1,6 @@
 # W1 open world: the first tiles (2026-11-24)
 
-Seventeen PixelLab pro top-down sets (64 px, high top-down, 25 generations each) for the gaps in `TILES_TO_GET.md`'s
+Seventeen PixelLab pro top-down sets (64 px, high top-down, 25 generations each) for the gaps in `archive/docs/TILES_TO_GET.md`'s
 W1 section, in its order. Generated, fetched and wired into the `w1` tileset (see the end).
 
     sh fetch.sh [name...]    # sets in ids.txt -> sheets/<name>.png and .meta.json

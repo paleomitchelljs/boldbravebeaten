@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Two of sim/arena.js's fighting styles against each other over every pair of armors, in the open field and in close
 // quarters, at the arena's level: the row's win rate, averaged over the armor pairs as arena.js's report does. Faster
-// than the whole arena when one matchup is the question (docs/PLAN.md step 5: two-handed against sword & shield).
+// than the whole arena when one matchup is the question (archive/docs/melee/history/PLAN-tuning.md step 5: two-handed against sword & shield).
 //   node sim/styles.js [twoHanded] [shield] [--n 10] [--metrics] [--set key=value ...]
 'use strict';
 const L = require('./lib');

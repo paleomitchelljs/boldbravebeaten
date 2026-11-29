@@ -1,11 +1,11 @@
 # Core overhaul plan (2026-11-14)
 
 The plan that follows the critical assessment of 2026-11-14 (in that session's transcript; its findings are
-restated under each step). `docs/PLAN.md` was tuning inside the existing rules; this plan replaces rules. The user
+restated under each step). `archive/docs/melee/history/PLAN-tuning.md` was tuning inside the existing rules; this plan replaces rules. The user
 approved the direction on 2026-11-14 with one correction, recorded under "Attributes" below.
 
-Each step is written to be handed whole to an implementing session. A session reads `CLAUDE.md`, `HANDOFF.md` and
-this file, does one step, and writes a report to `docs/overhaul/<step>-report.md`.
+Each step is written to be handed whole to an implementing session. A session reads `CLAUDE.md`, `HANDOFF.md` (now a router to `docs/melee/HANDOFF.md`) and
+this file, does one step, and writes a report to `archive/docs/melee/reports/<step>-report.md`.
 
 ## What the overhaul is for
 
@@ -27,7 +27,7 @@ Where the rules as of commit `b2671df4` fall short of them:
 | 3 | Acting first is a penalty; waiting wins | the spear twin with less SPD wins 98%; Beren's +1 SPD is −9.9; "heroes now wait at the edge for the foe to come" |
 | 4 | One motion dominates for structural reasons | thrust: cheaper per AP, longer reach, cheaper aim, goes to CON, triples on a vital |
 | 5 | The answers to armor are feats, so level answers armor, not gear | Half-swording +14 to +18 points and a must-take |
-| 6 | 58 of 144 feats are a number; 13 unbuilt | `docs/FEATS-AUDIT.md` |
+| 6 | 58 of 144 feats are a number; 13 unbuilt | `archive/docs/melee/FEATS-AUDIT.md` |
 | 7 | Traps are one roll and a fixed wound; two exist | `Explore.springTrap` |
 | 8 | Distance is Chebyshev; reach reads too long; position matters only through reach | `Combat.dist`; "orcs hit from very far away" |
 | 9 | Sims measure the AI as much as the rules | "an AI finding, not a rule" for SPD, Anticipation, Rally, Demoralize |
@@ -61,7 +61,7 @@ Where the rules as of commit `b2671df4` fall short of them:
 |---|---|---|---|
 | A | One contest per blow, four locations | – | `combat.js` (computeHit, applyHit, foresee, aim), `ai.js`, `rules.yaml` locations, battle screen |
 | B | Space: distance, reach, flanking | – | `Combat.dist` and its callers, `terrain.js`, `weapons.yaml`, `ai.js` footing |
-| C | Traps as terrain | – | `explore.js`, `terrain.js`, `places.yaml`, `docs/DATA.md` |
+| C | Traps as terrain | – | `explore.js`, `terrain.js`, `places.yaml`, `docs/guide/DATA.md` |
 | D | Sims you can trust: stale sims, tempo and party-size measures | – | `sim/` only |
 | E | Wounds and life: fixed capacity, stamina as exertion, down before dead | A | `combat.js`, `character.js`, `recovery.js`, `monsters.yaml` |
 | F | Tempo: the clock (ticks, lead and recovery, beats; no rounds, turns or AP) | A, D | `character.js`, `combat.js` turn loop and every per-round rule, `ai.js`, battle UI, `CLAUDE.md` terminology |
@@ -153,7 +153,7 @@ on the same map does not know them.
 **Change.** A trap is a thing in the world with a tell, a trigger, an effect and several ways past, and it is the
 same object when exploring and when fighting.
 
-1. **Schema** (`places.yaml` legend, documented in `docs/DATA.md`): `tell` (text seen from a distance by a party
+1. **Schema** (`places.yaml` legend, documented in `docs/guide/DATA.md`): `tell` (text seen from a distance by a party
    that notices; what it gives away), `trigger` (step, wire, plate, lid), `effect` (a blow as a weapon option:
    damage vector, motion, punch, aim or area; or a terrain: pit, fire, gas as a condition), `reset`, `knownTo`
    (factions or groups who walk it safely), `disarm`, `bypass` list.
@@ -286,7 +286,7 @@ Step D's measures say how much waiting wins.
   react after it. Reaction prompts and standing orders as now, their costs in ticks. Look at it with
   `tools/shot.sh` at phone and desktop widths; say plainly what you could not look at.
 - **F3, the rest.** Exploring-layer callers of rounds (rest after a fight, weariness by effort, wanderers' noise
-  for a fight), saves (`Character.normalize` and the save version), `docs/DATA.md`.
+  for a fight), saves (`Character.normalize` and the save version), `docs/guide/DATA.md`.
 
 **Targets.** The first to strike wins 50–60% of even duels (not under 50); a fighter able to reach a foe spends
 under 15% of the fight waiting; the wounded-SPD twin loses, falling with the wound; a heavy blow's share of blows
@@ -344,7 +344,7 @@ settings, and the roles named here are not the last ones they will have.
 | CHA | Bait, Rally and Command, morale of foes (a broken side flees or yields) | parley, prices, followers |
 
 **Skills.** Dodging needs one skill, not two (Evasion; Anticipation keeps reading, surprise and insight). Arcane's
-unlocks are split as `docs/FEATS-AUDIT.md` F11 recommends once casters can be measured. The three craft skills
+unlocks are split as `archive/docs/melee/FEATS-AUDIT.md` F11 recommends once casters can be measured. The three craft skills
 stay as hooks for exploring. **The die:** on step A's margin report, choose between a d10 with skill gaps scaled
 down and 2d10 (a bell, so a +1 matters most in an even fight), and re-derive the defence numbers once.
 
@@ -352,7 +352,7 @@ down and 2d10 (a bell, so a +1 matters most in an even fight), and re-derive the
 
 Cut to the feats that grant an action, a reaction or a broken rule (about 40 for combat). Every number goes to the
 skill that governs the action; techniques that belong to a weapon are the weapon's (step H). Write no capstone
-until its branch is a way of fighting by `docs/FEATS-AUDIT.md` §3.5's test. `skills.retired` carries old saves.
+until its branch is a way of fighting by `archive/docs/melee/FEATS-AUDIT.md` §3.5's test. `skills.retired` carries old saves.
 Measured with a party sim, not duels, for ally and crowd feats.
 
 ## Step K. Housekeeping (after each of A, E, F)

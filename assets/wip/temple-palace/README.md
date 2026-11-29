@@ -1,6 +1,6 @@
 # The palace (2026-10-25)
 
-The plan (`assets/ideas/temple-dungeon.md`): entered "from the first courtyard through an arched and decorated
+The plan (`archive/docs/world/temple-build-notes.md`): entered "from the first courtyard through an arched and decorated
 doorway", past statues into a long chamber; "a great hall with a throne room", "several side chambers", stairs up to a
 second floor ("the living quarters of the denizens of the temple" and the servants' quarters); "in a niche on the
 first floor off the great hall" a stair down, with "a few small rooms branching off from the stairs down", to the

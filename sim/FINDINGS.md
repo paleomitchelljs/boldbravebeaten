@@ -1,6 +1,6 @@
 # Simulation findings
 
-## Combat review step 1: mortal wounds and the dying clock (2026-11-29; `docs/overhaul/review-1-report.md`)
+## Combat review step 1: mortal wounds and the dying clock (2026-11-29; `archive/docs/melee/reports/review-1-report.md`)
 
 Seed 4242, party of 3; before is `c6bae5ac`. Undefended blows (`sim/probe-blows.js`): the hill giant's club downs a
 plate knight 0.45/0.36 (level 1/10) → 1.00 (mortal); a bare rapier thrust is mortal 6% (its vital share); a
@@ -11,7 +11,7 @@ unarmored one 40 → 0% open. Crawls: temple court cleared 18 → 18 of 30, hero
 fight (mostly dying of a mortal wound; the scalewards' two-handed beak 0 → 4% of blows landed, maybe the AI's new mortal
 weight); ember hall 20 → 23 cleared, dead 0.02 → 0.02.
 
-## Overhaul step F: the clock (2026-11-16; `docs/overhaul/F-report.md`)
+## Overhaul step F: the clock (2026-11-16; `archive/docs/melee/reports/F-report.md`)
 
 Seed 4242, party of 3; before is main at 5e30e958 (A to E merged).
 
@@ -28,7 +28,7 @@ Seed 4242, party of 3; before is main at 5e30e958 (A to E merged).
 
 Beat 14 against 20: the court cleared 6 of 10 against 3, and heroes waited in reach 6% against 19%.
 
-## Overhaul step E: wounds and life (2026-11-15; `docs/overhaul/E-report.md`; outputs in the session scratchpad `E-out/`)
+## Overhaul step E: wounds and life (2026-11-15; `archive/docs/melee/reports/E-report.md`; outputs in the session scratchpad `E-out/`)
 
 Party of 3, seed 4242, full n; before is main at 778db7a4 (A, B, C merged).
 
@@ -42,7 +42,7 @@ Party of 3, seed 4242, full n; before is main at 778db7a4 (A, B, C merged).
 Spiral (wounded twin, pooled): arms 24% → 18%, legs 24% → 18%; clear only for Cyrus (arms 48% → 20%). Swarm: a level-8 hero
 now loses near N = 3. Head share 21–28%. No setting tried cleared the valley more than 11 times.
 
-## Overhaul steps A, B, C (2026-11-15; `docs/overhaul/A-report.md`, `B-report.md`, `C-report.md`)
+## Overhaul steps A, B, C (2026-11-15; `archive/docs/melee/reports/A-report.md`, `B-report.md`, `C-report.md`)
 
 Each measured alone against the same base (`bd310877`), seed 4242, party of 3, full n; not yet measured together.
 
@@ -61,7 +61,7 @@ defences were flanked); a wall at the back holds no better. C (traps, crawls): c
 level-1 harm from a trap: Beren in plate only from the fire vent and the deadfall; Cyrus, bare-limbed, 2.4 to 6.2
 attribute points.
 
-## Overhaul step D: tempo baseline, party size, AI or rule (2026-11-15; `docs/overhaul/D-report.md`; no rule changed)
+## Overhaul step D: tempo baseline, party size, AI or rule (2026-11-15; `archive/docs/melee/reports/D-report.md`; no rule changed)
 
 The full tables, commands and standard errors are in the report. Seed 4242; mirrors are `node sim/duels.js --mirror --n 200`.
 
@@ -88,9 +88,9 @@ is **his AI**: it Rallies in 1,170 of 1,200 duels; never Rallying gives the base
 `sim/arena.js`, `sim/run.js` and `sim/gauntlet.js` are rebuilt on `sim/lib.js`; a sim that names a feat that does not exist now
 throws (`Enemies.strict`, set only by the sims).
 
-## Feats measured, Whirlwind, the XP curve (2026-11-12; step 9 of `docs/PLAN.md`; PROVISIONAL: `CONFIG.whirlwind`, `game.maxLevel` 20)
+## Feats measured, Whirlwind, the XP curve (2026-11-12; step 9 of `archive/docs/melee/history/PLAN-tuning.md`; PROVISIONAL: `CONFIG.whirlwind`, `game.maxLevel` 20)
 
-The full audit, with every feat's row, is `docs/FEATS-AUDIT.md`; this is the record of what was run and what it said.
+The full audit, with every feat's row, is `archive/docs/melee/FEATS-AUDIT.md`; this is the record of what was run and what it said.
 
 **The tool.** `sim/feats.js`: a start.yaml hero grown to a level along its plan (`World.settle`, the gear ladder of `sim/grow.js`) fights the other
 presets and three monsters for the level, on the same seeds with and without one change (a feat rank added or taken away, one attribute point,
@@ -101,13 +101,13 @@ level 3 (Beren, Cyrus, Lorc, Jabiku; `--n 16`, 96 fights a variant; `--attrs --s
 about twice what luck gives, so the small ones are leans. The big ones (10 points or more on win rate) are Jabiku's words and Quick Casting II, Half-swording
 for a sword (+14.3 and +18.5), Toughness (+11.5, +13.7, +8.9 for Cyrus, Arvir, Jadier), Find the Gap for Cyrus (+14.6), Quick Dodge (+9.4).
 
-**Attributes** (+1 in turn; the full table is `docs/FEATS-AUDIT.md` §7.1): CON is +3.6 to +11.5 for Beren, Cyrus and Lorc at level 3 and +7.6 for Cyrus at 5; SPD +7.8 to +10.4 for
+**Attributes** (+1 in turn; the full table is `archive/docs/melee/FEATS-AUDIT.md` §7.1): CON is +3.6 to +11.5 for Beren, Cyrus and Lorc at level 3 and +7.6 for Cyrus at 5; SPD +7.8 to +10.4 for
 Cyrus, Lorc and Jabiku (+4 to +9 at 5) but **−9.9 ± 3.5 for Beren at 3** (an AI finding: plate and more SPD means he moves up for a blow he cannot then afford); STR +3 to +4 where the
 hero strikes; DEX 0 to +3; INT, WIL, WIS and CHA 0 for all four (Jabiku's CHA ±3, noise). The first run had Lorc at 0% because `World.create` leaves a hero's arrows in the party's
 pool until a fight deals them (`World.loadSupplies`); `sim/feats.js` now deals them, and Lorc is 29% at level 3 and 14% at 5.
 
 **A skill rank** (level 3): Arcane +7.3 ± 2.6\* (Jabiku), Evasion +4.7\* (Cyrus), Melee +3.6 (Beren) and +1.6 (Cyrus), Armor +1.6, Block 0.0. One Arcane rank is worth about
-twice the fighters' best (docs/FEATS-AUDIT.md §6). Anticipation +1 made Beren worse (−6.8 ± 1.9\*): the AI's reading and baiting change with it.
+twice the fighters' best (archive/docs/melee/FEATS-AUDIT.md §6). Anticipation +1 made Beren worse (−6.8 ± 1.9\*): the AI's reading and baiting change with it.
 
 **Whirlwind** (new, Reaper capstone; `CONFIG.whirlwind {ap: 1, stamina: 1.5, force: 0.75}`): a level-7 greatsword hero with Sweep, Cleave and Melee 10, ringed at two
 squares by four goblin warriors, 40 fights: **9 won without it, 23 with it**, 96 whirlwind blows struck, deaths 5 → 1. One goblin at a time (the same hero against three
@@ -117,9 +117,9 @@ unaffordable for a pool of 4 to 6 AP and the AI never used it. The numbers are g
 **The XP curve** (every group's foes' `xp` summed over the places, each once, level order): the four level-1 places 995 XP, level-2 places 2,861 cumulative, level-3 7,017,
 level-4 12,459, the citadel alone 9,220, all 24,974. At `xpBase 60` that is level 6 after the first four places and level 20 (11,400) at the end of the level-4 places;
 `xpBase` 200 gives 3, 5, 8, 11, 15, 16. **By party size** (`node sim/crawl.js temple_court orc_valley --party N --n 30 --seed 4242`, 4 the most the presets give): court clears
-0, 1, 16, 24 of 30 for 1, 2, 3, 4 heroes; valley 1, 6, 11, 14. Recommendation in `docs/FEATS-AUDIT.md` §5: `xpBase` 200, and `3 ÷ party size` of the XP above a party of three.
+0, 1, 16, 24 of 30 for 1, 2, 3, 4 heroes; valley 1, 6, 11, 14. Recommendation in `archive/docs/melee/FEATS-AUDIT.md` §5: `xpBase` 200, and `3 ÷ party size` of the XP above a party of three.
 
-## Costs in half APs (2026-11-12; step 8 of `docs/PLAN.md`, ruling R9; PROVISIONAL, `CONFIG.apStep`)
+## Costs in half APs (2026-11-12; step 8 of `archive/docs/melee/history/PLAN-tuning.md`, ruling R9; PROVISIONAL, `CONFIG.apStep`)
 
 Every action's AP cost, after the Quick feats, armor's per-action cost, gear, weapon speed and strain, rounds to the nearest
 half AP (halfway goes up): `Character.quantAP`, called last in `gearAP`, which every cost passes through. `apStep: 0.5` in
@@ -166,7 +166,7 @@ vanishes. Not fixed, as asked; the remedies are for a ruling: Quick feats that c
 then takes a share of the cost, as `quickCut` does now), and a per-action armor cost counted in halves (plate 0.5, mail 0.5
 from SPD penalty 2 and up, nothing below).
 
-## Re-tuned on the new rules (2026-11-12; step 6 of `docs/PLAN.md`, ruling R8)
+## Re-tuned on the new rules (2026-11-12; step 6 of `archive/docs/melee/history/PLAN-tuning.md`, ruling R8)
 
 Seed 4242 and the step-1 commands throughout. "Before" is the step-5 commit (a1b4f62) with only the new death
 metrics copied in; it reproduces step 5's numbers fight for fight. Every lever below was tried on a frozen copy of the
@@ -338,7 +338,7 @@ already measures them that way), so tier them by encounter, not alone.
 - *The duels' two rounds*: one on one, a thrust ends it; unchanged by every lever.
 - *The swing's setting for the longsword*: above.
 
-## The AI plays the game (2026-11-12; step 5 of `docs/PLAN.md`; no rule changed)
+## The AI plays the game (2026-11-12; step 5 of `archive/docs/melee/history/PLAN-tuning.md`; no rule changed)
 
 What changed, all in `src/rules/ai.js` (the rules are untouched; `Combat.passesThrough` is exported for the AI to read):
 
@@ -449,7 +449,7 @@ entries 58 → 0, trading down 4 → 0. **Swarm** (level 8 against N level 1): 8
   give it a verb it can cast. Not looked into (arena content, not the AI).
 - The feat actions and overchannel are in the AI but no character carries them, so no sim has measured them.
 
-## The head (2026-11-11; step 4 of `docs/PLAN.md`, rulings R6 and R7; PROVISIONAL)
+## The head (2026-11-11; step 4 of `archive/docs/melee/history/PLAN-tuning.md`, rulings R6 and R7; PROVISIONAL)
 
 What changed:
 
@@ -555,7 +555,7 @@ sim fights one hero at a time against each body in the open, where the heroes' p
 - Arms and legs keep 1 (they are not small targets); the torso stays 0.
 - R7 for monsters only where they wear armor: a body with none has no type to match.
 
-## Wounds that weaken (2026-11-11; step 3 of `docs/PLAN.md`, rulings R4 and R5; PROVISIONAL)
+## Wounds that weaken (2026-11-11; step 3 of `archive/docs/melee/history/PLAN-tuning.md`, rulings R4 and R5; PROVISIONAL)
 
 What changed (each part is its own key; the four together off reproduce the step-2 and aim numbers fight for fight):
 
@@ -719,7 +719,7 @@ blow. **The sword-and-shield standoff is untouched** and could not be touched by
 the same everywhere (FINDINGS "Stamina as a pool", point 6). The spiral's Beren mirror timed out in 75% of even fights
 before and after.
 
-## Stamina as a pool (2026-11-11; step 2 of `docs/PLAN.md`, rulings R1 to R3; PROVISIONAL, `CONFIG.stamina`)
+## Stamina as a pool (2026-11-11; step 2 of `archive/docs/melee/history/PLAN-tuning.md`, rulings R1 to R3; PROVISIONAL, `CONFIG.stamina`)
 
 What changed (each part is a key of `CONFIG.stamina`; null restores the old rule, and with all three null the crawls
 reproduce the baseline fight for fight):
@@ -848,7 +848,7 @@ the point of the design (lethal, and the cost of running dry is real), and the c
 healing, standing over a fallen friend. If the user wants more recoveries, the cleanest number is `collapse.rounds: 0`
 (the rest of the round only).
 
-## Baseline for the tuning plan (2026-11-11; step 1 of `docs/PLAN.md`, no rule changed)
+## Baseline for the tuning plan (2026-11-11; step 1 of `archive/docs/melee/history/PLAN-tuning.md`, no rule changed)
 
 Seed 4242 throughout. `node sim/crawl.js <place> --party 3|4 --n 30 --metrics`, `node sim/duels.js --n 40 --seed 4242
 --metrics`, `node sim/spiral.js --n 40`, `node sim/swarm.js --n 8` (the metrics: `sim/metrics.js`, an observer on the
@@ -1198,7 +1198,7 @@ Row's win rate, averaged over armor pairs, before → after (±4 points or so on
 
 The user (2026-11-02): a fast fighter who won initiative and closed on an equal weapon was struck first as they came
 into reach. Now coming up to the edge of a foe's reach is free; stepping from within it to closer still, leaving it,
-or a second step within it that brings you no closer provokes (docs/PROPOSALS.md §1, E). Level 5, every armor ×
+or a second step within it that brings you no closer provokes (archive/docs/melee/history/PROPOSALS.md §1, E). Level 5, every armor ×
 strategy, 320 fights a cell (about ±4 points on a difference). Row's win rate, after − before:
 
 | row vs | Two-handed | Sword & shield | Grappler | Rapier & dagger | row average |
@@ -1301,7 +1301,7 @@ Stamina spent per fight by the presets, every authored encounter × 4, AI on bot
 The flat rate cost 3.2 points a fight on average. At 0.25 a point, the mean fight costs 2-3, a fight a member sat out
 nothing, a hard one (30-50 spent) 8-12. Spell points already wore by points spent (0.15 each).
 
-## Cover with a shield (2026-10-29; the user's choice against groups snowballing, docs/REVIEW.md Risk 1)
+## Cover with a shield (2026-10-29; the user's choice against groups snowballing, archive/docs/melee/history/REVIEW.md Risk 1)
 
 `CONFIG.defense.cover` (PROVISIONAL): a blow at someone who puts up no defence of their own may be blocked for them
 by an ally within a square with a ready shield, paid from the bearer's AP and stamina, at −1 to the block. The
@@ -1324,7 +1324,7 @@ Next, if cover is to matter: an AI that stands a shield beside the ally most at 
 
 ## The temple court: ground, drops, fights that draw in their neighbours (2026-10-24; `node tools/encounters.js --n 300`)
 
-New engine pieces for the temple (plan: `assets/ideas/temple-dungeon.md`): ground letters (grass, rubble, deep and
+New engine pieces for the temple (plan: `archive/docs/world/temple-build-notes.md`): ground letters (grass, rubble, deep and
 shallow water, bridges, pyramid steps), one-way drops, tilesets per place, and fights that draw in other awake groups
 within `game.joinDistance` (6, PROVISIONAL) of the party or the group fought. Existing encounters are unchanged (same
 numbers as the section below: crew 91/9/4.8/1.19, horde 28/70/11.4/1.74, troll 96/4/4.7/0.24); `tools/encounters.js`
@@ -1403,7 +1403,7 @@ fresh armor; CON and other attribute points per blow; vital %; how often a cut c
 
 ## Opportunity strikes on entering, leaving, or a second step within reach (2026-10-24; `node tools/encounters.js --n 300`)
 
-The user's ruling (docs/PROPOSALS.md §1): a foe strikes at a mover who enters its reach, leaves it, or takes a second
+The user's ruling (archive/docs/melee/history/PROPOSALS.md §1): a foe strikes at a mover who enters its reach, leaves it, or takes a second
 step within it; one step within is free. The first version stalled: AI bandits stood at the edge of a passive party's
 reach for good. The AI's fear of the stop-thrust now halves each round in which nobody struck (`ai.js wariness`).
 Level-1 party, 300 fights each, old rule → new (won / lost / rounds / dead per fight):
@@ -1423,7 +1423,7 @@ Level-1 party, 300 fights each, old rule → new (won / lost / rounds / dead per
 - The horde is the one change beyond noise (about five standard errors): probably the skeletons now pay a blow each
   time they walk into the party's line, where before the approach was free. Not checked against fight logs.
 - Fights run up to a round longer; none reached the 40-round cap, so the stand-off breaker works.
-- The squad and the knight are untouched: outnumbering (docs/REVIEW.md §3, risk 1) is still the problem there.
+- The squad and the knight are untouched: outnumbering (archive/docs/melee/history/REVIEW.md §3, risk 1) is still the problem there.
 
 **Duels** (`node sim/arena.js --n 20`, level 5, every armor × strategy; 320 fights a cell, so about ±3 points). Most
 cells moved within noise. The two-handed style lost its edge over the shorter weapons (row's win rate, old → new):
@@ -1461,7 +1461,7 @@ fights each, before → after (won / lost / rounds / dead per fight):
 All within noise (a win rate's standard error at n = 300 is about 2 points). The preset party carries none of the new
 items and casts none of the new spells, so this shows the shared changes did no harm; it says nothing about the items'
 or spells' own balance. Not yet simmed: the silk sash (×0.8 AP) and a blade of speed in duels; Raise + Spirit in the
-gauntlet; companions over a multi-fight run. The full review is in `docs/REVIEW.md`.
+gauntlet; companions over a multi-fight run. The full review is in `archive/docs/melee/history/REVIEW.md`.
 
 ## The user's armor research: picks, rondels, mail and heavy cuts, cuts through padding, hardened steel (2026-10-20)
 

@@ -110,7 +110,7 @@
     for (const id in s.characters) if (!s.order.includes(id)) s.order.push(id);
     if (s.encounter) {
       s.encounter.ids = s.encounter.ids.filter((id) => s.characters[id]);
-      // Saved with rounds and AP (before the clock, docs/OVERHAUL.md step F): start the clock afresh where they stand.
+      // Saved with rounds and AP (before the clock, archive/docs/melee/OVERHAUL.md step F): start the clock afresh where they stand.
       if (!s.encounter.clock && G.Save) G.Save.toClock(s.encounter);
       // Saved with defenses tied to one strike (before guards): drop them.
       if (s.encounter.decls && s.encounter.decls.some((d) => d.answers != null)) {

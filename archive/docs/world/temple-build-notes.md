@@ -48,7 +48,7 @@ From the user's voice memos of 2026-10-24, quoted where the wording matters. Sta
   the hard counter to points and blades, and Jabiku raises the fallen).
 - **Raptors in the labyrinth** (the user: "I'd like raptors in the labyrinth too but those sprites aren't done so let's
   just plan that"). The two raptor packs already placed (`raptors`, `raptors2`) stay; their PixelLab sprite (Raptor,
-  96 px) has no clips and is to be regenerated (`assets/ideas/character-animation-plan.md`, *Later*). When it is, give
+  96 px) has no clips and is to be regenerated (`docs/guide/ANIMATION-LEDGER.md`, *Later*). When it is, give
   it walk, strike, death and idle like the rest. In the sims raptors are harmless to the armored example party (0.03
   dead a fight), like the skinks; whether that is right is a design call (they suit an unarmored party, or a chase).
 - **Style target.** The PixelLab dragonborn (`art/characters/pixellab/Tevax_Thaukori/Idle/rotations/south.png`, 64 px)
@@ -140,11 +140,11 @@ spill across.
 ## 3. What the engine can't do yet
 
 **Built 2026-10-24**: tilesets per place, ground letters (water, bridges, grass, rubble, steps), one-way drops, fights
-that draw in nearby groups, and courtyard 1 with the wall top as option A below (see HANDOFF and `docs/DATA.md`). Still
+that draw in nearby groups, and courtyard 1 with the wall top as option A below (see HANDOFF and `docs/guide/DATA.md`). Still
 to build from this list: the raised layer (option B, if wanted) and the labyrinth generator. What follows is the
 original list.
 
-Checked against `data/places.yaml`, `docs/DATA.md` and `src/ui/game/mapview.js`. Each is a code change, small unless
+Checked against `data/places.yaml`, `docs/guide/DATA.md` and `src/ui/game/mapview.js`. Each is a code change, small unless
 noted.
 
 - **Terrain.** A map knows wall, floor, door and rock. The temple needs:

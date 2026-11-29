@@ -105,7 +105,7 @@ fire_giants:
   enemies: []
   ranks: [[-20, Trespasser]]
   perks: []
-# The orc valley off the East Tarnvale (assets/ideas/orc-valley.md).
+# The orc valley off the East Tarnvale (archive/docs/world/orc-valley-build-notes.md).
 orc_legion:
   name: The orc legion
   blurb: The last province of an empire that once stretched beyond the eastern mountains. They drill, they build, they raid the vales for labour — not from cruelty but from a conviction that order must be maintained, even as the thing they are maintaining crumbles.

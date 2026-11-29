@@ -1,4 +1,4 @@
-// Wounds and life (docs/OVERHAUL.md step E): named wounds by place and severity, wound boxes by size, shock, pain,
+// Wounds and life (archive/docs/melee/OVERHAUL.md step E): named wounds by place and severity, wound boxes by size, shock, pain,
 // bleeding, winding, down before dead; the AI's expectation matches the dice.
 const test = require('node:test');
 const assert = require('node:assert');

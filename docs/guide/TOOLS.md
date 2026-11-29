@@ -1,0 +1,35 @@
+# Tools
+
+## Checks
+- `node --test`: ~8 min idle (15 wall on the Mac). Not beside sims. Heap: `NODE_OPTIONS=--max-old-space-size=8192`.
+  `tests/ui-node.test.js` may time out in the cloud container.
+- `node tools/validate.js`.
+- After map changes: `node tools/pace.js` (dungeon area ≈ one day), `tools/walls.js`, `tools/diagonals.js`,
+  `tools/joins.js`.
+
+## Look
+- Serve (`python3 -m http.server`): `index.html` game, `gm.html` GM table, `art.html`, `bench.html`.
+- `node tools/bundle.js`: `data/bundle.js` for opening from disk.
+- `tools/shot.sh out.png "<js>"`: headless Chrome. Cloud: `node tools/shot-pw.js out.png "<js>"` (`SIZE=w,h`).
+
+## World
+- `node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json]` -> `data/outdoors.yaml`,
+  `assets/world/w1-gaps.md`. Method: `docs/world/METHOD.md`.
+- `python3 tools/w1cells.py` -> `assets/world/w1-cells.csv` (needs `docs/reference_world/`, local).
+- `node tools/citygen.js`: `assets/world/cities.yaml` -> `data/cities.yaml`, `data/citizens.yaml`.
+- `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`.
+- Art helpers: `tools/cutsheet.py`, `plaingrounds.py`, `grade.py`, `reground.py`, `squarewalls.js`, `labyrinth.js`,
+  `pixellab-pull.js`.
+
+## Sims (results to `sim/FINDINGS.md`; tuning party = 3)
+- `node tools/tiers.js` (M per monster; `--enc place/id`).
+- `node sim/crawl.js <place>` (`--set path=value`, `--campaign`, `--metrics`).
+- `node tools/encounters.js --n 300` (~7 min).
+- `sim/`: duels, styles, swarm, spiral, arena, gauntlet, run, feats (`--attrs`, `--skills`, `--level`), partysize,
+  aicheck, sweep, locations, party-arena, probe-blows, probe-defence.
+- `World.grantXP` raises level, not power.
+
+## Git
+- Repo in Dropbox: two pack files evicted 2026-11; git warns "far too short to be a packfile". Fix: `.git` available
+  offline (or move repo), then `git gc`.
+- Repo public; Pages builds `main`. Check art licences (`art/README.md`, `assets/README.md`).

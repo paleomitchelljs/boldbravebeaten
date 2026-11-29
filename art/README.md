@@ -1,7 +1,7 @@
 # art/: what the game draws
 
 Everything here is loaded by the game as it stands; the Pages build publishes this folder as is. Raw packs, ideas and
-work in progress go in `assets/` (the scratch pad), never here. The art to-do list is in `HANDOFF.md` (Art TODO).
+work in progress go in `assets/` (the scratch pad), never here. The art to-do list is in `docs/world/HANDOFF.md` ("Art and maps") and `docs/world/ART.md`.
 
 | Folder | What | Read by | Source and licence | In git |
 |---|---|---|---|---|

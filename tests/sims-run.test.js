@@ -1,4 +1,4 @@
-// The sims rebuilt in docs/OVERHAUL.md step D: retired ids fail loudly, every arena combatant builds from real feats,
+// The sims rebuilt in archive/docs/melee/OVERHAUL.md step D: retired ids fail loudly, every arena combatant builds from real feats,
 // and each rebuilt or new sim runs to the end at a tiny n.
 const test = require('node:test');
 const assert = require('node:assert/strict');

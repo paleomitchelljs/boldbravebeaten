@@ -1,6 +1,6 @@
 # Step C report: traps as terrain
 
-Branch `overhaul/C-traps`, from `bd310877`. The plan is `docs/OVERHAUL.md` step C.
+Branch `overhaul/C-traps`, from `bd310877`. The plan is `archive/docs/melee/OVERHAUL.md` step C.
 
 ## What changed
 
@@ -33,7 +33,7 @@ armor, save or choice) is gone, with its `damage` key and its code. A trap is no
 
 ## The schema
 
-Documented in `docs/DATA.md` ("A trap"), checked by `Content.validate` (`trapOk`). In short:
+Documented in `docs/guide/DATA.md` ("A trap"), checked by `Content.validate` (`trapOk`). In short:
 
 | Key | |
 |---|---|

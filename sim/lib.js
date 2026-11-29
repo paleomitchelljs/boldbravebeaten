@@ -8,7 +8,7 @@ const { Character: C, Combat, Items, Enemies, AI, CONFIG } = B;
 // A feat list that names a retired feat fails loudly in a sim (Enemies.chooseFeats skips it in the game).
 Enemies.strict = true;
 
-// Every feat and skill id a sim names must exist: throws with the ids that don't (docs/OVERHAUL.md step D).
+// Every feat and skill id a sim names must exist: throws with the ids that don't (archive/docs/melee/OVERHAUL.md step D).
 function checkIds(where, feats, skills) {
   const SK = B.Content.world.skills.skills;
   const badF = [...new Set([].concat(feats || []))].filter((id) => !B.DATA.FEATS[id]);
@@ -19,7 +19,7 @@ function checkIds(where, feats, skills) {
 // ---- Builds ---------------------------------------------------------------
 // Every archetype spends the same 35 attribute points, so level and gear are the only things that differ between
 // equals. Skills and feats are a plan to grow by, as start.yaml's heroes have (World.growAlongPlan, step 9 of
-// docs/PLAN.md): skills raised to each stage's ranks in order, then feats taken in order (the k-th mention of a feat is
+// archive/docs/melee/history/PLAN-tuning.md): skills raised to each stage's ranks in order, then feats taken in order (the k-th mention of a feat is
 // rank k), while the level's points last. Feat and skill ids are checked by tests/lib-sim.test.js, so a retired one
 // fails loudly instead of being skipped (it was, until 2026-11-12).
 const ARCHETYPES = {

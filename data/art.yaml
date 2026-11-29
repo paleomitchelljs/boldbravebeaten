@@ -580,7 +580,7 @@ bear:
   idle: {anim: Idle, frames: 5, pingpong: true, dirs: [south, south-east, east, north-east, north]}
   attack: {anim: Attack, frames: 9}
 # The user's four new characters (2026-10-31): standing views until their clips are made
-# (assets/ideas/character-animation-plan.md, cycle 2).
+# (docs/guide/ANIMATION-LEDGER.md, cycle 2).
 hooded-knight:
   type: pixellab
   dir: art/characters/pixellab/Hooded_Knight/Idle
@@ -1038,7 +1038,7 @@ fire-giant-king:
   attack: {anim: Strike, frames: 7}
   death: {anim: Death, frames: 7, dirs: [south]}
 
-# The kobolds (the user's figures, 2026-11-08; ledger in assets/ideas/character-animation-plan.md, cycle 5).
+# The kobolds (the user's figures, 2026-11-08; ledger in docs/guide/ANIMATION-LEDGER.md, cycle 5).
 kobold-claws:
   type: pixellab
   dir: art/characters/pixellab/Kobold/skin_patterned_with
@@ -1179,7 +1179,7 @@ kobold-king:
   idle: {anim: Idle, frames: 4, pingpong: true}
   attack: {anim: Strike, frames: 7}
   death: {anim: Death, frames: 7, dirs: [south]}
-# The W1 sites' figures (cycle of 2026-11-24, assets/ideas/character-animation-plan.md).
+# The W1 sites' figures (cycle of 2026-11-24, docs/guide/ANIMATION-LEDGER.md).
 sarnak-figure:
   type: pixellab
   dir: art/characters/pixellab/Sarnak/Idle

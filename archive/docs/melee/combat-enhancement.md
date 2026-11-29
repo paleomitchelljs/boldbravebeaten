@@ -887,7 +887,7 @@ flanking, overreach, armor, and the clock. Importing the duel's layer adds the r
 
 **A2. The review was written blind, and the plan already covers much of it.** The user asked for an assessment "free
 of the context of what has been done". That is a good way to find problems, and a bad way to propose fixes.
-`docs/OVERHAUL.md` already plans several of the same things, some in a different direction:
+`archive/docs/melee/OVERHAUL.md` already plans several of the same things, some in a different direction:
 
 | This review | Already planned |
 |---|---|
