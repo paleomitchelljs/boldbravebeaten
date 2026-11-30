@@ -41,7 +41,12 @@ towns:
     art: art/towns/zhomelonga      # where tools/buildings.py draws them
     light: 30
     people: saurian
-    exit: {at: [21, 49], to: bz_1_7, arrive: C, label: "The road out of the great gate"}
+    exit: {at: [21, 49], to: bz_1_7, arrive: C, label: "The road out of the great gate"}   # a stamp: the gate onto the land; no stairs
+    # A stamp is laid into the overworld (assets/world/towns/<town>.yaml, by tools/worldgen.js), not walked as its own
+    # map. `.` becomes the land's ground (`+` road on the streets); `map` turns the town's ground letters into w1's:
+    # the pyramid's tiers (not in w1) bands of soil and sand, its risers hillside (walkable; no stair props).
+    stamp:
+      map: {"-": "∴", ":": "░", "*": "∴", "&": "░", "^": "{"}
     paint:
       - {rect: [0, 44, 59, 49], ground: ","}        # outside the walls
       - {rect: [8, 3, 33, 21], ground: ","}         # the precinct's lawn round the pyramid

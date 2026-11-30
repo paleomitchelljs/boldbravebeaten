@@ -100,7 +100,7 @@ const slotOf = (gx, gy) => [Math.floor(gy / N), Math.floor(gx / N)];
 const slotKey = (r, c) => r + ',' + c;
 const land = {};
 for (const k of continent) { const c = cells.get(k); const [gx, gy] = toG(c.lon, c.lat); const [r, cc] = slotOf(gx, gy); if (r < 0 || cc < 0 || r >= rows || cc >= cols) continue; const s = (land[slotKey(r, cc)] = land[slotKey(r, cc)] || { n: 0, b: {} }); s.n++; s.b[c.biome] = (s.b[c.biome] || 0) + 1; }
-const sites = (L.sites || []).map((s) => Object.assign({}, s, { g: toG(s.at[0], s.at[1]) }, s.town ? makeTown(s) : {}));
+const sites = (L.sites || []).map((s) => Object.assign({}, s, { g: toG(s.at[0], s.at[1]) }, s.town ? (s.town.plan ? makePlan(s) : makeTown(s)) : {}));
 for (const s of sites) s.slot = slotOf(s.g[0], s.g[1]);
 const included = new Set(Object.keys(land).filter((k) => land[k].n >= (L.minLand || 1)));
 for (const s of sites) included.add(slotKey(...s.slot));
@@ -697,6 +697,17 @@ function makeTown(s) {
   return { stamp: out.map((r) => r.join('')), legend: Object.assign({}, K.legend, s.legend || {}), parity: wt ? 1 : s.parity };
 }
 
+// A town's plan (tools/citygen.js, assets/world/towns/<town>.yaml): `town: {plan: <town id>}` lays its streets and
+// buildings as the stamp, centred on the site, its legend merged into the places it lands in; the town stays a record
+// in places.yaml with no map, and `townStubs` gives it an `at` (its main gate's square) in the outdoors file.
+const townStubs = {};
+function makePlan(s) {
+  const f = path.join(repo, 'assets/world/towns', s.town.plan + '.yaml');
+  const P = G.Yaml.parse(fs.readFileSync(f, 'utf8'));
+  s.planGate = P.gate; s.planTown = P.town;
+  return { stamp: P.rows, legend: Object.assign({}, P.legend, s.legend || {}), parity: undefined };
+}
+
 // ---- Mazes: a site's labyrinth of two-square passages between two-square walls (so cliff tiles fit) ----------------------
 // m: {cols, rows, seed, loops, wall, floor, ring, doors: [{side, at}], rooms: [{cell, span, marks}], ends: [letter...],
 // litter: {letter: share}}. Returns stamp rows with a ring (`ring`, else the land as it is) round the outside, '+' (road)
@@ -860,6 +871,7 @@ function stampSite(s) {
     const par = s.maze ? 1 : s.parity;
     if (par != null) { if ((x0 - par) % 2) x0 -= 1; if ((y0 - par) % 2) y0 -= 1; }
     s.origin = [x0, y0];
+    if (s.planGate) { const gx = x0 + s.planGate[0], gy = y0 + s.planGate[1], gz = zoneAt(gx, gy); townStubs[s.planTown] = { place: gz.id, x: gx - gz.c * N, y: gy - gz.r * N }; }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const j = I(x0 + x, y0 + y);
       if (st[y][x] !== ' ' && !zoneAt(x0 + x, y0 + y)) throw new Error(`site ${s.id}: stamp off the map at ${x0 + x},${y0 + y}`);
@@ -1603,6 +1615,7 @@ for (const z of order) {
   if (z.wandering) { out.push('  wandering:'); for (const w of z.wandering) out.push(`    - ${flow(w)}`); }
   out.push('');
 }
+for (const [id, at] of Object.entries(townStubs)) out.push(`${id}: {at: ${flow(at)}}`, '');   // a town laid into the land: where its gate is
 fs.writeFileSync(outPath, out.join('\n'));
 
 // ---- The gap report ---------------------------------------------------------------------------------------------------------
