@@ -1095,7 +1095,7 @@ efreetLord:
   parts: {fire_essence: 3}
   tier: 5
   glyph: "🔥"
-  sprite: {art: efreet, kind: orc_shaman, scale: 1.6, tint: "#e04010"}
+  sprite: {art: efreeti, kind: orc_shaman, scale: 1.6, tint: "#e04010"}
   level: 6
   attrs: {STR: 15, CON: 10, DEX: 8, SPD: 8, INT: 9, WIL: 12, WIS: 8, CHA: 9}
   skills: {melee: 6, arcane: 6, intimidation: 4}

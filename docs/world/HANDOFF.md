@@ -45,8 +45,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   none wired. Step 2 + 4 animations (ledger "Cycle of 2026-11-30"): gaps filled; the user's figures and the White
   (`the-white`) animated and in `art.yaml`, not yet given to monsters (phase 5). No idle anims for them.
   Step 3, sprites for the user to make: vampire; Kawe; human statue (Moelra's Clearer). Stand-ins (a monster drawn
-  with another figure's art) to check: efreet lord (Avatar of Fear in fire colours; `efreeti` exists), legionnaire,
-  slaver, warlord, prophet.
+  with another figure's art) to check: legionnaire, slaver, warlord, prophet. Efreet lord now the efreeti drawn larger
+  (the user, 2026-11-30); Avatar of Fear kept unique. Efreet count: game has the lord (pit) and the efreeti in the
+  lava lake's wandering list (repeatable); bible draft (`dungeons_highlands.md` Area 3) adds bound efreeti (Thewe's
+  lamps, the ferry, two at the Deep Door): ask before phase 5 builds the mine.
 
 - [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
   Insoma, Chirtavi). Ruled (the user, 2026-11-30): site moves fine to prevent overlap. Kit wall faces show a
@@ -127,7 +129,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Wanted: stone deck over lava, bluer oasis, doors for other tilesets, distinct shallow/deep swamp.
 - [ ] Not built: web chasm, vestibule statue traps, kobold queen and pups, mine furniture, slaves and slave-cabin quest,
   desert people, inns, Tarnhold.
-- [ ] Figures: stand-ins (efreet lord, avatar of fear, legionnaire, slaver, warlord, prophet). Unwired figures: wire,
+- [ ] Figures: stand-ins ( legionnaire, slaver, warlord, prophet). Unwired figures: wire,
   refit monster. Floating figures don't bob. Waiting: Tevax unarmed, Nagafen skeleton; widow wanted?; Lizardfolk_Alt2
   missing. Ledger: `docs/guide/ANIMATION-LEDGER.md`.
 - [ ] No art: vampire. (2026-11-30: raptor, red drake (Singe), fae drake have art and are wired; "redo Beren, Yuan-Ti,
