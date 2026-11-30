@@ -16,8 +16,14 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Nambawia: laid at 3.1; Namba's door just east of the town.
 - [x] City walls (2026-11-29): each city its own wall, at least one per state. List and cost: `ART.md` 17. Needs a
   PixelLab budget.
-- [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
-  melee); barge as a road kind (3.2).
+- [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible (laid at the river's inland end,
+  -101.75, -9.75); ice `slip` terrain (ask melee).
+- [x] Barge (2026-11-30): ferry landing at each end (`ferries:`; sprite `fr_jetty` a stand-in).
+- [ ] 3.2 calls (2026-11-30): cenote/sinkhole pits block-aligned (cenote tile `like: forest`), 6-8 across v §5's 3-6
+  and 2-5; cenotes on J ground and woods (ground alone fit 1). Rim `⊚` walkable but drawn as a wall. Sinkhole centre
+  is water until its pit trap is wired. Dunes only within 6 of the coast: the western desert's inland sand has none.
+- [ ] Levels v §6: bz_4_9 4 (§6 3), bz_7_1 3 (§6 2): worldgen counts walked places, §6 slots. `levelAt` set on
+  wander events; nothing reads it yet (3.7).
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
 
@@ -59,7 +65,6 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Falls only on southward rivers; rivers through canyon walls; temperature unused.
 - [ ] Art: sea hue, dune variety, canopy 2x2 steps, straight south coast (row 8). `w1-gaps.md`.
 - [ ] Generated places: no encounters; levels untested (PLAN 3.7).
-- [ ] Keep slots (`OVERWORLD.md` §9).
 
 ## Walked towns
 - [ ] User to see Zhomelonga. Flat-mat roofs, no ships, small palace, ridge seam.

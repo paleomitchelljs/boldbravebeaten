@@ -26,9 +26,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 ## Phase 2. Overworld art (`ART.md`)
 - [x] 2.1 Finish the list: item, existing set, estimate. 2026-11-29 (745; A 260).
 - [x] 2.2 **Ruling** budget. Record in `docs/guide/PIXELLAB.md`. 2026-11-29: all, ≤ 745.
-- [ ] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look. A sets done 2026-11-29 (thorn, snow,
+- [x] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look. A sets done 2026-11-29 (thorn, snow,
   glacier, frost tree; wired as terrains, not laid until 3.2; joins: none missing in w1, recheck after 3.1). B, C:
-  glass, ice, dunes wired; cenote retried and wired (`⊚`, 2026-11-29); salt a free recolour when laid. Tick when laid (3.2).
+  glass, ice, dunes wired; cenote retried and wired (`⊚`, 2026-11-29); salt a free recolour when laid. Laid 2026-11-30 (3.2); sea and salt recolours wired.
 - [x] 2.4 Settlements: city wall set, building kits by culture, village props. 2026-11-29: wall wired as `fort`;
   kits Barjiy 3, froglok 2, sarnak 1; props and gates per culture (`hu_ fr_ lz_ sa_`); nine cities (`city_*`). Not laid.
 - [x] 2.5 Dungeon doors as seen outside. 2026-11-29: 12 made; 5 picturing whole places removed (ruled). 7 left. Not laid.
@@ -40,7 +40,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   `wall:` terrain per site (ART.md 17), `fort` the default. 2026-11-29: 58 sites, 38 roads; worldgen `town:` (kit
   props on streets, interim); sites at the bible's coordinates, the land fitted to them (`fitLand`); grid 64, rivers
   ≥ 3; joins 0.
-- [ ] 3.2 `tools/worldgen.js`: multi-home levels, keep slots, new terrain.
+- [x] 3.2 `tools/worldgen.js`: multi-home levels, keep slots, new terrain. 2026-11-30: `homes:`, door pockets
+  (`Explore.levelAt`, not yet read by encounters); `keep:`/`overlays:`; `bands:` (thorn, snow, glacier, dunes, salt,
+  cenotes, sinkholes; Frost Line 1.25 km); sea `≊`; barge = ferry landings (ruled). Joins 0. Preview v12.
 - [x] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
   2026-11-29 with 3.1: Shiwgoiwo's stamp and `stonebridge` place at Karvar; temple at bz_6_5; labyrinth a door
   (phase 5); the old gorge and its minotaurs gone.

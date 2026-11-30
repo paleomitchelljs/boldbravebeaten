@@ -216,7 +216,7 @@ routes carry their own road (`highpass` keys). Old links (`stonebridge`, `labyri
 - Trails only (no `road:`): Goblin Wastes, Southern Range (Nombangom, Teten, Molagago, Numbazimu), dungeons not
   listed. A trail = a `gorge`/way cut, 3.2.
 - Ends: Third Stone and Sharjavar inside the pass; Ritromgago, Shegambea, Omomi are road ends at their doors.
-- Not ruled: barge as a road kind (3.2: river squares at road cost, or a ferry prop at each end).
+- Barge (ruled 2026-11-30): a ferry landing (`stairs`) at each end by the nearest water; layout `ferries:`.
 - Checks against §3: every menu town has ≥ 2 links, a door, or ≥ 25k. Villages on a through road: Beshwes, Benijim,
   Mozhimonyo, Esana, Udhavab. Spurs: Dummar, Tsitnii, Biyiniy, Yumbazhane.
 

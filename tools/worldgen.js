@@ -120,6 +120,8 @@ const CLS = new Array(GW * GH).fill('ocean');
 const REG = new Array(GW * GH).fill('G');
 const RIM = new Uint8Array(GW * GH);          // a caldera's rim (its rock is the rim's, not the mountains')
 const FIX = new Uint8Array(GW * GH);          // stamped: later passes leave it
+const ELEV = new Float32Array(GW * GH);       // height (km) with the upland's noise, as the classes were decided by
+const FROST = new Uint8Array(GW * GH);        // above the Frost Line (a `bands` frost rule laid it)
 const CH = new Array(GW * GH).fill(null);     // letters, once decided
 const I = (x, y) => y * GW + x;
 const WARP = 0.35, WF = 0.8;                  // degrees of warp, and its wavelength in degrees
@@ -140,7 +142,7 @@ for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
   let reg = z.over.region || (dn > 0.5 ? 'D' : jn > 0.5 ? 'J' : 'G');
   // Above the upland's height the land is highland (H): its own grass, pines and lakes with stony shores.
   if (!z.over.region && reg !== 'D' && RG.H && el > (UP.elev ?? 0.75)) reg = 'H';
-  REG[I(gx, gy)] = reg;
+  REG[I(gx, gy)] = reg; ELEV[I(gx, gy)] = el;
   // Lakes by the cells' lake share interpolated, with a fine noise: a lake of one cell is a rounded pond, not a block.
   if (field(wl, wt, 'lake') + (fbm(lon * 6, lat * 6, 61) - 0.5) * 0.4 > 0.42) { CLS[I(gx, gy)] = 'lake'; continue; }
   const rel = field(lon, lat, 'relief') + (fbm(lon * 3, lat * 3, 5) - 0.5) * 0.45;
@@ -963,6 +965,99 @@ function checkKept() {
 }
 for (const s of sites) stampSite(s);
 keepPlaces();
+// ---- Bands: game regions over the biome regions (PLAN 3.2, OVERWORLD §5) ----------------------------------------------------
+// The layout's `bands:` list, each a lon/lat `box` with a noise `edge` (squares) and `rules`, run in order, after the sites
+// are stamped and before the roads (so a road keeps round a cenote). A rule never touches a stamped square (FIX), a
+// canyon's walls (SEAL) or a caldera's rim, and only the classes it names:
+//   {set: class, from: [classes], reg: [regions], coast: squares from the sea, share: 0-1 (patchiness)}  e.g. dune, thorn, salt
+//   {frost: true}   above `terrain.frost.elev`: ground, woods, canopy, hills and swamp snow, lakes ice (no trees: the scatter's
+//                   snow table is the region's own); `terrain.frost.glacier`, if set, makes the ground above that height
+//                   glacier (a wall, in the whole 2x2 blocks the elevation is read by; the later passes cut ways through)
+//   {pit: cenote|sinkhole, on: [classes], reg: [regions], density: per eligible square, size: [min, max] squares of water across}
+//                   a pit of water (its region's lake letter; nobody walks it) ringed by `chars.cenote`, all on whole 2x2
+//                   blocks (the rim is a cliff set); none within 10 squares of another, nor within 3 of a place's edge. A sinkhole is the same ground (its centre is water
+//                   for now; its trap, `terrain: pit`, is 3.2's later part).
+const BANDS = L.bands || [];
+const FROSTC = TER.frost || null;
+const COAST = new Int16Array(GW * GH).fill(99);          // squares (four-way) from the sea
+{
+  const q = [];
+  for (let i = 0; i < GW * GH; i++) if (CLS[i] === 'ocean') { COAST[i] = 0; q.push(i); }
+  for (let h = 0; h < q.length; h++) { const i = q[h], x = i % GW, y = Math.floor(i / GW); if (COAST[i] >= 12) continue;
+    for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (COAST[j] > COAST[i] + 1) { COAST[j] = COAST[i] + 1; q.push(j); } } }
+}
+const bandSquares = (b, bi) => {
+  const out = [], [lo0, lo1, la0, la1] = b.box, e = b.edge ?? 3;
+  const x0 = Math.max(0, Math.floor((lo0 - lon0) * spd - e)), x1 = Math.min(GW - 1, Math.ceil((lo1 - lon0) * spd + e));
+  const y0 = Math.max(0, Math.floor((lat0 - la1) * spd - e)), y1 = Math.min(GH - 1, Math.ceil((lat0 - la0) * spd + e));
+  for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
+    if (!zoneAt(gx, gy)) continue;
+    const lon = lonOf(gx), lat = latOf(gy), m = Math.min(lon - lo0, lo1 - lon, lat - la0, la1 - lat) * spd;
+    if (m + (fbm(gx / 7, gy / 7, 300 + bi) - 0.5) * 4 * e > 0) out.push(I(gx, gy));
+  }
+  return out;
+};
+const bandFree = (i) => !FIX[i] && !SEAL[i] && !RIM[i];
+const SNOWABLE = new Set(['ground', 'dry', 'woods', 'forest', 'hill', 'swamp']);
+const pitsAt = [];
+const bandLog = [];
+BANDS.forEach((b, bi) => {
+  const sq = bandSquares(b, bi), count = {};
+  const bump = (k, n = 1) => { count[k] = (count[k] || 0) + n; };
+  (b.rules || []).forEach((r, ri) => {
+    const regs = r.reg ? new Set(r.reg) : null;
+    if (r.set) {
+      const from = new Set(r.from || []);
+      for (const i of sq) {
+        const gx = i % GW, gy = Math.floor(i / GW);
+        if (!bandFree(i) || !from.has(CLS[i]) || (regs && !regs.has(REG[i]))) continue;
+        if (r.coast != null && COAST[i] > r.coast) continue;
+        if (r.share != null && fbm(gx / 6, gy / 6, 320 + bi * 7 + ri, 2) >= 0.5 + (r.share - 0.5) * 0.5) continue;
+        CLS[i] = r.set; CH[i] = chOf(i, r.set); bump(r.set);
+      }
+    } else if (r.frost) {
+      if (!FROSTC) throw new Error(`band ${b.id}: frost rule, but no terrain.frost`);
+      for (const i of sq) {
+        if (!bandFree(i)) continue;
+        const x = i % GW, y = Math.floor(i / GW), bx = x & ~1, by = y & ~1;
+        const el = Math.max(ELEV[I(bx, by)], ELEV[I(bx + 1, by)], ELEV[I(bx, by + 1)], ELEV[I(bx + 1, by + 1)]);
+        if (el < FROSTC.elev || CLS[i] === 'ocean') continue;
+        FROST[i] = 1;
+        if (SNOWABLE.has(CLS[i]) && FROSTC.glacier != null && el >= FROSTC.glacier) { CLS[i] = 'glacier'; CH[i] = chOf(i, 'glacier'); bump('glacier'); }
+        else if (SNOWABLE.has(CLS[i])) { CLS[i] = 'snow'; CH[i] = chOf(i, 'snow'); bump('snow'); }
+        else if (CLS[i] === 'lake') { CLS[i] = 'ice'; CH[i] = chOf(i, 'ice'); bump('ice'); }
+      }
+    } else if (r.pit) {
+      // The rim is a cliff set (tileset `cenote`, like the forest's): whole 2x2 blocks on the even grid. So the water is whole
+      // blocks (`size`: squares across, snapped to blocks, 2-4 -> one or two) and the rim a block-wide ring round it.
+      const on = new Set(r.on || ['ground', 'dry']), [s0, s1] = r.size || [2, 4];
+      const ok = (i) => bandFree(i) && on.has(CLS[i]) && (!regs || regs.has(REG[i]));
+      const cand = sq.filter(ok), area = cand.length, want = area * (r.density || 0.0005);
+      const n = Math.floor(want) + (hash(bi, ri, 401) < want % 1 ? 1 : 0);
+      cand.sort((a, c) => hash(a % GW, Math.floor(a / GW), 403) - hash(c % GW, Math.floor(c / GW), 403));
+      let placed = 0;
+      for (const c of cand) {
+        if (placed >= n) break;
+        const gx = c % GW, gy = Math.floor(c / GW);
+        const wbw = Math.max(1, Math.round((s0 + Math.floor(hash(gx, gy, 411) * (s1 - s0 + 1))) / 2)), wbh = Math.max(1, Math.round((s0 + Math.floor(hash(gx, gy, 412) * (s1 - s0 + 1))) / 2));
+        const tw = (wbw + 2) * 2, th = (wbh + 2) * 2, ox = (gx & ~1) - Math.floor(tw / 4) * 2, oy = (gy & ~1) - Math.floor(th / 4) * 2;
+        const ex = ox % N, ey = oy % N; if (ex < 3 || ey < 3 || ex + tw > N - 3 || ey + th > N - 3) continue;
+        if (pitsAt.some(([px, py]) => Math.hypot(px - (ox + tw / 2), py - (oy + th / 2)) < 10)) continue;
+        let fits = true;
+        for (let y = oy - 1; y <= oy + th && fits; y++) for (let x = ox - 1; x <= ox + tw; x++) if (!zoneAt(x, y) || !ok(I(x, y))) { fits = false; break; }
+        if (!fits) continue;
+        for (let y = oy; y < oy + th; y++) for (let x = ox; x < ox + tw; x++) {
+          const i = I(x, y), bxr = (x - ox) >> 1, byr = (y - oy) >> 1;
+          if (bxr >= 1 && bxr <= wbw && byr >= 1 && byr <= wbh) { CLS[i] = 'lake'; CH[i] = chOf(i, 'lake'); FIX[i] = 1; }
+          else { CLS[i] = 'cenote'; CH[i] = chOf(i, 'cenote'); }
+        }
+        pitsAt.push([ox + tw / 2, oy + th / 2]); placed++; bump(r.pit);
+      }
+    }
+  });
+  bandLog.push(`${b.id}: ${sq.length} squares; ` + (Object.entries(count).map(([k, v]) => `${v} ${k}`).join(', ') || 'nothing'));
+});
+for (const l of bandLog) console.log('band ' + l);
 
 // ---- Falls: where a river or a stream drops `terrain.falls.drop` km or more from one cell to the next, flowing south (the
 // cascade's art falls down the screen), a waterfall on its square where the land is halfway down, in a notch of cliff
@@ -1006,7 +1101,7 @@ if (TER.falls) {
 // ---- Roads -------------------------------------------------------------------------------------------------------------
 // A binary heap for the searches.
 class Heap { constructor() { this.a = []; } push(p, v) { const a = this.a; a.push([p, v]); let i = a.length - 1; while (i > 0) { const j = (i - 1) >> 1; if (a[j][0] <= a[i][0]) break; [a[i], a[j]] = [a[j], a[i]]; i = j; } } pop() { const a = this.a, top = a[0], last = a.pop(); if (a.length) { a[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < a.length && a[l][0] < a[m][0]) m = l; if (r < a.length && a[r][0] < a[m][0]) m = r; if (m === i) break; [a[i], a[m]] = [a[m], a[i]]; i = m; } } return top; } get size() { return this.a.length; } }
-const COST = { ground: 1, gorge: 1, dry: 1, sand: 1.2, woods: 1.4, hill: 1.6, swamp: 2.5, stream: 1.6, forest: 3, river: 7, lake: 14, mountain: 18, ledge: 60, summit: Infinity, ocean: Infinity, road: 0.35, bridge: 0.5, ford: 0.5 };
+const COST = { thorn: 1.2, snow: 1.5, ice: 1.6, glacier: 30, dune: 1.4, salt: 1, cenote: 6, ground: 1, gorge: 1, dry: 1, sand: 1.2, woods: 1.4, hill: 1.6, swamp: 2.5, stream: 1.6, forest: 3, river: 7, lake: 14, mountain: 18, ledge: 60, summit: Infinity, ocean: Infinity, road: 0.35, bridge: 0.5, ford: 0.5 };
 function stepCost(gx, gy) {
   const z = zoneAt(gx, gy); if (!z) return Infinity;
   const i = I(gx, gy);
@@ -1144,7 +1239,7 @@ function components() {
 const HOMES = L.homes || [L.home];   // the starts; connectivity grows from the first, levels from all
 for (const h of HOMES) if (!siteById[h]) throw new Error(`home ${h} is not a site`);
 const homeSite = siteById[HOMES[0]];
-const CARVE = { ground: 1, gorge: 1, dry: 1, sand: 1, woods: 1, hill: 1, swamp: 1, road: 1, bridge: 1, ford: 1, forest: 2.5, river: 6, lake: 10, mountain: 8, ledge: 30, summit: 200, ocean: 80 };
+const CARVE = { thorn: 1, snow: 1.5, ice: 2, glacier: 6, dune: 1, salt: 1, cenote: 8, ground: 1, gorge: 1, dry: 1, sand: 1, woods: 1, hill: 1, swamp: 1, road: 1, bridge: 1, ford: 1, forest: 2.5, river: 6, lake: 10, mountain: 8, ledge: 30, summit: 200, ocean: 80 };
 const carveCost = (x, y) => { const z = zoneAt(x, y); if (!z) return Infinity; const i = I(x, y); if (SEAL[i]) return Infinity; if (FIX[i]) return walk(x, y) && !isLegend(x, y) ? 1 : Infinity; return walk(x, y) ? 1 : (CARVE[CLS[i]] ?? 3) + (RIM[i] ? 40 : 0); };
 let carved = 0, filled = 0;
 // In each place, pieces cut off from its largest: a small one by water becomes water; the rest are joined to the
@@ -1372,7 +1467,8 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
   const tables = [];
   if (sc[cl]) tables.push(sc[cl]);
   if (sc.shore && byWaterSq(gx, gy)) tables.push(sc.shore);
-  const other = sc.edge && nearOther(gx, gy);
+  if (cl === 'cenote') continue;               // a rim stands bare
+  const other = sc.edge && !FROST[i] && nearOther(gx, gy);   // no trees of another region above the Frost Line
   if (other && sc.edge[other]) tables.push(sc.edge[other]);
   if (!tables.length) continue;
   // A solid prop: nothing stamped or laid beside it (so trees stand a square apart), five of its eight neighbours open,
