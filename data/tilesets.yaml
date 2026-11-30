@@ -2459,6 +2459,7 @@ w1:
     fr_stall_jars: [froglok.png, 172, 0, 60, 61]
     fr_lantern_post: [froglok.png, 236, 0, 16, 59]
     fr_jetty: [froglok.png, 256, 0, 61, 52]
+    fr_barge: [ferry.png, 0, 0, 224, 186]       # the ferry landing (assets/wip/w1/objects/jetty_barge_landing.png, 256 px object, cropped)
     fr_reed_bundles: [froglok.png, 321, 0, 60, 49]
     fr_pots: [froglok.png, 385, 0, 57, 45]
     fr_nets: [froglok.png, 446, 0, 62, 57]

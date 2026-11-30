@@ -14,6 +14,11 @@ kits:
   saurian_house: {dir: assets/wip/cities/saurian/house/z, windows: slit}    # grey-green stone, jade band, reed thatch
   saurian_civic: {dir: assets/wip/cities/saurian/civic/z, windows: slit}    # dressed stone, serpent frieze, green tiles
   elven: {dir: assets/wip/cities/saurian/elven/z, windows: arch}            # lime plaster on timber, mossy shingles
+  iitanii_house: {dir: assets/wip/cities/iitanii/house/z, windows: slit}    # dark red brick, pale limestone, limestone terrace
+  iitanii_civic: {dir: assets/wip/cities/iitanii/civic/z, windows: slit}    # pale limestone over red brick, red clay tiles
+  emagrip_house: {dir: assets/wip/cities/emagrip/house/z, windows: arch}    # whitewashed plaster, arcades, white terrace
+  emagrip_civic: {dir: assets/wip/cities/emagrip/civic/z, windows: slit}    # white dressed stone, colonnade piers, slate
+  freecities_basalt: {dir: assets/wip/cities/freecities/basalt/z, windows: slit}  # black basalt, lizard faces, flaking plaster, felt and turf
 
 # Name roots for placeholder townsfolk, per people: two are joined, a syllable or two of each (Muzhumewe word list,
 # story bible gen_lang: water, river, sea, mountain, red, white, sun, moon, fire, iron, gold, horse, wolf, snake,

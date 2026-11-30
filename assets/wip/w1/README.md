@@ -160,3 +160,19 @@ over the whole set until fixed.
 Wired: `city_<name>` (9), `entry_<name>` (12, strip `doors.png`), `sa_*` (strip `sarnak.png`), terrain `cenote`
 (`like: forest`, lift) with letter `⊚` Limestone rim. Cenote graded in a scratch folder (cut, grade), hashes added
 to `graded.json`. Its limestone top does not join the jungle floor: needs a floor -> limestone set when laid.
+
+## World step 1 (2026-11-30; balance 6952 -> 6892, 60, all ours)
+
+| What | Id | Generations |
+|---|---|---|
+| Kits: Iitanii house, civic; Emagrip house, civic; Free Cities basalt (`cities/README.md`) | see there | 50 |
+| `objects/jetty_barge_landing.png`: wooden barge landing, plank jetty, mooring posts, barge alongside, 256 px, high top-down | 25734394 | 10 |
+
+Wired: `fr_barge` in `w1` (`art/worldtiles/w1/ferry.png`, the object cropped to 224 x 186), the ferry `sprite` in
+`w1-layout.yaml`. `fr_jetty` stays in `froglok.png`, unused.
+
+**City walls (ART.md 17): not bought.** `create_topdown_tileset` (pro, 64 px, transition 1.0, lower = grass base
+6cb738b4, 25 each) is the tool `citywall` was made with (the meta has `transition_description`); the brief listed
+only `create_tiles_pro`, whose tileset makes 16 tiles at elevation 12 at most, not the 25-tile tall layout `cutsheet.py
+--cliff` reads. The auto-mode classifier denied the topdown call. Ruling needed: allow it or accept the 16-tile set.
+

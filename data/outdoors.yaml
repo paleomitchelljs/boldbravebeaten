@@ -928,7 +928,7 @@ bz_2_7:
     "信": {kind: enter, location: shezheua_market, town: shezheua, label: "The Shezheua Market", sprite: lz_stall_fruit, "on": "∷"}
     "R": {kind: prop, sprite: entry_ritromgago, label: "A shrine on the hill, a stair under it (phase 5)", "on": "∷"}
     "T": {kind: prop, sprite: entry_salt_caves, label: "A cave mouth crusted white (phase 5)", "on": "∷"}
-    "ⓑ": {kind: stairs, to: bz_2_8, at: "Ⓑ", sprite: fr_jetty, label: "A barge landing: passage by river to the other town", "on": "∷"}
+    "ⓑ": {kind: stairs, to: bz_2_8, at: "Ⓑ", sprite: fr_barge, label: "A barge landing: passage by river to the other town", "on": "∷"}
     "ŧ": {kind: prop, sprite: mossoak, label: "A mossy oak", "on": "∷"}
     "ɨ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∷"}
     "ƥ": {kind: prop, sprite: mangrove, label: "A mangrove", "on": "≈"}
@@ -1056,7 +1056,7 @@ bz_2_8:
     "r": {kind: prop, sprite: ruinwall, label: "A wall, black with rain", "on": "∷"}
     "G": {kind: prop, sprite: rubble, label: "Shegambea's broken gate (phase 5)", "on": "∷"}
     "c": {kind: prop, sprite: column, label: "A fallen column", "on": "∷"}
-    "Ⓑ": {kind: stairs, to: bz_2_7, at: "ⓑ", sprite: fr_jetty, label: "A barge landing: passage by river to the other town", "on": "∷"}
+    "Ⓑ": {kind: stairs, to: bz_2_7, at: "ⓑ", sprite: fr_barge, label: "A barge landing: passage by river to the other town", "on": "∷"}
     "ŧ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∷"}
     "ɨ": {kind: prop, sprite: bush, label: "A dry thicket", "on": "∷"}
     "ƥ": {kind: prop, sprite: strangler, label: "A strangler fig", "on": "∷"}
