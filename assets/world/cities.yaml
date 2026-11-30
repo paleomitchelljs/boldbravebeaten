@@ -112,7 +112,7 @@ towns:
       - {sprite: statue, at: [[10, 10], [33, 10]], label: "A carved serpent-king"}
       - {sprite: liz_totem, at: [[16, 22]], label: "A totem of the Hegemony"}
       - {sprite: stall, at: [[6, 30], [10, 30], [15, 30], [26, 30], [30, 30], [35, 30], [40, 30]], label: "A market stall"}
-      - {sprite: cauldron, at: [[38, 22], [43, 22]], label: "A vat of dye"}
+      - {sprite: cauldron, at: [[40, 22], [43, 22]], label: "A vat of dye"}
       - {sprite: palm, at: [[2, 4], [6, 4], [9, 18], [33, 17], [2, 19], [20, 33], [23, 33], [20, 39], [23, 39], [9, 4], [32, 4], [9, 21], [32, 21]]}
       - {sprite: forge, at: [[41, 22]], label: "A smelter's hearth, glowing copper-red"}
       - {sprite: ore, at: [[37, 9], [44, 15]], label: "Copper ore from the hills"}

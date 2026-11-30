@@ -33,6 +33,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   preset (ruled 2026-11-02) though §8 names only Beren, Cyrus, Lorc as the pool: Jabiku pickable before
   Ritromgago. Ruling wanted.
 
+- [ ] Checks (3.8, `CHECKS.md`): stand group size doesn't scale with level (koboldBand 33-42% at L2-3; gorgeHound
+  pair 0% at L3): scale size by level or add a small band for L1-2. Cyan fringe on the road/grass edge in bz_2_7.
+  Jetty sprite tiny.
+
 ## Play notes (2026-11-11)
 - [ ] Random encounters too frequent; foes should stand on the map unless resting. Monsters don't move or patrol.
 - [ ] Defeat: old "wake in Stone Bridge" menu; party should reappear together (swap option); save at any village, set

@@ -62,7 +62,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [x] 3.7 Encounters and wanderers by region and tier. 2026-11-30: `wander:`/`standing:` per band and biome;
   lists cut to the place's levels; 47 standing groups at `levelAt`; outdoor wander chance 0.35 -> 0.08 (PROVISIONAL,
   sim/FINDINGS.md).
-- [ ] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).
+- [x] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).
+  2026-11-30: `CHECKS.md`. Joins, diagonals, walls 0; all doors reachable (Zhomelonga forge door fixed); 6 standing
+  groups under 50% at 2 heroes (kobold band size fixed by level: proposal).
 - [x] 3.9 Update `METHOD.md`; regenerate `w1-gaps.md`. 2026-11-30: METHOD rewritten to the current passes; layout
   `gaps:` current.
 

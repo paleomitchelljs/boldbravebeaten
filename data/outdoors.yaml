@@ -305,8 +305,8 @@ bz_1_7:
     - "XXXXXX,,a,{∴∴{░░{{{{{{{{░░{∴∴{,a.,,,,,,,,,,,,~~~M,,,,,,,,,,,,≊≊≊"
     - "XXXXXX,,,,{∴∴{░░{∴bbbb∴{░░{∴∴{,,.,,,,,,,,,,,,~~~MOOOO,OOOO,,,≊≊≊"
     - "XXXXXX,,,,{∴∴{░░{cbbbb∴{░░{∴∴{,,.PPPP,PPPP,,,~~~MOOOO,OOOO,,,≊≊≊"
-    - "XXXXXX,,,,{∴∴{░░{efggb∴{░░{∴∴{,,.PPPP,PPPP,,,~~~MOOOO,OOOO,,,≊≊≊"
-    - "W,,,,,h,,,{∴∴{░░{i∴∴∴∴i{░░{∴∴{,,.TPPPjTPPP,,,~~~MkOOO,UOOOɨ,,≊≊≊"
+    - "XXXXXX,,,,{∴∴{░░{efggb∴{░░{∴∴{,,.PPPP,PPPP,h,~~~MOOOO,OOOO,,,≊≊≊"
+    - "W,,,,,i,,,{∴∴{░░{j∴∴∴∴j{░░{∴∴{,,.TPPP,TPPP,,,~~~MkOOO,UOOOɨ,,≊≊≊"
     - "l,,,,,,,,,{∴∴{░░{{{{{{{{░░{∴∴{,,.,,,,,,m,,Y,,~~~M,,,,,,,,,,,,≊≊≊"
     - "W,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,.,,,,,,,,,,,Z~~~M,,,n,,,,,ŧ,,≊≊≊"
     - "W,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,K.,oooooLLLLL,~~~M,,,,,,,,,,,,≊≊≊"
@@ -314,7 +314,7 @@ bz_1_7:
     - "K,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,.,oooooLLLLL,~~~M,,ppppp,,,,,≊≊≊"
     - "W,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,.,oooooLLLLL,~~~M,,ppppp,,,ǥ,≊≊≊"
     - "W,,,,,,K,,{{{{{{{{{{{{{{{{{{{{K,.,qrrooRLLLL,~~~M,,ppppp,,,,,≊≊≊"
-    - "W,,,,,∷∷∷∷∷∷∷∷s∷t∷≡≡≡≡∷t∷∷u∷∷∷∷∷.,,,v,,w,v,,,~~~M,,xpppp,,,ɨ,≊≊≊"
+    - "W,,,,,∷∷∷∷∷∷∷∷s∷t∷≡≡≡≡∷t∷∷u∷∷∷∷∷.,,,,,vw,v,,,~~~M,,xpppp,,,ɨ,≊≊≊"
     - "Ŵ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡............===,,,,,,,,,,,,ŧ≊≊≊"
     - "Ŵ≡≡≡≡≡≡≡≡≡≡≡≡≡≡y≡≡≡≡≡≡≡≡≡z≡≡≡≡≡≡≡............===,,,,,,,,,Α,ŧ,≊≊≊"
     - "ΒΒΒΒΒ∷ΓΓΓΓ∷ΔΔΔΔΔΔ∷≡≡≡≡∷ΕΕΕΕΕΕ∷ΖΖΖΖ∷ΗΗΗΗΗΗ,,,,~~~IOOO,,OOOO,,,≊≊≊"
@@ -360,9 +360,9 @@ bz_1_7:
     "e": {kind: npc, npc: zhomelonga_06_lasa, label: "Lasa, priest of the fire-tongue", "on": "∴"}
     "f": {kind: prop, sprite: zh_shrine, label: "Temple of the Fire-Tongue", "on": "∴"}
     "g": {kind: enter, location: fire_tongue_temple, label: "Temple of the Fire-Tongue", "on": "∴", town: zhomelonga, sprite: hu_shrine}
-    "h": {kind: npc, npc: zhomelonga_12_mazhawele, label: "Mazhawele, palace guard", "on": ","}
-    "i": {kind: prop, sprite: fire_brazier, label: "A brazier of the Fire-Tongue", "on": "∴"}
-    "j": {kind: npc, npc: zhomelonga_13_buba, label: "Buba, smelter", "on": ","}
+    "h": {kind: npc, npc: zhomelonga_13_buba, label: "Buba, smelter", "on": ","}
+    "i": {kind: npc, npc: zhomelonga_12_mazhawele, label: "Mazhawele, palace guard", "on": ","}
+    "j": {kind: prop, sprite: fire_brazier, label: "A brazier of the Fire-Tongue", "on": "∴"}
     "k": {kind: prop, sprite: zh_elf_m, label: "An elven house", "on": ","}
     "l": {kind: npc, npc: zhomelonga_11_esma, label: "Esma, palace guard", "on": ","}
     "m": {kind: npc, npc: zhomelonga_14_nggaze, label: "Nggaze, smelter", "on": ","}
