@@ -27,7 +27,6 @@
 | 14 | Village props per culture (green, well, inn sign, stalls) | some (`roadinn`, `stall`, `signpost`) | 60 (15 each) | A human; B lizard, froglok; C sarnak |
 | 15 | Menu-town gate object per culture | — | 40 (10 each) | A human; B lizard, froglok; C sarnak |
 | 16 | City seen from outside | Zhomelonga, Muawea, Isdi, Iitanii, Migbo (`assets/wip/w1/cities/`) | 60 (6 × 10) | B |
-
 | 17 | City wall per city, at least per state (ruled 2026-11-29). Tall set over the city's ground, like `citywall` | Barjiy granite (`citywall`, Isdi) | 25 each | see below |
 | 18 | Zhomelonga seen from outside, redone to the bible | `city_zhomelonga` (off) | 10 | A |
 
