@@ -22,6 +22,27 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 13 | Shegambea | `dungeons_dead.md` | III-IV | — | [draft](dungeons/shegambea.md) | [ ] |
 | 14 | Ice fortress | `dungeons_highlands.md` | III-IV | — | [draft](dungeons/ice_fortress.md) | [ ] |
 
+## Cross-plan rulings (the user, 2026-11-30)
+| Item | Ruling |
+|---|---|
+| Water | `wading` (slow) or blocking only; swimming only if a plan needs it. |
+| Calendar | Plan one (PLAN 5.0). Named nights (Moon Night, Ihizingo's eleven, salvage sale) run on it, not on loose flags. |
+| Flags | Loose flags fine; each listed below, tidied once the world is built. |
+| Factions | Add as many as the plans need. |
+| Balance | Broad strokes only. Retiers (minotaur, sarnak, venril, …) wait; spectre retune approved. |
+| Werewolves | Cursed people, not fauna: fine on W1. |
+| Art | PixelLab order: world tiles, animate needed sprites, sprite list to the user (they generate; then animate), the White last. |
+
+## Loose flags (tidy once the world is built)
+Add each new flag at build. Set by / read by.
+| Flag | Set by | Read by |
+|---|---|---|
+| `ritromgago_done` | Ritromgago: Jabiku alive and stopped (dialogue) | Jabiku `join` |
+| `ibrati_lodge_standing` | quest `lodge_oath` (Ibrati plan) | Crusader `join` |
+| `kalavar_freed`, `kalavar_duel_won` | orc camp (High Road plan) | Kalavar `join` |
+| `salt_long_open` | salt caves or Ritromgago dig | both maps |
+| `sarnak_warden_dead` | Chejeumu C2 | Chejeumu |
+
 ## Template
 
 ```markdown

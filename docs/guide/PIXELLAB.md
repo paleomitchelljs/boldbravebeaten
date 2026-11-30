@@ -31,5 +31,7 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-11-29 | same; 2.4 settlements A, B (wall, 5 kits, props, 3 gates) | 15 (not ours) + 170 | 7217 |
 | 2026-11-29 | same; 2.4 cities, sarnak; 2.5 doors; cenote retry | 265 | **6952** (34 to the stop) |
 
-**Open budget:** world phase 2 ≤ 745 (the user, 2026-11-29). Check in at 6918. 2026-11-29: at 6952, effectively spent.
-Left unbought: joins (ART.md 11, 175, recheck after 3.1). Needs a new budget.
+**Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
+(3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
+(ART.md 17, 8 × 25), kits for walked cities with none (Iitanii, Edhavab, Moelra ≈ 60), jetty 10. Check in at 6650.
+Joins (ART.md 11) not needed: `joins.js` 0.

@@ -100,8 +100,8 @@ Target: a party of 3 at L6 can sneak 1 and 2, not storm them; at L8 clears the G
 
 ## Rulings wanted
 1. Gap +4 at a start (OVERWORLD §6): the tell is the Quiet Road, the Lantern camp, bones on the road. Recommend accept; a L2 party gets no further than the Quiet Villages and the camp unless it sneaks.
-2. Moon Night: the game has no calendar (check `src/game` before building). Recommend a scripted night: a flag set by resting at the Garrison chapel or a fixed night counter, until a calendar exists.
-3. Venril as the final boss: data `venril` is tier 5, level 4, a placeholder from the old temple. Recommend re-tune at tier 5 / L8-9 and keep his re-forming a dialogue fact (unless the Register burns) with no respawn code.
+2. **Ruled: a calendar (PLAN 5.0) (the user, 2026-11-30).** Moon Night: the game has no calendar (check `src/game` before building). Recommend a scripted night: a flag set by resting at the Garrison chapel or a fixed night counter, until a calendar exists.
+3. **Retier waits (the user, 2026-11-30).** Venril as the final boss: data `venril` is tier 5, level 4, a placeholder from the old temple. Recommend re-tune at tier 5 / L8-9 and keep his re-forming a dialogue fact (unless the Register burns) with no respawn code.
 4. Werewolf: new `werewolf` monster (art exists), silver only past healing, curse not contagious. Recommend yes; the curse is a sentence, no infection rule.
 5. Pardon and Compact depth: a flag chain for the Pardon (count) and one Compact flag. Recommend flags and dialogue only; revisit hub (living settlers, market) deferred.
 6. Footprints (90 × 64, 80 × 72, 64 × 52, plus 40 × 24) v the slot: wards and city are overlays scaled to bz_2_8; Hall and Gardens door maps at bible size. Recommend that.

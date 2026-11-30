@@ -91,7 +91,7 @@ Target: a party of 3 at L6 crosses 1 with one rest and sneaks 2; 3 punishes a fi
 
 ## Rulings wanted
 1. Gap +4 at a start (OVERWORLD §6): the tell is the Watch post, the bell and the bones. Recommend accept; a party at L2 gets in only by Sambuuz, the Burynai or the Sea Cave.
-2. Spectres (D5) go to the Plague Layer, not the surface; data `spectre` is level 15, tier-5-like (scythe, wail) and out of place at III. Recommend re-tier by `tiers.js` and cap at two per encounter; scholars use a new non-hostile `scholarGhost`.
+2. **Retune approved (the user, 2026-11-30); at build.** Spectres (D5) go to the Plague Layer, not the surface; data `spectre` is level 15, tier-5-like (scythe, wail) and out of place at III. Recommend re-tier by `tiers.js` and cap at two per encounter; scholars use a new non-hostile `scholarGhost`.
 3. Kingless Ward: item flag (`regalia`), not party membership. Recommend yes; no crowned-blood check.
 4. Footprints (72 × 48, 60 × 60, 80 × 56) v slot: Dune Town an overlay scaled to bz_7_1; Strata and Far House door maps at bible size. Recommend that.
 5. Burning the library: fights burn books; a flag `ng_books_burned` strips loot and the name. Recommend a flag and dialogue, no per-book simulation.

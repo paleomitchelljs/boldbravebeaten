@@ -71,7 +71,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 ## Phase 4. Dungeon plans (`DUNGEONS.md`)
 - [x] 4.1 One plan per dungeon from the template, in order. 2026-11-30: 20 drafts in `dungeons/` (14 rows; perils split
   in five); each ends with "Rulings wanted".
-- [ ] 4.2 **Ruling** per plan.
+- [ ] 4.2 **Ruling** per plan. 2026-11-30: cross-plan items ruled (`DUNGEONS.md`); Jabiku, spectres, Moon Night ruled.
 
 ## Phase 5. Build dungeons
+- [ ] 5.0 Calendar: days, nights, named nights and dates for events (Moon Night, Ihizingo's eleven nights, salvage
+  sale); `data/` calendar, shown on rest. Before the first plan that needs it.
 - [ ] 5.1 In order, one branch each: maps, data, encounters, art, checks, sims. Tick plan and `DUNGEONS.md` row.

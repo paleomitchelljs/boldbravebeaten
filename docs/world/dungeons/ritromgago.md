@@ -99,7 +99,7 @@ Target: party of 3 at L4 clears 1 with one rest; 2 at L6 with the dead and kin f
 
 ## Rulings wanted
 1. Who opens the salt-caves link? Recommend either end: Jabiku's diggers break it from the dig side (event at the Counting House), or the party digs it from the salt caves; both set `salt_long_open`.
-2. `ritromgago_done` setter: dig resolved, Jabiku alive and stopped (roads 1, 4, and 2 if stopped). Recommend yes; roads 3, 5, 6 lose the recruit. Dialogue sets it; no code.
+2. **Ruled yes (the user, 2026-11-30).** `ritromgago_done` setter: dig resolved, Jabiku alive and stopped (roads 1, 4, and 2 if stopped). Recommend yes; roads 3, 5, 6 lose the recruit. Dialogue sets it; no code.
 3. Tier II door, III dig behind a II stub (gap +2): no wall, a tell (shift-bell, bones on the path). Recommend accept.
 4. Nine respawn each dawn while the bones lie there (bible). Recommend yes; off once `rm_bones_fate` is set.
 5. Footprints (84 × 60, 70 × 60, 60 × 84) v the slot. Recommend the hill an overlay scaled to the slot; dig and tomb door maps at bible size.

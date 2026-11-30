@@ -19,8 +19,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible (laid at the river's inland end,
   -101.75, -9.75); ice `slip` terrain (ask melee).
 - [x] Barge (2026-11-30): ferry landing at each end (`ferries:`; sprite `fr_jetty` a stand-in).
-- [ ] 3.2 calls (2026-11-30): cenote/sinkhole pits block-aligned (cenote tile `like: forest`), 6-8 across v §5's 3-6
-  and 2-5; cenotes on J ground and woods (ground alone fit 1). Rim `⊚` walkable but drawn as a wall. Sinkhole centre
+- [ ] 3.2 calls (2026-11-30): cenote/sinkhole pits block-aligned (cenote tile `like: forest`), 6-8 across (ruled fine,
+  the user 2026-11-30); cenotes on J ground and woods (ground alone fit 1). Rim `⊚` walkable but drawn as a wall. Sinkhole centre
   is water until its pit trap is wired. Dunes only within 6 of the coast: the western desert's inland sand has none.
 - [ ] Levels v §6: bz_4_9 4 (§6 3), bz_7_1 3 (§6 2): worldgen counts walked places, §6 slots. `levelAt` set on
   wander events; nothing reads it yet (3.7).
@@ -29,12 +29,11 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 
 - [ ] Starts (3.5): start blurbs are draft one-liners.
 - [ ] Followers (3.6): flags nothing sets yet: `ritromgago_done`, `ibrati_lodge_standing` (no Lodge faction),
-  `kalavar_freed`, `kalavar_duel_won` (no orc camp site); Kalavar only by gold (150). New Game still offers every
-  preset (ruled 2026-11-02) though §8 names only Beren, Cyrus, Lorc as the pool: Jabiku pickable before
-  Ritromgago. Ruling wanted.
+  `kalavar_freed`, `kalavar_duel_won` (no orc camp site); Kalavar only by gold (150). New Game offers every preset:
+  ruled (the user, 2026-11-30): Beren, Cyrus, Lorc always pickable, not the only ones. Flags: `DUNGEONS.md` list.
 
-- [ ] Checks (3.8, `CHECKS.md`): stand group size doesn't scale with level (koboldBand 33-42% at L2-3; gorgeHound
-  pair 0% at L3): scale size by level or add a small band for L1-2. Cyan fringe on the road/grass edge in bz_2_7.
+- [x] Checks (3.8): group size scales by level (`groupScale`, PROVISIONAL; gorgeHound off W1, raptors). Finer tuning
+  held (the user, 2026-11-30: balance broad strokes only). Cyan fringe on the road/grass edge in bz_2_7.
   Jetty sprite tiny.
 
 ## Play notes (2026-11-11)
