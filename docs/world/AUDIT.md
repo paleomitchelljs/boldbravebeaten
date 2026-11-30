@@ -38,7 +38,7 @@
 | Sites `exeomo`, `temple`, `sarnak`, `orcs`, `labyrinth`, `highpass` | move per §2, §7 | 3.1, 3.3 |
 | Sites `zhomelonga`, `muawea`, `iitanii`, `isdi`, `emagshir` | rename per D9; roads per §4 | 3.1 |
 | Tarnhold (south vales) | drop: not in the bible | 3.1 |
-| Herds: guar keep; eolambia **unsure** (not in the bible) | 3.7 |
+| Herds: guar, eolambia keep (W1 fauna is reptilian; bible §13) | 3.7 |
 
 ## NPCs (`npcs.yaml`)
 | Id | Name | Verdict | To |
@@ -47,7 +47,7 @@
 | `marta_quill`, `guildmaster_pell`, `brannock` | merchants | redraw | Karvar/Isdi; Assay or Coilship |
 | `sly_corvin`, `wren_urchin` | cellars | redraw | Assay fences in Karvar |
 | `warden_ysa` | Lantern Order | keep | Lantern Order is bible (§6 17); move to Isdi |
-| `gnome_*` (5) | gnomes of the fort | keep | ruled 2026-11-29 |
+| `gnome_*` (5) | gnomes of the fort | keep | ruled 2026-11-29: dwarves include gnomes; a Mihlin crew hired by the Ring, stranded |
 | `arvir_npc` | Arvir | keep | orc slave pen; hero later (§8) |
 | `citizens.yaml` | citygen placeholders | regenerate per city | 3.4 |
 
@@ -96,9 +96,11 @@ Ruled 2026-11-29 (the user): no holdover quests. Every quest now in `quests.yaml
 | `sarnak*` | keep: Chejeumu, Muulau |
 | `minotaur*` | keep: labyrinth |
 | `fireGiant*`, `efreeti`, `efreetLord`, `koboldKing` | keep; koboldKing -> Thouga-Aama |
-| `chokidai*`, `eolambia`, `beakbear`, `mirageCat` | unsure: not in the bible; keep as fauna unless ruled |
-| missing | gnolls (Red Daughters, Packmother), maze-lizards, Breathing Statues, the Eater, frost giants, plague dead, werewolves |
+| `chokidai*`, `eolambia`, `guar*` | keep: W1 fauna is reptilian (ruled 2026-11-29; bible §13) |
+| `wolf`, `alphaWolf`, `wolfPack`, `beakbear`, `mirageCat*` | off W1: mammals live on Uvue (ruled 2026-11-29). Keep in data; no W1 encounter uses them now; none may. A wolf on W1 is captive or foreign (Wolf Banner) |
+| `rat*` | keep: ship rats, cellars only |
+| missing | gnolls (Red Daughters, Packmother), maze-lizards, Breathing Statues, the Eater, frost giants, plague dead, werewolves, Namba's lizardfolk wights and the Drowned Sun |
 
 ## Rulings asked
 - Gnomes: keep (ruled 2026-11-29). Quests: all rewritten (ruled 2026-11-29).
-- Fauna not in the bible (chokidai, eolambia, beakbear, mirage cat): keep as unnamed-by-bible fauna?
+- Fauna: ruled 2026-11-29 (reptiles W1, mammals Uvue).

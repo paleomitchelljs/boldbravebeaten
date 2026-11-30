@@ -106,6 +106,7 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | | Karvar cellars | -73.25, -21.25 | bz_8_8 [34,30] | `mill_cellars` | move (D3) |
 | | Nsouga camp-town | moving | bz_6_5/bz_7_5 | — | needs a moving-site rule |
 | | Chejeumu | -66.25, -7.25 | bz_5_10 [10,38] | `sarnak_fort` | recast (D4) |
+| | Namba (under Nambawia) | -92.25, 11.25 | bz_2_5 [2,10] | — | add; door in Nambawia's cellars (bible `dungeons_dead.md`, Namba; Tier II-IV). Nambawia not in the register yet |
 
 ### Marks
 - Eldest's lair, Eirenoumbe (-64.75, 0.75, bz_4_10): seen, not entered.
