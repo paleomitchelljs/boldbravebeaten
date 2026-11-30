@@ -44,4 +44,7 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 Joins (ART.md 11) not needed: `joins.js` 0.
 
 **Extended (the user, 2026-11-30):** generate tiles (then the open budget's next steps) until at least 7000 used this
-cycle (balance ≤ 3000); check in then. Order: `docs/world/ART.md` 18 (tile pass 2).
+cycle (balance ≤ 3000); check in then. Order: `docs/world/ART.md` 18 (tile pass 2). Done 2026-11-30 (7009 used).
+
+**World finish (the user, 2026-11-30):** tiles only, cap 1200 (stop at balance 1791). No sprites or animation until the
+world and dungeons are built (stand-ins fine). Spend only on sets the map work shows missing.

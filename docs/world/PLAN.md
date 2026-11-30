@@ -71,6 +71,20 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [x] 3.9 Update `METHOD.md`; regenerate `w1-gaps.md`. 2026-11-30: METHOD rewritten to the current passes; layout
   `gaps:` current.
 
+- [ ] 3.10 **World finish** (the user, 2026-11-30: tiles and a clean map first; dungeons after, stand-ins fine; no
+  sprites; PixelLab cap 1200, tiles only). Steps:
+  - [ ] a. `tools/w1sheet.py`: a raw PixelLab sheet -> the `w1` look (each chained ground swapped pixel for pixel to
+    w1's toned tile; the rest graded as `tools/grade.py`; savanna toned) and its `-cut`. Checked: w1 grounds = raw
+    ground graded + motifs out (plaingrounds), so a pixel match is exact.
+  - [ ] b. Sort tile pass 2 by use (`assets/wip/pass2/README.md` "Use": overworld, town, dungeon). Dungeon sets wait
+    for phase 5.
+  - [ ] c. Overworld: wire each overworld set as a `w1` terrain (letter in `data/rules.yaml`), laid by worldgen from
+    the GIS cells (biome, relief, wetness, temperature) or bands; regenerate, joins 0, look per region.
+  - [ ] d. Towns: paving per culture in citygen streets; quays, decks.
+  - [ ] e. Open items in `HANDOFF.md` "Open world", "Art and maps" (square stamps, GIS check, cenote join, coast,
+    cyan fringe, liquid rims, sea hue).
+  - [ ] f. Checks (CHECKS.md), region screenshots, preview republished.
+
 ## Phase 4. Dungeon plans (`DUNGEONS.md`)
 - [x] 4.1 One plan per dungeon from the template, in order. 2026-11-30: 20 drafts in `dungeons/` (14 rows; perils split
   in five); each ends with "Rulings wanted".
