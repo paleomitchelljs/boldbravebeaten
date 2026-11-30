@@ -98,11 +98,11 @@
   }
 
   // ---- Flow -------------------------------------------------------------------------------------------
-  // A new game begins where start.yaml's go says (or `at`, a trial's own start), else in the home town.
-  function newGame(specs, at) {
-    Game.world = World.create(specs, at ? { go: at } : undefined);
+  // A new game begins in the chosen start city (start.yaml starts; `startId`), or at `at`, a trial's own start.
+  function newGame(specs, at, startId) {
+    Game.world = World.create(specs, { go: at, start: startId });
     Game.world.settings.autoRoll = 'all';
-    const start = at || (G.Content.world.start || {}).go;
+    const start = at || World.startGo(startId);
     if (start) { travel(start); return; }
     save();
     go('town');

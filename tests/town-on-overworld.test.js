@@ -89,8 +89,8 @@ test('town on overworld: a town with `at` is entered, left and woken in on that 
     Explore.enter(w, 'fixture_town', '<');
     assert.equal(w.place, 'fixture_field');
     assert.deepEqual([w.explore.x, w.explore.y], [2, 3]);
-    // Left for dead: wakes at the start place.
-    Content.world.start = Object.assign({}, Content.world.start, { place: 'fixture_town' });
+    // Left for dead: wakes at home (world.home).
+    w.home = 'fixture_town';
     w.place = 'ember_hall'; w.explore = null;
     const r = Town.leftForDead(w);
     assert.ok(r.ok);

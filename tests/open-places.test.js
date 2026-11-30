@@ -6,11 +6,12 @@ const assert = require('node:assert/strict');
 const B = require('./load.js');
 const { World, Explore, Content } = B;
 
-const home = Content.world.start.go.to;
+const start = World.startGo();
+const home = start.to;
 
 test('open places: the whole map is seen on arrival; a dungeon still starts dark', () => {
   const w = World.create(World.presetParty(), { log: false });
-  Explore.enter(w, home, Content.world.start.go.arrive);
+  Explore.enter(w, home, start.arrive);
   const g = Explore.here(w), ms = World.mapState(w, w.place);
   assert.equal(Object.keys(ms.seen).length, g.w * g.h);
   Explore.enter(w, 'ember_hall', 'L');

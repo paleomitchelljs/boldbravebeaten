@@ -1,9 +1,13 @@
 # New game: where the party begins, what it carries, and the starter kits to choose from.
-# place is home: the town the party wakes in when left for dead, and where leaving a dungeon leads. go: where a new
-# game begins (a place and its arrival square, as a trial's go; the green before Karvar's inn, in the open world); leave it
-# out to begin in the town.
-place: stonebridge
-go: {to: bz_8_8, arrive: {x: 51, y: 47}}
+# New Game's start city (the user, 2026-11-29): `starts` lists the cities to begin in (`town`: a town record that stands
+# on the overworld by its `at`; `go` optional, a place and arrival square, else the town's `at`); `start` is the one
+# picked by default. The chosen town is home: the party wakes there when left for dead, and leaving a dungeon with no
+# `from` leads there (world.home).
+start: isdi
+starts:
+  - {id: isdi, name: Isdi, town: barjiy_city, blurb: "Highland port: stone quays, iron gates, a prince's banner on every tower."}
+  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga_city, blurb: "River-fortress of the Hegemony: stepped plazas, copper smoke, lizard crowds."}
+  - {id: iitanii, name: Iitanii, town: burbuma_city, blurb: "Oldest human plain-city: a half-built wall, full inns, a nervous peace."}
 day: 1
 gold: 60
 supplies: {bandages: 4, arrows: 0, bodkins: 0}

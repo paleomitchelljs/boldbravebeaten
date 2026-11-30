@@ -448,9 +448,16 @@
       for (const [n, pr] of Object.entries(ts.props || {})) if (!Array.isArray(pr) || ![5, 7, 9].includes(pr.length)) err(`tilesets.${id}.props.${n}: expected [image, x, y, w, h], [.., dx, dy] or [.., dx, dy, frames, fps]`);
     }
     const S = W.start || {};
-    if (S.place && !has(places, S.place)) err(`start.yaml: place "${S.place}" unknown`);
-    if (S.go && !has(places, S.go.to)) err(`start.yaml: go to unknown place "${S.go.to}"`);
-    for (const [i, s] of (S.starts || []).entries()) if (!s.go || !has(places, s.go.to)) err(`start.starts[${i}]: go to unknown place "${s.go && s.go.to}"`);
+    if (!(S.starts || []).length) err('start.yaml: starts needs at least one start city');
+    const startIds = new Set();
+    for (const [i, s] of (S.starts || []).entries()) {
+      if (!s.id || startIds.has(s.id)) err(`start.starts[${i}]: id missing or repeated`);
+      startIds.add(s.id);
+      if (!has(places, s.town) || places[s.town].kind !== 'town') err(`start.starts.${s.id}: town "${s.town}" is not a town record`);
+      else if (!s.go && !(places[s.town].at && has(places, places[s.town].at.place))) err(`start.starts.${s.id}: town "${s.town}" has no \`at\` on the overworld (and the start has no \`go\`)`);
+      if (s.go && !has(places, s.go.to)) err(`start.starts.${s.id}: go to unknown place "${s.go.to}"`);
+    }
+    if (S.start && !startIds.has(S.start)) err(`start.yaml: start "${S.start}" is not one of starts`);
     for (const k of S.kits || []) {
       if (k.wield && !has(D.WEAPONS, k.wield)) err(`start.kits.${k.id}: weapon "${k.wield}" unknown`);
       if (k.sidearm && !has(D.WEAPONS, k.sidearm)) err(`start.kits.${k.id}: sidearm "${k.sidearm}" unknown`);

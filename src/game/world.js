@@ -110,6 +110,23 @@
     return t ? t.party.map((p) => Object.assign({}, p, { look: Object.assign({ skin: 1, hair: 1, cloth: 0, build: 1, sprite: null, tint: 0 }, p.look || {}) })) : [];
   }
 
+  // The start cities (start.yaml starts): the one chosen (by id, else `start`, else the first), where it begins
+  // ({to, arrive}: its own `go`, else the town record's `at`), and a world's home town (world.home).
+  function startOf(id) {
+    const S = content().start || {}, list = S.starts || [];
+    return list.find((s) => s.id === id) || list.find((s) => s.id === S.start) || list[0] || null;
+  }
+  function startGo(id) {
+    const s = startOf(id);
+    if (!s) return null;
+    if (s.go) return s.go;
+    const at = ((content().places || {})[s.town] || {}).at;
+    return at ? { to: at.place, arrive: { x: at.x, y: at.y } } : { to: s.town };
+  }
+  const homeOf = (world) => world.home || (startOf() || {}).town;
+  // Where the heroes rise again: the start city that is home.
+  const homeGo = (world) => startGo((((content().start || {}).starts || []).find((s) => s.town === homeOf(world)) || {}).id);
+
   function create(specs, opts) {
     opts = opts || {};
     const S = content().start || {};
@@ -121,7 +138,7 @@
       supplies: Object.assign({ bandages: 0, arrows: 0, bodkins: 0, components: {} }, S.supplies || {}),
       pack: { gear: [], goods: {} },
       flags: {}, quests: {}, standing: {}, rep: { renown: 0, notoriety: 0 },
-      place: S.place || 'stonebridge', location: null, explore: null, maps: {}, npcs: {},
+      home: (startOf(opts.start) || {}).town, place: (startOf(opts.start) || {}).town, location: null, explore: null, maps: {}, npcs: {},
       battle: null, log: [], stats: { kills: 0, fights: 0, rests: 0, deaths: 0 },
       secrets: [], settings: { autoRoll: 'all', aiEnemies: true, gmView: false },
     };
@@ -137,7 +154,7 @@
       if (spec.id) (world.recruited = world.recruited || {})[spec.id] = c.id;
     }
     for (const id of Object.keys(content().factions || {})) G.Factions.standing(world, id);
-    if (opts.log !== false) logLine(world, `Your party arrives at ${((content().places || {})[(opts.go && opts.go.to) || (S.go && S.go.to) || world.place] || {}).name || world.place}.`, 'info');
+    if (opts.log !== false) logLine(world, `Your party arrives at ${((content().places || {})[(opts.go && opts.go.to) || (startGo(opts.start) || {}).to || world.place] || {}).name || world.place}.`, 'info');
     return world;
   }
 
@@ -456,7 +473,7 @@
   }
 
   G.World = {
-    LOOKS, makeCharacter, growAlongPlan, settle, presetParty, heroes, trialParty, create, party, living, active,
+    LOOKS, makeCharacter, growAlongPlan, settle, presetParty, heroes, trialParty, startOf, startGo, homeOf, homeGo, create, party, living, active,
     logLine, advance, clockText, isNight,
     flag, setFlag,
     goodDef, goodCount, addGood, removeGood, loadSupplies, collectSupplies,
