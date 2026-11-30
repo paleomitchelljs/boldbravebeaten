@@ -44,8 +44,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] PixelLab to 7000 (done 2026-11-30, 7009 used, balance 2991): tile pass 2 batches 7-8 (48 sets, `assets/wip/pass2/`),
   none wired. Step 2 + 4 animations (ledger "Cycle of 2026-11-30"): gaps filled; the user's figures and the White
   (`the-white`) animated and in `art.yaml`, not yet given to monsters (phase 5). No idle anims for them.
-  Step 3, sprites for the user to make: vampire; Kawe; human statue (Moelra's Clearer); redo Beren, Yuan-Ti,
-  skeletons, rats; raptor, red drake, fae drake; stand-ins efreet lord, legionnaire, slaver, warlord, prophet.
+  Step 3, sprites for the user to make: vampire; Kawe; human statue (Moelra's Clearer). Stand-ins (a monster drawn
+  with another figure's art) to check: efreet lord (Avatar of Fear in fire colours; `efreeti` exists), legionnaire,
+  slaver, warlord, prophet.
 
 - [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
   Insoma, Chirtavi). Ruled (the user, 2026-11-30): site moves fine to prevent overlap. Kit wall faces show a
@@ -129,7 +130,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Figures: stand-ins (efreet lord, avatar of fear, legionnaire, slaver, warlord, prophet). Unwired figures: wire,
   refit monster. Floating figures don't bob. Waiting: Tevax unarmed, Nagafen skeleton; widow wanted?; Lizardfolk_Alt2
   missing. Ledger: `docs/guide/ANIMATION-LEDGER.md`.
-- [ ] No art: vampire; redo Beren, Yuan-Ti, skeletons, rats; raptor, red drake, fae drake.
+- [ ] No art: vampire. (2026-11-30: raptor, red drake (Singe), fae drake have art and are wired; "redo Beren, Yuan-Ti,
+  skeletons, rats" came from a 2026-11-09 note with no reason given, dropped.)
 
 ## UI
 - [ ] Pixel theme for parley, title, pack, journal, standing; then creation.
