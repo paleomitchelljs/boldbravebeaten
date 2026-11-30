@@ -63,7 +63,8 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   lists cut to the place's levels; 47 standing groups at `levelAt`; outdoor wander chance 0.35 -> 0.08 (PROVISIONAL,
   sim/FINDINGS.md).
 - [ ] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).
-- [ ] 3.9 Update `METHOD.md`; regenerate `w1-gaps.md`.
+- [x] 3.9 Update `METHOD.md`; regenerate `w1-gaps.md`. 2026-11-30: METHOD rewritten to the current passes; layout
+  `gaps:` current.
 
 ## Phase 4. Dungeon plans (`DUNGEONS.md`)
 - [ ] 4.1 One plan per dungeon from the template, in order.

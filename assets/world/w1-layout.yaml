@@ -961,11 +961,12 @@ sites:
 
 # What the tiles still draw badly that the generator cannot count (copied into the gap report), for the next art pass.
 gaps:
-  - "Sea: drawn with the lake water, the same as lakes; the deep-navy sea set (assets/wip/w1/sheets/sea.png) is fetched but not wired (its hue wants shifting first, assets/wip/w1/README.md)."
-  - "Rivers: the lake water with reedy banks; roads cross on fords (_), lakes on rope bridges (=); no current."
-  - "Mountains: open ranges rise on a tall cliff (gcliff in the grassland, jcliff in the jungle; 2x2-squared rock), then boulder ledges and snowy summits. A range the High Road's pass is cut into is the canyon's rock throughout, on 2x2 blocks: three tall granite cliffs stacked by depth (no snow on them)."
-  - "Edges seen and not found: a band repeated across a coast at a place's edge (a screenshot of the user's); not reproduced on bz_1_6's south edge."
-  - "Desert: two places of sand and red rock; one sand texture, no dunes."
-  - "Towns: kit props and front.png's generic houses on a grid of streets (tools/worldgen.js makeTown); cities walled in Barjiy granite (fort) whatever their state; lizard, froglok and sarnak towns have no buildings of their own yet (PLAN 3.4). Five towns keep a door (C) into their old walked or menu map."
-  - "The temple's pyramids are props, not walkable terrain; Chejeumu's blocks use the city wall, with door props in front. Doors marked phase 5 are props that lead nowhere."
-  - "Generated places carry no encounters or wandering monsters of their own yet: only the sites' (the wolves by Isdi, Chejeumu's sarnaks, the orcs)."
+  - "Sea: its own deep set (sea, a recolour), over the lake water at the coast; no surf."
+  - "Rivers: the lake water with reedy banks; roads cross on fords, lakes on rope bridges; no current."
+  - "Mountains: open ranges rise on a tall cliff (2x2-squared rock), then boulder ledges and snowy summits; the High Road pass is canyon rock throughout. Snow and glacier above the Frost Line (Southern Range) are ground, not raised."
+  - "Edges seen and not found: a band repeated across a coast at a place's edge (a screenshot of the user's); not reproduced."
+  - "Desert: dunes only within 6 squares of the coast; inland sand plain. Salt: a recolour of the dunes' crust."
+  - "Cenotes and sinkholes: whole 2x2 blocks (the rim is a cliff set), 6-8 squares across; a sinkhole's centre is water until its pit trap is wired."
+  - "Towns: Zhomelonga from its street plan; the rest kit props and front.png's generic houses on a street grid (makeTown); lizard, froglok, sarnak have no buildings of their own; every city walled in Barjiy granite (fort) until the walls are bought (ART.md 17). Service doors are signs from the kits' props."
+  - "The barge landings use the froglok jetty for every town."
+  - "Doors marked phase 5 are props that lead nowhere; the temple's pyramids are props, not walkable terrain."
