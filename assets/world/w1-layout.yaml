@@ -379,20 +379,16 @@ sites:
   # ---- Walked cities (§3: side 22 ≥ 60k, 18 25-60k, 14 < 25k; walled `fort` until ART.md 17 is bought) ----
   - id: isdi
     at: [-73.75, -19.75]
-    town: {kit: human, side: 18, wall: fort, hall: C}
+    town: {kit: human, side: 18, wall: fort, record: barjiy_city}
     road: [beshwes, karvar, dummar, tsitnii]
-    legend:
-      C: {kind: stairs, to: barjiy_city, sprite: keep, label: "The upper town", on: "·"}
   - id: zhomelonga
     at: [-80.25, 13.75]
     town: {plan: zhomelonga_city}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [sozhozengo, shezheua, numbagagu]
   - id: iitanii
     at: [-102.75, -4.75]
-    town: {kit: human, side: 18, wall: fort, hall: C}
+    town: {kit: human, side: 18, wall: fort, record: burbuma_city}
     road: [insoma, chirtavi, kherba, biyiniy]
-    legend:
-      C: {kind: stairs, to: burbuma_city, sprite: keep, label: "The old town", on: "·"}
   - id: sozhozengo
     at: [-84.75, 14.75]
     town: {kit: lizard, side: 22, wall: fort}
@@ -428,11 +424,13 @@ sites:
     at: [-73.25, -21.25]
     level: 1
     road: [dummar]
+    record: stonebridge        # its menu town: the doors א ב ג are its inn, forge and market; `at` stands at stub
+    stub: [8, 5]
     stamp:
       - "······················"
       - "·XXX····XXX·····XXX···"
       - "·XIX····XKX·····XHX···"
-      - "··+······+·······+····"
+      - "··א······ב·······ג····"
       - "··++++++++++++++++++··"
       - "··+··1·V·+··2····+····"
       - "·P+L·····+······L+M···"
@@ -443,7 +441,10 @@ sites:
       - "·XDX····XDX·····XDX···"
       - "······················"
     legend:
-      I: {kind: stairs, to: stonebridge, sprite: hu_inn, label: "The Tilted Cask (the inn)", on: "·"}
+      I: {kind: prop, sprite: hu_inn, label: "The Tilted Cask (the inn)", on: "·"}
+      א: {kind: enter, location: tilted_cask, town: stonebridge, label: "The Tilted Cask", on: "+"}
+      ב: {kind: enter, location: forge, town: stonebridge, label: "Brannock's Forge", on: "+"}
+      ג: {kind: enter, location: market, town: stonebridge, label: "The Market Row", on: "+"}
       K: {kind: prop, sprite: smithy, label: "The smithy", on: "·"}
       H: {kind: prop, sprite: hu_market_hall, label: "The shop", on: "·"}
       D: {kind: prop, sprite: cottage, label: "A cottage", on: "·"}
@@ -471,9 +472,7 @@ sites:
     town: {kit: lizard, side: 12}
   - id: muawea
     at: [-93.75, 10.25]
-    town: {kit: lizard, side: 12, hall: C}
-    legend:
-      C: {kind: stairs, to: muawi_city, sprite: keep, label: "The causeway into the upper town", on: "·"}
+    town: {kit: lizard, side: 12, record: muawi_city}
   - id: chirtavi
     at: [-101.25, -6.75]
     town: {kit: human, side: 12}
@@ -489,15 +488,13 @@ sites:
     at: [-102.75, 1.25]
     town: {kit: lizard, side: 12}
   - id: shezheua
-    at: [-81.75, 11.75]
+    at: [-81.75, 10.75]            # was 11.75: its stamp lay over the south gate of Zhomelonga (60x50 squares)
     town: {kit: lizard, side: 10}
     road: [mozhimonyo]
   - id: migbo
     at: [-107.75, -23.75]
-    town: {kit: human, side: 10, hall: C}
+    town: {kit: human, side: 10, record: emagshir_city}
     road: [kajam]
-    legend:
-      C: {kind: stairs, to: emagshir_city, sprite: keep, label: "Down to the docks", on: "·"}
   - id: nombangom
     at: [-88.25, -15.25]
     level: 2

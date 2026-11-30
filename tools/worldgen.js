@@ -119,6 +119,7 @@ const zoneAt = (gx, gy) => (gx < 0 || gy < 0 || gx >= GW || gy >= GH) ? null : z
 const CLS = new Array(GW * GH).fill('ocean');
 const REG = new Array(GW * GH).fill('G');
 const RIM = new Uint8Array(GW * GH);          // a caldera's rim (its rock is the rim's, not the mountains')
+const PLAIN = new Uint8Array(GW * GH);        // a town's margin: later passes leave it plain ground
 const FIX = new Uint8Array(GW * GH);          // stamped: later passes leave it
 const ELEV = new Float32Array(GW * GH);       // height (km) with the upland's noise, as the classes were decided by
 const FROST = new Uint8Array(GW * GH);        // above the Frost Line (a `bands` frost rule laid it)
@@ -557,7 +558,7 @@ for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) { if (zoneAt(gx,
 // lake is ringed with sand, its swamp water (pools and murky rivers) with marsh, a stream with the floor.
 {
   const near = (gx, gy, test) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const x = gx + dx, y = gy + dy; if (zoneAt(x, y) && test(I(x, y))) return true; } return false; };
-  const soft = (i) => ['ground', 'dry', 'woods', 'hill', 'swamp'].includes(CLS[i]) && !RIM[i] && !SEAL[i];
+  const soft = (i) => ['ground', 'dry', 'woods', 'hill', 'swamp'].includes(CLS[i]) && !RIM[i] && !SEAL[i] && !PLAIN[i];
   const pool = (i) => { const R = RG[REG[i]]; return !!R.chars.pool && CH[i] === R.chars.pool; };
   const blue = (i) => ['lake', 'river', 'stream'].includes(CLS[i]) && !pool(i);
   const nb = [];
@@ -644,6 +645,17 @@ function alignCliffs() {
 // square's centre)}. Layout `kits`: {house: [...], big: [...], well, green, clutter: [...], gate, legend}. A main street
 // from the gate to the square, cross streets every four rows, buildings fronting them from the north three squares
 // apart, clutter beside the streets. Returns the site's stamp, legend and parity.
+function townRecord(id) {
+  townRecord.c = townRecord.c || {};
+  if (!townRecord.c.places) townRecord.c.places = G.Yaml.parse(fs.readFileSync(path.join(repo, 'data/places.yaml'), 'utf8'));
+  const r = townRecord.c.places[id]; if (!r || r.kind !== 'town' || !r.locations) throw new Error(`town record "${id}" not in places.yaml`);
+  return r;
+}
+// The npcs whose home is a town record (data/npcs.yaml, data/citizens.yaml): [id, npc].
+function townsfolk(id) {
+  if (!townRecord.c.npcs) townRecord.c.npcs = Object.assign({}, ...['npcs', 'citizens'].map((f) => G.Yaml.parse(fs.readFileSync(path.join(repo, `data/${f}.yaml`), 'utf8'))));
+  return Object.entries(townRecord.c.npcs).filter(([, v]) => v && v.home && v.home.place === id);
+}
 function makeTown(s) {
   const t = s.town, K = (L.kits || {})[t.kit]; if (!K) throw new Error(`site ${s.id}: no kit ${t.kit}`);
   const n = t.side; if (n % 2) throw new Error(`site ${s.id}: town side ${n} is odd`);
@@ -675,6 +687,38 @@ function makeTown(s) {
   // The square: a well (a green in a village) at its west end.
   if (sq) g[mid][mid - 3] = n <= 10 && K.green ? K.green : K.well; else if (g[mid - 1][0] === '·') g[mid - 1][0] = K.well;
   for (const [ch, [dx, dy]] of Object.entries(t.marks || {})) { const x = mid + dx, y = mid + dy; if (g[y] && g[y][x] != null) g[y][x] = ch; }
+  // `record`: a town record of places.yaml (its locations, its people) laid in the streets. Each location's door is the
+  // street square in front of one building (the nearest the square first: the big ones for the inn, the market, the
+  // temple); the record's `at` is the square beside the well. Its citizens stand on street squares clear of the main
+  // street and the square.
+  const doors = [], folk = [];
+  let stubAt = null;
+  if (t.record) {
+    const rec = townRecord(t.record), base = 0x4e00 + 24 * (L.sites || []).findIndex((x) => x.id === s.id);
+    let nl = 0;
+    rec.locations.forEach((loc, k) => {
+      // Past the buildings there are (a small town), a second door of one: the street square beside its first.
+      let b = taken[k], dx = 0;
+      if (!b) {
+        for (let r = 0; r < taken.length * 4 && !b; r++) {
+          const c = taken[(k + r) % taken.length], d = [1, -1, 2, -2][Math.floor(r / taken.length)];
+          if (g[c[1] + 1][c[0] + d] === '+' && !doors.some((o) => o.at[0] === c[0] + d && o.at[1] === c[1] + 1)) { b = c; dx = d; }
+        }
+        if (!b) { console.warn(`site ${s.id}: no building for ${loc.id}`); return; }
+      }
+      const ch = String.fromCharCode(base + nl++), [x, y] = b;
+      g[y + 1][x + dx] = ch; doors.push({ ch, loc, at: [x + dx, y + 1] });
+    });
+    stubAt = sq ? [mid - 2, mid] : [mid, mid];
+    // Citizens: up to three, on street squares west of the main street, off the square.
+    const sts = [];
+    for (let y = 0; y < n; y++) for (let x = 0; x < mid - 3; x++) if (g[y][x] === '+' && Math.abs(y - mid) > 1) sts.push([x, y]);
+    for (const [id, v] of townsfolk(t.record).slice(0, 3)) {
+      if (!sts.length) break;
+      const q = sts.splice(Math.floor(h(nl, 5, 7) * sts.length), 1)[0], ch = String.fromCharCode(base + nl++);
+      g[q[1]][q[0]] = ch; folk.push({ ch, id, name: v.name, title: v.title, at: q });
+    }
+  }
   // Clutter beside the streets, not under a building's eaves (the square east of one).
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     if (g[y][x] !== '·' || taken.some(([a, b]) => b === y && a === x - 1)) continue;
@@ -693,8 +737,14 @@ function makeTown(s) {
   if (wt && K.gate) out[W - 2][mid + wt] = K.gate;
   // Turn it so the gateway faces `gate`.
   const turn = (a) => a[0].map((_, x) => a.map((r) => r[x]).reverse());   // a quarter turn clockwise
-  for (let k = { S: 0, W: 1, N: 2, E: 3 }[t.gate || 'S']; k > 0; k--) out = turn(out);
-  return { stamp: out.map((r) => r.join('')), legend: Object.assign({}, K.legend, s.legend || {}), parity: wt ? 1 : s.parity };
+  const turns = { S: 0, W: 1, N: 2, E: 3 }[t.gate || 'S'];
+  for (let k = turns; k > 0; k--) out = turn(out);
+  const mv = ([x, y]) => { for (let k = turns; k > 0; k--) [x, y] = [W - 1 - y, x]; return [x, y]; };   // a quarter turn clockwise, as `turn`
+  const lg = Object.assign({}, K.legend, s.legend || {});
+  for (const d of doors) lg[d.ch] = { kind: 'enter', location: d.loc.id, town: t.record, label: d.loc.name, on: '+' };
+  for (const f of folk) lg[f.ch] = { kind: 'npc', npc: f.id, label: f.title ? `${f.name}, ${f.title.toLowerCase()}` : f.name, on: '+' };
+  const here = ([x, y]) => mv([x + 1 + wt, y + 1 + wt]);
+  return { stamp: out.map((r) => r.join('')), legend: lg, parity: wt ? 1 : s.parity, gateSq: mv([mid + wt, W - 1]), stubTown: t.record, stubAt: stubAt && here(stubAt) };
 }
 
 // A town's plan (tools/citygen.js, assets/world/towns/<town>.yaml): `town: {plan: <town id>}` lays its streets and
@@ -797,18 +847,24 @@ const OWNER = [];                              // square -> the site whose stamp
 const ROCK = new Set(['mountain', 'ledge', 'summit', 'rim', 'crag', 'cledge', 'csummit']);
 const SEA = new Set(['lake', 'ocean']);
 function fitLand(s, x0, y0, w, h, st) {
-  const m = s.fit ?? 1, reach = 6;
+  const m = s.fit ?? (s.town ? (s.town.margin ?? 3) : 1), reach = 6;
   let n = 0;
   const toLand = (i) => {
     if (FIX[i] || SEAL[i]) return;
     if (isCliff(i)) for (const j of blockOf(i)) if (!FIX[j] && isCliff(j)) clearSq(j);
     if (SEA.has(CLS[i]) || ROCK.has(CLS[i]) || RIM[i] || !walkCh(CH[i])) { CLS[i] = 'ground'; RIM[i] = 0; CH[i] = groundCh(i); n++; }
   };
+  // A town's margin is plain ground whatever it was (swamp, forest, hill, dry): rivers, streams and roads stay.
+  const plain = (i) => {
+    toLand(i);
+    if (!FIX[i] && !SEAL[i] && !['ground', 'river', 'stream', 'road', 'bridge', 'ford'].includes(CLS[i])) { CLS[i] = 'ground'; CH[i] = groundCh(i); n++; }
+    PLAIN[i] = 1;
+  };
   const inside = (x, y) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h;
   for (let y = y0 - m; y < y0 + h + m; y++) for (let x = x0 - m; x < x0 + w + m; x++) {
     if (!zoneAt(x, y)) continue;
     if (inside(x, y)) { const c = st[y - y0][x - x0]; if (c === ' ' || (c !== '·' && c !== '+' && groundOf(c))) continue; }
-    toLand(I(x, y));
+    if (s.town) plain(I(x, y)); else toLand(I(x, y));
   }
   // An island? Walk the land (anything not lake or sea) out from the stamp.
   const far = (x, y) => x < x0 - m - reach || y < y0 - m - reach || x >= x0 + w + m + reach || y >= y0 + h + m + reach;
@@ -871,7 +927,8 @@ function stampSite(s) {
     const par = s.maze ? 1 : s.parity;
     if (par != null) { if ((x0 - par) % 2) x0 -= 1; if ((y0 - par) % 2) y0 -= 1; }
     s.origin = [x0, y0];
-    if (s.planGate) { const gx = x0 + s.planGate[0], gy = y0 + s.planGate[1], gz = zoneAt(gx, gy); townStubs[s.planTown] = { place: gz.id, x: gx - gz.c * N, y: gy - gz.r * N }; }
+    if (s.stub) { s.stubAt = s.stub; s.stubTown = s.record; }
+    if (s.stubAt || s.planGate) { const [px, py] = s.stubAt || s.planGate, gx = x0 + px, gy = y0 + py, gz = zoneAt(gx, gy); townStubs[s.stubTown || s.planTown] = { place: gz.id, x: gx - gz.c * N, y: gy - gz.r * N }; }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const j = I(x0 + x, y0 + y);
       if (st[y][x] !== ' ' && !zoneAt(x0 + x, y0 + y)) throw new Error(`site ${s.id}: stamp off the map at ${x0 + x},${y0 + y}`);
@@ -884,6 +941,7 @@ function stampSite(s) {
       let c = st[y][x]; if (c === ' ') continue;
       const lgz = legendIn(zz, c);
       if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: groundCh(i) });
+      if (lgz[c] && lgz[c].on === '+') { lgz[c] = Object.assign({}, lgz[c], { on: chOf(i, 'road') }); CLS[i] = 'road'; }
       if (c === '+') { c = chOf(i, 'road'); anchors.push([gx, gy]); CLS[i] = 'road'; }
       else if (c === '·') c = groundCh(i);
       if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: zz.id, at: [gx - zz.c * N, gy - zz.r * N] }); c = groundCh(i); }
@@ -906,6 +964,14 @@ function stampSite(s) {
       CH[i] = c; FIX[i] = 1;
     }
     anchors.push(...cv.mouths);
+  }
+  // A walled or planned town's roads start at its gate: the road squares on the stamp's edge, else all of them.
+  if (stamp && s.town && anchors.length) {
+    const [x0, y0] = s.origin, h = stamp.length, w = stamp[0].length;
+    // (the square just outside each, in the margin: a road starts there, so it leaves the gate along the road)
+    const out = ([x, y]) => [x === x0 ? x - 1 : x === x0 + w - 1 ? x + 1 : x, y === y0 ? y - 1 : y === y0 + h - 1 ? y + 1 : y];
+    const edge = anchors.filter(([x, y]) => x === x0 || y === y0 || x === x0 + w - 1 || y === y0 + h - 1).map(out).filter(([x, y]) => zoneAt(x, y));
+    if (edge.length) anchors.splice(0, anchors.length, ...edge);
   }
   if (!anchors.length) anchors.push(s.g);
   siteAnchor[s.id] = anchors;
@@ -1009,7 +1075,7 @@ const bandSquares = (b, bi) => {
   }
   return out;
 };
-const bandFree = (i) => !FIX[i] && !SEAL[i] && !RIM[i];
+const bandFree = (i) => !FIX[i] && !SEAL[i] && !RIM[i] && !PLAIN[i];
 const SNOWABLE = new Set(['ground', 'dry', 'woods', 'forest', 'hill', 'swamp']);
 const pitsAt = [];
 const bandLog = [];
@@ -1099,7 +1165,7 @@ if (TER.falls) {
     fallsAt.push([sq.gx, sq.gy]);
     for (let dy = -2; dy <= 0; dy++) for (const dx of [-2, -1, 1, 2]) {
       const i = I(sq.gx + dx, sq.gy + dy);
-      if (!zoneAt(sq.gx + dx, sq.gy + dy) || !sameZoneXY(sq.gx, sq.gy, sq.gx + dx, sq.gy + dy) || FIX[i] || ['river', 'stream', 'lake', 'ocean'].includes(CLS[i])) continue;
+      if (!zoneAt(sq.gx + dx, sq.gy + dy) || !sameZoneXY(sq.gx, sq.gy, sq.gx + dx, sq.gy + dy) || FIX[i] || PLAIN[i] || ['river', 'stream', 'lake', 'ocean'].includes(CLS[i])) continue;
       CLS[i] = 'mountain'; CH[i] = chOf(i, 'mountain');
     }
     const lg = (legendOf[sq.z.key] = legendOf[sq.z.key] || {});
