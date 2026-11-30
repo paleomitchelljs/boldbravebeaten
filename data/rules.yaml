@@ -170,9 +170,13 @@ game:
   # place's wandering table is drawn (its `nothing` entries still count). A loud thing adds `noise` minutes to the
   # count at once. The best perception in the party hears them coming (TN `hearTn`); if it fails, the party is caught
   # off guard. A party sneaking makes a group stealth check against the wanderers and lets them pass on a success.
+  # PROVISIONAL (play note, world HANDOFF 2026-11-11: "random encounters too frequent; foes should stand on the map unless
+  # resting"): on the open world (a place with `open`) the chance is `outdoorChance`; foes there mostly stand on the map
+  # (worldgen "Wanderers": standing groups), and the camp roll (camp.wanderingChance) stays the main draw. sim/FINDINGS.md.
   wanderers:
     every: 20
     chance: 0.35
+    outdoorChance: 0.08
     hearTn: 8
     noise: {force: 10, fight: 15, trap: 5}
   noticeDistance: 4          # tiles at which an awake group notices an unhidden party

@@ -1121,8 +1121,11 @@ const bandFree = (i) => !FIX[i] && !SEAL[i] && !RIM[i] && !PLAIN[i];
 const SNOWABLE = new Set(['ground', 'dry', 'woods', 'forest', 'hill', 'swamp']);
 const pitsAt = [];
 const bandLog = [];
+const BANDID = new Int8Array(GW * GH).fill(-1);          // the smallest band (by box) over each square: its wander list and standing foes
+const bandArea = (b) => (b.box[1] - b.box[0]) * (b.box[3] - b.box[2]);
 BANDS.forEach((b, bi) => {
   const sq = bandSquares(b, bi), count = {};
+  for (const i of sq) if (BANDID[i] < 0 || bandArea(b) < bandArea(BANDS[BANDID[i]])) BANDID[i] = bi;
   const bump = (k, n = 1) => { count[k] = (count[k] || 0) + n; };
   (b.rules || []).forEach((r, ri) => {
     const regs = r.reg ? new Set(r.reg) : null;
@@ -1572,6 +1575,7 @@ const POOL = [...'ŧɨƥǥǿʀƙϻƨçαβδεζηθικλμνξπρστυφχψ
   }
 }
 
+const FIXPRE = FIX.slice();   // what is stamped (sites, roads, herds) before the props: the standing foes keep clear of it
 // ---- Scattered props: trees, bushes, rocks, reeds ---------------------------------------------------------------------------
 // By the square's region and class (the layout's `scatter`); `shore` for squares beside a lake or a river, `edge` for
 // a square of one region within three of another's (the jungle's ferns out onto the grass). A solid prop only where
@@ -1670,6 +1674,57 @@ checkKept();
       (z.pockets = z.pockets || []).push({ at: [s.g[0] - z.c * N, s.g[1] - z.r * N], level: s.level, r: pk.r, fade: pk.fade });
     }
   }
+}
+
+// ---- Wanderers and standing foes: by region and level (the layout's `wander`, `standing`) --------------------------------
+// A band (else the biome region) has `wander`: weighted groups, each with `levels: [lo, hi]` (the open-land levels it fits:
+// OVERWORLD §6, tier I 1-3, II 4-5, III 6-7, IV 8-10; a `template` foe is made at the level met). Each place gets the list of
+// the band most of it lies in, cut to the groups that fit its level or a door pocket's (explore.js wanderingFor cuts again
+// to the square's level). `standing` ({per, gap, clear}) lays groups of the same list on open ground, each at least `gap`
+// from the next and `clear` from a road or a site, at the level of its square, a monster square with its own encounter.
+const standCount = {};
+{
+  const areaOf = (i) => { const b = BANDS[BANDID[i]]; return b && b.wander ? b : RG[REG[i]]; };
+  const areaName = (A) => A.id || ('biome ' + Object.keys(RG).find((k) => RG[k] === A));
+  const nearFix = (gx, gy, r) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const j = I(gx + dx, gy + dy); if (FIXPRE[j] || CLS[j] === 'road' || CLS[j] === 'bridge' || CLS[j] === 'ford') return true; } return false; };
+  const fits = (e, lv) => !e.levels || (lv >= e.levels[0] && lv <= e.levels[1]);
+  const made = (e, lv) => e.foes.map((f) => f.template && f.level == null ? { ...f, level: lv } : f);
+  for (const z of Object.values(zones)) {
+    if (z.kept) continue;
+    const zx0 = z.c * N, zy0 = z.r * N, votes = new Map();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = areaOf(I(zx0 + x, zy0 + y)); votes.set(a, (votes.get(a) || 0) + 1); }
+    const main = [...votes.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const lvls = [z.level, ...(z.pockets || []).map((k) => k.level)];
+    if (main.wander) z.wandering = (z.wandering || []).concat(main.wander.filter((e) => lvls.some((lv) => fits(e, lv))).map((e) => ({ w: e.w, levels: e.levels, foes: e.foes, text: e.text })));
+    const byArea = new Map();
+    for (let y = 3; y < N - 3; y++) for (let x = 3; x < N - 3; x++) {
+      const gx = zx0 + x, gy = zy0 + y, i = I(gx, gy), A = areaOf(i);
+      if (!A.standing || !['ground', 'dry', 'woods', 'thorn'].includes(CLS[i]) || FIXPRE[i] || isLegend(gx, gy)) continue;
+      let open = true; for (let dy = -1; dy <= 1 && open; dy++) for (let dx = -1; dx <= 1; dx++) if (!walkCh(CH[I(gx + dx, gy + dy)]) || isLegend(gx + dx, gy + dy)) { open = false; break; }
+      if (open && !nearFix(gx, gy, A.standing.clear || 5)) { if (!byArea.has(A)) byArea.set(A, []); byArea.get(A).push([gx, gy]); }
+    }
+    let k = 0;
+    if (process.env.DBG) console.log(z.id, z.level, [...byArea.entries()].map(([A, c]) => areaName(A) + ':' + c.length).join(' '));
+    for (const [A, cand] of byArea) {
+      const S = A.standing, want = S.per * cand.length / (N * N), n = Math.floor(want) + (hash(z.r, z.c, 411) < want % 1 ? 1 : 0), placed = [];
+      cand.sort((a, b) => hash(a[0], a[1], 413) - hash(b[0], b[1], 413));
+      for (const [gx, gy] of cand) {
+        if (placed.length >= n) break;
+        if (placed.some(([px, py]) => Math.max(Math.abs(px - gx), Math.abs(py - gy)) < (S.gap || 10))) continue;
+        const lv = G.Explore.levelAt({ level: z.level, pockets: z.pockets }, gx - zx0, gy - zy0), list = A.wander.filter((e) => fits(e, lv));
+        if (!list.length) continue;
+        const tot = list.reduce((a, e) => a + (e.w || 1), 0); let r = hash(gx, gy, 415) * tot, pick = list[0];
+        for (const e of list) { r -= e.w || 1; if (r < 0) { pick = e; break; } }
+        const id = 'stand' + (++k), lg = (legendOf[z.key] = legendOf[z.key] || {}), i = I(gx, gy);
+        const ch = POOL.find((x) => !lg[x]); if (!ch) break;
+        lg[ch] = { kind: 'monster', encounter: id, label: pick.label || 'A band', on: CH[i] };
+        z.encounters = Object.assign(z.encounters || {}, { [id]: { foes: made(pick, lv), text: pick.text } });
+        CH[i] = ch; FIX[i] = 1; placed.push([gx, gy]);
+        standCount[areaName(A)] = (standCount[areaName(A)] || 0) + 1;
+      }
+    }
+  }
+  console.log('standing foes: ' + Object.entries(standCount).map(([k, v]) => `${k} ${v}`).join(', '));
 }
 const biomeWord = { G: 'grassland', F: 'forest', J: 'jungle', D: 'desert' };
 for (const z of Object.values(zones)) {

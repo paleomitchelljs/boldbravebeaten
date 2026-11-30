@@ -292,8 +292,10 @@
     ex.clock = world.minutes;
     while (ex.danger >= cw.every) {
       ex.danger -= cw.every;
-      if (!R.chance(cw.chance)) continue;
-      const w = wanderingFor(world);
+      const pl = place(world);
+      if (!R.chance(pl && pl.open && cw.outdoorChance != null ? cw.outdoorChance : cw.chance)) continue;
+      const lv = levelAt(pl, ex.x, ex.y);
+      const w = wanderingFor(world, lv);
       if (!w || w.nothing) continue;
       const party = W.active(world);
       // Tracker (feat): heard first, so never surprised, and a chance to slip away even when not sneaking.
@@ -304,7 +306,7 @@
         if (r.ok) { ev.push({ type: 'log', text: `${w.text ? w.text + ' ' : ''}You keep still, and they pass you by.`, cls: 'find' }); continue; }
       }
       const heard = S.bestCheck(party, 'perception', cw.hearTn || 8, 0);
-      ev.push({ type: 'wander', spec: { foes: w.foes, text: w.text, name: 'Wanderers', level: levelAt(place(world), ex.x, ex.y) }, check: heard, surprise: heard.ok || track ? null : 'party' });
+      ev.push({ type: 'wander', spec: { foes: w.foes, text: w.text, name: 'Wanderers', level: lv }, check: heard, surprise: heard.ok || track ? null : 'party' });
       ex.danger = 0;
       return;
     }
@@ -971,9 +973,16 @@
     return Math.round(lv);
   }
 
-  function wanderingFor(world) {
-    const p = place(world);
-    return p && p.wandering ? R.weighted(p.wandering) : null;
+  // One draw from the place's wandering table. A group with `levels: [lo, hi]` is drawn only at a level inside it (the
+  // square's, by levelAt, if none is given); a `template` foe with no level is made at that level. Null if none fits.
+  function wanderingFor(world, level) {
+    const p = place(world), ex = world.explore;
+    if (!p || !p.wandering) return null;
+    const lv = level != null ? level : ex && ex.x != null ? levelAt(p, ex.x, ex.y) : (p.level || 1);
+    const list = p.wandering.filter((e) => !e.levels || (lv >= e.levels[0] && lv <= e.levels[1]));
+    if (!list.length) return null;
+    const w = R.weighted(list);
+    return w.foes && w.foes.some((f) => f.template && f.level == null) ? { ...w, foes: w.foes.map((f) => f.template && f.level == null ? { ...f, level: lv } : f) } : w;
   }
 
   // What a person on the map offers besides talk (a priest's healing, a merchant's stall, a trainer): `services` is a

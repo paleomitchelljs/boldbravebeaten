@@ -1,5 +1,22 @@
 # Simulation findings
 
+## Open-world wanderers: rarer outdoors (2026-11-30; World 3.7; PROVISIONAL, `rules.yaml game.wanderers.outdoorChance`)
+
+Play note (world HANDOFF, 2026-11-11): random encounters too frequent; foes should stand on the map unless resting.
+
+| | before | after |
+|---|---|---|
+| Chance per 20-minute check, open world | 0.35 | 0.08 |
+| Checks in `exploreDay` (960 steps x 10 s = 160 min) | 8 | 8 |
+| Wanders per exploration day (expected) | 2.8 | 0.64 |
+| Hours of walking per wander | 2.9 | 12.5 |
+| Camp roll (`camp.wanderingChance`) | 0.25 | 0.25 (unchanged: rest is the main draw) |
+| Standing groups on the open world | 0 (herds only) | 47 (`stand*` encounters) |
+
+- `node tools/pace.js` counts steps with no fights, so it does not move (temple: 1013 steps, as before); the table is arithmetic from the check clock.
+- Dungeons and hand-built places keep 0.35. Outdoors, groups are drawn by the square's level (`Explore.levelAt`), not the place's.
+- Group strength is by `levels` and group size (monster stats are fixed); tiers by level: I 1-3, II 4-5, III 6-7, IV 8-10. Not simulated against parties: run `node tools/tiers.js --enc <place>/stand1` before trusting a tier.
+
 ## Combat review step 1: mortal wounds and the dying clock (2026-11-29; `archive/docs/melee/reports/review-1-report.md`)
 
 Seed 4242, party of 3; before is `c6bae5ac`. Undefended blows (`sim/probe-blows.js`): the hill giant's club downs a
