@@ -2333,22 +2333,6 @@ w1:
         - [0, 2, ".....01..12..10."]
         - [0, 3, ".01..12..10....."]
   props:
-    # The five cities seen from outside (assets/wip/w1/cities; PixelLab objects, 256 px: four squares wide).
-    city_zhomelonga: [../cities.png, 0, 0, 256, 256]
-    city_muawi: [../cities.png, 256, 0, 256, 256]
-    city_burbuma: [../cities.png, 512, 0, 256, 245]
-    city_barjiy: [../cities.png, 768, 0, 256, 243]
-    city_emagshir: [../cities.png, 1024, 0, 256, 240]
-    # World 2.4 (ART.md 16, 2026-11-29; bible looks): the walked cities without one. Isdi, Iitanii replace barjiy, burbuma.
-    city_isdi: [../cities.png, 1280, 0, 256, 256]
-    city_iitanii: [../cities.png, 1536, 0, 256, 246]
-    city_sozhozengo: [../cities.png, 1792, 0, 256, 250]
-    city_numbagagu: [../cities.png, 2048, 0, 256, 256]
-    city_edhavab: [../cities.png, 2304, 0, 256, 253]
-    city_insoma: [../cities.png, 2560, 0, 256, 256]
-    city_muulautlu: [../cities.png, 2816, 0, 256, 238]
-    city_ixiumu: [../cities.png, 3072, 0, 256, 256]
-    city_moelra: [../cities.png, 3328, 0, 256, 256]
     pit: [../traps.png, 4512, 0, 46, 46]
     pine: [props.png, 111, 0, 62, 115]
     fir: [../tarn/props.png, 1761, 0, 118, 118]

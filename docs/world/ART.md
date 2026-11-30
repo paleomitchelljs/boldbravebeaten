@@ -26,9 +26,8 @@
 | 13 | Culture kits for menu towns, villages: human, froglok (pile/reed), sarnak | lizard: `art/towns/zhomelonga/` | 90 (30 each) | A human; B froglok; C sarnak |
 | 14 | Village props per culture (green, well, inn sign, stalls) | some (`roadinn`, `stall`, `signpost`) | 60 (15 each) | A human; B lizard, froglok; C sarnak |
 | 15 | Menu-town gate object per culture | — | 40 (10 each) | A human; B lizard, froglok; C sarnak |
-| 16 | City seen from outside | Zhomelonga, Muawea, Isdi, Iitanii, Migbo (`assets/wip/w1/cities/`) | 60 (6 × 10) | B |
+| 16 | ~~City seen from outside~~ Dropped (the user, 2026-11-29): no city pictures; cities are clusters of buildings. 90 spent in error, props removed | — | 0 | — |
 | 17 | City wall per city, at least per state (ruled 2026-11-29). Tall set over the city's ground, like `citywall` | Barjiy granite (`citywall`, Isdi) | 25 each | see below |
-| 18 | Zhomelonga seen from outside, redone to the bible | `city_zhomelonga` (off) | 10 | A |
 
 Walls (bible "Architecture and look"):
 
@@ -80,5 +79,5 @@ Walked-city kits (≈30 each, 10 cities) belong to 3.4, not this budget.
 Budget: all, ≤ 745 (the user, 2026-11-29). Spend A, then B, then C. Balance 7217 (2026-11-29, after 2.4 A, B); stop 6918.
 
 Done 2026-11-29: 2, 3, 4, 5 (A, B ground); 12 (wall); 13 human (3 kits), froglok (2); 14 human, lizard, froglok;
-15 human, lizard, froglok. Then: 6 (cenote retry, good), 13-15 sarnak, 16 (nine cities), every door (+ Namba).
+15 human, lizard, froglok. Then: 6 (cenote retry, good), 13-15 sarnak, 16 (nine cities: wasted, dropped), every door (+ Namba).
 Log: `assets/wip/w1/README.md`. Balance 6952 (stop 6918). Not bought: 11 joins (175; recheck after 3.1).

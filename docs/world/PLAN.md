@@ -39,7 +39,9 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
   `wall:` terrain per site (ART.md 17), `fort` the default.
 - [ ] 3.2 `tools/worldgen.js`: multi-home levels, keep slots, new terrain.
 - [ ] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
-- [ ] 3.4 Menu towns for §3; walked cities in order.
+- [ ] 3.4 Settlements as overworld clusters (§3, ruled 2026-11-29: seamless, no town maps, no city pictures): citygen
+  and `tools/buildings.py` lay kit buildings, streets, walls into the overworld place; services and citizens on
+  squares; retire `*_city` maps and `data/cities.yaml` town places (save bump); every tier, walked cities in order.
 - [ ] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
 - [ ] 3.5a Rename ids (D9) with a save migration.
 - [ ] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed).

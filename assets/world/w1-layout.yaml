@@ -483,8 +483,8 @@ sites:
     encounters:
       spectres: {foes: [{monster: spectre}, {monster: spectre}], text: "Two pale shapes come round the tower without touching the ground. The air goes cold as a cellar, and they lift their scythes."}
 
-  # The cities: a gate into each town (the town's exit arrives on C). Each city is one picture four squares wide
-  # (art/worldtiles/cities.png), its feet on C; the x squares are the rest of its walls.
+  # The cities: a gate into each town (the town's exit arrives on C); the x squares are sealed stand-ins. To be
+  # replaced at 3.1/3.4: a city is an open cluster of buildings on the overworld, never one picture (CLAUDE.md).
   - id: zhomelonga
     at: [-80.2, 13.6]
     road: [muawea, exeomo]

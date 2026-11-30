@@ -18,6 +18,8 @@ Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done (2.3 ticks when
 3. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
    set (world HANDOFF, fault).
    Add Nambawia (ruled). Give each city site its own wall terrain (default `fort`; ART.md 17, ruled 2026-11-29).
+   Settlements (ruled 2026-11-29): open clusters walked on the overworld, no town maps, no city pictures
+   (`CLAUDE.md`, OVERWORLD §3, PLAN 3.4). Size each site's stamp for real streets.
 4. Ask the user for a PixelLab budget: city walls (ART.md 17, 200-225), Zhomelonga outside (18, 10), joins (11).
 5. Open rulings: `docs/world/HANDOFF.md` "Rulings".
 

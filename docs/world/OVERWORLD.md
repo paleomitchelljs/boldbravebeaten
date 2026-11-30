@@ -114,14 +114,19 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 - Names: Eyenome, Eyenuma, Exeomo caldera, Southern Range summit.
 
 ## 3. Settlement tiers
+Ruled 2026-11-29 (the user): every settlement is an open cluster of kit buildings on the overworld, walked there
+(seamless). No separate town maps; no picture, gate or stamp object stands for a place. Shops, inns, temples, trainers,
+factions and citizens sit on overworld squares. "Menu town" below = a town with those services, not a menu screen.
+A gate object is only a gateway in a wall. Walls per city, at least per state (`ART.md` 17).
+
 Rules (PROVISIONAL, 2026-11-29):
 - Walked: the 11 cities. Order: Isdi, Zhomelonga, Iitanii, then by dungeon. Stamp by peak pop: ≥ 60k 5 × 5; 25-60k
   4 × 4; < 25k 3 × 3.
-- Menu town: ≥ 2 road links (§4), a dungeon door, or ≥ 25k. Gate stamp; inn, shop, temple, trainer, factions.
+- Menu town: ≥ 2 road links (§4), a dungeon door, or ≥ 25k. Cluster; inn, shop, temple, trainer, factions.
   3 × 3 if ≥ 25k, else 2 × 2.
 - Village: ≥ 7k; may sit on a road. Props, green, inn. 2 × 2.
 - Hamlet: < 7k. Props, well. 1 × 1.
-- Stamp = squares on the 64 grid. Kit = `ART.md` 11 (lizard, human, froglok, sarnak). Style = regional variant.
+- Stamp = overworld squares the cluster covers (64 grid; may grow when drawn at street scale, 3.4). Kit = `ART.md` 11 (lizard, human, froglok, sarnak). Style = regional variant.
 
 | Place | Tier | Stamp | Kit | Style | Peak pop |
 |---|---|---|---|---|---|

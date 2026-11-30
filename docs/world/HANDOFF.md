@@ -3,6 +3,10 @@
 Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Rulings
+- [x] Cities (2026-11-29): open-world clusters of buildings, never one picture or decor item. `city_*` removed.
+  Seamless: no separate town maps. Towns and villages too (OVERWORLD §3).
+- [ ] Doors that picture a whole place (`entry_ingouma`, `entry_ihizingo`, `entry_shegambea`, `entry_omomi`,
+  `entry_inggomi`): same rule? Use only as a door piece, or build the place as terrain.
 - [ ] Look at the preview (v9): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. Register markers, 64 grid.
 - [x] Fauna (2026-11-29): reptiles on W1, mammals on Uvue. Dwarves include gnomes (Exeomo crew from Mihlin). New
   characters placed (bible `art_inventory.md`); new dungeon Namba (§2); the White redrawn to its sprite. Open:
@@ -34,9 +38,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] City walls: Barjiy granite on every city until `ART.md` 17 is bought; worldgen needs a wall terrain per site (3.1-3.2).
 - [ ] `tools/plaingrounds.py` over `assets/wip/w1/plain.json` no longer reproduces the committed plain sheets; `grade.py`
   over the folder re-grades hand-toned sets. Fix before the next full run (`assets/wip/w1/README.md`, 2.4).
-- [ ] Settlement props (`hu_ fr_ lz_ sa_`), gates, kits, `city_*`, `entry_*` made, not placed (3.1-3.4).
-- [ ] Four city pictures paint ground to the edge (Isdi, Sozhozengo, Numbagagu, Insoma); Zhomelonga's (2026-11-24) is off the bible: thatch, pyramid, smelter v grey limestone, blue-tiled flat roofs,
-  Throne Hill, Far Bank on stilts. Redo: 10.
+- [ ] Settlement props (`hu_ fr_ lz_ sa_`), gates, kits, `entry_*` made, not placed (3.1-3.4).
 - [ ] Cenote's limestone top has no join to the jungle floor. Joins (ART.md 11) unbought: budget spent (6952).
 - [ ] Repeated band across a coast at a place edge (IMG_7111): not reproduced.
 - [ ] Missing joins: hill|savanna, path|savanna, crag|hill, crag|floor, marsh|sand, floor|water, sand|savanna.

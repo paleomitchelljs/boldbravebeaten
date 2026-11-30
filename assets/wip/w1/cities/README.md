@@ -1,4 +1,9 @@
-# The five cities seen from outside (2026-11-24)
+# The cities seen from outside (2026-11-24) — RETIRED
+
+**Retired 2026-11-29 (the user):** cities are never one picture; they are open clusters of buildings. Props and
+`art/worldtiles/cities.png` removed. Kept for the record only. Don't reuse.
+
+## Original notes
 
 TILES_TO_GET W1 item 7. One PixelLab `create_1_direction_object` each (256 px, top-down view, 10 generations), drawn
 as the `C` prop of every city stamp in `assets/world/w1-layout.yaml`: the picture stands four squares wide on the
