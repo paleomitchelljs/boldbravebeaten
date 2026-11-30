@@ -14,6 +14,8 @@ continent: [-86.25, -0.25]  # a land cell on the continent: its connected land i
 minLand: 8                  # a slot with fewer land cells than this is left out (unless a site is in it)
 homes: [isdi, zhomelonga, iitanii]   # the starts: levels rise with the places to the nearest; the first roots connectivity
 level: {base: 1, per: 0.6, max: 10, pocket: {r: 12, fade: 24}}   # a site's `level:` holds within r squares, blends to open land by fade
+keep: []                    # places copied unchanged from data/outdoors.yaml (neighbours' edges meet them), e.g. [bz_8_8]
+overlays: []                # hand edits laid over a place after generation: [{place: bz_8_8, at: [x, y], rows: [...], legend: {...}}]
 
 tileset: w1                 # every place draws from it, so land runs on across a place's edge as it lies
 

@@ -896,7 +896,73 @@ function stampSite(s) {
   if (!anchors.length) anchors.push(s.g);
   siteAnchor[s.id] = anchors;
 }
+// ---- Keep slots and overlays (OVERWORLD.md §9) ----------------------------------------------------------------------
+// `keep: [id]`: a place copied from the current outdoors file (the output path, or `--keep-from`, read before it is rewritten); its
+// squares are FIX, so roads, joins and terrain passes leave it, and the neighbours' squares across its exits are made
+// walkable and given the matching exit letters. `overlays`: hand edits laid over a place before diagonals and joins.
+const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' };
+const DIRN = { N: 'North', S: 'South', E: 'East', W: 'West' };
+const DIR4 = { W: [-1, 0], E: [1, 0], N: [0, -1], S: [0, 1] };
+const setCls = (i) => { const c = CH[i]; if (CLS[i] === 'road' && walkCh(c)) return; CLS[i] = walkCh(c) ? 'ground' : wetCh(c) ? 'lake' : 'mountain'; RIM[i] = 0; SEAL[i] = 0; };
+function keepPlaces() {
+  const want = L.keep || [];
+  if (!want.length) return;
+  const oldPath = path.resolve(opt('--keep-from') || outPath), old = fs.existsSync(oldPath) ? G.Yaml.parse(fs.readFileSync(oldPath, 'utf8')) : {};
+  for (const id of want) {
+    const z = Object.values(zones).find((q) => q.id === id), p = old[id];
+    if (!z) { console.warn(`keep ${id}: not a place of this layout; dropped`); continue; }
+    if (!p || !Array.isArray(p.map)) { console.warn(`keep ${id}: not in ${path.relative(repo, oldPath)}; dropped`); continue; }
+    if (p.map.length !== N || p.map.some((r) => [...r].length !== N)) { console.warn(`keep ${id}: grid is ${p.map.length} rows, not ${N}; dropped`); continue; }
+    z.kept = p; z.over.name = p.name; z.over.blurb = p.blurb;
+    legendOf[z.key] = JSON.parse(JSON.stringify(p.legend || {}));
+    z.encounters = JSON.parse(JSON.stringify(p.encounters || {}));
+    z.wandering = p.wandering ? JSON.parse(JSON.stringify(p.wandering)) : undefined;
+    p.map.forEach((row, y) => [...row].forEach((c, x) => { const i = I(z.c * N + x, z.r * N + y); CH[i] = c; FIX[i] = 1; setCls(i); }));
+  }
+  // Exits: the square across each kept exit becomes the facing letter (walkable, fixed).
+  for (const z of Object.values(zones)) {
+    if (!z.kept) continue;
+    z.keptExits = [];
+    const lg = legendOf[z.key];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if (x && y && x < N - 1 && y < N - 1) continue;
+      const gx = z.c * N + x, gy = z.r * N + y, ch = CH[I(gx, gy)], d = lg[ch];
+      if (!d || d.kind !== 'stairs' || !d.edge) continue;
+      const dd = x === 0 ? 'W' : x === N - 1 ? 'E' : y === 0 ? 'N' : 'S', [dx, dy] = DIR4[dd], o = zoneAt(gx + dx, gy + dy), j = I(gx + dx, gy + dy);
+      if (!o || o.id !== d.to) throw new Error(`keep ${z.id}: exit ${ch} at ${x},${y} leads to ${d.to}, but ${o ? o.id : 'nothing'} lies there`);
+      z.keptExits.push({ i: I(gx, gy), j, ch, o, dd });
+      if (o.kept) continue;
+      const olg = (legendOf[o.key] = legendOf[o.key] || {}), on = walk(gx + dx, gy + dy) && !isLegend(gx + dx, gy + dy) ? CH[j] : groundCh(j);
+      if (FIX[j] && !walk(gx + dx, gy + dy)) throw new Error(`keep ${z.id}: exit ${ch} meets ${o.id}'s fixed ${CH[j]} at ${gx + dx},${gy + dy}`);
+      if (olg[d.at] && (olg[d.at].kind !== 'stairs' || olg[d.at].to !== z.id)) throw new Error(`keep ${z.id}: exit letter ${d.at} is taken in ${o.id}`);
+      olg[d.at] = { kind: 'stairs', to: z.id, at: ch, edge: true, sprite: 'none', label: `${DIRN[OPP[dd]]}, to ${z.over.name}`, on: on === '.' ? undefined : on };
+      CH[j] = d.at; FIX[j] = 1; CLS[j] = 'ground'; RIM[j] = 0; SEAL[j] = 0;
+    }
+  }
+}
+function applyOverlays() {
+  for (const ov of L.overlays || []) {
+    const z = Object.values(zones).find((q) => q.id === ov.place);
+    if (!z) throw new Error(`overlay: no place ${ov.place}`);
+    const lg = (legendOf[z.key] = legendOf[z.key] || {});
+    for (const [k, d] of Object.entries(ov.legend || {})) { if (lg[k] && JSON.stringify(lg[k]) !== JSON.stringify(d)) throw new Error(`overlay ${ov.place}: legend "${k}" is taken`); lg[k] = Object.assign({}, d); }
+    ov.rows.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c === ' ') return;
+      const px = ov.at[0] + x, py = ov.at[1] + y;
+      if (px < 0 || py < 0 || px >= N || py >= N) throw new Error(`overlay ${ov.place}: ${px},${py} is off the place`);
+      const i = I(z.c * N + px, z.r * N + py); CH[i] = c; FIX[i] = 1; setCls(i);
+    }));
+  }
+}
+function checkKept() {
+  for (const z of Object.values(zones)) for (const e of z.keptExits || []) {
+    const gx = e.j % GW, gy = Math.floor(e.j / GW);
+    if (!walk(gx, gy)) { console.error(`keep ${z.id}: exit ${e.ch} no longer meets a walkable square of ${e.o.id} at ${gx},${gy}`); process.exit(1); }
+    (exitsOf[z.key] = exitsOf[z.key] || []).push(e.ch); (exitsOf[e.o.key] = exitsOf[e.o.key] || []).push(CH[e.j]);
+  }
+}
 for (const s of sites) stampSite(s);
+keepPlaces();
 
 // ---- Falls: where a river or a stream drops `terrain.falls.drop` km or more from one cell to the next, flowing south (the
 // cascade's art falls down the screen), a waterfall on its square where the land is halfway down, in a notch of cliff
@@ -1144,6 +1210,7 @@ function alignCanyon(openOnly) {
   }
   return n;
 }
+applyOverlays();
 alignCanyon();
 alignCliffs();
 // Each step can undo another's work (opening a block makes a corner elsewhere; a way cut leaves a piece): until still.
@@ -1317,14 +1384,12 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
 // letter facing it (Explore.enter puts you on the square across from where you left). A step off the edge from one
 // crosses (`edge: true`).
 const EXIT = { N: [...'NŇṄṆŊṈṊ'], S: [...'SŠṠȘŚṢṤ'], E: [...'EĒĖĘĚẸẺ'], W: [...'WŴẀẂẄẈẆ'] };
-const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' };
-const DIRN = { N: 'North', S: 'South', E: 'East', W: 'West' };
 const zoneOf = (r, c) => zones[slotKey(r, c)];
 const exitsOf = {};
 // An edge square's ground letter (a prop or legend square stands on its `on`).
 const groundAt = (i) => { const z = zoneAt(i % GW, Math.floor(i / GW)), d = legendOf[z.key] && legendOf[z.key][CH[i]]; return d ? (d.on || '.') : CH[i]; };
 for (const z of Object.values(zones)) for (const [d, dx, dy] of [['E', 1, 0], ['S', 0, 1]]) {
-  const o = zoneOf(z.r + dy, z.c + dx); if (!o) continue;
+  const o = zoneOf(z.r + dy, z.c + dx); if (!o || z.kept || o.kept) continue;
   const pairs = [];
   for (let t = 1; t < N - 1; t++) {   // not the corners: each belongs to two edges
     const gx = z.c * N + (dx ? N - 1 : t), gy = z.r * N + (dy ? N - 1 : t), ox = gx + dx, oy = gy + dy;
@@ -1346,6 +1411,7 @@ for (const z of Object.values(zones)) for (const [d, dx, dy] of [['E', 1, 0], ['
   }
   for (const pr of pairs) if (!pr.skip) { CH[pr[0]] = pr.ch0; CH[pr[1]] = pr.ch1; (exitsOf[z.key] = exitsOf[z.key] || []).push(pr.ch0); (exitsOf[o.key] = exitsOf[o.key] || []).push(pr.ch1); }
 }
+checkKept();
 
 // ---- Names, levels, blurbs ---------------------------------------------------------------------------------------------
 { const starts = HOMES.map((h) => zoneAt(...siteById[h].g)), dist = {}, q = [];   // multi-source: places to the nearest start
@@ -1405,7 +1471,7 @@ const noFloor = (d) => { if (d.on !== '.') return d; const e = Object.assign({},
 for (const z of order) {
   const zx0 = z.c * N, zy0 = z.r * N;
   out.push(`${z.id}:`, `  name: ${q(z.name)}`, '  kind: dungeon', '  open: true', `  world: [${z.r}, ${z.c}]`, `  blurb: ${q(z.blurb)}`, `  level: ${z.level}`,
-    `  look: ${flow(Object.assign({}, RG[z.reg].look, { tileset: L.tileset }))}`, '  map:');
+    `  look: ${flow(z.kept && z.kept.look ? z.kept.look : Object.assign({}, RG[z.reg].look, { tileset: L.tileset }))}`, '  map:');
   for (let y = 0; y < N; y++) { let row = ''; for (let x = 0; x < N; x++) row += CH[I(zx0 + x, zy0 + y)]; out.push(`    - ${q(row)}`); }
   out.push('  legend:');
   const lg = legendOf[z.key] || {};
