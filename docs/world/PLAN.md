@@ -25,7 +25,8 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 ## Phase 2. Overworld art (`ART.md`)
 - [x] 2.1 Finish the list: item, existing set, estimate. 2026-11-29 (745; A 260).
 - [x] 2.2 **Ruling** budget. Record in `docs/guide/PIXELLAB.md`. 2026-11-29: all, ≤ 745.
-- [ ] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look.
+- [ ] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look. A sets done 2026-11-29 (thorn, snow,
+  glacier, frost tree; wired as terrains, not laid until 3.2; joins: none missing in w1, recheck after 3.1).
 - [ ] 2.4 Settlements: city wall set, building kits by culture, village props.
 - [ ] 2.5 Dungeon doors as seen outside.
 - [ ] 2.6 Screenshot each region; log spend in `assets/wip/w1/README.md`.

@@ -17,7 +17,7 @@
 | 8 | Dune ridges, 2-3 variants | Free Cities, South Coast | `dune`, `jdune` | 25 | C |
 | 9 | Green glass | Ibrati tomb stamp | — | 25 | B |
 | 10 | Coastal marsh | Siege Belt | `marsh`, `swamplake` | 0 | B |
-| 11 | Joins: hill-savanna, path-savanna, crag-hill, crag-floor, marsh-sand, floor-water, sand-savanna | everywhere | — | 175 (25 each) | A: hill-savanna, path-savanna, crag-hill; rest C |
+| 11 | Joins (2026-11-29: `tools/joins.js` finds 0 wrong corners in w1; recheck after 3.1 before spending): hill-savanna, path-savanna, crag-hill, crag-floor, marsh-sand, floor-water, sand-savanna | everywhere | — | 175 (25 each) | A: hill-savanna, path-savanna, crag-hill; rest C |
 
 ## Settlements (tiers: `OVERWORLD.md` §3)
 | # | Need | Existing | Est. | Pri |

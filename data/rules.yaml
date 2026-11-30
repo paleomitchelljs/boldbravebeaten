@@ -262,6 +262,9 @@ game:
     "░": {name: Sand, tile: sand, color: "#e0c890"}
     "∷": {name: Jungle floor, tile: floor, color: "#5a4030"}
     "∵": {name: Dry grass, tile: savanna, color: "#b8a848"}
+    "⁂": {name: Thornscrub, tile: thorn, fight: rough, color: "#8a7a48"}       # world phase 2 (3.2 lays it)
+    "❄": {name: Snow, tile: snow, fight: rough, color: "#e8eef2"}
+    "◇": {name: Glacier, wall: true, tile: glacier, color: "#a8c8e0"}
     "∩": {name: Rise, tile: jhill, color: "#a06a3a"}
     "▵": {name: Mossy crags, wall: true, tile: jslope, color: "#5a6a4a"}
     "◫": {name: Canyon crags, wall: true, tile: cledge, color: "#838c96"}

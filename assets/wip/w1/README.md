@@ -81,3 +81,16 @@ The moss band: brown floor -> moss -> bright grass, two squares of moss on the j
 Free edits in the same pass: `python tools/grade.py art/worldtiles/w1` (greens desaturated and pulled to olive, every
 sheet alike; `graded.json` keeps what is done) and `--calm` on the road and jungle-trail sheets (speckle softened).
 Rerun both after `tools/plaingrounds.py` remakes a sheet.
+
+## World phase 2, ground sets A (2026-11-29; budget 745; spent 136 by the balance: 7663 -> 7527)
+
+| What | Id | Generations |
+|---|---|---|
+| `thorn`: savanna -> thornscrub (flat; chained to savanna's upper 5aea9447). Toned like `savanna` in the repo (whole sheet: saturation ×0.8, hue +0.03, value ×0.86; checked: its savanna then matches the repo's to the pixel) | 4c85b8f9 | 25 |
+| `snow`: grass -> snowfield (flat; chained to the grass 6cb738b4; snow base a4a52e63) | 1d6c6b54 | 25 |
+| `snowcliff`: snow -> glacier ice, a low ice wall (0.25; terrain `glacier`) | 7ca4933a | 25 |
+| `objects/frost_tree.png`: frost-killed pine, 96 × 128 (in `props.png` at 693,0) | e0f92bae | 10? (the balance fell 136 for the four) |
+
+Wired: `w1` terrains `thorn`, `snow`, `glacier`; ground letters `⁂ ❄ ◇` (`data/rules.yaml`); sprite `frost_tree`. Not laid
+yet: worldgen emits them from 3.2 (bands). Not run through `tools/plaingrounds.py` yet (do it once laid and seen).
+Not seen in the game.

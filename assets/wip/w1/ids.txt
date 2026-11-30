@@ -43,3 +43,12 @@ streamlake 8347666e-0011-4bc9-b2ee-4a0de98fb430
 streamswamp b54cf28a-fe3f-420c-9b37-b1d7566f2e86
 obj_bridge_h a3900e28-c03f-461a-8247-bf16984f9e86
 obj_bridge_v 72df8a12-2ae0-4b61-8f88-a9495f364a72
+# fourth art pass (2026-11-29, world phase 2): thorn, snow, ice cliff
+thorn 4c85b8f9-5235-46f3-8f7d-a83c1ee74c3f
+snow 1d6c6b54-0c17-43eb-a0a1-097717062bd2
+snowcliff 7ca4933a-4fb0-4c06-8611-31365fac8be4
+obj_frost_tree e0f92bae-00b6-4312-9cca-1d310d6f3548
+cenote 017775c9-c59d-45eb-88ac-3f82d0ca2035
+glass 2f70ca6a-b9af-4bbf-8a4a-a63cd34b29a8
+ice f94ca886-fb2c-407a-9559-73bd4a0303a4
+dunes cfd21ca5-8d66-431d-96aa-d0fac6ef942b
