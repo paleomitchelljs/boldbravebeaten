@@ -2238,6 +2238,8 @@ w1:
     glass: {color: "#2f7a4a", wang: glass.png, cut: glass-cut.png, over: grass}
     ice: {color: "#cfe0ee", wang: ice.png, cut: ice-cut.png, over: water}
     dunes: {color: "#d8b060", wang: dunes.png, cut: dunes-cut.png, over: sand}
+    # Cenote rim (2.3 retry, 2026-11-29): white limestone over lake water, a sheer wall (tall). Its top needs a join to the jungle floor.
+    cenote: {like: forest, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
     path: {color: "#9a6a44", wang: plain/west-road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-road-cut.png}
     soil: {color: "#c8a878", wang: plain/west-soil.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-soil-cut.png}
     hill: {color: "#7ac052", wang: plain/west-rise.png, over: grass, cut: plain/west-rise-cut.png, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 70, 512, 64, 61], [plain/decor.png, 136, 512, 74, 66], [plain/decor.png, 212, 512, 64, 53]]}, {density: 2, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 512, 7, 6], [plain/decor.png, 9, 512, 7, 6], [plain/decor.png, 18, 512, 7, 6], [plain/decor.png, 27, 512, 7, 6], [plain/decor.png, 36, 512, 7, 6], [plain/decor.png, 45, 512, 7, 6], [plain/decor.png, 54, 512, 6, 6], [plain/decor.png, 62, 512, 6, 5]]}]}
@@ -2337,6 +2339,16 @@ w1:
     city_burbuma: [../cities.png, 512, 0, 256, 245]
     city_barjiy: [../cities.png, 768, 0, 256, 243]
     city_emagshir: [../cities.png, 1024, 0, 256, 240]
+    # World 2.4 (ART.md 16, 2026-11-29; bible looks): the walked cities without one. Isdi, Iitanii replace barjiy, burbuma.
+    city_isdi: [../cities.png, 1280, 0, 256, 256]
+    city_iitanii: [../cities.png, 1536, 0, 256, 246]
+    city_sozhozengo: [../cities.png, 1792, 0, 256, 250]
+    city_numbagagu: [../cities.png, 2048, 0, 256, 256]
+    city_edhavab: [../cities.png, 2304, 0, 256, 253]
+    city_insoma: [../cities.png, 2560, 0, 256, 256]
+    city_muulautlu: [../cities.png, 2816, 0, 256, 238]
+    city_ixiumu: [../cities.png, 3072, 0, 256, 256]
+    city_moelra: [../cities.png, 3328, 0, 256, 256]
     pit: [../traps.png, 4512, 0, 46, 46]
     pine: [props.png, 111, 0, 62, 115]
     fir: [../tarn/props.png, 1761, 0, 118, 118]
@@ -2486,6 +2498,37 @@ w1:
     lz_chilli_mat: [lizard.png, 786, 0, 62, 38]
     lz_potted_palm: [lizard.png, 852, 0, 52, 62]
     lz_gate: [lizard.png, 908, 0, 245, 225]
+    # Sarnak (objects/sarnak, 2026-11-29; Muulautlu look).
+    sa_well: [sarnak.png, 0, 0, 60, 59]
+    sa_inn_sign: [sarnak.png, 64, 0, 43, 58]
+    sa_scribe_booth: [sarnak.png, 111, 0, 55, 62]
+    sa_stall_spice: [sarnak.png, 170, 0, 62, 62]
+    sa_ink_banner: [sarnak.png, 236, 0, 28, 62]
+    sa_stele: [sarnak.png, 268, 0, 32, 59]
+    sa_amphora_cart: [sarnak.png, 304, 0, 62, 57]
+    sa_amphorae: [sarnak.png, 370, 0, 53, 53]
+    sa_crates: [sarnak.png, 427, 0, 61, 56]
+    sa_scrolls: [sarnak.png, 492, 0, 46, 50]
+    sa_bench: [sarnak.png, 542, 0, 62, 56]
+    sa_shrine: [sarnak.png, 608, 0, 50, 61]
+    sa_war_horn: [sarnak.png, 662, 0, 56, 56]
+    sa_spear_rack: [sarnak.png, 722, 0, 55, 62]
+    sa_water_jar: [sarnak.png, 781, 0, 31, 60]
+    sa_date_palm: [sarnak.png, 816, 0, 42, 62]
+    sa_gate: [sarnak.png, 862, 0, 237, 240]
+    # Dungeon doors seen outside (assets/wip/w1/doors, 2026-11-29; ART.md doors, plus Namba). Laid from 3.1.
+    entry_gnoll_burrows: [doors.png, 0, 0, 117, 112]
+    entry_ice_snout: [doors.png, 121, 0, 117, 112]
+    entry_labyrinth: [doors.png, 242, 0, 120, 115]
+    entry_ingouma: [doors.png, 366, 0, 114, 104]
+    entry_ritromgago: [doors.png, 484, 0, 118, 113]
+    entry_ihizingo: [doors.png, 606, 0, 123, 112]
+    entry_inggomi: [doors.png, 733, 0, 114, 118]
+    entry_salt_caves: [doors.png, 851, 0, 120, 95]
+    entry_library: [doors.png, 975, 0, 119, 110]
+    entry_shegambea: [doors.png, 1098, 0, 126, 124]
+    entry_omomi: [doors.png, 1228, 0, 113, 104]
+    entry_namba: [doors.png, 1345, 0, 118, 117]
 
 # The towns' streets (tools/citygen.js, assets/world/cities.yaml). Zhomelonga: paving and planks are the building
 # kits' floors; the lawn and the pyramid's tiers are the temple court's; water is the open world's. The buildings are

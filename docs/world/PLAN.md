@@ -27,11 +27,12 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 - [x] 2.2 **Ruling** budget. Record in `docs/guide/PIXELLAB.md`. 2026-11-29: all, ≤ 745.
 - [ ] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look. A sets done 2026-11-29 (thorn, snow,
   glacier, frost tree; wired as terrains, not laid until 3.2; joins: none missing in w1, recheck after 3.1). B, C:
-  glass, ice, dunes wired; cenote weak (retry); salt a free recolour when laid.
-- [ ] 2.4 Settlements: city wall set, building kits by culture, village props. 2026-11-29: A, B done (wall wired as
-  `fort`; Barjiy 3 kits, froglok 2; props and gates human, lizard, froglok; `hu_ fr_ lz_` props). Left: 16, sarnak (C).
-- [ ] 2.5 Dungeon doors as seen outside.
-- [ ] 2.6 Screenshot each region; log spend in `assets/wip/w1/README.md`.
+  glass, ice, dunes wired; cenote retried and wired (`⊚`, 2026-11-29); salt a free recolour when laid. Tick when laid (3.2).
+- [x] 2.4 Settlements: city wall set, building kits by culture, village props. 2026-11-29: wall wired as `fort`;
+  kits Barjiy 3, froglok 2, sarnak 1; props and gates per culture (`hu_ fr_ lz_ sa_`); nine cities (`city_*`). Not laid.
+- [x] 2.5 Dungeon doors as seen outside. 2026-11-29: 12 (`entry_*`, Namba added). Not laid.
+- [x] 2.6 Log spend in `assets/wip/w1/README.md`. 2026-11-29: logged. Region screenshots moved to 3.8 (new art not laid
+  until 3.2-3.4).
 
 ## Phase 3. Build the overworld
 - [ ] 3.1 `w1-layout.yaml`: sites per §2, §7; retire old ones.

@@ -32,7 +32,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] City wall: Barjiy granite on every city (lizard, froglok cities too). Per-culture walls? (2.4, 2026-11-29)
 - [ ] `tools/plaingrounds.py` over `assets/wip/w1/plain.json` no longer reproduces the committed plain sheets; `grade.py`
   over the folder re-grades hand-toned sets. Fix before the next full run (`assets/wip/w1/README.md`, 2.4).
-- [ ] Settlement props (`hu_ fr_ lz_`), gates, kits made, not placed (3.4).
+- [ ] Settlement props (`hu_ fr_ lz_ sa_`), gates, kits, `city_*`, `entry_*` made, not placed (3.1-3.4).
+- [ ] Four city pictures paint ground to the edge (Isdi, Sozhozengo, Numbagagu, Insoma); Zhomelonga's off the bible.
+- [ ] Cenote's limestone top has no join to the jungle floor. Joins (ART.md 11) unbought: budget spent (6952).
 - [ ] Repeated band across a coast at a place edge (IMG_7111): not reproduced.
 - [ ] Missing joins: hill|savanna, path|savanna, crag|hill, crag|floor, marsh|sand, floor|water, sand|savanna.
 - [ ] Pass hamlets props only; gorge and pass have no encounters but minotaurs; 7,7 wandering list empty (D6, D7).

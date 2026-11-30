@@ -1,0 +1,12 @@
+gnoll_burrows 534576c9-739f-4120-8078-4904d2605863
+ice_snout 4ece4903-0c18-4ab5-b04e-cd94b99b5350
+labyrinth 0f8ace7a-8e12-47bd-99dd-54c0ea48dd14
+ingouma bdcc4a1d-f902-433c-9b87-1d31206ebf2b
+ritromgago b25b8ea7-af66-46a2-866b-d4d5dd8b0893
+ihizingo 2a069df3-b290-44a9-b7c1-dd5aa316aa53
+inggomi 10715c00-506d-4bc7-9b62-cb2a4b9e5418
+salt_caves 09ddd5d3-cb30-45c0-bd39-b676a17e9c15
+library f10e0a66-441e-431c-9601-5e4fd54dac60
+shegambea 9f36bfa8-56c4-4b80-b741-e06d7985bb2a
+omomi e9e89803-d778-433b-b9c1-9e2e8f9d0164
+namba 4d419b0b-05a6-413a-a675-b9788c2dec3c

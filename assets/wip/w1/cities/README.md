@@ -25,3 +25,16 @@ Download any of them again: `https://api.pixellab.ai/mcp/map-objects/<id>/downlo
 - They are drawn as `city_<name>` props in `w1_wild`, `w1_jungle` and `w1_desert` (`data/tilesets.yaml`).
 - Burbuma, Barjiy and Emagshir are cut to the picture's height (245, 243 and 240 px), so their gate stands on the
   square's foot.
+
+## World 2.4: the walked cities without one (2026-11-29; ART.md 16; 90 generations)
+
+Same tool and size, prompts from the bible's "Architecture and look" (`cities_north.md`, `cities_west.md`,
+`cities_southeast.md`). Ids: `ids2.txt`. `raw/<name>.png` as made; top-level `<name>.png` cut to the picture's height.
+Appended to `art/worldtiles/cities.png` (x 1280 on, 256 each, order of `ids2.txt`) as `city_<name>` in `w1`.
+
+- Isdi and Iitanii replace `barjiy` (red roofs, cathedral) and `burbuma` (frontier town): both contradicted the bible.
+- Not laid: city sites draw `gatehouse` on `C` (none uses a `city_*` prop). Lay at 3.1.
+- Isdi, Sozhozengo, Numbagagu, Insoma paint ground to the canvas edge: a square block on the map. Fade or mask when laid.
+- Zhomelonga's own (reed thatch, smelter) is off the bible (grey limestone, blue-tiled flat stepped roofs, a Far Bank
+  on stilts). Not redone.
+- Sharjavar: none (inside dungeon 1).

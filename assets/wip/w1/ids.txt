@@ -48,9 +48,10 @@ thorn 4c85b8f9-5235-46f3-8f7d-a83c1ee74c3f
 snow 1d6c6b54-0c17-43eb-a0a1-097717062bd2
 snowcliff 7ca4933a-4fb0-4c06-8611-31365fac8be4
 obj_frost_tree e0f92bae-00b6-4312-9cca-1d310d6f3548
-cenote 017775c9-c59d-45eb-88ac-3f82d0ca2035
+cenote_try1 017775c9-c59d-45eb-88ac-3f82d0ca2035
 glass 2f70ca6a-b9af-4bbf-8a4a-a63cd34b29a8
 ice f94ca886-fb2c-407a-9559-73bd4a0303a4
 dunes cfd21ca5-8d66-431d-96aa-d0fac6ef942b
 citywall_try1 0a91c2a4-f282-4342-828b-c473609ae225
 citywall 1b4fdc70-9787-4a93-8ee5-4626c24b0374
+cenote 8becaba7-3d75-4b8b-95b3-b25218fc6625

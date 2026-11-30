@@ -1,0 +1,17 @@
+well 28f9cd9c-52a3-4c85-9d8a-c661351add6d
+inn_sign 3eb1d568-daf7-41ca-85a5-6231f556f03a
+scribe_booth 063fb271-6e79-4bd4-9d8f-0c51daa0bdca
+stall_spice 2af13074-b597-49e1-bf3a-c215a11a8461
+ink_banner 9b047594-e16b-4d04-ac77-723c9093b1bd
+stele 81ab030f-a330-4483-bc2b-dafb561fa7a1
+amphora_cart f5262246-da06-43bb-818b-707f05034e21
+amphorae 70623380-b9c2-444c-9eba-7c72a621515e
+crates b33d1130-28dd-4b71-ae22-38b317f8b67b
+scrolls 046eaf82-9ae5-4501-8812-f999a8813fb5
+bench 56276e26-18b5-428a-b083-cc41cc59b28c
+shrine 3127a204-5a4b-4f24-b321-7f05599f740a
+war_horn 2866b9e8-2830-432d-8236-c4cc1efca514
+spear_rack 1de0f6ab-049f-4dc2-ba40-6a1508a40f7c
+water_jar 05562e72-a31b-42d4-9a55-6984a7a39dda
+date_palm 20226af8-b175-41d1-a2b0-2c59f1bbb0fd
+gate 2c112890-a5f7-4ef1-97e8-fb1a49d25b54

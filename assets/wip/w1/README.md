@@ -139,3 +139,17 @@ Wired:
 (drops `reeds`, `marsh` from `sheets.json`; ~50 sheets differ), and `grade.py` then grades the hand-toned `thorn`,
 `snow`, `glass`, `ice`. Reverted; only citywall's outputs kept, their hashes added to `graded.json`. Don't run either
 over the whole set until fixed.
+
+## World phase 2, cities, doors, sarnak, cenote (2026-11-29; balance 7217 -> 6952, 265, all ours)
+
+| What | Id | Generations |
+|---|---|---|
+| Nine walked cities seen from outside (`cities/README.md`, `cities/ids2.txt`) | see ids2 | 90 |
+| Twelve dungeon doors, 4 candidates each (`doors/README.md`) | see `doors/ids.txt` | 120 |
+| Sarnak props, 16 at 64 px (`objects/sarnak/`), gate 256 px | 1821ae47 review, 2c112890 | 20 |
+| Sarnak kit (`assets/wip/cities/README.md`) | 1c61d1a8 | 10 |
+| `cenote` retry: lake water -> white limestone, sheer layered wall (0.5, tall; upper unchained `ff75d7cc`). Good. Try 1 kept as `sheets/cenote_try1` | 8becaba7 | 25 |
+
+Wired: `city_<name>` (9), `entry_<name>` (12, strip `doors.png`), `sa_*` (strip `sarnak.png`), terrain `cenote`
+(`like: forest`, lift) with letter `⊚` Limestone rim. Cenote graded in a scratch folder (cut, grade), hashes added
+to `graded.json`. Its limestone top does not join the jungle floor: needs a floor -> limestone set when laid.

@@ -28,8 +28,9 @@ placement rules) are in tools/buildings.py. Every kit unpacks as `p<index>.png` 
 | Barjiy timber (Sharjavar, frontier) | barjiy/timber | 32140db0-b46d-4b86-a1b6-19b76967c740 | hauled timber planks on a fieldstone footing, painted shutters / rough planks / grey shingles | gable |
 | Froglok reed halls | froglok/reed | a539a8e1-6e23-4639-b27f-f243d0e85406 | bundled golden reed ribs on dark stilts / plank decking / reed thatch | round |
 | Froglok basalt (Ixiumu) | froglok/basalt | d6b09ea8-7403-43a9-95dd-f233e23c3ccf | black basalt, carved signs, copper trim / basalt flagstones / verdigris copper | round |
+| Sarnak (Muulautlu) | sarnak/house | 1c61d1a8-a858-4bd4-89c5-265445d3a18e | ochre sandstone and white lime plaster, glyph inscriptions / ochre sandstone paving / white lime plaster | round |
 
-All `seed: 7`. Barjiy and froglok kits: 2026-11-29 (world 2.4; bible `cities_southeast.md`, `cities_west.md` looks).
+All `seed: 7`. Barjiy, froglok, sarnak kits: 2026-11-29 (world 2.4; bible `cities_southeast.md`, `cities_west.md` looks).
 Not drawn into any town yet (3.4). Wall descriptions end "16-bit RPG pixel art". Download again:
 `https://api.pixellab.ai/mcp/tiles-pro/<id>/download`.
 
@@ -45,3 +46,4 @@ City art budget (the user, 2026-11-24): about 700 generations. Balance before: 7
 | Trial kits (default view; view 90 at 45 degrees) | 20 | |
 | Zhomelonga's three kits | 30 | 7905 |
 | World 2.4: Barjiy three, froglok two | 50 | (in the w1 log, 7217) |
+| World 2.4: sarnak | 10 | (w1 log, 6952) |
