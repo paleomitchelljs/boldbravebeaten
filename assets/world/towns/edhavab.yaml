@@ -40,7 +40,7 @@ rows:
   - "·蘄蘄蘄·蘄蘄蘄+蘯蘯蘯蘯·蘄蘄蘄·蘄蘄蘄·+++·蘰蘰蘰蘰蘰蘰蘱蘲蘲蘲蘲蘲蘲·蘄蘄蘄···"
   - "·蘄蘄蘄·蘄蘄蘄+蘯蘯蘯蘯·蘄蘄蘄·蘄蘄蘄·+++·蘰蘰蘰蘰蘰蘰·蘲蘲蘲蘲蘲蘲·蘄蘄蘄···"
   - "·蘄蘄蘄·蘄蘄蘄+蘯蘯蘯蘯·蘄蘄蘄·蘄蘄蘄·+++·蘰蘰蘰蘰蘰蘰·蘲蘲蘲蘲蘲蘲·蘄蘄蘄···"
-  - "·蘥蘄蘄·蘎蘄蘄+蘳蘯蘴蘯·蘎蘄蘄·蘉蘄蘄·+++·蘵蘰蘰蘰蘰蘰·蘶蘲蘲蘲蘲蘲·蘥蘄蘄···"
+  - "·蘥蘄蘄·蘎蘄蘄+蘳蘯蘴蘯·蘎蘄蘄·蘉蘄蘄·+++·蘵蘰蘰蘰蘰蘰·蘶蘲蘷蘷蘲蘲·蘥蘄蘄···"
   - "++++++++++++++++++++++++++++++++++++++++++++++"
   - "+++++++++++蘦+++++++++++++蘦++++++++++++++++++++"
   - "······················+++·····················"
@@ -99,8 +99,9 @@ legend:
   "蘯": {kind: "prop", sprite: "none", label: "The Writing House", "on": "·"}
   "蘰": {kind: "prop", sprite: "none", label: "The House of Rememberers", "on": "·"}
   "蘱": {kind: "npc", npc: "edhavab_13_moemoglo", label: "Moemoglo, townsfolk", "on": "·"}
-  "蘲": {kind: "prop", sprite: "none", label: "inn", "on": "·"}
+  "蘲": {kind: "prop", sprite: "none", label: "The Quorum", "on": "·"}
   "蘳": {kind: "prop", sprite: "ed_office", label: "The Writing House", "on": "·"}
   "蘴": {kind: "enter", location: "council_hall", label: "The Writing House", "on": "·", town: "edhavab"}
   "蘵": {kind: "prop", sprite: "ed_hall", label: "The House of Rememberers", "on": "·"}
-  "蘶": {kind: "prop", sprite: "ed_inn", label: "inn", "on": "·"}
+  "蘶": {kind: "prop", sprite: "ed_inn", label: "The Quorum", "on": "·"}
+  "蘷": {kind: "enter", location: "edhavab_inn", label: "The Quorum", "on": "·", town: "edhavab"}

@@ -2868,6 +2868,68 @@ w1:
     ed_wall_v_m: [../../towns/edhavab/ed_wall_v_m.png, 0, 0, 64, 64, 0, 4]
     ed_wall_v_n: [../../towns/edhavab/ed_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
+    # >>> tools/buildings.py insoma
+    in_hall: [../../towns/insoma/in_hall.png, 0, 0, 384, 290, 0, -215]
+    in_house_s: [../../towns/insoma/in_house_s.png, 0, 0, 192, 290, 0, -215]
+    in_house_s_1: [../../towns/insoma/in_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    in_house_s_2: [../../towns/insoma/in_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    in_hut: [../../towns/insoma/in_hut.png, 0, 0, 230, 226, -19, -151]
+    in_inn: [../../towns/insoma/in_inn.png, 0, 0, 384, 290, 0, -215]
+    in_office: [../../towns/insoma/in_office.png, 0, 0, 256, 290, 0, -215]
+    in_shrine: [../../towns/insoma/in_shrine.png, 0, 0, 294, 226, -19, -151]
+    in_throne: [../../towns/insoma/in_throne.png, 0, 0, 512, 354, 0, -279]
+    in_tower: [../../towns/insoma/in_tower.png, 0, 0, 128, 290, 0, -215]
+    in_wall_h_l: [../../towns/insoma/in_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_m: [../../towns/insoma/in_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_r: [../../towns/insoma/in_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    in_wall_v_m: [../../towns/insoma/in_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    in_wall_v_n: [../../towns/insoma/in_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py muulautlu
+    mu_hall: [../../towns/muulautlu/mu_hall.png, 0, 0, 384, 280, 0, -205]
+    mu_hall_l: [../../towns/muulautlu/mu_hall_l.png, 0, 0, 448, 344, 0, -269]
+    mu_house_s: [../../towns/muulautlu/mu_house_s.png, 0, 0, 192, 290, 0, -215]
+    mu_house_s_2: [../../towns/muulautlu/mu_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    mu_inn: [../../towns/muulautlu/mu_inn.png, 0, 0, 384, 290, 0, -215]
+    mu_office: [../../towns/muulautlu/mu_office.png, 0, 0, 256, 280, 0, -205]
+    mu_wall_v_m: [../../towns/muulautlu/mu_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    mu_wall_v_n: [../../towns/muulautlu/mu_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py ixiumu
+    ix_hall: [../../towns/ixiumu/ix_hall.png, 0, 0, 384, 290, 0, -215]
+    ix_hall_l: [../../towns/ixiumu/ix_hall_l.png, 0, 0, 448, 354, 0, -279]
+    ix_house_s: [../../towns/ixiumu/ix_house_s.png, 0, 0, 192, 290, 0, -215]
+    ix_house_s_1: [../../towns/ixiumu/ix_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    ix_house_s_2: [../../towns/ixiumu/ix_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    ix_inn: [../../towns/ixiumu/ix_inn.png, 0, 0, 384, 290, 0, -215]
+    ix_office: [../../towns/ixiumu/ix_office.png, 0, 0, 256, 290, 0, -215]
+    ix_shrine: [../../towns/ixiumu/ix_shrine.png, 0, 0, 294, 226, -19, -151]
+    ix_tower: [../../towns/ixiumu/ix_tower.png, 0, 0, 128, 290, 0, -215]
+    ix_wall_h_l: [../../towns/ixiumu/ix_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_m: [../../towns/ixiumu/ix_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_r: [../../towns/ixiumu/ix_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_v_m: [../../towns/ixiumu/ix_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    ix_wall_v_n: [../../towns/ixiumu/ix_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py moelra
+    mo_belltower: [../../towns/moelra/mo_belltower.png, 0, 0, 192, 344, 0, -269]
+    mo_hall: [../../towns/moelra/mo_hall.png, 0, 0, 320, 344, 0, -269]
+    mo_hall_s: [../../towns/moelra/mo_hall_s.png, 0, 0, 320, 280, 0, -205]
+    mo_house_m: [../../towns/moelra/mo_house_m.png, 0, 0, 256, 280, 0, -205]
+    mo_house_m_1: [../../towns/moelra/mo_house_m_1.png, 0, 0, 256, 280, 0, -205]
+    mo_house_s_1: [../../towns/moelra/mo_house_s_1.png, 0, 0, 230, 216, -19, -141]
+    mo_house_s_2: [../../towns/moelra/mo_house_s_2.png, 0, 0, 230, 216, -19, -141]
+    mo_inn: [../../towns/moelra/mo_inn.png, 0, 0, 320, 280, 0, -205]
+    mo_office: [../../towns/moelra/mo_office.png, 0, 0, 256, 280, 0, -205]
+    mo_shanty: [../../towns/moelra/mo_shanty.png, 0, 0, 230, 226, -19, -151]
+    mo_shanty_1: [../../towns/moelra/mo_shanty_1.png, 0, 0, 230, 226, -19, -151]
+    mo_tower: [../../towns/moelra/mo_tower.png, 0, 0, 128, 280, 0, -205]
+    mo_wall_h_l: [../../towns/moelra/mo_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_m: [../../towns/moelra/mo_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_r: [../../towns/moelra/mo_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_v_m: [../../towns/moelra/mo_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    mo_wall_v_n: [../../towns/moelra/mo_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
 # The towns' streets (tools/citygen.js, assets/world/cities.yaml). Zhomelonga: paving and planks are the building
 # kits' floors; the lawn and the pyramid's tiers are the temple court's; water is the open world's. The buildings are
 # drawn by tools/buildings.py, which rewrites the props between its marks.

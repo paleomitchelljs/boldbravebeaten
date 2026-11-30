@@ -185,6 +185,50 @@ edhavab_council:
   ranks: [[0, Unnamed], [10, Named], [30, Heard], [60, Voice in the Bowl]]
   perks: [[10, A voice at the Assembly], [30, Riders' remounts], [60, Council writs]]
 
+# --- Insoma (bible cities_west "Insoma") ---
+insoma_throne:
+  name: The Reed Throne
+  blurb: King Oumooumo's court under its green copper roof. Host to thousands of refugees from Inggomi, and wary of what came with them.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger on the planks], [10, Guest], [30, Friend of the Throne], [60, King's punt-man]]
+  perks: [[10, Free passage on the channels], [30, An audience], [60, The king's barge]]
+
+# --- Muulautlu (bible cities_west "Muulautlu") ---
+muulautlu_shield:
+  name: The Shield Court
+  blurb: The Gate-Holder's court of the Long Shield, sarnak at the top. Every arrival is named and written down.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Gate-named], [10, Entered], [30, Of the Ledger], [60, Shield-friend]]
+  perks: [[10, Scribes' copies], [30, The Ledger's precedents], [60, The Gate-Holder's seal]]
+
+# --- Ixiumu (bible cities_southeast "Ixiumu") ---
+ixiu_throne:
+  name: The Throne of Ixiu
+  blurb: King Erengku's court in the castle of fourteen castles. Every stone a family history; every season a fight to hold upper Ingouma.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Dry-folk], [10, Guest of the Quay], [30, Of the Count], [60, Named in the Hall]]
+  perks: [[10, Ferry passage], [30, Diving gear from the Muster Yard], [60, A commission of the Throne]]
+
+# --- Moelra (bible cities_southeast "Moelra") ---
+moelra_governor:
+  name: The Governor's House
+  blurb: Emagrip's colony government behind the Clean Wall. Charter Passes, curfew bells, and the Roll of Grants.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Registered stranger], [10, Pass-holder], [30, Of good standing], [60, Friend of the Governor]]
+  perks: [[10, A pass without curfew], [30, An audience in the Hall of Grants], [60, A grant of land]]
+
 # --- Zhomelonga (Muzhumewe Hegemony capital) ---
 hegemony_court:
   name: The Hegemon's Court

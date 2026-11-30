@@ -21,6 +21,13 @@ kits:
   emagrip_house: {dir: assets/wip/cities/emagrip/house/z, windows: arch}    # whitewashed plaster, arcades, white terrace
   emagrip_civic: {dir: assets/wip/cities/emagrip/civic/z, windows: slit}    # white dressed stone, colonnade piers, slate
   sozhozengo_arcade: {dir: assets/wip/cities/sozhozengo/arcade/z, windows: arch}  # cream lime stucco over round arcades, ochre and teal bands, terracotta
+  froglok_reed: {dir: assets/wip/cities/froglok/reed/z, windows: slit}        # bundled golden reed ribs on stilts, reed thatch
+  froglok_civic: {dir: assets/wip/cities/froglok/civic/z, windows: slit}      # bundled reed on timber stilts, copper bands, verdigris dome
+  froglok_basalt: {dir: assets/wip/cities/froglok/basalt2/z, windows: slit}   # black basalt, castle signs, copper frames, green domes (2026-11-30)
+  froglok_basalt_old: {dir: assets/wip/cities/froglok/basalt/z, windows: slit}  # black basalt, carved signs, verdigris copper (2026-11-29)
+  sarnak_house: {dir: assets/wip/cities/sarnak/house/z, windows: slit}        # ochre sandstone and white lime plaster
+  sarnak_civic: {dir: assets/wip/cities/sarnak/civic/z, windows: slit}        # ochre sandstone, glyph bands, lime panels, white roof
+  freecities_earth: {dir: assets/wip/cities/freecities/earth/z, windows: slit}  # rammed tan earth round houses, felt and turf
   freecities_basalt: {dir: assets/wip/cities/freecities/basalt/z, windows: slit}  # black basalt, lizard faces, flaking plaster, felt and turf
 
 # Name roots for placeholder townsfolk, per people: two are joined, a syllable or two of each (Muzhumewe word list,
@@ -552,10 +559,10 @@ towns:
       - {kit: freecities_basalt, from: [15, 11], to: [15, 25], label: "The lizard fortress"}
       - {kit: freecities_basalt, from: [30, 11], to: [30, 25], label: "The lizard fortress"}
     types:
-      house_s: {kit: freecities_basalt, w: 3, d: 2, variants: 3, label: "A round house under felt and turf"}
-      house_m: {kit: freecities_basalt, w: 4, d: 2, variants: 3, label: "A round house under felt and turf"}
-      shed: {kit: freecities_basalt, w: 4, d: 1, variants: 2, label: "A kiln shed"}
-      inn: {kit: freecities_basalt, w: 6, d: 2, door: double}
+      house_s: {kit: freecities_earth, w: 3, d: 2, variants: 3, label: "A round house under felt and turf"}
+      house_m: {kit: freecities_earth, w: 4, d: 2, variants: 3, label: "A round house under felt and turf"}
+      shed: {kit: freecities_earth, w: 4, d: 1, variants: 2, label: "A kiln shed"}
+      inn: {kit: freecities_earth, w: 6, d: 2, door: double}
       hall: {kit: freecities_basalt, w: 6, d: 2, door: double}
       office: {kit: freecities_basalt, w: 4, d: 2}
       shrine: {kit: freecities_basalt, w: 4, d: 1, door: double}
@@ -568,7 +575,7 @@ towns:
       - {type: shrine, at: [30, 7], location: edhavab_temple, label: "The Voices' chapel"}
       - {type: office, at: [9, 34], location: council_hall, label: "The Writing House"}
       - {type: hall, at: [26, 34], label: "The House of Rememberers"}
-      - {type: inn, at: [33, 34]}
+      - {type: inn, at: [33, 34], location: edhavab_inn}
     districts:
       - {rect: [15, 4, 29, 7], rows: [7], types: {house_s: 3, house_m: 2}, gaps: [hu_firewood, null], label: houses}
       - {rect: [34, 3, 44, 7], rows: [7], types: {house_s: 2, house_m: 1}, gaps: [null], label: houses}
@@ -607,3 +614,356 @@ towns:
       - "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."
       - "Muulau's iron pledge-rim hangs over the Speakers' benches. Iron we buy; freedom we keep."
       - "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."
+
+  # Insoma, `Reed-Market', the Siege Belt's froglok city (story bible, cities_west "Insoma"; map scaled from 96 x 80,
+  # mostly water). Reed halls on stilts over channels, plank walks between them; the only stone the Old Wall round the
+  # firm central island, the Reed Throne inside it; refugee reed-islands and the Still Pools to the west, the Scale
+  # Wharf south-west, the Copper Market on rafts, the Dry Quarter of humans on the firm east bank.
+  insoma:
+    size: [44, 38]
+    seed: 19
+    tileset: w1
+    propdir: ../../towns/insoma/
+    prefix: in_
+    letters: 34816                 # from U+8800
+    art: art/towns/insoma
+    light: 30
+    people: saurian
+    exit: {at: [34, 37], to: bz_5_2, arrive: C, label: "The east landing's road upriver"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [0, 0, 32, 37], ground: "~"}         # the channels
+      - {rect: [33, 0, 43, 37], ground: "."}        # the Dry Quarter, the firm east bank
+      - {rect: [15, 7, 28, 25], ground: "."}        # the central island
+      - {rect: [2, 1, 10, 8], ground: ","}          # the Mourning Reeds
+      - {rect: [2, 12, 10, 18], ground: ","}        # the Still Pools' islet
+      - {rect: [2, 23, 11, 29], ground: "."}        # the Scale Wharf
+      - {rect: [21, 27, 30, 32], ground: "."}       # the Copper Market's rafts
+    streets:
+      - {path: [[34, 37], [34, 0]], width: 2}       # the Dry Quarter's street
+      - {path: [[13, 5], [30, 5], [30, 26], [13, 26], [13, 5]], width: 1}   # the plank walk round the island
+      - {path: [[31, 15], [34, 15]], width: 2}      # the walk to the east bank
+      - {path: [[11, 4], [13, 4]], width: 1}        # to the Mourning Reeds
+      - {path: [[11, 15], [13, 15]], width: 1}      # to the Still Pools
+      - {path: [[12, 27], [13, 27]], width: 1}       # to the Scale Wharf
+      - {path: [[26, 26], [26, 28]], width: 1}      # to the Copper Market
+      - {path: [[21, 26], [21, 22]], width: 2}      # the royal landing, under the Old Wall's gate
+    walls:
+      - {kit: froglok_basalt, from: [15, 23], to: [28, 23], gates: [[20, 3]], towers: tower, label: "The Old Wall"}
+      - {kit: froglok_basalt, from: [15, 7], to: [28, 7], label: "The Old Wall"}
+      - {kit: froglok_basalt, from: [15, 8], to: [15, 22], label: "The Old Wall"}
+      - {kit: froglok_basalt, from: [28, 8], to: [28, 22], label: "The Old Wall"}
+    types:
+      house_s: {kit: froglok_reed, w: 3, d: 2, variants: 3, label: "A reed hall on stilts"}
+      house_m: {kit: froglok_reed, w: 4, d: 2, variants: 3, label: "A reed hall on stilts"}
+      hut: {kit: froglok_reed, w: 3, d: 1, variants: 2, label: "A refugee's reed hut"}
+      inn: {kit: froglok_reed, w: 6, d: 2, door: double}
+      hall: {kit: froglok_civic, w: 6, d: 2, door: double}
+      throne: {kit: froglok_civic, w: 8, d: 3, door: double, label: "The Reed Throne"}
+      office: {kit: froglok_civic, w: 4, d: 2}
+      shrine: {kit: froglok_civic, w: 4, d: 1, door: double}
+      tower: {kit: froglok_basalt, w: 2, d: 2, door: none, label: "A tower of the Old Wall"}
+    buildings:
+      - {type: throne, at: [18, 18], label: "The Reed Throne"}
+      - {type: inn, at: [37, 10], location: insoma_inn}
+      - {type: hall, at: [37, 18], label: "The Lodge's chapter-house"}
+      - {type: hall, at: [23, 30], location: insoma_market, label: "The Copper Market"}
+      - {type: shrine, at: [4, 17], location: insoma_temple, label: "The House of Still Water"}
+      - {type: hall, at: [3, 28], location: insoma_yard, label: "The Scale Wharf"}
+      - {type: office, at: [37, 31], location: breach_wall, label: "The Lantern Order's post"}
+    districts:
+      - {rect: [2, 1, 10, 7], rows: [4, 7], types: {hut: 4}, gaps: [fr_reed_bundles, null], label: "the Mourning Reeds"}
+      - {rect: [36, 0, 43, 5], rows: [5], types: {house_s: 2}, gaps: [null], label: "the Dry Quarter"}
+      - {rect: [36, 21, 43, 25], rows: [25], types: {house_s: 2}, gaps: [null], label: "the Dry Quarter"}
+      - {rect: [36, 33, 43, 36], rows: [36], types: {house_s: 2}, gaps: [null], label: "the Dry Quarter"}
+      - {rect: [5, 23, 11, 25], rows: [25], types: {hut: 1}, gaps: [fr_nets], label: "the Scale Wharf"}
+    props:
+      - {sprite: fr_frog_idol, at: [[17, 20], [26, 20]], label: "A frog of the Reed Throne"}
+      - {sprite: fr_lantern_post, at: [[32, 16]], label: "A copper bell on a doorpost"}
+      - {sprite: fr_stall_jars, at: [[22, 31], [29, 28]], label: "A coppersmith's raft-stall"}
+      - {sprite: fr_stall_fish, at: [[29, 31]], label: "A fish raft"}
+      - {sprite: fr_offering_bowl, at: [[3, 13], [9, 13]], label: "An offering at the Still Pools"}
+      - {sprite: fr_eel_basket, at: [[10, 27]], label: "Eel baskets"}
+      - {sprite: fr_barge, at: [[21, 27]], label: "The king's barge at the royal landing"}
+    roles:
+      - {title: Innkeeper, home: insoma_inn, sprite: farmer, temper: venal}
+      - {title: Coppersmith, n: 2, rect: [21, 31, 30, 32], sprite: froglok, temper: venal, serves: insoma_market}
+      - {title: Throne guard, n: 2, rect: [17, 10, 26, 13], sprite: froglok, faction: insoma_throne, temper: loyal}
+      - {title: Keeper of the Still Water, n: 1, rect: [2, 13, 10, 14], sprite: froglok, temper: moral}
+      - {title: Refugee, n: 3, rect: [2, 1, 10, 8], sprite: froglok, temper: fearful}
+      - {title: Boatman, n: 2, rect: [2, 26, 11, 29], sprite: lizardfolk, temper: provincial}
+      - {title: Townsfolk, n: 4, rect: [33, 6, 43, 30], sprite: farmer, temper: provincial}
+    greetings:
+      Innkeeper: "A bed above the water and a net over it. The frogs sing all night; you'll stop hearing them."
+      Coppersmith: "Copper for roofs, bells, name-plates. Every house that matters wears it."
+      Throne guard: "The Reed Throne is rebuilt every generation. The king is not. Step back."
+      Keeper of the Still Water: "The drowned rest here. Speak softly; the frogs carry it to them."
+      Refugee: "We came up from Inggomi with what floated. The king lets us stay. Not everyone does."
+      Boatman: "Downriver to Inggomi in two days. Through the old seal-line, if the lanterns let us."
+      Townsfolk: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+    rumors:
+      - "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."
+      - "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."
+      - "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."
+      - "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."
+      - "A frog on your doorstep is a dead relative. Feed it."
+
+  # Muulautlu, `Hot-Gate', the sarnak's old state (story bible, cities_west "Muulautlu"; map scaled from 116 x 64,
+  # long and narrow, filling the gap). The Long Shield faces east to the plain, the Hot-Gate in it; behind it the city
+  # falls west to the harbour on the lagoon. Sandstone and lime plaster, glyphs on every public face, low domes, steam
+  # over the bath terraces; dunes leaning on the north (the Buried Quarter), salt flats on the south.
+  muulautlu:
+    size: [40, 24]
+    seed: 23
+    tileset: w1
+    propdir: ../../towns/muulautlu/
+    prefix: mu_
+    letters: 35328                 # from U+8A00
+    art: art/towns/muulautlu
+    light: 30
+    people: western
+    exit: {at: [36, 23], to: bz_6_1, arrive: C, label: "The road east from the Hot-Gate"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [0, 0, 20, 4], ground: "∾"}          # the dunes and the Buried Quarter
+      - {rect: [0, 7, 4, 23], ground: "~"}          # the lagoon and the harbour
+      - {rect: [5, 22, 31, 23], ground: "⁘"}        # the salt flats
+      - {rect: [33, 0, 39, 23], ground: ","}        # the plain outside the Long Shield
+    piers:
+      - [2, 14, 18]                                 # the Sea Gate's jetty
+    streets:
+      - {path: [[0, 12], [32, 12]], width: 2}       # from the Sea Gate to the Hot-Gate
+      - {path: [[32, 12], [36, 12], [36, 23]], width: 2}   # the road out, along the Shield
+      - {path: [[16, 5], [16, 12]], width: 2}       # up to the Buried Quarter
+      - {path: [[5, 5], [20, 5]], width: 1}         # the sand-wardens' street
+      - {path: [[5, 21], [31, 21]], width: 1}       # the street above the salt
+      - {path: [[25, 14], [25, 21]], width: 1}
+    walls:
+      - {kit: sarnak_civic, from: [32, 0], to: [32, 21], gates: [[12, 2]], label: "The Long Shield"}
+    types:
+      house_s: {kit: sarnak_house, w: 3, d: 2, variants: 3, label: "A thick-walled sandstone house under a low dome"}
+      house_m: {kit: sarnak_house, w: 4, d: 2, variants: 3, label: "A thick-walled sandstone house under a low dome"}
+      inn: {kit: sarnak_house, w: 6, d: 2, door: double}
+      hall: {kit: sarnak_civic, w: 6, d: 2, door: double}
+      hall_l: {kit: sarnak_civic, w: 7, d: 3, door: double}
+      office: {kit: sarnak_civic, w: 4, d: 2}
+    buildings:
+      - {type: hall_l, at: [23, 10], label: "The House of the Tongue"}
+      - {type: hall, at: [7, 10], location: muulautlu_temple, label: "The Baths"}
+      - {type: office, at: [18, 10], location: muulautlu_market, label: "The Scribes' Steps"}
+      - {type: hall_l, at: [5, 20], location: ancestors_wall, label: "The Ledger Hall"}
+      - {type: office, at: [27, 19], location: muulautlu_yard, label: "The Gate Tower"}
+      - {type: inn, at: [18, 20], location: muulautlu_inn}
+    districts:
+      - {rect: [21, 0, 31, 4], rows: [4], types: {house_s: 2, house_m: 1}, gaps: [null], label: houses}
+      - {rect: [13, 16, 17, 20], rows: [20], types: {house_s: 1}, gaps: [null], label: houses}
+      - {rect: [5, 14, 24, 15], rows: [15], types: {}, gaps: [sa_scribe_booth, sa_ink_banner, sa_stele, null], label: "the Scribes' Steps"}
+    props:
+      - {sprite: sa_scribe_booth, at: [[17, 14], [20, 14], [22, 14]], label: "A scribe's booth: petitions, letters, and a forger if you ask politely"}
+      - {sprite: sa_ink_banner, at: [[6, 13], [28, 14]], label: "A black ink-banner"}
+      - {sprite: sa_stele, at: [[30, 10], [30, 15]], label: "A wall written with law, in glyphs"}
+      - {sprite: sa_water_jar, at: [[6, 6], [12, 6]], label: "The sand-wardens' water"}
+      - {sprite: sa_date_palm, at: [[34, 4], [38, 8], [34, 18]]}
+      - {sprite: sa_war_horn, at: [[31, 13]], label: "The Hot-Gate's horn"}
+      - {sprite: fr_nets, at: [[5, 8]], label: "Nets at the harbour"}
+    roles:
+      - {title: Innkeeper, home: muulautlu_inn, sprite: farmer, temper: venal}
+      - {title: Scribe, n: 2, rect: [16, 13, 24, 13], sprite: old-man, temper: venal, serves: muulautlu_market}
+      - {title: Shield guard, n: 2, rect: [26, 13, 31, 15], sprite: sarnak, faction: muulautlu_shield, temper: loyal}
+      - {title: Sand-warden, n: 2, rect: [5, 6, 20, 6], sprite: lizardfolk, people: saurian, temper: provincial}
+      - {title: Bather, n: 1, rect: [6, 11, 14, 11], sprite: lizardfolk, people: saurian, temper: provincial}
+      - {title: Townsfolk, n: 4, rect: [5, 16, 31, 21], sprite: farmer, temper: provincial}
+    greetings:
+      Innkeeper: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
+      Scribe: "Petitions, letters, copies. Mind the doorways; they're cut for sarnak."
+      Shield guard: "Every face that comes through the Hot-Gate is written down. Smile, if you like."
+      Sand-warden: "We sweep at dawn. What the dunes take, they keep. Ask the Buried Quarter."
+      Bather: "Politics happen in the steam. Come at dusk if you want to hear any."
+      Townsfolk: "Read the walls. The laws are on them, all of them."
+    rumors:
+      - "The Ledger Hall holds 4,820 years of entries. Somewhere in it is every debt you'll ever owe."
+      - "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."
+      - "Something lives in the tunnels of the Buried Quarter. The sand-wardens don't sweep there."
+      - "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."
+      - "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak. The Shield allows it. For now."
+
+  # Ixiumu, `New-New-New-Frog-Castle', the Throne of Ixiu (story bible, cities_southeast "Ixiumu"; map scaled from
+  # about 100 x 90). In the lake, not on its shore: a black basalt island, the castle on it built of the thirteen
+  # earlier castles' stones, each carved with its castle's sign; the Mourning Pool inside; rings of pile-houses on
+  # plank walks round it, floating gardens, the harbour south, the Dry Quay (the only beds for outsiders) south-east.
+  ixiumu:
+    size: [44, 40]
+    seed: 29
+    tileset: w1
+    propdir: ../../towns/ixiumu/
+    prefix: ix_
+    letters: 35840                 # from U+8C00
+    art: art/towns/ixiumu
+    light: 30
+    people: saurian
+    exit: {at: [41, 39], to: bz_6_10, arrive: C, label: "The road off the Dry Quay"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [0, 0, 43, 39], ground: "~"}         # the lake
+      - {rect: [12, 9, 31, 27], ground: "."}        # the castle's island
+      - {rect: [19, 19, 22, 21], ground: "~"}       # the Mourning Pool
+      - {rect: [9, 2, 26, 5], ground: "."}          # the north ring of piles
+      - {rect: [27, 2, 34, 5], ground: ","}         # the floating gardens
+      - {rect: [4, 7, 8, 28], ground: "."}          # the west ring
+      - {rect: [35, 7, 39, 28], ground: "."}        # the east ring
+      - {rect: [9, 30, 30, 32], ground: "."}        # the south ring
+      - {rect: [33, 31, 43, 39], ground: "."}       # the Dry Quay
+    streets:
+      - {path: [[9, 6], [34, 6], [34, 29], [9, 29], [9, 6]], width: 1}   # the plank walk round the island
+      - {path: [[21, 23], [21, 29]], width: 2}      # from the Gate of Signs
+      - {path: [[41, 39], [41, 29], [34, 29]], width: 2}   # the Dry Quay's road
+      - {path: [[9, 33], [32, 33]], width: 1}       # the harbour walk
+      - {path: [[18, 33], [18, 38]], width: 1}      # the harbour pier
+      - {path: [[22, 0], [22, 2]], width: 1}        # the Wet Road's landing
+    walls:
+      - {kit: froglok_basalt, from: [12, 24], to: [31, 24], gates: [[20, 4]], towers: tower, label: "The castle of fourteen castles"}
+      - {kit: froglok_basalt, from: [12, 9], to: [31, 9], label: "The castle of fourteen castles"}
+      - {kit: froglok_basalt, from: [12, 10], to: [12, 23], label: "The castle of fourteen castles"}
+      - {kit: froglok_basalt, from: [31, 10], to: [31, 23], label: "The castle of fourteen castles"}
+    types:
+      house_s: {kit: froglok_reed, w: 3, d: 2, variants: 3, label: "A house on piles"}
+      house_m: {kit: froglok_reed, w: 4, d: 2, variants: 3, label: "A house on piles"}
+      inn: {kit: froglok_reed, w: 6, d: 2, door: double}
+      hall: {kit: froglok_civic, w: 6, d: 2, door: double}
+      hall_l: {kit: froglok_basalt, w: 7, d: 3, door: double, label: "The Hall of Fourteen Stones"}
+      office: {kit: froglok_basalt, w: 4, d: 2}
+      shrine: {kit: froglok_basalt, w: 4, d: 1, door: double}
+      tower: {kit: froglok_basalt, w: 2, d: 2, door: none, label: "A seed-pod tower under green copper"}
+    buildings:
+      - {type: hall_l, at: [14, 17], label: "The Hall of Fourteen Stones"}
+      - {type: office, at: [24, 16], label: "The Roll House"}
+      - {type: hall, at: [24, 22], location: ixiumu_market, label: "The Salt Market"}
+      - {type: shrine, at: [14, 22], location: ixiumu_temple, label: "The Hall of Ancestors"}
+      - {type: hall, at: [10, 5], location: ixiumu_yard, label: "The Muster Yard"}
+      - {type: inn, at: [33, 34], location: ixiumu_inn}
+      - {type: office, at: [37, 38], location: net_house, label: "The Assay's lake office"}
+    districts:
+      - {rect: [17, 2, 26, 5], rows: [5], types: {house_s: 2, house_m: 1}, gaps: [null], label: "the pile-rings"}
+      - {rect: [4, 7, 8, 28], rows: [11, 16, 21, 27], types: {house_s: 4}, gaps: [null], label: "the pile-rings"}
+      - {rect: [35, 7, 39, 28], rows: [11, 16, 21, 27], types: {house_s: 4}, gaps: [null], label: "the pile-rings"}
+      - {rect: [9, 30, 30, 32], rows: [32], types: {house_s: 4, house_m: 1}, gaps: [fr_nets, null], label: "the pile-rings"}
+    props:
+      - {sprite: fr_frog_idol, at: [[14, 18], [29, 18]], label: "A frog of the Mourning Pool, still and black"}
+      - {sprite: lz_stele, at: [[16, 27], [27, 27]], label: "A stone of an earlier castle, its sign carved on it"}
+      - {sprite: fr_reed_bundles, at: [[28, 3], [31, 4], [33, 2]], label: "A floating reed garden"}
+      - {sprite: fr_barge, at: [[18, 38]], label: "A reed-ship in the harbour"}
+      - {sprite: fr_lantern_post, at: [[40, 33], [10, 33]], label: "A floating lamp"}
+      - {sprite: fr_crates, at: [[39, 32]], label: "Salt from the south"}
+    roles:
+      - {title: Innkeeper, home: ixiumu_inn, sprite: froglok, temper: venal}
+      - {title: Salt trader, n: 2, rect: [28, 17, 30, 17], sprite: lizardfolk, temper: venal, serves: ixiumu_market}
+      - {title: Mourner, n: 2, rect: [13, 12, 22, 13], sprite: froglok, faction: ixiu_throne, temper: moral}
+      - {title: Host knight, n: 2, rect: [4, 12, 8, 15], sprite: krump, faction: ixiu_throne, temper: loyal}
+      - {title: Thunder crew, n: 1, rect: [27, 12, 30, 13], sprite: froglok, faction: ixiu_throne, temper: provincial}
+      - {title: Townsfolk, n: 4, rect: [9, 30, 30, 30], sprite: froglok, temper: provincial}
+    greetings:
+      Innkeeper: "The Dry Quay's beds are the only ones for dry-folk. Mind the floor; it's water underneath."
+      Salt trader: "Salt by the thimble. It came a long way south to north."
+      Mourner: "Every name on the Roll is someone not yet brought home. Read one, if you like."
+      Host knight: "Upper Ingouma holds one more season. Then we push down. Bring diving gear."
+      Thunder crew: "The Thunders have never been fired. We drill every day anyway."
+      Townsfolk: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+    rumors:
+      - "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."
+      - "The Thunders on the Dragon Towers were built for one thing and have never been fired."
+      - "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."
+      - "The Assay buys salvage from Ingouma. The Mourners say no salvage is ever sold."
+      - "The First Mourner sits on a reed throne in the Hall of Ancestors. Grandmother Ixu keeps her."
+
+  # Moelra, Emagrip's colony on the dry coast (story bible, cities_southeast "Moelra"; map scaled from about 110 x 90).
+  # A grid of whitewashed stone inside the Clean Wall: flat roofs, colonnades, straight streets meeting at bell
+  # towers, the Parade at the centre under the Clearer's statue. Grant farms north; the Strand's shanties outside the
+  # wall on the shore, the mole and the Coilship hulk off it.
+  moelra:
+    size: [46, 40]
+    seed: 31
+    tileset: w1
+    propdir: ../../towns/moelra/
+    prefix: mo_
+    letters: 36352                 # from U+8E00
+    art: art/towns/moelra
+    light: 40
+    people: western
+    exit: {at: [42, 39], to: bz_9_5, arrive: C, label: "The coast road east"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [0, 0, 45, 3], ground: ","}          # the grant farms
+      - {rect: [0, 36, 38, 39], ground: "~"}        # the sea
+    piers:
+      - [23, 36, 39]                                # the mole
+    streets:
+      - {path: [[22, 0], [22, 35]], width: 2}       # from the north gate through the Parade to the dock gate
+      - {path: [[0, 17], [45, 17]], width: 2}       # through the side gates
+      - {path: [[11, 11], [34, 11]], width: 1}
+      - {path: [[11, 24], [34, 24]], width: 1}
+      - {path: [[11, 29], [34, 29]], width: 1}
+      - {path: [[16, 8], [16, 29]], width: 1}
+      - {path: [[29, 8], [29, 29]], width: 1}
+      - {path: [[0, 34], [42, 34], [42, 39]], width: 1}   # the Strand
+    walls:
+      - {kit: emagrip_civic, from: [10, 5], to: [35, 5], gates: [[22, 2]], towers: tower, label: "The Clean Wall"}
+      - {kit: emagrip_civic, from: [10, 30], to: [35, 30], gates: [[22, 2]], towers: tower, label: "The Clean Wall"}
+      - {kit: emagrip_civic, from: [10, 8], to: [10, 29], gates: [[17, 2]], label: "The Clean Wall"}
+      - {kit: emagrip_civic, from: [35, 8], to: [35, 29], gates: [[17, 2]], label: "The Clean Wall"}
+    types:
+      house_s: {kit: emagrip_house, w: 3, d: 1, variants: 3, label: "A whitewashed house, flat-roofed"}
+      house_m: {kit: emagrip_house, w: 4, d: 2, variants: 3, label: "A whitewashed house behind a colonnade"}
+      shanty: {kit: freecities_earth, w: 3, d: 1, variants: 2, label: "A shanty of the Strand"}
+      inn: {kit: emagrip_house, w: 5, d: 2, door: double}
+      hall: {kit: emagrip_civic, w: 5, d: 3, door: double}
+      hall_s: {kit: emagrip_civic, w: 5, d: 2, door: double}
+      office: {kit: emagrip_civic, w: 4, d: 2}
+      belltower: {kit: emagrip_civic, w: 3, d: 3, label: "The Bell Tower of Hours"}
+      tower: {kit: emagrip_civic, w: 2, d: 2, door: none, label: "A bastion of the Clean Wall"}
+    buildings:
+      - {type: belltower, at: [18, 16], label: "The Bell Tower of Hours"}
+      - {type: hall, at: [24, 16], label: "The Charter Hall"}
+      - {type: hall, at: [11, 16], location: moelra_yard, label: "The barracks"}
+      - {type: hall, at: [11, 23], location: moelra_temple, label: "The Chapel of the Clearing"}
+      - {type: hall, at: [24, 23], location: governors_post, label: "The Governor's Palace"}
+      - {type: inn, at: [30, 23], location: moelra_inn}
+      - {type: hall_s, at: [11, 28], location: moelra_market, label: "The Salt Street bank"}
+      - {type: office, at: [17, 28], label: "The Gate House"}
+      - {type: hall_s, at: [24, 28], label: "The Grant Hall"}
+    districts:
+      - {rect: [11, 8, 34, 10], rows: [10], types: {house_s: 5}, gaps: [null], label: houses}
+      - {rect: [30, 12, 34, 16], rows: [16], types: {house_m: 1}, gaps: [null], label: houses}
+      - {rect: [30, 25, 34, 28], rows: [28], types: {house_m: 1}, gaps: [null], label: houses}
+      - {rect: [0, 21, 9, 33], rows: [25, 29, 33], types: {shanty: 5}, gaps: [hu_fish_rack, null], label: "the Strand"}
+      - {rect: [36, 21, 45, 33], rows: [25, 29, 33], types: {shanty: 5}, gaps: [hu_firewood, null], label: "the Strand"}
+    props:
+      - {sprite: hu_milestone, at: [[19, 22]], label: "The Clearer's plinth, his bronze sword toward the north. Chalk on it, some mornings"}
+      - {sprite: hu_well, at: [[19, 20]], label: "The Parade's fountain"}
+      - {sprite: hu_lantern_post, at: [[17, 19], [17, 23], [21, 19], [21, 23]], label: "A lamp of the Parade"}
+      - {sprite: hu_stall_red, at: [[17, 33], [27, 33]], label: "A Strand stall"}
+      - {sprite: hu_barrels, at: [[25, 35]], label: "Wine from Uvue on the mole"}
+      - {sprite: hu_hay_bale, at: [[4, 1], [40, 2]], label: "A grant farm's sheaves"}
+    roles:
+      - {title: Innkeeper, home: moelra_inn, sprite: farmer, temper: venal}
+      - {title: Banker, n: 1, rect: [11, 29, 15, 29], sprite: old-man, temper: venal, serves: moelra_market}
+      - {title: Garrison soldier, n: 3, rect: [17, 18, 28, 18], sprite: warrior-woman, faction: moelra_governor, temper: loyal}
+      - {title: Grant farmer, n: 2, rect: [0, 0, 45, 3], sprite: farmer, faction: moelra_governor, temper: provincial}
+      - {title: Strand dweller, n: 3, rect: [0, 34, 22, 34], sprite: lizardfolk, people: saurian, temper: fearful}
+      - {title: Townsfolk, n: 3, rect: [17, 19, 28, 23], sprite: farmer, temper: provincial}
+    greetings:
+      Innkeeper: "Papers first, if you please. Curfew at the last bell; your non-human friends sleep on the Strand."
+      Banker: "Salt Street lends against grants. Your grant, sir? Ah. Then against what?"
+      Garrison soldier: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
+      Grant farmer: "The river has run high and cold for twenty years. We've never done better. Praise the Clearer."
+      Strand dweller: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
+      Townsfolk: "Be on time for the bells. Being late is rude here."
+    rumors:
+      - "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."
+      - "Somebody chalks the statue's plinth at night. The Gate House has never caught them."
+      - "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."
+      - "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."
+      - "The Governor wants a human colony at Shegambea. The Strand knows what that means."

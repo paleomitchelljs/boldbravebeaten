@@ -46,15 +46,16 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [x] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
   2026-11-29 with 3.1: Shiwgoiwo's stamp and `stonebridge` place at Karvar; temple at bz_6_5; labyrinth a door
   (phase 5); the old gorge and its minotaurs gone.
-- [ ] 3.4 Settlements as overworld clusters (§3, ruled 2026-11-29: seamless, no town maps, no city pictures): citygen
+- [x] 3.4 Settlements as overworld clusters (§3, ruled 2026-11-29: seamless, no town maps, no city pictures): citygen
   and `tools/buildings.py` lay kit buildings, streets, walls into the overworld place; services and citizens on
   squares; retire `*_city` maps and `data/cities.yaml` town places; every tier, walked cities in order.
   2026-11-30 (part): town records reached from the overworld (`enter {town}`, record `at`); Zhomelonga's plan laid in
   (citygen stamp, `town.plan`); Isdi, Iitanii, Muawea, Migbo, Karvar: `town.record`, six service doors each; all `C`
   doors and town maps gone; `town.margin`; roads leave by the gate. Visible doors (signs per service and kit,
   `doorSprites`); 30 more town records (draft). 2026-11-30: Isdi (58×50, Barjiy kits) and Iitanii (40×52, three rings) street plans;
-  both sites moved ≈1° off the bible's points so the plans clear neighbours (ruling wanted). Left: Sozhozengo,
-  Edhavab, Insoma, Muulautlu, Ixiumu, Moelra.
+  both sites moved ≈1° off the bible's points so the plans clear neighbours (ruled fine). Sozhozengo, Edhavab,
+  Insoma, Muulautlu, Ixiumu, Moelra plans laid (2026-11-30); sites moved where plans overlapped (`tools/sitegaps.js`):
+  Insoma, Muulautlu, Edhavab, Udhavab, Eimouch. Every walked city has a plan.
 - [x] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
   2026-11-30: `starts:`, `world.home`; start-city cards on the heroes screen; wake and rise again at home.
 - [x] 3.5a Rename ids (D9). 2026-11-30: isdi, iitanii, migbo, muawea, zhomelonga, karvar (places, shops,

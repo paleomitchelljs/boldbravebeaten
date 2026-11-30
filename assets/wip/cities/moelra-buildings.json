@@ -1,0 +1,126 @@
+{
+ "town": "moelra",
+ "tileset": "w1",
+ "art": "art/towns/moelra",
+ "propdir": "../../towns/moelra/",
+ "kits": {
+  "emagrip_civic": {
+   "dir": "assets/wip/cities/emagrip/civic/z",
+   "windows": "slit"
+  },
+  "emagrip_house": {
+   "dir": "assets/wip/cities/emagrip/house/z",
+   "windows": "arch"
+  },
+  "freecities_earth": {
+   "dir": "assets/wip/cities/freecities/earth/z",
+   "windows": "slit"
+  }
+ },
+ "sprites": {
+  "mo_wall_h_l": {
+   "kit": "emagrip_civic",
+   "wall": "wall_h_l"
+  },
+  "mo_wall_h_m": {
+   "kit": "emagrip_civic",
+   "wall": "wall_h_m"
+  },
+  "mo_wall_h_r": {
+   "kit": "emagrip_civic",
+   "wall": "wall_h_r"
+  },
+  "mo_tower": {
+   "kit": "emagrip_civic",
+   "w": 2,
+   "d": 2,
+   "door": "none",
+   "variant": 0
+  },
+  "mo_wall_v_n": {
+   "kit": "emagrip_civic",
+   "wall": "wall_v_n"
+  },
+  "mo_wall_v_m": {
+   "kit": "emagrip_civic",
+   "wall": "wall_v_m"
+  },
+  "mo_belltower": {
+   "kit": "emagrip_civic",
+   "w": 3,
+   "d": 3,
+   "door": "single",
+   "variant": 0
+  },
+  "mo_hall": {
+   "kit": "emagrip_civic",
+   "w": 5,
+   "d": 3,
+   "door": "double",
+   "variant": 0
+  },
+  "mo_inn": {
+   "kit": "emagrip_house",
+   "w": 5,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "mo_hall_s": {
+   "kit": "emagrip_civic",
+   "w": 5,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "mo_office": {
+   "kit": "emagrip_civic",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "mo_house_s_2": {
+   "kit": "emagrip_house",
+   "w": 3,
+   "d": 1,
+   "door": "single",
+   "variant": 2
+  },
+  "mo_house_s_1": {
+   "kit": "emagrip_house",
+   "w": 3,
+   "d": 1,
+   "door": "single",
+   "variant": 1
+  },
+  "mo_house_m_1": {
+   "kit": "emagrip_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "mo_house_m": {
+   "kit": "emagrip_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "mo_shanty_1": {
+   "kit": "freecities_earth",
+   "w": 3,
+   "d": 1,
+   "door": "single",
+   "variant": 1
+  },
+  "mo_shanty": {
+   "kit": "freecities_earth",
+   "w": 3,
+   "d": 1,
+   "door": "single",
+   "variant": 0
+  }
+ }
+}

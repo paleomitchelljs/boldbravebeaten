@@ -1,0 +1,68 @@
+{
+ "town": "muulautlu",
+ "tileset": "w1",
+ "art": "art/towns/muulautlu",
+ "propdir": "../../towns/muulautlu/",
+ "kits": {
+  "sarnak_civic": {
+   "dir": "assets/wip/cities/sarnak/civic/z",
+   "windows": "slit"
+  },
+  "sarnak_house": {
+   "dir": "assets/wip/cities/sarnak/house/z",
+   "windows": "slit"
+  }
+ },
+ "sprites": {
+  "mu_wall_v_n": {
+   "kit": "sarnak_civic",
+   "wall": "wall_v_n"
+  },
+  "mu_wall_v_m": {
+   "kit": "sarnak_civic",
+   "wall": "wall_v_m"
+  },
+  "mu_hall_l": {
+   "kit": "sarnak_civic",
+   "w": 7,
+   "d": 3,
+   "door": "double",
+   "variant": 0
+  },
+  "mu_hall": {
+   "kit": "sarnak_civic",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "mu_office": {
+   "kit": "sarnak_civic",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "mu_inn": {
+   "kit": "sarnak_house",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "mu_house_s": {
+   "kit": "sarnak_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "mu_house_s_2": {
+   "kit": "sarnak_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  }
+ }
+}

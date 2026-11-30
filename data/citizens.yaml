@@ -1723,3 +1723,857 @@ edhavab_15_iriv:
   greeting: "Answer when you're asked. Silence insults."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."}
+
+insoma_01_mazhezira:
+  name: "Mazhezira"
+  title: "Innkeeper"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "A bed above the water and a net over it. The frogs sing all night; you'll stop hearing them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."}
+  home: {place: "insoma", location: "insoma_inn"}
+insoma_02_malle:
+  name: "Malle"
+  title: "Coppersmith"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Coppersmith of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Copper for roofs, bells, name-plates. Every house that matters wears it."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."}
+insoma_03_eyanwele:
+  name: "Eyanwele"
+  title: "Coppersmith"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Coppersmith of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Copper for roofs, bells, name-plates. Every house that matters wears it."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."}
+insoma_04_monze:
+  name: "Monze"
+  title: "Throne guard"
+  faction: "insoma_throne"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Throne guard of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Reed Throne is rebuilt every generation. The king is not. Step back."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."}
+insoma_05_muulo:
+  name: "Muulo"
+  title: "Throne guard"
+  faction: "insoma_throne"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Throne guard of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Reed Throne is rebuilt every generation. The king is not. Step back."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A frog on your doorstep is a dead relative. Feed it."}
+insoma_06_mutluzsa:
+  name: "Mutluzsa"
+  title: "Keeper of the Still Water"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Keeper of the Still Water of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "The drowned rest here. Speak softly; the frogs carry it to them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."}
+insoma_07_erzime:
+  name: "Erzime"
+  title: "Refugee"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "We came up from Inggomi with what floated. The king lets us stay. Not everyone does."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."}
+insoma_08_zhomega:
+  name: "Zhomega"
+  title: "Refugee"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "We came up from Inggomi with what floated. The king lets us stay. Not everyone does."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."}
+insoma_09_mazheze:
+  name: "Mazheze"
+  title: "Refugee"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "We came up from Inggomi with what floated. The king lets us stay. Not everyone does."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."}
+insoma_10_mutluzle:
+  name: "Mutluzle"
+  title: "Boatman"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Boatman of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Downriver to Inggomi in two days. Through the old seal-line, if the lanterns let us."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A frog on your doorstep is a dead relative. Feed it."}
+insoma_11_mazhelo:
+  name: "Mazhelo"
+  title: "Boatman"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Boatman of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Downriver to Inggomi in two days. Through the old seal-line, if the lanterns let us."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."}
+insoma_12_eryo:
+  name: "Eryo"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."}
+insoma_13_mualoba:
+  name: "Mualoba"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."}
+insoma_14_mutluzhaze:
+  name: "Mutluzhaze"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."}
+insoma_15_ehaze:
+  name: "Ehaze"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A frog on your doorstep is a dead relative. Feed it."}
+
+muulautlu_01_irivva:
+  name: "Irivva"
+  title: "Innkeeper"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Ledger Hall holds 4,820 years of entries. Somewhere in it is every debt you'll ever owe."}
+  home: {place: "muulautlu", location: "muulautlu_inn"}
+muulautlu_02_farzilh:
+  name: "Farzilh"
+  title: "Scribe"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Scribe of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Petitions, letters, copies. Mind the doorways; they're cut for sarnak."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."}
+muulautlu_03_mirtir:
+  name: "Mirtir"
+  title: "Scribe"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Scribe of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Petitions, letters, copies. Mind the doorways; they're cut for sarnak."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Something lives in the tunnels of the Buried Quarter. The sand-wardens don't sweep there."}
+muulautlu_04_ishath:
+  name: "Ishath"
+  title: "Shield guard"
+  faction: "muulautlu_shield"
+  sprite: {art: "sarnak", kind: "knight"}
+  placeholder: true
+  look: "Shield guard of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Every face that comes through the Hot-Gate is written down. Smile, if you like."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."}
+muulautlu_05_betirhat:
+  name: "Betirhat"
+  title: "Shield guard"
+  faction: "muulautlu_shield"
+  sprite: {art: "sarnak", kind: "knight"}
+  placeholder: true
+  look: "Shield guard of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Every face that comes through the Hot-Gate is written down. Smile, if you like."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak. The Shield allows it. For now."}
+muulautlu_06_sumalu:
+  name: "Sumalu"
+  title: "Sand-warden"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Sand-warden of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "We sweep at dawn. What the dunes take, they keep. Ask the Buried Quarter."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Ledger Hall holds 4,820 years of entries. Somewhere in it is every debt you'll ever owe."}
+muulautlu_07_mazhehe:
+  name: "Mazhehe"
+  title: "Sand-warden"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Sand-warden of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "We sweep at dawn. What the dunes take, they keep. Ask the Buried Quarter."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."}
+muulautlu_08_erga:
+  name: "Erga"
+  title: "Bather"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Bather of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Politics happen in the steam. Come at dusk if you want to hear any."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Something lives in the tunnels of the Buried Quarter. The sand-wardens don't sweep there."}
+muulautlu_09_jammra:
+  name: "Jammra"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Read the walls. The laws are on them, all of them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."}
+muulautlu_10_arorat:
+  name: "Arorat"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Read the walls. The laws are on them, all of them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak. The Shield allows it. For now."}
+muulautlu_11_taratrat:
+  name: "Taratrat"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Read the walls. The laws are on them, all of them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Ledger Hall holds 4,820 years of entries. Somewhere in it is every debt you'll ever owe."}
+muulautlu_12_arolo:
+  name: "Arolo"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Read the walls. The laws are on them, all of them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."}
+
+ixiumu_01_eryanzha:
+  name: "Eryanzha"
+  title: "Innkeeper"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "The Dry Quay's beds are the only ones for dry-folk. Mind the floor; it's water underneath."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."}
+  home: {place: "ixiumu", location: "ixiumu_inn"}
+ixiumu_02_musa:
+  name: "Musa"
+  title: "Salt trader"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Salt trader of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Salt by the thimble. It came a long way south to north."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers were built for one thing and have never been fired."}
+ixiumu_03_bulalelo:
+  name: "Bulalelo"
+  title: "Salt trader"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Salt trader of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Salt by the thimble. It came a long way south to north."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."}
+ixiumu_04_mazhaba:
+  name: "Mazhaba"
+  title: "Mourner"
+  faction: "ixiu_throne"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Mourner of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "Every name on the Roll is someone not yet brought home. Read one, if you like."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay buys salvage from Ingouma. The Mourners say no salvage is ever sold."}
+ixiumu_05_muuzira:
+  name: "Muuzira"
+  title: "Mourner"
+  faction: "ixiu_throne"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Mourner of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "Every name on the Roll is someone not yet brought home. Read one, if you like."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits on a reed throne in the Hall of Ancestors. Grandmother Ixu keeps her."}
+ixiumu_06_lezhulu:
+  name: "Lezhulu"
+  title: "Host knight"
+  faction: "ixiu_throne"
+  sprite: {art: "krump", kind: "knight"}
+  placeholder: true
+  look: "Host knight of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Upper Ingouma holds one more season. Then we push down. Bring diving gear."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."}
+ixiumu_07_zhohe:
+  name: "Zhohe"
+  title: "Host knight"
+  faction: "ixiu_throne"
+  sprite: {art: "krump", kind: "knight"}
+  placeholder: true
+  look: "Host knight of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Upper Ingouma holds one more season. Then we push down. Bring diving gear."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers were built for one thing and have never been fired."}
+ixiumu_08_malhulu:
+  name: "Malhulu"
+  title: "Thunder crew"
+  faction: "ixiu_throne"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Thunder crew of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "The Thunders have never been fired. We drill every day anyway."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."}
+ixiumu_09_eryo:
+  name: "Eryo"
+  title: "Townsfolk"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay buys salvage from Ingouma. The Mourners say no salvage is ever sold."}
+ixiumu_10_buahulu:
+  name: "Buahulu"
+  title: "Townsfolk"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits on a reed throne in the Hall of Ancestors. Grandmother Ixu keeps her."}
+ixiumu_11_yozhuwa:
+  name: "Yozhuwa"
+  title: "Townsfolk"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."}
+ixiumu_12_monle:
+  name: "Monle"
+  title: "Townsfolk"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers were built for one thing and have never been fired."}
+
+moelra_01_mirrivta:
+  name: "Mirrivta"
+  title: "Innkeeper"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Papers first, if you please. Curfew at the last bell; your non-human friends sleep on the Strand."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
+  home: {place: "moelra", location: "moelra_inn"}
+moelra_02_naas:
+  name: "Naas"
+  title: "Banker"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Banker of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Salt Street lends against grants. Your grant, sir? Ah. Then against what?"
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
+moelra_03_shamri:
+  name: "Shamri"
+  title: "Garrison soldier"
+  faction: "moelra_governor"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Garrison soldier of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}
+moelra_04_mirlemu:
+  name: "Mirlemu"
+  title: "Garrison soldier"
+  faction: "moelra_governor"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Garrison soldier of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."}
+moelra_05_arizil:
+  name: "Arizil"
+  title: "Garrison soldier"
+  faction: "moelra_governor"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Garrison soldier of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor wants a human colony at Shegambea. The Strand knows what that means."}
+moelra_06_arorat:
+  name: "Arorat"
+  title: "Grant farmer"
+  faction: "moelra_governor"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Grant farmer of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "The river has run high and cold for twenty years. We've never done better. Praise the Clearer."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
+moelra_07_ishatvar:
+  name: "Ishatvar"
+  title: "Grant farmer"
+  faction: "moelra_governor"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Grant farmer of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "The river has run high and cold for twenty years. We've never done better. Praise the Clearer."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
+moelra_08_monhe:
+  name: "Monhe"
+  title: "Strand dweller"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}
+moelra_09_suhe:
+  name: "Suhe"
+  title: "Strand dweller"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."}
+moelra_10_buzsa:
+  name: "Buzsa"
+  title: "Strand dweller"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor wants a human colony at Shegambea. The Strand knows what that means."}
+moelra_11_jomemu:
+  name: "Jomemu"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Be on time for the bells. Being late is rude here."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
+moelra_12_entir:
+  name: "Entir"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Be on time for the bells. Being late is rude here."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
+moelra_13_moelo:
+  name: "Moelo"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Be on time for the bells. Being late is rude here."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}

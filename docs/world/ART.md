@@ -28,6 +28,7 @@
 | 15 | Menu-town gate object per culture | — | 40 (10 each) | A human; B lizard, froglok; C sarnak |
 | 16 | ~~City seen from outside~~ Dropped (the user, 2026-11-29): no city pictures; cities are clusters of buildings. 90 spent in error, props removed | — | 0 | — |
 | 17 | City wall per city, at least per state (ruled 2026-11-29). Tall set over the city's ground, like `citywall` | Barjiy granite (`citywall`, Isdi) | 25 each | see below |
+| 18 | Tile pass 2 (the user, 2026-11-30: spend to 7000 used): dungeon and region sets, kits, prop packs, joins. List and log: `assets/wip/pass2/README.md` | — | 25 a set, 10 a kit or pack | — |
 
 Walls (bible "Architecture and look"):
 

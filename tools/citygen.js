@@ -267,7 +267,7 @@ function build(id, T) {
       if (!ok) { notes.push(`${R.title}: no room in ${R.rect}`); delete citizens[nid]; }
     }
   }
-  if (!mustReach()) notes.push('a door cannot be reached from the way out');
+  if (!mustReach()) { const s = reach(); notes.push('a door cannot be reached from the way out: ' + placed.filter((b) => b.location).filter((b) => { const t = T.types[b.type]; const c = t.door === 'double' ? b.x + Math.floor(t.w / 2) - 1 : b.x + Math.floor(t.w / 2); return !s.has([c, b.bottom + 1] + ''); }).map((b) => b.location).join(', ')); }
 
   // Letters for the legend: one per distinct entry.
   const letters = new Map(), legend = {};

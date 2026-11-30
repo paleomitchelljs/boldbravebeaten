@@ -1,0 +1,112 @@
+{
+ "town": "insoma",
+ "tileset": "w1",
+ "art": "art/towns/insoma",
+ "propdir": "../../towns/insoma/",
+ "kits": {
+  "froglok_basalt": {
+   "dir": "assets/wip/cities/froglok/basalt2/z",
+   "windows": "slit"
+  },
+  "froglok_civic": {
+   "dir": "assets/wip/cities/froglok/civic/z",
+   "windows": "slit"
+  },
+  "froglok_reed": {
+   "dir": "assets/wip/cities/froglok/reed/z",
+   "windows": "slit"
+  }
+ },
+ "sprites": {
+  "in_wall_h_l": {
+   "kit": "froglok_basalt",
+   "wall": "wall_h_l"
+  },
+  "in_wall_h_m": {
+   "kit": "froglok_basalt",
+   "wall": "wall_h_m"
+  },
+  "in_wall_h_r": {
+   "kit": "froglok_basalt",
+   "wall": "wall_h_r"
+  },
+  "in_tower": {
+   "kit": "froglok_basalt",
+   "w": 2,
+   "d": 2,
+   "door": "none",
+   "variant": 0
+  },
+  "in_wall_v_n": {
+   "kit": "froglok_basalt",
+   "wall": "wall_v_n"
+  },
+  "in_wall_v_m": {
+   "kit": "froglok_basalt",
+   "wall": "wall_v_m"
+  },
+  "in_throne": {
+   "kit": "froglok_civic",
+   "w": 8,
+   "d": 3,
+   "door": "double",
+   "variant": 0
+  },
+  "in_inn": {
+   "kit": "froglok_reed",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "in_hall": {
+   "kit": "froglok_civic",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "in_shrine": {
+   "kit": "froglok_civic",
+   "w": 4,
+   "d": 1,
+   "door": "double",
+   "variant": 0
+  },
+  "in_office": {
+   "kit": "froglok_civic",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "in_hut": {
+   "kit": "froglok_reed",
+   "w": 3,
+   "d": 1,
+   "door": "single",
+   "variant": 0
+  },
+  "in_house_s_2": {
+   "kit": "froglok_reed",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
+  "in_house_s_1": {
+   "kit": "froglok_reed",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "in_house_s": {
+   "kit": "froglok_reed",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  }
+ }
+}

@@ -7,6 +7,10 @@
   "freecities_basalt": {
    "dir": "assets/wip/cities/freecities/basalt/z",
    "windows": "slit"
+  },
+  "freecities_earth": {
+   "dir": "assets/wip/cities/freecities/earth/z",
+   "windows": "slit"
   }
  },
  "sprites": {
@@ -45,7 +49,7 @@
    "variant": 0
   },
   "ed_house_m_2": {
-   "kit": "freecities_basalt",
+   "kit": "freecities_earth",
    "w": 4,
    "d": 2,
    "door": "single",
@@ -66,35 +70,35 @@
    "variant": 0
   },
   "ed_inn": {
-   "kit": "freecities_basalt",
+   "kit": "freecities_earth",
    "w": 6,
    "d": 2,
    "door": "double",
    "variant": 0
   },
   "ed_house_s_1": {
-   "kit": "freecities_basalt",
+   "kit": "freecities_earth",
    "w": 3,
    "d": 2,
    "door": "single",
    "variant": 1
   },
   "ed_house_m": {
-   "kit": "freecities_basalt",
+   "kit": "freecities_earth",
    "w": 4,
    "d": 2,
    "door": "single",
    "variant": 0
   },
   "ed_house_s_2": {
-   "kit": "freecities_basalt",
+   "kit": "freecities_earth",
    "w": 3,
    "d": 2,
    "door": "single",
    "variant": 2
   },
   "ed_house_s": {
-   "kit": "freecities_basalt",
+   "kit": "freecities_earth",
    "w": 3,
    "d": 2,
    "door": "single",

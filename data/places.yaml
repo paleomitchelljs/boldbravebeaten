@@ -2463,20 +2463,20 @@ edhavab:
 insoma:
   name: Insoma
   kind: town
-  blurb: "Reed-Market of the Siege Belt, a froglok city of stilt houses and sluice gates. The wall has been breached more often than mended."
+  blurb: "Reed-Market of the Siege Belt: reed halls on stilts over channels, plank walks, rafts, and the Old Wall round the island of the Reed Throne."
   look: {sky: "#6a8a7a", ground: "#4a6a50", accent: "#7a9a6a"}
   start: insoma_inn
   locations:
     - id: insoma_inn
       name: "The Sluice Perch"
       glyph: "🍺"
-      blurb: "A plain inn. Travellers swap news over the fire."
+      blurb: "A reed hall in the Dry Quarter, the firm east bank. Nets over the beds; frogs sing all night."
       npcs: []
       services: [{kind: inn, name: "A ledge above the water"}]
     - id: insoma_market
-      name: "The Reed Market"
+      name: "The Copper Market"
       glyph: "⚖"
-      blurb: "Rafts of reed-work and marsh herbs, poled in with the tide."
+      blurb: "Floating rafts of coppersmiths, fish and jars. Roofs, bells and name-plates by the weight."
       npcs: []
       services: 
         - kind: shop
@@ -2491,21 +2491,21 @@ insoma:
             - {good: herbs}
             - {good: antidote}
     - id: insoma_temple
-      name: "The Seven-Fire Shrine"
+      name: "The House of Still Water"
       glyph: "🏮"
-      blurb: "A small temple where a priest tends the sick."
+      blurb: "The Still Pools, where the drowned dead rest. The keeper tends the living who come in."
       npcs: []
       services: [{kind: healer, name: "The marsh fire's warmth"}]
     - id: insoma_yard
-      name: "The Siege Yard"
+      name: "The Scale Wharf"
       glyph: "🎯"
-      blurb: "Veterans of a dozen sieges teach what they survived."
+      blurb: "Lizardfolk boatmen and a recruiting room for the Siege Belt's wars. Drills on the planks."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: breach_wall
-      name: "The Breach Wall"
+      name: "The Lantern Order's Post"
       glyph: "🛡"
-      blurb: "A patched breach where the watch nails up what the city will pay for."
+      blurb: "The Order's palisade on a hummock outside the city, and its tablet. Watch bounties posted on the gate."
       npcs: []
       services: [{kind: bounty, name: "Siege watch bounties"}]
   secrets: []
@@ -2513,20 +2513,20 @@ insoma:
 muulautlu:
   name: Muulautlu
   kind: town
-  blurb: "A Free City of the old lizard state, its sarnak stone worn smooth. Long halls and a long memory."
+  blurb: "Hot-Gate of the sarnak's old state: the Long Shield across the gap, sandstone and lime behind it, laws carved on every wall, steam over the baths."
   look: {sky: "#7a7a86", ground: "#6a6a5a", accent: "#9a8a5a"}
   start: muulautlu_inn
   locations:
     - id: muulautlu_inn
       name: "The Long Hall"
       glyph: "🍺"
-      blurb: "A plain inn. Travellers swap news over the fire."
+      blurb: "A thick-walled house of the Outer House, the human quarter. Stone bunks, a wind-catcher, a gate-name in the ledger."
       npcs: []
       services: [{kind: inn, name: "A stone bunk"}]
     - id: muulautlu_market
-      name: "The Old Market"
+      name: "The Scribes' Steps"
       glyph: "⚖"
-      blurb: "Dry goods and old coin in the shadow of worn halls."
+      blurb: "Stepped, shaded, lined with booths: petitions, letter-writers, copies, and a forger for those who ask politely."
       npcs: []
       services: 
         - kind: shop
@@ -2541,21 +2541,21 @@ muulautlu:
             - {good: herbs}
             - {good: antidote}
     - id: muulautlu_temple
-      name: "The Hall of Years"
+      name: "The Baths"
       glyph: "🏮"
-      blurb: "A small temple where a priest tends the sick."
+      blurb: "Hot terraces and the hospice. Politics in the steam at dawn and dusk."
       npcs: []
       services: [{kind: healer, name: "The old rites"}]
     - id: muulautlu_yard
-      name: "The Sarnak Yard"
+      name: "The Gate Tower"
       glyph: "🎯"
-      blurb: "Sarnak guards drill in the old way, shield high."
+      blurb: "The Gate-Holder's seat over the Hot-Gate, the cells beneath. The Shield's guards drill in its yard."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: ancestors_wall
-      name: "The Ancestors' Wall"
+      name: "The Ledger Hall"
       glyph: "🛡"
-      blurb: "A wall of carved names. The watch posts its notices beneath them."
+      blurb: "4,820 years of entries, precedents and the pawn record. The clerks post what the Shield will pay for."
       npcs: []
       services: [{kind: bounty, name: "Warden's notices"}]
   secrets: []
@@ -2563,20 +2563,20 @@ muulautlu:
 ixiumu:
   name: Ixiumu
   kind: town
-  blurb: "A froglok lakeshore city of the Highlands, young as cities go. Pole houses, drying nets, and a causeway to the shore."
+  blurb: "The Throne of Ixiu in the lake: a basalt castle built of thirteen older castles' stones, rings of pile-houses round it, reed-ships in the harbour."
   look: {sky: "#7a8a96", ground: "#4a6a58", accent: "#7a9a8a"}
   start: ixiumu_inn
   locations:
     - id: ixiumu_inn
-      name: "The Net Loft"
+      name: "The Dry Quay"
       glyph: "🍺"
-      blurb: "A plain inn. Travellers swap news over the fire."
+      blurb: "Guest-houses for dry-folk: the only beds for outsiders. Water under the floor."
       npcs: []
       services: [{kind: inn, name: "A hammock in the loft"}]
     - id: ixiumu_market
-      name: "The Lake Market"
+      name: "The Salt Market"
       glyph: "⚖"
-      blurb: "Smoked fish, nets, and reed-work laid out along the causeway."
+      blurb: "Traders from the south inside the castle wall. Salt by the thimble."
       npcs: []
       services: 
         - kind: shop
@@ -2591,21 +2591,21 @@ ixiumu:
             - {good: herbs}
             - {good: antidote}
     - id: ixiumu_temple
-      name: "The Founders' Shrine"
+      name: "The Hall of Ancestors"
       glyph: "🏮"
-      blurb: "A small temple where a priest tends the sick."
+      blurb: "The First Mourner on her reed throne, and Grandmother Ixu who keeps her. The Roll of the Drowned is read here."
       npcs: []
       services: [{kind: healer, name: "The lake's mercy"}]
     - id: ixiumu_yard
-      name: "The Causeway Yard"
+      name: "The Muster Yard"
       glyph: "🎯"
-      blurb: "A cleared stretch of causeway where the watch trains."
+      blurb: "The Host of the Return musters for upper Ingouma. Commissions and diving gear."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: net_house
-      name: "The Net House"
+      name: "The Assay's Lake Office"
       glyph: "🎣"
-      blurb: "Fishers mend nets and trade rumors of the far shore."
+      blurb: "Salvage, claims and credit. The Mourners say no salvage is ever sold."
       npcs: []
       services: [{kind: bounty, name: "Fishers' board"}]
   secrets: []
@@ -2613,20 +2613,20 @@ ixiumu:
 moelra:
   name: Moelra
   kind: town
-  blurb: "An Emagrip colony on the southern coast. Whitewashed walls, a hard-working harbor, and a governor far from home."
+  blurb: "Emagrip's colony on the dry coast: a whitewashed grid inside the Clean Wall, bells for every hour, the Strand's shanties outside."
   look: {sky: "#8a9aaa", ground: "#a08a60", accent: "#c8a05a"}
   start: moelra_inn
   locations:
     - id: moelra_inn
       name: "The Governor's Table"
       glyph: "🍺"
-      blurb: "A plain inn. Travellers swap news over the fire."
+      blurb: "A whitewashed house off the Parade. Papers at the door; curfew at the last bell. Humans only after dark."
       npcs: []
       services: [{kind: inn, name: "A room by the harbor"}]
     - id: moelra_market
-      name: "The Colony Market"
+      name: "The Salt Street Bank"
       glyph: "⚖"
-      blurb: "Imported cloth and spice, priced for people a long way from home."
+      blurb: "Thewe's counting room. Credit against grants, and a ledger of who owes the colony."
       npcs: []
       services: 
         - kind: shop
@@ -2641,21 +2641,21 @@ moelra:
             - {good: herbs}
             - {good: antidote}
     - id: moelra_temple
-      name: "The Harbor Chapel"
+      name: "The Chapel of the Clearing"
       glyph: "🏮"
-      blurb: "A small temple where a priest tends the sick."
+      blurb: "Abbess Shamshrava's chapel, its bronze doors cast from Shegambea's gate."
       npcs: []
       services: [{kind: healer, name: "The harbor's mercy"}]
     - id: moelra_yard
-      name: "The Garrison Yard"
+      name: "The Barracks"
       glyph: "🎯"
-      blurb: "Colonial soldiers drill in the heat."
+      blurb: "The garrison's commissions and patrols. Breastplates polished daily."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: governors_post
-      name: "The Governor's Post"
+      name: "The Governor's Palace"
       glyph: "🛡"
-      blurb: "The colony office. Bounties for smugglers and raiders."
+      blurb: "Lady Governor Ravamir and the mace in the Hall of Grants. Bounties posted at the door."
       npcs: []
       services: [{kind: bounty, name: "Colonial bounties"}]
   secrets: []

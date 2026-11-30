@@ -530,23 +530,23 @@ sites:
     town: {kit: lizard, side: 22, record: numbagagu}          # no great wall (bible)
     road: [ighumu, ritromgago]
   - id: edhavab
-    at: [-103.75, -14.25]     # moved 1.5 deg east of the bible's point: the 46x42 plan would lie over Muulautlu's
+    at: [-104.75, -14.25]     # moved 0.5 deg east of the bible's point: the 46x42 plan clears Muulautlu's
     town: {plan: edhavab}     # the street plan of assets/world/towns/ (tools/citygen.js); no town wall (bible), the fortress walled
     road: [muulautlu]
   - id: insoma
-    at: [-105.25, -4.75]
-    town: {kit: froglok, side: 14, wall: wall_insoma, record: insoma}
+    at: [-106.25, -6.5]       # moved ~2 deg south-west: the 44x38 plan would lie over Iitanii's and Inggomi's
+    town: {plan: insoma}      # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [oumorigo]
   - id: muulautlu
-    at: [-107.75, -13.25]
-    town: {kit: sarnak, side: 14, wall: wall_muulautlu, record: muulautlu}
+    at: [-107.75, -11.0]      # moved 2.25 deg north: the 40x24 plan would lie over Edhavab's and Ngoumigami's door
+    town: {plan: muulautlu}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [migbo]
   - id: ixiumu
     at: [-66.25, -11.75]
-    town: {kit: froglok, side: 14, wall: wall_ixiumu, record: ixiumu}
+    town: {plan: ixiumu}      # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
   - id: moelra
     at: [-87.75, -24.75]
-    town: {kit: human, side: 14, wall: wall_moelra, record: moelra}
+    town: {plan: moelra}      # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [eimouch]
 
   # ---- Menu towns (side 12 ≥ 25k, else 10), villages (8), hamlets (4) ----
@@ -611,7 +611,7 @@ sites:
     town: {kit: human, side: 12, record: chirtavi}
     road: [jisrau]
   - id: eimouch
-    at: [-86.25, -24.25]
+    at: [-85.25, -24.0]       # moved 1 deg east: Moelra's 46x40 plan covers the bible's point
     town: {kit: human, side: 12, record: eimouch}
   - id: jisrau
     at: [-101.25, -8.25]
@@ -665,7 +665,7 @@ sites:
     town: {kit: lizard, side: 8, record: mozhimonyo}
     road: [yumbazhane]
   - id: udhavab
-    at: [-103.75, -13.75]
+    at: [-102.0, -14.75]      # moved ~1.8 deg east: Edhavab's plan covers the bible's point
     town: {kit: human, side: 8, record: udhavab}
     road: [edhavab]
   - id: biyiniy

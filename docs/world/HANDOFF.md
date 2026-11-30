@@ -45,6 +45,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
   Insoma, Chirtavi). Ruled (the user, 2026-11-30): site moves fine to prevent overlap. Kit wall faces show a
   regular window-slit grid; cyan fringe on paving edges; door-sign sprites in doorways.
+  2026-11-30: all walked cities laid. Moves: Insoma 2° SW (Iitanii, Inggomi), Muulautlu 2.25° N (Edhavab,
+  Ngoumigami), Edhavab 0.5° E, Udhavab 1.8° E, Eimouch 1° E. Gaps < 3 squares left: Insoma-Inggomi 1.9,
+  Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
+  No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
 ## Play notes (2026-11-11)
 - [ ] Random encounters too frequent; foes should stand on the map unless resting. Monsters don't move or patrol.

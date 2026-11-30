@@ -27,6 +27,7 @@ Every doc, by category. Add new docs here.
 | `docs/world/OVERWORLD.md` | Phase 1: rulings, sites, tiers, roads, terrain, levels, entrances, followers, keep slots. |
 | `docs/world/AUDIT.md` | 1.10: existing world content v the bible. |
 | `docs/world/ART.md` | Phase 2: art list, estimates. |
+| `assets/wip/pass2/README.md` | Tile pass 2 (ART.md 18): ids, log, what is wired. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |
 | `docs/world/dungeons/*.md` | Per-dungeon plans (phase 4). |
 | `docs/world/CALENDAR.md` | 5.0: calendar model, data keys, conds, events by plan. |
