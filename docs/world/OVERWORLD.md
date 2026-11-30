@@ -274,7 +274,8 @@ Rules (PROVISIONAL, 2026-11-29):
 - Tier I rings (D2): Isdi has High Road, cellars; Zhomelonga has salt caves; Iitanii has Ihizingo, Omomi, salted
   fields. All three met.
 - Gaps of +3 or more (ice fortress, Shegambea, Inggomi, Ngoumigami) sit near a start. Kept: hard counters fine;
-  each needs a tell at the door (phase 4 plans). Unsure: Inggomi in Iitanii's own slot may kill new parties.
+  each needs a tell at the door (phase 4 plans). Inggomi stays in Iitanii's slot with a warning at the door: a
+  Lantern Order quarantine line (ruled 2026-11-29).
 - `d` measured on the slot grid (Chebyshev) here; worldgen counts walked places. Re-check after 1.6a.
 
 ## 7. Entrances
@@ -308,29 +309,19 @@ Opens on = first map; "new" = built in phase 5.
   and Ihizingo, Chejeumu y 61 nudge inward in 1.6a.
 
 ## 8. Followers
-All heroes shown at New Game; the rest wait at home. Each start ring holds three free heroes. Free = joins on asking.
-Homes go to `start.yaml` `place`/`at` in 3.6 (all now `bz_6_8`).
+Ruled 2026-11-29 (the user): draft, not balanced; rings need no fixed count. Beren, Cyrus, Lorc: picked at New Game,
+any start, not placed in the world. The rest wait at home. Homes go to `start.yaml` `place`/`at` in 3.6.
 
-| Hero | Ring | Home | Condition | Note |
-|---|---|---|---|---|
-| Beren | Isdi | Isdi | free | |
-| Lorc | Isdi | Karvar | free | keeper, Barjiy hills |
-| Cyrus | Isdi | Sharjavar | free, or Assay debt settled | first free once the pass is reached |
-| Kalavar | Isdi (extra) | orc camp, High Road | bought out, pit duel, or freed | |
-| Arvir | Isdi (extra) | orc slave pen | freed (`arvir_bargain`) | NPC now; hero later |
-| Jadier | Zhomelonga | Numbagagu | free | dragonkin: dragon-cult city |
-| Jabiku | Zhomelonga (extra) | Ritromgago | after Ritromgago (ally, D8) | |
-| Spawnee | Iitanii | Iitanii | free | moved from Ixiumu: fire, Dragon-Fortress |
-| Crusader | Iitanii | Iitanii, Ibrati Lodge | Lodge standing | not free: ring needs another |
-| Tevax | — | trial only | — | |
-| new A | Zhomelonga | Zhomelonga | free | **ruling**: add |
-| new B | Zhomelonga | Sozhozengo or Shezheua | free | **ruling**: add |
-| new C | Iitanii | Insoma (froglok) | free | **ruling**: add |
-| new D | Iitanii | Chirtavi or Jisrau | free | **ruling**: add |
-
-- Free count now: Isdi 3, Zhomelonga 1, Iitanii 1. Short 4. Options: author four heroes (A-D), or let a ring hold
-  fewer and lean on conditional ones. Ask.
-- Isdi ring overfull (5 with extras): fine, it is walked first.
+| Hero | Home | Condition |
+|---|---|---|
+| Beren, Cyrus, Lorc | — (New Game pool) | picked at start |
+| Kalavar | orc camp, High Road | bought out, pit duel, or freed |
+| Arvir | orc slave pen | freed (NPC now; hero later) |
+| Jadier | Numbagagu | free |
+| Jabiku | Ritromgago | after Ritromgago (ally, D8) |
+| Spawnee | Iitanii | free |
+| Crusader | Iitanii, Ibrati Lodge | Lodge standing |
+| Tevax | trial only | — |
 
 ## 9. Keep slots
 Spec for 3.2 (`tools/worldgen.js`):

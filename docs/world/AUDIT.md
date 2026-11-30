@@ -19,7 +19,7 @@
 | `ember_hall` | The Cinder Hall | redraw | Exeomo area 1, rim and salt floor (Chief Mboa's Cinder Caves) | 5 |
 | `ember_warrens`, `ember_barracks`, `ember_jail` | goblin areas | redraw | area 1 Cinder Caves | 5 |
 | `ember_kobolds` | The Kobold Dens | redraw | area 2 Galleries, the Pens | 5 |
-| `ember_gnomes` | The Gnome Fort | drop or recast | no gnomes in the bible; recast as Short Freedom holdouts? **ruling** | 5 |
+| `ember_gnomes` | The Gnome Fort | keep (ruled: gnomes stay) | gnomes an exception to the bible | 5 |
 | `ember_citadel`, `ember_lake`, `ember_castle` | Giants, lava lake, Inferno Realm | redraw | area 3 Forge-Hall and Lava Lake; efreet Pavur in the Furnace | 5 |
 | `ember_pit`, `ember_duct` | Pit, duct | keep | area 2-3 links | 5 |
 | `ember_lair` | The Dragon's Lair | redraw | area 4 the Throat, Mutluzhulu the Red | 5 |
@@ -47,23 +47,22 @@
 | `marta_quill`, `guildmaster_pell`, `brannock` | merchants | redraw | Karvar/Isdi; Assay or Coilship |
 | `sly_corvin`, `wren_urchin` | cellars | redraw | Assay fences in Karvar |
 | `warden_ysa` | Lantern Order | keep | Lantern Order is bible (§6 17); move to Isdi |
-| `gnome_*` (5) | gnomes of the fort | drop or recast with `ember_gnomes` | **ruling** |
+| `gnome_*` (5) | gnomes of the fort | keep | ruled 2026-11-29 |
 | `arvir_npc` | Arvir | keep | orc slave pen; hero later (§8) |
 | `citizens.yaml` | citygen placeholders | regenerate per city | 3.4 |
 
 ## Quests (`quests.yaml`)
-| Id | Verdict | Why |
+Ruled 2026-11-29 (the user): no holdover quests. Every quest now in `quests.yaml` is rewritten from the bible
+(phases 4-5, with each dungeon's plan). Ids may stay where a save needs them.
+
+| Id | Was | Bible source for the rewrite |
 |---|---|---|
-| `ember_king` | redraw | goblin king -> Chief Mboa; kobolds' question is the bible's hook |
-| `lost_miner`, `cartographers_legacy` | drop with gnomes, or recast | gnomes |
-| `smuggler_cellar` | redraw | Karvar cellars, Assay smuggling |
-| `slave_road` | redraw | orc valley's froglok slaves, quarry revolt |
-| `arvir_bargain` | keep, retune | Red, not "the dragon" |
-| `temple_waters` | redraw | Suracayl -> Ntaba; the cooled clutch-pools |
-| `palace_throne` | redraw | dead shaman -> Breathing Statues, the dais |
-| `old_wound` | drop or redraw | sarnak-Suracayl split not in the bible |
-| `wolf_pack` | keep, re-place | Barjiy hills; chokidai unsure |
-| `sarnak_scouts` | redraw | Chejeumu raiders |
+| `ember_king`, `lost_miner`, `cartographers_legacy` | Exeomo goblin king, gnomes | Exeomo plan: the kobolds' question |
+| `smuggler_cellar` | mill cellars | High Road B, the breach into Karvar's cellars; the Assay |
+| `slave_road`, `arvir_bargain` | orc raids, Arvir | High Road D-E: the quarry revolt, the Debt-ledger |
+| `temple_waters`, `palace_throne`, `old_wound` | Suracayl temple | Lost temple: the cooled clutch-pools, the dais |
+| `wolf_pack` | Shiwgoiwo wolves | Barjiy hills encounter, if any |
+| `sarnak_scouts` | fortress on the lake | Chejeumu raiders |
 
 ## Factions (`factions.yaml`)
 | Id | Verdict | To |
@@ -76,7 +75,7 @@
 | `wilds` | keep | |
 | `suracayl` | rename | Ntaba |
 | `cinder_goblins` | keep | bible's Cinder goblins |
-| `deep_gnomes` | drop | gnomes |
+| `deep_gnomes` | keep | gnomes ruled in |
 | `kobolds`, `fire_giants` | keep | Exeomo |
 | `orc_legion` | keep, redraw | orcs of the valley, the Warlord's company |
 | `muawi_*` (5) | redraw | Muawea menu town: Hegemony tributary |
@@ -90,7 +89,7 @@
 | Ids | Verdict |
 |---|---|
 | `suracayl*`, `scaleward` | rename: Ntaba lizardmen |
-| `gnomeWarrior`, `clockworkGnome` | keep stats; gnomes out of W1 (Uvue clockwrights) |
+| `gnomeWarrior`, `clockworkGnome` | keep |
 | `dreadShaman`, `avatarOfFear` | redraw: temple's Breathing Statues, the Eater |
 | `venril` | keep (§7) |
 | `orc*` | keep; `orcEmperor`, `orcProphet` check v the Warlord |
@@ -101,5 +100,5 @@
 | missing | gnolls (Red Daughters, Packmother), maze-lizards, Breathing Statues, the Eater, frost giants, plague dead, werewolves |
 
 ## Rulings asked
-- Gnomes: drop `ember_gnomes` and five NPCs, or recast as kobold holdouts.
+- Gnomes: keep (ruled 2026-11-29). Quests: all rewritten (ruled 2026-11-29).
 - Fauna not in the bible (chokidai, eolambia, beakbear, mirage cat): keep as unnamed-by-bible fauna?

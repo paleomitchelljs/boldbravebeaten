@@ -1,6 +1,6 @@
 # Overworld art (phase 2)
 
-2026-11-29, list final (2.1). Generations: pro set 25, kit ≈10, 256-px object 10. No open budget (2.2). Existing:
+2026-11-29, list final (2.1). Generations: pro set 25, kit ≈10, 256-px object 10. Budget 745 (2.2). Existing:
 `assets/wip/w1/README.md` (sheets in `assets/wip/w1/sheets/`); gaps: `assets/world/w1-gaps.md`; old list:
 `archive/docs/world/ART-WANTED-OLD.md`. Priority: A = Isdi ring (walked first), B = other start rings, C = rest.
 
@@ -57,4 +57,4 @@ Walked-city kits (≈30 each, 10 cities) belong to 3.4, not this budget.
 | C | 25 + 25 + 100 + 30 + 15 + 10 + 30 = 235 |
 | All | 745 |
 
-Ask: budget A only (260), A+B (510), or all (745). Balance 7663 (2026-11-29).
+Budget: all, ≤ 745 (the user, 2026-11-29). Spend A, then B, then C. Balance 7663; stop 6918.

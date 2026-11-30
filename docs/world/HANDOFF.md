@@ -4,12 +4,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 
 ## Rulings
 - [ ] Look at the preview (v9): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. Register markers, 64 grid.
-- [ ] Audit (`AUDIT.md`): gnomes drop or recast; fauna not in the bible (chokidai, eolambia, beakbear, mirage cat).
-- [ ] Followers: four new free heroes (A-D) for the Zhomelonga and Iitanii rings, or rings of fewer (`OVERWORLD.md` §8).
-- [ ] Inggomi (Tier II) in Iitanii's own slot: keep or move off the start (§6).
+- [ ] Audit (`AUDIT.md`): fauna not in the bible (chokidai, eolambia, beakbear, mirage cat): keep?
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
   melee); barge as a road kind (3.2).
-- [ ] PixelLab budget for phase 2 (balance 7663, 2026-11-29): A 260, A+B 510, all 745 (`ART.md`).
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
 
