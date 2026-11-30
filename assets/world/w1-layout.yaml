@@ -391,30 +391,30 @@ sites:
     road: [insoma, chirtavi, kherba, biyiniy]
   - id: sozhozengo
     at: [-84.75, 14.75]
-    town: {kit: lizard, side: 22, wall: fort}
+    town: {kit: lizard, side: 22, wall: fort, record: sozhozengo}
     road: [mozhimonyo, nambawia]
   - id: numbagagu
     at: [-77.75, 10.25]
-    town: {kit: lizard, side: 22}          # no great wall (bible)
+    town: {kit: lizard, side: 22, record: numbagagu}          # no great wall (bible)
     road: [ighumu, ritromgago]
   - id: edhavab
     at: [-105.25, -14.25]
-    town: {kit: human, side: 14, wall: fort}
+    town: {kit: human, side: 14, wall: fort, record: edhavab}
     road: [muulautlu]
   - id: insoma
     at: [-105.25, -4.75]
-    town: {kit: froglok, side: 14, wall: fort}
+    town: {kit: froglok, side: 14, wall: fort, record: insoma}
     road: [oumorigo]
   - id: muulautlu
     at: [-107.75, -13.25]
-    town: {kit: sarnak, side: 14, wall: fort}
+    town: {kit: sarnak, side: 14, wall: fort, record: muulautlu}
     road: [migbo]
   - id: ixiumu
     at: [-66.25, -11.75]
-    town: {kit: froglok, side: 14, wall: fort}
+    town: {kit: froglok, side: 14, wall: fort, record: ixiumu}
   - id: moelra
     at: [-87.75, -24.75]
-    town: {kit: human, side: 14, wall: fort}
+    town: {kit: human, side: 14, wall: fort, record: moelra}
     road: [eimouch]
 
   # ---- Menu towns (side 12 ≥ 25k, else 10), villages (8), hamlets (4) ----
@@ -459,39 +459,39 @@ sites:
       M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: stonebridge, location: market}, on: "·"}
   - id: umu
     at: [-70.25, -18.25]
-    town: {kit: froglok, side: 10}
+    town: {kit: froglok, side: 10, record: umu}
     road: [high_road]
   - id: ighumu
     at: [-76.25, 9.25]
-    town: {kit: lizard, side: 12}
+    town: {kit: lizard, side: 12, record: ighumu}
     road: [muzhelula]
   - id: nambawia
     at: [-92.25, 11.25]
-    town: {kit: lizard, side: 12}
+    town: {kit: lizard, side: 12, record: nambawia}
     road: [muawea]
   - id: yumbazhane
     at: [-85.25, 9.75]
-    town: {kit: lizard, side: 12}
+    town: {kit: lizard, side: 12, record: yumbazhane}
   - id: muawea
     at: [-93.75, 10.25]
     town: {kit: lizard, side: 12, record: muawi_city}
   - id: chirtavi
     at: [-101.25, -6.75]
-    town: {kit: human, side: 12}
+    town: {kit: human, side: 12, record: chirtavi}
     road: [jisrau]
   - id: eimouch
     at: [-86.25, -24.25]
-    town: {kit: human, side: 12}
+    town: {kit: human, side: 12, record: eimouch}
   - id: jisrau
     at: [-101.25, -8.25]
-    town: {kit: human, side: 12}
+    town: {kit: human, side: 12, record: jisrau}
     road: [sutan]
   - id: kherba
     at: [-102.75, 1.25]
-    town: {kit: lizard, side: 12}
+    town: {kit: lizard, side: 12, record: kherba}
   - id: shezheua
     at: [-81.75, 10.75]            # was 11.75: its stamp lay over the south gate of Zhomelonga (60x50 squares)
-    town: {kit: lizard, side: 10}
+    town: {kit: lizard, side: 10, record: shezheua}
     road: [mozhimonyo]
   - id: migbo
     at: [-107.75, -23.75]
@@ -500,55 +500,55 @@ sites:
   - id: nombangom
     at: [-88.25, -15.25]
     level: 2
-    town: {kit: human, side: 10, marks: {K: [3, 3]}}
+    town: {kit: human, side: 10, marks: {K: [3, 3], record: nombangom}}
     legend:
       K: {kind: prop, sprite: door_south, label: "The catacombs' stair, barred (phase 5)", on: "·"}
   - id: oumorigo
     at: [-111.75, -5.25]
-    town: {kit: froglok, side: 10}
+    town: {kit: froglok, side: 10, record: oumorigo}
     road: [omomi]
   - id: muzhelula
     at: [-71.25, 6.75]
-    town: {kit: lizard, side: 10}
+    town: {kit: lizard, side: 10, record: muzhelula}
     road: [shegambea]
   - id: kajam
     at: [-106.25, -23.75]
-    town: {kit: human, side: 10}
+    town: {kit: human, side: 10, record: kajam}
     road: [moelra]
   - id: sutan
     at: [-98.25, -10.75]
-    town: {kit: human, side: 10}
+    town: {kit: human, side: 10, record: sutan}
     road: [esana]
   - id: molagago
     at: [-88.75, -16.75]
-    town: {kit: lizard, side: 8}
+    town: {kit: lizard, side: 8, record: molagago}
   - id: esana
     at: [-102.25, -12.75]
-    town: {kit: human, side: 8}
+    town: {kit: human, side: 8, record: esana}
     road: [udhavab]
   - id: teten
     at: [-87.25, -13.25]
-    town: {kit: human, side: 8}
+    town: {kit: human, side: 8, record: teten}
   - id: mozhimonyo
     at: [-83.75, 11.25]
-    town: {kit: lizard, side: 8}
+    town: {kit: lizard, side: 8, record: mozhimonyo}
     road: [yumbazhane]
   - id: udhavab
     at: [-103.75, -13.75]
-    town: {kit: human, side: 8}
+    town: {kit: human, side: 8, record: udhavab}
     road: [edhavab]
   - id: biyiniy
     at: [-100.25, -2.75]
-    town: {kit: human, side: 8}
+    town: {kit: human, side: 8, record: biyiniy}
   - id: numbazimu
     at: [-90.75, -18.25]
-    town: {kit: lizard, side: 8}
+    town: {kit: lizard, side: 8, record: numbazimu}
   - id: tsitnii
     at: [-79.25, -21.75]
-    town: {kit: human, side: 8}
+    town: {kit: human, side: 8, record: tsitnii}
   - id: beshwes
     at: [-71.75, -19.75]
-    town: {kit: human, side: 8}
+    town: {kit: human, side: 8, record: beshwes}
     road: [benijim]
   - id: dummar
     at: [-70.75, -21.25]

@@ -2308,3 +2308,1218 @@ emagshir_city:
   exits:
     - {to: bz_9_1, label: "Out to the docks", arrive: C}
   secrets: []
+
+# ---- Towns, villages and unplanned cities of the overworld (World 3.4 b). Doors drawn by tools/worldgen.js makeTown. ----
+
+sozhozengo:
+  name: Sozhozengo
+  kind: town
+  blurb: "Crown-Market of the Hegemony, where every tribute road ends in a stall. Reed awnings, copper scales, and a clerk at every corner."
+  look: {sky: "#5a7a6a", ground: "#6a6a4a", accent: "#b8905a"}
+  start: sozhozengo_inn
+  locations:
+    - id: sozhozengo_inn
+      name: "The Tally Mat"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A mat and a receipt"}]
+    - id: sozhozengo_market
+      name: "The Crown Market"
+      glyph: "⚖"
+      blurb: "Stalls under striped awnings. Everything is weighed twice and taxed once."
+      npcs: []
+      services: 
+        - kind: shop
+          id: sozhozengo_market
+          name: "Crown goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+            - {good: antidote}
+    - id: sozhozengo_temple
+      name: "Lesser Temple of the Fire-Tongue"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The fire's cleansing"}]
+    - id: sozhozengo_yard
+      name: "The Tariff Yard"
+      glyph: "🎯"
+      blurb: "A tributary garrison drills here against the day a stall-holder complains."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+    - id: tribute_hall
+      name: "The Tribute Hall"
+      glyph: "⚖"
+      blurb: "The counting-house where the provinces' copper is tallied. Bounties are posted for tax-dodgers."
+      npcs: []
+      services: [{kind: bounty, name: "Tribute bounties"}]
+  secrets: []
+
+numbagagu:
+  name: Numbagagu
+  kind: town
+  blurb: "Dragon-Temple of the Hegemony. A city built round a great shrine, with no wall but the faithful."
+  look: {sky: "#6a5a6a", ground: "#6a5a4a", accent: "#c8905a"}
+  start: numbagagu_inn
+  locations:
+    - id: numbagagu_inn
+      name: "The Ember Rest"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A cell near the shrine"}]
+    - id: numbagagu_market
+      name: "The Offering Market"
+      glyph: "⚖"
+      blurb: "Candles, incense, and charms sold in the shadow of the great shrine."
+      npcs: []
+      services: 
+        - kind: shop
+          id: numbagagu_market
+          name: "Offering goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+            - {good: antidote}
+    - id: numbagagu_temple
+      name: "The Dragon Temple"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The dragon's mercy"}]
+    - id: numbagagu_yard
+      name: "The Pilgrim Yard"
+      glyph: "🎯"
+      blurb: "Pilgrim guards drill with spear and shield between the festivals."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+    - id: shrine_steps
+      name: "The Shrine Steps"
+      glyph: "🛡"
+      blurb: "Broad stairs where the temple wardens post their warnings."
+      npcs: []
+      services: [{kind: bounty, name: "Temple wardens' board"}]
+  secrets: []
+
+edhavab:
+  name: Edhavab
+  kind: town
+  blurb: "A Free City ruled by a council of guilds. Tall houses, a bell tower, and a vote on everything."
+  look: {sky: "#7a8a96", ground: "#6a6050", accent: "#a0784a"}
+  start: edhavab_inn
+  locations:
+    - id: edhavab_inn
+      name: "The Quorum"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed on the council's account"}]
+    - id: edhavab_market
+      name: "The Guild Row"
+      glyph: "⚖"
+      blurb: "Guild halls side by side, each with its own stall and its own prices."
+      npcs: []
+      services: 
+        - kind: shop
+          id: edhavab_market
+          name: "Guild goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+            - {good: antidote}
+    - id: edhavab_temple
+      name: "The Star House"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The star's healing"}]
+    - id: edhavab_yard
+      name: "The Muster Ground"
+      glyph: "🎯"
+      blurb: "The city levy drills here, loudly, on the council's coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+    - id: council_hall
+      name: "The Council Hall"
+      glyph: "🛡"
+      blurb: "Where the guilds sit. The clerk posts what the council will pay for."
+      npcs: []
+      services: [{kind: bounty, name: "Council notices"}]
+  secrets: []
+
+insoma:
+  name: Insoma
+  kind: town
+  blurb: "Reed-Market of the Siege Belt, a froglok city of stilt houses and sluice gates. The wall has been breached more often than mended."
+  look: {sky: "#6a8a7a", ground: "#4a6a50", accent: "#7a9a6a"}
+  start: insoma_inn
+  locations:
+    - id: insoma_inn
+      name: "The Sluice Perch"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A ledge above the water"}]
+    - id: insoma_market
+      name: "The Reed Market"
+      glyph: "⚖"
+      blurb: "Rafts of reed-work and marsh herbs, poled in with the tide."
+      npcs: []
+      services: 
+        - kind: shop
+          id: insoma_market
+          name: "Reed goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+            - {good: antidote}
+    - id: insoma_temple
+      name: "The Seven-Fire Shrine"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The marsh fire's warmth"}]
+    - id: insoma_yard
+      name: "The Siege Yard"
+      glyph: "🎯"
+      blurb: "Veterans of a dozen sieges teach what they survived."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+    - id: breach_wall
+      name: "The Breach Wall"
+      glyph: "🛡"
+      blurb: "A patched breach where the watch nails up what the city will pay for."
+      npcs: []
+      services: [{kind: bounty, name: "Siege watch bounties"}]
+  secrets: []
+
+muulautlu:
+  name: Muulautlu
+  kind: town
+  blurb: "A Free City of the old lizard state, its sarnak stone worn smooth. Long halls and a long memory."
+  look: {sky: "#7a7a86", ground: "#6a6a5a", accent: "#9a8a5a"}
+  start: muulautlu_inn
+  locations:
+    - id: muulautlu_inn
+      name: "The Long Hall"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A stone bunk"}]
+    - id: muulautlu_market
+      name: "The Old Market"
+      glyph: "⚖"
+      blurb: "Dry goods and old coin in the shadow of worn halls."
+      npcs: []
+      services: 
+        - kind: shop
+          id: muulautlu_market
+          name: "Old-state goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+            - {good: antidote}
+    - id: muulautlu_temple
+      name: "The Hall of Years"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The old rites"}]
+    - id: muulautlu_yard
+      name: "The Sarnak Yard"
+      glyph: "🎯"
+      blurb: "Sarnak guards drill in the old way, shield high."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+    - id: ancestors_wall
+      name: "The Ancestors' Wall"
+      glyph: "🛡"
+      blurb: "A wall of carved names. The watch posts its notices beneath them."
+      npcs: []
+      services: [{kind: bounty, name: "Warden's notices"}]
+  secrets: []
+
+ixiumu:
+  name: Ixiumu
+  kind: town
+  blurb: "A froglok lakeshore city of the Highlands, young as cities go. Pole houses, drying nets, and a causeway to the shore."
+  look: {sky: "#7a8a96", ground: "#4a6a58", accent: "#7a9a8a"}
+  start: ixiumu_inn
+  locations:
+    - id: ixiumu_inn
+      name: "The Net Loft"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A hammock in the loft"}]
+    - id: ixiumu_market
+      name: "The Lake Market"
+      glyph: "⚖"
+      blurb: "Smoked fish, nets, and reed-work laid out along the causeway."
+      npcs: []
+      services: 
+        - kind: shop
+          id: ixiumu_market
+          name: "Lake goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+            - {good: antidote}
+    - id: ixiumu_temple
+      name: "The Founders' Shrine"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The lake's mercy"}]
+    - id: ixiumu_yard
+      name: "The Causeway Yard"
+      glyph: "🎯"
+      blurb: "A cleared stretch of causeway where the watch trains."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+    - id: net_house
+      name: "The Net House"
+      glyph: "🎣"
+      blurb: "Fishers mend nets and trade rumors of the far shore."
+      npcs: []
+      services: [{kind: bounty, name: "Fishers' board"}]
+  secrets: []
+
+moelra:
+  name: Moelra
+  kind: town
+  blurb: "An Emagrip colony on the southern coast. Whitewashed walls, a hard-working harbor, and a governor far from home."
+  look: {sky: "#8a9aaa", ground: "#a08a60", accent: "#c8a05a"}
+  start: moelra_inn
+  locations:
+    - id: moelra_inn
+      name: "The Governor's Table"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A room by the harbor"}]
+    - id: moelra_market
+      name: "The Colony Market"
+      glyph: "⚖"
+      blurb: "Imported cloth and spice, priced for people a long way from home."
+      npcs: []
+      services: 
+        - kind: shop
+          id: moelra_market
+          name: "Colony goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+            - {good: antidote}
+    - id: moelra_temple
+      name: "The Harbor Chapel"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The harbor's mercy"}]
+    - id: moelra_yard
+      name: "The Garrison Yard"
+      glyph: "🎯"
+      blurb: "Colonial soldiers drill in the heat."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+    - id: governors_post
+      name: "The Governor's Post"
+      glyph: "🛡"
+      blurb: "The colony office. Bounties for smugglers and raiders."
+      npcs: []
+      services: [{kind: bounty, name: "Colonial bounties"}]
+  secrets: []
+
+umu:
+  name: Umu
+  kind: town
+  blurb: "A froglok town on the High Road, stilt houses and a toll post."
+  look: {sky: "#7a8a96", ground: "#4a6a50", accent: "#7a9a6a"}
+  start: umu_inn
+  locations:
+    - id: umu_inn
+      name: "The Umu Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: umu_market
+      name: "The Umu Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: umu_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: umu_temple
+      name: "Temple of Umu"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: umu_yard
+      name: "The Umu Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+ighumu:
+  name: Ighumu
+  kind: town
+  blurb: "A big Hegemony town of limestone and canal. The temple bell counts the hours."
+  look: {sky: "#5a7a6a", ground: "#6a6a4a", accent: "#b8905a"}
+  start: ighumu_inn
+  locations:
+    - id: ighumu_inn
+      name: "The Ighumu Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: ighumu_market
+      name: "The Ighumu Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: ighumu_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: ighumu_temple
+      name: "Temple of Ighumu"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: ighumu_yard
+      name: "The Ighumu Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+nambawia:
+  name: Nambawia
+  kind: town
+  blurb: "A Hegemony town of stepped houses and cenote wells. Something is whispered about the caves nearby."
+  look: {sky: "#5a7a6a", ground: "#6a6a4a", accent: "#b8905a"}
+  start: nambawia_inn
+  locations:
+    - id: nambawia_inn
+      name: "The Nambawia Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: nambawia_market
+      name: "The Nambawia Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: nambawia_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: nambawia_temple
+      name: "Temple of Nambawia"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: nambawia_yard
+      name: "The Nambawia Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+yumbazhane:
+  name: Yumbazhane
+  kind: town
+  blurb: "An old Hegemony town of weathered stone, older than most of its neighbors and prouder of it."
+  look: {sky: "#6a7a6a", ground: "#6a6a50", accent: "#b8905a"}
+  start: yumbazhane_inn
+  locations:
+    - id: yumbazhane_inn
+      name: "The Yumbazhane Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: yumbazhane_market
+      name: "The Yumbazhane Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: yumbazhane_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: yumbazhane_temple
+      name: "Temple of Yumbazhane"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: yumbazhane_yard
+      name: "The Yumbazhane Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+chirtavi:
+  name: Chirtavi
+  kind: town
+  blurb: "A Plain town of granaries and long streets. Farmers come in for market days."
+  look: {sky: "#7a8a96", ground: "#7a6a52", accent: "#b8905a"}
+  start: chirtavi_inn
+  locations:
+    - id: chirtavi_inn
+      name: "The Chirtavi Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: chirtavi_market
+      name: "The Chirtavi Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: chirtavi_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: chirtavi_temple
+      name: "Temple of Chirtavi"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: chirtavi_yard
+      name: "The Chirtavi Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+eimouch:
+  name: Eimouch
+  kind: town
+  blurb: "An Adom colony on the south coast. Brick quays and sea fog."
+  look: {sky: "#8a9aaa", ground: "#a08a60", accent: "#c8a05a"}
+  start: eimouch_inn
+  locations:
+    - id: eimouch_inn
+      name: "The Eimouch Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: eimouch_market
+      name: "The Eimouch Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: eimouch_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: eimouch_temple
+      name: "Temple of Eimouch"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: eimouch_yard
+      name: "The Eimouch Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+jisrau:
+  name: Jisrau
+  kind: town
+  blurb: "A Plain town where three roads meet. Hay carts and a busy square."
+  look: {sky: "#7a8a96", ground: "#7a6a52", accent: "#b8905a"}
+  start: jisrau_inn
+  locations:
+    - id: jisrau_inn
+      name: "The Jisrau Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: jisrau_market
+      name: "The Jisrau Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: jisrau_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: jisrau_temple
+      name: "Temple of Jisrau"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: jisrau_yard
+      name: "The Jisrau Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+kherba:
+  name: Kherba
+  kind: town
+  blurb: "A mixed Plain town: Human farmers, Lizardfolk traders, and ten sacks of grudges."
+  look: {sky: "#6f8a96", ground: "#7a6a52", accent: "#b8905a"}
+  start: kherba_inn
+  locations:
+    - id: kherba_inn
+      name: "The Kherba Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: kherba_market
+      name: "The Kherba Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: kherba_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: kherba_temple
+      name: "Temple of Kherba"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: kherba_yard
+      name: "The Kherba Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+shezheua:
+  name: Shezheua
+  kind: town
+  blurb: "The first Lizardfolk city, now a quiet town in the shadow of the capital. Its old walls are mostly gardens."
+  look: {sky: "#5a7a6a", ground: "#6a6a4a", accent: "#b8905a"}
+  start: shezheua_inn
+  locations:
+    - id: shezheua_inn
+      name: "The Shezheua Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: shezheua_market
+      name: "The Shezheua Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: shezheua_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: shezheua_temple
+      name: "Temple of Shezheua"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: shezheua_yard
+      name: "The Shezheua Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+nombangom:
+  name: Nombangom
+  kind: town
+  blurb: "A Southern Range town of cold stone, hunched under the hills. Locals do not talk about the catacombs."
+  look: {sky: "#7a8090", ground: "#6a6050", accent: "#a0784a"}
+  start: nombangom_inn
+  locations:
+    - id: nombangom_inn
+      name: "The Nombangom Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: nombangom_market
+      name: "The Nombangom Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: nombangom_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: nombangom_temple
+      name: "Temple of Nombangom"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: nombangom_yard
+      name: "The Nombangom Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+oumorigo:
+  name: Oumorigo
+  kind: town
+  blurb: "Throne-Port of the Siege Belt, a froglok harbor town of stilts and rotting piers."
+  look: {sky: "#6a8a7a", ground: "#4a6a50", accent: "#7a9a6a"}
+  start: oumorigo_inn
+  locations:
+    - id: oumorigo_inn
+      name: "The Oumorigo Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: oumorigo_market
+      name: "The Oumorigo Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: oumorigo_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: oumorigo_temple
+      name: "Temple of Oumorigo"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: oumorigo_yard
+      name: "The Oumorigo Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+muzhelula:
+  name: Muzhelula
+  kind: town
+  blurb: "A Marches town held by Emagad soldiers. The Lizardfolk keep their heads down."
+  look: {sky: "#7a7a7a", ground: "#6a6a4a", accent: "#b8905a"}
+  start: muzhelula_inn
+  locations:
+    - id: muzhelula_inn
+      name: "The Muzhelula Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: muzhelula_market
+      name: "The Muzhelula Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: muzhelula_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: muzhelula_temple
+      name: "Temple of Muzhelula"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: muzhelula_yard
+      name: "The Muzhelula Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+kajam:
+  name: Kajam
+  kind: town
+  blurb: "An Emagrip colony town, whitewashed and sun-baked, a day from the coast."
+  look: {sky: "#8a9aaa", ground: "#a08a60", accent: "#c8a05a"}
+  start: kajam_inn
+  locations:
+    - id: kajam_inn
+      name: "The Kajam Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: kajam_market
+      name: "The Kajam Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: kajam_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: kajam_temple
+      name: "Temple of Kajam"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: kajam_yard
+      name: "The Kajam Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+sutan:
+  name: Sutan
+  kind: town
+  blurb: "A Free City town that has sacked and been sacked thirteen times. It rebuilt."
+  look: {sky: "#7a8a96", ground: "#6a6050", accent: "#a0784a"}
+  start: sutan_inn
+  locations:
+    - id: sutan_inn
+      name: "The Sutan Inn"
+      glyph: "🍺"
+      blurb: "A plain inn. Travellers swap news over the fire."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: sutan_market
+      name: "The Sutan Market"
+      glyph: "⚖"
+      blurb: "Stalls round the square. The usual goods, and a few odd ones."
+      npcs: []
+      services: 
+        - kind: shop
+          id: sutan_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: sutan_temple
+      name: "Temple of Sutan"
+      glyph: "🏮"
+      blurb: "A small temple where a priest tends the sick."
+      npcs: []
+      services: [{kind: healer, name: "The priest's care"}]
+    - id: sutan_yard
+      name: "The Sutan Yard"
+      glyph: "🎯"
+      blurb: "A yard behind the watch-house where veterans teach for coin."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
+  secrets: []
+
+molagago:
+  name: Molagago
+  kind: town
+  blurb: "A Lizardfolk village of the Southern Range, big for a village and short of friends."
+  look: {sky: "#7a8090", ground: "#6a6050", accent: "#a0784a"}
+  start: molagago_inn
+  locations:
+    - id: molagago_inn
+      name: "The Molagago Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: molagago_market
+      name: "Molagago Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: molagago_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+esana:
+  name: Esana
+  kind: town
+  blurb: "A Free Cities village of timber and slate by the road."
+  look: {sky: "#7a8a96", ground: "#6a6050", accent: "#a0784a"}
+  start: esana_inn
+  locations:
+    - id: esana_inn
+      name: "The Esana Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: esana_market
+      name: "Esana Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: esana_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+teten:
+  name: Teten
+  kind: town
+  blurb: "A Southern Range village of stone and goats."
+  look: {sky: "#7a8090", ground: "#6a6050", accent: "#a0784a"}
+  start: teten_inn
+  locations:
+    - id: teten_inn
+      name: "The Teten Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: teten_market
+      name: "Teten Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: teten_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+mozhimonyo:
+  name: Mozhimonyo
+  kind: town
+  blurb: "A Hegemony salt town: white pans, grey sky, and thirsty traders."
+  look: {sky: "#8a9aaa", ground: "#a0a090", accent: "#c8c0a0"}
+  start: mozhimonyo_inn
+  locations:
+    - id: mozhimonyo_inn
+      name: "The Mozhimonyo Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: mozhimonyo_market
+      name: "Mozhimonyo Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: mozhimonyo_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+udhavab:
+  name: Udhavab
+  kind: town
+  blurb: "A Free Cities village a day from Edhavab, quiet since the council last met here."
+  look: {sky: "#7a8a96", ground: "#6a6050", accent: "#a0784a"}
+  start: udhavab_inn
+  locations:
+    - id: udhavab_inn
+      name: "The Udhavab Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: udhavab_market
+      name: "Udhavab Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: udhavab_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+biyiniy:
+  name: Biyiniy
+  kind: town
+  blurb: "A small village on the Plain: a well, a mill, and a lot of sky."
+  look: {sky: "#7a8a96", ground: "#7a6a52", accent: "#b8905a"}
+  start: biyiniy_inn
+  locations:
+    - id: biyiniy_inn
+      name: "The Biyiniy Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: biyiniy_market
+      name: "Biyiniy Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: biyiniy_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+numbazimu:
+  name: Numbazimu
+  kind: town
+  blurb: "A Lizardfolk village of the Southern Range, terraced and cold at night."
+  look: {sky: "#7a8090", ground: "#6a6050", accent: "#a0784a"}
+  start: numbazimu_inn
+  locations:
+    - id: numbazimu_inn
+      name: "The Numbazimu Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: numbazimu_market
+      name: "Numbazimu Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: numbazimu_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+tsitnii:
+  name: Tsitnii
+  kind: town
+  blurb: "A Barjiy village at the range foot. Smoke, sheep, and a long climb behind it."
+  look: {sky: "#7f8a96", ground: "#6a5a4a", accent: "#a0784a"}
+  start: tsitnii_inn
+  locations:
+    - id: tsitnii_inn
+      name: "The Tsitnii Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: tsitnii_market
+      name: "Tsitnii Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: tsitnii_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
+
+beshwes:
+  name: Beshwes
+  kind: town
+  blurb: "A Barjiy village on the High Road. Wagon ruts and a good well."
+  look: {sky: "#7f8a96", ground: "#6a5a4a", accent: "#a0784a"}
+  start: beshwes_inn
+  locations:
+    - id: beshwes_inn
+      name: "The Beshwes Inn"
+      glyph: "🍺"
+      blurb: "The village's only inn. A hearth, a bench, and local talk."
+      npcs: []
+      services: [{kind: inn, name: "A bed for the night"}]
+    - id: beshwes_market
+      name: "Beshwes Stall"
+      glyph: "⚖"
+      blurb: "A few stalls and a shopkeeper with a cart of the basics."
+      npcs: []
+      services: 
+        - kind: shop
+          id: beshwes_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+  secrets: []
