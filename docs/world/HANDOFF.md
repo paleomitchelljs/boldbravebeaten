@@ -27,6 +27,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
 
+- [ ] Starts (3.5): presets and recruits still wait at Karvar squares (`start.yaml` `place`/`at`); fallen heroes rise
+  there, the party at home. Move with 3.6. Start blurbs are draft one-liners.
+
 ## Play notes (2026-11-11)
 - [ ] Random encounters too frequent; foes should stand on the map unless resting. Monsters don't move or patrol.
 - [ ] Defeat: old "wake in Stone Bridge" menu; party should reappear together (swap option); save at any village, set

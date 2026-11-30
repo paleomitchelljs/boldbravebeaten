@@ -53,7 +53,8 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   (citygen stamp, `town.plan`); Isdi, Iitanii, Muawea, Migbo, Karvar: `town.record`, six service doors each; all `C`
   doors and town maps gone; `town.margin`; roads leave by the gate. Visible doors (signs per service and kit,
   `doorSprites`); 30 more town records (draft). Left: street plans for the other walked cities (kits: PixelLab budget).
-- [ ] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
+- [x] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
+  2026-11-30: `starts:`, `world.home`; start-city cards on the heroes screen; wake and rise again at home.
 - [ ] 3.5a Rename ids (D9).
 - [ ] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed).
 - [ ] 3.7 Encounters and wanderers by region and tier.

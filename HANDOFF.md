@@ -6,17 +6,13 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done; 3.1-3.3 done (3.2 2026-11-30).
+Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done; 3.1-3.3, 3.5 done; 3.4 all but walked street plans (2026-11-30).
 PixelLab budget spent (6952, stop 6918): no generating without a new budget. Melee and magic wait unless the user says.
 
-1. World 3.4, rest (PLAN 3.4 note): (a) visible service doors: draw `enter` squares in the overworld (a door sprite
-   or a sign on the building's front; src/ui tilemap), clear clutter behind auto-laid doors (worldgen `makeTown`);
-   (b) town records for the menu towns and villages (§3 tiers: inn, shop, temple, trainer; placeholder people per
-   citygen `peoples`), `town.record` on each site; (c) walked cities' street plans wait on kits (PixelLab budget).
-   Regenerate (`node tools/worldgen.js assets/world/w1-layout.yaml`), `node tools/joins.js`, `node tools/bundle.js`;
-   republish the preview (`--json`, `tools/worldpage.js`, PLAN 1.11 link). Screenshots: `tools/shot.sh` (port 8765
-   may be taken: copy to a free port).
-2. Then 3.5 (starts), 3.5a, 3.6, 3.7 (encounters: read `Explore.levelAt`), 3.8, 3.9.
+1. World 3.5a (rename ids per D9; agent run 2026-11-30: check `git log` for "3.5a"); then 3.6 followers' homes
+   (OVERWORLD §8; also move presets/recruits out of Karvar: world HANDOFF "Starts"), 3.7 encounters by region and
+   tier (read `Explore.levelAt`), 3.8 checks and screenshots, 3.9 METHOD and gaps.
+2. 3.4 left: street plans for the walked cities other than Zhomelonga wait on kits (PixelLab budget).
 3. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
    set (world HANDOFF, fault). Full `node --test` takes ≈10 min: run it in the background.
 4. Ask the user for a PixelLab budget: city walls (ART.md 17, 200-225).
@@ -25,7 +21,7 @@ PixelLab budget spent (6952, stop 6918): no generating without a new budget. Mel
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 3.4 settlements as overworld clusters. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 3.5a ids; 3.6 followers. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 
