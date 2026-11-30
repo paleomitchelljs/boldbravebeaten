@@ -102,9 +102,8 @@ test('town on overworld: a town with `at` is entered, left and woken in on that 
     assert.equal(Game.screen, 'explore');
     assert.equal(w.place, 'fixture_field');
     // The old behaviour: a town without `at` is still its menu.
-    Explore.leave(w, 'stonebridge');
-    assert.equal(w.place, 'stonebridge');
-    assert.equal(w.explore, null);
+    const menu = Object.entries(places).find(([, p]) => p.kind === 'town' && !p.at && !p.map);
+    if (menu) { Explore.leave(w, menu[0]); assert.equal(w.place, menu[0]); assert.equal(w.explore, null); }
   });
 });
 

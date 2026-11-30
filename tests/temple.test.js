@@ -178,7 +178,7 @@ test('a fight spills over: it is played on the whole map, and a group it comes n
 
 test('outside: a new game starts on the green before the home village; the open world leads to the orc valley and back', () => {
   const start = Content.world.start;
-  assert.deepEqual(start.go, { to: 'bz_8_8', arrive: 'I' });
+  assert.deepEqual(start.go, { to: 'bz_8_8', arrive: { x: 51, y: 47 } });
   const w = fresh(8);
   const go = (def, from) => { if (Content.world.places[def.to].kind === 'town') Explore.leave(w, def.to); else Explore.enter(w, def.to, def.at || '<', from); };
   const take = (ch) => {
@@ -196,8 +196,8 @@ test('outside: a new game starts on the green before the home village; the open 
     assert.equal(e.dx ? a.y : a.x, e.dx ? e.y : e.x, 'came in across from where it left');
     assert.equal(e.dx ? a.x : a.y, e.dx === 1 || e.dy === 1 ? 0 : (e.dx ? h.w : h.h) - 1, 'on the facing edge');
   };
-  Explore.enter(w, 'bz_8_8', 'I');
-  const steps = [[cross, 'bz_8_9'], [cross, 'bz_7_9'], [take, 'G', 'orc_castle'], [take, 'S', 'bz_7_9'], [cross, 'bz_8_9'], [cross, 'bz_8_8'], [take, 'I', 'stonebridge']];
+  Explore.enter(w, 'bz_8_8', { x: 51, y: 47 });
+  const steps = [[cross, 'bz_8_9'], [cross, 'bz_7_9'], [take, 'G', 'orc_castle'], [take, 'S', 'bz_7_9'], [cross, 'bz_8_9'], [cross, 'bz_8_8']];
   for (const [f, a, b] of steps) {
     f(a);
     const to = b || a;

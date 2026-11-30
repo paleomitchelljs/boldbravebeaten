@@ -424,19 +424,19 @@ sites:
     at: [-73.25, -21.25]
     level: 1
     road: [dummar]
-    record: stonebridge        # its menu town: the doors א ב ג are its inn, forge and market; `at` stands at stub
+    record: stonebridge        # its menu town: the doors א-ו are its six locations; `at` stands at stub
     stub: [8, 5]
     stamp:
       - "······················"
       - "·XXX····XXX·····XXX···"
       - "·XIX····XKX·····XHX···"
-      - "··א······ב·······ג····"
+      - "·LאL····LבL·····LגL···"
       - "··++++++++++++++++++··"
       - "··+··1·V·+··2····+····"
-      - "·P+L·····+······L+M···"
+      - "הP+L·····+······L+M···"
       - "··+···3··+··4····+····"
-      - "··+++++++A++++++++++··"
-      - "··+··5·T·+···6···+····"
+      - "··+++++++A+++++ו++++··"
+      - "··+··5·ד·+···6···+····"
       - "·XXX····XXX·7···XXX8··"
       - "·XDX····XDX·····XDX···"
       - "······················"
@@ -445,6 +445,9 @@ sites:
       א: {kind: enter, location: tilted_cask, town: stonebridge, label: "The Tilted Cask", on: "+"}
       ב: {kind: enter, location: forge, town: stonebridge, label: "Brannock's Forge", on: "+"}
       ג: {kind: enter, location: market, town: stonebridge, label: "The Market Row", on: "+"}
+      ה: {kind: enter, location: lantern_house, town: stonebridge, label: "The Lantern House", on: "·"}
+      ו: {kind: enter, location: gatehouse, town: stonebridge, label: "The Gatehouse", on: "+"}
+      ד: {kind: enter, location: yard, town: stonebridge, label: "The Training Yard", on: "·"}
       K: {kind: prop, sprite: smithy, label: "The smithy", on: "·"}
       H: {kind: prop, sprite: hu_market_hall, label: "The shop", on: "·"}
       D: {kind: prop, sprite: cottage, label: "A cottage", on: "·"}
@@ -454,7 +457,6 @@ sites:
       A: {kind: prop, sprite: signpost, solid: false, label: "A signpost: Isdi, Dummar, the High Road", on: "."}
       P: {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: stonebridge, location: lantern_house}, on: "·"}
       M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: stonebridge, location: market}, on: "·"}
-      T: {kind: npc, sprite: knight, label: "The drillmaster", services: {place: stonebridge, location: yard}, on: "·"}
   - id: umu
     at: [-70.25, -18.25]
     town: {kit: froglok, side: 10}
@@ -493,7 +495,7 @@ sites:
     road: [mozhimonyo]
   - id: migbo
     at: [-107.75, -23.75]
-    town: {kit: human, side: 10, record: emagshir_city}
+    town: {kit: human, side: 14, record: emagshir_city}   # was 10: room for its six doors
     road: [kajam]
   - id: nombangom
     at: [-88.25, -15.25]

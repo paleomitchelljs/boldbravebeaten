@@ -697,17 +697,19 @@ function makeTown(s) {
     const rec = townRecord(t.record), base = 0x4e00 + 24 * (L.sites || []).findIndex((x) => x.id === s.id);
     let nl = 0;
     rec.locations.forEach((loc, k) => {
-      // Past the buildings there are (a small town), a second door of one: the street square beside its first.
-      let b = taken[k], dx = 0;
-      if (!b) {
-        for (let r = 0; r < taken.length * 4 && !b; r++) {
-          const c = taken[(k + r) % taken.length], d = [1, -1, 2, -2][Math.floor(r / taken.length)];
-          if (g[c[1] + 1][c[0] + d] === '+' && !doors.some((o) => o.at[0] === c[0] + d && o.at[1] === c[1] + 1)) { b = c; dx = d; }
-        }
-        if (!b) { console.warn(`site ${s.id}: no building for ${loc.id}`); return; }
+      // A door is the doorway beside a building (its east side, a dead end off the street, so no shortest way between
+      // two doors crosses a third); past the buildings there are (a small town), a second door beside one.
+      let b = null, dx = 1;
+      for (let r = 0; r < taken.length * 6 && !b; r++) {
+        const c = taken[(k + r) % taken.length], d = [1, -1, 2, -2, 3, -3][Math.floor((k + r) / taken.length) % 6];
+        if (g[c[1]][c[0] + d] === '·' && g[c[1] + 1][c[0] + d] === '+' && !doors.some((o) => o.at[0] === c[0] + d && o.at[1] === c[1])) { b = c; dx = d; }
       }
+      if (!b) { console.warn(`site ${s.id}: no building for ${loc.id}`); return; }
       const ch = String.fromCharCode(base + nl++), [x, y] = b;
-      g[y + 1][x + dx] = ch; doors.push({ ch, loc, at: [x + dx, y + 1] });
+      g[y][x + dx] = ch; doors.push({ ch, loc, at: [x + dx, y] });
+      // Stop the doorway being a way through: something solid behind it.
+      const solid = K.clutter.filter((c) => (K.legend[c] || {}).solid !== false);
+      if (y > 0 && g[y - 1][x + dx] === '·' && solid.length) g[y - 1][x + dx] = solid[Math.floor(h(x + dx, y, 4) * solid.length)];
     });
     stubAt = sq ? [mid - 2, mid] : [mid, mid];
     // Citizens: up to three, on street squares west of the main street, off the square.
@@ -741,7 +743,7 @@ function makeTown(s) {
   for (let k = turns; k > 0; k--) out = turn(out);
   const mv = ([x, y]) => { for (let k = turns; k > 0; k--) [x, y] = [W - 1 - y, x]; return [x, y]; };   // a quarter turn clockwise, as `turn`
   const lg = Object.assign({}, K.legend, s.legend || {});
-  for (const d of doors) lg[d.ch] = { kind: 'enter', location: d.loc.id, town: t.record, label: d.loc.name, on: '+' };
+  for (const d of doors) lg[d.ch] = { kind: 'enter', location: d.loc.id, town: t.record, label: d.loc.name, on: '·' };
   for (const f of folk) lg[f.ch] = { kind: 'npc', npc: f.id, label: f.title ? `${f.name}, ${f.title.toLowerCase()}` : f.name, on: '+' };
   const here = ([x, y]) => mv([x + 1 + wt, y + 1 + wt]);
   return { stamp: out.map((r) => r.join('')), legend: lg, parity: wt ? 1 : s.parity, gateSq: mv([mid + wt, W - 1]), stubTown: t.record, stubAt: stubAt && here(stubAt) };

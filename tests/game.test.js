@@ -279,8 +279,8 @@ test('explore: stairs are an event; leaving for town clears the map position', (
   const evs = Explore.move(w, 0).events;
   assert.ok(evs.some((e) => e.type === 'stairs' && e.def.to === 'stonebridge'));
   Explore.leave(w, 'stonebridge');
-  assert.equal(w.explore, null);
-  assert.equal(w.place, 'stonebridge');
+  assert.ok(w.explore);   // Karvar is laid in the overworld: you stand on its square
+  assert.equal(w.place, place("stonebridge").at.place);
 });
 
 // ---- Battle ------------------------------------------------------------------------------------------------
