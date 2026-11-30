@@ -46,9 +46,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   (`the-white`) animated and in `art.yaml`, not yet given to monsters (phase 5). No idle anims for them.
   Step 3, sprites for the user to make: vampire; Kawe; human statue (Moelra's Clearer). Stand-ins (a monster drawn
   with another figure's art) to check: legionnaire, slaver, warlord, prophet. Efreet lord now the efreeti drawn larger
-  (the user, 2026-11-30); Avatar of Fear kept unique. Efreet count: game has the lord (pit) and the efreeti in the
-  lava lake's wandering list (repeatable); bible draft (`dungeons_highlands.md` Area 3) adds bound efreeti (Thewe's
-  lamps, the ferry, two at the Deep Door): ask before phase 5 builds the mine.
+  (the user, 2026-11-30); Avatar of Fear kept unique. One efreet (ruled, the user 2026-11-30): the lord, with two fire
+  elementals in the pit; lava-lake efreeti and `efreeti` monster dropped; mine plan updated (departs from bible draft).
 
 - [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
   Insoma, Chirtavi). Ruled (the user, 2026-11-30): site moves fine to prevent overlap. Kit wall faces show a

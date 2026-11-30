@@ -1154,7 +1154,6 @@ ember_lake:
     keepers: {foes: [{monster: fireElemental, n: 2}], text: "The flames on the island stand up into the shapes of two men."}
   wandering:
     - {w: 1, foes: [{monster: fireElemental}], text: "A figure of fire walks up out of the lava."}
-    - {w: 1, foes: [{monster: efreeti}], text: "An efreeti steps out of the heat haze over the lava, fists alight."}
     - {w: 1, foes: [{monster: imp}, {monster: imp}], text: "Two imps drop out of the smoke over the lava."}
     - {w: 5, nothing: true}
   secrets: []
@@ -1193,7 +1192,7 @@ ember_pit:
     z: {kind: secret, tn: 10, label: "A seam in the pit wall"}
     u: {kind: stairs, to: ember_warrens, at: U, up: true, sprite: door, wall: true, label: "A narrow way up into the warrens"}
   encounters:
-    efreet: {foes: [{monster: efreetLord}], text: "The fire in the middle of the pit stands up, and up, and looks down at you."}
+    efreet: {foes: [{monster: efreetLord}, {monster: fireElemental, n: 2}], text: "The fire in the middle of the pit stands up, and up, and looks down at you. Two smaller fires stand up beside it."}
   secrets: []
 
 ember_barracks:

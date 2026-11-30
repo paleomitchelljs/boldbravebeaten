@@ -4,6 +4,9 @@ Status: draft. Bible: `notes/bible/drafts/dungeons_highlands.md`, "The Volcano M
 Tier II-IV. Door: bz_5_8 [16,42], trail (OVERWORLD §7). Open land there L3; area 1 L4 (§6, gap +1). Levels: A1 4, A2 5, A3 6-7, A4 8-10.
 The prototype layout (a traced adventure map: goblin halls, kobold realm, giants' citadel, dragon king) is replaced; its places are reused where the bible's shape fits.
 
+- One efreet (the user, 2026-11-30): Pavur alone; the bible's bound efreeti (Thewe's lamps, ferry, door) are fire
+  elementals or imps; random lava-lake efreeti dropped. Departs from `dungeons_highlands.md` Area 3.
+
 ## Areas
 | Area | Tier | Footprint | Place id | Exists | Denizens | Set-piece |
 |---|---|---|---|---|---|---|
@@ -17,9 +20,9 @@ The prototype layout (a traced adventure map: goblin halls, kobold realm, giants
 | 2c Mihlin crew's fort | III | 42×28 | `ember_gnomes` | keep (ruled: gnomes stay) | gnome warriors, clockwork gnomes and spiders | Open the gate by parley |
 | 2x Overseers' Gallery (secret) | III | ~24×16 | `ember_gallery_x` | new | Mujumbua's lizard overseers, dead and counting | The ledger that names the Ring's buyer |
 | 3a Forge-Hall | III | 80×60 (now 60×76) | `ember_citadel` | redraw | Jarl Brigsaavr, ~20 giant smiths, giant families | The forge-contest or the wrestling |
-| 3b The Lava Lake | III | 44×32, tower on the island | `ember_lake` | redraw | Thewe, imps, bound efreeti, fire elementals; efreet ferry | The chain-ferry across lava; Thewe can stop it mid-lake |
+| 3b The Lava Lake | III | 44×32, tower on the island | `ember_lake` | redraw | Thewe, imps, fire elementals (one pulls the ferry) | The chain-ferry across lava; Thewe can stop it mid-lake |
 | 3c The Great Furnace | III | 22×20 | `ember_pit` | redraw (role changes) | Pavur (bound efreet), 2 fire elementals | Pavur's release: burns half the hall unless freed under a promise |
-| 3d The Deep Door and vent-shaft | III-IV | 36×40 | `ember_duct` | keep | 2 bound efreeti at the door; beetles, imps in the shaft | Door guarded; the secret vent-shaft from Thewe's tower |
+| 3d The Deep Door and vent-shaft | III-IV | 36×40 | `ember_duct` | keep | 2 fire elementals at the door; beetles, imps in the shaft | Door guarded; the secret vent-shaft from Thewe's tower |
 | 4 The Throat | IV | 60×60 (now 34×30) | `ember_lair` | redraw | Mutluzhulu the Red, fire elementals; Factor's copies | Parley on the hoard; the eruption cycle; the eggs |
 
 Count: 14 rows, 12 existing places all reused (10 redraw, 2 keep), 2 new (`ember_chimney`, `ember_gallery_x`).
@@ -54,7 +57,7 @@ Count: 14 rows, 12 existing places all reused (10 redraw, 2 keep), 2 new (`ember
 | 3a | 20 smiths in their hall: do not | smuggle, Thewe's vent | guest-right: bring craft (forge-contest) or wrestle Brigsaavr | fire giants; Esrsaur killed in formal challenge costs no standing |
 | 3b | elementals at the shore | the ferry; vent-shaft | Thewe: trade an egg, a vial, or silence | Thewe |
 | 3c | Pavur loose in the Furnace room | - | free him under a sworn promise; he fights once for you | Pavur |
-| 3d | efreeti at the door | vent-shaft | the Door opens by Brigsaavr's leave | - |
+| 3d | elementals at the door | vent-shaft | the Door opens by Brigsaavr's leave | - |
 | 4 | the Red fights from the air until grounded (wound or vents); heat attrition each beat: fire-proofing decides | empty the Pyre, take an egg, smuggle a hundred kobolds | full social fight: the ledger, the White, the clutch, the Eldest; the White's proved warning moves it | the Red (serve the Ring, or carry the White's warning) |
 
 ## Reused
@@ -81,7 +84,7 @@ Target M = heroes for an even fight (`tools/tiers.js`; 1 tier-3, 2 tier-4, 3.5 t
 | Hired Ring guard | new `ringGuard` | have `crusader` recolor | 1 |
 | Factor Bulale-Sozho | NPC | have `dragonborn-blue` (elderly: recolor grey) | - |
 | Ibrati scout (carter) | NPC | have `crusader` recolor | - |
-| Pavur, door efreeti | `efreetLord` renamed; `efreeti` | have `efreet`, `efreeti` | 3.5; 2 |
+| Pavur (the only efreet), door elementals | `efreetLord` renamed; `fireElemental` | have `efreeti` (Pavur), `fire-elemental` | 3.5; 2 |
 | Fire elemental, imp | `fireElemental`, `imp` | have | 1, 0.35 |
 | Gnomes | `gnomeWarrior`, `clockworkGnome`, `clockworkSpider` | have | 1, 1, 0.6 |
 | Overseers (dead) | new `overseerShade` | have `lizardfolk-skeleton` | 1 |
@@ -100,7 +103,7 @@ Engine and data asks (flagged, not built):
 - New: Thewe only (sprite above).
 - Stand-ins by recolor in `data/art.yaml`: elderly Factor, Ring guards, Ibrati scout.
 - Tiles: salt pans (white crust, brine pools), forge-hall (giant scale), obsidian for the Pyre.
-- Props: three red-black eggs in a vent, obsidian-sealed bones, ore carts, salt blocks, quota bell, brass efreet lamps.
+- Props: three red-black eggs in a vent, obsidian-sealed bones, ore carts, salt blocks, quota bell, brass lamps (props, empty).
 - Animate only per `docs/guide/ANIMATION-LEDGER.md`; spend only in a set budget.
 
 ## Quests and flags

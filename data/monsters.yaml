@@ -1039,22 +1039,6 @@ fireElemental:
   armor: golemBody
   traits: {fireborn: true, size: 1.2, tireless: true, element: fire, outsider: true, noBleed: true, resist: {P: 0.5, S: 0.5, fire: 0, mind: 0}}
   feats: {}
-efreeti:
-  name: Efreeti
-  blurb: "A lesser fire spirit. Burning fists, thrown fire."
-  faction: wilds
-  xp: 160
-  parts: {fire_essence: 2}
-  tier: 4
-  glyph: "🔥"
-  sprite: {art: efreeti, kind: orc_shaman, scale: 1.1, tint: "#e04010"}
-  level: 5
-  attrs: {STR: 11, CON: 10, DEX: 8, SPD: 8, INT: 7, WIL: 9, WIS: 6, CHA: 7}
-  skills: {melee: 4, arcane: 4}
-  natural: [elementalTouch]
-  nouns: [fire]
-  traits: {fireborn: true, size: 1.1, element: fire, outsider: true, resist: {fire: 0, mind: 0.5}}
-  feats: {verb_strike: 1, mod_far: 1}
 imp:
   name: Imp
   blurb: "Small, winged, red as a coal. Hangs over the lava and rakes with hot claws."
