@@ -656,6 +656,12 @@ function townsfolk(id) {
   if (!townRecord.c.npcs) townRecord.c.npcs = Object.assign({}, ...['npcs', 'citizens'].map((f) => G.Yaml.parse(fs.readFileSync(path.join(repo, `data/${f}.yaml`), 'utf8'))));
   return Object.entries(townRecord.c.npcs).filter(([, v]) => v && v.home && v.home.place === id);
 }
+// The sign standing at a building's door: by its location's first service kind, from the town's `doorSprites`, else
+// the kit's, else the layout's; `default` for a location with none.
+function doorSprite(K, t, loc) {
+  const m = Object.assign({}, L.doorSprites, K && K.doorSprites, t.doorSprites), kind = ((loc.services || [])[0] || {}).kind;
+  return m[kind] || m.default || null;
+}
 function makeTown(s) {
   const t = s.town, K = (L.kits || {})[t.kit]; if (!K) throw new Error(`site ${s.id}: no kit ${t.kit}`);
   const n = t.side; if (n % 2) throw new Error(`site ${s.id}: town side ${n} is odd`);
@@ -696,25 +702,54 @@ function makeTown(s) {
   if (t.record) {
     const rec = townRecord(t.record), base = 0x4e00 + 24 * (L.sites || []).findIndex((x) => x.id === s.id);
     let nl = 0;
+    // The square beside the well, where the town's `at` stands: every door must be reached from it without crossing another.
+    const stub0 = sq ? [mid - 2, mid] : [mid, mid];
+    // No door may lie on a shortest way to another (stepping into a door opens it), so each is reached on its own.
+    const dist = (from) => {
+      const d = new Map([[from + '', 0]]), q = [from];
+      while (q.length) {
+        const [x, y] = q.shift();
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const a = x + dx, b = y + dy, c = (g[b] || [])[a];
+          if (c == null || d.has(a + ',' + b) || !(c === '·' || c === '+' || (K.legend[c] || {}).solid === false || doors.some((o) => o.ch === c))) continue;
+          d.set(a + ',' + b, d.get(x + ',' + y) + 1); q.push([a, b]);
+        }
+      }
+      return d;
+    };
+    const reachable = () => {
+      const from = dist(stub0), ds = doors.map((o) => dist(o.at));
+      return doors.every((o, i) => from.has(o.at + '') && doors.every((p, j) => i === j || !(from.has(p.at + '') && ds[j].has(o.at + '') && from.get(p.at + '') + ds[j].get(o.at + '') <= from.get(o.at + ''))));
+    };
     rec.locations.forEach((loc, k) => {
-      // A door is the doorway beside a building (its east side, a dead end off the street, so no shortest way between
-      // two doors crosses a third); past the buildings there are (a small town), a second door beside one.
+      // A door stands in front of its building's doorway (the street square below it) where every door stays reachable
+      // without crossing another; else it is the doorway beside a building (its east side, a dead end off the street),
+      // and past the buildings there are (a small town), a second door beside one.
+      const ch = String.fromCharCode(base + nl);
+      const doorDef = (at) => doors.push({ ch, loc, at, sprite: doorSprite(K, t, loc) });
+      const fb = taken[k];
+      if (fb && g[fb[1] + 1][fb[0]] === '+') {
+        doorDef([fb[0], fb[1] + 1]);
+        g[fb[1] + 1][fb[0]] = ch;
+        if (reachable()) { nl++; return; }
+        g[fb[1] + 1][fb[0]] = '+'; doors.pop();
+      }
       let b = null, dx = 1;
       for (let r = 0; r < taken.length * 6 && !b; r++) {
         const c = taken[(k + r) % taken.length], d = [1, -1, 2, -2, 3, -3][Math.floor((k + r) / taken.length) % 6];
         if (g[c[1]][c[0] + d] === '·' && g[c[1] + 1][c[0] + d] === '+' && !doors.some((o) => o.at[0] === c[0] + d && o.at[1] === c[1])) { b = c; dx = d; }
       }
       if (!b) { console.warn(`site ${s.id}: no building for ${loc.id}`); return; }
-      const ch = String.fromCharCode(base + nl++), [x, y] = b;
-      g[y][x + dx] = ch; doors.push({ ch, loc, at: [x + dx, y] });
+      const [x, y] = b; nl++;
+      g[y][x + dx] = ch; doorDef([x + dx, y]);
       // Stop the doorway being a way through: something solid behind it.
       const solid = K.clutter.filter((c) => (K.legend[c] || {}).solid !== false);
       if (y > 0 && g[y - 1][x + dx] === '·' && solid.length) g[y - 1][x + dx] = solid[Math.floor(h(x + dx, y, 4) * solid.length)];
     });
-    stubAt = sq ? [mid - 2, mid] : [mid, mid];
+    stubAt = stub0;
     // Citizens: up to three, on street squares west of the main street, off the square.
     const sts = [];
-    for (let y = 0; y < n; y++) for (let x = 0; x < mid - 3; x++) if (g[y][x] === '+' && Math.abs(y - mid) > 1) sts.push([x, y]);
+    for (let y = 0; y < n; y++) for (let x = 0; x < mid - 3; x++) if (g[y][x] === '+' && Math.abs(y - mid) > 1 && !doors.some((d) => Math.abs(d.at[0] - x) <= 1 && Math.abs(d.at[1] - y) <= 1)) sts.push([x, y]);
     for (const [id, v] of townsfolk(t.record).slice(0, 3)) {
       if (!sts.length) break;
       const q = sts.splice(Math.floor(h(nl, 5, 7) * sts.length), 1)[0], ch = String.fromCharCode(base + nl++);
@@ -723,7 +758,7 @@ function makeTown(s) {
   }
   // Clutter beside the streets, not under a building's eaves (the square east of one).
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    if (g[y][x] !== '·' || taken.some(([a, b]) => b === y && a === x - 1)) continue;
+    if (g[y][x] !== '·' || taken.some(([a, b]) => b === y && a === x - 1) || doors.some((d) => Math.abs(d.at[0] - x) <= 1 && Math.abs(d.at[1] - y) <= 1)) continue;
     const bySt = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (g[y + dy] || [])[x + dx] === '+');
     if (bySt && h(x, y, 2) < 0.14) g[y][x] = K.clutter[Math.floor(h(x, y, 3) * K.clutter.length)];
   }
@@ -743,7 +778,7 @@ function makeTown(s) {
   for (let k = turns; k > 0; k--) out = turn(out);
   const mv = ([x, y]) => { for (let k = turns; k > 0; k--) [x, y] = [W - 1 - y, x]; return [x, y]; };   // a quarter turn clockwise, as `turn`
   const lg = Object.assign({}, K.legend, s.legend || {});
-  for (const d of doors) lg[d.ch] = { kind: 'enter', location: d.loc.id, town: t.record, label: d.loc.name, on: '·' };
+  for (const d of doors) lg[d.ch] = Object.assign({ kind: 'enter', location: d.loc.id, town: t.record, label: d.loc.name }, d.sprite ? { sprite: d.sprite } : {}, { on: '·' });
   for (const f of folk) lg[f.ch] = { kind: 'npc', npc: f.id, label: f.title ? `${f.name}, ${f.title.toLowerCase()}` : f.name, on: '+' };
   const here = ([x, y]) => mv([x + 1 + wt, y + 1 + wt]);
   return { stamp: out.map((r) => r.join('')), legend: lg, parity: wt ? 1 : s.parity, gateSq: mv([mid + wt, W - 1]), stubTown: t.record, stubAt: stubAt && here(stubAt) };
@@ -757,7 +792,12 @@ function makePlan(s) {
   const f = path.join(repo, 'assets/world/towns', s.town.plan + '.yaml');
   const P = G.Yaml.parse(fs.readFileSync(f, 'utf8'));
   s.planGate = P.gate; s.planTown = P.town;
-  return { stamp: P.rows, legend: Object.assign({}, P.legend, s.legend || {}), parity: undefined };
+  const rec = townRecord(P.town), legend = Object.assign({}, P.legend, s.legend || {});
+  for (const d of Object.values(legend)) {
+    const loc = d.kind === 'enter' && rec.locations.find((l) => l.id === d.location), sp = loc && doorSprite(null, s.town, loc);
+    if (sp && !d.sprite) d.sprite = sp;
+  }
+  return { stamp: P.rows, legend, parity: undefined };
 }
 
 // ---- Mazes: a site's labyrinth of two-square passages between two-square walls (so cliff tiles fit) ----------------------

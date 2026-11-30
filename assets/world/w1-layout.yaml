@@ -296,13 +296,17 @@ slots:
 
 # Kits: a culture's letters for tools/worldgen.js makeTown. Interim buildings (front.png's) until citygen lays the kits'
 # own (PLAN 3.4). Letters: Armenian and Georgian, clear of the grounds and the scatter's pool.
+# The sign at a building's door (an `enter` square's `sprite`), by its location's first service kind; a kit's or a town's
+# `doorSprites` overrides these. Plan towns (Zhomelonga) take these.
+doorSprites: {inn: hu_inn_sign, shop: hu_stall_red, healer: hu_shrine, trainer: hu_hay_bale, bounty: hu_milestone, default: hu_lantern_post}
 kits:
   human:
+    doorSprites: {inn: hu_inn_sign, shop: hu_stall_red, healer: hu_shrine, trainer: hu_hay_bale, bounty: hu_milestone, default: hu_lantern_post}
     house: [ա, բ, գ]
     big: [դ, ե, զ]
     well: է
     green: ը
-    clutter: [թ, ժ, ի, լ, խ, ծ, կ, հ]
+    clutter: [ի, լ, խ, ծ, կ, հ]   # no stalls: a stall marks a shop door
     gate: ձ
     legend:
       ա: {kind: prop, sprite: cottage, label: "A house", on: "·"}
@@ -323,10 +327,11 @@ kits:
       հ: {kind: prop, sprite: hu_trough, label: "A trough", on: "·"}
       ձ: {kind: prop, sprite: hu_gate, solid: false, label: "The gate", on: "·"}
   lizard:
+    doorSprites: {inn: lz_inn_sign, shop: lz_stall_fruit, healer: lz_basin, trainer: lz_brazier, bounty: lz_stele, default: lz_chilli_mat}
     house: [ղ, ճ]
     big: [մ, յ]
     well: ն
-    clutter: [շ, ո, չ, պ, ջ, ռ, ս]
+    clutter: [չ, պ, ջ, ռ, ս]   # no stalls: a stall marks a shop door
     gate: վ
     legend:
       ղ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
@@ -343,6 +348,7 @@ kits:
       ս: {kind: prop, sprite: lz_serpent_statue, label: "A serpent in stone", on: "·"}
       վ: {kind: prop, sprite: lz_gate, solid: false, label: "The gate", on: "·"}
   froglok:
+    doorSprites: {inn: fr_inn_sign, shop: fr_stall_jars, healer: fr_offering_bowl, trainer: fr_rope_oars, bounty: fr_frog_idol, default: fr_pots}
     house: [տ, ր]
     big: [ց]
     well: ւ
@@ -359,10 +365,11 @@ kits:
       ֆ: {kind: prop, sprite: fr_frog_idol, label: "An idol", on: "·"}
       ა: {kind: prop, sprite: fr_gate, solid: false, label: "The gate", on: "·"}
   sarnak:
+    doorSprites: {inn: sa_inn_sign, shop: sa_stall_spice, healer: sa_shrine, trainer: sa_spear_rack, bounty: sa_ink_banner, default: sa_stele}
     house: [ბ, გ]
     big: [დ]
     well: ე
-    clutter: [ვ, ზ, თ, ი]
+    clutter: [ზ, თ, ი]   # no stalls: a stall marks a shop door
     gate: კ
     legend:
       ბ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
@@ -442,12 +449,12 @@ sites:
       - "······················"
     legend:
       I: {kind: prop, sprite: hu_inn, label: "The Tilted Cask (the inn)", on: "·"}
-      א: {kind: enter, location: tilted_cask, town: stonebridge, label: "The Tilted Cask", on: "+"}
-      ב: {kind: enter, location: forge, town: stonebridge, label: "Brannock's Forge", on: "+"}
-      ג: {kind: enter, location: market, town: stonebridge, label: "The Market Row", on: "+"}
-      ה: {kind: enter, location: lantern_house, town: stonebridge, label: "The Lantern House", on: "·"}
-      ו: {kind: enter, location: gatehouse, town: stonebridge, label: "The Gatehouse", on: "+"}
-      ד: {kind: enter, location: yard, town: stonebridge, label: "The Training Yard", on: "·"}
+      א: {kind: enter, location: tilted_cask, town: stonebridge, sprite: hu_inn_sign, label: "The Tilted Cask", on: "+"}
+      ב: {kind: enter, location: forge, town: stonebridge, sprite: hu_stall_red, label: "Brannock's Forge", on: "+"}
+      ג: {kind: enter, location: market, town: stonebridge, sprite: hu_stall_red, label: "The Market Row", on: "+"}
+      ה: {kind: enter, location: lantern_house, town: stonebridge, sprite: hu_shrine, label: "The Lantern House", on: "·"}
+      ו: {kind: enter, location: gatehouse, town: stonebridge, sprite: hu_milestone, label: "The Gatehouse", on: "+"}
+      ד: {kind: enter, location: yard, town: stonebridge, sprite: hu_hay_bale, label: "The Training Yard", on: "·"}
       K: {kind: prop, sprite: smithy, label: "The smithy", on: "·"}
       H: {kind: prop, sprite: hu_market_hall, label: "The shop", on: "·"}
       D: {kind: prop, sprite: cottage, label: "A cottage", on: "·"}
