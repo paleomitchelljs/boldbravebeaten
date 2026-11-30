@@ -284,7 +284,12 @@ function build(id, T) {
     const key = flow(def);
     // The way out is '<', where a party coming in arrives.
     if (!letters.has(key) && def.kind === 'stairs') { letters.set(key, '<'); legend['<'] = def; }
-    if (!letters.has(key)) { if (li >= POOL.length) throw new Error('out of legend letters'); letters.set(key, POOL[li++]); legend[POOL[li - 1]] = def; }
+    if (!letters.has(key)) {
+      // `letters`: a code point to count up from, so a town laid into the land has legend letters no neighbour's takes.
+      if (!T.letters && li >= POOL.length) throw new Error('out of legend letters');
+      const ch = T.letters ? String.fromCodePoint(T.letters + li++) : POOL[li++];
+      letters.set(key, ch); legend[ch] = def;
+    }
     return letters.get(key);
   }).join(''));
   // The menu's banner colours stay; its `ground` (a colour there) would read as a ground letter on a map.
@@ -329,7 +334,7 @@ for (const [id, T] of Object.entries(SPEC.towns)) {
   fs.mkdirSync(dir, { recursive: true });
   const kits = {};
   for (const w of Object.values(b.want)) kits[w.kit] = SPEC.kits[w.kit];
-  fs.writeFileSync(path.join(dir, `${id}-buildings.json`), JSON.stringify({ town: id, tileset: T.tileset, art: T.art, kits, sprites: b.want }, null, 1));
+  fs.writeFileSync(path.join(dir, `${id}-buildings.json`), JSON.stringify({ town: id, tileset: T.tileset, art: T.art, propdir: T.propdir, kits, sprites: b.want }, null, 1));
   console.log(`${id}: ${T.size.join('x')}, ${b.placed.length} buildings, ${Object.keys(b.citizens).length} townsfolk, ${Object.keys(b.legend).length} legend letters`);
   for (const nt of b.notes) console.log('  ' + nt);
   if (argv.includes('--show')) console.log(b.rows.join('\n'));

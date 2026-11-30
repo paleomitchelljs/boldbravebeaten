@@ -1,7 +1,8 @@
 # The buildings of a generated town, drawn from PixelLab building kits: each type the town's map asks for
 # (tools/citygen.js writes the list, assets/wip/cities/<town>-buildings.json) becomes one picture in the town's art
 # folder, and its tileset's props in data/tilesets.yaml (between the `>>> tools/buildings.py <town>` and `<<<` lines)
-# are rewritten to match. The town's paving and planks are the kits' floors.
+# are rewritten to match (`propdir`: the folder the tileset reaches the art by, for a town laid into the w1 tileset).
+# The town's paving and planks are the kits' floors.
 #   python3 tools/buildings.py assets/wip/cities/zhomelonga-buildings.json
 #
 # A kit (create_building_kit, square_topdown, 64 px, ground at 90 degrees, three wall tiles at 48.19 degrees) is 80
@@ -173,7 +174,7 @@ def main(spec_path):
         # 4 px above its square's at dy 0).
         dx = box[0] - left
         dy = box[1] - (bottom - CELL) + 4
-        props.append(f'    {name}: [{name}.png, 0, 0, {img.width}, {img.height}, {dx}, {dy}]')
+        props.append(f'    {name}: [{S.get("propdir", "")}{name}.png, 0, 0, {img.width}, {img.height}, {dx}, {dy}]')
     # The grounds: the kits' floors.
     floors = {'paving.png': 'saurian_house', 'planks.png': 'elven', 'stone.png': 'saurian_civic'}
     for f, k in floors.items():

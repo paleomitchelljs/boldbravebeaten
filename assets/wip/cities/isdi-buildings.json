@@ -1,0 +1,157 @@
+{
+ "town": "isdi",
+ "tileset": "w1",
+ "art": "art/towns/isdi",
+ "propdir": "../../towns/isdi/",
+ "kits": {
+  "barjiy_civic": {
+   "dir": "assets/wip/cities/barjiy/civic/z",
+   "windows": "slit"
+  },
+  "barjiy_house": {
+   "dir": "assets/wip/cities/barjiy/house/z",
+   "windows": "slit"
+  }
+ },
+ "sprites": {
+  "is_wall_h_l": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_l"
+  },
+  "is_wall_h_m": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_m"
+  },
+  "is_wall_h_r": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_r"
+  },
+  "is_tower": {
+   "kit": "barjiy_civic",
+   "w": 2,
+   "d": 2,
+   "door": "none",
+   "variant": 0
+  },
+  "is_wall_v_n": {
+   "kit": "barjiy_civic",
+   "wall": "wall_v_n"
+  },
+  "is_wall_v_m": {
+   "kit": "barjiy_civic",
+   "wall": "wall_v_m"
+  },
+  "is_inn": {
+   "kit": "barjiy_house",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "is_hall": {
+   "kit": "barjiy_civic",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "is_cathedral": {
+   "kit": "barjiy_civic",
+   "w": 8,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "is_smithy": {
+   "kit": "barjiy_house",
+   "w": 5,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "is_keep": {
+   "kit": "barjiy_civic",
+   "w": 7,
+   "d": 3,
+   "door": "double",
+   "variant": 0
+  },
+  "is_office": {
+   "kit": "barjiy_civic",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "is_house_m_1": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "is_house_s_1": {
+   "kit": "barjiy_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "is_house_m_2": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
+  "is_house_s": {
+   "kit": "barjiy_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "is_house_s_2": {
+   "kit": "barjiy_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
+  "is_house_l_1": {
+   "kit": "barjiy_house",
+   "w": 5,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "is_house_m": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "is_shed_l": {
+   "kit": "barjiy_house",
+   "w": 6,
+   "d": 1,
+   "door": "single",
+   "variant": 0
+  },
+  "is_house_l_2": {
+   "kit": "barjiy_house",
+   "w": 5,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
+  "is_shed_1": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 1,
+   "door": "single",
+   "variant": 1
+  }
+ }
+}

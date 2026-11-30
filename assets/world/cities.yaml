@@ -14,6 +14,8 @@ kits:
   saurian_house: {dir: assets/wip/cities/saurian/house/z, windows: slit}    # grey-green stone, jade band, reed thatch
   saurian_civic: {dir: assets/wip/cities/saurian/civic/z, windows: slit}    # dressed stone, serpent frieze, green tiles
   elven: {dir: assets/wip/cities/saurian/elven/z, windows: arch}            # lime plaster on timber, mossy shingles
+  barjiy_house: {dir: assets/wip/cities/barjiy/house/z, windows: slit}      # cold grey granite, black-lacquered beams, blue-grey slate
+  barjiy_civic: {dir: assets/wip/cities/barjiy/civic/z, windows: slit}      # pale dressed granite, wave frieze, cobalt porcelain tile
   iitanii_house: {dir: assets/wip/cities/iitanii/house/z, windows: slit}    # dark red brick, pale limestone, limestone terrace
   iitanii_civic: {dir: assets/wip/cities/iitanii/civic/z, windows: slit}    # pale limestone over red brick, red clay tiles
   emagrip_house: {dir: assets/wip/cities/emagrip/house/z, windows: arch}    # whitewashed plaster, arcades, white terrace
@@ -165,3 +167,231 @@ towns:
       - "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."
       - "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."
       - "The elves were here before the city had this name. The Court would rather you didn't say so."
+
+  # Isdi, `Frog-Fortress', Barjiy's port and the south-east's start (story bible, cities_southeast "Isdi"; look:
+  # "Architecture and look"). A cold, proud granite city of the Rite of Running Water: the avenue climbs from the gate
+  # to the Spearhouse, the citadel on its crag; temples and the Assay along the cross streets; the Low Ward of
+  # tributaries and the Counting House by the south wall; glass lanterns at the corners, spouts over the runnels.
+  isdi:
+    size: [58, 50]
+    seed: 11
+    tileset: w1
+    propdir: ../../towns/isdi/     # the props of w1 reach the art by this
+    prefix: is_
+    letters: 32768                 # legend letters from U+8000 (CJK), clear of the neighbours' (worldgen's door letters run from U+4E00)
+    art: art/towns/isdi
+    light: 30
+    people: western
+    exit: {at: [28, 49], to: bz_8_8, arrive: C, label: "The road out of the gate"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [1, 3, 17, 6], ground: ","}          # the temple quarter's lawn
+      - {rect: [42, 3, 56, 6], ground: ","}         # the caravan yard's verge
+    streets:
+      - {path: [[28, 49], [28, 13]], width: 4}      # the avenue, from the gate to the Spearhouse
+      - {path: [[1, 42], [56, 42]], width: 2}       # the road inside the south wall
+      - {path: [[1, 36], [56, 36]], width: 2}       # a lane between the rows of houses
+      - {path: [[1, 29], [56, 29]], width: 3}       # the market street
+      - {path: [[1, 23], [56, 23]], width: 2}       # the cross street, to the Duelling Steps
+      - {path: [[1, 17], [56, 17]], width: 2}       # the upper street, under the Spearhouse wall
+      - {path: [[1, 11], [17, 11]], width: 2}
+      - {path: [[42, 11], [56, 11]], width: 2}
+      - {path: [[18, 7], [18, 23]], width: 2}       # the stair-streets up each side
+      - {path: [[40, 7], [40, 23]], width: 2}
+      - {path: [[21, 4], [21, 12]], width: 18}      # the citadel's yard
+    walls:
+      - {kit: barjiy_civic, from: [0, 44], to: [57, 44], gates: [[28, 4]], towers: tower, label: "The city wall"}
+      - {kit: barjiy_civic, from: [0, 0], to: [57, 0], label: "The city wall"}
+      - {kit: barjiy_civic, from: [0, 3], to: [0, 43], label: "The city wall"}
+      - {kit: barjiy_civic, from: [57, 3], to: [57, 43], label: "The city wall"}
+      - {kit: barjiy_civic, from: [20, 14], to: [39, 14], gates: [[28, 4]], towers: tower, label: "The Spearhouse wall"}
+      - {kit: barjiy_civic, from: [20, 3], to: [20, 13], label: "The Spearhouse wall"}
+      - {kit: barjiy_civic, from: [39, 3], to: [39, 13], label: "The Spearhouse wall"}
+    types:
+      house_s: {kit: barjiy_house, w: 3, d: 2, variants: 3, label: "A house"}
+      house_m: {kit: barjiy_house, w: 4, d: 2, variants: 3, label: "A house"}
+      house_l: {kit: barjiy_house, w: 5, d: 2, variants: 3, label: "A house"}
+      shed: {kit: barjiy_house, w: 4, d: 1, variants: 3, label: "A storehouse"}
+      shed_l: {kit: barjiy_house, w: 6, d: 1, label: "A warehouse"}
+      smithy: {kit: barjiy_house, w: 5, d: 2, door: double, label: "A smithy"}
+      inn: {kit: barjiy_house, w: 6, d: 2, door: double}
+      hall: {kit: barjiy_civic, w: 6, d: 2, door: double}
+      cathedral: {kit: barjiy_civic, w: 8, d: 2, door: double}
+      keep: {kit: barjiy_civic, w: 7, d: 3, door: double}
+      office: {kit: barjiy_civic, w: 4, d: 2, label: "An office of the Crown"}
+      shrine: {kit: barjiy_civic, w: 4, d: 1, door: double, label: "A river shrine"}
+      tower: {kit: barjiy_civic, w: 2, d: 2, door: none, label: "A gate tower"}
+    buildings:
+      - {type: inn, at: [21, 41], location: iron_crown}
+      - {type: hall, at: [33, 41], location: barracks, label: "The Barracks"}
+      - {type: hall, at: [10, 28], location: bazaar}
+      - {type: cathedral, at: [6, 22], location: cathedral}
+      - {type: smithy, at: [44, 22], location: ironworks}
+      - {type: keep, at: [21, 11], location: princes_yard}
+      - {type: keep, at: [32, 11], label: "The Spearhouse"}
+      - {type: office, at: [8, 41], label: "The Counting House"}
+      - {type: office, at: [42, 28], label: "The Assay"}
+    districts:
+      - {rect: [1, 38, 27, 41], rows: [41], types: {house_s: 3, house_m: 3, house_l: 1, shed: 2}, gaps: [hu_lantern_post, hu_barrels, null, null], label: "the Low Ward"}
+      - {rect: [32, 38, 56, 41], rows: [41], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [hu_lantern_post, hu_bench, null, null], label: houses}
+      - {rect: [1, 32, 27, 35], rows: [35], types: {house_s: 3, house_m: 3, house_l: 1, shed: 1}, gaps: [hu_lantern_post, hu_barrels, null, null], label: "the Low Ward"}
+      - {rect: [32, 32, 56, 35], rows: [35], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [hu_lantern_post, hu_bench, null, null], label: houses}
+      - {rect: [1, 25, 27, 28], rows: [28], types: {house_m: 3, house_l: 2, shed_l: 1}, gaps: [hu_lantern_post, hu_crates, null], label: "the old quarter"}
+      - {rect: [32, 25, 56, 28], rows: [28], types: {house_m: 3, house_l: 2, shed_l: 1}, gaps: [hu_lantern_post, hu_crates, null], label: "the old quarter"}
+      - {rect: [1, 19, 17, 22], rows: [22], types: {house_m: 3, house_l: 2, shrine: 1}, gaps: [hu_lantern_post, hu_shrine, null], label: "the temple quarter"}
+      - {rect: [20, 19, 27, 22], rows: [22], types: {house_m: 3, house_s: 2}, gaps: [hu_lantern_post, null], label: houses}
+      - {rect: [32, 19, 39, 22], rows: [22], types: {house_m: 3, house_s: 2}, gaps: [hu_lantern_post, null], label: houses}
+      - {rect: [42, 19, 56, 22], rows: [22], types: {shed: 2, shed_l: 2, smithy: 1}, gaps: [hu_crates, hu_barrels, hu_hand_cart, null], label: "the caravan yard"}
+      - {rect: [1, 13, 17, 16], rows: [16], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [hu_lantern_post, null, null], label: houses}
+      - {rect: [42, 13, 56, 16], rows: [16], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [hu_lantern_post, null, null], label: houses}
+      - {rect: [1, 7, 17, 10], rows: [10], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [hu_lantern_post, null, null], label: houses}
+      - {rect: [42, 7, 56, 10], rows: [10], types: {shed: 2, shed_l: 2, house_m: 1}, gaps: [hu_crates, hu_hand_cart, null], label: "the caravan yard"}
+    props:
+      - {sprite: hu_stall_blue, at: [[5, 31], [12, 31], [20, 31], [35, 31], [42, 31], [50, 31]], label: "A market stall under a dyed awning"}
+      - {sprite: hu_stall_red, at: [[8, 31], [16, 31], [24, 31], [38, 31], [46, 31], [54, 31]], label: "A market stall under a dyed awning"}
+      - {sprite: hu_spout, at: [[27, 24], [32, 24], [27, 18], [32, 18]], label: "A spout over a running channel"}
+      - {sprite: hu_lantern_post, at: [[27, 37], [32, 37], [27, 30], [32, 30], [27, 5], [32, 5]], label: "A glass lantern"}
+      - {sprite: hu_well, at: [[44, 18]], label: "A cistern, kept running"}
+      - {sprite: statue, at: [[24, 5], [35, 5]], label: "A king of Barjiy"}
+      - {sprite: hu_crates, at: [[44, 5], [48, 5], [52, 5]], label: "Caravan freight"}
+      - {sprite: hu_hand_cart, at: [[46, 4], [50, 4]], label: "A caravan hand-cart"}
+      - {sprite: hu_barrels, at: [[54, 5]], label: "Barrels"}
+      - {sprite: hu_bench, at: [[5, 4], [12, 4]], label: "A bench on the Duelling Steps"}
+      - {sprite: pine, at: [[3, 3], [8, 3], [14, 3], [16, 5], [44, 3], [48, 3], [55, 3]]}
+    roles:
+      - {title: Innkeeper, home: iron_crown, sprite: farmer, faction: barjiy_guild, temper: venal}
+      - {title: Stall-keeper, n: 3, rect: [4, 32, 55, 32], sprite: old-man, faction: barjiy_guild, temper: venal, serves: bazaar}
+      - {title: Priest of the Rite, n: 2, rect: [3, 23, 16, 24], sprite: ambassador, faction: barjiy_cathedral, temper: moral}
+      - {title: Watchman, n: 2, rect: [26, 43, 33, 43], sprite: crusader, faction: barjiy_crown, temper: loyal}
+      - {title: Man-at-arms, n: 2, rect: [22, 4, 37, 11], sprite: crusader, faction: barjiy_crown, temper: loyal}
+      - {title: Smith, n: 2, rect: [42, 23, 56, 24], sprite: farmer, faction: barjiy_guild, temper: provincial}
+      - {title: Caravan hand, n: 2, rect: [42, 5, 56, 6], sprite: farmer, temper: provincial}
+      - {title: Townsfolk, n: 5, rect: [1, 36, 56, 43], sprite: farmer, temper: provincial}
+      - {title: Tributary, n: 2, rect: [1, 42, 20, 43], sprite: lizardfolk, people: saurian, temper: fearful}
+    greetings:
+      Innkeeper: "Your cup, friend. Pour the last of it in the runnel, or I'll think my water foul."
+      Stall-keeper: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
+      Priest of the Rite: "Water that runs is clean. Stand where it runs and be heard."
+      Watchman: "Your sponsor, stranger. And your cord."
+      Man-at-arms: "The Spearhouse is closed to strangers. State your business or go down."
+      Smith: "Iron and some steel. Cold work in a cold city."
+      Caravan hand: "Every road north leaves from this yard. Sharjavar in ten days, if the pass holds."
+      Townsfolk: "You step over the runnel, you don't stand in it. You'll learn."
+      Tributary: "The Low Ward keeps its own counsel. We carry no blades here."
+    rumors:
+      - "The river has risen every spring for twenty years. The Cantors call it favour."
+      - "Two men met on the Duelling Steps at dawn. Only one needed the river after."
+      - "The Counting House sponsors strangers for a fee. The fee is the smaller debt."
+      - "Barjiy pays the Hegemony its tribute and calls it a gift."
+      - "No water stands overnight in Isdi. Check your cup."
+
+  # Iitanii, `Dragon-Fortress', the first human city (story bible, cities_west "Iitanii"; look: "Architecture and
+  # look"). A tell walled in rings as it climbs, one avenue of stairs up through three gates: the Lower Ring (docks
+  # and dye-works, the tributaries, the gate post), the Middle Ring (citizens, the market, the Yard, the chapel) and
+  # the Crown Ring (the squat keep over the skull). Dark red brick below, pale limestone above.
+  iitanii:
+    size: [40, 52]
+    seed: 5
+    tileset: w1
+    propdir: ../../towns/iitanii/
+    prefix: ii_
+    letters: 33280                 # from U+8200
+    art: art/towns/iitanii
+    light: 30
+    people: western
+    exit: {at: [19, 51], to: bz_5_2, arrive: C, label: "The road out of the gate"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [1, 3, 13, 9], ground: ","}          # the citadel's gardens
+      - {rect: [24, 3, 38, 9], ground: ","}
+    streets:
+      - {path: [[18, 51], [18, 10]], width: 4}      # the way up, gate to keep
+      - {path: [[1, 44], [38, 44]], width: 2}       # inside the south wall
+      - {path: [[1, 38], [38, 38]], width: 2}       # a lane of the Lower Ring
+      - {path: [[1, 32], [38, 32]], width: 2}       # under the Middle Ring wall
+      - {path: [[1, 26], [38, 26]], width: 3}       # the market street
+      - {path: [[1, 20], [38, 20]], width: 2}       # the Middle Ring's upper street
+      - {path: [[1, 15], [38, 15]], width: 1}       # under the Crown Ring wall
+    walls:
+      - {kit: iitanii_civic, from: [0, 46], to: [39, 46], gates: [[18, 4]], towers: tower, label: "The city wall"}
+      - {kit: iitanii_civic, from: [0, 0], to: [39, 0], label: "The city wall"}
+      - {kit: iitanii_civic, from: [0, 3], to: [0, 45], label: "The city wall"}
+      - {kit: iitanii_civic, from: [39, 3], to: [39, 45], label: "The city wall"}
+      - {kit: iitanii_civic, from: [0, 29], to: [39, 29], gates: [[18, 4]], towers: tower, label: "The wall of the Middle Ring"}
+      - {kit: iitanii_civic, from: [0, 12], to: [39, 12], gates: [[18, 4]], towers: tower, label: "The wall of the Crown Ring"}
+    types:
+      house_s: {kit: iitanii_house, w: 3, d: 2, variants: 3, label: "A house"}
+      house_m: {kit: iitanii_house, w: 4, d: 2, variants: 3, label: "A house"}
+      house_l: {kit: iitanii_house, w: 5, d: 2, variants: 3, label: "A house"}
+      shed: {kit: iitanii_house, w: 4, d: 1, variants: 3, label: "A storehouse"}
+      shed_l: {kit: iitanii_house, w: 6, d: 1, label: "A warehouse"}
+      dyeworks: {kit: iitanii_house, w: 6, d: 2, door: double, label: "A dye-works"}
+      smithy: {kit: iitanii_house, w: 5, d: 2, door: double, label: "A smithy"}
+      inn: {kit: iitanii_house, w: 6, d: 2, door: double}
+      hall: {kit: iitanii_civic, w: 6, d: 2, door: double}
+      chapel: {kit: iitanii_civic, w: 4, d: 2, door: double}
+      office: {kit: iitanii_civic, w: 4, d: 2, label: "An office of the Crown"}
+      keep: {kit: iitanii_civic, w: 7, d: 3, door: double, label: "The citadel"}
+      tower: {kit: iitanii_civic, w: 2, d: 2, door: none, label: "A gate tower"}
+    buildings:
+      - {type: hall, at: [24, 43], location: frontier_post, label: "The Frontier Post"}
+      - {type: smithy, at: [3, 37], location: smiths_row}
+      - {type: dyeworks, at: [3, 43], label: "A dye-works"}
+      - {type: dyeworks, at: [10, 43], label: "A dye-works"}
+      - {type: inn, at: [23, 25], location: broken_yoke}
+      - {type: hall, at: [3, 25], location: border_market}
+      - {type: chapel, at: [30, 25], location: wayfarers_chapel}
+      - {type: hall, at: [3, 19], location: militia_yard}
+      - {type: office, at: [24, 19], label: "The Lodge"}
+      - {type: keep, at: [15, 9], label: "The citadel"}
+    districts:
+      - {rect: [1, 40, 15, 43], rows: [43], types: {house_s: 3, house_m: 3, shed: 2}, gaps: [hu_lantern_post, hu_barrels, null, null], label: "the tributaries' quarter"}
+      - {rect: [30, 40, 38, 43], rows: [43], types: {house_s: 3, house_m: 3, shed: 1}, gaps: [hu_lantern_post, hu_fish_rack, null], label: "the Lower Ring"}
+      - {rect: [8, 34, 15, 37], rows: [37], types: {house_s: 3, house_m: 3, shed: 1}, gaps: [hu_lantern_post, hu_crates, null], label: "the Lower Ring"}
+      - {rect: [24, 34, 38, 37], rows: [37], types: {house_s: 3, house_m: 3, house_l: 2, shed: 1}, gaps: [hu_lantern_post, hu_crates, null], label: "the Lower Ring"}
+      - {rect: [1, 22, 15, 25], rows: [25], types: {house_m: 3, house_l: 2}, gaps: [hu_lantern_post, null, null], label: "the Middle Ring"}
+      - {rect: [34, 22, 38, 25], rows: [25], types: {house_s: 3}, gaps: [hu_lantern_post, null], label: "the Middle Ring"}
+      - {rect: [9, 16, 15, 19], rows: [19], types: {house_s: 3, house_m: 3}, gaps: [hu_lantern_post, null], label: "the Middle Ring"}
+      - {rect: [30, 16, 38, 19], rows: [19], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [hu_lantern_post, null], label: "the Middle Ring"}
+    props:
+      - {sprite: hu_stall_red, at: [[4, 28], [10, 28], [26, 28], [32, 28], [36, 28]], label: "A stall of the Border Market"}
+      - {sprite: hu_stall_blue, at: [[7, 28], [13, 28], [29, 28], [34, 28], [15, 28]], label: "A stall of the Border Market"}
+      - {sprite: hu_lantern_post, at: [[17, 36], [22, 36], [17, 24], [22, 24], [17, 18], [22, 18], [17, 42], [22, 42]], label: "A lantern on a post"}
+      - {sprite: hu_well, at: [[14, 27]], label: "A well in the Middle Ring"}
+      - {sprite: sa_spear_rack, at: [[2, 21], [9, 21], [10, 21]], label: "A hearth-spear rack of the Yard"}
+      - {sprite: hu_hay_bale, at: [[11, 21]], label: "Hay for the Yard"}
+      - {sprite: statue, at: [[12, 7], [25, 7]], label: "One of the Nine"}
+      - {sprite: hu_barrels, at: [[34, 45], [36, 45], [37, 45]], label: "Barrels of red dye"}
+      - {sprite: hu_crates, at: [[16, 41]], label: "Dye-works freight"}
+      - {sprite: hu_bench, at: [[4, 5], [34, 5]], label: "A bench in the garden"}
+      - {sprite: pine, at: [[2, 4], [6, 4], [10, 8], [28, 4], [34, 8], [37, 4]]}
+    roles:
+      - {title: Innkeeper, home: broken_yoke, sprite: farmer, faction: iitanii_traders, temper: venal}
+      - {title: Stall-keeper, n: 3, rect: [3, 29, 37, 29], sprite: old-man, faction: iitanii_traders, temper: venal, serves: border_market}
+      - {title: Chaplain of the Watch, n: 1, rect: [28, 22, 36, 28], sprite: ambassador, faction: iitanii_chapel, temper: moral}
+      - {title: Militia guard, n: 3, rect: [15, 47, 24, 47], sprite: crusader, faction: iitanii_militia, temper: loyal}
+      - {title: Knight of the Crown Ring, n: 2, rect: [14, 10, 25, 11], sprite: crusader, faction: iitanii_militia, temper: loyal}
+      - {title: Duellist, n: 2, rect: [2, 16, 15, 18], sprite: warrior-woman, faction: iitanii_militia, temper: loyal}
+      - {title: Smith, n: 1, rect: [1, 38, 10, 39], sprite: farmer, temper: provincial}
+      - {title: Dyer, n: 2, rect: [2, 44, 18, 45], sprite: farmer, temper: provincial}
+      - {title: Townsfolk, n: 5, rect: [1, 26, 38, 28], sprite: farmer, temper: provincial}
+      - {title: Tributary, n: 2, rect: [1, 44, 38, 45], sprite: lizardfolk, people: saurian, temper: fearful}
+    greetings:
+      Innkeeper: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
+      Stall-keeper: "Iitanii red by the length. Bone-white costs more; it takes more work."
+      Chaplain of the Watch: "The Nine are named at supper. Name them, or keep your hearth to yourself."
+      Militia guard: "State your writ, outlander. Thirty days, then a citizen's sponsor."
+      Knight of the Crown Ring: "The Crown Ring is for citizens. Turn back down the stairs."
+      Duellist: "Insults are settled in the Yard before the honour court. Refusing is the only shame."
+      Smith: "Basic arms, patched armor. The good iron goes up the hill."
+      Dyer: "Mind the vats. The red does not wash off, and it is what we are known for."
+      Townsfolk: "Every street here is a stair. You get used to the knees."
+      Tributary: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
+    rumors:
+      - "They say a dragon's skull sits in the keep's footings."
+      - "Dig a cellar here and you break into a house five thousand years old."
+      - "Everyone wants the bones. Nobody says why out loud."
+      - "The wall was never finished on the plain side. Ask the militia why."
+      - "A wicker dragon is speared at the river gate every year. This year it was late."

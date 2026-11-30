@@ -126,7 +126,7 @@ recruits:
     name: Jadier
     blurb: "Dragonkin. Two blades, restless, spoiling for a fight."
     place: bz_2_7
-    at: [60, 28]
+    at: [60, 32]
     pitch: "I've been sitting in this village since the rains, and if I fight one more rat I'll start biting back. Take me somewhere that bleeds."
     kit: rapier
     level: 1
@@ -143,7 +143,7 @@ recruits:
     name: The Crusader
     blurb: "Plate, heater, a longsword, and an oath he won't explain."
     place: bz_5_2
-    at: [56, 28]
+    at: [56, 32]
     join: {flag: ibrati_lodge_standing}
     pitch: "I was given a name and told to walk south until I found it. I haven't. The road goes on and so do I."
     kit: sword
@@ -160,7 +160,7 @@ recruits:
     name: Spawnee
     blurb: "Spellsword. Fire at range, a blade up close, practical about both."
     place: bz_5_2
-    at: [60, 28]
+    at: [60, 32]
     pitch: "I burned a man's shield off his arm at twenty paces last month. Up close I use the sword. Something always works."
     kit: sword
     level: 1

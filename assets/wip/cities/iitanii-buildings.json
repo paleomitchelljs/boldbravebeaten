@@ -1,0 +1,143 @@
+{
+ "town": "iitanii",
+ "tileset": "w1",
+ "art": "art/towns/iitanii",
+ "propdir": "../../towns/iitanii/",
+ "kits": {
+  "iitanii_civic": {
+   "dir": "assets/wip/cities/iitanii/civic/z",
+   "windows": "slit"
+  },
+  "iitanii_house": {
+   "dir": "assets/wip/cities/iitanii/house/z",
+   "windows": "slit"
+  }
+ },
+ "sprites": {
+  "ii_wall_h_l": {
+   "kit": "iitanii_civic",
+   "wall": "wall_h_l"
+  },
+  "ii_wall_h_m": {
+   "kit": "iitanii_civic",
+   "wall": "wall_h_m"
+  },
+  "ii_wall_h_r": {
+   "kit": "iitanii_civic",
+   "wall": "wall_h_r"
+  },
+  "ii_tower": {
+   "kit": "iitanii_civic",
+   "w": 2,
+   "d": 2,
+   "door": "none",
+   "variant": 0
+  },
+  "ii_wall_v_n": {
+   "kit": "iitanii_civic",
+   "wall": "wall_v_n"
+  },
+  "ii_wall_v_m": {
+   "kit": "iitanii_civic",
+   "wall": "wall_v_m"
+  },
+  "ii_hall": {
+   "kit": "iitanii_civic",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "ii_smithy": {
+   "kit": "iitanii_house",
+   "w": 5,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "ii_dyeworks": {
+   "kit": "iitanii_house",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "ii_inn": {
+   "kit": "iitanii_house",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "ii_chapel": {
+   "kit": "iitanii_civic",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "ii_office": {
+   "kit": "iitanii_civic",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "ii_keep": {
+   "kit": "iitanii_civic",
+   "w": 7,
+   "d": 3,
+   "door": "double",
+   "variant": 0
+  },
+  "ii_house_m": {
+   "kit": "iitanii_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "ii_house_m_2": {
+   "kit": "iitanii_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
+  "ii_house_m_1": {
+   "kit": "iitanii_house",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "ii_house_s_2": {
+   "kit": "iitanii_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
+  "ii_house_l": {
+   "kit": "iitanii_house",
+   "w": 5,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "ii_house_s": {
+   "kit": "iitanii_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "ii_house_l_1": {
+   "kit": "iitanii_house",
+   "w": 5,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  }
+ }
+}

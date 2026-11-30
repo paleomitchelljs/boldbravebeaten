@@ -510,16 +510,16 @@ kits:
 sites:
   # ---- Walked cities (§3: side 22 ≥ 60k, 18 25-60k, 14 < 25k; walled `fort` until ART.md 17 is bought) ----
   - id: isdi
-    at: [-73.75, -19.75]
-    town: {kit: human, side: 18, wall: fort, record: isdi}
+    at: [-74.84, -18.6]       # moved ~1 deg north-west of the bible's point: the 58x50 plan would lie over Karvar and Beshwes
+    town: {plan: isdi}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [beshwes, karvar, dummar, tsitnii]
   - id: zhomelonga
     at: [-80.25, 13.75]
     town: {plan: zhomelonga}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [sozhozengo, shezheua, numbagagu]
   - id: iitanii
-    at: [-102.75, -4.75]
-    town: {kit: human, side: 18, wall: wall_iitanii, record: iitanii}
+    at: [-102.66, -3.66]       # moved ~1.1 deg north: the plan is 40x52, and Insoma, Chirtavi and Biyiniy lie close round the bible point
+    town: {plan: iitanii}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [insoma, chirtavi, kherba, biyiniy]
   - id: sozhozengo
     at: [-84.75, 14.75]

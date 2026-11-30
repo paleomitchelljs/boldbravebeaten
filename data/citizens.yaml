@@ -449,3 +449,719 @@ zhomelonga_27_miyshen:
   greeting: "We were here when this was another name. We keep to our side of the water."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities broke away in ten years. The Court calls it a pruning."}
+
+isdi_01_javarro:
+  name: "Javarro"
+  title: "Innkeeper"
+  faction: "barjiy_guild"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Your cup, friend. Pour the last of it in the runnel, or I'll think my water foul."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+  home: {place: "isdi", location: "iron_crown"}
+isdi_02_taratva:
+  name: "Taratva"
+  title: "Stall-keeper"
+  faction: "barjiy_guild"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+isdi_03_majatir:
+  name: "Majatir"
+  title: "Stall-keeper"
+  faction: "barjiy_guild"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+isdi_04_jomezil:
+  name: "Jomezil"
+  title: "Stall-keeper"
+  faction: "barjiy_guild"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+isdi_05_jatir:
+  name: "Jatir"
+  title: "Priest of the Rite"
+  faction: "barjiy_cathedral"
+  sprite: {art: "ambassador", kind: "knight"}
+  placeholder: true
+  look: "Priest of the Rite of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "Water that runs is clean. Stand where it runs and be heard."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+isdi_06_majah:
+  name: "Majah"
+  title: "Priest of the Rite"
+  faction: "barjiy_cathedral"
+  sprite: {art: "ambassador", kind: "knight"}
+  placeholder: true
+  look: "Priest of the Rite of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "Water that runs is clean. Stand where it runs and be heard."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+isdi_07_aratm:
+  name: "Aratm"
+  title: "Watchman"
+  faction: "barjiy_crown"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Watchman of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Your sponsor, stranger. And your cord."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+isdi_08_shelelo:
+  name: "Shelelo"
+  title: "Watchman"
+  faction: "barjiy_crown"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Watchman of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Your sponsor, stranger. And your cord."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+isdi_09_kasm:
+  name: "Kasm"
+  title: "Man-at-arms"
+  faction: "barjiy_crown"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Man-at-arms of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Spearhouse is closed to strangers. State your business or go down."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+isdi_10_enmogra:
+  name: "Enmogra"
+  title: "Man-at-arms"
+  faction: "barjiy_crown"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Man-at-arms of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Spearhouse is closed to strangers. State your business or go down."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+isdi_11_jamrat:
+  name: "Jamrat"
+  title: "Smith"
+  faction: "barjiy_guild"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Smith of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Iron and some steel. Cold work in a cold city."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+isdi_12_farvar:
+  name: "Farvar"
+  title: "Smith"
+  faction: "barjiy_guild"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Smith of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Iron and some steel. Cold work in a cold city."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+isdi_13_mark:
+  name: "Mark"
+  title: "Caravan hand"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Caravan hand of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Every road north leaves from this yard. Sharjavar in ten days, if the pass holds."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+isdi_14_aram:
+  name: "Aram"
+  title: "Caravan hand"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Caravan hand of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Every road north leaves from this yard. Sharjavar in ten days, if the pass holds."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+isdi_15_moelozil:
+  name: "Moelozil"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+isdi_16_moelom:
+  name: "Moelom"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+isdi_17_mirzil:
+  name: "Mirzil"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+isdi_18_naarme:
+  name: "Naarme"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+isdi_19_kaslo:
+  name: "Kaslo"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+isdi_20_mueluhe:
+  name: "Mueluhe"
+  title: "Tributary"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Tributary of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "The Low Ward keeps its own counsel. We carry no blades here."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+isdi_21_erzihuwa:
+  name: "Erzihuwa"
+  title: "Tributary"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Tributary of Isdi. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "The Low Ward keeps its own counsel. We carry no blades here."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+
+iitanii_01_markhat:
+  name: "Markhat"
+  title: "Innkeeper"
+  faction: "iitanii_traders"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+  home: {place: "iitanii", location: "broken_yoke"}
+iitanii_02_maylo:
+  name: "Maylo"
+  title: "Stall-keeper"
+  faction: "iitanii_traders"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Iitanii red by the length. Bone-white costs more; it takes more work."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+iitanii_03_sarmro:
+  name: "Sarmro"
+  title: "Stall-keeper"
+  faction: "iitanii_traders"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Iitanii red by the length. Bone-white costs more; it takes more work."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+iitanii_04_mayzil:
+  name: "Mayzil"
+  title: "Stall-keeper"
+  faction: "iitanii_traders"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Iitanii red by the length. Bone-white costs more; it takes more work."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+iitanii_05_naarm:
+  name: "Naarm"
+  title: "Chaplain of the Watch"
+  faction: "iitanii_chapel"
+  sprite: {art: "ambassador", kind: "knight"}
+  placeholder: true
+  look: "Chaplain of the Watch of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "The Nine are named at supper. Name them, or keep your hearth to yourself."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+iitanii_06_enmog:
+  name: "Enmog"
+  title: "Militia guard"
+  faction: "iitanii_militia"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "State your writ, outlander. Thirty days, then a citizen's sponsor."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+iitanii_07_naashjare:
+  name: "Naashjare"
+  title: "Militia guard"
+  faction: "iitanii_militia"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "State your writ, outlander. Thirty days, then a citizen's sponsor."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+iitanii_08_jora:
+  name: "Jora"
+  title: "Militia guard"
+  faction: "iitanii_militia"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "State your writ, outlander. Thirty days, then a citizen's sponsor."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+iitanii_09_arom:
+  name: "Arom"
+  title: "Knight of the Crown Ring"
+  faction: "iitanii_militia"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Knight of the Crown Ring of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Crown Ring is for citizens. Turn back down the stairs."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+iitanii_10_ishatri:
+  name: "Ishatri"
+  title: "Knight of the Crown Ring"
+  faction: "iitanii_militia"
+  sprite: {art: "crusader", kind: "knight"}
+  placeholder: true
+  look: "Knight of the Crown Ring of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Crown Ring is for citizens. Turn back down the stairs."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+iitanii_11_shammoglo:
+  name: "Shammoglo"
+  title: "Duellist"
+  faction: "iitanii_militia"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Duellist of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Insults are settled in the Yard before the honour court. Refusing is the only shame."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+iitanii_12_jammri:
+  name: "Jammri"
+  title: "Duellist"
+  faction: "iitanii_militia"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Duellist of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "Insults are settled in the Yard before the honour court. Refusing is the only shame."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+iitanii_13_mirhat:
+  name: "Mirhat"
+  title: "Smith"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Smith of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Basic arms, patched armor. The good iron goes up the hill."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+iitanii_14_jammh:
+  name: "Jammh"
+  title: "Dyer"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Dyer of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Mind the vats. The red does not wash off, and it is what we are known for."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+iitanii_15_jammzil:
+  name: "Jammzil"
+  title: "Dyer"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Dyer of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Mind the vats. The red does not wash off, and it is what we are known for."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+iitanii_16_itir:
+  name: "Itir"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Every street here is a stair. You get used to the knees."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+iitanii_17_belo:
+  name: "Belo"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Every street here is a stair. You get used to the knees."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+iitanii_18_ishattir:
+  name: "Ishattir"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Every street here is a stair. You get used to the knees."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+iitanii_19_naarva:
+  name: "Naarva"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Every street here is a stair. You get used to the knees."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+iitanii_20_sarmlo:
+  name: "Sarmlo"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Every street here is a stair. You get used to the knees."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+iitanii_21_yumbaga:
+  name: "Yumbaga"
+  title: "Tributary"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Tributary of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+iitanii_22_eskha:
+  name: "Eskha"
+  title: "Tributary"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Tributary of Iitanii. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
