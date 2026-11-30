@@ -69,7 +69,8 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   `gaps:` current.
 
 ## Phase 4. Dungeon plans (`DUNGEONS.md`)
-- [ ] 4.1 One plan per dungeon from the template, in order.
+- [x] 4.1 One plan per dungeon from the template, in order. 2026-11-30: 20 drafts in `dungeons/` (14 rows; perils split
+  in five); each ends with "Rulings wanted".
 - [ ] 4.2 **Ruling** per plan.
 
 ## Phase 5. Build dungeons
