@@ -1688,7 +1688,7 @@ const standCount = {};
   const areaName = (A) => A.id || ('biome ' + Object.keys(RG).find((k) => RG[k] === A));
   const nearFix = (gx, gy, r) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const j = I(gx + dx, gy + dy); if (FIXPRE[j] || CLS[j] === 'road' || CLS[j] === 'bridge' || CLS[j] === 'ford') return true; } return false; };
   const fits = (e, lv) => !e.levels || (lv >= e.levels[0] && lv <= e.levels[1]);
-  const made = (e, lv) => e.foes.map((f) => f.template && f.level == null ? { ...f, level: lv } : f);
+  const made = (e, lv) => G.Explore.scaleFoes(e.foes.map((f) => f.template && f.level == null ? { ...f, level: lv } : f), lv);
   for (const z of Object.values(zones)) {
     if (z.kept) continue;
     const zx0 = z.c * N, zy0 = z.r * N, votes = new Map();

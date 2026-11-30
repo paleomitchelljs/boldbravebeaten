@@ -1,5 +1,26 @@
 # Simulation findings
 
+## Open-world groups scaled by level (2026-11-30; World 3.7; PROVISIONAL, `rules.yaml game.wanderers.groupScale`)
+
+Problem (`docs/world/CHECKS.md`): group size fixed whatever the square's level; at L2-3 two heroes won 33-42% v `koboldBand`, 0% v a gorge hound pair, 33% v an alligator pair at L4. Target: tier I (L1-3) a fair fight for 2 heroes (about 65-85%), harder for 1.
+
+Rule: a group's size is a share of its listed size by the square's level: `{1: 0.65, 3: 0.7}` (last row at or below the level; full size above 4). `Explore.scaleFoes` splits composites (`koboldBand`, `raptorPack`, `chokidaiPack`...) into members, scales each line (rounded, 1 at least). Standing groups: worldgen bakes it into `stand*`; wanderers: `wanderingFor` on open places. Dungeons and hand-built places are untouched. Layout texts no longer name a count.
+
+`tools/tiers.js --enc <place>/<stand> --n 12`, all 47 standing groups (win % of 2 / 3 heroes):
+
+| Level | Groups | 2 heroes before | after | 3 heroes before | after |
+|---|---|---|---|---|---|
+| 1 | 2 | 100 | 100 | 100 | 100 |
+| 2 | 11 | 87 | 97 | 95 | 97 |
+| 3 | 33 | 74 | 92 | 89 | 97 |
+| 4 | 1 | 33 | 100 | 75 | 100 |
+
+Worst before to after (2 / 3 heroes): kobold band L2 bz_8_6 33/42 to 67/67; L3 kobolds (bz_5_8, 5_9, 7_6) 42/50 to 67/67; gorge hound pair bz_4_8 0/17 to (raptor pair) 100/100; alligator pair bz_9_4 33/75 to (1) 100/100; sarnak pair bz_4_5, 7_3 50/92 to 92/100; bandits x3 L3 50/92 to 100/92.
+
+- Now soft rather than hard: most L2-3 groups 92-100% at 2 heroes (a single smuggler, bandit, gnome, sarnak). Kobolds (3 of 4) are the hardest tier I group at 67%. The factors could rise toward 0.8 at L3 for 2-foe groups; not done (1 hero is the harder case and not measured).
+- Gorge hound was the outlier (0% at L3); dropped from every W1 list (mammal; reptiles on W1) for a raptor pack at the same weight and levels. The monster is untouched (kobold mine hound, still in `places.yaml`).
+- `tests/wander-levels.test.js` matched a wander entry by foe count; now by text and level.
+
 ## Open-world wanderers: rarer outdoors (2026-11-30; World 3.7; PROVISIONAL, `rules.yaml game.wanderers.outdoorChance`)
 
 Play note (world HANDOFF, 2026-11-11): random encounters too frequent; foes should stand on the map unless resting.
