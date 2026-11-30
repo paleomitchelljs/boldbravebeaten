@@ -16,11 +16,11 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [draft](dungeons/ihizingo.md) | [ ] |
 | 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [draft](dungeons/inggomi.md) | [ ] |
 | 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | draft: [salt caves](dungeons/salt_caves.md), [salted fields](dungeons/salted_fields.md), [Omomi](dungeons/omomi.md), [Ibrati](dungeons/ibrati_tomb.md), [catacombs](dungeons/nombangom_catacombs.md) | [ ] |
-| 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [ ] | [ ] |
+| 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [draft](dungeons/labyrinth.md) | [ ] |
 | 11 | Ritromgago | `dungeons_dead.md` | II-IV | — | [ ] | [ ] |
 | 12 | Ngoumigami | `dungeons_dead.md` | III | — | [ ] | [ ] |
 | 13 | Shegambea | `dungeons_dead.md` | III-IV | — | [ ] | [ ] |
-| 14 | Ice fortress | `dungeons_highlands.md` | III-IV | — | [ ] | [ ] |
+| 14 | Ice fortress | `dungeons_highlands.md` | III-IV | — | [draft](dungeons/ice_fortress.md) | [ ] |
 
 ## Template
 
