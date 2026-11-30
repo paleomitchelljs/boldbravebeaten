@@ -975,6 +975,23 @@
 
   // One draw from the place's wandering table. A group with `levels: [lo, hi]` is drawn only at a level inside it (the
   // square's, by levelAt, if none is given); a `template` foe with no level is made at that level. Null if none fits.
+  // Group strength fits the square's level (rules.yaml game.wanderers.groupScale: the share of a group's nominal size at
+  // each level, the last row at or below the level; none above the table): a composite (`group`) is split into its
+  // members, each line's count is scaled and kept at one at least. Applied to open-world groups, standing and wandering.
+  function scaleFoes(foes, level) {
+    const tab = (cfg().wanderers || {}).groupScale || {};
+    let f = 1;
+    for (const k of Object.keys(tab).map(Number).sort((a, b) => a - b)) if (k <= level) f = tab[k];
+    if (f >= 1) return foes;
+    const out = [], add = (e, n) => { const o = out.find((x) => x.monster && x.monster === e.monster && x.name === e.name && !x.sprite === !e.sprite); if (o && !e.template) o.n += n; else out.push({ ...e, n }); };
+    for (const e of foes) {
+      const m = e.monster && G.Enemies.MONSTERS[e.monster];
+      if (m && m.group) for (const k of m.group) add({ monster: k }, e.n || 1);
+      else add(e, e.n || 1);
+    }
+    return out.map((e) => ({ ...e, n: Math.max(1, Math.round(e.n * f)) }));
+  }
+
   function wanderingFor(world, level) {
     const p = place(world), ex = world.explore;
     if (!p || !p.wandering) return null;
@@ -982,7 +999,8 @@
     const list = p.wandering.filter((e) => !e.levels || (lv >= e.levels[0] && lv <= e.levels[1]));
     if (!list.length) return null;
     const w = R.weighted(list);
-    return w.foes && w.foes.some((f) => f.template && f.level == null) ? { ...w, foes: w.foes.map((f) => f.template && f.level == null ? { ...f, level: lv } : f) } : w;
+    const foes = w.foes && w.foes.map((f) => f.template && f.level == null ? { ...f, level: lv } : f);
+    return foes ? { ...w, foes: p.open ? scaleFoes(foes, lv) : foes } : w;
   }
 
   // What a person on the map offers besides talk (a priest's healing, a merchant's stall, a trainer): `services` is a
@@ -1001,6 +1019,6 @@
     trapOf, live, learn, springTrap,
     DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, placeAt,
     enter, leave, townStand, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
-    levelAt, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
+    levelAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
   };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

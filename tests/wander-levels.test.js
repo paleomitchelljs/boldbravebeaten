@@ -26,8 +26,9 @@ test('wanderingFor: draws only groups fitting the level; templates take the leve
   for (let lv = 1; lv <= 10; lv++) for (let i = 0; i < 30; i++) {
     const g = Explore.wanderingFor(w, lv);
     if (!g) continue;
-    const src = p.wandering.find((e) => e.text === g.text && e.foes.length === g.foes.length);
-    assert.ok(src && (!src.levels || (lv >= src.levels[0] && lv <= src.levels[1])), `${id} level ${lv}`);
+    // (open-world groups are scaled to the level, so the foes' count differs from the entry's)
+    const src = p.wandering.find((e) => e.text === g.text && (!e.levels || (lv >= e.levels[0] && lv <= e.levels[1])));
+    assert.ok(src, `${id} level ${lv}`);
     for (const f of g.foes) if (f.template) assert.equal(f.level, lv);
   }
 });

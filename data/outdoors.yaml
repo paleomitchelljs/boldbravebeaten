@@ -557,7 +557,7 @@ bz_2_4:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -672,12 +672,12 @@ bz_2_5:
     "Ṇ": {kind: stairs, to: bz_1_5, at: S, edge: true, sprite: none, label: "North, to Lake Shezedzendze", "on": "░"}
     "ç": {kind: monster, encounter: stand1, label: Suracayl, "on": "∷"}
   encounters:
-    stand1: {foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
+    stand1: {foes: [{monster: scaleward, "n": 1}], text: "Two scaled sentries come up out of the grass, spears level."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -801,16 +801,16 @@ bz_2_6:
     "α": {kind: monster, encounter: stand1, label: Raptors, "on": "∷"}
   pockets: [{at: [72, 34], level: 4, r: 12, fade: 24}, {at: [65, 30], level: 2, r: 12, fade: 24}]
   encounters:
-    stand1: {foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
+    stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
-    - {w: 2, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Two alligators heave out of the shallows."}
+    - {w: 2, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Something heavy heaves out of the shallows, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
-    - {w: 1, levels: [4, 7], foes: [{monster: suracaylVaranusPair}], text: "Two armoured Suracayl come down the slope at a steady lope."}
+    - {w: 1, levels: [4, 7], foes: [{monster: suracaylVaranusPair}], text: "Armoured Suracayl come down the slope at a steady lope."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 1, levels: [4, 7], foes: [{monster: orcCenturion}, {monster: orcLegionnaire, "n": 2}], text: "A centurion and his file halt, then advance in formation."}
 
@@ -956,11 +956,11 @@ bz_2_7:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
-    - {w: 2, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Two alligators heave out of the shallows."}
+    - {w: 2, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Something heavy heaves out of the shallows, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
-    - {w: 1, levels: [4, 7], foes: [{monster: suracaylVaranusPair}], text: "Two armoured Suracayl come down the slope at a steady lope."}
+    - {w: 1, levels: [4, 7], foes: [{monster: suracaylVaranusPair}], text: "Armoured Suracayl come down the slope at a steady lope."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 1, levels: [4, 7], foes: [{monster: orcCenturion}, {monster: orcLegionnaire, "n": 2}], text: "A centurion and his file halt, then advance in formation."}
 
@@ -1096,9 +1096,9 @@ bz_2_8:
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
-    - {w: 2, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Two alligators heave out of the shallows."}
+    - {w: 2, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Something heavy heaves out of the shallows, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
-    - {w: 1, levels: [4, 7], foes: [{monster: suracaylVaranusPair}], text: "Two armoured Suracayl come down the slope at a steady lope."}
+    - {w: 1, levels: [4, 7], foes: [{monster: suracaylVaranusPair}], text: "Armoured Suracayl come down the slope at a steady lope."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 2, levels: [5, 8], foes: [{monster: raptorPack}, {monster: raptorPack}], text: "Two packs of raptors have crossed your scent. They come from both sides."}
     - {w: 1, levels: [4, 7], foes: [{monster: orcCenturion}, {monster: orcLegionnaire, "n": 2}], text: "A centurion and his file halt, then advance in formation."}
@@ -1214,7 +1214,7 @@ bz_3_3:
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 1, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
+    - {w: 1, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Scaled sentries come up out of the grass, spears level."}
 
 bz_3_4:
   name: "Mulua"
@@ -1335,7 +1335,7 @@ bz_3_4:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -1460,12 +1460,12 @@ bz_3_5:
     "N": {kind: stairs, to: bz_2_5, at: S, edge: true, sprite: none, label: "North, to Muloewu", "on": "∷"}
     "ϒ": {kind: monster, encounter: stand1, label: Chokidai, "on": ","}
   encounters:
-    stand1: {foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
+    stand1: {foes: [{monster: chokidaiAlpha, "n": 1}, {monster: chokidai, "n": 1}], text: "Chokidai break from the cover, the big one first, hissing."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -1576,12 +1576,12 @@ bz_3_6:
     "Ň": {kind: stairs, to: bz_2_6, at: "Š", edge: true, sprite: none, label: "North, to Lake Sheze", "on": "≈"}
     "ν": {kind: monster, encounter: stand1, label: Chokidai, "on": "∷"}
   encounters:
-    stand1: {foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
+    stand1: {foes: [{monster: chokidaiAlpha, "n": 1}, {monster: chokidai, "n": 1}], text: "Chokidai break from the cover, the big one first, hissing."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -1781,7 +1781,7 @@ bz_3_8:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -1901,12 +1901,12 @@ bz_3_9:
     "Ẁ": {kind: stairs, to: bz_3_8, at: "Ė", edge: true, sprite: none, label: "West, to Umueshe", "on": "≈"}
     "μ": {kind: monster, encounter: stand1, label: "An alligator", "on": "∷"}
   encounters:
-    stand1: {foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
+    stand1: {foes: [{monster: alligator, "n": 1}], text: "The water by the track bursts open: an alligator, jaws wide."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
-    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Two constrictors slide out of the undergrowth."}
+    - {w: 2, levels: [3, 5], foes: [{monster: constrictor, "n": 2}], text: "Thick coils slide out of the undergrowth."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 2, levels: [2, 5], foes: [{monster: scalewardPair}], text: "Two scaled sentries come up out of the grass, spears level."}
     - {w: 2, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -2015,7 +2015,7 @@ bz_3_10:
   wandering:
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 3, levels: [1, 5], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Legionnaires on patrol break step and level their spears."}
 
 bz_4_2:
   name: "Siufa Downs"
@@ -2153,7 +2153,7 @@ bz_4_2:
   pockets: [{at: [3, 60], level: 2, r: 12, fade: 24}, {at: [-16, 73], level: 2, r: 12, fade: 24}]
   encounters:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{template: bandit, "n": 2, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -2282,7 +2282,7 @@ bz_4_3:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd3: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{template: bandit, "n": 2, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -2395,14 +2395,14 @@ bz_4_4:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd3: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{template: bandit, "n": 2, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    stand2: {foes: [{template: bandit, "n": 2, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 1, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand2: {foes: [{template: bandit, "n": 1, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 3, levels: [1, 5], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
-    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Smugglers with a pack mule turn round, reaching for knives."}
+    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Legionnaires on patrol break step and level their spears."}
 
 bz_4_5:
   name: "Nashri"
@@ -2512,13 +2512,13 @@ bz_4_5:
   encounters:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    stand1: {foes: [{monster: sarnak, "n": 1}], text: "Sarnak rise from the scrub, crests flared."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_4_6:
   name: "Lake Eseumbu"
@@ -2648,13 +2648,13 @@ bz_4_6:
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
-    stand1: {foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
+    stand1: {foes: [{monster: fireGoblin, "n": 1}, {monster: fireGoblinArcher, "n": 1}], text: "Orange-skinned goblins spread out, an archer behind them."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_4_7:
   name: "Omoishi"
@@ -2786,13 +2786,13 @@ bz_4_7:
     "ϟ": {kind: monster, encounter: stand1, label: "Cinder goblins", "on": ","}
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
+    stand1: {foes: [{monster: fireGoblin, "n": 1}, {monster: fireGoblinArcher, "n": 1}], text: "Orange-skinned goblins spread out, an archer behind them."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_4_8:
   name: "Omonyoga"
@@ -2916,13 +2916,13 @@ bz_4_8:
     "S": {kind: stairs, to: bz_5_8, at: "N", edge: true, sprite: none, label: "South, to Exeomo", "on": ","}
     "Š": {kind: stairs, to: bz_5_8, at: "Ň", edge: true, sprite: none, label: "South, to Exeomo", "on": "∵"}
     "N": {kind: stairs, to: bz_3_8, at: S, edge: true, sprite: none, label: "North, to Umueshe", "on": "∷"}
-    "ϗ": {kind: monster, encounter: stand1, label: "Gorge hounds", "on": "∵"}
+    "ϗ": {kind: monster, encounter: stand1, label: Raptors, "on": "∵"}
   encounters:
-    stand1: {foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the scrub toward you."}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_4_9:
@@ -3044,8 +3044,8 @@ bz_4_9:
   encounters: {}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_4_10:
@@ -3149,8 +3149,8 @@ bz_4_10:
   encounters: {}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_4_11:
@@ -3258,7 +3258,7 @@ bz_4_11:
   wandering:
     - {w: 3, levels: [1, 5], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 2, levels: [5, 10], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Legionnaires on patrol break step and level their spears."}
 
 bz_5_1:
   name: "Oumaiinyo"
@@ -3560,7 +3560,7 @@ bz_5_2:
   pockets: [{at: [9, 28], level: 4, r: 12, fade: 24}, {at: [3, -4], level: 2, r: 12, fade: 24}, {at: [-16, 9], level: 2, r: 12, fade: 24}]
   encounters:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
+    stand1: {foes: [{monster: smuggler, "n": 1}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -3691,7 +3691,7 @@ bz_5_3:
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
+    stand1: {foes: [{monster: smuggler, "n": 1}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -3799,8 +3799,8 @@ bz_5_4:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd3: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{template: bandit, "n": 2, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    stand2: {foes: [{template: bandit, "n": 2, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand2: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -3908,14 +3908,14 @@ bz_5_5:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd3: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
-    stand2: {foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
+    stand1: {foes: [{monster: fireGoblin, "n": 1}, {monster: fireGoblinArcher, "n": 1}], text: "Orange-skinned goblins spread out, an archer behind them."}
+    stand2: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_5_6:
   name: "Longava"
@@ -4027,13 +4027,13 @@ bz_5_6:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd3: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
+    stand1: {foes: [{monster: goblin, "n": 1}, {monster: goblinArcher, "n": 1}], text: "Goblins pop up out of the dry grass, shrieking."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_5_7:
   name: "Zhuwenda"
@@ -4147,14 +4147,14 @@ bz_5_7:
     "ρ": {kind: monster, encounter: stand2, label: "Cinder goblins", "on": "∵"}
   pockets: [{at: [80, 41], level: 4, r: 12, fade: 24}]
   encounters:
-    stand1: {foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
-    stand2: {foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
+    stand1: {foes: [{monster: fireGoblin, "n": 1}, {monster: fireGoblinArcher, "n": 1}], text: "Orange-skinned goblins spread out, an archer behind them."}
+    stand2: {foes: [{monster: fireGoblin, "n": 1}, {monster: fireGoblinArcher, "n": 1}], text: "Orange-skinned goblins spread out, an archer behind them."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_5_8:
   name: "Exeomo"
@@ -4274,11 +4274,11 @@ bz_5_8:
     "υ": {kind: monster, encounter: stand1, label: Kobolds, "on": "∵"}
   pockets: [{at: [16, 41], level: 4, r: 12, fade: 24}]
   encounters:
-    stand1: {foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
+    stand1: {foes: [{monster: kobold, "n": 3}], text: "Kobolds swarm from behind the rocks, yipping."}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_5_9:
@@ -4381,11 +4381,11 @@ bz_5_9:
     "θ": {kind: monster, encounter: stand1, label: Kobolds, "on": ","}
   pockets: [{at: [51, -20], level: 4, r: 12, fade: 24}, {at: [80, 25], level: 2, r: 12, fade: 24}, {at: [80, 60], level: 2, r: 12, fade: 24}]
   encounters:
-    stand1: {foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
+    stand1: {foes: [{monster: kobold, "n": 3}], text: "Kobolds swarm from behind the rocks, yipping."}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_5_10:
@@ -4505,8 +4505,8 @@ bz_5_10:
     patrol: {foes: [{monster: sarnak}, {monster: sarnakKnight}], text: "A patrol turns off the shore. The knight puts itself between you and the camp."}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_5_11:
@@ -4612,7 +4612,7 @@ bz_5_11:
   wandering:
     - {w: 3, levels: [1, 5], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 2, levels: [5, 10], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Legionnaires on patrol break step and level their spears."}
 
 bz_6_0:
   name: "The Western Desert"
@@ -4714,8 +4714,8 @@ bz_6_0:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 3, levels: [1, 5], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
-    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Smugglers with a pack mule turn round, reaching for knives."}
+    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Legionnaires on patrol break step and level their spears."}
 
 bz_6_1:
   name: "Muulangmuuel"
@@ -4827,8 +4827,8 @@ bz_6_1:
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{template: bandit, "n": 2, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    stand2: {foes: [{template: bandit, "n": 2, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand2: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -4950,7 +4950,7 @@ bz_6_2:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd3: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
+    stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -5312,14 +5312,14 @@ bz_6_5:
   encounters:
     herd1: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
     herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    stand2: {foes: [{template: bandit, "n": 3, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
+    stand2: {foes: [{template: bandit, "n": 2, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_6_6:
   name: "Bii'isaah"
@@ -5435,13 +5435,13 @@ bz_6_6:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd3: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
+    stand1: {foes: [{monster: fireGoblin, "n": 1}, {monster: fireGoblinArcher, "n": 1}], text: "Orange-skinned goblins spread out, an archer behind them."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_6_7:
   name: "Umuisi"
@@ -5573,13 +5573,13 @@ bz_6_7:
     "ϛ": {kind: monster, encounter: stand1, label: "Cinder goblins", "on": "∵"}
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
+    stand1: {foes: [{monster: fireGoblin, "n": 1}, {monster: fireGoblinArcher, "n": 1}], text: "Orange-skinned goblins spread out, an archer behind them."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: goblinBand}], text: "Goblins pop up out of the dry grass, shrieking."}
     - {w: 3, levels: [1, 3], foes: [{monster: fireGoblin, "n": 2}, {monster: fireGoblinArcher}], text: "Orange-skinned goblins spread out, an archer behind them."}
     - {w: 3, levels: [3, 5], foes: [{monster: goblinWarrior, "n": 2}, {monster: goblinShaman}], text: "A goblin raiding party comes over the rise, a shaman chanting."}
     - {w: 2, levels: [1, 5], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    - {w: 2, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Sarnak rise from the scrub, crests flared."}
 
 bz_6_8:
   name: "Oumombo"
@@ -5700,11 +5700,11 @@ bz_6_8:
     "χ": {kind: monster, encounter: stand1, label: "Gnome miners", "on": ","}
   pockets: [{at: [16, -23], level: 4, r: 12, fade: 24}]
   encounters:
-    stand1: {foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
+    stand1: {foes: [{monster: gnomeWarrior, "n": 1}], text: "Gnomes with picks block the way, scowling."}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_6_9:
@@ -5816,8 +5816,8 @@ bz_6_9:
   encounters: {}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_6_10:
@@ -5948,11 +5948,11 @@ bz_6_10:
     jetty: {foes: [{monster: sarnak}], text: "The sarnak drops its fishing line and picks up a spear."}
     camp: {foes: [{monster: sarnak}, {monster: sarnak}], text: "Sarnaks rise from beside a clutch of leathery eggs, hissing."}
     patrol: {foes: [{monster: sarnak}, {monster: sarnakKnight}], text: "A patrol turns off the shore. The knight puts itself between you and the camp."}
-    stand1: {foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
+    stand1: {foes: [{monster: gnomeWarrior, "n": 1}], text: "Gnomes with picks block the way, scowling."}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Gnomes with picks block the way, scowling."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [1, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
 bz_7_0:
@@ -6045,8 +6045,8 @@ bz_7_0:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 3, levels: [1, 5], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
-    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Smugglers with a pack mule turn round, reaching for knives."}
+    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Legionnaires on patrol break step and level their spears."}
 
 bz_7_1:
   name: "Muuzmaand"
@@ -6173,8 +6173,8 @@ bz_7_1:
   encounters:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd2: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
-    stand1: {foes: [{template: bandit, "n": 2, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    stand2: {foes: [{template: bandit, "n": 2, level: 4}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 1, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand2: {foes: [{template: bandit, "n": 1, level: 4}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -6430,7 +6430,7 @@ bz_7_3:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd3: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
+    stand1: {foes: [{monster: sarnak, "n": 1}], text: "Two sarnak rise from the scrub, crests flared."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -6538,7 +6538,7 @@ bz_7_4:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd3: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
-    stand1: {foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    stand1: {foes: [{monster: orcLegionnaire, "n": 1}], text: "Two legionnaires on patrol break step and level their spears."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -6687,7 +6687,7 @@ bz_7_5:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
     herd3: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
-    stand1: {foes: [{template: bandit, "n": 3, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 2, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
     - {w: 2, levels: [3, 5], foes: [{monster: clockworkSpider}], text: "Brass legs click on the rock: a clockwork spider, still on its rounds."}
@@ -6820,7 +6820,7 @@ bz_7_6:
   pockets: [{at: [-10, 35], level: 2, r: 12, fade: 24}]
   encounters:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
-    stand1: {foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
+    stand1: {foes: [{monster: kobold, "n": 3}], text: "Kobolds swarm from behind the rocks, yipping."}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
     - {w: 2, levels: [3, 5], foes: [{monster: clockworkSpider}], text: "Brass legs click on the rock: a clockwork spider, still on its rounds."}
@@ -6956,10 +6956,10 @@ bz_7_7:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [4, 6], foes: [{monster: clockworkGnome, "n": 2}], text: "Two clockwork gnomes turn on their pivots to face you."}
+    - {w: 2, levels: [4, 6], foes: [{monster: clockworkGnome, "n": 2}], text: "Clockwork gnomes turn on their pivots to face you."}
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
     - {w: 2, levels: [4, 6], foes: [{monster: koboldHuntLeader}, {monster: koboldHunter, "n": 2}, {monster: koboldSpearman}], text: "A kobold hunt, bows drawn, comes down off the ridge."}
-    - {w: 2, levels: [4, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [4, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [6, 8], foes: [{monster: koboldChampion}, {monster: koboldWarrior, "n": 2}, {monster: koboldShaman}], text: "A kobold champion and his band come on, banging shields."}
     - {w: 1, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
@@ -7095,7 +7095,7 @@ bz_7_8:
     - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 2, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
     - {w: 2, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 1, levels: [2, 4], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
     - {w: 1, levels: [4, 6], foes: [{monster: koboldHuntLeader}, {monster: koboldHunter, "n": 2}, {monster: koboldSpearman}], text: "A kobold hunt, bows drawn, comes down off the ridge."}
 
@@ -7343,8 +7343,8 @@ bz_7_10:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
     - {w: 3, levels: [1, 5], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
-    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
+    - {w: 1, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Smugglers with a pack mule turn round, reaching for knives."}
+    - {w: 1, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Legionnaires on patrol break step and level their spears."}
 
 bz_8_1:
   name: "Arimoanda"
@@ -7450,7 +7450,7 @@ bz_8_1:
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
+    stand1: {foes: [{monster: constrictor, "n": 1}], text: "Something thick uncoils from the branches ahead."}
   wandering:
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
@@ -7687,7 +7687,7 @@ bz_8_3:
     "ρ": {kind: monster, encounter: stand1, label: Smugglers, "on": ","}
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
+    stand1: {foes: [{monster: smuggler, "n": 1}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
   wandering:
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
@@ -7820,7 +7820,7 @@ bz_8_4:
     herd1: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
     herd2: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
     herd3: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
-    stand1: {foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
+    stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
   wandering:
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
@@ -7962,7 +7962,7 @@ bz_8_5:
     "ϖ": {kind: monster, encounter: stand1, label: "Gnome miners", "on": ","}
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
+    stand1: {foes: [{monster: gnomeWarrior, "n": 1}], text: "Two gnomes with picks block the way, scowling."}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
     - {w: 2, levels: [3, 5], foes: [{monster: clockworkSpider}], text: "Brass legs click on the rock: a clockwork spider, still on its rounds."}
@@ -8109,7 +8109,7 @@ bz_8_6:
     "Ẁ": {kind: stairs, to: bz_8_5, at: "Ė", edge: true, sprite: none, label: "West, to Naaherwer", "on": ","}
     "ϧ": {kind: monster, encounter: stand1, label: Kobolds, "on": "∷"}
   encounters:
-    stand1: {foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
+    stand1: {foes: [{monster: kobold, "n": 3}], text: "Kobolds swarm from behind the rocks, yipping."}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
@@ -8242,10 +8242,10 @@ bz_8_7:
   encounters: {}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
-    - {w: 2, levels: [4, 6], foes: [{monster: clockworkGnome, "n": 2}], text: "Two clockwork gnomes turn on their pivots to face you."}
+    - {w: 2, levels: [4, 6], foes: [{monster: clockworkGnome, "n": 2}], text: "Clockwork gnomes turn on their pivots to face you."}
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
     - {w: 2, levels: [4, 6], foes: [{monster: koboldHuntLeader}, {monster: koboldHunter, "n": 2}, {monster: koboldSpearman}], text: "A kobold hunt, bows drawn, comes down off the ridge."}
-    - {w: 2, levels: [4, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [4, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 2, levels: [6, 8], foes: [{monster: koboldChampion}, {monster: koboldWarrior, "n": 2}, {monster: koboldShaman}], text: "A kobold champion and his band come on, banging shields."}
     - {w: 1, levels: [2, 6], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
 
@@ -8418,12 +8418,12 @@ bz_8_8:
   pockets: [{at: [54, 48], level: 1, r: 12, fade: 24}, {at: [-20, 0], level: 6, r: 12, fade: 24}]
   encounters:
     wolves: {foes: [{monster: chokidaiAlpha}, {monster: chokidai, "n": 2}], flags: [alpha_wolf_dead], text: "The pack is on a guar carcass. The big one lifts her head, red to the frill, and the others fan out without a sound."}
-    stand1: {foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
+    stand1: {foes: [{monster: smuggler, "n": 1}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 2, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
-    - {w: 2, levels: [3, 6], foes: [{monster: gorgeHound, "n": 2}], text: "Two gorge hounds cut across your path, hackles up."}
+    - {w: 2, levels: [3, 6], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the scrub toward you."}
     - {w: 1, levels: [4, 6], foes: [{monster: koboldHuntLeader}, {monster: koboldHunter, "n": 2}, {monster: koboldSpearman}], text: "A kobold hunt, bows drawn, comes down off the ridge."}
 
 bz_8_9:
@@ -9015,7 +9015,7 @@ bz_9_4:
     "ϟ": {kind: monster, encounter: stand1, label: Alligators, "on": ","}
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
-    stand1: {foes: [{monster: alligator, "n": 2}], text: "Two alligators heave out of the shallows."}
+    stand1: {foes: [{monster: alligator, "n": 1}], text: "Two alligators heave out of the shallows."}
   wandering:
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 1, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Two alligators heave out of the shallows."}
@@ -9169,7 +9169,7 @@ bz_9_5:
     "Ē": {kind: stairs, to: bz_9_6, at: "Ŵ", edge: true, sprite: none, label: "East, to Umiinda"}
     "ϡ": {kind: monster, encounter: stand1, label: Bandits, "on": "∻"}
   encounters:
-    stand1: {foes: [{template: bandit, "n": 2, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
+    stand1: {foes: [{template: bandit, "n": 1, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
