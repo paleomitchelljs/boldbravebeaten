@@ -30,6 +30,10 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
   regions as broad bands.
 - Trim or merge empty slots.
 - Slot [x,y] figures in §2 are on the 40 grid: scale × 1.6.
+- Settings (1.6a, checked 2026-11-29 on the old sites): `grid.size: 64`, `terrain.streams.strahler: 3`. Result: 74
+  places, 13 roads, 44 ways cut, 707 squares flooded (bz_4_4 loses two pieces), 0 falls, 0 cliff misfits. Smoothing:
+  none added; the preview reads clean. Apply with 3.1, not before (old sites, `start.yaml` squares on the 40 grid).
+- Falls: 0 at order 3. Falls need a 0.4 km drop between cells; check after 3.1, lower `falls.drop` if wanted.
 
 ## 2. Site register
 

@@ -32,6 +32,7 @@ Every doc, by category. Add new docs here.
 | `archive/docs/world/ART-WANTED-OLD.md` | Old art wish list. |
 | `assets/world/w1-gaps.md` | Generated gap report. |
 | `assets/world/w1-layout.yaml`, `cities.yaml` | Generator inputs. |
+| `tools/worldpage.html` | Template of the world preview page (`tools/worldpage.js`). |
 | `notes/bible/` (local, ignored) | Game bible. `brief/BRIEF.md` skeleton; `drafts/*.md` sections; `work/decisions.md` rulings; `work/conflicts.md`, `work/changes_*.md` audit; `QUEUE.md`; `reconcile.md`; `brief/data_cities.md` coordinates. Claude Doc project `58ab1aa2-5cbc-445c-b469-6d0d07f699b2`. |
 | `docs/reference_world/` (local) | Raster, story-bible LaTeX, sims. 446 MB. |
 

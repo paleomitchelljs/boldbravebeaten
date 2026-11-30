@@ -13,13 +13,14 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 - [x] 1.4 Roads as `road:` links (§4). 2026-11-29.
 - [x] 1.5 Terrain classes per region (§5). 2026-11-29.
 - [x] 1.6 Levels from nearest starting city (§6). 2026-11-29.
-- [ ] 1.6a Rescale and simplify (§1a): slots 64, rivers ≥ 3, smoothing, site nudges.
+- [x] 1.6a Rescale and simplify (§1a): slots 64, rivers ≥ 3, smoothing, site nudges. 2026-11-29: settings checked
+  in a preview; applied to `w1-layout.yaml` with 3.1 (one regeneration, save bump). Nudges in 3.1.
 - [x] 1.7 Entrances table (§7). 2026-11-29.
 - [x] 1.8 Followers' homes and conditions (§8). 2026-11-29.
 - [x] 1.9 Keep slots (§9). 2026-11-29.
 - [x] 1.10 Content audit -> `AUDIT.md`: every world item in `data/` (places, maps, towns, citizens, NPCs, quests,
   factions, encounters, monster names) v the bible: keep, rename, redraw or drop. 2026-11-29.
-- [ ] 1.11 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
+- [x] 1.11 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. 2026-11-29 (v9, `tools/worldpage.js`).
 
 ## Phase 2. Overworld art (`ART.md`)
 - [ ] 2.1 Finish the list: item, existing set, estimate.

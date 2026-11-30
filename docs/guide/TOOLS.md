@@ -15,6 +15,8 @@
 ## World
 - `node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json]` -> `data/outdoors.yaml`,
   `assets/world/w1-gaps.md`. Method: `docs/world/METHOD.md`.
+- `node tools/worldpage.js w.json out.html`: the world preview page (`--json` of worldgen; reference
+  `notes/bible/gis/preview-ref.json`, local; register from `OVERWORLD.md`). Template `tools/worldpage.html`.
 - `python3 tools/w1cells.py` -> `assets/world/w1-cells.csv` (needs `docs/reference_world/`, local).
 - `node tools/citygen.js`: `assets/world/cities.yaml` -> `data/cities.yaml`, `data/citizens.yaml`.
 - `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`.

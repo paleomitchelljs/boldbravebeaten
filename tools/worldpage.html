@@ -1,0 +1,507 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Burazese Continental Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+  /* A survey table: the map fills the sheet, a narrow ledger beside it (place, key, art gaps). Dark-first. */
+  :root {
+    --bg: #15191b; --panel: #1d2225; --border: #2e363a; --fg: #d7dbdc; --muted: #849096;
+    --accent: #d2a54e; --void: #0e1417; --town: #e8c35e; --door: #e46a4e; --fight: #ef9b3c;
+    --font-head: 'Space Grotesk', system-ui, sans-serif;
+    --font-text: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #eeebe4; --panel: #e4e0d7; --border: #cbc4b7; --fg: #22272a; --muted: #687378;
+      --accent: #8c651c; --void: #c7d2d6; --town: #94700f; --door: #ad3e28; --fight: #b0600b;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #eeebe4; --panel: #e4e0d7; --border: #cbc4b7; --fg: #22272a; --muted: #687378;
+    --accent: #8c651c; --void: #c7d2d6; --town: #94700f; --door: #ad3e28; --fight: #b0600b;
+    color-scheme: light;
+  }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font-text);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 12px; box-sizing: border-box; overflow: hidden;
+  }
+  #app { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; height: 100%; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .bar h1 { font: 600 17px/1.2 var(--font-head); margin: 0; color: var(--accent); letter-spacing: 0.02em; }
+  .bar .info { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-left: auto; font-size: 12px; }
+  .blend { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .blend input { width: 120px; accent-color: var(--accent); }
+  .controls label.chk { display: flex; align-items: center; gap: 5px; color: var(--muted); cursor: pointer; }
+  .controls input[type=checkbox] { accent-color: var(--accent); }
+  .zoom { display: flex; }
+  .zoom button {
+    background: var(--panel); border: 1px solid var(--border); color: var(--fg); font: 500 12px var(--font-text);
+    padding: 3px 10px; cursor: pointer; min-width: 30px;
+  }
+  .zoom button + button { border-left: 0; }
+  .zoom button:hover, .zoom button:focus-visible { border-color: var(--accent); outline: none; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; min-height: 0; }
+  .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 0; }
+  .panes.solo { grid-template-columns: minmax(0, 1fr); }
+  .panes.solo #wrap2 { display: none; }
+  .pane { position: relative; min-height: 0; border: 1px solid var(--border); background: var(--void); overflow: hidden; touch-action: none; cursor: grab; }
+  .pane.drag { cursor: grabbing; }
+  .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cap {
+    position: absolute; left: 8px; bottom: 7px; z-index: 1; pointer-events: none; padding: 2px 7px;
+    font: 600 10.5px var(--font-head); letter-spacing: 0.08em; text-transform: uppercase; color: #e6e9ea; background: rgba(10, 14, 16, 0.66);
+  }
+  .seg { display: flex; }
+  .seg button {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted); font: 500 12px var(--font-text); padding: 3px 10px; cursor: pointer;
+  }
+  .seg button + button { border-left: 0; }
+  .seg button[aria-pressed="true"] { color: var(--fg); background: color-mix(in srgb, var(--accent) 22%, var(--panel)); }
+  .seg button:hover, .seg button:focus-visible { color: var(--fg); outline: 1px solid var(--accent); outline-offset: -1px; }
+  .seglabel { color: var(--muted); }
+  .ramp { height: 10px; border: 1px solid var(--border); background: linear-gradient(90deg, #a7c48c 0%, #b9cf95 6.9%, #d5d7a2 20%, #ddc797 37.1%, #cfa883 54.3%, #ae8b72 71.4%, #9c8a7e 85.7%, #e9e4dc 100%); }
+  .ticks { position: relative; height: 14px; font: 10px var(--font-mono); color: var(--muted); margin-bottom: 8px; }
+  .ticks span { position: absolute; top: 1px; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .sw.line { height: 3px; border: 0; }
+  .sw.hatch { background: repeating-linear-gradient(0deg, #5f8f86 0 1px, #a7c48c 1px 4px); }
+  .sw.sq { border-radius: 0; }
+  .sw.ring { border: 1.5px solid #2a211c; }
+  .sw.tri { border: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .sw.dia { border: 0; transform: rotate(45deg) scale(0.75); }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--border); padding: 6px 9px;
+    font-size: 12px; line-height: 1.4; max-width: 260px; z-index: 2;
+  }
+  .tip b { font: 600 13px var(--font-head); }
+  .tip .m { color: var(--muted); font: 11px var(--font-mono); }
+  aside { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 16px; padding-right: 2px; }
+  aside h2 { font: 600 11px var(--font-head); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 0 6px; }
+  .card { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: start; }
+  #mini { width: 120px; height: 120px; image-rendering: pixelated; border: 1px solid var(--border); background: var(--void); }
+  .card h3 { font: 600 16px/1.25 var(--font-head); margin: 0; text-wrap: balance; }
+  .meta { font: 11px/1.6 var(--font-mono); color: var(--muted); }
+  .blurb { margin: 6px 0 0; font-size: 13px; grid-column: 1 / -1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; grid-column: 1 / -1; }
+  .chip { font-size: 11px; padding: 1px 7px; border: 1px solid var(--border); }
+  .chip.town { color: var(--town); } .chip.door { color: var(--door); } .chip.fight { color: var(--fight); }
+  .key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: 12px; }
+  .key span { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .sw { width: 12px; height: 12px; flex: none; border: 1px solid var(--border); }
+  .sw.dot { border-radius: 50%; border: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+  td, th { padding: 3px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { font: 500 11px var(--font-text); color: var(--muted); }
+  td.n, th.n { text-align: right; padding-left: 10px; font-family: var(--font-mono); font-size: 11px; }
+  .fam { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+  ul.kl { margin: 0; padding-left: 16px; font-size: 12px; display: grid; gap: 5px; }
+  .note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  code { font-family: var(--font-mono); font-size: 11px; }
+  @media (max-width: 860px) {
+    html, body { height: auto; } body { overflow: auto; }
+    #app { height: auto; }
+    .main { grid-template-columns: minmax(0, 1fr); }
+    .panes { grid-template-columns: minmax(0, 1fr); }
+    .pane { height: 46svh; }
+    aside { overflow: visible; }
+    .controls { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div id="app">
+  <div class="bar">
+    <h1>Burazese</h1>
+    <span class="info" id="info"></span>
+    <div class="controls">
+      <span class="blend"><span>Places</span><input id="blend" type="range" min="0" max="100" value="0" aria-label="Blend from the generated places to the world map"><span>World map</span></span>
+      <label class="chk"><input id="grid" type="checkbox" checked> Slots</label>
+      <label class="chk"><input id="labels" type="checkbox" checked> Names</label>
+      <span class="seglabel">Beside:</span><span class="seg" id="refSeg" role="group" aria-label="Reference map beside the game map"><button data-ref="topo" aria-pressed="true">Topographic</button><button data-ref="summary" aria-pressed="false">Summary</button><button data-ref="off" aria-pressed="false">Off</button></span>
+      <span class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="zin" aria-label="Zoom in">+</button></span>
+    </div>
+  </div>
+  <div class="main">
+    <div class="panes" id="panes">
+      <div class="pane" id="wrap"><canvas id="map" role="img" aria-label="The game's places"></canvas><span class="cap">Game</span><div class="tip" id="tip" hidden></div></div>
+      <div class="pane" id="wrap2"><canvas id="ref" role="img" aria-label="The reference world at the same place and scale"></canvas><span class="cap" id="refCap">Reference world · topographic</span><div class="tip" id="tip2" hidden></div></div>
+    </div>
+    <aside>
+      <section>
+        <h2 id="placeHead">Place</h2>
+        <div class="card">
+          <canvas id="mini" width="__N__" height="__N__"></canvas>
+          <div><h3 id="pName"></h3><div class="meta" id="pMeta"></div></div>
+          <p class="blurb" id="pBlurb"></p>
+          <div class="chips" id="pSites"></div>
+        </div>
+      </section>
+      <section id="refSec">
+        <h2 id="refHead">Beside: topographic</h2>
+        <div id="refKey"></div>
+        <p class="note" id="refNote"></p>
+      </section>
+      <section>
+        <h2>Key</h2>
+        <div class="key" id="key"></div>
+      </section>
+      <section hidden>
+        <h2>Art gaps: terrain drawn with a stand-in</h2>
+        <table><thead><tr><th>Family</th><th>Terrain</th><th class="n">Squares</th><th class="n">Places</th></tr></thead><tbody id="stand"></tbody></table>
+        <p class="note">Families: <code>w1_wild</code> lake-country grass and the vale's forest and granite; <code>w1_jungle</code>; <code>w1_desert</code>. All three are made from sheets that already exist.</p>
+      </section>
+      <section>
+        <h2>Art still wanted</h2>
+        <ul class="kl" id="kl"></ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const D = __DATA__;
+const N = D.N, GW = D.cols * N, GH = D.rows * N, SPD = N / D.step;
+const zoneAt = (gx, gy) => { if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) return null; const r = Math.floor(gy / N), c = Math.floor(gx / N); return D.zones[`bz_${r}_${c}`] ? [`bz_${r}_${c}`, D.zones[`bz_${r}_${c}`]] : null; };
+const rgb = (hex) => { const v = parseInt(hex.slice(1), 16); return [v >> 16, (v >> 8) & 255, v & 255]; };
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const FLOOR = { w1_wild: 'Road', w1_jungle: 'Jungle floor', w1_desert: 'Sand' };
+const FAMNAME = { w1_wild: 'lake country', w1_jungle: 'jungle', w1_desert: 'desert' };
+
+// ---- The two pictures, one pixel a square ---------------------------------------------------------------------------
+function placesPicture() {
+  const cv = document.createElement('canvas'); cv.width = GW; cv.height = GH;
+  const x = cv.getContext('2d'), im = x.createImageData(GW, GH);
+  for (const [id, z] of Object.entries(D.zones)) {
+    for (let y = 0; y < N; y++) { const row = [...z.rows[y]]; for (let i = 0; i < N; i++) {
+      const [r, g, b] = rgb(D.palette[z.fam + row[i]] || '#ff00ff'), k = ((z.r * N + y) * GW + z.c * N + i) * 4;
+      im.data[k] = r; im.data[k + 1] = g; im.data[k + 2] = b; im.data[k + 3] = 255;
+    } }
+  }
+  x.putImageData(im, 0, 0);
+  return cv;
+}
+const RAS = { G: D.ground[','][1], J: D.ground[']'][1], F: D.ground['}'][1], D: '#d8b878', w: D.ground['≈'][1], l: D.ground['~'][1], '.': D.ground['~'][1] };
+function worldPicture() {
+  const cv = document.createElement('canvas'); cv.width = GW; cv.height = GH;
+  const x = cv.getContext('2d'), k = N / (D.step * 2);
+  for (let ry = 0; ry < D.RH; ry++) for (let rx = 0; rx < D.RW; rx++) { x.fillStyle = RAS[D.raster[ry * D.RW + rx]] || '#888'; x.fillRect(rx * k, ry * k, k, k); }
+  x.strokeStyle = D.ground['~'][1]; x.lineCap = 'round';
+  for (const [x0, y0, x1, y1, s] of D.rivers) { x.lineWidth = s >= 4 ? 3 : s >= 3 ? 2 : 1; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); }
+  return cv;
+}
+const PL = placesPicture(), WM = worldPicture();
+
+// ---- The reference world beside it: two pictures drawn from its 0.5-degree cells, and its names drawn live -----------
+const R = D.ref, RQ = N / (D.step * 2);                     // squares a cell
+const IMG = {};
+let refMode = 'topo', cross = null, raf = 0;
+const redraw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+for (const k of ['topo', 'summary']) { const im = new Image(); im.onload = () => { IMG[k] = im; redraw(); }; im.src = `ref-${k}.webp`; }
+try { const m = localStorage.getItem('w1map.ref'); if (['topo', 'summary', 'off'].includes(m)) refMode = m; } catch (e) { /* no storage */ }
+
+// ---- The view --------------------------------------------------------------------------------------------------------
+const wrap = document.getElementById('wrap'), cv = document.getElementById('map'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
+const wrap2 = document.getElementById('wrap2'), cv2 = document.getElementById('ref'), ctx2 = cv2.getContext('2d'), tip2 = document.getElementById('tip2');
+const ui = { blend: document.getElementById('blend'), grid: document.getElementById('grid'), labels: document.getElementById('labels') };
+const view = { s: 1, ox: 0, oy: 0 };
+let W = 0, H = 0, dpr = 1, selected = D.home, hover = null;
+function fit() {
+  view.s = Math.min(W / GW, H / GH) * 0.97;
+  view.ox = (W - GW * view.s) / 2; view.oy = (H - GH * view.s) / 2;
+}
+function resize() {
+  const r = wrap.getBoundingClientRect(); dpr = window.devicePixelRatio || 1;
+  const first = !W; if (!first) { view.ox += (r.width - W) / 2; view.oy += (r.height - H) / 2; }
+  W = r.width; H = r.height;
+  for (const c of [cv, cv2]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  if (first) fit(); draw();
+}
+function zoomAt(f, sx, sy) {
+  const s2 = Math.max(0.5, Math.min(40, view.s * f)); f = s2 / view.s;
+  view.ox = sx - (sx - view.ox) * f; view.oy = sy - (sy - view.oy) * f; view.s = s2; draw();
+}
+const toSq = (sx, sy) => [Math.floor((sx - view.ox) / view.s), Math.floor((sy - view.oy) / view.s)];
+
+function draw() {
+  drawGame();
+  if (cross && cross.from === 'ref') mark(ctx, cross);
+  if (refMode !== 'off') { drawRef(); if (cross && cross.from === 'game') mark(ctx2, cross); }
+}
+// The point under the pointer in the other pane.
+function mark(c, p) {
+  const x = view.ox + p.gx * view.s, y = view.oy + p.gy * view.s;
+  const path = () => { c.beginPath(); c.arc(x, y, 7, 0, 7); for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { c.moveTo(x + 4 * a, y + 4 * b); c.lineTo(x + 15 * a, y + 15 * b); } };
+  c.save(); c.lineWidth = 3.5; c.strokeStyle = 'rgba(8,12,14,0.8)'; path(); c.stroke(); c.lineWidth = 1.5; c.strokeStyle = '#ffd36b'; path(); c.stroke(); c.restore();
+}
+function drawRef() {
+  const c = ctx2; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = css('--void'); c.fillRect(0, 0, W, H);
+  const im = IMG[refMode];
+  if (im) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, view.ox, view.oy, GW * view.s, GH * view.s); }
+  const X = (gx) => view.ox + gx * view.s, Y = (gy) => view.oy + gy * view.s;
+  if (ui.grid.checked) {
+    c.strokeStyle = 'rgba(40,30,24,0.32)'; c.lineWidth = 1;
+    for (const z of Object.values(D.zones)) c.strokeRect(Math.round(X(z.c * N)) + 0.5, Math.round(Y(z.r * N)) + 0.5, Math.round(N * view.s), Math.round(N * view.s));
+  }
+  const sel = D.zones[selected];
+  if (sel) { c.strokeStyle = css('--accent'); c.lineWidth = 2; c.strokeRect(X(sel.c * N) + 1, Y(sel.r * N) + 1, N * view.s - 2, N * view.s - 2); }
+  if (ui.labels.checked) refNames(c, X, Y);
+}
+// Names on the reference map: dark on a pale halo (the pictures are pale in either theme), the bigger first, none over
+// another.
+function refNames(c, X, Y) {
+  const s = view.s, taken = [];
+  const free = (b) => !taken.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+  const seen = (x, y) => x > -60 && y > -30 && x < W + 60 && y < H + 30;
+  c.textBaseline = 'middle'; c.lineJoin = 'round';
+  const put = (t, x, y, font, fill, o = {}) => {
+    if (!seen(x, y)) return false;
+    c.font = font; if ('letterSpacing' in c) c.letterSpacing = o.spacing || '0px';
+    const w = c.measureText(t).width, ht = parseFloat(/(\d+(?:\.\d+)?)px/.exec(font)[1]);
+    const a = (o.angle || 0) * Math.PI / 180, cw = Math.abs(Math.cos(a)) * w + Math.abs(Math.sin(a)) * ht, ch = Math.abs(Math.sin(a)) * w + Math.abs(Math.cos(a)) * ht;
+    const cx = o.left ? x + w / 2 : x, box = [cx - cw / 2 - 2, y - ch / 2 - 1, cx + cw / 2 + 2, y + ch / 2 + 1];
+    if (!o.force && !free(box)) return false;
+    taken.push(box);
+    c.save(); c.translate(cx, y); c.rotate(a); c.textAlign = 'center';
+    c.lineWidth = 3; c.strokeStyle = o.halo || 'rgba(250,248,240,0.82)'; c.strokeText(t, 0, 0); c.fillStyle = fill; c.fillText(t, 0, 0);
+    c.restore(); return true;
+  };
+  const F = (wt, px, it) => `${it ? 'italic ' : ''}${wt} ${px}px 'IBM Plex Sans', system-ui, sans-serif`;
+  const HEAD = (px) => `600 ${px}px 'Space Grotesk', system-ui, sans-serif`;
+  for (const [name, , gx, gy] of R.regions) put(name.toUpperCase(), X(gx), Y(gy), HEAD(Math.min(20, 11 + 2 * s)), 'rgba(70,52,40,0.55)', { spacing: '0.3em', force: true, halo: 'rgba(250,248,240,0.35)' });
+  if (refMode === 'summary') {
+    const shown = R.cities.filter((ct) => ct[3] * s * s >= 1200);
+    for (const ct of shown) {
+      const x = X(ct[1]), y = Y(ct[2]), r = Math.max(1.8, Math.min(6, Math.sqrt(ct[3]) / 55 * Math.min(2, s)));
+      c.beginPath(); if (ct[6]) c.rect(x - r - 1, y - r - 1, 2 * r + 2, 2 * r + 2); else c.arc(x, y, r, 0, 7);
+      c.fillStyle = ct[6] ? '#fff7e0' : '#fdfbf4'; c.strokeStyle = '#2a211c'; c.lineWidth = 1.3; c.fill(); c.stroke();
+      taken.push([x - r - 2, y - r - 2, x + r + 2, y + r + 2]);
+    }
+    for (const st of R.states) {
+      if (!st[4]) continue;
+      const px = Math.min(15, 9 + Math.sqrt(st[4]) * 0.28 * Math.min(2.2, s)), t = st[0].toUpperCase();
+      c.font = HEAD(px); const w = c.measureText(t).width * 1.15;
+      if (Math.sqrt(st[4]) * RQ * s < w * 0.55) continue;
+      put(t, X(st[2]), Y(st[3]), HEAD(px), '#3a2c24', { spacing: '0.12em' });
+    }
+    for (const ct of shown) {
+      if (ct[3] * s * s < 7000) continue;
+      const x = X(ct[1]), y = Y(ct[2]), r = Math.max(1.8, Math.min(6, Math.sqrt(ct[3]) / 55 * Math.min(2, s))) + 4, font = F(ct[6] ? 600 : 500, ct[3] >= 20000 ? 12.5 : 11);
+      c.font = font; const w = c.measureText(ct[0]).width;
+      for (const [dx, dy] of [[r + w / 2, 0], [-r - w / 2, 0], [0, -r - 6], [0, r + 6]]) if (put(ct[0], x + dx, y + dy, font, '#1f1915')) break;
+    }
+    if (s >= 1.1) for (const [name, type, gx, gy] of R.landmarks) {
+      const x = X(gx), y = Y(gy); c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x + 5, y); c.lineTo(x, y + 5); c.lineTo(x - 5, y); c.closePath();
+      c.fillStyle = '#8a2f1d'; c.strokeStyle = '#fdfbf4'; c.lineWidth = 1.2; c.fill(); c.stroke(); taken.push([x - 6, y - 6, x + 6, y + 6]);
+      put(name, x + 9, y, F(500, 11, true), '#6b2417', { left: true });
+    }
+  } else {
+    for (const [name, , gx, gy] of R.volcanoes) {
+      const x = X(gx), y = Y(gy); if (!seen(x, y)) continue;
+      c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x + 6, y + 4); c.lineTo(x - 6, y + 4); c.closePath();
+      c.fillStyle = '#8a2f1d'; c.strokeStyle = '#fdfbf4'; c.lineWidth = 1.2; c.fill(); c.stroke(); taken.push([x - 7, y - 7, x + 7, y + 6]);
+    }
+    for (const [name, , gx, gy, n] of R.lakes) if (n * s * s >= 20) put(name, X(gx), Y(gy), F(500, n >= 30 ? 12.5 : 11, true), '#1f4e70');
+    for (const [name, , gx, gy, ang, n] of R.rivers) if (n * s >= 14) put(name, X(gx), Y(gy), F(500, 10.5, true), '#2a5f86', { angle: ang });
+    if (s >= 1.3) for (const [name, , gx, gy] of R.volcanoes) put(name, X(gx) + 9, Y(gy), F(500, 11, true), '#6b2417', { left: true });
+  }
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+}
+function drawGame() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = css('--void'); ctx.fillRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = false;
+  const b = ui.blend.value / 100;
+  ctx.save(); ctx.translate(view.ox, view.oy); ctx.scale(view.s, view.s);
+  if (b < 1) { ctx.globalAlpha = 1; ctx.drawImage(PL, 0, 0); }
+  if (b > 0) { ctx.globalAlpha = b; ctx.drawImage(WM, 0, 0); }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  const X = (gx) => view.ox + gx * view.s, Y = (gy) => view.oy + gy * view.s;
+  if (ui.grid.checked) {
+    ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 1;
+    for (const z of Object.values(D.zones)) ctx.strokeRect(Math.round(X(z.c * N)) + 0.5, Math.round(Y(z.r * N)) + 0.5, Math.round(N * view.s), Math.round(N * view.s));
+    if (view.s * N >= 150) {
+      ctx.font = `500 ${Math.min(13, view.s * 3)}px 'IBM Plex Sans', system-ui, sans-serif`; ctx.textBaseline = 'top';
+      for (const [id, z] of Object.entries(D.zones)) {
+        const t = z.name, x = X(z.c * N) + 5, y = Y(z.r * N) + 5, w = ctx.measureText(t).width;
+        ctx.fillStyle = 'rgba(10,14,16,0.72)'; ctx.fillRect(x - 3, y - 2, w + 6, Math.min(13, view.s * 3) + 5);
+        ctx.fillStyle = '#e6e9ea'; ctx.fillText(t, x, y);
+      }
+    }
+  }
+  const sel = D.zones[selected];
+  if (sel) { ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2; ctx.strokeRect(X(sel.c * N) + 1, Y(sel.r * N) + 1, N * view.s - 2, N * view.s - 2); }
+  if (ui.labels.checked) {
+    ctx.font = `600 12px 'Space Grotesk', system-ui, sans-serif`; ctx.textBaseline = 'middle';
+    const taken = [];
+    const hits = (r) => taken.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+    for (const s of D.sites) {
+      if (s.minor && view.s < 3) continue;
+      const x = X(s.g[0] + 0.5), y = Y(s.g[1] + 0.5), col = css('--' + s.kind);
+      taken.push([x - 6, y - 6, x + 6, y + 6]);
+    }
+    for (const s of D.sites) {
+      if (s.minor && view.s < 3) continue;
+      const x = X(s.g[0] + 0.5), y = Y(s.g[1] + 0.5), col = css('--' + s.kind);
+      // The label to the right, else left, below or above: wherever it clears the others.
+      const w = ctx.measureText(s.name).width, spots = [[x + 9, y], [x - 9 - w, y], [x - w / 2, y + 14], [x - w / 2, y - 14]];
+      let [lx, ly] = spots.find(([a, b]) => !hits([a, b - 7, a + w, b + 7])) || spots[0];
+      taken.push([lx, ly - 7, lx + w, ly + 7]);
+      s.lx = lx; s.ly = ly;
+      ctx.fillStyle = col; ctx.strokeStyle = '#0b0f11'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (s.kind === 'town') ctx.rect(x - 5, y - 5, 10, 10); else if (s.kind === 'door') { ctx.moveTo(x, y - 6); ctx.lineTo(x + 6, y); ctx.lineTo(x, y + 6); ctx.lineTo(x - 6, y); ctx.closePath(); } else ctx.arc(x, y, 4.5, 0, 7);
+      ctx.stroke(); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,12,14,0.85)'; ctx.strokeText(s.name, lx, ly); ctx.fillStyle = '#f1efe8'; ctx.fillText(s.name, lx, ly);
+    }
+  }
+}
+
+// ---- What is under the pointer --------------------------------------------------------------------------------------
+const latlon = (gx, gy) => { const lon = D.lon0 + (gx + 0.5) / SPD, lat = D.lat0 - (gy + 0.5) / SPD; return `${Math.abs(lat).toFixed(1)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(1)}°${lon < 0 ? 'W' : 'E'}`; };
+function what(z, ch) {
+  const lg = z.legend[ch];
+  if (lg) return lg[0] === 'stairs' && /^(North|South|East|West), to /.test(lg[1]) ? 'Way across: ' + lg[1].replace(/^(\w+), to /, '$1 to ') : `${lg[1] || lg[0]} (${lg[0]})`;
+  if (ch === '.') return 'Road';
+  if (ch === '#') return 'Mountain';
+  return (D.ground[ch] || ['?'])[0];
+}
+function showTip(sx, sy) {
+  const [gx, gy] = toSq(sx, sy), hit = zoneAt(gx, gy);
+  if (!hit) { tip.hidden = true; hover = null; return; }
+  const [id, z] = hit, lx = gx - z.c * N, ly = gy - z.r * N, ch = [...z.rows[ly]][lx];
+  const b = ui.blend.value / 100;
+  tip.innerHTML = `<b></b><div class="w"></div><div class="m"></div>`;
+  tip.querySelector('b').textContent = `${z.name}`;
+  tip.querySelector('.w').textContent = b >= 0.5 ? 'World map: ' + ({ G: 'grassland', J: 'jungle', F: 'temperate forest', D: 'desert', w: 'swamp', l: 'lake', '.': 'sea' }[D.raster[Math.floor(gy / 4) * D.RW + Math.floor(gx / 4)]] || '') : what(z, ch);
+  tip.querySelector('.m').textContent = `${id} (${lx}, ${ly}) · level ${z.level} · ${latlon(gx, gy)}`;
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(sx + 14, W - r.width - 6) + 'px'; tip.style.top = Math.min(sy + 14, H - r.height - 6) + 'px';
+  if (hover !== id) { hover = id; }
+}
+
+const BIOME = { O: 'sea', D: 'desert', G: 'grassland', J: 'jungle', F: 'temperate forest', T: 'tundra' };
+function showRefTip(sx, sy) {
+  const gx = (sx - view.ox) / view.s, gy = (sy - view.oy) / view.s, ci = Math.floor(gy / RQ), cj = Math.floor(gx / RQ);
+  if (ci < 0 || cj < 0 || ci >= D.RH || cj >= D.RW) { tip2.hidden = true; return; }
+  const k = ci * D.RW + cj, b = R.biome[k], st = R.state[k], pe = R.people[k], wa = R.water[k];
+  const folk = pe >= '0' && pe <= '9' ? R.order[+pe][1] : '';
+  const title = b === 'O' ? 'Sea' : st >= 0 ? R.states[st][0] : folk ? `${folk}, no state` : 'No one';
+  const ground = b === 'O' ? `${(-R.elev[k]).toLocaleString()} m deep`
+    : `${BIOME[b]}${wa === 'L' ? ', lake' : wa === 'S' ? ', swamp' : ''} · ${R.elev[k].toLocaleString()} m up · relief ${R.relief[k].toLocaleString()} m${st >= 0 && folk ? ' · ' + folk : ''}`;
+  let near = null, nd = 3.5 * RQ;
+  for (const ct of R.cities) { const d = Math.hypot(ct[1] - gx, ct[2] - gy); if (d < nd) { nd = d; near = ct; } }
+  const z = zoneAt(Math.floor(gx), Math.floor(gy));
+  tip2.innerHTML = '<b></b><div class="w"></div><div class="m"></div>';
+  tip2.querySelector('b').textContent = title;
+  tip2.querySelector('.w').textContent = ground + (near ? ` · near ${near[0]} (${near[3].toLocaleString()}${near[6] ? ', capital' : ''})` : '');
+  tip2.querySelector('.m').textContent = `${z ? z[1].name + ' (' + z[0] + ') · ' : ''}${latlon(Math.floor(gx), Math.floor(gy))}`;
+  tip2.hidden = false;
+  const r = tip2.getBoundingClientRect();
+  tip2.style.left = Math.min(sx + 14, W - r.width - 6) + 'px'; tip2.style.top = Math.min(sy + 14, H - r.height - 6) + 'px';
+}
+function setRef(m) {
+  refMode = m;
+  for (const b of document.querySelectorAll('#refSeg button')) b.setAttribute('aria-pressed', String(b.dataset.ref === m));
+  document.getElementById('panes').classList.toggle('solo', m === 'off');
+  document.getElementById('refCap').textContent = m === 'summary' ? 'Reference world · peoples and states, year 10,000' : 'Reference world · topographic';
+  tip2.hidden = true; cross = null;
+  try { localStorage.setItem('w1map.ref', m); } catch (e) { /* no storage */ }
+  refKey(); draw();
+}
+function refKey() {
+  const sec = document.getElementById('refSec'), box = document.getElementById('refKey'), note = document.getElementById('refNote');
+  sec.hidden = refMode === 'off'; box.innerHTML = '';
+  document.getElementById('refHead').textContent = refMode === 'summary' ? 'Beside: peoples and states' : 'Beside: topographic';
+  const key = document.createElement('div'); key.className = 'key';
+  const item = (cls, bg, label) => { const s = document.createElement('span'), w = document.createElement('i'); w.className = 'sw ' + cls; if (bg) w.style.background = bg; s.append(w, document.createTextNode(label)); key.appendChild(s); };
+  if (refMode === 'topo') {
+    box.innerHTML = '<div class="ramp" role="img" aria-label="Height from 0 to 1.75 km"></div><div class="ticks"><span style="left:0">0</span><span style="left:28.6%">0.5</span><span style="left:57.1%">1.0</span><span style="left:85.7%">1.5 km</span></div>';
+    item('', '#9cc3db', 'Lake'); item('line', '#4f86ad', 'River'); item('hatch', '', 'Swamp'); item('line', '#a58a70', 'Contour, 100 m');
+    item('', 'linear-gradient(#cfe3ec, #7ba9c6)', 'Sea, by depth'); item('tri', '#8a2f1d', 'Volcano');
+    note.textContent = 'Heights and lakes from the cells the generator reads (assets/world/w1-cells.csv), shaded from the north-west; craggy where a cell\u2019s local relief is high, which is what the game\u2019s hills and mountains are drawn from. Rivers and names: the story bible.';
+  } else {
+    for (const [, label, col, n] of R.peoples) if (n >= 20) item('', col, label);
+    item('', 'color-mix(in srgb, #8dd3c7 55%, #f2f0e6)', 'Paler: no state holds it'); item('line', '#2a211c', 'State border');
+    item('dot ring', '#fdfbf4', 'City (by size)'); item('sq ring', '#fff7e0', 'Capital'); item('dia', '#8a2f1d', 'Landmark');
+    note.textContent = `${R.landmass} at year 10,000 in the story bible: ${R.states.filter((s) => s[4]).length} states and ${R.cities.length} cities in this window. Each state a shade of its people\u2019s colour.`;
+  }
+  box.appendChild(key);
+}
+
+// ---- The ledger -----------------------------------------------------------------------------------------------------
+function card(id) {
+  const z = D.zones[id]; if (!z) return;
+  const m = document.getElementById('mini').getContext('2d'), im = m.createImageData(N, N);
+  for (let y = 0; y < N; y++) { const row = [...z.rows[y]]; for (let x = 0; x < N; x++) { const [r, g, b] = rgb(D.palette[z.fam + row[x]] || '#ff00ff'), k = (y * N + x) * 4; im.data[k] = r; im.data[k + 1] = g; im.data[k + 2] = b; im.data[k + 3] = 255; } }
+  m.putImageData(im, 0, 0);
+  document.getElementById('pName').textContent = z.name;
+  document.getElementById('pMeta').innerHTML = '';
+  for (const t of [id, `level ${z.level}`, z.region, (() => { const f = (v) => `${Math.abs(v)}°${v < 0 ? 'S' : 'N'}`, g = (v) => `${Math.abs(v)}°${v < 0 ? 'W' : 'E'}`; return `${f(D.lat0 - z.r * D.step)} to ${f(D.lat0 - (z.r + 1) * D.step)}, ${g(D.lon0 + z.c * D.step)} to ${g(D.lon0 + (z.c + 1) * D.step)}`; })()]) { const d = document.createElement('div'); d.textContent = t; document.getElementById('pMeta').appendChild(d); }
+  document.getElementById('pBlurb').textContent = z.blurb;
+  const box = document.getElementById('pSites'); box.innerHTML = '';
+  for (const sid of z.sites) { const s = D.sites.find((q) => q.id === sid); const c = document.createElement('span'); c.className = 'chip ' + s.kind; c.textContent = s.name; box.appendChild(c); }
+  document.getElementById('placeHead').textContent = id === D.home ? 'Place (where a new game begins)' : 'Place';
+}
+function ledger() {
+  const key = document.getElementById('key');
+  const items = [['~', 'Sea and lakes'], ['∽', 'River'], [',', 'Grass'], ['∵', 'Dry grass'], ['∻', 'Mossy grass'], ['∷', 'Jungle floor'], ['░', 'Sand'], ['}', 'Forest'], [']', 'Jungle canopy'], ['{', 'Hills'], ['∩', 'Jungle rise'], ['#', 'Mountain'], ['▵', 'Mossy crags'], ['▪', 'Basalt rim'], ['▧', 'Red rock'], ['≈', 'Marsh'], ['≃', 'Bog'], ['road', 'Road']];
+  for (const [ch, label] of items) {
+    const s = document.createElement('span'), w = document.createElement('i'); w.className = 'sw';
+    w.style.background = ch === 'road' ? ('#9a6a44') : ch === '#' ? ('#6a6a6a') : (D.ground[ch] || [0, '#888'])[1];
+    s.append(w, document.createTextNode(label)); key.appendChild(s);
+  }
+  for (const [k, label] of [['town', 'Town or city'], ['door', 'Dungeon door'], ['fight', 'Fight, chest or note']]) {
+    const s = document.createElement('span'), w = document.createElement('i'); w.className = 'sw dot'; w.style.background = `var(--${k})`;
+    s.append(w, document.createTextNode(label)); key.appendChild(s);
+  }
+  const tb = document.getElementById('stand');
+  for (const [fam, t, n, p] of D.stand) { const tr = document.createElement('tr'); tr.innerHTML = '<td class="fam"></td><td></td><td class="n"></td><td class="n"></td>'; const td = tr.children; td[0].textContent = fam; td[1].textContent = t; td[2].textContent = n.toLocaleString(); td[3].textContent = p; tb.appendChild(tr); }
+  const ul = document.getElementById('kl');
+  for (const k of D.kludges) { const li = document.createElement('li'); li.textContent = k; ul.appendChild(li); }
+  const n = Object.keys(D.zones).length;
+  document.getElementById('info').textContent = `${n} places from the W1 raster · ${N} × ${N} squares each · ${SPD} squares a degree · beside them, the reference world they were drawn from`;
+}
+
+// ---- Input ----------------------------------------------------------------------------------------------------------
+function bind(el, tipEl, show) {
+  const pts = new Map(); let pinch = null, moved = 0;
+  el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]); moved = 0; if (pts.size === 1) el.classList.add('drag'); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; } });
+  el.addEventListener('pointermove', (e) => {
+    const p = pts.get(e.pointerId);
+    if (!p) { show(e.offsetX, e.offsetY); cross = { gx: (e.offsetX - view.ox) / view.s, gy: (e.offsetY - view.oy) / view.s, from: el === wrap ? 'game' : 'ref' }; redraw(); return; }
+    const dx = e.offsetX - p[0], dy = e.offsetY - p[1]; pts.set(e.pointerId, [e.offsetX, e.offsetY]); moved += Math.abs(dx) + Math.abs(dy);
+    if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt(d / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch.d = d; return; }
+    view.ox += dx; view.oy += dy; tipEl.hidden = true; cross = null; redraw();
+  });
+  const up = (e) => {
+    const had = pts.has(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) el.classList.remove('drag');
+    if (had && moved < 5 && e.type === 'pointerup') { const hit = zoneAt(...toSq(e.offsetX, e.offsetY)); if (hit) { selected = hit[0]; card(selected); draw(); } }
+  };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerleave', () => { tipEl.hidden = true; cross = null; redraw(); });
+  el.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); }, { passive: false });
+}
+bind(wrap, tip, showTip);
+bind(wrap2, tip2, showRefTip);
+for (const b of document.querySelectorAll('#refSeg button')) b.addEventListener('click', () => setRef(b.dataset.ref));
+document.getElementById('zin').onclick = () => zoomAt(1.4, W / 2, H / 2);
+document.getElementById('zout').onclick = () => zoomAt(1 / 1.4, W / 2, H / 2);
+document.getElementById('zfit').onclick = () => { fit(); draw(); };
+for (const k of ['blend', 'grid', 'labels']) ui[k].addEventListener('input', draw);
+new ResizeObserver(resize).observe(wrap);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (document.fonts) document.fonts.ready.then(draw);
+ledger(); card(selected); setRef(refMode); resize();
+</script>
+
+</body></html>
