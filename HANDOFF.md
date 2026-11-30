@@ -10,8 +10,10 @@ Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done; 3.1-3.3, 3.5-3
 PixelLab budget spent (6952, stop 6918): no generating without a new budget. Melee and magic wait unless the user says.
 
 1. World 3.8 checks: tests, validate, pace, walls/diagonals/joins, tiers (`node tools/tiers.js --enc <place>/stand<n>`
-   over the standing groups); screenshots (start, road, gate, door): agent run 2026-11-30 writes `docs/world/CHECKS.md`.
-   Then phase 4 (dungeon plans, `DUNGEONS.md`): 4.1 one plan per dungeon from the template, in order; 4.2 rulings.
+   over the standing groups), reachability from each start, screenshots; findings to `docs/world/CHECKS.md`.
+   Phase 4.1 plans (`docs/world/DUNGEONS.md`): #1-4 drafted (Isdi ring); #5-6 (Chejeumu, Ingouma) and #7-9 (Ihizingo,
+   Inggomi, salt caves, salted fields, Omomi, Ibrati tomb, Nombangom catacombs) in progress 2026-11-30 (check
+   `docs/world/dungeons/`); then #10-14. 4.2: the user rules each plan's "Rulings wanted"; phase 5 builds after.
 2. 3.4 left: street plans for the walked cities other than Zhomelonga wait on kits (PixelLab budget).
 3. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
    set (world HANDOFF, fault). Full `node --test` takes ≈10 min: run it in the background.
@@ -21,7 +23,7 @@ PixelLab budget spent (6952, stop 6918): no generating without a new budget. Mel
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 3.8 checks; phase 4 plans. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 3.8 checks; 4.1 plans; 4.2 rulings. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 
