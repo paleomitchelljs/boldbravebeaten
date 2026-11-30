@@ -42,6 +42,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   7 city walls (`wall_<city>`). Iitanii house kit all red (no limestone above); Emagrip house grey, not white; Iitanii
   wall face all brick. Sharjavar stockade (C) not bought. Jetty, Muulautlu wall not seen in game.
 
+- [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
+  Insoma, Chirtavi). Ruling wanted: keep the moves, or shrink the cities to ≈25-30 squares. Kit wall faces show a
+  regular window-slit grid; cyan fringe on paving edges; door-sign sprites in doorways.
+
 ## Play notes (2026-11-11)
 - [ ] Random encounters too frequent; foes should stand on the map unless resting. Monsters don't move or patrol.
 - [ ] Defeat: old "wake in Stone Bridge" menu; party should reappear together (swap option); save at any village, set

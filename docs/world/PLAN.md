@@ -52,7 +52,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-11-30 (part): town records reached from the overworld (`enter {town}`, record `at`); Zhomelonga's plan laid in
   (citygen stamp, `town.plan`); Isdi, Iitanii, Muawea, Migbo, Karvar: `town.record`, six service doors each; all `C`
   doors and town maps gone; `town.margin`; roads leave by the gate. Visible doors (signs per service and kit,
-  `doorSprites`); 30 more town records (draft). Left: street plans for the other walked cities (kits: PixelLab budget).
+  `doorSprites`); 30 more town records (draft). 2026-11-30: Isdi (58×50, Barjiy kits) and Iitanii (40×52, three rings) street plans;
+  both sites moved ≈1° off the bible's points so the plans clear neighbours (ruling wanted). Left: Sozhozengo,
+  Edhavab, Insoma, Muulautlu, Ixiumu, Moelra.
 - [x] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
   2026-11-30: `starts:`, `world.home`; start-city cards on the heroes screen; wake and rise again at home.
 - [x] 3.5a Rename ids (D9). 2026-11-30: isdi, iitanii, migbo, muawea, zhomelonga, karvar (places, shops,
