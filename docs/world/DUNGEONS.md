@@ -11,8 +11,8 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 2 | Karvar cellars | `dungeons_road_wastes.md` Smaller perils | I | `mill_cellars` | [draft](dungeons/karvar_cellars.md) | [ ] |
 | 3 | Lost temple | `dungeons_road_wastes.md` | I-III | `temple_*` (7) | [draft](dungeons/lost_temple.md) | [ ] |
 | 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [draft](dungeons/exeomo_mine.md) | [ ] |
-| 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [ ] | [ ] |
-| 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [ ] | [ ] |
+| 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [draft](dungeons/chejeumu.md) | [ ] |
+| 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [draft](dungeons/drowned_ingouma.md) | [ ] |
 | 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [ ] | [ ] |
 | 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [ ] | [ ] |
 | 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | [ ] | [ ] |
