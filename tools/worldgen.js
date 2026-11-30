@@ -1051,7 +1051,9 @@ function components() {
   }
   return { comp, sizes, zoneOfComp };
 }
-const homeSite = siteById[L.home];
+const HOMES = L.homes || [L.home];   // the starts; connectivity grows from the first, levels from all
+for (const h of HOMES) if (!siteById[h]) throw new Error(`home ${h} is not a site`);
+const homeSite = siteById[HOMES[0]];
 const CARVE = { ground: 1, gorge: 1, dry: 1, sand: 1, woods: 1, hill: 1, swamp: 1, road: 1, bridge: 1, ford: 1, forest: 2.5, river: 6, lake: 10, mountain: 8, ledge: 30, summit: 200, ocean: 80 };
 const carveCost = (x, y) => { const z = zoneAt(x, y); if (!z) return Infinity; const i = I(x, y); if (SEAL[i]) return Infinity; if (FIX[i]) return walk(x, y) && !isLegend(x, y) ? 1 : Infinity; return walk(x, y) ? 1 : (CARVE[CLS[i]] ?? 3) + (RIM[i] ? 40 : 0); };
 let carved = 0, filled = 0;
@@ -1067,7 +1069,7 @@ function joinPlaces() {
     if ((ex === 0 || ex === N - 1) && (ey === 0 || ey === N - 1)) continue;
     for (const [dx, dy] of [[1, 0], [0, 1]]) { const j = I(x + dx, y + dy); if (x + dx < GW && y + dy < GH && comp[j] >= 0 && !sameZone(x, y, x + dx, y + dy) && !isLegend(x, y) && !isLegend(x + dx, y + dy)) up[root(comp[i])] = root(comp[j]); }
   }
-  const homeSq = siteAnchor[L.home].map(([x, y]) => I(x, y)).find((i) => comp[i] >= 0), homeRoot = homeSq == null ? -1 : root(comp[homeSq]);
+  const homeSq = siteAnchor[HOMES[0]].map(([x, y]) => I(x, y)).find((i) => comp[i] >= 0), homeRoot = homeSq == null ? -1 : root(comp[homeSq]);
   // Each place's main piece: its largest reached one, else its largest.
   const main = {};
   const better = (a, b) => b === undefined || (root(a) === homeRoot) > (root(b) === homeRoot) || ((root(a) === homeRoot) === (root(b) === homeRoot) && sizes[a] > sizes[b]);
@@ -1093,7 +1095,7 @@ function joinPlaces() {
 // Places reached from home's across their edges (a pair of walkable squares facing each other); one not reached gets
 // the cheapest way to one that is.
 function joinWorld() {
-  const homeZ = zoneAt(...siteAnchor[L.home][0]), seen = new Set([homeZ.key]), q = [homeZ];
+  const homeZ = zoneAt(...siteAnchor[HOMES[0]][0]), seen = new Set([homeZ.key]), q = [homeZ];
   const crosses = (z, o, dx, dy) => { for (let t = 1; t < N - 1; t++) { const x = z.c * N + (dx === 1 ? N - 1 : dx === -1 ? 0 : t), y = z.r * N + (dy === 1 ? N - 1 : dy === -1 ? 0 : t); if (walk(x, y) && walk(x + dx, y + dy) && !isLegend(x, y) && !isLegend(x + dx, y + dy)) return true; } return false; };
   while (q.length) { const z = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const o = zones[slotKey(z.r + dy, z.c + dx)]; if (o && !seen.has(o.key) && crosses(z, o, dx, dy)) { seen.add(o.key); q.push(o); } } }
   const lost = Object.values(zones).filter((z) => !seen.has(z.key));
@@ -1346,10 +1348,22 @@ for (const z of Object.values(zones)) for (const [d, dx, dy] of [['E', 1, 0], ['
 }
 
 // ---- Names, levels, blurbs ---------------------------------------------------------------------------------------------
-const homeZone = zoneAt(...homeSite.g);
-{ const dist = { [homeZone.key]: 0 }, q = [homeZone];
+{ const starts = HOMES.map((h) => zoneAt(...siteById[h].g)), dist = {}, q = [];   // multi-source: places to the nearest start
+  for (const z of starts) if (!(z.key in dist)) { dist[z.key] = 0; q.push(z); }
   while (q.length) { const z = q.shift(); for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const o = zoneOf(z.r + dr, z.c + dc); if (o && !(o.key in dist) && (exitsOf[z.key] || []).length) { dist[o.key] = dist[z.key] + 1; q.push(o); } } }
   for (const z of Object.values(zones)) { z.dist = dist[z.key] ?? 99; z.level = Math.min(L.level.max, L.level.base + Math.round((z.dist === 99 ? 12 : z.dist) * L.level.per)); }
+}
+// Door pockets: a site's `level:` holds within `pocket.r` squares of it and blends to the place's by `pocket.fade`. A
+// place gets the pockets whose reach touches it (a stamp may cross an edge); `at` is local to the place.
+{ const pk = L.level.pocket || { r: 12, fade: 24 };
+  for (const s of sites) {
+    if (s.level == null) continue;
+    for (const z of Object.values(zones)) {
+      const dx = Math.max(z.c * N - s.g[0], 0, s.g[0] - (z.c * N + N - 1)), dy = Math.max(z.r * N - s.g[1], 0, s.g[1] - (z.r * N + N - 1));
+      if (Math.hypot(dx, dy) >= pk.fade) continue;
+      (z.pockets = z.pockets || []).push({ at: [s.g[0] - z.c * N, s.g[1] - z.r * N], level: s.level, r: pk.r, fade: pk.fade });
+    }
+  }
 }
 const biomeWord = { G: 'grassland', F: 'forest', J: 'jungle', D: 'desert' };
 for (const z of Object.values(zones)) {
@@ -1397,6 +1411,7 @@ for (const z of order) {
   const lg = legendOf[z.key] || {};
   const onMap = new Set(); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) onMap.add(CH[I(zx0 + x, zy0 + y)]);
   for (const [k, d] of Object.entries(lg)) if (onMap.has(k)) out.push(`    ${q(k)}: ${flow(noFloor(d))}`);
+  if (z.pockets) out.push(`  pockets: ${flow(z.pockets)}`);
   out.push('  encounters:' + (z.encounters && Object.keys(z.encounters).length ? '' : ' {}'));
   for (const [k, e] of Object.entries(z.encounters || {})) out.push(`    ${k}: ${flow(e)}`);
   if (z.wandering) { out.push('  wandering:'); for (const w of z.wandering) out.push(`    - ${flow(w)}`); }

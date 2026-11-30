@@ -111,3 +111,13 @@ test('the open world: no cliff set (a canopy, the red cliff) is drawn under anot
   }
   assert.deepEqual(under, {});
 });
+
+test('levelAt: a door pocket holds its level within r and blends to the place level by fade', () => {
+  const p = { level: 2, pockets: [{ at: [10, 10], level: 6, r: 12, fade: 24 }] };
+  assert.equal(Explore.levelAt(p, 10, 10), 6);
+  assert.equal(Explore.levelAt(p, 22, 10), 6);
+  assert.equal(Explore.levelAt(p, 28, 10), 4);
+  assert.equal(Explore.levelAt(p, 34, 10), 2);
+  assert.equal(Explore.levelAt({ level: 3 }, 5, 5), 3);
+  assert.equal(Explore.levelAt({ level: 3, pockets: [{ at: [0, 0], level: 2, r: 12, fade: 24 }] }, 0, 0), 2);
+});

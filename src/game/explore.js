@@ -294,7 +294,7 @@
         if (r.ok) { ev.push({ type: 'log', text: `${w.text ? w.text + ' ' : ''}You keep still, and they pass you by.`, cls: 'find' }); continue; }
       }
       const heard = S.bestCheck(party, 'perception', cw.hearTn || 8, 0);
-      ev.push({ type: 'wander', spec: { foes: w.foes, text: w.text, name: 'Wanderers' }, check: heard, surprise: heard.ok || track ? null : 'party' });
+      ev.push({ type: 'wander', spec: { foes: w.foes, text: w.text, name: 'Wanderers', level: levelAt(place(world), ex.x, ex.y) }, check: heard, surprise: heard.ok || track ? null : 'party' });
       ex.danger = 0;
       return;
     }
@@ -947,6 +947,20 @@
   }
 
   // ---- Camp ---------------------------------------------------------------------------
+  // The level of open ground at (x, y): the place's, raised or lowered round a door by its `pockets` (each holds its
+  // level within r squares and blends to the place's by fade; the strongest pull wins).
+  function levelAt(p, x, y) {
+    const base = (p && p.level) || 1;
+    let lv = base, pull = 0;
+    for (const k of (p && p.pockets) || []) {
+      const d = Math.hypot(x - k.at[0], y - k.at[1]);
+      if (d >= k.fade) continue;
+      const t = d <= k.r ? 1 : (k.fade - d) / (k.fade - k.r);
+      if (t > pull || (t === pull && Math.abs(k.level - base) > Math.abs(lv - base))) { pull = t; lv = base + (k.level - base) * t; }
+    }
+    return Math.round(lv);
+  }
+
   function wanderingFor(world) {
     const p = place(world);
     return p && p.wandering ? R.weighted(p.wandering) : null;
@@ -968,6 +982,6 @@
     trapOf, live, learn, springTrap,
     DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, placeAt,
     enter, leave, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
-    encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
+    levelAt, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
   };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

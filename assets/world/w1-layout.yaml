@@ -12,8 +12,8 @@ prefix: bz_                 # place ids: bz_<row>_<col>
 grid: {lon0: -117.5, lat0: 22.5, step: 5, cols: 13, rows: 11, size: 64}
 continent: [-86.25, -0.25]  # a land cell on the continent: its connected land is the continent
 minLand: 8                  # a slot with fewer land cells than this is left out (unless a site is in it)
-home: isdi                  # levels rise with the distance in places from this site (3.2: three homes)
-level: {base: 1, per: 0.6, max: 10}
+homes: [isdi, zhomelonga, iitanii]   # the starts: levels rise with the places to the nearest; the first roots connectivity
+level: {base: 1, per: 0.6, max: 10, pocket: {r: 12, fade: 24}}   # a site's `level:` holds within r squares, blends to open land by fade
 
 tileset: w1                 # every place draws from it, so land runs on across a place's edge as it lies
 
@@ -365,6 +365,7 @@ sites:
   # 3.5a renames it. Its mill cellars go with it.
   - id: karvar
     at: [-73.25, -21.25]
+    level: 1
     road: [dummar]
     stamp:
       - "······················"
@@ -438,6 +439,7 @@ sites:
       C: {kind: stairs, to: emagshir_city, sprite: keep, label: "Down to the docks", on: "·"}
   - id: nombangom
     at: [-88.25, -15.25]
+    level: 2
     town: {kit: human, side: 10, marks: {K: [3, 3]}}
     legend:
       K: {kind: prop, sprite: door_south, label: "The catacombs' stair, barred (phase 5)", on: "·"}
@@ -501,6 +503,7 @@ sites:
   # its north mouth, roads on to Ixiumu and the orc valley. Squares are the world's ([gx, gy]).
   - id: high_road
     at: [-68.4, -16.9]
+    level: 2
     road: [ixiumu, orcs]
     pass:
       seed: 5
@@ -572,6 +575,7 @@ sites:
   # 2. Exeomo mine (re-theme in phase 4).
   - id: exeomo
     at: [-76.25, -5.75]
+    level: 4
     ring: {inner: 8, rim: 13, outer: 18, crest: 1.6}
     marks:
       # entrances on the rim's outer foot, south and east (offsets in squares from the centre)
@@ -584,6 +588,7 @@ sites:
   # 3. Ice fortress: its snout at the Frost Line.
   - id: ice_fortress
     at: [-79.0, -17.5]
+    level: 6
     stamp: ["·····", "··I··", "·····"]
     legend:
       I: {kind: prop, sprite: entry_ice_snout, label: "A tunnel into the glacier's snout, cold breathing out (phase 5)", on: "·"}
@@ -591,6 +596,7 @@ sites:
   # 4. Lost temple, in the Goblin Wastes (moved from the old swamp, 3.3).
   - id: temple
     at: [-92.5, -8.5]
+    level: 2
     stamp:
       - "               "
       - "  ···········  "
@@ -609,6 +615,7 @@ sites:
   # 5. Labyrinth: its mouth north of Eyenome (D7; the old gorge goes to the Frost Line).
   - id: labyrinth
     at: [-68.5, -1.0]
+    level: 4
     stamp: ["·····", "··L··", "·····"]
     legend:
       L: {kind: prop, sprite: entry_labyrinth, label: "A stair cut down into red rock, worn by hooves (phase 5)", on: "·"}
@@ -616,6 +623,7 @@ sites:
   # 6. Drowned Ingouma: built on the surface in phase 5; a broken stair down for now.
   - id: ingouma
     at: [-66.25, -4.5]
+    level: 2
     stamp: ["·r·c·", "c·I·r", "·r·c·"]
     legend:
       I: {kind: prop, sprite: rubble, label: "A drowned stair going down (phase 5)", on: "·"}
@@ -625,6 +633,7 @@ sites:
   # 7. Ngoumigami: the library's roofs in the sand.
   - id: ngoumigami
     at: [-108.9, -12.75]       # same bible cell as Muulautlu: outside its west wall
+    level: 6
     stamp: ["·····", "··B··", "·····"]
     legend:
       B: {kind: prop, sprite: entry_library, label: "Roofs in the sand, a way in under them (phase 5)", on: "·"}
@@ -632,6 +641,7 @@ sites:
   # 8. Shegambea: walls in the rain.
   - id: shegambea
     at: [-73.75, 10.25]
+    level: 6
     stamp: ["r·r·r", "··G··", "c·r·c"]
     legend:
       G: {kind: prop, sprite: rubble, label: "Shegambea's broken gate (phase 5)", on: "·"}
@@ -641,6 +651,7 @@ sites:
   # 9. Inggomi: the burned quarter, behind a Lantern Order line (§6).
   - id: inggomi
     at: [-106.75, -4.75]
+    level: 4
     stamp: ["·r·r·", "r·Q·r", "·····"]
     legend:
       Q: {kind: prop, sprite: rubble, label: "A burned street, roped off with lanterns: quarantine (phase 5)", on: "·"}
@@ -649,6 +660,7 @@ sites:
   # 10. Ritromgago: the hill shrine.
   - id: ritromgago
     at: [-81.8, 9.8]
+    level: 4
     stamp: ["·····", "··R··", "·····"]
     legend:
       R: {kind: prop, sprite: entry_ritromgago, label: "A shrine on the hill, a stair under it (phase 5)", on: "·"}
@@ -656,6 +668,7 @@ sites:
   # 11. Ihizingo: trench rings.
   - id: ihizingo
     at: [-107.25, -2.25]
+    level: 2
     stamp: ["r·r·r", "··H··", "r·r·r"]
     legend:
       H: {kind: prop, sprite: rubble, label: "A trench going down into the ground (phase 5)", on: "·"}
@@ -664,24 +677,28 @@ sites:
   # 12. Salted fields (salt ground in 3.2).
   - id: salted_fields
     at: [-97.0, -1.25]
+    level: 2
     stamp: ["·····", "··F··", "·····"]
     legend:
       F: {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt (phase 5)", on: "·"}
 
   - id: ibrati
     at: [-93.2, -2.2]
+    level: 2
     stamp: [" ⊙⊙⊙ ", "⊙⊙B⊙⊙", " ⊙⊙⊙ "]
     legend:
       B: {kind: prop, sprite: rubble, label: "The Ibrati tomb, in its fused glass (phase 5)", on: "⊙"}
 
   - id: salt_caves
     at: [-82.4, 10.1]
+    level: 2
     stamp: ["·····", "··T··", "·····"]
     legend:
       T: {kind: prop, sprite: entry_salt_caves, label: "A cave mouth crusted white (phase 5)", on: "·"}
 
   - id: omomi
     at: [-108.75, -3.25]
+    level: 2
     stamp: ["r·c·r", "··O··", "c·r·c"]
     legend:
       O: {kind: prop, sprite: rubble, label: "Omomi's ruin, a stair under it (phase 5)", on: "·"}
@@ -697,6 +714,7 @@ sites:
   # Chejeumu: the sarnak fort recast (D4), on Eyenome's south shore.
   - id: chejeumu
     at: [-66.25, -7.25]
+    level: 2
     parity: 1                 # the fort's blocks start at the stamp's column and row 1 (cliff tiles need 2x2 blocks)
     stamp:
       - "··················"
