@@ -35,7 +35,8 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
   until 3.2-3.4).
 
 ## Phase 3. Build the overworld
-- [ ] 3.1 `w1-layout.yaml`: sites per §2, §7; retire old ones.
+- [ ] 3.1 `w1-layout.yaml`: sites per §2, §7; retire old ones. Add Nambawia (ruled 2026-11-29). Wall per city: a
+  `wall:` terrain per site (ART.md 17), `fort` the default.
 - [ ] 3.2 `tools/worldgen.js`: multi-home levels, keep slots, new terrain.
 - [ ] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
 - [ ] 3.4 Menu towns for §3; walked cities in order.

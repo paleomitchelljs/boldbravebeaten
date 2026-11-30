@@ -6,8 +6,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Look at the preview (v9): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. Register markers, 64 grid.
 - [x] Fauna (2026-11-29): reptiles on W1, mammals on Uvue. Dwarves include gnomes (Exeomo crew from Mihlin). New
   characters placed (bible `art_inventory.md`); new dungeon Namba (§2); the White redrawn to its sprite. Open:
-  Nambawia (58,658, record) into the register at 3.1?
-- [ ] Per-culture city walls? One Barjiy granite set serves every city now (2.4).
+  Nambawia: into `w1-layout.yaml` at 3.1 (ruled 2026-11-29), beside Namba's own door.
+- [x] City walls (2026-11-29): each city its own wall, at least one per state. List and cost: `ART.md` 17. Needs a
+  PixelLab budget.
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
   melee); barge as a road kind (3.2).
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
@@ -30,11 +31,12 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Cities are menu shells; factions have no standing effects, kos, perks or quests.
 
 ## Open world
-- [ ] City wall: Barjiy granite on every city (lizard, froglok cities too). Per-culture walls? (2.4, 2026-11-29)
+- [ ] City walls: Barjiy granite on every city until `ART.md` 17 is bought; worldgen needs a wall terrain per site (3.1-3.2).
 - [ ] `tools/plaingrounds.py` over `assets/wip/w1/plain.json` no longer reproduces the committed plain sheets; `grade.py`
   over the folder re-grades hand-toned sets. Fix before the next full run (`assets/wip/w1/README.md`, 2.4).
 - [ ] Settlement props (`hu_ fr_ lz_ sa_`), gates, kits, `city_*`, `entry_*` made, not placed (3.1-3.4).
-- [ ] Four city pictures paint ground to the edge (Isdi, Sozhozengo, Numbagagu, Insoma); Zhomelonga's off the bible.
+- [ ] Four city pictures paint ground to the edge (Isdi, Sozhozengo, Numbagagu, Insoma); Zhomelonga's (2026-11-24) is off the bible: thatch, pyramid, smelter v grey limestone, blue-tiled flat roofs,
+  Throne Hill, Far Bank on stilts. Redo: 10.
 - [ ] Cenote's limestone top has no join to the jungle floor. Joins (ART.md 11) unbought: budget spent (6952).
 - [ ] Repeated band across a coast at a place edge (IMG_7111): not reproduced.
 - [ ] Missing joins: hill|savanna, path|savanna, crag|hill, crag|floor, marsh|sand, floor|water, sand|savanna.

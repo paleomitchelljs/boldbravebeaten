@@ -17,7 +17,9 @@ Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done (2.3 ticks when
 2. Then 3.2 (worldgen lays thorn, snow, glacier, glass, ice, dunes, `cenote`; sea set), 3.3 onward.
 3. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
    set (world HANDOFF, fault).
-4. Open rulings: `docs/world/HANDOFF.md` "Rulings" (Nambawia into the register at 3.1?; per-culture city walls?).
+   Add Nambawia (ruled). Give each city site its own wall terrain (default `fort`; ART.md 17, ruled 2026-11-29).
+4. Ask the user for a PixelLab budget: city walls (ART.md 17, 200-225), Zhomelonga outside (18, 10), joins (11).
+5. Open rulings: `docs/world/HANDOFF.md` "Rulings".
 
 ## Tracks
 | Track | Plan | Open items | Next |

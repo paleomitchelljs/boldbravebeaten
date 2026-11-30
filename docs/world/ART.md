@@ -28,6 +28,27 @@
 | 15 | Menu-town gate object per culture | — | 40 (10 each) | A human; B lizard, froglok; C sarnak |
 | 16 | City seen from outside | Zhomelonga, Muawea, Isdi, Iitanii, Migbo (`assets/wip/w1/cities/`) | 60 (6 × 10) | B |
 
+| 17 | City wall per city, at least per state (ruled 2026-11-29). Tall set over the city's ground, like `citywall` | Barjiy granite (`citywall`, Isdi) | 25 each | see below |
+| 18 | Zhomelonga seen from outside, redone to the bible | `city_zhomelonga` (off) | 10 | A |
+
+Walls (bible "Architecture and look"):
+
+| City | State | Wall | Pri |
+|---|---|---|---|
+| Isdi | Barjiy | grey granite, done | — |
+| Zhomelonga | Hegemony | grey limestone, cut square, inscription bands | A |
+| Iitanii | plain (human) | ring walls: dark red brick below, pale limestone above | A |
+| Sozhozengo | Hegemony vassal | lime stucco arcades over canals; wall unsure (check bible) | B |
+| Edhavab | Free Cities | sloped black basalt, carved lizard faces, flaking plaster | B |
+| Insoma | Siege Belt froglok | bundled reed on stilts, copper | B |
+| Muulautlu | sarnak | the Long Shield: sandstone and lime, glyph-carved | B |
+| Ixiumu | Ixiu froglok | black basalt, each stone's castle sign, copper domes | B |
+| Moelra | Emagrip | the Clean Wall: white bastioned star | B |
+| Numbagagu | Hegemony | none ("no great wall"): stamp without `@` | — |
+| Sharjavar | High Road | timber stockade, two toll gates (inside dungeon 1) | C |
+
+8 to buy (Sharjavar 9): 200-225. Menu towns with walls take their state's.
+
 Walked-city kits (≈30 each, 10 cities) belong to 3.4, not this budget.
 
 ## Dungeon doors (≈10 each)
