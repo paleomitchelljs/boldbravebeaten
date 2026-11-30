@@ -74,6 +74,7 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [ ] 4.2 **Ruling** per plan. 2026-11-30: cross-plan items ruled (`DUNGEONS.md`); Jabiku, spectres, Moon Night ruled.
 
 ## Phase 5. Build dungeons
-- [ ] 5.0 Calendar: days, nights, named nights and dates for events (Moon Night, Ihizingo's eleven nights, salvage
-  sale); `data/` calendar, shown on rest. Before the first plan that needs it.
+- [x] 5.0 Calendar: days, nights, named nights and dates for events (Moon Night, Ihizingo's eleven nights, salvage
+  sale); `data/` calendar, shown on rest. Before the first plan that needs it. 2026-11-30: `CALENDAR.md`; months
+  draft (12 × 30, PROVISIONAL); conds `calendar`, `night`, `moon`, `part`, `cycle`.
 - [ ] 5.1 In order, one branch each: maps, data, encounters, art, checks, sims. Tick plan and `DUNGEONS.md` row.

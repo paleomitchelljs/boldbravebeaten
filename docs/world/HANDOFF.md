@@ -36,6 +36,12 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   held (the user, 2026-11-30: balance broad strokes only). Cyan fringe on the road/grass edge in bz_2_7.
   Jetty sprite tiny.
 
+- [ ] Calendar (5.0): month names and 12 × 30 are drafts (bible has none); festivals (Night of Masks, Night of Ebb)
+  not events; `assay_sale` weekly placeholder (Ingouma plan: purchases set it); stormy nights need weather or a flag.
+- [ ] Art (PixelLab step 1): kits Iitanii, Emagrip, Free Cities (50), jetty `fr_barge` (10), balance 6892. Iitanii
+  house all red (no limestone above); Emagrip house grey, not white. City walls not bought: `create_topdown_tileset`
+  (citywall's tool) was not in the agent's brief.
+
 ## Play notes (2026-11-11)
 - [ ] Random encounters too frequent; foes should stand on the map unless resting. Monsters don't move or patrol.
 - [ ] Defeat: old "wake in Stone Bridge" menu; party should reappear together (swap option); save at any village, set
