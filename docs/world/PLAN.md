@@ -23,7 +23,7 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 - [x] 1.11 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. 2026-11-29 (v9, `tools/worldpage.js`).
 
 ## Phase 2. Overworld art (`ART.md`)
-- [ ] 2.1 Finish the list: item, existing set, estimate.
+- [x] 2.1 Finish the list: item, existing set, estimate. 2026-11-29 (745; A 260).
 - [ ] 2.2 **Ruling** budget. Record in `docs/guide/PIXELLAB.md`.
 - [ ] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look.
 - [ ] 2.4 Settlements: city wall set, building kits by culture, village props.

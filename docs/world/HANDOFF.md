@@ -9,7 +9,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Inggomi (Tier II) in Iitanii's own slot: keep or move off the start (§6).
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
   melee); barge as a road kind (3.2).
-- [ ] PixelLab budget for phase 2 (balance 7663, 2026-11-29).
+- [ ] PixelLab budget for phase 2 (balance 7663, 2026-11-29): A 260, A+B 510, all 745 (`ART.md`).
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
 

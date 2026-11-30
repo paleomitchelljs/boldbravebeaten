@@ -6,18 +6,20 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **World** (`docs/world/PLAN.md`), phases 1-5 in order. Melee and magic wait unless the user says.
+Active track: **World** (`docs/world/PLAN.md`). Phase 1 done; 2.1 done. Melee and magic wait unless the user says.
 
-1. World 1.3: settlement tiers. In `OVERWORLD.md` §3, give every name in §2 a tier (walked, menu, village, hamlet)
-   and a stamp (size in squares on the 64 grid, culture). Fill missing coordinates from
-   `notes/bible/brief/data_cities.md`.
-2. Then 1.4-1.11 (1.10 content audit, 1.11 preview). The bible wins: rename, redraw or drop old content freely.
-3. Blocked on a ruling: ask, then continue. Phase 2 spend: ask for a budget.
+1. Blocked on rulings (ask the user; list in `docs/world/HANDOFF.md` "Rulings"):
+   - 2.2 PixelLab budget: A 260, A+B 510, all 745 (`docs/world/ART.md`). Record in `docs/guide/PIXELLAB.md`.
+   - Followers A-D (`OVERWORLD.md` §8), Inggomi near Iitanii (§6), gnomes and fauna (`AUDIT.md`).
+2. With a budget: 2.3-2.6 in priority order (A first: Isdi ring).
+3. Without one, phase 3 can start on stand-in art: 3.1 `w1-layout.yaml` from `OVERWORLD.md` §2-§7 with
+   `grid.size: 64`, `streams.strahler: 3` (§1a); then 3.2. Preview: `node tools/worldpage.js` and republish
+   https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
 
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 1.3 settlement tiers. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 2.2 budget ruling; else 3.1. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 

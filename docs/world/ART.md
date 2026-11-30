@@ -1,36 +1,60 @@
 # Overworld art (phase 2)
 
-Draft 2026-11-29. Generations: pro set 25, kit ≈10, 256-px object 10. No open budget. Existing:
-`assets/wip/w1/README.md`; gaps: `assets/world/w1-gaps.md`; old list: `archive/docs/world/ART-WANTED-OLD.md`.
+2026-11-29, list final (2.1). Generations: pro set 25, kit ≈10, 256-px object 10. No open budget (2.2). Existing:
+`assets/wip/w1/README.md` (sheets in `assets/wip/w1/sheets/`); gaps: `assets/world/w1-gaps.md`; old list:
+`archive/docs/world/ART-WANTED-OLD.md`. Priority: A = Isdi ring (walked first), B = other start rings, C = rest.
 
-## Ground
-| # | Need | For | Existing | Est. |
+## Ground (classes: `OVERWORLD.md` §5)
+| # | Need | For | Existing | Est. | Pri |
+|---|---|---|---|---|---|
+| 1 | Sea set wired (hue shift) | coasts | `sea.png` | 0 | A |
+| 2 | Thorn: thornscrub ground | Barjiy, High Road south | `savanna` + `thornbush` prop | 25 | A |
+| 3 | Snow ground + snow cliff | Southern Range above the Frost Line | `gsummit` | 50 | A |
+| 4 | Frost-killed forest props | Frost Line | `dead_tree` | 10 | A |
+| 5 | Ice over water | lakes in the Frost Line | `streamlake` | 25 | C |
+| 6 | Cenote/sinkhole rim (shared) | Hegemony, Goblin Wastes, Numbagagu | pool `≋` | 25 | B |
+| 7 | Salt ground | salted fields, Naarar mouth | `dune` recoloured | 0 (25 if the recolour fails) | B |
+| 8 | Dune ridges, 2-3 variants | Free Cities, South Coast | `dune`, `jdune` | 25 | C |
+| 9 | Green glass | Ibrati tomb stamp | — | 25 | B |
+| 10 | Coastal marsh | Siege Belt | `marsh`, `swamplake` | 0 | B |
+| 11 | Joins: hill-savanna, path-savanna, crag-hill, crag-floor, marsh-sand, floor-water, sand-savanna | everywhere | — | 175 (25 each) | A: hill-savanna, path-savanna, crag-hill; rest C |
+
+## Settlements (tiers: `OVERWORLD.md` §3)
+| # | Need | Existing | Est. | Pri |
 |---|---|---|---|---|
-| 1 | Sea set wired (hue shift) | coasts | `sea.png` | 0 |
-| 2 | Dunes, varied | Free Cities coast, Ngoumigami | `dune`, `jdune` | 25-50 |
-| 3 | Salt flats | salted fields, Naarar, Muzhunmunyo | sand recoloured | 0-25 |
-| 4 | Thornscrub hills | Barjiy, High Road south | dry grass + `thornbush` | 25 |
-| 5 | Cenotes, sinkholes | Hegemony, Goblin Wastes | pool `≋` | 25 |
-| 6 | Snow, frost-killed forest | Southern Range, Frost Line | `gsummit` | 50 |
-| 7 | Green glass | Ibrati tomb | — | 25 |
-| 8 | Coastal marsh | Siege Belt | `marsh`, `swamplake` | 0 |
-| 9 | Missing joins: hill-savanna, path-savanna, crag-hill, crag-floor, marsh-sand, floor-water, sand-savanna | — | — | 25 each |
+| 12 | City wall set + gate | orc fort wall (stand-in) | 25 | A |
+| 13 | Culture kits for menu towns, villages: human, froglok (pile/reed), sarnak | lizard: `art/towns/zhomelonga/` | 90 (30 each) | A human; B froglok; C sarnak |
+| 14 | Village props per culture (green, well, inn sign, stalls) | some (`roadinn`, `stall`, `signpost`) | 60 (15 each) | A human; B lizard, froglok; C sarnak |
+| 15 | Menu-town gate object per culture | — | 40 (10 each) | A human; B lizard, froglok; C sarnak |
+| 16 | City seen from outside | Zhomelonga, Muawea, Isdi, Iitanii, Migbo (`assets/wip/w1/cities/`) | 60 (6 × 10) | B |
 
-## Settlements
-| # | Need | Est. |
-|---|---|---|
-| 10 | City wall set | 25 |
-| 11 | Building kits: lizard, human, froglok pile/reed, sarnak | ≈30 each |
-| 12 | Village props per culture | 10-20 |
-| 13 | City seen from outside, 11 cities | 10 each |
+Walked-city kits (≈30 each, 10 cities) belong to 3.4, not this budget.
 
 ## Dungeon doors (≈10 each)
-Gnoll burrows, Ingouma's crown in water, Ihizingo's trench rings, Inggomi's burned quarter, Ritromgago's hill,
-library roofs in sand, Shegambea's walls in rain, ice fortress, labyrinth mouth. Exist: orc camp, temple pyramid,
-Exeomo caldera.
+| Door | Pri | Est. |
+|---|---|---|
+| Gnoll burrows (High Road A) | A | 10 |
+| Ice fortress snout | A | 10 |
+| Labyrinth mouth (Tithe Stair) | B | 10 |
+| Ingouma's crown in water | B | 10 |
+| Ritromgago's hill shrine | B | 10 |
+| Ihizingo's trench rings | B | 10 |
+| Inggomi's burned quarter | B | 10 |
+| Salt caves mouth | B | 10 |
+| Library roofs in sand (Ngoumigami) | C | 10 |
+| Shegambea's walls in rain | C | 10 |
+| Omomi ruin | C | 10 |
+| Exist: orc camp, temple pyramid, Exeomo caldera, sarnak fort (Chejeumu) | — | 0 |
 
 ## Figures (the user makes; never generated)
 - Kawe, vampire elf, Black Moon mistress (D8).
 
 ## Total
-≈550-800. Firm up in 2.1.
+| Pri | Est. |
+|---|---|
+| A | 25 + 50 + 10 + 75 + 25 + 30 + 15 + 10 + 20 = 260 |
+| B | 25 + 0 + 25 + 0 + 30 + 30 + 20 + 60 + 60 = 250 |
+| C | 25 + 25 + 100 + 30 + 15 + 10 + 30 = 235 |
+| All | 745 |
+
+Ask: budget A only (260), A+B (510), or all (745). Balance 7663 (2026-11-29).
