@@ -284,6 +284,12 @@ game:
     "∾": {name: Dunes, tile: dunes, fight: rough, color: "#d8b060"}
     "⊚": {name: Limestone rim, tile: cenote, color: "#d8d0b8"}         # cenote sinkholes (3.2 lays it)
     "⁘": {name: Salt crust, tile: salt, color: "#ece8dc"}          # salt flats and salted fields (3.2)
+    "♧": {name: Heather, tile: heath, color: "#7a5a7a"}               # 3.10c
+    "✿": {name: Wildflowers, tile: flowers, color: "#6aa04a"}
+    "⫶": {name: Tall grass, tile: tallgrass, fight: rough, color: "#b0983a"}
+    "⌧": {name: Cracked mud, tile: mud, color: "#8a6a48"}
+    "∿": {name: High dunes, tile: erg, fight: rough, color: "#d8a850"}
+    "⧖": {name: Mangrove, tile: mangrove, fight: rough, color: "#3a4a30"}
     "≊": {name: Sea, walk: false, fight: deepWater, tile: sea, color: "#1f3a5a"}   # the open sea, told from lakes (3.2)
     "∩": {name: Rise, tile: jhill, color: "#a06a3a"}
     "▵": {name: Mossy crags, wall: true, tile: jslope, color: "#5a6a4a"}

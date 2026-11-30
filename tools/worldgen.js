@@ -1089,7 +1089,8 @@ keepPlaces();
 // The layout's `bands:` list, each a lon/lat `box` with a noise `edge` (squares) and `rules`, run in order, after the sites
 // are stamped and before the roads (so a road keeps round a cenote). A rule never touches a stamped square (FIX), a
 // canyon's walls (SEAL) or a caldera's rim, and only the classes it names:
-//   {set: class, from: [classes], reg: [regions], coast: squares from the sea, share: 0-1 (patchiness)}  e.g. dune, thorn, salt
+//   {set: class, from: [classes], reg: [regions], coast: squares from the sea (at most), inland: (at least; 12+ is far),
+//    elev: [lo, hi] km, share: 0-1 (patchiness)}  e.g. dune, thorn, salt, heath
 //   {frost: true}   above `terrain.frost.elev`: ground, woods, canopy, hills and swamp snow, lakes ice (no trees: the scatter's
 //                   snow table is the region's own); `terrain.frost.glacier`, if set, makes the ground above that height
 //                   glacier (a wall, in the whole 2x2 blocks the elevation is read by; the later passes cut ways through)
@@ -1135,6 +1136,8 @@ BANDS.forEach((b, bi) => {
         const gx = i % GW, gy = Math.floor(i / GW);
         if (!bandFree(i) || !from.has(CLS[i]) || (regs && !regs.has(REG[i]))) continue;
         if (r.coast != null && COAST[i] > r.coast) continue;
+        if (r.inland != null && COAST[i] < r.inland) continue;
+        if (r.elev && (ELEV[i] < r.elev[0] || ELEV[i] > r.elev[1])) continue;
         if (r.share != null && fbm(gx / 6, gy / 6, 320 + bi * 7 + ri, 2) >= 0.5 + (r.share - 0.5) * 0.5) continue;
         CLS[i] = r.set; CH[i] = chOf(i, r.set); bump(r.set);
       }

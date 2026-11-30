@@ -79,7 +79,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   - [x] b. Sort tile pass 2 by use (`assets/wip/pass2/README.md` "Use": overworld, town, dungeon). Dungeon sets wait
     for phase 5. 2026-11-30: done (README "Use").
   - [ ] c. Overworld: wire each overworld set as a `w1` terrain (letter in `data/rules.yaml`), laid by worldgen from
-    the GIS cells (biome, relief, wetness, temperature) or bands; regenerate, joins 0, look per region.
+    the GIS cells (biome, relief, wetness, temperature) or bands; regenerate, joins 0, look per region. 2026-11-30 (part): band `w1_ground` (rules gain `inland`, `elev`); heath ♧
+    (H), flowers ✿ (G), tallgrass ⫶ (dry), mud ⌧, erg ∿ (D inland), mangrove ⧖ (J coast); seen. Next: Exeomo ash band
+    (scorched inverted, lavacrust, obsidian2), tundra, shore rocks, deep swamp; farmland in d.
   - [ ] d. Towns: paving per culture in citygen streets; quays, decks.
   - [ ] e. Open items in `HANDOFF.md` "Open world", "Art and maps" (square stamps, GIS check, cenote join, coast,
     cyan fringe, liquid rims, sea hue).

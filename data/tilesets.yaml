@@ -2243,6 +2243,14 @@ w1:
     # and salt crust over sand (a recolour of dunes' upper).
     sea: {color: "#1f3a5a", wang: sea.png, cut: sea-cut.png, over: water, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL]}
     salt: {color: "#ece8dc", wang: salt.png, cut: salt-cut.png, over: sand}
+    # 3.10c (2026-11-30; tile pass 2, tools/w1sheet.py): heather moor (highland), wildflower meadow, tall dry grass,
+    # cracked mud and high dunes (desert inland), mangrove (jungle coast).
+    heath: {color: "#7a5a7a", wang: heath.png, cut: heath-cut.png, over: grass}
+    flowers: {color: "#6aa04a", wang: flowers.png, cut: flowers-cut.png, over: grass}
+    tallgrass: {color: "#b0983a", wang: tallgrass.png, cut: tallgrass-cut.png, over: savanna}
+    mud: {color: "#8a6a48", wang: mud.png, cut: mud-cut.png, over: sand}
+    erg: {color: "#d8a850", wang: erg.png, cut: erg-cut.png, over: sand}
+    mangrove: {color: "#3a4a30", wang: mangrove.png, cut: mangrove-cut.png, over: swampwater}
     # Cenote rim (2.3 retry, 2026-11-29): white limestone over lake water, a sheer wall (tall). Its top needs a join to the jungle floor.
     cenote: {like: forest, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
     path: {color: "#9a6a44", wang: plain/west-road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-road-cut.png}

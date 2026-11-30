@@ -51,7 +51,7 @@ regions:
     look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28}
     mossBand: 1
     dryBand: 2          # squares of dry grass where the grassland meets the desert
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -87,7 +87,7 @@ regions:
     look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24}
     mossBand: 2
     murky: true         # its rivers run as swamp water, ringed with marsh
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 8, gap: 10, clear: 5}
     wander:
@@ -110,7 +110,7 @@ regions:
   H:
     look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28}
     mossBand: 1
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -132,7 +132,7 @@ regions:
       edge: {J: {mossoak: 0.03, ferns: 0.04}, G: {oak: 0.01, grass_tuft: 0.03}}
   D:
     look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28}
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -288,6 +288,17 @@ bands:
     rules:
       - {set: salt, from: [ground, dry, woods], share: 0.75}
 
+  # 3.10c: ground variety over the whole of W1 (largest box, so every other band's wander list wins).
+  - id: w1_ground
+    box: [-117.5, -52.5, -32.5, 22.5]
+    edge: 0
+    rules:
+      - {set: heath, from: [ground], reg: [H], share: 0.55}
+      - {set: flowers, from: [ground], reg: [G], share: 0.18}
+      - {set: tallgrass, from: [dry], share: 0.4}
+      - {set: mud, from: [ground, dry, sand], reg: [D], inland: 8, share: 0.2}
+      - {set: erg, from: [ground, sand], reg: [D], inland: 12, share: 0.45}
+      - {set: mangrove, from: [swamp], reg: [J], coast: 4, share: 0.8}
 # Props the scatter lays (each a legend entry in the places it stands in).
 props:
   oak: {sprite: oak, label: "An oak"}
