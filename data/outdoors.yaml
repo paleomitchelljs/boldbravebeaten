@@ -345,7 +345,7 @@ bz_1_7:
     "c": {kind: npc, npc: zhomelonga_05_muehe, label: "Muehe, priest of the fire-tongue", "on": "∴"}
     "e": {kind: npc, npc: zhomelonga_06_lasa, label: "Lasa, priest of the fire-tongue", "on": "∴"}
     "f": {kind: prop, sprite: zh_shrine, label: "Temple of the Fire-Tongue", "on": "∴"}
-    "g": {kind: enter, location: fire_tongue_temple, label: "Temple of the Fire-Tongue", "on": "∴", town: zhomelonga_city, sprite: hu_shrine}
+    "g": {kind: enter, location: fire_tongue_temple, label: "Temple of the Fire-Tongue", "on": "∴", town: zhomelonga, sprite: hu_shrine}
     "h": {kind: npc, npc: zhomelonga_12_mazhawele, label: "Mazhawele, palace guard", "on": ","}
     "i": {kind: prop, sprite: fire_brazier, label: "A brazier of the Fire-Tongue", "on": "∴"}
     "j": {kind: npc, npc: zhomelonga_13_buba, label: "Buba, smelter", "on": ","}
@@ -356,7 +356,7 @@ bz_1_7:
     "o": {kind: prop, sprite: none, label: "The Master Forge", "on": ","}
     "p": {kind: prop, sprite: none, label: "The elves' meeting house", "on": ","}
     "q": {kind: prop, sprite: zh_workshop, label: "The Master Forge", "on": ","}
-    "r": {kind: enter, location: master_forge, label: "The Master Forge", "on": ",", town: zhomelonga_city, sprite: hu_stall_red}
+    "r": {kind: enter, location: master_forge, label: "The Master Forge", "on": ",", town: zhomelonga, sprite: hu_stall_red}
     "s": {kind: prop, sprite: liz_totem, label: "A totem of the Hegemony", "on": "∷"}
     "t": {kind: prop, sprite: fire_brazier, label: "A brazier of the Fire-Tongue", "on": "∷"}
     "u": {kind: prop, sprite: stakes, label: "The stake where heresy is answered", "on": "∷"}
@@ -372,19 +372,19 @@ bz_1_7:
     "Ε": {kind: prop, sprite: none, label: "The Gate of Laws", "on": "∷"}
     "Ζ": {kind: prop, sprite: none, label: "The scribes' archive", "on": "∷"}
     "Η": {kind: prop, sprite: none, label: "The Hegemon's Yard", "on": "∷"}
-    "Ι": {kind: enter, location: grand_market, label: "The Grand Market", "on": "∷", town: zhomelonga_city, sprite: hu_stall_red}
+    "Ι": {kind: enter, location: grand_market, label: "The Grand Market", "on": "∷", town: zhomelonga, sprite: hu_stall_red}
     "Κ": {kind: prop, sprite: zh_office, label: "The tribute office", "on": "∷"}
     "Λ": {kind: prop, sprite: zh_inn, label: "The Sovereign's Rest", "on": "∷"}
-    "Μ": {kind: enter, location: sovereigns_rest, label: "The Sovereign's Rest", "on": "∷", town: zhomelonga_city, sprite: hu_inn_sign}
+    "Μ": {kind: enter, location: sovereigns_rest, label: "The Sovereign's Rest", "on": "∷", town: zhomelonga, sprite: hu_inn_sign}
     "Ν": {kind: prop, sprite: zh_hall, label: "The Gate of Laws", "on": "∷"}
-    "Ξ": {kind: enter, location: gate_of_laws, label: "The Gate of Laws", "on": "∷", town: zhomelonga_city, sprite: hu_milestone}
+    "Ξ": {kind: enter, location: gate_of_laws, label: "The Gate of Laws", "on": "∷", town: zhomelonga, sprite: hu_milestone}
     "Ο": {kind: prop, sprite: zh_office, label: "The scribes' archive", "on": "∷"}
     "Π": {kind: prop, sprite: zh_hall, label: "The Hegemon's Yard", "on": "∷"}
-    "Ρ": {kind: enter, location: hegemons_yard, label: "The Hegemon's Yard", "on": "∷", town: zhomelonga_city, sprite: hu_hay_bale}
+    "Ρ": {kind: enter, location: hegemons_yard, label: "The Hegemon's Yard", "on": "∷", town: zhomelonga, sprite: hu_hay_bale}
     "Σ": {kind: prop, sprite: stall, label: "A market stall", "on": "∷"}
-    "Τ": {kind: npc, npc: zhomelonga_04_monlu, label: "Monlu, stall-keeper", services: {place: zhomelonga_city, location: grand_market}, "on": "∷"}
-    "Υ": {kind: npc, npc: zhomelonga_03_suyo, label: "Suyo, stall-keeper", services: {place: zhomelonga_city, location: grand_market}, "on": "∷"}
-    "Φ": {kind: npc, npc: zhomelonga_02_mugo, label: "Mugo, stall-keeper", services: {place: zhomelonga_city, location: grand_market}, "on": "∷"}
+    "Τ": {kind: npc, npc: zhomelonga_04_monlu, label: "Monlu, stall-keeper", services: {place: zhomelonga, location: grand_market}, "on": "∷"}
+    "Υ": {kind: npc, npc: zhomelonga_03_suyo, label: "Suyo, stall-keeper", services: {place: zhomelonga, location: grand_market}, "on": "∷"}
+    "Φ": {kind: npc, npc: zhomelonga_02_mugo, label: "Mugo, stall-keeper", services: {place: zhomelonga, location: grand_market}, "on": "∷"}
     "Χ": {kind: prop, sprite: none, label: "A house", "on": "∷"}
     "Ψ": {kind: npc, npc: zhomelonga_19_mazjungo, label: "Mazjungo, townsfolk", "on": "∷"}
     "Ω": {kind: prop, sprite: palm, "on": "∷"}
@@ -494,16 +494,16 @@ bz_2_4:
     "ղ": {kind: prop, sprite: longhut, label: "A house", "on": "∷"}
     "չ": {kind: prop, sprite: lz_brazier, label: "A brazier", "on": "∷"}
     "պ": {kind: prop, sprite: lz_jars, label: Jars, "on": ","}
-    "佭": {kind: enter, location: wardens_dock, town: muawi_city, label: "The Warden's Dock", sprite: lz_stele, "on": "∷"}
+    "佭": {kind: enter, location: wardens_dock, town: muawea, label: "The Warden's Dock", sprite: lz_stele, "on": "∷"}
     "ջ": {kind: prop, sprite: lz_salt_cart, label: "A salt cart", "on": "∷"}
     "մ": {kind: prop, sprite: tavern, label: "A tavern", "on": "∷"}
     "յ": {kind: prop, sprite: keep, label: "A hall", "on": "∷"}
-    "佬": {kind: enter, location: scale_forge, town: muawi_city, label: "The Scale Forge", sprite: lz_stall_fruit, "on": "∷"}
-    "佨": {kind: enter, location: scaled_hall, town: muawi_city, label: "The Scaled Hall", sprite: lz_inn_sign, "on": "∷"}
-    "佪": {kind: enter, location: deep_temple, town: muawi_city, label: "Temple of the Deep", sprite: lz_basin, "on": "∷"}
+    "佬": {kind: enter, location: scale_forge, town: muawea, label: "The Scale Forge", sprite: lz_stall_fruit, "on": "∷"}
+    "佨": {kind: enter, location: scaled_hall, town: muawea, label: "The Scaled Hall", sprite: lz_inn_sign, "on": "∷"}
+    "佪": {kind: enter, location: deep_temple, town: muawea, label: "Temple of the Deep", sprite: lz_basin, "on": "∷"}
     "ն": {kind: prop, sprite: lz_well, label: "A well", "on": "∷"}
-    "佫": {kind: enter, location: reed_yard, town: muawi_city, label: "The Reed Yard", sprite: lz_brazier, "on": "∷"}
-    "佩": {kind: enter, location: lakemarket, town: muawi_city, label: "The Lakemarket", sprite: lz_stall_fruit, "on": "∷"}
+    "佫": {kind: enter, location: reed_yard, town: muawea, label: "The Reed Yard", sprite: lz_brazier, "on": "∷"}
+    "佩": {kind: enter, location: lakemarket, town: muawea, label: "The Lakemarket", sprite: lz_stall_fruit, "on": "∷"}
     "ŧ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
     "ɨ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": ","}
     "ƥ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "░"}
@@ -3268,20 +3268,20 @@ bz_5_2:
     "հ": {kind: prop, sprite: hu_trough, label: "A trough", "on": ","}
     "բ": {kind: prop, sprite: cabin, label: "A timber house", "on": ","}
     "գ": {kind: prop, sprite: longhut, label: "A long house", "on": ","}
-    "丵": {kind: enter, location: frontier_post, town: burbuma_city, label: "The Frontier Post", sprite: hu_milestone, "on": ","}
+    "丵": {kind: enter, location: frontier_post, town: iitanii, label: "The Frontier Post", sprite: hu_milestone, "on": ","}
     "ի": {kind: prop, sprite: hu_barrels, label: Barrels, "on": ","}
     "ծ": {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", "on": ","}
     "կ": {kind: prop, sprite: hu_bench, solid: false, label: "A bench", "on": ","}
     "խ": {kind: prop, sprite: hu_hand_cart, label: "A hand cart", "on": ","}
     "դ": {kind: prop, sprite: hu_inn, label: "An inn", "on": ","}
     "ե": {kind: prop, sprite: hu_market_hall, label: "The market hall", "on": ","}
-    "临": {kind: enter, location: smiths_row, town: burbuma_city, label: "Smith's Row", sprite: hu_stall_red, "on": ","}
-    "丰": {kind: enter, location: broken_yoke, town: burbuma_city, label: "The Broken Yoke", sprite: hu_inn_sign, "on": ","}
-    "串": {kind: enter, location: wayfarers_chapel, town: burbuma_city, label: "The Wayfarers' Chapel", sprite: hu_shrine, "on": ","}
+    "临": {kind: enter, location: smiths_row, town: iitanii, label: "Smith's Row", sprite: hu_stall_red, "on": ","}
+    "丰": {kind: enter, location: broken_yoke, town: iitanii, label: "The Broken Yoke", sprite: hu_inn_sign, "on": ","}
+    "串": {kind: enter, location: wayfarers_chapel, town: iitanii, label: "The Wayfarers' Chapel", sprite: hu_shrine, "on": ","}
     "է": {kind: prop, sprite: hu_well, label: "A well", "on": ","}
-    "丳": {kind: enter, location: militia_yard, town: burbuma_city, label: "The Militia Yard", sprite: hu_hay_bale, "on": ","}
+    "丳": {kind: enter, location: militia_yard, town: iitanii, label: "The Militia Yard", sprite: hu_hay_bale, "on": ","}
     "զ": {kind: prop, sprite: hu_toll_house, label: "A toll house", "on": ","}
-    "丱": {kind: enter, location: border_market, town: burbuma_city, label: "The Border Market", sprite: hu_stall_red, "on": ","}
+    "丱": {kind: enter, location: border_market, town: iitanii, label: "The Border Market", sprite: hu_stall_red, "on": ","}
     "ձ": {kind: prop, sprite: hu_gate, solid: false, label: "The gate", "on": ","}
     "տ": {kind: prop, sprite: longhut, label: "A house", "on": "∷"}
     "ր": {kind: prop, sprite: cabin, label: "A house", "on": "∷"}
@@ -6898,7 +6898,7 @@ bz_8_1:
   kind: dungeon
   open: true
   world: [8, 1]
-  blurb: "The Old Plain north of Emagshir."
+  blurb: "The Old Plain north of Migbo."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -6991,8 +6991,8 @@ bz_8_1:
     "E": {kind: stairs, to: bz_8_2, at: W, edge: true, sprite: none, label: "East, to Varmoanda", "on": "∵"}
     "Ē": {kind: stairs, to: bz_8_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Varmoanda", "on": ","}
     "Ė": {kind: stairs, to: bz_8_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Varmoanda", "on": "░"}
-    "S": {kind: stairs, to: bz_9_1, at: "N", edge: true, sprite: none, label: "South, to Emagshir", "on": "{"}
-    "Š": {kind: stairs, to: bz_9_1, at: "Ň", edge: true, sprite: none, label: "South, to Emagshir", "on": ","}
+    "S": {kind: stairs, to: bz_9_1, at: "N", edge: true, sprite: none, label: "South, to Migbo", "on": "{"}
+    "Š": {kind: stairs, to: bz_9_1, at: "Ň", edge: true, sprite: none, label: "South, to Migbo", "on": ","}
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
@@ -7002,7 +7002,7 @@ bz_8_2:
   kind: dungeon
   open: true
   world: [8, 2]
-  blurb: "The Green Plain northeast of Emagshir."
+  blurb: "The Green Plain northeast of Migbo."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7109,7 +7109,7 @@ bz_8_3:
   kind: dungeon
   open: true
   world: [8, 3]
-  blurb: "The High Plain east of Emagshir."
+  blurb: "The High Plain east of Migbo."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7817,7 +7817,7 @@ bz_8_8:
   legend:
     "ի": {kind: prop, sprite: hu_barrels, label: Barrels, "on": ","}
     "գ": {kind: prop, sprite: longhut, label: "A long house", "on": "∷"}
-    "丅": {kind: enter, location: barracks, town: barjiy_city, label: "The Barracks", sprite: hu_milestone, "on": ","}
+    "丅": {kind: enter, location: barracks, town: isdi, label: "The Barracks", sprite: hu_milestone, "on": ","}
     "կ": {kind: prop, sprite: hu_bench, solid: false, label: "A bench", "on": ","}
     "հ": {kind: prop, sprite: hu_trough, label: "A trough", "on": ","}
     "ծ": {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", "on": ","}
@@ -7826,30 +7826,30 @@ bz_8_8:
     "խ": {kind: prop, sprite: hu_hand_cart, label: "A hand cart", "on": ","}
     "բ": {kind: prop, sprite: cabin, label: "A timber house", "on": ","}
     "ա": {kind: prop, sprite: cottage, label: "A house", "on": "∷"}
-    "丄": {kind: enter, location: ironworks, town: barjiy_city, label: "The Ironworks", sprite: hu_stall_red, "on": "∷"}
-    "一": {kind: enter, location: iron_crown, town: barjiy_city, label: "The Iron Crown", sprite: hu_inn_sign, "on": ","}
-    "丂": {kind: enter, location: cathedral, town: barjiy_city, label: "Cathedral of Light", sprite: hu_shrine, "on": ","}
+    "丄": {kind: enter, location: ironworks, town: isdi, label: "The Ironworks", sprite: hu_stall_red, "on": "∷"}
+    "一": {kind: enter, location: iron_crown, town: isdi, label: "The Iron Crown", sprite: hu_inn_sign, "on": ","}
+    "丂": {kind: enter, location: cathedral, town: isdi, label: "Cathedral of Light", sprite: hu_shrine, "on": ","}
     "է": {kind: prop, sprite: hu_well, label: "A well", "on": ","}
     "լ": {kind: prop, sprite: hu_crates, label: Crates, "on": ","}
-    "七": {kind: enter, location: princes_yard, town: barjiy_city, label: "The Prince's Yard", sprite: hu_hay_bale, "on": ","}
+    "七": {kind: enter, location: princes_yard, town: isdi, label: "The Prince's Yard", sprite: hu_hay_bale, "on": ","}
     "զ": {kind: prop, sprite: hu_toll_house, label: "A toll house", "on": ","}
-    "丁": {kind: enter, location: bazaar, town: barjiy_city, label: "The Bazaar", sprite: hu_stall_red, "on": ","}
+    "丁": {kind: enter, location: bazaar, town: isdi, label: "The Bazaar", sprite: hu_stall_red, "on": ","}
     "ձ": {kind: prop, sprite: hu_gate, solid: false, label: "The gate", "on": ","}
     "X": {kind: prop, sprite: none, "on": ","}
     "I": {kind: prop, sprite: hu_inn, label: "The Tilted Cask (the inn)", "on": ","}
     "K": {kind: prop, sprite: smithy, label: "The smithy", "on": ","}
     "H": {kind: prop, sprite: hu_market_hall, label: "The shop", "on": ","}
     "L": {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", "on": ","}
-    "א": {kind: enter, location: tilted_cask, town: stonebridge, sprite: hu_inn_sign, label: "The Tilted Cask"}
-    "ב": {kind: enter, location: forge, town: stonebridge, sprite: hu_stall_red, label: "Brannock's Forge"}
-    "ג": {kind: enter, location: market, town: stonebridge, sprite: hu_stall_red, label: "The Market Row"}
+    "א": {kind: enter, location: tilted_cask, town: karvar, sprite: hu_inn_sign, label: "The Tilted Cask"}
+    "ב": {kind: enter, location: forge, town: karvar, sprite: hu_stall_red, label: "Brannock's Forge"}
+    "ג": {kind: enter, location: market, town: karvar, sprite: hu_stall_red, label: "The Market Row"}
     "V": {kind: prop, sprite: hu_well, label: "The well", "on": ","}
-    "ה": {kind: enter, location: lantern_house, town: stonebridge, sprite: hu_shrine, label: "The Lantern House", "on": ","}
-    "P": {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: stonebridge, location: lantern_house}, "on": ","}
-    "M": {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: stonebridge, location: market}, "on": ","}
+    "ה": {kind: enter, location: lantern_house, town: karvar, sprite: hu_shrine, label: "The Lantern House", "on": ","}
+    "P": {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: karvar, location: lantern_house}, "on": ","}
+    "M": {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: karvar, location: market}, "on": ","}
     "A": {kind: prop, sprite: signpost, solid: false, label: "A signpost: Isdi, Dummar, the High Road"}
-    "ו": {kind: enter, location: gatehouse, town: stonebridge, sprite: hu_milestone, label: "The Gatehouse"}
-    "ד": {kind: enter, location: yard, town: stonebridge, sprite: hu_hay_bale, label: "The Training Yard", "on": ","}
+    "ו": {kind: enter, location: gatehouse, town: karvar, sprite: hu_milestone, label: "The Gatehouse"}
+    "ד": {kind: enter, location: yard, town: karvar, sprite: hu_hay_bale, label: "The Training Yard", "on": ","}
     "D": {kind: prop, sprite: cottage, label: "A cottage", "on": ","}
     "F": {kind: monster, encounter: wolves, label: "Chokidai at a kill", "on": ","}
     "ŧ": {kind: prop, sprite: mossoak, label: "A mossy oak", "on": ","}
@@ -8035,7 +8035,7 @@ bz_8_9:
   encounters: {}
 
 bz_9_1:
-  name: "Emagshir"
+  name: "Migbo"
   kind: dungeon
   open: true
   world: [9, 1]
@@ -8110,20 +8110,20 @@ bz_9_1:
   legend:
     "ծ": {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", "on": ","}
     "բ": {kind: prop, sprite: cabin, label: "A timber house", "on": ","}
-    "俽": {kind: enter, location: harbor_watch, town: emagshir_city, label: "The Harbor Watch", sprite: hu_milestone, "on": ","}
+    "俽": {kind: enter, location: harbor_watch, town: migbo, label: "The Harbor Watch", sprite: hu_milestone, "on": ","}
     "հ": {kind: prop, sprite: hu_trough, label: "A trough", "on": ","}
     "դ": {kind: prop, sprite: hu_inn, label: "An inn", "on": ","}
     "ե": {kind: prop, sprite: hu_market_hall, label: "The market hall", "on": ","}
-    "俼": {kind: enter, location: dockside_forge, town: emagshir_city, label: "The Dockside Forge", sprite: hu_stall_red, "on": ","}
-    "俸": {kind: enter, location: salt_wind, town: emagshir_city, label: "The Salt Wind", sprite: hu_inn_sign, "on": ","}
+    "俼": {kind: enter, location: dockside_forge, town: migbo, label: "The Dockside Forge", sprite: hu_stall_red, "on": ","}
+    "俸": {kind: enter, location: salt_wind, town: migbo, label: "The Salt Wind", sprite: hu_inn_sign, "on": ","}
     "գ": {kind: prop, sprite: longhut, label: "A long house", "on": ","}
     "է": {kind: prop, sprite: hu_well, label: "A well", "on": ","}
     "ի": {kind: prop, sprite: hu_barrels, label: Barrels, "on": ","}
     "կ": {kind: prop, sprite: hu_bench, solid: false, label: "A bench", "on": ","}
     "ա": {kind: prop, sprite: cottage, label: "A house", "on": ","}
-    "俻": {kind: enter, location: marine_yard, town: emagshir_city, label: "The Marine Yard", sprite: hu_hay_bale, "on": ","}
+    "俻": {kind: enter, location: marine_yard, town: migbo, label: "The Marine Yard", sprite: hu_hay_bale, "on": ","}
     "զ": {kind: prop, sprite: hu_toll_house, label: "A toll house", "on": ","}
-    "俹": {kind: enter, location: harbor_market, town: emagshir_city, label: "The Harbor Market", sprite: hu_stall_red, "on": ","}
+    "俹": {kind: enter, location: harbor_market, town: migbo, label: "The Harbor Market", sprite: hu_stall_red, "on": ","}
     "խ": {kind: prop, sprite: hu_hand_cart, label: "A hand cart", "on": ","}
     "ŧ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
     "ɨ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
@@ -8213,7 +8213,7 @@ bz_9_2:
     "ի": {kind: prop, sprite: hu_barrels, label: Barrels, "on": ","}
     "ա": {kind: prop, sprite: cottage, label: "A house", "on": ","}
     "հ": {kind: prop, sprite: hu_trough, label: "A trough", "on": ","}
-    "俺": {kind: enter, location: tide_temple, town: emagshir_city, label: "Temple of the Tide", sprite: hu_shrine, "on": ","}
+    "俺": {kind: enter, location: tide_temple, town: migbo, label: "Temple of the Tide", sprite: hu_shrine, "on": ","}
     "կ": {kind: prop, sprite: hu_bench, solid: false, label: "A bench", "on": ","}
     "գ": {kind: prop, sprite: longhut, label: "A long house", "on": ","}
     "դ": {kind: prop, sprite: hu_inn, label: "An inn", "on": ","}
@@ -8238,8 +8238,8 @@ bz_9_2:
     "Ň": {kind: stairs, to: bz_8_2, at: "Š", edge: true, sprite: none, label: "North, to Varmoanda"}
     "Ṅ": {kind: stairs, to: bz_8_2, at: S, edge: true, sprite: none, label: "North, to Varmoanda", "on": "{"}
     "E": {kind: stairs, to: bz_9_3, at: W, edge: true, sprite: none, label: "East, to Mojovenda", "on": ","}
-    "W": {kind: stairs, to: bz_9_1, at: E, edge: true, sprite: none, label: "West, to Emagshir", "on": ","}
-    "Ŵ": {kind: stairs, to: bz_9_1, at: "Ē", edge: true, sprite: none, label: "West, to Emagshir"}
+    "W": {kind: stairs, to: bz_9_1, at: E, edge: true, sprite: none, label: "West, to Migbo", "on": ","}
+    "Ŵ": {kind: stairs, to: bz_9_1, at: "Ē", edge: true, sprite: none, label: "West, to Migbo"}
   encounters: {}
 
 bz_9_3:
@@ -8744,11 +8744,11 @@ bz_9_6:
     "Ŵ": {kind: stairs, to: bz_9_5, at: "Ē", edge: true, sprite: none, label: "West, to Iyinumi"}
   encounters: {}
 
-barjiy_city: {at: {place: bz_8_8, x: 45, "y": 27}}
+isdi: {at: {place: bz_8_8, x: 45, "y": 27}}
 
-zhomelonga_city: {at: {place: bz_2_7, x: 19, "y": 4}}
+zhomelonga: {at: {place: bz_2_7, x: 19, "y": 4}}
 
-burbuma_city: {at: {place: bz_5_2, x: 57, "y": 27}}
+iitanii: {at: {place: bz_5_2, x: 57, "y": 27}}
 
 sozhozengo: {at: {place: bz_1_6, x: 33, "y": 35}}
 
@@ -8764,7 +8764,7 @@ ixiumu: {at: {place: bz_6_10, x: 13, "y": 53}}
 
 moelra: {at: {place: bz_9_5, x: 57, "y": 27}}
 
-stonebridge: {at: {place: bz_8_8, x: 51, "y": 47}}
+karvar: {at: {place: bz_8_8, x: 51, "y": 47}}
 
 umu: {at: {place: bz_8_9, x: 26, "y": 9}}
 
@@ -8774,7 +8774,7 @@ nambawia: {at: {place: bz_2_5, x: 1, "y": 16}}
 
 yumbazhane: {at: {place: bz_2_6, x: 26, "y": 35}}
 
-muawi_city: {at: {place: bz_2_4, x: 46, "y": 28}}
+muawea: {at: {place: bz_2_4, x: 46, "y": 28}}
 
 chirtavi: {at: {place: bz_5_3, x: 14, "y": 54}}
 
@@ -8786,7 +8786,7 @@ kherba: {at: {place: bz_4_2, x: 58, "y": 16}}
 
 shezheua: {at: {place: bz_2_7, x: 7, "y": 22}}
 
-emagshir_city: {at: {place: bz_9_1, x: 58, "y": 16}}
+migbo: {at: {place: bz_9_1, x: 58, "y": 16}}
 
 oumorigo: {at: {place: bz_5_1, x: 7, "y": 35}}
 

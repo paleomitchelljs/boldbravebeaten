@@ -2602,7 +2602,7 @@ zhomelonga:
     tier3: {like: tier1, wang: ../../worldtiles/temple/pyramid-tier3.png, over: tier1}
     tier4: {like: tier1, wang: ../../worldtiles/temple/pyramid-tier4.png, over: tier1}
   props:
-    # >>> tools/buildings.py zhomelonga_city
+    # >>> tools/buildings.py zhomelonga
     zh_elf_hall: [zh_elf_hall.png, 0, 0, 320, 280, 0, -205]
     zh_elf_m: [zh_elf_m.png, 0, 0, 256, 280, 0, -205]
     zh_elf_m_1: [zh_elf_m_1.png, 0, 0, 256, 280, 0, -205]

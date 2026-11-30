@@ -73,7 +73,7 @@
     const lost = Math.floor(world.gold / 2);
     world.gold -= lost;
     W.advance(world, 3 * 1440, { asleep: true });
-    const home = (G.Content.world.start || {}).place || 'stonebridge';
+    const home = (G.Content.world.start || {}).place || 'karvar';
     world.battle = null; world.parley = null;
     G.Explore.leave(world, home);
     for (const c of survivors) {

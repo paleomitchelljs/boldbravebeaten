@@ -2,7 +2,7 @@
 # place is home: the town the party wakes in when left for dead, and where leaving a dungeon leads. go: where a new
 # game begins (a place and its arrival square, as a trial's go; the green before Karvar's inn, in the open world); leave it
 # out to begin in the town.
-place: stonebridge
+place: karvar
 go: {to: bz_8_8, arrive: {x: 51, y: 47}}
 day: 1
 gold: 60

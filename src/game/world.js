@@ -121,7 +121,7 @@
       supplies: Object.assign({ bandages: 0, arrows: 0, bodkins: 0, components: {} }, S.supplies || {}),
       pack: { gear: [], goods: {} },
       flags: {}, quests: {}, standing: {}, rep: { renown: 0, notoriety: 0 },
-      place: S.place || 'stonebridge', location: null, explore: null, maps: {}, npcs: {},
+      place: S.place || 'karvar', location: null, explore: null, maps: {}, npcs: {},
       battle: null, log: [], stats: { kills: 0, fights: 0, rests: 0, deaths: 0 },
       secrets: [], settings: { autoRoll: 'all', aiEnemies: true, gmView: false },
     };

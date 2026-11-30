@@ -77,20 +77,20 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   assert.equal(B.Character.wieldedWeapon(party[0]).type, 'warhammer');
   assert.deepEqual(World.recruits(Game.world, 'bz_8_8').map((r) => r.id).sort(), ['crusader', 'cyrus', 'jabiku', 'lorc']);
   check('explore after new game');
-  Explore.leave(Game.world, 'stonebridge');
+  Explore.leave(Game.world, 'karvar');
   // Begin, with the default four.
   Game.draft = null;
   Game.go('heroes');
   for (const id of ['beren', 'lorc', 'cyrus', 'jabiku']) card(id).click();
   [...fake.doc.querySelectorAll('button')].find((b) => /^Begin$/.test(b.textContent)).click();
   assert.deepEqual(World.party(Game.world).map((c) => c.name), ['Beren', 'Lorc', 'Cyrus', 'Jabiku']);
-  Explore.leave(Game.world, 'stonebridge');
+  Explore.leave(Game.world, 'karvar');
   Game.go('town');   // stops the explore view's drawing
 });
 
 test('ui: every location of a town on the overworld, shop tab, healer and trainer', () => {
-  const places = Content.world.places, town = 'stonebridge';
-  for (const loc of places.stonebridge.locations) {
+  const places = Content.world.places, town = 'karvar';
+  for (const loc of places.karvar.locations) {
     Game.ui = { loc: loc.id, town };
     show('town', 'location ' + loc.id);
     for (const s of loc.services || []) {
@@ -225,7 +225,7 @@ test('ui: the temple court: drawn from its tileset at 4x, a drop prompt, and a f
   Game.ui.mv.draw(1);
   check('temple battle drawn');
   w.battle = null;
-  Explore.leave(w, 'stonebridge');
+  Explore.leave(w, 'karvar');
   Game.go('town');
 });
 
@@ -259,13 +259,13 @@ test('ui: a fight on a dark map shows only what the party has seen, and reveals 
   assert.ok(sc.seen(dark.x + A.ox, dark.y + A.oy), 'seen once a fighter stands beside it');
   assert.ok(sc.actors.some((a) => a.id === foe));
   w.battle = null;
-  Explore.leave(w, 'stonebridge');
+  Explore.leave(w, 'karvar');
   Game.go('town');
 });
 
 test('ui: a battle plays through the real battle screen with the AI on both sides', async () => {
   const w = Game.world;
-  Explore.leave(w, 'stonebridge');
+  Explore.leave(w, 'karvar');
   Game.go('town');
   for (const c of World.party(w)) { c.control = 'auto'; }
   const realTimeout = globalThis.setTimeout;

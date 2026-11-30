@@ -26,7 +26,7 @@ places:
       - "###############..!..>.###"
       - "#########################"
     legend:
-      "<": {kind: stairs, to: stonebridge, at: ~, label: "Up to the mill"}
+      "<": {kind: stairs, to: karvar, at: ~, label: "Up to the mill"}
       ">": {kind: stairs, to: undercroft_2, at: "<", label: "Down to the lower cellars"}
       r: {kind: monster, encounter: rat_nest, label: "Rat nest"}
       g: {kind: monster, encounter: guards_one, asleep: true, label: "Sleeping guards"}
@@ -119,7 +119,7 @@ places:
       - "###########..<..###########"
       - "###########################"
     legend:
-      "<": {kind: stairs, to: stonebridge, at: ~, label: "Out to the road"}
+      "<": {kind: stairs, to: karvar, at: ~, label: "Out to the road"}
       k: {kind: monster, encounter: squad, label: "Skeleton squad"}
       z: {kind: monster, encounter: horde, label: "Shambling dead"}
       K: {kind: monster, encounter: knight, label: "The knight under the hill"}
@@ -166,7 +166,7 @@ places:
       - "########...<...########"
       - "#######################"
     legend:
-      "<": {kind: stairs, to: stonebridge, at: ~, label: "Out to the road"}
+      "<": {kind: stairs, to: karvar, at: ~, label: "Out to the road"}
       w: {kind: monster, encounter: wolves, label: "Wolf pack"}
       O: {kind: monster, encounter: troll, label: "Cave troll"}
       H: {kind: chest, label: "Troll hoard", loot: troll_hoard, tn: 6}

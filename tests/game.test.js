@@ -277,10 +277,10 @@ test('explore: stairs are an event; leaving for town clears the map position', (
   Explore.enter(w, 'undercroft_1', '<');
   w.explore.x = 2; w.explore.y = 1; w.explore.dir = 3;
   const evs = Explore.move(w, 0).events;
-  assert.ok(evs.some((e) => e.type === 'stairs' && e.def.to === 'stonebridge'));
-  Explore.leave(w, 'stonebridge');
+  assert.ok(evs.some((e) => e.type === 'stairs' && e.def.to === 'karvar'));
+  Explore.leave(w, 'karvar');
   assert.ok(w.explore);   // Karvar is laid in the overworld: you stand on its square
-  assert.equal(w.place, place("stonebridge").at.place);
+  assert.equal(w.place, place("karvar").at.place);
 });
 
 // ---- Battle ------------------------------------------------------------------------------------------------
@@ -348,7 +348,7 @@ test('battle: a bandit has a price on his gear, and plate armor is a prize', asy
 // ---- Economy, equipment ---------------------------------------------------------------------------------------
 test('economy: standing and bargaining change prices; selling pays a fraction', () => {
   const w = fresh();
-  const forge = place('stonebridge').locations.find((l) => l.id === 'forge').services[0];
+  const forge = place('karvar').locations.find((l) => l.id === 'forge').services[0];
   const stock = Economy.stock(w, forge);
   const sword = stock.find((e) => e.spec.weapon === 'longsword');
   Factions.change(w, 'merchants_guild', 50);
@@ -362,7 +362,7 @@ test('economy: standing and bargaining change prices; selling pays a fraction', 
 test('economy: buy, sell and repair move gold and goods', () => {
   const w = fresh();
   w.gold = 500;
-  const forge = place('stonebridge').locations.find((l) => l.id === 'forge').services[0];
+  const forge = place('karvar').locations.find((l) => l.id === 'forge').services[0];
   const e = Economy.stock(w, forge).find((x) => x.spec.armor === 'leather' && x.spec.coverage === 'full');
   assert.ok(Economy.buy(w, forge, e).ok);
   assert.equal(w.pack.gear.length, 1);
@@ -479,7 +479,7 @@ test('town: the inn costs gold and restores everyone; healers are cheaper to fri
   assert.equal(c.stamina, C.maxStamina(c));
   assert.ok(w.day > day);
   c.wounds = [{ place: 'torso', sev: 2, kind: 'cut', bleed: 0, pts: 4 }];
-  const temple = place('stonebridge').locations.find((l) => l.id === 'lantern_house').services[0];
+  const temple = place('karvar').locations.find((l) => l.id === 'lantern_house').services[0];
   const full = Economy.healCost(w, c, temple);
   Factions.change(w, 'lantern_order', 30);
   assert.ok(Economy.healCost(w, c, temple) < full);
@@ -492,7 +492,7 @@ test('town: the dead are raised for a price, and come back hurt', () => {
   const w = fresh();
   const c = World.party(w)[1];
   c.status.dead = true;
-  const temple = place('stonebridge').locations.find((l) => l.id === 'lantern_house').services[0];
+  const temple = place('karvar').locations.find((l) => l.id === 'lantern_house').services[0];
   w.gold = 1000;
   assert.equal(Town.raise(w, c, temple).ok, false, 'the Lantern raises its friends');
   Factions.change(w, 'lantern_order', 30);
