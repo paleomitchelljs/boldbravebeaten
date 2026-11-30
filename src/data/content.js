@@ -39,8 +39,9 @@
     // The townsfolk of the generated towns (tools/citygen.js), placeholders: merged over npcs.yaml's.
     { file: 'citizens.yaml', key: 'npcs', merge: true, optional: true },
     { file: 'places.yaml', key: 'places' },
-    // The open world's outdoor places, generated (tools/worldgen.js): merged over places.yaml's.
-    { file: 'outdoors.yaml', key: 'places', merge: true, optional: true },
+    // The open world's outdoor places, generated (tools/worldgen.js): merged over places.yaml's, field by field (a town's
+    // entry may be only `at`, where it stands on the overworld).
+    { file: 'outdoors.yaml', key: 'places', merge: 'fields', optional: true },
     // The towns' streets, generated (tools/citygen.js): each entry's fields (map, legend, look…) laid over the town of
     // that id in places.yaml, which keeps its name, locations and services.
     { file: 'cities.yaml', key: 'places', merge: 'fields', optional: true },
@@ -362,6 +363,11 @@
           (s.stock || []).forEach((e, i) => { gearSpecOk(`places.${id}.${loc.id}.stock[${i}]`, e); condOk(`places.${id}.${loc.id}.stock[${i}]`, e.req); });
         }
       }
+      if (p.at) {
+        if (p.kind !== 'town') err(`places.${id}.at: only a town record stands on the overworld`);
+        else if (!has(places, p.at.place) || !places[p.at.place].map) err(`places.${id}.at: place "${p.at.place}" is not a walkable place`);
+        else if (!(p.at.x >= 0 && p.at.y >= 0 && p.at.y < places[p.at.place].map.length && p.at.x < places[p.at.place].map[0].length)) err(`places.${id}.at: (${p.at.x}, ${p.at.y}) is off ${p.at.place}'s map`);
+      }
       if (p.map) {
         const legend = p.legend || {};
         const rows = p.map;
@@ -379,7 +385,11 @@
           const at = `places.${id}.legend.${ch}`;
           if (def.kind === 'monster' && !(p.encounters && def.encounter in p.encounters) && !has(G.Enemies.MONSTERS, def.encounter)) err(`${at}: encounter "${def.encounter}" unknown`);
           if (def.kind === 'npc' && (def.npc != null || !def.services) && !has(npcs, def.npc)) err(`${at}: npc "${def.npc}" unknown`);
-          if (def.kind === 'enter' && (p.kind !== 'town' || !(p.locations || []).some((l) => l.id === def.location))) err(`${at}: a door into "${def.location}", which is not a location of this town`);
+          if (def.kind === 'enter') {
+            const town = def.town ? places[def.town] : p;   // `town`: the record the door opens, when this place is the overworld
+            if (def.town && (!town || town.kind !== 'town')) err(`${at}: door into unknown town "${def.town}"`);
+            else if (!town || town.kind !== 'town' || !(town.locations || []).some((l) => l.id === def.location)) err(`${at}: a door into "${def.location}", which is not a location of ${def.town ? `town "${def.town}"` : 'this town'}`);
+          }
           if (def.kind === 'npc' && def.services && !Array.isArray(def.services)) {
             const sp = places[def.services.place], sl = sp && (sp.locations || []).find((l) => l.id === def.services.location);
             if (!sl || !(sl.services || []).length) err(`${at}: services ${def.services.place}/${def.services.location} not found`);

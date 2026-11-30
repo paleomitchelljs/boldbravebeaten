@@ -167,7 +167,7 @@
         h('button', { class: 'small', onclick: () => { if (w.explore) { const ms = World.mapState(w, w.place); const g = G.Explore.here(w); for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) ms.seen[x + ',' + y] = 1; } refresh(); } }, 'Reveal map')),
       h('div', { class: 'row' },
         h('select', { id: 'dbg-place', 'aria-label': 'Go to' }, Object.entries(places).map(([id, p]) => h('option', { value: id }, p.name))),
-        h('button', { class: 'small', onclick: () => { const id = document.getElementById('dbg-place').value; if (places[id].kind === 'town') { G.Explore.leave(w, id); game.closeOverlay(); game.go('town'); } else { G.Explore.enter(w, id, '<'); game.closeOverlay(); game.go('explore'); } } }, 'Teleport')),
+        h('button', { class: 'small', onclick: () => { const id = document.getElementById('dbg-place').value; if (places[id].kind === 'town') { G.Explore.leave(w, id); game.closeOverlay(); game.go(w.explore ? 'explore' : 'town'); } else { G.Explore.enter(w, id, '<'); game.closeOverlay(); game.go('explore'); } } }, 'Teleport')),
       h('div', { class: 'row' },
         h('select', { id: 'dbg-item', 'aria-label': 'Item' }, items.map((id) => h('option', { value: id }, G.World.goodDef(id).name))),
         h('button', { class: 'small', onclick: () => { World.addGood(w, document.getElementById('dbg-item').value, 1); refresh(); } }, 'Give')),

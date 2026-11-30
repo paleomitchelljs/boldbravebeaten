@@ -123,7 +123,7 @@
   function takeStairs(def, opts) {
     const w = Game.world;
     const to = G.Content.world.places[def.to];
-    if (to.kind === 'town' && !to.map) { Explore.leave(w, def.to); save(); go('town'); return; }
+    if (to.kind === 'town' && !to.map) { Explore.leave(w, def.to); save(); go(w.explore ? 'explore' : 'town'); return; }
     if (def.kind === 'drop') { Explore.fall(w, def); if (World.wiped(w)) { save(); go('gameover'); return; } }
     // Off an edge, you come in across from where you left.
     const from = w.explore ? { place: w.place, x: w.explore.x, y: w.explore.y } : null;
@@ -134,9 +134,10 @@
   }
 
   // Through a door in a town's streets: the location's people and services, the party still standing in the doorway.
-  function enterLocation(id) {
+  // `town`: the town record, when the door stands on the overworld (omitted: this place is the town).
+  function enterLocation(id, town) {
     save();
-    go('town', { loc: id });
+    go('town', { loc: id, town: town || null });
   }
 
   function startBattle(spec, opts) {
@@ -169,7 +170,7 @@
       return;
     }
     // Talk begun inside a building of a walked town goes back inside.
-    if (ctx && ctx.type === 'town' && ctx.loc) { go('town', { loc: ctx.loc }); return; }
+    if (ctx && ctx.type === 'town' && ctx.loc) { go('town', { loc: ctx.loc, town: ctx.town || null }); return; }
     go(w.explore ? 'explore' : 'town');
   }
 

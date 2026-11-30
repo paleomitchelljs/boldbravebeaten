@@ -221,6 +221,7 @@
         if (best) return best;
       }
     }
+    if (arrive && typeof arrive === 'object') return { x: arrive.x, y: arrive.y };
     const at = findChar(placeId, arrive || '<');
     if (at || !g) return at;
     // No such square (a debug jump to a place with no '<'): its first way in or out.
@@ -228,9 +229,18 @@
     return null;
   }
 
+  // Where a town record stands on the overworld ({place, x, y}), or null (a town with its own map or menu).
+  function townStand(id) {
+    const p = places()[id], at = p && p.kind === 'town' && !p.map && p.at;
+    return at && places()[at.place] && places()[at.place].map ? at : null;
+  }
+
   // Walk out of the entry stairs facing into the map.
   function enter(world, placeId, arrive, from) {
     const p = places()[placeId];
+    // A town record that stands on the open world (its `at`) is reached there, on its square: not a place you walk.
+    const stand = townStand(placeId);
+    if (stand) return enter(world, stand.place, { x: stand.x, y: stand.y });
     world.place = placeId;
     world.location = null;
     if (!p || !p.map) { world.explore = null; return; }
@@ -248,7 +258,7 @@
   function leave(world, toPlace, arrive) {
     const p = places()[toPlace];
     // A town without streets is its menu; one with a map (tools/citygen.js) is walked like anywhere else.
-    if (p && p.kind === 'town' && !p.map) { world.place = toPlace; world.explore = null; world.location = null; W.logLine(world, `You return to ${p.name}.`, 'info'); }
+    if (p && p.kind === 'town' && !p.map && !townStand(toPlace)) { world.place = toPlace; world.explore = null; world.location = null; W.logLine(world, `You return to ${p.name}.`, 'info'); }
     else enter(world, toPlace, arrive);
   }
 
@@ -981,7 +991,7 @@
     serviceList,
     trapOf, live, learn, springTrap,
     DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, placeAt,
-    enter, leave, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
+    enter, leave, townStand, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
     levelAt, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
   };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

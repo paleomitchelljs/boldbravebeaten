@@ -8,7 +8,8 @@
   const Items = G.Items;
   const Econ = G.Economy;
 
-  const place = (game) => G.Content.world.places[game.world.place];
+  // A door on the overworld names its town record (game.ui.town); else the place itself is the town.
+  const place = (game) => G.Content.world.places[game.ui.town || game.world.place];
 
   // ---- The street -----------------------------------------------------------------------------------
   function street(game) {
@@ -34,7 +35,7 @@
   // ---- A location ----------------------------------------------------------------------------------------
   // Who is in a location: its own list, and the townsfolk whose `home` it is (generated towns: data/citizens.yaml).
   function peopleIn(game, loc) {
-    const id = game.world.place;
+    const id = game.ui.town || game.world.place;
     const homed = Object.entries(G.Content.world.npcs).filter(([, n]) => n.home && n.home.place === id && n.home.location === loc.id).map(([k]) => k);
     return (loc.npcs || []).concat(homed.filter((k) => !(loc.npcs || []).includes(k)));
   }
@@ -46,7 +47,7 @@
       h('div', { class: 'row spread' },
         h('div', { class: 'stack tight' }, h('span', { class: 'label' }, place(game).name), h('h1', null, `${loc.glyph || ''} ${loc.name}`), h('p', { class: 'muted' }, loc.blurb)),
         // In a walked town the street is its map: back out through the door.
-        h('button', { onclick: () => { if (place(game).map && w.explore) { game.go('explore'); return; } game.ui.loc = null; game.ui.svc = null; game.render(); } }, '← Back to the street')),
+        h('button', { onclick: () => { if ((game.ui.town || place(game).map) && w.explore) { game.go('explore'); return; } game.ui.loc = null; game.ui.svc = null; game.render(); } }, '← Back to the street')),
       people.length ? h('section', { class: 'panel stack' }, h('h3', null, 'People'),
         h('div', { class: 'npcs' }, people.map((id) => npcCard(game, id)))) : null,
       (loc.services || []).map((s, i) => h('section', { class: 'panel stack', key: i }, service(game, s))));
@@ -61,7 +62,7 @@
       h('div', { class: 'stack tight grow' },
         h('b', { title: n.look }, n.name), h('span', { class: 'small muted' }, n.title),
         n.faction ? h('span', { class: 'small muted' }, `${G.Factions.defs()[n.faction].name}: ${G.Factions.tier(w, n.faction).toLowerCase()}`) : null),
-      h('button', { class: 'primary', onclick: () => game.talk(id, { type: 'town', loc: game.ui.loc }) }, 'Talk'));
+      h('button', { class: 'primary', onclick: () => game.talk(id, { type: 'town', loc: game.ui.loc, town: game.ui.town || null }) }, 'Talk'));
   }
 
   // ---- Services (also opened from a person on the map: UI.TownService) ---------------------------------------
@@ -222,7 +223,8 @@
     if (!p || p.kind !== 'town') {
       // Not in a town (a loaded or teleported game): go where we should be.
       if (w.explore) { game.go('explore'); return h('div'); }
-      w.place = G.Content.world.start.place;
+      G.Explore.leave(w, G.Content.world.start.place);
+      if (w.explore) { game.go('explore'); return h('div'); }
       p = place(game);
     }
     const loc = game.ui.loc ? p.locations.find((l) => l.id === game.ui.loc) : null;

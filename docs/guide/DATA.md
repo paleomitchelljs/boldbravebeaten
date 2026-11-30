@@ -263,7 +263,7 @@ location (its people and services) and leaving it puts the party back in the doo
 `data/cities.yaml` (tools/citygen.js from `assets/world/cities.yaml`, whose comments are the reference), laid field by
 field over the town's entry here; their buildings are drawn from PixelLab building kits by tools/buildings.py, which
 writes the town tileset's props between its marks in `tilesets.yaml`. Their townsfolk are `data/citizens.yaml`
-(placeholders, merged over `npcs.yaml`); a person with `home: {place, location}` is among that location's people. `look` colors the first-person view; in a dungeon
+(placeholders, merged over `npcs.yaml`); a town record with no `map` may have `at: {place, x, y}` (an overworld square, `data/outdoors.yaml` merges field by field): the town is reached there, not as a place, and an overworld legend `enter {location, town}` opens that record's location (`town` omitted: this place); `npc {npc}` puts a citizen in the streets; a person with `home: {place, location}` is among that location's people. `look` colors the first-person view; in a dungeon
 it may also name a `tileset` (the map is then drawn flat from `tilesets.yaml`, at the scale of its cell size), a `ground`
 letter for its plain floor and legend squares (the temple court is grass), and `light`, how far the party sees (an open
 court in daylight; default `game.lightRadius`).

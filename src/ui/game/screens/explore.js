@@ -29,7 +29,7 @@
           break;
         case 'stairs': game.ui.prompt = { type: 'stairs', def: e.def }; break;
         // A door in a town's streets: straight in.
-        case 'enter': stopWalk(game); game.ui.prompt = null; game.enterLocation(e.def.location); return false;
+        case 'enter': stopWalk(game); game.ui.prompt = null; game.enterLocation(e.def.location, e.def.town); return false;
         // Off the edge of an open-world place: straight into the next, no question asked.
         case 'cross': stopWalk(game); game.ui.prompt = null; game.takeStairs(e.def, { cross: true }); return false;
         case 'fall': stopWalk(game); game.ui.prompt = null; game.takeStairs(e.def); return false;
@@ -416,7 +416,7 @@
       return;
     }
     // A door the party stands in (just come out of it): back in.
-    if (Explore.peek(w, x, y).kind === 'enter' && w.explore.x === x && w.explore.y === y) { stopWalk(game); game.enterLocation(Explore.peek(w, x, y).def.location); return; }
+    if (Explore.peek(w, x, y).kind === 'enter' && w.explore.x === x && w.explore.y === y) { stopWalk(game); game.enterLocation(Explore.peek(w, x, y).def.location, Explore.peek(w, x, y).def.town); return; }
     // A way out with one of the party standing on it (or just below it) is walked to, not the sheet of who is there.
     const way = Explore.peek(w, x, y).kind === 'stairs' || Explore.peek(w, x, y).kind === 'enter' || Explore.exits(w.place).some((e) => e.x === x && e.y === y);
     const who = way ? null : memberAt(game, x, y);
