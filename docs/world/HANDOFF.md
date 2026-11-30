@@ -3,6 +3,10 @@
 Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Rulings
+- [ ] Followers: four new free heroes (A-D) for the Zhomelonga and Iitanii rings, or rings of fewer (`OVERWORLD.md` §8).
+- [ ] Inggomi (Tier II) in Iitanii's own slot: keep or move off the start (§6).
+- [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
+  melee); barge as a road kind (3.2).
 - [ ] PixelLab budget for phase 2 (balance 7663, 2026-11-29).
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.

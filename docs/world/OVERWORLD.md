@@ -1,6 +1,6 @@
 # Overworld layout (phase 1)
 
-Draft 2026-11-29. §1, §2 done. The bible wins: "keep" below means kept only if it fits.
+Draft 2026-11-29. §1-§9 done; §1a (1.6a) is code. The bible wins: "keep" below means kept only if it fits.
 
 Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40 × 40 squares (8/°, ≈14 km a square).
 [x,y] from the slot's NW corner.
@@ -61,10 +61,24 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | Muawea | -93.75, 10.25 | bz_2_4 [30,18] | menu (`muawi_city`) | keep |
 | Migbo | -107.75, -23.75 | bz_9_1 [38,10] | menu (`emagshir_city`) | rename |
 | Kajam | -106.25, -23.75 | bz_9_2 [10,10] | — | add |
-| Chirtavi, Jisrau, Sutan | -101.25 -6.75; -101.25 -8.25; -98.25 -10.75 | bz_5_3, bz_6_3 | — | add |
+| Chirtavi | -101.25, -6.75 | bz_5_3 [10,34] | — | add |
+| Jisrau | -101.25, -8.25 | bz_6_3 [10,6] | — | add |
+| Sutan | -98.25, -10.75 | bz_6_3 [34,26] | — | add |
 | Kherba | -102.75, 1.25 | bz_4_2 [38,10] | — | add |
 | Oumorigo | -111.75, -5.25 | bz_5_1 [6,22] | — | add |
-| Udhavab, Esana, Biyiniy, Teten, Molagago, Numbazimu, Beshwes, Benijim, Dummar, Nambawia, Yumbazhane, Mozhimonyo, Eimouch | | | — | 1.3: coordinates; hamlet or map name |
+| Udhavab | -103.75, -13.75 | bz_7_2 [30,10] | — | add |
+| Esana | -102.25, -12.75 | bz_7_3 [2,2] | — | add |
+| Biyiniy | -100.25, -2.75 | bz_5_3 [18,2] | — | add |
+| Teten | -87.25, -13.25 | bz_7_6 [2,6] | — | add |
+| Molagago | -88.75, -16.75 | bz_7_5 [30,34] | — | add |
+| Numbazimu | -90.75, -18.25 | bz_8_5 [14,6] | — | add |
+| Beshwes | -71.75, -19.75 | bz_8_9 [6,18] | — | add |
+| Benijim | -70.25, -19.75 | bz_8_9 [18,18] | — | add; not in the record: taken as Beitjiir "Small-House" (unsure) |
+| Dummar | -70.75, -21.25 | bz_8_9 [14,30] | — | add; record spells it Oummar "King-Wall" |
+| Nambawia | -92.25, 11.25 | bz_2_5 [2,10] | — | add |
+| Yumbazhane | -85.25, 9.75 | bz_2_6 [18,22] | — | add |
+| Mozhimonyo | -83.75, 11.25 | bz_2_6 [30,10] | — | add |
+| Eimouch | -86.25, -24.25 | bz_9_6 [10,14] | — | add |
 
 ### Dungeons
 | # | Dungeon | Lon, lat | Slot [x,y] | Now | Action |
@@ -95,53 +109,231 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 - Names: Eyenome, Eyenuma, Exeomo caldera, Southern Range summit.
 
 ## 3. Settlement tiers
-- Walked: the 11 cities. Order: Isdi, Zhomelonga, Iitanii, then by dungeon.
-- Menu town: gate stamp; inn, shop, temple, trainer, factions.
-- Village/hamlet: props, green, inn or well.
-- [ ] Tier and stamp (size, culture) for every name in §2.
+Rules (PROVISIONAL, 2026-11-29):
+- Walked: the 11 cities. Order: Isdi, Zhomelonga, Iitanii, then by dungeon. Stamp by peak pop: ≥ 60k 5 × 5; 25-60k
+  4 × 4; < 25k 3 × 3.
+- Menu town: ≥ 2 road links (§4), a dungeon door, or ≥ 25k. Gate stamp; inn, shop, temple, trainer, factions.
+  3 × 3 if ≥ 25k, else 2 × 2.
+- Village: ≥ 7k; may sit on a road. Props, green, inn. 2 × 2.
+- Hamlet: < 7k. Props, well. 1 × 1.
+- Stamp = squares on the 64 grid. Kit = `ART.md` 11 (lizard, human, froglok, sarnak). Style = regional variant.
+
+| Place | Tier | Stamp | Kit | Style | Peak pop |
+|---|---|---|---|---|---|
+| Isdi | walked 1 | 4 | human | Barjiy highland port | 27.6k |
+| Zhomelonga | walked 2 | 5 | lizard | Hegemony capital | 118k |
+| Iitanii | walked 3 | 4 | human | Plain, oldest human | 40.5k |
+| Sharjavar | walked | 2 | human | High Road frontier (inside dungeon 1) | ≈ 2k |
+| Sozhozengo | walked | 5 | lizard | Hegemony market | 89.9k |
+| Numbagagu | walked | 5 | lizard | Hegemony dragon cult | 74.3k |
+| Edhavab | walked | 3 | human | Free Cities council | 24.9k |
+| Insoma | walked | 3 | froglok | Siege Belt reed | 16k |
+| Muulautlu | walked | 3 | sarnak | Free Cities, old lizard state | 16.7k |
+| Ixiumu | walked | 3 | froglok | Highlands lakeshore (founded 9985) | new |
+| Moelra | walked | 3 | human | Emagrip colony | 17.8k |
+| Karvar | menu | 2 | human | Barjiy | 10.3k |
+| Umu | menu | 2 | froglok | Iriumung, High Road | 8.9k |
+| Ighumu | menu | 3 | lizard | Hegemony | 64.6k |
+| Nambawia | menu | 3 | lizard | Hegemony | 58.7k |
+| Yumbazhane | menu | 3 | lizard | Hegemony, old (3295) | 52.9k |
+| Muawea | menu | 3 | lizard | Hegemony hill-port | 39.7k |
+| Chirtavi | menu | 3 | human | Plain | 28.4k |
+| Eimouch | menu | 3 | human | Adom colony | 25.9k |
+| Jisrau | menu | 3 | human | Plain | 25.7k |
+| Kherba | menu | 3 | lizard | Plain, mixed (10 sacks) | 25.3k |
+| Shezheua | menu | 2 | lizard | Hegemony, first lizard city | 24k |
+| Migbo | menu | 2 | human | Emagshir colony | 17.5k |
+| Nombangom | menu | 2 | human | Southern Range; catacombs door | 16.2k |
+| Oumorigo | menu | 2 | froglok | Siege Belt port | 15.5k |
+| Muzhelula | menu | 2 | lizard | Marches, Emagad-held | 13.6k |
+| Kajam | menu | 2 | human | Emagrip colony | 12.6k |
+| Sutan | menu | 2 | human | Free Cities (13 sacks) | 11.7k |
+| Molagago | village | 2 | lizard | Southern Range | 23.1k |
+| Esana | village | 2 | human | Free Cities | 19.2k |
+| Teten | village | 2 | human | Southern Range | 18.8k |
+| Mozhimonyo | village | 2 | lizard | Hegemony salt town | 17.3k |
+| Udhavab | village | 2 | human | Free Cities | 15.9k |
+| Biyiniy | village | 2 | human | Plain | 14.7k |
+| Numbazimu | village | 2 | lizard | Southern Range | 13.3k |
+| Tsitnii | village | 2 | human | Barjiy, range foot | 7.7k |
+| Beshwes | village | 2 | human | Barjiy | 7.1k |
+| Dummar | hamlet | 1 | human | Barjiy | 4.9k |
+| Benijim | hamlet | 1 | human | Barjiy | 2.3k (Beitjiir) |
+
+Counts: walked 11, menu 17, village 9, hamlet 2. Isdi ring: Karvar, Umu, Tsitnii, Beshwes, Dummar, Benijim.
+Zhomelonga ring: Shezheua, Ighumu, Mozhimonyo. Iitanii ring: Chirtavi, Jisrau, Kherba, Biyiniy.
 
 ## 4. Roads
-- High Road: Isdi – Karvar – Umu – Third Stone – Sharjavar – orc valley – Eyenuma – Ixiumu.
-- Hegemony: Zhomelonga – Sozhozengo – Shezheua – Numbagagu – Ighumu; barge Zhomelonga – Numbagagu; Numbagagu –
-  Ritromgago; east to Muzhelula, Shegambea.
-- Plain: Iitanii – Insoma – Oumorigo; Iitanii – Chirtavi – Jisrau – Sutan – Edhavab; Iitanii – Kherba.
-- Coast: Edhavab – Muulautlu – Migbo – Kajam – Moelra.
-- Goblin Wastes, Southern Range: trails only.
+`road:` per site for `w1-layout.yaml` (3.1). Each link once, on the first site. Ids = D9 names, lower case. Pass
+routes carry their own road (`highpass` keys). Old links (`stonebridge`, `labyrinth`, `muawea` to `exeomo`,
+`spectres`) retire in 3.1.
 
-## 5. Terrain to add
-| Region | New class |
-|---|---|
-| Hegemony, Goblin Wastes | cenotes, sinkholes |
-| Dragon-Fortress Plain | salted fields |
-| Free Cities | coastal dunes; Naarar salt flats |
-| Southern Range | the White's winter (summit, Frost Line) |
-| Barjiy, High Road | thornscrub hills |
-| Ibrati tomb | green glass (site stamp) |
+| Road | Site | `road:` |
+|---|---|---|
+| High Road | `isdi` | `beshwes, karvar, dummar, tsitnii` |
+| | `beshwes` | `benijim` |
+| | `benijim` | `umu` |
+| | `umu` | `high_road` (pass route: Third Stone, Sharjavar, orc valley) |
+| | `high_road` | `ixiumu` (north mouth to Eyenuma shore) |
+| | `karvar` | `dummar` |
+| Hegemony | `zhomelonga` | `sozhozengo, shezheua, numbagagu` (+ barge to `numbagagu`) |
+| | `sozhozengo` | `mozhimonyo, nambawia` |
+| | `shezheua` | `mozhimonyo` |
+| | `mozhimonyo` | `yumbazhane` |
+| | `nambawia` | `muawea` |
+| | `numbagagu` | `ighumu, ritromgago` |
+| | `ighumu` | `muzhelula` |
+| | `muzhelula` | `shegambea` |
+| Plain | `iitanii` | `insoma, chirtavi, kherba, biyiniy` |
+| | `insoma` | `oumorigo` |
+| | `oumorigo` | `omomi` |
+| | `chirtavi` | `jisrau` |
+| | `jisrau` | `sutan` |
+| | `sutan` | `esana` |
+| | `esana` | `udhavab` |
+| | `udhavab` | `edhavab` |
+| Coast | `edhavab` | `muulautlu` |
+| | `muulautlu` | `migbo` |
+| | `migbo` | `kajam` |
+| | `kajam` | `moelra` |
+| | `moelra` | `eimouch` |
+
+- Trails only (no `road:`): Goblin Wastes, Southern Range (Nombangom, Teten, Molagago, Numbazimu), dungeons not
+  listed. A trail = a `gorge`/way cut, 3.2.
+- Ends: Third Stone and Sharjavar inside the pass; Ritromgago, Shegambea, Omomi are road ends at their doors.
+- Not ruled: barge as a road kind (3.2: river squares at road cost, or a ferry prop at each end).
+- Checks against §3: every menu town has ≥ 2 links, a door, or ≥ 25k. Villages on a through road: Beshwes, Benijim,
+  Mozhimonyo, Esana, Udhavab. Spurs: Dummar, Tsitnii, Biyiniy, Yumbazhane.
+
+## 5. Terrain classes
+Worldgen regions stay biome-based (G grass/temperate, J jungle, H highland, D desert). Game regions are bands over
+them: a `bands:` list (box + noise edge, 3.2) that sets new classes, scatter and herds.
+
+### Region map
+| Game region | Base | Classes used | New | Scatter/herd note |
+|---|---|---|---|---|
+| Hegemony | J | ground, woods, forest, swamp, river, sand, hill | cenote | limestone outcrops; guar herds out |
+| Shegambea Marches | J, hill | as Hegemony | — | ruin props (Izhu, Esheumu) |
+| Siege Belt | J coast | swamp, pool, sand, woods | — | swamp share up (`below` 0.3) |
+| Dragon-Fortress Plain | G | ground, dry, woods, river | salt | horse/eolambia herds |
+| Free Cities | G → D | dry, sand, ground | dune, salt | thornbush; palms at the Naarar |
+| Goblin Wastes | G dry, J scrub | dry, woods, forest | sinkhole | goblin camp props |
+| Southern Range | H | hill, mountain, ledge, summit, scree | snow, ice | above Frost Line: no trees |
+| Barjiy, High Road | H | hill, woods, gorge, crag | thorn | cool: pine, birch |
+| Dragon Highlands | H | lake, hill, mountain, rim (caldera) | — | froglok ruin props on shores |
+| South Coast | D, G | sand, dry | dune | colony fields near ports |
+
+### New classes
+| Class | Walk | Fight | Where (rule) | Art |
+|---|---|---|---|---|
+| cenote | no (water in a pit) | deepWater | J band, ground, density 0.0005, 3-6 squares across; Numbagagu's great one a stamp | rim set + water |
+| sinkhole | no | — (a shove in: trap `terrain: pit`, 3.2) | Goblin Wastes band, 0.001, 2-5 across | rim set (shares cenote rim) |
+| salt | yes | — | stamps: Salted fields, Mii'isib, Uktiw; Free Cities flats by the Naarar mouth (unsure: bible names the river, not flats) | white crust ground, no scatter |
+| dune | yes | rough | D or sand within 6 squares of the coast, Free Cities and South Coast bands | sand ridges, 2-3 variants |
+| thorn | yes | rough | Barjiy band, hill and dry | thornscrub ground + `thornbush` |
+| snow | yes | rough | elev ≥ Frost Line (H summit, ledge tops), Southern Range band | snow ground + snow cliff set |
+| ice | yes | slip (new, PROVISIONAL) | lake inside the Frost Line | ice over `~` |
+| glass | yes | — | Ibrati tomb stamp only (legend letter) | green glass ground |
+
+- Frost Line: elev value set in 3.2 to cover the summit and the old gorge (D7).
+- `slip`: no new fight terrain unless melee adds it; else ice = shallows. Ask melee track.
+- Art per class goes to `ART.md` 2.1.
 
 ## 6. Levels
-Distance to the nearest starting city. Dungeon tiers (bible §8) set their places' levels; land around takes area 1's.
+Rules (PROVISIONAL, 2026-11-29):
+- Tier to level: I 1-3, II 4-5, III 6-7, IV 8-10.
+- Open land: `level = 1 + 0.6 d`, max 10; `d` = places to the nearest start (Isdi, Zhomelonga, Iitanii). Worldgen
+  `home:` becomes `homes: [isdi, zhomelonga, iitanii]` (3.2).
+- Door pocket: squares within 12 of a door take its area 1's low level; blend to open land by 24. Not the whole slot.
+- Inside: each area its own tier (phase 4 plans).
+
+| Dungeon | Door slot | Tiers | Area 1 level | Nearest start (d) | Open level | Gap |
+|---|---|---|---|---|---|---|
+| 1 High Road pass | bz_8_9 | I-II | 2 | Isdi (1) | 2 | — |
+| Karvar cellars | bz_8_8 | I | 1 | Isdi (0) | 1 | — |
+| 3 Ice fortress | bz_8_7 | III-IV | 6 | Isdi (1) | 2 | +4: summit climb, cold the warning |
+| 2 Exeomo mine | bz_5_8 | II-IV | 4 | Isdi (3) | 3 | +1 |
+| 4 Lost temple | bz_6_5 | I-III | 2 | Isdi (3) | 3 | −1 |
+| Nombangom catacombs | bz_7_5 | I-III | 2 | Isdi (3) | 3 | −1 |
+| Chejeumu | bz_5_10 | I-II | 2 | Isdi (3) | 3 | −1 |
+| 6 Drowned Ingouma | bz_5_10 | I-II upper, III-IV lower | 2 | Isdi (3) | 3 | −1 |
+| 5 Labyrinth | bz_4_9 | II-IV | 4 | Zhomelonga (3) | 3 | +1 |
+| 8 Shegambea | bz_2_8 | III-IV | 6 | Zhomelonga (1) | 2 | +4: a known horror |
+| 10 Ritromgago | bz_2_7 | II-IV | 4 | Zhomelonga (1) | 2 | +2 |
+| Salt caves | bz_2_7 | I-III | 2 | Zhomelonga (1) | 2 | — |
+| 9 Inggomi | bz_5_2 | II | 4 | Iitanii (0) | 1 | +3: plague quarantine |
+| 11 Ihizingo | bz_4_2 | I-II | 2 | Iitanii (1) | 2 | — |
+| Omomi | bz_5_1 | I-III | 2 | Iitanii (1) | 2 | — |
+| Salted fields, Ibrati | bz_4_4 | I-III | 2 | Iitanii (2) | 2 | — |
+| 7 Ngoumigami | bz_7_1 | III | 6 | Iitanii (2) | 2 | +4 |
+
+- Tier I rings (D2): Isdi has High Road, cellars; Zhomelonga has salt caves; Iitanii has Ihizingo, Omomi, salted
+  fields. All three met.
+- Gaps of +3 or more (ice fortress, Shegambea, Inggomi, Ngoumigami) sit near a start. Kept: hard counters fine;
+  each needs a tell at the door (phase 4 plans). Unsure: Inggomi in Iitanii's own slot may kill new parties.
+- `d` measured on the slot grid (Chebyshev) here; worldgen counts walked places. Re-check after 1.6a.
 
 ## 7. Entrances
-| Site | Square | Road | Opens on | Second way in |
+Square = §2 [x,y] × 1.6 on the 64 grid, before 1.6a nudges. Road = the §4 link that reaches the door (trail if none).
+Opens on = first map; "new" = built in phase 5.
+
+| Site | Square (64) | Road | Opens on | Second way in |
 |---|---|---|---|---|
-| (fill after D1-D7) | | | | Karvar cellars -> Deep Den; Ingouma deep -> Tithe Road; salt caves -> Ritromgago |
+| High Road pass (south gate) | bz_8_9 [26,13] | `umu` | pass canyon (`highpass` keys) | north mouth bz_7_9 [32,26] from `ixiumu` |
+| Orc valley / slaver caves | bz_7_9 [24,27] | pass route | `orc_castle`, `orc_mines` | — |
+| Karvar cellars | bz_8_8 [54,48] | in Karvar | `mill_cellars` | -> Deep Den (bible) |
+| Exeomo mine | bz_5_8 [16,42] | trail | `ember_hall` | `ember_duct` (side duct: open ruling) |
+| Ice fortress | bz_8_7 [45,0] | trail from `tsitnii` | new | — |
+| Lost temple | bz_6_5 [0,13] | trail | `temple_court` | `temple_sewer` |
+| Labyrinth | bz_4_9 [51,45] | trail | `labyrinth` (tools/labyrinth.js) | — |
+| Drowned Ingouma | bz_5_10 [16,26] | trail from `ixiumu` | new (upper) | deep -> Tithe Road (bible) |
+| Chejeumu | bz_5_10 [16,61] | trail | `sarnak_fort` (recast, D4) | — |
+| Ngoumigami | bz_7_1 [54,3] | trail from `muulautlu` | new | — |
+| Shegambea | bz_2_8 [48,29] | `muzhelula` | new | — |
+| Inggomi | bz_5_2 [10,29] | trail from `insoma` | new | — |
+| Ritromgago | bz_2_7 [10,35] | `numbagagu` | new (upper shrine) | salt caves -> lower tomb |
+| Salt caves | bz_2_7 [2,30] | trail from `shezheua` | new | -> Ritromgago |
+| Ihizingo | bz_4_2 [3,61] | trail | new | — |
+| Omomi | bz_5_1 [48,10] | `oumorigo` | new | — |
+| Salted fields | bz_4_4 [6,48] | trail from `biyiniy` | open ground (salt stamp) | — |
+| Ibrati tomb | bz_4_4 [54,61] | trail | new (glass stamp) | — |
+| Nombangom catacombs | bz_7_5 [54,35] | in Nombangom | new | — |
+| Nsouga camp-town | moving | — | — | ruling: moving-site rule (3.2) |
+
+- Doors on a place edge or in water break worldgen (`marks on ... a place's edge`): Ice fortress y 0, Lost temple x 0
+  and Ihizingo, Chejeumu y 61 nudge inward in 1.6a.
 
 ## 8. Followers
-All heroes shown at New Game; the rest wait at home. Each start ring holds three (Isdi/Karvar; Zhomelonga; Iitanii): §8 rows to add in 1.8.
+All heroes shown at New Game; the rest wait at home. Each start ring holds three free heroes. Free = joins on asking.
+Homes go to `start.yaml` `place`/`at` in 3.6 (all now `bz_6_8`).
 
-| Hero | Home | Condition |
-|---|---|---|
-| Beren | Isdi | free |
-| Lorc | Karvar | free |
-| Cyrus | Sharjavar | free, or Assay debt settled |
-| Kalavar | orc camp | bought out, pit duel, or freed |
-| Crusader | Iitanii, Ibrati Lodge | Lodge standing |
-| Jadier | Zhomelonga | free |
-| Jabiku | Ritromgago | after Ritromgago (ally) |
-| Spawnee | Ixiumu | free |
-| Tevax | trial only | — |
+| Hero | Ring | Home | Condition | Note |
+|---|---|---|---|---|
+| Beren | Isdi | Isdi | free | |
+| Lorc | Isdi | Karvar | free | keeper, Barjiy hills |
+| Cyrus | Isdi | Sharjavar | free, or Assay debt settled | first free once the pass is reached |
+| Kalavar | Isdi (extra) | orc camp, High Road | bought out, pit duel, or freed | |
+| Arvir | Isdi (extra) | orc slave pen | freed (`arvir_bargain`) | NPC now; hero later |
+| Jadier | Zhomelonga | Numbagagu | free | dragonkin: dragon-cult city |
+| Jabiku | Zhomelonga (extra) | Ritromgago | after Ritromgago (ally, D8) | |
+| Spawnee | Iitanii | Iitanii | free | moved from Ixiumu: fire, Dragon-Fortress |
+| Crusader | Iitanii | Iitanii, Ibrati Lodge | Lodge standing | not free: ring needs another |
+| Tevax | — | trial only | — | |
+| new A | Zhomelonga | Zhomelonga | free | **ruling**: add |
+| new B | Zhomelonga | Sozhozengo or Shezheua | free | **ruling**: add |
+| new C | Iitanii | Insoma (froglok) | free | **ruling**: add |
+| new D | Iitanii | Chirtavi or Jisrau | free | **ruling**: add |
 
-Later: heroes found in the world (Arvir, orc slave pen).
+- Free count now: Isdi 3, Zhomelonga 1, Iitanii 1. Short 4. Options: author four heroes (A-D), or let a ring hold
+  fewer and lean on conditional ones. Ask.
+- Isdi ring overfull (5 with extras): fine, it is walked first.
 
 ## 9. Keep slots
-`keep: true` slot copied through regeneration; hand edits as layout overlays, not output edits.
+Spec for 3.2 (`tools/worldgen.js`):
+- Layout `keep: [bz_r_c, ...]`: worldgen copies that place from the current `data/outdoors.yaml` (rows, legend,
+  encounters) unchanged; neighbours' edges are generated to meet it (its edge squares fixed, as `FIX`).
+- Layout `overlays:` list of `{place, at: [x,y], rows, legend}`: laid after generation, before diagonals and joins.
+  Hand edits go here, never into `outdoors.yaml`.
+- A kept slot whose grid changed (1.6a 40 -> 64) is dropped with a warning; keep starts after 1.6a.
+- Validate: a kept place's exits still meet a walkable neighbour square; else fail.
+- Candidates once crafted: the three start slots (bz_8_8, bz_1_7, bz_5_2). None kept now.

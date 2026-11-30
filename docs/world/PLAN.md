@@ -9,14 +9,14 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 ## Phase 1. Overworld layout (`OVERWORLD.md`)
 - [x] 1.1 Site register (§2). 2026-11-29.
 - [x] 1.2 Rulings D1-D9 (§1). 2026-11-29.
-- [ ] 1.3 Settlement tiers (§3).
-- [ ] 1.4 Roads as `road:` links (§4).
-- [ ] 1.5 Terrain classes per region (§5).
-- [ ] 1.6 Levels from nearest starting city (§6).
+- [x] 1.3 Settlement tiers (§3). 2026-11-29.
+- [x] 1.4 Roads as `road:` links (§4). 2026-11-29.
+- [x] 1.5 Terrain classes per region (§5). 2026-11-29.
+- [x] 1.6 Levels from nearest starting city (§6). 2026-11-29.
 - [ ] 1.6a Rescale and simplify (§1a): slots 64, rivers ≥ 3, smoothing, site nudges.
-- [ ] 1.7 Entrances table (§7).
-- [ ] 1.8 Followers' homes and conditions (§8).
-- [ ] 1.9 Keep slots (§9).
+- [x] 1.7 Entrances table (§7). 2026-11-29.
+- [x] 1.8 Followers' homes and conditions (§8). 2026-11-29.
+- [x] 1.9 Keep slots (§9). 2026-11-29.
 - [ ] 1.10 Content audit -> `AUDIT.md`: every world item in `data/` (places, maps, towns, citizens, NPCs, quests,
   factions, encounters, monster names) v the bible: keep, rename, redraw or drop.
 - [ ] 1.11 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
