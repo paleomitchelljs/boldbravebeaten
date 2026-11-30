@@ -5,8 +5,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 ## Rulings
 - [x] Cities (2026-11-29): open-world clusters of buildings, never one picture or decor item. `city_*` removed.
   Seamless: no separate town maps. Towns and villages too (OVERWORLD §3).
-- [ ] Doors that picture a whole place (`entry_ingouma`, `entry_ihizingo`, `entry_shegambea`, `entry_omomi`,
-  `entry_inggomi`): same rule? Use only as a door piece, or build the place as terrain.
+- [x] Dungeon sites (2026-11-29): same rule. A ruin, drowned city or fortress is built as terrain and buildings,
+  never one picture. `entry_` ingouma, ihizingo, shegambea, omomi, inggomi removed. Kept as a mouth or one building
+  inside a built site only: gnoll_burrows, ice_snout, labyrinth, salt_caves, ritromgago, library, namba.
 - [ ] Look at the preview (v9): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. Register markers, 64 grid.
 - [x] Fauna (2026-11-29): reptiles on W1, mammals on Uvue. Dwarves include gnomes (Exeomo crew from Mihlin). New
   characters placed (bible `art_inventory.md`); new dungeon Namba (§2); the White redrawn to its sprite. Open:

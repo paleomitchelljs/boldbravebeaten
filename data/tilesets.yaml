@@ -2504,14 +2504,9 @@ w1:
     entry_gnoll_burrows: [doors.png, 0, 0, 117, 112]
     entry_ice_snout: [doors.png, 121, 0, 117, 112]
     entry_labyrinth: [doors.png, 242, 0, 120, 115]
-    entry_ingouma: [doors.png, 366, 0, 114, 104]
     entry_ritromgago: [doors.png, 484, 0, 118, 113]
-    entry_ihizingo: [doors.png, 606, 0, 123, 112]
-    entry_inggomi: [doors.png, 733, 0, 114, 118]
     entry_salt_caves: [doors.png, 851, 0, 120, 95]
     entry_library: [doors.png, 975, 0, 119, 110]
-    entry_shegambea: [doors.png, 1098, 0, 126, 124]
-    entry_omomi: [doors.png, 1228, 0, 113, 104]
     entry_namba: [doors.png, 1345, 0, 118, 117]
 
 # The towns' streets (tools/citygen.js, assets/world/cities.yaml). Zhomelonga: paving and planks are the building

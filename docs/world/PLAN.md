@@ -30,7 +30,7 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
   glass, ice, dunes wired; cenote retried and wired (`⊚`, 2026-11-29); salt a free recolour when laid. Tick when laid (3.2).
 - [x] 2.4 Settlements: city wall set, building kits by culture, village props. 2026-11-29: wall wired as `fort`;
   kits Barjiy 3, froglok 2, sarnak 1; props and gates per culture (`hu_ fr_ lz_ sa_`); nine cities (`city_*`). Not laid.
-- [x] 2.5 Dungeon doors as seen outside. 2026-11-29: 12 (`entry_*`, Namba added). Not laid.
+- [x] 2.5 Dungeon doors as seen outside. 2026-11-29: 12 made; 5 picturing whole places removed (ruled). 7 left. Not laid.
 - [x] 2.6 Log spend in `assets/wip/w1/README.md`. 2026-11-29: logged. Region screenshots moved to 3.8 (new art not laid
   until 3.2-3.4).
 

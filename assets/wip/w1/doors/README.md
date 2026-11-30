@@ -5,6 +5,9 @@ from the bible (`dungeons_*.md`, `dungeon_ingouma.md`). Ids: `ids.txt` (name, ke
 other candidates stay in review on PixelLab. Strip: `art/worldtiles/w1/doors.png`; props `entry_<name>` in `w1`.
 Not laid: 3.1 places sites.
 
+**Ruled 2026-11-29 (the user):** no picture stands for a place. Removed from `w1`: ingouma, ihizingo, shegambea,
+omomi, inggomi (files kept for the record). The rest are a mouth or one building inside a site built as terrain.
+
 | Door | Look |
 |---|---|
 | gnoll_burrows | tunnel in a thornscrub bank, bone totem (High Road A) |
