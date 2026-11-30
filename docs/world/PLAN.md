@@ -59,7 +59,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   factions, citygen key); "The Maze". No save migration (ruled).
 - [x] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed). 2026-11-30:
   homes per §8; pool heroes wait at `world.home`; `join` conditions (Cond) and `fee`; fallen rise at home.
-- [ ] 3.7 Encounters and wanderers by region and tier.
+- [x] 3.7 Encounters and wanderers by region and tier. 2026-11-30: `wander:`/`standing:` per band and biome;
+  lists cut to the place's levels; 47 standing groups at `levelAt`; outdoor wander chance 0.35 -> 0.08 (PROVISIONAL,
+  sim/FINDINGS.md).
 - [ ] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).
 - [ ] 3.9 Update `METHOD.md`; regenerate `w1-gaps.md`.
 

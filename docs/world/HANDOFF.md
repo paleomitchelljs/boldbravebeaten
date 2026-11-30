@@ -73,7 +73,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Pass hamlets props only; gorge and pass have no encounters but minotaurs; 7,7 wandering list empty (D6, D7).
 - [ ] Falls only on southward rivers; rivers through canyon walls; temperature unused.
 - [ ] Art: sea hue, dune variety, canopy 2x2 steps, straight south coast (row 8). `w1-gaps.md`.
-- [ ] Generated places: no encounters; levels untested (PLAN 3.7).
+- [ ] Encounters (3.7): standing groups few where open ground is scarce (Barjiy 1, Hegemony 5, jungle and desert
+  biomes 0). Tier III-IV thin (ogre, drake, wyvern, sarnak knights, big goblin/kobold bands). Gorge hounds and
+  ogres: check v the fauna ruling (reptiles on W1). Suracayl and Legion groups wander outside their sites: check v
+  bible. Tiers by `levels` and group size only: 3 standing groups checked with tiers.js (L2-3: 75-100% won).
 
 ## Walked towns
 - [ ] User to see Zhomelonga. Flat-mat roofs, no ships, small palace, ridge seam.
