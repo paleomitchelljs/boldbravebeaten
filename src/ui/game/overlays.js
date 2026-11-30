@@ -246,12 +246,12 @@
       close();
       game.render();
     };
-    const choices = fallen.map((f) => h('button', { class: 'primary', onclick: () => join(f.id) }, `Take ${f.name}'s place`));
-    if (room) choices.push(h('button', { class: 'primary', onclick: () => join(null) }, 'Join us'));
+    const choices = r.canJoin ? fallen.map((f) => h('button', { class: 'primary', onclick: () => join(f.id) }, `Take ${f.name}'s place`)) : [];
+    if (room && r.canJoin) choices.push(h('button', { class: 'primary', onclick: () => join(null) }, r.fee && !(r.feeFree && G.Cond.test(w, r.feeFree)) ? `Join us (${r.fee} gold)` : 'Join us'));
     return shell(r.name, h('div', { class: 'stack' },
       h('div', { class: 'row' }, UI.Sprites.portrait({ look: r.look, name: r.name }, 72), h('p', null, `“${r.pitch}”`)),
       h('p', { class: 'small muted' }, `Level ${r.level}. ${gear.join(', ')}.`),
-      choices.length ? null : h('p', { class: 'muted' }, 'Your company is full. Come back when you need someone.'),
+      choices.length ? null : h('p', { class: 'muted' }, r.canJoin ? 'Your company is full. Come back when you need someone.' : `${r.name} will not come yet.`),
       h('div', { class: 'row' }, ...choices, h('button', { onclick: close }, 'Not now'))), close);
   };
 

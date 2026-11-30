@@ -24,7 +24,9 @@ kits:
   - {id: staff, name: Staff and ward, wield: staff, sidearm: null, armor: padded, shield: null, blurb: "A staff to lean on. Spend the feats on words."}
 # The heroes (the user, 2026-11-02): New Game shows every one of the presets and the recruits as a portrait; the
 # player picks some and begins with them as they are or edits them. Each has an `id`, a `blurb` for the portrait
-# card, and a home square in a place (`place`, `at`) where those not picked wait to be recruited (with `pitch`).
+# card, and where those not picked wait to be recruited (with `pitch`): a home square in a place (`place`, `at`), or
+# `pool: true` (Beren, Cyrus, Lorc: any start; they wait near the chosen start town's square, World.recruits).
+# `join` (a condition map, game/conditions.js) must hold to recruit; `fee` gold is paid unless `feeFree` holds.
 # A new game begins with 1 to 6 of them (rules.yaml game.party.size).
 presets:
   # The default party (the user, 2026-10-28; level 1 since 2026-11-09): 40 attribute points each. `skills` and
@@ -35,8 +37,7 @@ presets:
   - id: beren
     name: Beren
     blurb: "Three winters in plate. Quiet, steady, still standing."
-    place: bz_8_8
-    at: [48, 47]
+    pool: true
     pitch: "I've slept in this plate three winters. The dents are mine. Everything that put them there is dead."
     kit: sword
     level: 1
@@ -51,8 +52,7 @@ presets:
   - id: lorc
     name: Lorc
     blurb: "Longbow, keen eye, a keeper's quiet. Keeps his distance."
-    place: bz_8_8
-    at: [55, 47]
+    pool: true
     pitch: "I was a keeper on the hill estates before the wolves came down. Same eye I always had. Different things in it now."
     kit: bow
     level: 1
@@ -69,8 +69,7 @@ presets:
   - id: cyrus
     name: Cyrus
     blurb: "Quick hands, light feet, sharp tongue. Nothing heavy."
-    place: bz_8_8
-    at: [49, 49]
+    pool: true
     pitch: "I owe three men money and two of them are dead, so the debt situation is improving. Anything heavier than a gambeson is for people who can't get out of the way."
     kit: rapier
     level: 1
@@ -83,8 +82,9 @@ presets:
   - id: jabiku
     name: Jabiku
     blurb: "Life mage. Drains what won't die, mends what shouldn't."
-    place: bz_8_8
-    at: [55, 49]
+    place: bz_2_7
+    at: [9, 35]
+    join: {flag: ritromgago_done}
     pitch: "I've held three people together who should have been dead. Two of them stayed that way. Your odds are better with me than without."
     kit: staff
     level: 1
@@ -106,8 +106,11 @@ recruits:
   - id: kalavar
     name: Kalavar
     blurb: "Orc sellsword. Heavy blade, mail, no apologies."
-    place: bz_8_8
-    at: [48, 51]
+    place: bz_7_9
+    at: [54, 57]
+    join: {any: [{gold: 150}, {flag: kalavar_freed}, {flag: kalavar_duel_won}]}
+    fee: 150
+    feeFree: {any: [{flag: kalavar_freed}, {flag: kalavar_duel_won}]}
     pitch: "The road south is thick with things that kill people, and I'm better at it than most of them. If your coin's good, so am I."
     kit: sword
     level: 1
@@ -122,8 +125,8 @@ recruits:
   - id: jadier
     name: Jadier
     blurb: "Dragonkin. Two blades, restless, spoiling for a fight."
-    place: bz_8_8
-    at: [56, 51]
+    place: bz_2_7
+    at: [60, 28]
     pitch: "I've been sitting in this village since the rains, and if I fight one more rat I'll start biting back. Take me somewhere that bleeds."
     kit: rapier
     level: 1
@@ -139,8 +142,9 @@ recruits:
   - id: crusader
     name: The Crusader
     blurb: "Plate, heater, a longsword, and an oath he won't explain."
-    place: bz_8_8
-    at: [55, 52]
+    place: bz_5_2
+    at: [56, 28]
+    join: {flag: ibrati_lodge_standing}
     pitch: "I was given a name and told to walk south until I found it. I haven't. The road goes on and so do I."
     kit: sword
     level: 1
@@ -155,8 +159,8 @@ recruits:
   - id: spawnee
     name: Spawnee
     blurb: "Spellsword. Fire at range, a blade up close, practical about both."
-    place: bz_8_8
-    at: [62, 52]
+    place: bz_5_2
+    at: [60, 28]
     pitch: "I burned a man's shield off his arm at twenty paces last month. Up close I use the sword. Something always works."
     kit: sword
     level: 1

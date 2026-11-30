@@ -76,7 +76,7 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   const party = World.party(Game.world);
   assert.deepEqual(party.map((c) => c.name), ['Beren the Bold', 'Kalavar', 'Spawnee', 'Jadier']);
   assert.equal(B.Character.wieldedWeapon(party[0]).type, 'warhammer');
-  assert.deepEqual(World.recruits(Game.world, 'bz_8_8').map((r) => r.id).sort(), ['crusader', 'cyrus', 'jabiku', 'lorc']);
+  assert.deepEqual(World.recruits(Game.world, 'bz_8_8').map((r) => r.id).sort(), ['cyrus', 'lorc'], 'the pool waits in Isdi; the others at home');
   check('explore after new game');
   Explore.leave(Game.world, 'karvar');
   // Begin, with the default four.

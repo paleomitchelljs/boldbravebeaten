@@ -125,6 +125,7 @@
   }
   const homeOf = (world) => world.home || (startOf() || {}).town;
   // Where the heroes rise again: the start city that is home.
+  const homePlace = (world) => (((content().places || {})[homeOf(world)] || {}).at || {}).place;
   const homeGo = (world) => startGo((((content().start || {}).starts || []).find((s) => s.town === homeOf(world)) || {}).id);
 
   function create(specs, opts) {
@@ -421,11 +422,37 @@
   // too) who will join: to take a fallen member's place, or into an empty one.
   // PROVISIONAL (the user, 2026-11-09, for testing): a hero who falls is back at their home square, as their spec
   // stands, and can be recruited again, so play can go on for ever.
-  const recruitDefs = () => heroes().filter((r) => r.id && r.place);
+  const recruitDefs = () => heroes().filter((r) => r.id && (r.place || r.pool));
   const fallenHero = (world, id) => { const c = world.chars[(world.recruited || {})[id]]; return !!c && c.status.dead; };
+  // A free walkable square near (x, y) in a place: nearest first, never the arrival square itself, none in `used`.
+  function freeNear(placeId, x, y, used) {
+    const stub = { place: placeId, maps: {} }, E = G.Explore;
+    const ok = (px, py) => { const c = E.peek(stub, px, py); return !c.solid && !['enter', 'stairs', 'trap', 'door', 'water', 'wall', 'rock'].includes(c.kind) && !used.some((u) => u[0] === px && u[1] === py); };
+    for (let r = 2; r <= 8; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (Math.max(Math.abs(dx), Math.abs(dy)) === r && ok(x + dx, y + dy)) return [x + dx, y + dy];
+    return [x, y];
+  }
+  // Where a hero waits: their own home square; the pool heroes (and any who fell) wait at home, the start town,
+  // each on a free square near its own.
+  function siteOf(world, r, used) {
+    const home = (r.pool || fallenHero(world, r.id)) ? (content().places[homeOf(world)] || {}).at : null;
+    if (home) return { place: home.place, at: freeNear(home.place, home.x, home.y, used) };
+    return { place: r.place, at: r.at };
+  }
+  // Can this hero be asked now? Their `join` condition (conditions.js) must hold; the fallen who have earned it are
+  // not asked twice. `fee` gold goes on the table unless `feeFree` holds.
+  function joinCheck(world, r) {
+    if (fallenHero(world, r.id) || !r.join || G.Cond.test(world, r.join)) return { ok: true };
+    return { ok: false, reason: `${r.name} will not come yet.` };
+  }
   function recruits(world, placeId) {
-    const taken = world.recruited || {};
-    return recruitDefs().filter((r) => (!taken[r.id] || fallenHero(world, r.id)) && (!placeId || r.place === placeId));
+    const taken = world.recruited || {}, used = [], out = [];
+    for (const r of recruitDefs()) {
+      if (taken[r.id] && !fallenHero(world, r.id)) continue;
+      const site = siteOf(world, r, used);
+      used.push(site.at);
+      if (!placeId || site.place === placeId) out.push(Object.assign({}, r, site, { canJoin: joinCheck(world, r).ok }));
+    }
+    return out;
   }
   // What a recruit could do for this party: the fallen they could replace, and whether there is an empty place.
   function recruitOptions(world) {
@@ -436,6 +463,10 @@
     const spec = recruitDefs().find((r) => r.id === id);
     if (!spec) return { ok: false, reason: 'No one by that name.' };
     if ((world.recruited || {})[id] && !fallenHero(world, id)) return { ok: false, reason: `${spec.name} is already with you.` };
+    const rising = opts && opts.rise;
+    if (!rising) { const j = joinCheck(world, spec); if (!j.ok) return j; }
+    const fee = !rising && !fallenHero(world, id) && spec.fee && !(spec.feeFree && G.Cond.test(world, spec.feeFree)) ? spec.fee : 0;
+    if (fee && world.gold < fee) return { ok: false, reason: `${spec.name} wants ${fee} gold.` };
     let slot = -1;
     if (replaceId) {
       slot = world.partyIds.indexOf(replaceId);
@@ -456,6 +487,7 @@
       logLine(world, `${c.name} joins the party.`, 'info');
     }
     if (spec.arrows) world.supplies.arrows += spec.arrows;
+    world.gold -= fee;
     (world.recruited = world.recruited || {})[id] = c.id;
     return { ok: true, char: c };
   }
@@ -466,14 +498,14 @@
     const back = [];
     for (const [id, cid] of Object.entries(world.recruited || {})) {
       if (!fallenHero(world, id) || !world.partyIds.includes(cid)) continue;
-      const res = recruit(world, id, cid, { level: world.chars[cid].level });
+      const res = recruit(world, id, cid, { level: world.chars[cid].level, rise: true });
       if (res.ok) back.push(res.char.name);
     }
     return back;
   }
 
   G.World = {
-    LOOKS, makeCharacter, growAlongPlan, settle, presetParty, heroes, trialParty, startOf, startGo, homeOf, homeGo, create, party, living, active,
+    LOOKS, makeCharacter, growAlongPlan, settle, presetParty, heroes, trialParty, startOf, startGo, homeOf, homePlace, homeGo, create, party, living, active,
     logLine, advance, clockText, isNight,
     flag, setFlag,
     goodDef, goodCount, addGood, removeGood, loadSupplies, collectSupplies,
