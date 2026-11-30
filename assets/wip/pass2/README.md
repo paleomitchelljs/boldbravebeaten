@@ -23,6 +23,20 @@ Ruled: spend to ≥ 7000 used this cycle, then check in (the user, 2026-11-30). 
 | Batch 8: joins, wall feet, wanted, ground | joins savanna-rise, rise-granite, cavefloor-rock, sand-marsh, lake-cavefloor, sand-savanna, savanna-jungle, savanna-meadow, ash-granite, sand-rocksalt, road-limestone, marsh-jungle; tall feet lava, swamp, lake v cave rock; lavadeck2, oasis2, swampdeep, scree_granite, crackedmud, fordstones, plankbridge, reefshallows, wildflowers, bamboo, elephantgrass, cavemoss, obsidian2; re-rolls wildflowers2, plankbridge2 | 750 |
 | | | **3505** (balance 2991) |
 
+## Use (3.10b, 2026-11-30)
+| Use | Sets |
+|---|---|
+| Overworld ground (3.10c) | badlands, crackedmud, dunes_high, elephantgrass, heather, lakeice, mangrove, peatbog, reedbed, reefshallows, scorched, scree_granite, shorerocks, snowmeadow, tundra, wildflowers2, lavacrust, obsidian2, fordstones, swampdeep, oasis2, cenotetop |
+| Overworld canopy and cliffs (3.10c) | oakforest, pineforest, snowpines, frostforest, junglecanopy, bamboo (weak), mesacliff, chalkcliff, crevasse, thornscrub |
+| Overworld farmland, by towns (3.10c/d) | ploughed, wheat, orchard, vineyard, ricepaddy |
+| Overworld joins (3.10c, as worldgen needs) | every `join_*` but cavefloor_rock, lake_cavefloor |
+| Towns (3.10d) | pave_saurian, pave_granite, pave_brick, pave_limestone, pave_sandstone, pave_basalt, quay, deck_stilts, plankbridge2, gravelpath, graveyard, stockade, junglepave, saltglaze |
+| Surface ruins (phase 5 sites) | buried, drownedsteps, frogruin, frogruinwall, frogwall, sandruinwall, marble, rampart |
+| Dungeons (phase 5) | brine, catacomb, cavemoss, caveriver, cellar, cenotegreen, cistern, cryptwall, foot_lava_rock, foot_swamp_rock, foot_lake_rock, forgegrate, hornwall, icecave, icewall, join_cavefloor_rock, join_lake_cavefloor, lavadeck, lavadeck2, lavawall, librarytile, milkpool, minerails, mushrooms, ossuary, palacecarpet, saltcave, saltpan, saltwall, sewer, waterwall, fevergarden, shipdeck, deepswamp |
+| Superseded | wildflowers (wildflowers2), plankbridge (plankbridge2), oasis (oasis2), obsidian (obsidian2) |
+
+Convert an overworld or town set: `~/.venvs/worldsim/bin/python tools/w1sheet.py assets/wip/pass2/sheets/NAME.png art/worldtiles/w1/NAME.png`.
+
 ## Wired
 - City kits: `assets/world/cities.yaml` (`iitanii_house` → house2; `sozhozengo_arcade`, `froglok_*`, `sarnak_*`,
   `freecities_earth`). Used by the Sozhozengo, Edhavab, Insoma, Muulautlu, Ixiumu, Moelra plans.

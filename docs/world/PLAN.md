@@ -76,8 +76,8 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   - [x] a. `tools/w1sheet.py`: a raw PixelLab sheet -> the `w1` look (each chained ground swapped pixel for pixel to
     w1's toned tile; the rest graded as `tools/grade.py`; savanna toned) and its `-cut`. Checked: w1 grounds = raw
     ground graded + motifs out (plaingrounds), so a pixel match is exact. 2026-11-30: done; 27 grounds mapped.
-  - [ ] b. Sort tile pass 2 by use (`assets/wip/pass2/README.md` "Use": overworld, town, dungeon). Dungeon sets wait
-    for phase 5.
+  - [x] b. Sort tile pass 2 by use (`assets/wip/pass2/README.md` "Use": overworld, town, dungeon). Dungeon sets wait
+    for phase 5. 2026-11-30: done (README "Use").
   - [ ] c. Overworld: wire each overworld set as a `w1` terrain (letter in `data/rules.yaml`), laid by worldgen from
     the GIS cells (biome, relief, wetness, temperature) or bands; regenerate, joins 0, look per region.
   - [ ] d. Towns: paving per culture in citygen streets; quays, decks.
