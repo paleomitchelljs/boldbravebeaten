@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: c1380359
+Last updated at commit: e701cb6b
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
@@ -14,8 +14,9 @@ at 6650. Melee and magic wait unless the user says.
    plans and W1 need (plans' "Art" sections; existing figures with missing clips), in a new ledger section
    (`docs/guide/ANIMATION-LEDGER.md`), within budget; check in at 6650 means ask the user for more first. Step 3: list
    sprites for the user to generate. Step 4: animate the White (pull `Vox` first if it exists).
-2. 3.4: lay the walked cities' street plans with the kits (citygen stamps, `town.plan`), in order.
-3. 5.0 calendar, then phase 5 builds in `DUNGEONS.md` order. Rulings still open per plan ("Rulings wanted"); cross-plan
+2. 3.4: Isdi, Iitanii laid (2026-11-30). Ask the user: keep their ≈1° site moves or shrink the cities. Then the
+   other walked cities in order (Sozhozengo, Edhavab, Insoma, Muulautlu, Ixiumu, Moelra), same method; no spend.
+3. 5.0 calendar done (drafts: months, stormy nights, salvage sale; world HANDOFF). Phase 5 builds in `DUNGEONS.md` order. Rulings still open per plan ("Rulings wanted"); cross-plan
    ones ruled (`DUNGEONS.md`). Ask the user per plan before its build.
 4. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
    set. Full `node --test` ≈10 min: background.
