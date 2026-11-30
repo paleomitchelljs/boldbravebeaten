@@ -38,7 +38,7 @@ tones, simple bold shapes" for the jungle side (the jungle set's own wording).
 ## Faults to fix by hand before use (free pixel edits)
 
 - `jdune`: a thin yellow rim where the sand meets the jungle floor.
-- `sea`: the deep water came out indigo rather than navy; shift its hue toward the lake water's.
+- `sea`: the deep water came out indigo rather than navy; shifted toward the lake water's in `art/worldtiles/w1/sea.png` (3.2).
 
 ## Wiring (done, 2026-11-24)
 
@@ -107,7 +107,14 @@ Balance fell 125 for 100 of these: character jobs not from this session ran on t
 | `dunes`: beach sand -> dune ridges (flat) | cfd21ca5 | 25 |
 | `cenote`: lake water -> jungle floor, limestone wall (0.25). **Weak**: no white wall, reads as a jungle bank. Not wired; retry with an unchained upper or a taller transition | 017775c9 | 25 |
 
-Wired: `w1` terrains `glass`, `ice`, `dunes`; letters `⊙ ⌗ ∾`. Salt: not made (recolour of `dunes`'s upper, free, when laid).
+Wired: `w1` terrains `glass`, `ice`, `dunes`; letters `⊙ ⌗ ∾`. Salt: made 3.2, below.
+
+## 3.2 recolours (2026-11-30; free, 0 credits)
+
+| What | From | Change |
+|---|---|---|
+| `sea` toned: deep water (hue > 0.58) hue -0.115, sat x1.25, value x0.82; lake side and rim untouched. Wired with corners read the other way up (as `swamplake`), `over: water`. `-cut` made with inverted `--corners`, so the lake-water pixels are cut and the animated water shows | `sheets/sea` | `art/worldtiles/w1/sea.png`, `sea-cut.png` |
+| `salt`: `dunes`' upper to salt crust (hue 0.115, sat 0.075, value 0.925 + 0.3 x (v - 0.85): ridges flattened); sand (lower palette) exact. Wired `over: sand` | `sheets/dunes` | `art/worldtiles/w1/salt.png`, `salt-cut.png` |
 
 ## World phase 2, settlements (2.4; 2026-11-29; balance 7387 -> 7217, 170, all ours)
 
