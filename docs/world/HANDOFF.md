@@ -5,7 +5,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 ## Rulings
 - [ ] Look at the preview (v9): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. Register markers, 64 grid.
 - [x] Fauna (2026-11-29): reptiles on W1, mammals on Uvue. Dwarves include gnomes (Exeomo crew from Mihlin). New
-  characters placed (bible `art_inventory.md`); new dungeon Namba (§2). Open: redraw the White to fit its sprite?
+  characters placed (bible `art_inventory.md`); new dungeon Namba (§2); the White redrawn to its sprite. Open:
   Nambawia (58,658, record) into the register at 3.1?
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
   melee); barge as a road kind (3.2).

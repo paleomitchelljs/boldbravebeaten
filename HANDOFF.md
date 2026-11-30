@@ -14,7 +14,7 @@ until 3.2). Melee and magic wait unless the user says.
    `docs/guide/PIXELLAB.md`. Budget 745, spent ≈261 by the balance (7402 left; stop 6918). Log spend.
 2. 2.3 leftovers: retry `cenote` (`assets/wip/w1/README.md`, last section); sea set wired with 3.2's ocean class.
 3. Then 2.5 doors (`ART.md` table), 2.6, then phase 3 (3.1 sets `grid.size: 64`, `streams.strahler: 3`).
-4. Open rulings: `docs/world/HANDOFF.md` "Rulings" (new: redraw the White to its sprite; Nambawia into the register).
+4. Open rulings: `docs/world/HANDOFF.md` "Rulings" (new: Nambawia into the register).
 
 ## Tracks
 | Track | Plan | Open items | Next |
