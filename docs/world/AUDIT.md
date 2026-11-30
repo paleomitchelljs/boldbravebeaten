@@ -48,7 +48,7 @@
 | `sly_corvin`, `wren_urchin` | cellars | redraw | Assay fences in Karvar |
 | `warden_ysa` | Lantern Order | keep | Lantern Order is bible (§6 17); move to Isdi |
 | `gnome_*` (5) | gnomes of the fort | keep | ruled 2026-11-29: dwarves include gnomes; a Mihlin crew hired by the Ring, stranded |
-| `arvir_npc` | Arvir | keep | orc slave pen; hero later (§8) |
+| `arvir_npc` | Arvir | keep | NPC, not playable (ruled 2026-11-29); unplaced, to redraw |
 | `citizens.yaml` | citygen placeholders | regenerate per city | 3.4 |
 
 ## Quests (`quests.yaml`)

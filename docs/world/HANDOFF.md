@@ -17,7 +17,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Defeat: old "wake in Stone Bridge" menu; party should reappear together (swap option); save at any village, set
   return place.
 - [ ] Merchant and trainer NPCs can't be triggered in town.
-- [ ] Heroes found in the world (Arvir, orc slave pen) (`OVERWORLD.md` §8).
+- [ ] Heroes: homes for the dragonborn lord and Thysgnon (`OVERWORLD.md` §8). Arvir, Thief: not playable (ruled).
 - [ ] Kawe sprite: the user to make (D8).
 - [ ] D-pad movement exploring; fight camera should follow a move's reach.
 - [ ] Kalavar's east/west walls flipped; kobold den entered north then walked south.

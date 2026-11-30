@@ -317,12 +317,16 @@ any start, not placed in the world. The rest wait at home. Homes go to `start.ya
 |---|---|---|
 | Beren, Cyrus, Lorc | — (New Game pool) | picked at start |
 | Kalavar | orc camp, High Road | bought out, pit duel, or freed |
-| Arvir | orc slave pen | freed (NPC now; hero later) |
+| Dragonborn lord (art ca505156; name to come) | to come | — |
+| Thysgnon | to come | — |
 | Jadier | Numbagagu | free |
 | Jabiku | Ritromgago | after Ritromgago (ally, D8) |
 | Spawnee | Iitanii | free |
 | Crusader | Iitanii, Ibrati Lodge | Lodge standing |
 | Tevax | trial only | — |
+
+Not playable (ruled 2026-11-29): Arvir (NPC, unplaced; `arvir_npc` stays in the slave pen until redrawn); the Thief
+(recurring pseudo-villain, written later).
 
 ## 9. Keep slots
 Spec for 3.2 (`tools/worldgen.js`):
