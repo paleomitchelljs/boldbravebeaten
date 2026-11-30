@@ -23,6 +23,7 @@ Every doc, by category. Add new docs here.
 |---|---|
 | `docs/world/PLAN.md` | Phases 1-5. |
 | `docs/world/HANDOFF.md` | Open items. |
+| `docs/world/CHECKS.md` | 3.8: W1 checks (tools, pace, reach, tiers, shots). |
 | `docs/world/OVERWORLD.md` | Phase 1: rulings, sites, tiers, roads, terrain, levels, entrances, followers, keep slots. |
 | `docs/world/AUDIT.md` | 1.10: existing world content v the bible. |
 | `docs/world/ART.md` | Phase 2: art list, estimates. |
