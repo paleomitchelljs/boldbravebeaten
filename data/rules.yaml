@@ -265,6 +265,9 @@ game:
     "⁂": {name: Thornscrub, tile: thorn, fight: rough, color: "#8a7a48"}       # world phase 2 (3.2 lays it)
     "❄": {name: Snow, tile: snow, fight: rough, color: "#e8eef2"}
     "◇": {name: Glacier, wall: true, tile: glacier, color: "#a8c8e0"}
+    "⊙": {name: Green glass, tile: glass, color: "#2f7a4a"}
+    "⌗": {name: Ice, tile: ice, fight: shallows, color: "#cfe0ee"}       # ice = shallows until melee rules a slip
+    "∾": {name: Dunes, tile: dunes, fight: rough, color: "#d8b060"}
     "∩": {name: Rise, tile: jhill, color: "#a06a3a"}
     "▵": {name: Mossy crags, wall: true, tile: jslope, color: "#5a6a4a"}
     "◫": {name: Canyon crags, wall: true, tile: cledge, color: "#838c96"}

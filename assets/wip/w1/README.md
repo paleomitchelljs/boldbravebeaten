@@ -94,3 +94,17 @@ Rerun both after `tools/plaingrounds.py` remakes a sheet.
 Wired: `w1` terrains `thorn`, `snow`, `glacier`; ground letters `⁂ ❄ ◇` (`data/rules.yaml`); sprite `frost_tree`. Not laid
 yet: worldgen emits them from 3.2 (bands). Not run through `tools/plaingrounds.py` yet (do it once laid and seen).
 Not seen in the game.
+
+## World phase 2, ground sets B and C (2026-11-29; balance 7527 -> 7402)
+
+Balance fell 125 for 100 of these: character jobs not from this session ran on the account at the same time
+(890bfe67, 2ca8dcd9). The A pass's 136 likely includes some too.
+
+| What | Id | Generations |
+|---|---|---|
+| `glass`: grass -> fused green glass (flat) | 2f70ca6a | 25 |
+| `ice`: lake water -> frozen lake (flat) | f94ca886 | 25 |
+| `dunes`: beach sand -> dune ridges (flat) | cfd21ca5 | 25 |
+| `cenote`: lake water -> jungle floor, limestone wall (0.25). **Weak**: no white wall, reads as a jungle bank. Not wired; retry with an unchained upper or a taller transition | 017775c9 | 25 |
+
+Wired: `w1` terrains `glass`, `ice`, `dunes`; letters `⊙ ⌗ ∾`. Salt: not made (recolour of `dunes`'s upper, free, when laid).

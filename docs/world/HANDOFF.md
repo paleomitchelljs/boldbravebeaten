@@ -3,6 +3,7 @@
 Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Rulings
+- [ ] PixelLab: character jobs (890bfe67, 2ca8dcd9) ran on the account during phase 2 spend; yours? (ledger counts the balance).
 - [ ] Look at the preview (v9): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. Register markers, 64 grid.
 - [ ] Audit (`AUDIT.md`): fauna not in the bible (chokidai, eolambia, beakbear, mirage cat): keep?
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
