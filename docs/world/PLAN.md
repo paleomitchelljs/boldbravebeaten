@@ -17,8 +17,8 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 - [x] 1.7 Entrances table (§7). 2026-11-29.
 - [x] 1.8 Followers' homes and conditions (§8). 2026-11-29.
 - [x] 1.9 Keep slots (§9). 2026-11-29.
-- [ ] 1.10 Content audit -> `AUDIT.md`: every world item in `data/` (places, maps, towns, citizens, NPCs, quests,
-  factions, encounters, monster names) v the bible: keep, rename, redraw or drop.
+- [x] 1.10 Content audit -> `AUDIT.md`: every world item in `data/` (places, maps, towns, citizens, NPCs, quests,
+  factions, encounters, monster names) v the bible: keep, rename, redraw or drop. 2026-11-29.
 - [ ] 1.11 `--preview`; republish https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
 
 ## Phase 2. Overworld art (`ART.md`)

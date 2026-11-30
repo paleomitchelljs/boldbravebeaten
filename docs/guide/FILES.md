@@ -23,7 +23,8 @@ Every doc, by category. Add new docs here.
 |---|---|
 | `docs/world/PLAN.md` | Phases 1-5. |
 | `docs/world/HANDOFF.md` | Open items. |
-| `docs/world/OVERWORLD.md` | Phase 1: rulings, site register, followers. |
+| `docs/world/OVERWORLD.md` | Phase 1: rulings, sites, tiers, roads, terrain, levels, entrances, followers, keep slots. |
+| `docs/world/AUDIT.md` | 1.10: existing world content v the bible. |
 | `docs/world/ART.md` | Phase 2: art list, estimates. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |
 | `docs/world/dungeons/*.md` | Per-dungeon plans (phase 4). |
