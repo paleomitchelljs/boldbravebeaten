@@ -33,6 +33,8 @@ terrain:
                                           # a head out on open land rises from a spring pond about `spring` squares across
   falls: {drop: 0.4, char: "≀", label: "A waterfall, loud over the rim"}   # a waterfall where a river drops this much (km)
                                           # from one cell to the next, flowing south
+  frost: {elev: 1.25, glacier: 1.6}      # the Frost Line (km), in a band with a frost rule: above `elev` snow for walkable ground,
+                                          # ice for lakes, no trees; whole blocks of summit above `glacier` are glacier
 
 # Regions: each square's is the raster's biome there (grassland and temperate forest G, jungle J, desert D; above
 # `terrain.upland` the highland H, save the desert), its edge
@@ -45,13 +47,15 @@ regions:
     look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28}
     mossBand: 1
     dryBand: 2          # squares of dry grass where the grassland meets the desert
-    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞"}
+    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
     scatter:
       ground: {oak: 0.003, broadleaf: 0.002, gbush: 0.006, grass_tuft: 0.03, meadow: 0.02, wildflowers: 0.015, flowerbush: 0.004, boulder: 0.002}
       dry: {tallgrass_gold: 0.05, drygrass: 0.02, acacia: 0.008, boulder: 0.004}
       woods: {oak: 0.14, broadleaf: 0.06, birch: 0.06, pine: 0.04, gbush: 0.05, grass_tuft: 0.04}
       hill: {boulder: 0.02, pine: 0.012, grass_tuft: 0.03}
       swamp: {reeds: 0.12, mossdead: 0.02}
+      thorn: {thornbush: 0.04, drygrass: 0.03, acacia: 0.004, boulder: 0.004}
+      snow: {frost_tree: 0.03, boulder: 0.006, rocks: 0.004}
       sand: {pebbles: 0.01, drygrass: 0.01}
       gorge: {grass_tuft: 0.05, boulder: 0.02, rocks: 0.012, gbush: 0.008, dead_tree: 0.004}   # a ravine's floor (a gorge, a pass)
       shore: {reeds: 0.2}
@@ -70,11 +74,13 @@ regions:
     look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24}
     mossBand: 2
     murky: true         # its rivers run as swamp water, ringed with marsh
-    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪"}
+    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
     scatter:
       ground: {kapok: 0.02, strangler: 0.01, bush: 0.025, ferns: 0.03}
       woods: {kapok: 0.14, strangler: 0.07, mossoak: 0.04, mossleaning: 0.03, ferns: 0.05}
       swamp: {mangrove: 0.06, cypress: 0.04}
+      thorn: {thornbush: 0.03, bush: 0.02, ferns: 0.02}
+      snow: {frost_tree: 0.03, boulder: 0.006, rocks: 0.004}
       hill: {mossoak: 0.02, ferns: 0.03}
       sand: {palm: 0.03, youngpalm: 0.02}
       shore: {reeds: 0.12}
@@ -82,24 +88,76 @@ regions:
   H:
     look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28}
     mossBand: 1
-    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞"}
+    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
     scatter:
       ground: {pine: 0.004, birch: 0.003, boulder: 0.006, rocks: 0.003, grass_tuft: 0.03, meadow: 0.012, wildflowers: 0.006, standing_stone: 0.0004}
       dry: {tallgrass_seed: 0.03, drygrass: 0.02, boulder: 0.008, rocks: 0.006, pine: 0.002}
       woods: {pine: 0.12, fir: 0.08, birch: 0.05, mossoak: 0.03, boulder: 0.01, ferns: 0.02}
       hill: {boulder: 0.025, pine: 0.015, rocks: 0.01, grass_tuft: 0.03}
+      thorn: {thornbush: 0.04, drygrass: 0.03, boulder: 0.008, rocks: 0.004}
+      snow: {frost_tree: 0.03, boulder: 0.008, rocks: 0.006}
       sand: {pebbles: 0.01}
       gorge: {grass_tuft: 0.05, boulder: 0.02, rocks: 0.012, gbush: 0.008, dead_tree: 0.004}
       shore: {rocks: 0.05, boulder: 0.03, reeds: 0.04}                  # stony shores: a highland lake has no marsh
       edge: {J: {mossoak: 0.03, ferns: 0.04}, G: {oak: 0.01, grass_tuft: 0.03}}
   D:
     look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28}
-    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧"}
+    chars: {ocean: "~", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘"}
     scatter:
       ground: {thornbush: 0.01, drygrass: 0.03, aloe: 0.006, pebbles: 0.012, boulder: 0.004, skull: 0.001, deadtree: 0.003}
       swamp: {palm: 0.1, palms: 0.04, grass_tuft: 0.04}
+      thorn: {thornbush: 0.04, drygrass: 0.02, boulder: 0.004}
       shore: {desert_reeds: 0.25, palm: 0.06}
       edge: {G: {drygrass: 0.05, bush: 0.02}}
+
+# Bands (tools/worldgen.js "Bands"; OVERWORLD §5): game regions over the biome regions. `box` is [lon west, lon east, lat south,
+# lat north], `edge` a noise (squares) on its sides; `rules` run in order, after the sites are stamped. Bounded by the site register
+# (OVERWORLD §2): the Southern Range by Nombangom, Teten, Molagago and the Ice fortress; Barjiy by Isdi and the High Road; the
+# Hegemony by Zhomelonga, Muawea and Shegambea; the Goblin Wastes by Exeomo, the temple and the salted fields; the Free
+# Cities by Edhavab, Iitanii, Sutan and the Naarar.
+bands:
+  - id: southern_range
+    box: [-92, -76, -21.5, -11.5]
+    edge: 4
+    rules:
+      - {frost: true}
+  - id: barjiy_high_road
+    box: [-76, -66, -22.5, -12.5]
+    edge: 4
+    rules:
+      - {set: thorn, from: [hill, dry], share: 0.7}
+  - id: hegemony
+    box: [-97, -66, 3.5, 16]
+    edge: 4
+    rules:
+      - {pit: cenote, on: [ground, woods], reg: [J], density: 0.0005, size: [2, 4]}
+  - id: goblin_wastes
+    box: [-93, -77, -11.5, 3.5]
+    edge: 4
+    rules:
+      - {pit: sinkhole, on: [ground, dry], density: 0.001, size: [2, 4]}
+  - id: free_cities
+    box: [-113, -95, -19, 3]
+    edge: 3
+    rules:
+      - {set: dune, from: [ground, dry, sand], reg: [D], coast: 6}
+      - {set: dune, from: [sand], coast: 6, share: 0.5}
+  - id: south_coast
+    box: [-112, -69, -26.5, -17.5]
+    edge: 3
+    rules:
+      - {set: dune, from: [ground, dry, sand], reg: [D], coast: 6}
+      - {set: dune, from: [sand], coast: 6, share: 0.5}
+  - id: naarar_flats
+    box: [-103, -100.3, -11, -8.8]
+    edge: 3
+    rules:
+      - {set: salt, from: [ground, dry], share: 0.6}
+  - id: salted_fields
+    box: [-98.5, -95.5, -2.2, -0.3]
+    edge: 3
+    rules:
+      - {set: salt, from: [ground, dry, woods], share: 0.75}
 
 # Props the scatter lays (each a legend entry in the places it stands in).
 props:
@@ -140,6 +198,7 @@ props:
   cypress: {sprite: cypress, label: "A swamp cypress"}
   rocks: {sprite: rocks, label: "Fallen rock"}
   dead_tree: {sprite: dead_tree, label: "A dead tree, split by frost"}
+  frost_tree: {sprite: frost_tree, label: "A frost-killed pine"}
 
 # Each place's name and blurb, by [row, col]; a place with no name here is named by its neighbour, and listed in the gap
 # report. Names are the land's own words (the reference world's story bible: its rivers, lakes and the tongue spoken
@@ -661,12 +720,12 @@ sites:
       H: {kind: prop, sprite: rubble, label: "A trench going down into the ground (phase 5)", on: "·"}
       r: {kind: prop, sprite: ruinwall, label: "A trench wall, slumped", on: "·"}
 
-  # 12. Salted fields (salt ground in 3.2).
+  # 12. Salted fields (Uktiw and Mii'isib stood here: no site of their own): a salt crust stamp, and the `salted_fields` band round it.
   - id: salted_fields
     at: [-97.0, -1.25]
-    stamp: ["·····", "··F··", "·····"]
+    stamp: [" ⁘⁘⁘⁘⁘⁘⁘ ", "⁘⁘⁘⁘⁘⁘⁘⁘⁘", "⁘⁘⁘⁘F⁘⁘⁘⁘", "⁘⁘⁘⁘⁘⁘⁘⁘⁘", " ⁘⁘⁘⁘⁘⁘⁘ "]
     legend:
-      F: {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt (phase 5)", on: "·"}
+      F: {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt (phase 5)", on: "⁘"}
 
   - id: ibrati
     at: [-93.2, -2.2]
