@@ -7,10 +7,10 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 
 | # | Dungeon | Bible | Tiers | Existing | Plan | Built |
 |---|---|---|---|---|---|---|
-| 1 | High Road pass | `dungeons_road_wastes.md`; `cities_southeast.md` Sharjavar | I-II | `orc_castle`, `orc_mines` | [ ] | [ ] |
-| 2 | Karvar cellars | `dungeons_road_wastes.md` Smaller perils | I | `mill_cellars` | [ ] | [ ] |
-| 3 | Lost temple | `dungeons_road_wastes.md` | I-III | `temple_*` (7) | [ ] | [ ] |
-| 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [ ] | [ ] |
+| 1 | High Road pass | `dungeons_road_wastes.md`; `cities_southeast.md` Sharjavar | I-II | `orc_castle`, `orc_mines` | [draft](dungeons/high_road_pass.md) | [ ] |
+| 2 | Karvar cellars | `dungeons_road_wastes.md` Smaller perils | I | `mill_cellars` | [draft](dungeons/karvar_cellars.md) | [ ] |
+| 3 | Lost temple | `dungeons_road_wastes.md` | I-III | `temple_*` (7) | [draft](dungeons/lost_temple.md) | [ ] |
+| 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [draft](dungeons/exeomo_mine.md) | [ ] |
 | 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [ ] | [ ] |
 | 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [ ] | [ ] |
 | 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [ ] | [ ] |

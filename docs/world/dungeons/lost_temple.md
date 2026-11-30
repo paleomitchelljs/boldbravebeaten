@@ -120,7 +120,7 @@ Holdovers rewritten from the bible (AUDIT): `temple_waters` (Drowned Banks, Ysa)
 - [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
 
 ## Rulings wanted
-1. T1 on the surface or behind a door? The rule says a village is walked on the overworld. Rec: door map as OVERWORLD §7 now says (T1 is a dungeon area with 4 encounters, Tier I; the stamp draws the pyramid and wall on the overworld as landmark). If surface: T1 rows become a stamp and `temple_wall` joins it as raised wall tiles.
+1. T1 on the surface or behind a door? The rule says a village is walked on the overworld. Rec: door map as OVERWORLD §7 now says (T1 is a dungeon area with 4 encounters, Tier I; the stamp draws the pyramid and wall on the overworld as landmark). If surface: T1 rows become a stamp and `temple_wall` joins it as raised wall tiles. Lead (2026-11-30): CLAUDE.md rules a settlement or ruin built on the surface, walked on the overworld, or underground behind an entrance; a village on a door map breaks it. Default: surface parts on the overworld (stamp/overlay), only underground parts behind doors.
 2. Wall-top as its own place (archive option A) or a raised layer (B)? Rec: A until archers on the wall matter.
 3. Ntaba neutral by default; hostile only after standing falls. Rec: yes; the village is the setting for talkers, not a mob.
 4. Breath as an engine rule (beat counter, Statues inert between). Rec: build it; the alternative (a `pipeCut` flag only) loses the sneaking route.
