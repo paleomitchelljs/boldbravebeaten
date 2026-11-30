@@ -267,16 +267,16 @@ slots:
   "7,8": {name: "Oumiina", blurb: "Jungle along the Oumiina, the Snake Water, and the Honey River."}
   "7,9": {name: "The Orc Valley", blurb: "Forested highlands north of the Rain Sea, where the High Road comes out of its pass, and the orc legion keeps its castle and works its slaves in a quarry."}
   "7,10": {name: "Meije", blurb: "Forest along the Meije, the Forest Water."}
-  "8,1": {name: "Arimoanda", blurb: "The Old Plain north of Emagshir."}
-  "8,2": {name: "Varmoanda", blurb: "The Green Plain northeast of Emagshir."}
-  "8,3": {name: "Ale'aat", blurb: "The High Plain east of Emagshir."}
+  "8,1": {name: "Arimoanda", blurb: "The Old Plain north of Migbo."}
+  "8,2": {name: "Varmoanda", blurb: "The Green Plain northeast of Migbo."}
+  "8,3": {name: "Ale'aat", blurb: "The High Plain east of Migbo."}
   "8,4": {name: "Kagongo", blurb: "The Hills: grassland broken by rises."}
   "8,5": {name: "Naaherwer", blurb: "Jungle along the Naaherwer, the Green River, and the Dark River."}
   "8,6": {name: "Chiboli", blurb: "The Jungle, south of the plains."}
   "8,7": {name: "Jiynaash", blurb: "The southern range above the Jiynaash, the Snake River, west of Isdi."}
   "8,8": {name: "Isdi", blurb: "Forest and coast round Isdi, the seat of Barjiy."}
   "8,9": {name: "Iyinumbu", blurb: "Forest down to Iyinumbu, the Rain Sea, and the High Road climbing from Umu round its eastern shore."}
-  "9,1": {name: "Emagshir", blurb: "The dry southwestern tip, west of Migbo."}
+  "9,1": {name: "Migbo", blurb: "The dry southwestern tip, west of Migbo."}
   "9,2": {name: "Mayomo", blurb: "Grassland along the Mayomo, the Field Water, round the port of Migbo."}
   "9,3": {name: "Mojovenda", blurb: "The Yellow Plain on the southern coast."}
   "9,4": {name: "Chizinshimba", blurb: "Grassland round Chizinshimba, the Lion Lake."}
@@ -386,15 +386,15 @@ sites:
   # ---- Walked cities (§3: side 22 ≥ 60k, 18 25-60k, 14 < 25k; walled `fort` until ART.md 17 is bought) ----
   - id: isdi
     at: [-73.75, -19.75]
-    town: {kit: human, side: 18, wall: fort, record: barjiy_city}
+    town: {kit: human, side: 18, wall: fort, record: isdi}
     road: [beshwes, karvar, dummar, tsitnii]
   - id: zhomelonga
     at: [-80.25, 13.75]
-    town: {plan: zhomelonga_city}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
+    town: {plan: zhomelonga}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [sozhozengo, shezheua, numbagagu]
   - id: iitanii
     at: [-102.75, -4.75]
-    town: {kit: human, side: 18, wall: fort, record: burbuma_city}
+    town: {kit: human, side: 18, wall: fort, record: iitanii}
     road: [insoma, chirtavi, kherba, biyiniy]
   - id: sozhozengo
     at: [-84.75, 14.75]
@@ -425,13 +425,12 @@ sites:
     road: [eimouch]
 
   # ---- Menu towns (side 12 ≥ 25k, else 10), villages (8), hamlets (4) ----
-  # Karvar: the old Shiwgoiwo green and its services, moved (D3); the place `stonebridge` is its inn and yards until
-  # 3.5a renames it. Its mill cellars go with it.
+  # Karvar: the old Shiwgoiwo green and its services, moved (D3); the place `karvar` is its inn and yards. Its mill cellars go with it.
   - id: karvar
     at: [-73.25, -21.25]
     level: 1
     road: [dummar]
-    record: stonebridge        # its menu town: the doors א-ו are its six locations; `at` stands at stub
+    record: karvar        # its menu town: the doors א-ו are its six locations; `at` stands at stub
     stub: [8, 5]
     stamp:
       - "······················"
@@ -449,12 +448,12 @@ sites:
       - "······················"
     legend:
       I: {kind: prop, sprite: hu_inn, label: "The Tilted Cask (the inn)", on: "·"}
-      א: {kind: enter, location: tilted_cask, town: stonebridge, sprite: hu_inn_sign, label: "The Tilted Cask", on: "+"}
-      ב: {kind: enter, location: forge, town: stonebridge, sprite: hu_stall_red, label: "Brannock's Forge", on: "+"}
-      ג: {kind: enter, location: market, town: stonebridge, sprite: hu_stall_red, label: "The Market Row", on: "+"}
-      ה: {kind: enter, location: lantern_house, town: stonebridge, sprite: hu_shrine, label: "The Lantern House", on: "·"}
-      ו: {kind: enter, location: gatehouse, town: stonebridge, sprite: hu_milestone, label: "The Gatehouse", on: "+"}
-      ד: {kind: enter, location: yard, town: stonebridge, sprite: hu_hay_bale, label: "The Training Yard", on: "·"}
+      א: {kind: enter, location: tilted_cask, town: karvar, sprite: hu_inn_sign, label: "The Tilted Cask", on: "+"}
+      ב: {kind: enter, location: forge, town: karvar, sprite: hu_stall_red, label: "Brannock's Forge", on: "+"}
+      ג: {kind: enter, location: market, town: karvar, sprite: hu_stall_red, label: "The Market Row", on: "+"}
+      ה: {kind: enter, location: lantern_house, town: karvar, sprite: hu_shrine, label: "The Lantern House", on: "·"}
+      ו: {kind: enter, location: gatehouse, town: karvar, sprite: hu_milestone, label: "The Gatehouse", on: "+"}
+      ד: {kind: enter, location: yard, town: karvar, sprite: hu_hay_bale, label: "The Training Yard", on: "·"}
       K: {kind: prop, sprite: smithy, label: "The smithy", on: "·"}
       H: {kind: prop, sprite: hu_market_hall, label: "The shop", on: "·"}
       D: {kind: prop, sprite: cottage, label: "A cottage", on: "·"}
@@ -462,8 +461,8 @@ sites:
       V: {kind: prop, sprite: hu_well, label: "The well", on: "·"}
       L: {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", on: "·"}
       A: {kind: prop, sprite: signpost, solid: false, label: "A signpost: Isdi, Dummar, the High Road", on: "."}
-      P: {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: stonebridge, location: lantern_house}, on: "·"}
-      M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: stonebridge, location: market}, on: "·"}
+      P: {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: karvar, location: lantern_house}, on: "·"}
+      M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: karvar, location: market}, on: "·"}
   - id: umu
     at: [-70.25, -18.25]
     town: {kit: froglok, side: 10, record: umu}
@@ -481,7 +480,7 @@ sites:
     town: {kit: lizard, side: 12, record: yumbazhane}
   - id: muawea
     at: [-93.75, 10.25]
-    town: {kit: lizard, side: 12, record: muawi_city}
+    town: {kit: lizard, side: 12, record: muawea}
   - id: chirtavi
     at: [-101.25, -6.75]
     town: {kit: human, side: 12, record: chirtavi}
@@ -502,7 +501,7 @@ sites:
     road: [mozhimonyo]
   - id: migbo
     at: [-107.75, -23.75]
-    town: {kit: human, side: 14, record: emagshir_city}   # was 10: room for its six doors
+    town: {kit: human, side: 14, record: migbo}   # was 10: room for its six doors
     road: [kajam]
   - id: nombangom
     at: [-88.25, -15.25]

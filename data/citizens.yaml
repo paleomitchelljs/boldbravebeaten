@@ -18,7 +18,7 @@ zhomelonga_01_muweazemu:
   greeting: "A room within the walls is a privilege. The Court keeps a list of who sleeps where."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."}
-  home: {place: "zhomelonga_city", location: "sovereigns_rest"}
+  home: {place: "zhomelonga", location: "sovereigns_rest"}
 zhomelonga_02_mugo:
   name: "Mugo"
   title: "Stall-keeper"
@@ -35,7 +35,7 @@ zhomelonga_02_mugo:
   interests: []
   greeting: "Copper, glass, dye from the river works. Fixed prices; the Copper Scale stamps them."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Emagshir still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
 zhomelonga_03_suyo:
   name: "Suyo"
   title: "Stall-keeper"
@@ -137,7 +137,7 @@ zhomelonga_08_sozhoma:
   interests: []
   greeting: "Name, people, business, and the tribute your lord pays. Slowly."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Emagshir still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
 zhomelonga_09_muzhezira:
   name: "Muzhezira"
   title: "Gate guard"
@@ -239,7 +239,7 @@ zhomelonga_14_nggaze:
   interests: []
   greeting: "Mind the slag. Copper doesn't care whose feet it lands on."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Emagshir still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
 zhomelonga_15_buzhedba:
   name: "Buzhedba"
   title: "Sailor"
@@ -335,7 +335,7 @@ zhomelonga_20_yumbawele:
   interests: []
   greeting: "You're not from a tribute city. I can tell by the way you look at the pyramid."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Emagshir still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
 zhomelonga_21_muwealo:
   name: "Muwealo"
   title: "Townsfolk"
@@ -432,7 +432,7 @@ zhomelonga_26_wininga:
   interests: []
   greeting: "We were here when this was another name. We keep to our side of the water."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Emagshir still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
 zhomelonga_27_miyshen:
   name: "Miyshen"
   title: "Elf"

@@ -33,7 +33,7 @@ towns:
   # the Fire-Tongue; scribes, tribute and the law along the way. Steel, copper, glass and dye are worked downstream by
   # the river mouth, where the sea-going ships tie up. A third of the city is elves, kept in their own walled quarter
   # across the river: outsiders are tolerated only as tributaries.
-  zhomelonga_city:
+  zhomelonga:
     size: [60, 50]
     seed: 7
     tileset: zhomelonga
@@ -155,7 +155,7 @@ towns:
       Elf: "We were here when this was another name. We keep to our side of the water."
     rumors:
       - "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."
-      - "Emagshir still pays its tribute, copper by the shipload, thirty years after the holy war."
+      - "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."
       - "Three cities broke away in ten years. The Court calls it a pruning."
       - "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."
       - "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."

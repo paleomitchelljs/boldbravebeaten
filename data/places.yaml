@@ -16,8 +16,7 @@
 # Conditions (requires/hide/reveal): see src/game/conditions.js.
 
 # Karvar, a Barjiy town south of Isdi: the old Shiwgoiwo green and its services, moved (docs/world/OVERWORLD.md D3).
-# The id keeps the old English name until 3.5a.
-stonebridge:
+karvar:
   name: Karvar
   kind: town
   blurb: A river town on the trade road. A toll gate, a market, a temple, and a long list of things nobody discusses over drinks.
@@ -160,7 +159,7 @@ mill_cellars:
     - "######################"
     - "######################"
   legend:
-    "<": {kind: stairs, to: stonebridge, sprite: none, label: "Up to the street"}
+    "<": {kind: stairs, to: karvar, sprite: none, label: "Up to the street"}
     c: {kind: prop, sprite: stoneblocks, solid: false, label: "Crates stacked against the wall"}
     b: {kind: prop, sprite: barrels, label: "Barrels"}
     g: {kind: monster, encounter: guards, label: "A smuggler on watch"}
@@ -433,7 +432,7 @@ temple_court:
   secrets: []
 
 temple_maze:
-  name: The Labyrinth
+  name: The Maze
   kind: dungeon
   blurb: Damp sandstone passages, winding back on themselves. The Suracayl live here.
   level: 2
@@ -1939,7 +1938,7 @@ ember_lair:
 
 # ---- Burazese cities (inside the walls). Their gates stand in the open world (data/outdoors.yaml, tools/worldgen.js).
 
-muawi_city:
+muawea:
   name: Muawea
   kind: town
   blurb: A Lizardfolk lake city of reed houses and stone causeways. The water market floats on pontoons.
@@ -1959,7 +1958,7 @@ muawi_city:
       npcs: []
       services:
         - kind: shop
-          id: muawi_market
+          id: muawea_market
           name: Lake goods
           buys: [good]
           stock:
@@ -1987,7 +1986,7 @@ muawi_city:
       npcs: []
       services:
         - kind: shop
-          id: muawi_forge
+          id: muawea_forge
           name: Arms and armor
           buys: [weapon, armor, shield]
           stock:
@@ -2010,7 +2009,7 @@ muawi_city:
     - {to: bz_2_4, label: "Out to the lake district", arrive: C}
   secrets: []
 
-zhomelonga_city:
+zhomelonga:
   name: Zhomelonga
   kind: town
   blurb: River-Fortress, seat of the Muzhumewe Hegemony. Stone walls, stepped plazas, and the smell of smelted copper.
@@ -2089,7 +2088,7 @@ zhomelonga_city:
     - {to: bz_1_7, label: "Out through the great gate", arrive: C}
   secrets: []
 
-barjiy_city:
+isdi:
   name: Isdi
   kind: town
   blurb: A walled Human city on the southern plateau. Iron-shod gates, a cathedral of dark stone, and the prince's banner on every tower.
@@ -2109,7 +2108,7 @@ barjiy_city:
       npcs: []
       services:
         - kind: shop
-          id: barjiy_market
+          id: isdi_market
           name: Bazaar goods
           buys: [good]
           stock:
@@ -2138,7 +2137,7 @@ barjiy_city:
       npcs: []
       services:
         - kind: shop
-          id: barjiy_forge
+          id: isdi_forge
           name: Arms and armor
           buys: [weapon, armor, shield]
           stock:
@@ -2165,7 +2164,7 @@ barjiy_city:
     - {to: bz_8_8, label: "Out through the gates", arrive: C}
   secrets: []
 
-burbuma_city:
+iitanii:
   name: Iitanii
   kind: town
   blurb: A frontier city where Human farmers and Lizardfolk traders share a nervous peace. The wall is half-built and the inns are full.
@@ -2185,7 +2184,7 @@ burbuma_city:
       npcs: []
       services:
         - kind: shop
-          id: burbuma_market
+          id: iitanii_market
           name: Border goods
           buys: [good]
           stock:
@@ -2213,7 +2212,7 @@ burbuma_city:
       npcs: []
       services:
         - kind: shop
-          id: burbuma_forge
+          id: iitanii_forge
           name: Arms and armor
           buys: [weapon, armor, shield]
           stock:
@@ -2235,8 +2234,8 @@ burbuma_city:
     - {to: bz_5_2, label: "Out to the frontier", arrive: C}
   secrets: []
 
-emagshir_city:
-  name: Emagshir
+migbo:
+  name: Migbo
   kind: town
   blurb: A sun-baked port at the continent's southern tip. Ships from Uvue ride at anchor in the bay. The air smells of salt and spice.
   look: {sky: "#8a9aaa", ground: "#a08a60", accent: "#c8a05a"}
@@ -2255,7 +2254,7 @@ emagshir_city:
       npcs: []
       services:
         - kind: shop
-          id: emagshir_market
+          id: migbo_market
           name: Harbor goods
           buys: [good]
           stock:
@@ -2284,7 +2283,7 @@ emagshir_city:
       npcs: []
       services:
         - kind: shop
-          id: emagshir_forge
+          id: migbo_forge
           name: Arms and armor
           buys: [weapon, armor, shield]
           stock:

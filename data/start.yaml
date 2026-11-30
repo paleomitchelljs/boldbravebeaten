@@ -5,9 +5,9 @@
 # `from` leads there (world.home).
 start: isdi
 starts:
-  - {id: isdi, name: Isdi, town: barjiy_city, blurb: "Highland port: stone quays, iron gates, a prince's banner on every tower."}
-  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga_city, blurb: "River-fortress of the Hegemony: stepped plazas, copper smoke, lizard crowds."}
-  - {id: iitanii, name: Iitanii, town: burbuma_city, blurb: "Oldest human plain-city: a half-built wall, full inns, a nervous peace."}
+  - {id: isdi, name: Isdi, town: isdi, blurb: "Highland port: stone quays, iron gates, a prince's banner on every tower."}
+  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga, blurb: "River-fortress of the Hegemony: stepped plazas, copper smoke, lizard crowds."}
+  - {id: iitanii, name: Iitanii, town: iitanii, blurb: "Oldest human plain-city: a half-built wall, full inns, a nervous peace."}
 day: 1
 gold: 60
 supplies: {bandages: 4, arrows: 0, bodkins: 0}

@@ -55,7 +55,8 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   `doorSprites`); 30 more town records (draft). Left: street plans for the other walked cities (kits: PixelLab budget).
 - [x] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
   2026-11-30: `starts:`, `world.home`; start-city cards on the heroes screen; wake and rise again at home.
-- [ ] 3.5a Rename ids (D9).
+- [x] 3.5a Rename ids (D9). 2026-11-30: isdi, iitanii, migbo, muawea, zhomelonga, karvar (places, shops,
+  factions, citygen key); "The Maze". No save migration (ruled).
 - [ ] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed).
 - [ ] 3.7 Encounters and wanderers by region and tier.
 - [ ] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).

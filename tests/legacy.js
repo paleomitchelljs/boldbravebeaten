@@ -11,7 +11,7 @@ if (!W.places.undercroft_1) {
   Object.assign(W.npcs, L.npcs);
   for (const [id, topics] of Object.entries(L.npcTopics)) W.npcs[id].topics = (W.npcs[id].topics || []).concat(topics);
   Object.assign(W.items.goods, L.goods);
-  W.places.stonebridge.exits = W.places.stonebridge.exits.concat(['undercroft_1', 'barrow', 'trollhole'].map((to) => ({ to, label: W.places[to].name, arrive: '<' })));
+  W.places.karvar.exits = W.places.karvar.exits.concat(['undercroft_1', 'barrow', 'trollhole'].map((to) => ({ to, label: W.places[to].name, arrive: '<' })));
   const errs = B.Content.validate();
   if (errs.length) throw new Error('legacy fixture:\n' + errs.join('\n'));
 }

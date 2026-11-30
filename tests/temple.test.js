@@ -17,7 +17,7 @@ test('ground: grass is floor to walk on, deep water stops walkers, a bridge cros
   withPlace('t_water', {
     look: { ground: ',' },
     map: ['#######', '#<,~,.#', '#.,=,.#', '#######'],
-    legend: { '<': { kind: 'stairs', to: 'stonebridge', at: null } },
+    legend: { '<': { kind: 'stairs', to: 'karvar', at: null } },
   }, () => {
     const w = fresh(2);
     Explore.enter(w, 't_water', '<');
@@ -45,7 +45,7 @@ test('ground: grass is floor to walk on, deep water stops walkers, a bridge cros
 test('ground: a fight on the map keeps its deep water; walkers go round it, fliers over it', () => {
   withPlace('t_pool', {
     map: ['###########', '#<...~....#', '#....~....#', '#....~....#', '#.........#', '###########'],
-    legend: { '<': { kind: 'stairs', to: 'stonebridge', at: null }, },
+    legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, },
   }, () => {
     const w = fresh(3);
     Explore.enter(w, 't_pool', '<');
@@ -71,7 +71,7 @@ test('ground: a fight on the map keeps its deep water; walkers go round it, flie
 test('drops: a well is one way; the fall can hurt', () => {
   withPlace('t_top', {
     map: ['#####', '#<.O#', '#####'],
-    legend: { '<': { kind: 'stairs', to: 'stonebridge', at: null }, O: { kind: 'drop', to: 't_bottom', at: 'X', label: 'A well', damage: { CON: 1 }, text: 'You let go.' } },
+    legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, O: { kind: 'drop', to: 't_bottom', at: 'X', label: 'A well', damage: { CON: 1 }, text: 'You let go.' } },
   }, () => withPlace('t_bottom', {
     map: ['#####', '#X..#', '#####'],
     legend: { X: { kind: 'note', text: 'Wet stone.' } },
@@ -104,7 +104,7 @@ test('joining: an awake group near the fight comes; a sleeper or a far one does 
       '##################',
     ],
     legend: {
-      '<': { kind: 'stairs', to: 'stonebridge', at: null },
+      '<': { kind: 'stairs', to: 'karvar', at: null },
       a: { kind: 'monster', encounter: 'one', label: 'The first' },
       b: { kind: 'monster', encounter: 'two', label: 'The second' },
       s: { kind: 'monster', encounter: 'sleepy', asleep: true, label: 'Sleepers' },
@@ -132,7 +132,7 @@ test('joining: an awake group near the fight comes; a sleeper or a far one does 
   try {
     withPlace('t_court2', {
       map: ['############', '#<.a....b..#', '############'],
-      legend: { '<': { kind: 'stairs', to: 'stonebridge', at: null }, a: { kind: 'monster', encounter: 'wolf' }, b: { kind: 'monster', encounter: 'wolf' } },
+      legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, a: { kind: 'monster', encounter: 'wolf' }, b: { kind: 'monster', encounter: 'wolf' } },
     }, () => {
       const w = fresh(6);
       Explore.enter(w, 't_court2', '<');
@@ -148,7 +148,7 @@ test('a fight spills over: it is played on the whole map, and a group it comes n
   try {
     withPlace('t_spill', {
       map: ['##############################', '#<.a......................b.#', '##############################'],
-      legend: { '<': { kind: 'stairs', to: 'stonebridge', at: null }, a: { kind: 'monster', encounter: 'wolf' }, b: { kind: 'monster', encounter: 'wolf', label: 'The far wolf' } },
+      legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, a: { kind: 'monster', encounter: 'wolf' }, b: { kind: 'monster', encounter: 'wolf', label: 'The far wolf' } },
     }, () => {
       const w = fresh(7);
       Explore.enter(w, 't_spill', '<');
@@ -177,7 +177,7 @@ test('a fight spills over: it is played on the whole map, and a group it comes n
 });
 
 test('outside: from the green before Karvar the open world leads to the orc valley and back', () => {
-  assert.deepEqual(Content.world.places.stonebridge.at, { place: 'bz_8_8', x: 51, y: 47 });
+  assert.deepEqual(Content.world.places.karvar.at, { place: 'bz_8_8', x: 51, y: 47 });
   const w = fresh(8);
   const go = (def, from) => { if (Content.world.places[def.to].kind === 'town') Explore.leave(w, def.to); else Explore.enter(w, def.to, def.at || '<', from); };
   const take = (ch) => {
@@ -210,7 +210,7 @@ test('content: ground letters, drops and tilesets are checked', () => {
   withPlace('t_bad', {
     look: { ground: 'Q', tileset: 'nope' },
     map: ['#####', '#<.Z#', '#####'],
-    legend: { '<': { kind: 'stairs', to: 'stonebridge', at: null }, Z: { kind: 'drop', to: 'nowhere', on: 'Q' }, '~': { kind: 'note', text: 'x' } },
+    legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, Z: { kind: 'drop', to: 'nowhere', on: 'Q' }, '~': { kind: 'note', text: 'x' } },
   }, () => {
     const msgs = Content.validate().join('\n');
     assert.match(msgs, /look.ground: "Q" is not a ground letter/);
@@ -294,7 +294,7 @@ test('pyramid: risers draw as the tier they hold up, tiers share a sheet by `lik
 test('wanderers: time spent in a place draws them; noise counts as time; a camp starts the count afresh; a sneaking party can let them pass', () => {
   withPlace('t_halls', {
     map: ['########', '#<.....#', '########'],
-    legend: { '<': { kind: 'stairs', to: 'stonebridge', at: null } },
+    legend: { '<': { kind: 'stairs', to: 'karvar', at: null } },
     wandering: [{ w: 1, foes: [{ monster: 'rat' }], text: 'A rat.' }],
   }, () => {
     const cw = CONFIG.game.wanderers;

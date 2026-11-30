@@ -10,7 +10,7 @@ P = {}
 P['ember_hall'] = dict(name='The Cinder Hall', level=2, look=LOOK_BASALT,
   blurb="A tunnel of black basalt climbing from the surface: a winding stair, a gallery over the lava, and a great hall with three ways on.",
   legend='''
-    "<": {kind: stairs, to: stonebridge, at: ~, sprite: door, wall: true, label: "Back down the stair and out"}
+    "<": {kind: stairs, to: karvar, at: ~, sprite: door, wall: true, label: "Back down the stair and out"}
     A: {kind: trap, on: "/", tn: 9, disarm: 9, damage: {CON: 2}, label: "A slot in the rock across the stair", text: "A blade on a chain swings out of the slot at chest height."}
     g: {kind: monster, encounter: murderhole, label: "Goblins at the murder hole"}
     h: {kind: monster, encounter: hall, label: "Goblins in the great hall"}

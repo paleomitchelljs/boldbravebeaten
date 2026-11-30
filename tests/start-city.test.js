@@ -10,7 +10,7 @@ const S = () => Content.world.start;
 
 test('start city: three starts, Isdi the default, each a town that stands on the overworld', () => {
   assert.deepEqual(S().starts.map((s) => s.id), ['isdi', 'zhomelonga', 'iitanii']);
-  assert.deepEqual(S().starts.map((s) => s.town), ['barjiy_city', 'zhomelonga_city', 'burbuma_city']);
+  assert.deepEqual(S().starts.map((s) => s.town), ['isdi', 'zhomelonga', 'iitanii']);
   assert.equal(World.startOf().id, 'isdi');
   assert.equal(World.startOf('nonsense').id, 'isdi');
   assert.deepEqual(Content.validate(), []);
@@ -44,7 +44,7 @@ for (const s of ['isdi', 'zhomelonga', 'iitanii']) {
 test('start city: a world with no home (an old save) falls back to the default start', () => {
   const w = World.create(World.presetParty(), { log: false, start: 'iitanii' });
   delete w.home;
-  assert.equal(World.homeOf(w), 'barjiy_city');
+  assert.equal(World.homeOf(w), 'isdi');
 });
 
 test('start city: validation names a bad start', () => {
@@ -52,8 +52,8 @@ test('start city: validation names a bad start', () => {
   try {
     S().starts = was.concat([
       { id: 'nowhere', name: 'N', town: 'no_such_town' },
-      { id: 'notown', name: 'M', town: 'stonebridge', go: { to: 'no_such_place' } },
-      { id: 'isdi', name: 'Dup', town: 'barjiy_city' },
+      { id: 'notown', name: 'M', town: 'karvar', go: { to: 'no_such_place' } },
+      { id: 'isdi', name: 'Dup', town: 'isdi' },
     ]);
     S().start = 'ghost';
     const msgs = Content.validate().join('\n');

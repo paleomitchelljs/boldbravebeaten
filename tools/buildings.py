@@ -2,7 +2,7 @@
 # (tools/citygen.js writes the list, assets/wip/cities/<town>-buildings.json) becomes one picture in the town's art
 # folder, and its tileset's props in data/tilesets.yaml (between the `>>> tools/buildings.py <town>` and `<<<` lines)
 # are rewritten to match. The town's paving and planks are the kits' floors.
-#   python3 tools/buildings.py assets/wip/cities/zhomelonga_city-buildings.json
+#   python3 tools/buildings.py assets/wip/cities/zhomelonga-buildings.json
 #
 # A kit (create_building_kit, square_topdown, 64 px, ground at 90 degrees, three wall tiles at 48.19 degrees) is 80
 # pieces on a 102x246 canvas; a square's floor is (19, 163)-(83, 227), and a wall stands 128 px (two squares). A
