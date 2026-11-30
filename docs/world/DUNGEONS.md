@@ -13,9 +13,9 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [draft](dungeons/exeomo_mine.md) | [ ] |
 | 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [draft](dungeons/chejeumu.md) | [ ] |
 | 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [draft](dungeons/drowned_ingouma.md) | [ ] |
-| 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [ ] | [ ] |
-| 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [ ] | [ ] |
-| 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | [ ] | [ ] |
+| 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [draft](dungeons/ihizingo.md) | [ ] |
+| 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [draft](dungeons/inggomi.md) | [ ] |
+| 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | draft: [salt caves](dungeons/salt_caves.md), [salted fields](dungeons/salted_fields.md), [Omomi](dungeons/omomi.md), [Ibrati](dungeons/ibrati_tomb.md), [catacombs](dungeons/nombangom_catacombs.md) | [ ] |
 | 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [ ] | [ ] |
 | 11 | Ritromgago | `dungeons_dead.md` | II-IV | — | [ ] | [ ] |
 | 12 | Ngoumigami | `dungeons_dead.md` | III | — | [ ] | [ ] |

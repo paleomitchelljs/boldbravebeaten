@@ -7,7 +7,7 @@ Tier I-II. Open ground, no door to the plain: salt stamp at -97.0,-1.25 (layout 
 | Area | Tier | Footprint | Place id | Exists | Denizens | Set-piece |
 |---|---|---|---|---|---|---|
 | 1. The salt plain | I-II (L2-3) | 80 × 60 | `sf_plain` overlay on the stamp (white crust over grey mud; salt-glazed houses; dead orchards) | stamp yes; overlay new | press-gangs, deserters, cotton-thieves (bandits); the restless dead (wander); brine sinks | a laden mule goes through the crust |
-| 1a. Mii'isib council house | I | one building, ~12 × 10 | `miisib_council` (walked cluster building; records room) | new | scavengers; a Burbuma clerk | the council's last records: the councillors knew |
+| 1a. Mii'isib council house | I | one building, ~12 × 10 | `miisib_council` (walked cluster building; records room) | new | scavengers; a Iitanii clerk | the council's last records: the councillors knew |
 | 2. The granary | II (L4) | 24 × 20 | `miisib_granary` door map, flooded cellar under the grain hall | new | salt-preserved dead (props), drowned dead (zombies) | the sluice-plans in a sealed chest |
 
 2 areas plus one building. Nothing exists but the stamp and band.
@@ -21,13 +21,13 @@ Tier I-II. Open ground, no door to the plain: salt stamp at -97.0,-1.25 (layout 
 | 2 | 1 | stair back; no link elsewhere |
 
 ## Three settings
-Standing: Burbuma (reclamation scheme; faction to add or `burbuma_*` check), bandits (`cutthroats`), none else.
+Standing: Iitanii (reclamation scheme; faction to add or `burbuma_*` check), bandits (`cutthroats`), none else.
 
 | Area | Combat | Sneaking | Talking |
 |---|---|---|---|
-| 1 | Press-gangs (4-6, armor and shields), deserters (2-3), skeletons from the crust: armor beats everything; a sink swallows a laden mule: do not fight on crust, fight on the glazed houses' floors | Walk the glazed ground (not the white crust, it breaks): a mapped path; night camps | Press-gang captain sells passage; deserters sell the sink map; Burbuma officer pays for the plans |
+| 1 | Press-gangs (4-6, armor and shields), deserters (2-3), skeletons from the crust: armor beats everything; a sink swallows a laden mule: do not fight on crust, fight on the glazed houses' floors | Walk the glazed ground (not the white crust, it breaks): a mapped path; night camps | Press-gang captain sells passage; deserters sell the sink map; Iitanii officer pays for the plans |
 | 1a | records room guarded by 2 scavengers | the clerk's copy | the clerk reads the councillors' record aloud for a witness |
-| 2 | Drowned dead in water chest-deep: slow, armor works; salt-dead are inert | Plank walks; crawlers hunt vibration; the chest sits above the tide line | Burbuma's scheme: the plans go to the Burbuma officer (reclamation, with the Naalda's flood) or to a rival (see Ruling 3) |
+| 2 | Drowned dead in water chest-deep: slow, armor works; salt-dead are inert | Plank walks; crawlers hunt vibration; the chest sits above the tide line | Iitanii's scheme: the plans go to the Iitanii officer (reclamation, with the Naalda's flood) or to a rival (see Ruling 3) |
 
 Ways through: 1 fight (glazed ground) / mapped path / buy the sink map. 2 fight / planks / buy the key from the officer.
 
@@ -40,7 +40,7 @@ Layout stamp `salted_fields` and band (rules: set salt 0.75). Monsters `skeleton
 | Press-gang | `bandit` x4-6 (faction `cutthroats`) | have `thief` | 0.6 |
 | Deserter | `sellsword` template | have `knight` kind | 0.6 |
 | Salt-crusted dead | `zombie`, `skeleton` | have | 0.35-0.6 |
-| Burbuma officer, clerk | NPCs | have `knight`, `rogue` | n/a |
+| Iitanii officer, clerk | NPCs | have `knight`, `rogue` | n/a |
 | Salt-preserved dead in granary | props | stand-in `froglok-zombie` tint | n/a |
 
 Sprite needs: 0.
@@ -49,7 +49,7 @@ Sprite needs: 0.
 Salt crust stamp exists; salt-glazed human houses (new tiles; stand-in `ruinwall`), brine sink (hazard tile, stand-in water), dead orchard trees, a flooded cellar. No animation.
 
 ## Quests and flags
-Proposed flags: `miisib_records_read`, `sluice_plans_taken`, `burbuma_scheme` (given to the officer or kept), `brine_map_bought`. Quest, one line: "Flush the salt" (Burbuma officer wants the sluice-plans). Seed for the Burbuma/Iitanii arc: the plans reveal which council knew; nothing mechanical.
+Proposed flags: `miisib_records_read`, `sluice_plans_taken`, `burbuma_scheme` (given to the officer or kept), `brine_map_bought`. Quest, one line: "Flush the salt" (Iitanii officer wants the sluice-plans). Seed for the Iitanii/Iitanii arc: the plans reveal which council knew; nothing mechanical.
 
 ## Sims
 ```
@@ -66,6 +66,6 @@ Target: L2 party survives the plain via the glazed path; granary at L3-4. Result
 ## Rulings wanted
 1. Brine sinks: a terrain hazard (a walked square drops a laden character / mule; unlaid ground safe). Recommend a hidden hazard tile, revealed by the sink map or Perception.
 2. The granary as a single door map versus a stair in the grain hall. Recommend door map behind the hall.
-3. Who gets the sluice-plans: Burbuma only, or a rival too? Recommend Burbuma and the Free Cities' rival as two buyers (no faction code; flags).
-4. Faction for Burbuma: there is `barjiy_*`/`iitanii_*` but no Burbuma; add one `burbuma` or reuse `iitanii_traders`? Recommend new `burbuma`, standing only.
+3. Who gets the sluice-plans: Iitanii only, or a rival too? Recommend Iitanii and the Free Cities' rival as two buyers (no faction code; flags).
+4. Faction for Iitanii: there is `barjiy_*`/`iitanii_*` but no Iitanii; add one `burbuma` or reuse `iitanii_traders`? Recommend new `burbuma`, standing only.
 5. Footprint 80 × 60 on a 64 slot. Recommend the plain drawn to the band (≈64 wide).
