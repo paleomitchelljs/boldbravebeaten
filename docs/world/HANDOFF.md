@@ -29,7 +29,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Cities are menu shells; factions have no standing effects, kos, perks or quests.
 
 ## Open world
-- [ ] City wall uses the orc fort's wall and legion banners (ART.md 10).
+- [ ] City wall: Barjiy granite on every city (lizard, froglok cities too). Per-culture walls? (2.4, 2026-11-29)
+- [ ] `tools/plaingrounds.py` over `assets/wip/w1/plain.json` no longer reproduces the committed plain sheets; `grade.py`
+  over the folder re-grades hand-toned sets. Fix before the next full run (`assets/wip/w1/README.md`, 2.4).
+- [ ] Settlement props (`hu_ fr_ lz_`), gates, kits made, not placed (3.4).
 - [ ] Repeated band across a coast at a place edge (IMG_7111): not reproduced.
 - [ ] Missing joins: hill|savanna, path|savanna, crag|hill, crag|floor, marsh|sand, floor|water, sand|savanna.
 - [ ] Pass hamlets props only; gorge and pass have no encounters but minotaurs; 7,7 wandering list empty (D6, D7).

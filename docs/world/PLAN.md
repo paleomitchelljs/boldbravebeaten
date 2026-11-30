@@ -28,7 +28,8 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 - [ ] 2.3 Ground sets: wire into `w1` and region `chars`; regenerate; look. A sets done 2026-11-29 (thorn, snow,
   glacier, frost tree; wired as terrains, not laid until 3.2; joins: none missing in w1, recheck after 3.1). B, C:
   glass, ice, dunes wired; cenote weak (retry); salt a free recolour when laid.
-- [ ] 2.4 Settlements: city wall set, building kits by culture, village props.
+- [ ] 2.4 Settlements: city wall set, building kits by culture, village props. 2026-11-29: A, B done (wall wired as
+  `fort`; Barjiy 3 kits, froglok 2; props and gates human, lizard, froglok; `hu_ fr_ lz_` props). Left: 16, sarnak (C).
 - [ ] 2.5 Dungeon doors as seen outside.
 - [ ] 2.6 Screenshot each region; log spend in `assets/wip/w1/README.md`.
 

@@ -2297,12 +2297,13 @@ w1:
         - [0, 2, ".....01..12..10."]
         - [0, 3, ".01..12..10....."]
     jungle: {like: forest, color: "#24381f", wang: plain/jungle-canopy.png, cut: plain/jungle-canopy-cut.png, over: floor, also: [{over: grass, wang: plain/jcanopy.png, cut: plain/jcanopy-cut.png}]}
+    # City walls: Barjiy grey granite (assets/wip/w1/sheets/citywall, 2026-11-29; ART.md 12). Was the orc fort's.
     fort:
-      color: "#3a4650"
-      wang: plain/vale-orc-fort.png
+      color: "#8a8a88"
+      wang: plain/citywall.png
+      cut: plain/citywall-cut.png
       over: grass
       solo: true
-      faces: {density: 0.45, drop: 2, band: [-60, 56], pieces: [[../orc/wall-decor.png, 0, 0, 46, 62, -64], [../orc/wall-decor.png, 66, 0, 16, 61, -63], [../orc/wall-decor.png, 132, 0, 52, 52, -54], [../orc/window.png, 0, 0, 18, 30, -50], [../orc/wall-decor.png, 0, 0, 46, 62, -64], [../orc/wall-decor.png, 66, 0, 16, 61, -63], [../orc/window.png, 0, 0, 18, 30, -50], [../orc/wall-decor.png, 924, 0, 48, 53, -55]]}
       cliff:
         - [2, 2, ".....00..00....."]
         - [3, 2, ".....00..01....."]
@@ -2428,6 +2429,63 @@ w1:
     flowerbush: [props.png, 596, 0, 44, 40]
     wildflowers: [props.png, 644, 0, 41, 36]
     frost_tree: [props.png, 693, 0, 52, 116]
+    # Human (Barjiy) villages and menu towns (assets/wip/w1/objects/human, 2026-11-29; ART.md 14, 15).
+    hu_well: [human.png, 0, 0, 52, 57]
+    hu_inn_sign: [human.png, 56, 0, 48, 62]
+    hu_stall_red: [human.png, 108, 0, 62, 62]
+    hu_stall_blue: [human.png, 174, 0, 61, 62]
+    hu_lantern_post: [human.png, 239, 0, 35, 62]
+    hu_spout: [human.png, 278, 0, 56, 62]
+    hu_hand_cart: [human.png, 338, 0, 61, 48]
+    hu_barrels: [human.png, 403, 0, 60, 61]
+    hu_crates: [human.png, 467, 0, 60, 57]
+    hu_firewood: [human.png, 531, 0, 54, 48]
+    hu_bench: [human.png, 589, 0, 55, 54]
+    hu_hay_bale: [human.png, 648, 0, 54, 48]
+    hu_shrine: [human.png, 706, 0, 44, 61]
+    hu_milestone: [human.png, 754, 0, 26, 41]
+    hu_trough: [human.png, 784, 0, 62, 44]
+    hu_fish_rack: [human.png, 850, 0, 60, 62]
+    hu_green: [human.png, 914, 0, 111, 112]
+    hu_inn: [human.png, 1029, 0, 119, 113]
+    hu_market_hall: [human.png, 1152, 0, 116, 103]
+    hu_toll_house: [human.png, 1272, 0, 101, 108]
+    hu_gate: [human.png, 1377, 0, 247, 245]
+    # Froglok (assets/wip/w1/objects/froglok) and lizard (objects/lizard) villages and menu towns (2026-11-29).
+    fr_well: [froglok.png, 0, 0, 55, 50]
+    fr_inn_sign: [froglok.png, 59, 0, 45, 59]
+    fr_stall_fish: [froglok.png, 108, 0, 60, 61]
+    fr_stall_jars: [froglok.png, 172, 0, 60, 61]
+    fr_lantern_post: [froglok.png, 236, 0, 16, 59]
+    fr_jetty: [froglok.png, 256, 0, 61, 52]
+    fr_reed_bundles: [froglok.png, 321, 0, 60, 49]
+    fr_pots: [froglok.png, 385, 0, 57, 45]
+    fr_nets: [froglok.png, 446, 0, 62, 57]
+    fr_eel_basket: [froglok.png, 512, 0, 46, 45]
+    fr_bench: [froglok.png, 562, 0, 62, 27]
+    fr_offering_bowl: [froglok.png, 628, 0, 34, 55]
+    fr_frog_idol: [froglok.png, 666, 0, 30, 53]
+    fr_fish_trap: [froglok.png, 700, 0, 52, 43]
+    fr_crates: [froglok.png, 756, 0, 60, 59]
+    fr_rope_oars: [froglok.png, 820, 0, 61, 54]
+    fr_gate: [froglok.png, 885, 0, 249, 233]
+    lz_well: [lizard.png, 0, 0, 59, 61]
+    lz_inn_sign: [lizard.png, 63, 0, 46, 61]
+    lz_stall_fruit: [lizard.png, 113, 0, 62, 62]
+    lz_stall_cloth: [lizard.png, 179, 0, 62, 62]
+    lz_brazier: [lizard.png, 245, 0, 24, 57]
+    lz_basin: [lizard.png, 273, 0, 54, 60]
+    lz_salt_cart: [lizard.png, 331, 0, 61, 54]
+    lz_jars: [lizard.png, 396, 0, 60, 46]
+    lz_crates: [lizard.png, 460, 0, 62, 61]
+    lz_bamboo: [lizard.png, 526, 0, 61, 49]
+    lz_bench: [lizard.png, 591, 0, 62, 42]
+    lz_shrine: [lizard.png, 657, 0, 44, 62]
+    lz_serpent_statue: [lizard.png, 705, 0, 38, 62]
+    lz_stele: [lizard.png, 747, 0, 35, 61]
+    lz_chilli_mat: [lizard.png, 786, 0, 62, 38]
+    lz_potted_palm: [lizard.png, 852, 0, 52, 62]
+    lz_gate: [lizard.png, 908, 0, 245, 225]
 
 # The towns' streets (tools/citygen.js, assets/world/cities.yaml). Zhomelonga: paving and planks are the building
 # kits' floors; the lawn and the pyramid's tiers are the temple court's; water is the open world's. The buildings are

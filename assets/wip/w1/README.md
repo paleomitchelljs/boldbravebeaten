@@ -108,3 +108,34 @@ Balance fell 125 for 100 of these: character jobs not from this session ran on t
 | `cenote`: lake water -> jungle floor, limestone wall (0.25). **Weak**: no white wall, reads as a jungle bank. Not wired; retry with an unchained upper or a taller transition | 017775c9 | 25 |
 
 Wired: `w1` terrains `glass`, `ice`, `dunes`; letters `⊙ ⌗ ∾`. Salt: not made (recolour of `dunes`'s upper, free, when laid).
+
+## World phase 2, settlements (2.4; 2026-11-29; balance 7387 -> 7217, 170, all ours)
+
+| What | Id | Generations |
+|---|---|---|
+| `citywall` try 1: grass -> granite wall (tall). **Failed**: top drawn as grass inside a parapet. Kept as `sheets/citywall_try1` | 0a91c2a4 | 25 |
+| `citywall`: grass -> Barjiy grey granite city wall, paved walk, crenellated rim, arrow slits (tall; upper `eadca964`). No timber band | 1b4fdc70 | 25 |
+| Human props, 16 at 64 px (`objects/human/`) | 0b419c09 review | 10 |
+| Human buildings, 4 at 128 px: green, inn, market hall, toll house | 5b78eff5 review | 10 |
+| Human gate, 256 px | 8d8c5e37 | 10 |
+| Froglok props, 16 at 64 px (`objects/froglok/`) | 6c241ed1 review | 10 |
+| Lizard props, 16 at 64 px (`objects/lizard/`) | b666514b review | 10 |
+| Froglok gate, 256 px (reed arch on stilts, copper domes) | 50fb5c57 | 10 |
+| Lizard gate, 256 px (serpent frieze, jade tile, thatched towers) | e7f0ebcd | 10 |
+| Kits (5 × 10): `assets/wip/cities/README.md` | | 50 |
+
+Per-object ids: `objects/<culture>/ids.txt`. Download: `https://api.pixellab.ai/mcp/objects/<id>/download` (gates:
+`map-objects`).
+
+Wired:
+- `w1` `fort` (`@`, city walls) -> `plain/citywall.png` (+ cut). Orc-fort wall and its banner/window faces dropped.
+  Seen in game at Zhomelonga (bz_1_7): clean. One wall for every city for now.
+- Props `hu_*`, `fr_*`, `lz_*` in `w1`, strips `art/worldtiles/w1/{human,froglok,lizard}.png` (cropped, 4 px apart,
+  order of `ids.txt`). Not placed: worldgen lays them from 3.4.
+- Pipeline for `citywall`: copy to `art/worldtiles/w1/`, `cutsheet.py --cliff`, plaingrounds, grade (only the four
+  citywall files kept; see below).
+
+**Fault found:** `tools/plaingrounds.py assets/wip/w1/plain.json` no longer reproduces the committed plain sheets
+(drops `reeds`, `marsh` from `sheets.json`; ~50 sheets differ), and `grade.py` then grades the hand-toned `thorn`,
+`snow`, `glass`, `ice`. Reverted; only citywall's outputs kept, their hashes added to `graded.json`. Don't run either
+over the whole set until fixed.

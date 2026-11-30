@@ -23,8 +23,14 @@ placement rules) are in tools/buildings.py. Every kit unpacks as `p<index>.png` 
 | Lizardfolk houses | saurian/house | 61d8f72b-1e44-43de-b4f6-7dc967fbb37e | grey-green carved stone blocks, a band of jade-green glazed tiles / worn grey flagstone / thick golden-brown reed thatch | round |
 | Lizardfolk civic | saurian/civic | c1729146-0b42-4649-bb42-22a395441de2 | massive pale grey-green dressed stone, carved serpent frieze, copper-green inlay / polished green-veined stone / dark green glazed ceramic roof tiles | gable |
 | Elven townhouses | saurian/elven | 721cf5ae-e507-4f98-9320-88164836791b | white lime plaster over dark carved timber frames, leaf patterns / pale wooden planks / mossy green wooden shingles | gable |
+| Barjiy houses | barjiy/house | 0bcd8e36-bba6-458a-9810-eac9e9e70a73 | cold grey granite, black-lacquered timber beams and balcony rails / worn grey granite flagstones / dark blue-grey slate | gable |
+| Barjiy temple, civic | barjiy/civic | 84333851-0644-4f18-8a45-cfb8d49c99cb | massive pale grey dressed granite, wave frieze, black-lacquered timber / polished pale granite / cobalt blue porcelain tile | round |
+| Barjiy timber (Sharjavar, frontier) | barjiy/timber | 32140db0-b46d-4b86-a1b6-19b76967c740 | hauled timber planks on a fieldstone footing, painted shutters / rough planks / grey shingles | gable |
+| Froglok reed halls | froglok/reed | a539a8e1-6e23-4639-b27f-f243d0e85406 | bundled golden reed ribs on dark stilts / plank decking / reed thatch | round |
+| Froglok basalt (Ixiumu) | froglok/basalt | d6b09ea8-7403-43a9-95dd-f233e23c3ccf | black basalt, carved signs, copper trim / basalt flagstones / verdigris copper | round |
 
-All `seed: 7`. Wall descriptions end "16-bit RPG pixel art". Download again:
+All `seed: 7`. Barjiy and froglok kits: 2026-11-29 (world 2.4; bible `cities_southeast.md`, `cities_west.md` looks).
+Not drawn into any town yet (3.4). Wall descriptions end "16-bit RPG pixel art". Download again:
 `https://api.pixellab.ai/mcp/tiles-pro/<id>/download`.
 
 Trials, kept for reference: `saurian/kit` (f7db9f7c-…, default view: the squashed floor) and `saurian/kit90`
@@ -38,3 +44,4 @@ City art budget (the user, 2026-11-24): about 700 generations. Balance before: 7
 |---|---|---|
 | Trial kits (default view; view 90 at 45 degrees) | 20 | |
 | Zhomelonga's three kits | 30 | 7905 |
+| World 2.4: Barjiy three, froglok two | 50 | (in the w1 log, 7217) |

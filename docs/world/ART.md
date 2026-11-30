@@ -57,4 +57,7 @@ Walked-city kits (≈30 each, 10 cities) belong to 3.4, not this budget.
 | C | 25 + 25 + 100 + 30 + 15 + 10 + 30 = 235 |
 | All | 745 |
 
-Budget: all, ≤ 745 (the user, 2026-11-29). Spend A, then B, then C. Balance 7663; stop 6918.
+Budget: all, ≤ 745 (the user, 2026-11-29). Spend A, then B, then C. Balance 7217 (2026-11-29, after 2.4 A, B); stop 6918.
+
+Done 2026-11-29: 2, 3, 4, 5 (A, B ground); 12 (wall); 13 human (3 kits), froglok (2); 14 human, lizard, froglok;
+15 human, lizard, froglok. Log: `assets/wip/w1/README.md`. Left in 2.4: 13-15 sarnak (C), 16.

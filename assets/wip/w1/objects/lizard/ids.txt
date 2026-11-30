@@ -1,0 +1,17 @@
+well 89a4d2c6-d6d0-4e56-bc20-2f9a89d5bb4f
+inn_sign 68b3f7a8-dacd-4aac-879a-da559ee0872b
+stall_fruit 483164f3-0111-4c2b-a838-d31524f1222c
+stall_cloth 5f6e3f86-1944-4d05-8125-f0f84a76bddf
+brazier 2e7641f9-8f34-4508-a2d3-e35f1b0ca45b
+basin 134c7fa5-7a64-45a9-85e7-5954fccffe41
+salt_cart d950e228-409e-4a3e-9646-d67a6452e6af
+jars cfec839f-7994-42ac-a8ff-890942394e7f
+crates 6c787ebb-6c53-47f2-9b84-f4f39ccf9c01
+bamboo 95e93485-2558-42ab-bd83-c004d92681a7
+bench d96d1bfd-1c8c-481b-9dee-7b3274aca2b9
+shrine 64b3664a-e8c4-4eea-8067-62eb82b720e9
+serpent_statue 9c78e55b-c280-4fe6-a369-1be38e6db73b
+stele c2d05f14-568b-412e-ac5a-4b8f45252817
+chilli_mat 8899ec30-6ed7-4c54-af9e-04f2fb606008
+potted_palm de4210b2-f3b2-4d5e-97e2-757a4807bf3e
+gate e7f0ebcd-66c1-4d61-81ad-04ed6a1cc1d4

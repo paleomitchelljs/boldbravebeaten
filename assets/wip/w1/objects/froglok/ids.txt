@@ -1,0 +1,17 @@
+well ce26e4f0-2b3f-4ae8-b75f-baa8612bc075
+inn_sign a6c0b692-7c84-4958-8662-5b0b901fce63
+stall_fish c3c328d4-74ea-46c2-bd9a-7a75c4839365
+stall_jars 1958d966-593f-4ef1-90ff-63d939007a34
+lantern_post 2991bad1-0a57-4254-ab57-e74e1db4b9f3
+jetty cdaa7bda-a9cc-4726-b4a7-4ea9628f0cf9
+reed_bundles 6fc49627-18e6-43fe-a4a1-7aa61abf12c5
+pots eb8a0362-21b6-4b6d-80bc-e040d270837e
+nets 47db5455-8003-4c76-9f96-6b909b8aacf7
+eel_basket 9d3ee8c7-74d0-4383-8e3a-be2ac685b4d8
+bench b22e816b-2a44-4d91-a745-af157e163ffe
+offering_bowl d009525a-4c0c-4921-b285-92d0c100d559
+frog_idol e95e388a-381d-42f2-bdaf-c6e7722f83ca
+fish_trap c23b9bca-ad3f-4c39-921d-435cd89c972e
+crates fc69e0c2-83ff-4ee6-90e2-1545b0932477
+rope_oars dbc738f7-21d8-4603-9758-be9fc8616367
+gate 50fb5c57-80f0-4470-a595-963957ce52ba

@@ -20,6 +20,7 @@
 - `python3 tools/w1cells.py` -> `assets/world/w1-cells.csv` (needs `docs/reference_world/`, local).
 - `node tools/citygen.js`: `assets/world/cities.yaml` -> `data/cities.yaml`, `data/citizens.yaml`.
 - `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`.
+- Python with Pillow: `~/.venvs/worldsim/bin/python` (Homebrew `python3` has none).
 - Art helpers: `tools/cutsheet.py`, `plaingrounds.py`, `grade.py`, `reground.py`, `squarewalls.js`, `labyrinth.js`,
   `pixellab-pull.js`.
 
