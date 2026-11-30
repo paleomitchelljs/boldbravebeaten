@@ -86,6 +86,8 @@ tevax:
   dir: art/characters/pixellab/Tevax_Thaukori/Idle
   walks: [north, east, south, west, south-east, south-west]
   idle: {anim: Idle, frames: 5, pingpong: true}
+  attack: {anim: Strike, frames: 7}
+  death: {anim: Death, frames: 7, dirs: [south]}
   name: Scaled warrior
   size: 64
   box: [8, 1, 59, 63]
@@ -257,6 +259,8 @@ spectre:
   walkFrames: 9
   walks: [east, south-east, south, south-west, west, north-west, north, north-east]
   floats: true
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death2, frames: 7, dirs: [south]}
 goblin:
   type: pixellab
   dir: art/characters/pixellab/Goblin/Idle
@@ -352,9 +356,13 @@ gowra:
   size: 64
   box: [2, 4, 61, 61]
   height: 1.5
-  # No walk: its tail sways, standing and moving, facing east, west (mirrored), north and south.
+  # Its tail sways standing, facing east, west (mirrored), north and south; it slithers moving.
   idle: {anim: Tail_moving_side_to_side_while_the_torso_leans_for, frames: 9, dirs: [east, north, south]}
-  walks: []
+  walk: Slither
+  walkFrames: 7
+  walks: [south, south-east, east, north-east, north]
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
   party: true
 gorilla:
   type: pixellab
@@ -389,7 +397,9 @@ jabiku:
   size: 64
   box: [1, 1, 63, 61]
   height: 1.4
-  walks: []
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
   idle: {anim: Idle, frames: 5, pingpong: true}
   attack: {anim: Strike, frames: 7}
   thrust: {anim: Thrust2, frames: 7}
@@ -540,6 +550,7 @@ warrior-woman:
   walkFrames: 6
   walk: Walk
   walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  death: {anim: Death, frames: 7, dirs: [south]}
   # Her slash is another state, on an 80-pixel canvas (centred on this one). Her spell (hands_extended_about) is
   # not used yet: nothing in the game asks for a casting animation.
   attack: {dir: art/characters/pixellab/Warrior_Woman/about_to_slash_hold, anim: Slash, frames: 9}
@@ -555,6 +566,8 @@ farmer:
   walk: Walk
   walkFrames: 6
   walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
 old-man:
   type: pixellab
   dir: art/characters/pixellab/Old_Man/old_man_bald
@@ -566,6 +579,8 @@ old-man:
   walkFrames: 7
   walks: [east, south-east, south, south-west, west, north-west, north, north-east]
   idle: {anim: Idle, frames: 5, pingpong: true, dirs: [south, south-east, east, north-east, north]}
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
 bear:
   type: pixellab
   dir: art/characters/pixellab/Bear/flat_shaded_light_brown_bear
@@ -578,6 +593,7 @@ bear:
   walkFrames: 6
   walks: [east, south-east, south, south-west, west, north-west, north, north-east]
   idle: {anim: Idle, frames: 5, pingpong: true, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
   attack: {anim: Attack, frames: 9}
 # The user's four new characters (2026-10-31): standing views until their clips are made
 # (docs/guide/ANIMATION-LEDGER.md, cycle 2).
@@ -1693,5 +1709,132 @@ clannfear-dark:
   walkFrames: 6
   walks: [east, south-east, south, south-west, west, north-west, north, north-east]
   idle: {anim: Idle, frames: 5, pingpong: true, dirs: [south, south-east, east, north-east, north]}
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+# The user's figures animated 2026-11-30 (docs/guide/ANIMATION-LEDGER.md, cycle of 2026-11-30).
+frogfolk-ghoul:
+  type: pixellab
+  dir: art/characters/pixellab/Frogfolk_Ghoul/Idle
+  name: Frogfolk ghoul
+  size: 64
+  box: [9, 3, 54, 60]
+  height: 1.3
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike2, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+frogfolk-ghoul-frenzied:
+  type: pixellab
+  dir: art/characters/pixellab/Frogfolk_Ghoul/frenzied
+  name: Frenzied ghoul
+  size: 64
+  box: [9, 3, 54, 60]
+  height: 1.3
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  # Strike and death are the plain ghoul's (same body).
+  attack: {dir: art/characters/pixellab/Frogfolk_Ghoul/Idle, anim: Strike2, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {dir: art/characters/pixellab/Frogfolk_Ghoul/Idle, anim: Death, frames: 7, dirs: [south]}
+lizardfolk-wight:
+  type: pixellab
+  dir: art/characters/pixellab/Lizardfolk_Wight/Idle
+  name: Lizardfolk wight
+  size: 64
+  box: [3, 1, 61, 62]
+  height: 1.35
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike2, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+hooded-thief:
+  type: pixellab
+  dir: art/characters/pixellab/Thief/Idle
+  name: Hooded thief
+  size: 64
+  box: [5, 2, 62, 61]
+  height: 1.3
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+thysgnon:
+  type: pixellab
+  dir: art/characters/pixellab/Thysgnon/Idle
+  name: Thysgnon
+  size: 64
+  box: [7, 2, 57, 61]
+  height: 1.35
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike, frames: 7}
+  death: {anim: Death, frames: 7, dirs: [south]}
+  party: true
+frogfolk-ghoul-magus:
+  type: pixellab
+  dir: art/characters/pixellab/Frogfolk_Ghoul/arch_magus
+  name: Ghoul arch magus
+  size: 64
+  box: [9, 3, 55, 60]
+  height: 1.3
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+frogfolk-ghoul-lord:
+  type: pixellab
+  dir: art/characters/pixellab/Frogfolk_Ghoul/Ghoul_Lord
+  name: Ghoul lord
+  size: 64
+  box: [1, 1, 63, 60]
+  height: 1.4
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+stone-gargoyle:
+  type: pixellab
+  dir: art/characters/pixellab/Gargoyle/Idle
+  name: Gargoyle
+  size: 76
+  box: [12, 9, 64, 66]
+  height: 1.3
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+ice-giant:
+  type: pixellab
+  dir: art/characters/pixellab/Ice_Giant/Idle
+  name: Ice giant
+  size: 100
+  box: [16, 11, 84, 88]
+  height: 2.4
+  maxWidth: 2
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 7, dirs: [south]}
+# The White (Vox, bible art_inventory): the last frames of her death had ice specks, cut in the repo (a re-pull brings
+# them back).
+the-white:
+  type: pixellab
+  dir: art/characters/pixellab/Vox/Idle
+  name: The White
+  size: 168
+  box: [8, 17, 160, 150]
+  height: 3.5
+  maxWidth: 4.5
+  walk: Walk
+  walkFrames: 7
+  walks: [south, south-east, east, north-east, north]
   attack: {anim: Strike, frames: 7, dirs: [south, south-east, east, north-east, north]}
   death: {anim: Death, frames: 7, dirs: [south]}

@@ -1,0 +1,565 @@
+{
+  "group_id": "129750d2-9511-48fc-b410-52e4c3546749",
+  "states": [
+    {
+      "character": {
+        "id": "0f6e2e3b-6779-49cb-b9a2-1a5d09eda909",
+        "name": "Idle",
+        "prompt": "A froglok ghoul with dark green skin and glowing amber eyes whose body is partially decayed with visible bones and dessicated organs",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-11-29T20:28:02.021942+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Walk": {
+            "south-west": [
+              "Idle/animations/Walk/south-west/frame_000.png",
+              "Idle/animations/Walk/south-west/frame_001.png",
+              "Idle/animations/Walk/south-west/frame_002.png",
+              "Idle/animations/Walk/south-west/frame_003.png",
+              "Idle/animations/Walk/south-west/frame_004.png",
+              "Idle/animations/Walk/south-west/frame_005.png"
+            ],
+            "south-east": [
+              "Idle/animations/Walk/south-east/frame_000.png",
+              "Idle/animations/Walk/south-east/frame_001.png",
+              "Idle/animations/Walk/south-east/frame_002.png",
+              "Idle/animations/Walk/south-east/frame_003.png",
+              "Idle/animations/Walk/south-east/frame_004.png",
+              "Idle/animations/Walk/south-east/frame_005.png"
+            ],
+            "east": [
+              "Idle/animations/Walk/east/frame_000.png",
+              "Idle/animations/Walk/east/frame_001.png",
+              "Idle/animations/Walk/east/frame_002.png",
+              "Idle/animations/Walk/east/frame_003.png",
+              "Idle/animations/Walk/east/frame_004.png",
+              "Idle/animations/Walk/east/frame_005.png"
+            ],
+            "north-west": [
+              "Idle/animations/Walk/north-west/frame_000.png",
+              "Idle/animations/Walk/north-west/frame_001.png",
+              "Idle/animations/Walk/north-west/frame_002.png",
+              "Idle/animations/Walk/north-west/frame_003.png",
+              "Idle/animations/Walk/north-west/frame_004.png",
+              "Idle/animations/Walk/north-west/frame_005.png"
+            ],
+            "west": [
+              "Idle/animations/Walk/west/frame_000.png",
+              "Idle/animations/Walk/west/frame_001.png",
+              "Idle/animations/Walk/west/frame_002.png",
+              "Idle/animations/Walk/west/frame_003.png",
+              "Idle/animations/Walk/west/frame_004.png",
+              "Idle/animations/Walk/west/frame_005.png"
+            ],
+            "south": [
+              "Idle/animations/Walk/south/frame_000.png",
+              "Idle/animations/Walk/south/frame_001.png",
+              "Idle/animations/Walk/south/frame_002.png",
+              "Idle/animations/Walk/south/frame_003.png",
+              "Idle/animations/Walk/south/frame_004.png",
+              "Idle/animations/Walk/south/frame_005.png"
+            ],
+            "north": [
+              "Idle/animations/Walk/north/frame_000.png",
+              "Idle/animations/Walk/north/frame_001.png",
+              "Idle/animations/Walk/north/frame_002.png",
+              "Idle/animations/Walk/north/frame_003.png",
+              "Idle/animations/Walk/north/frame_004.png",
+              "Idle/animations/Walk/north/frame_005.png"
+            ],
+            "north-east": [
+              "Idle/animations/Walk/north-east/frame_000.png",
+              "Idle/animations/Walk/north-east/frame_001.png",
+              "Idle/animations/Walk/north-east/frame_002.png",
+              "Idle/animations/Walk/north-east/frame_003.png",
+              "Idle/animations/Walk/north-east/frame_004.png",
+              "Idle/animations/Walk/north-east/frame_005.png"
+            ]
+          },
+          "Death": {
+            "south": [
+              "Idle/animations/Death/south/frame_000.png",
+              "Idle/animations/Death/south/frame_001.png",
+              "Idle/animations/Death/south/frame_002.png",
+              "Idle/animations/Death/south/frame_003.png",
+              "Idle/animations/Death/south/frame_004.png",
+              "Idle/animations/Death/south/frame_005.png",
+              "Idle/animations/Death/south/frame_006.png"
+            ]
+          },
+          "Strike2": {
+            "south-east": [
+              "Idle/animations/Strike2/south-east/frame_000.png",
+              "Idle/animations/Strike2/south-east/frame_001.png",
+              "Idle/animations/Strike2/south-east/frame_002.png",
+              "Idle/animations/Strike2/south-east/frame_003.png",
+              "Idle/animations/Strike2/south-east/frame_004.png",
+              "Idle/animations/Strike2/south-east/frame_005.png",
+              "Idle/animations/Strike2/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/Strike2/north-east/frame_000.png",
+              "Idle/animations/Strike2/north-east/frame_001.png",
+              "Idle/animations/Strike2/north-east/frame_002.png",
+              "Idle/animations/Strike2/north-east/frame_003.png",
+              "Idle/animations/Strike2/north-east/frame_004.png",
+              "Idle/animations/Strike2/north-east/frame_005.png",
+              "Idle/animations/Strike2/north-east/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/Strike2/north/frame_000.png",
+              "Idle/animations/Strike2/north/frame_001.png",
+              "Idle/animations/Strike2/north/frame_002.png",
+              "Idle/animations/Strike2/north/frame_003.png",
+              "Idle/animations/Strike2/north/frame_004.png",
+              "Idle/animations/Strike2/north/frame_005.png",
+              "Idle/animations/Strike2/north/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/Strike2/east/frame_000.png",
+              "Idle/animations/Strike2/east/frame_001.png",
+              "Idle/animations/Strike2/east/frame_002.png",
+              "Idle/animations/Strike2/east/frame_003.png",
+              "Idle/animations/Strike2/east/frame_004.png",
+              "Idle/animations/Strike2/east/frame_005.png",
+              "Idle/animations/Strike2/east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/Strike2/south/frame_000.png",
+              "Idle/animations/Strike2/south/frame_001.png",
+              "Idle/animations/Strike2/south/frame_002.png",
+              "Idle/animations/Strike2/south/frame_003.png",
+              "Idle/animations/Strike2/south/frame_004.png",
+              "Idle/animations/Strike2/south/frame_005.png",
+              "Idle/animations/Strike2/south/frame_006.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "40ee5b7e-1fb5-43fc-b3cf-49c4927a3e7e",
+        "name": "Ghoul Lord",
+        "prompt": "A froglok ghoul with dark green skin and glowing amber eyes whose body is partially decayed with visible bones and dessicated organs, wearing a steel skull-shaped barbute helmet and a black cape, and holding a silver-bladed khukri with an orange hilt in the right hand",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-11-29T21:03:20.002998+00:00"
+      },
+      "folder": "Ghoul_Lord",
+      "frames": {
+        "rotations": {
+          "south": "Ghoul_Lord/rotations/south.png",
+          "south-east": "Ghoul_Lord/rotations/south-east.png",
+          "east": "Ghoul_Lord/rotations/east.png",
+          "north-east": "Ghoul_Lord/rotations/north-east.png",
+          "north": "Ghoul_Lord/rotations/north.png",
+          "north-west": "Ghoul_Lord/rotations/north-west.png",
+          "west": "Ghoul_Lord/rotations/west.png",
+          "south-west": "Ghoul_Lord/rotations/south-west.png"
+        },
+        "animations": {
+          "Walk": {
+            "west": [
+              "Ghoul_Lord/animations/Walk/west/frame_000.png",
+              "Ghoul_Lord/animations/Walk/west/frame_001.png",
+              "Ghoul_Lord/animations/Walk/west/frame_002.png",
+              "Ghoul_Lord/animations/Walk/west/frame_003.png",
+              "Ghoul_Lord/animations/Walk/west/frame_004.png",
+              "Ghoul_Lord/animations/Walk/west/frame_005.png"
+            ],
+            "east": [
+              "Ghoul_Lord/animations/Walk/east/frame_000.png",
+              "Ghoul_Lord/animations/Walk/east/frame_001.png",
+              "Ghoul_Lord/animations/Walk/east/frame_002.png",
+              "Ghoul_Lord/animations/Walk/east/frame_003.png",
+              "Ghoul_Lord/animations/Walk/east/frame_004.png",
+              "Ghoul_Lord/animations/Walk/east/frame_005.png"
+            ],
+            "south-east": [
+              "Ghoul_Lord/animations/Walk/south-east/frame_000.png",
+              "Ghoul_Lord/animations/Walk/south-east/frame_001.png",
+              "Ghoul_Lord/animations/Walk/south-east/frame_002.png",
+              "Ghoul_Lord/animations/Walk/south-east/frame_003.png",
+              "Ghoul_Lord/animations/Walk/south-east/frame_004.png",
+              "Ghoul_Lord/animations/Walk/south-east/frame_005.png"
+            ],
+            "north-west": [
+              "Ghoul_Lord/animations/Walk/north-west/frame_000.png",
+              "Ghoul_Lord/animations/Walk/north-west/frame_001.png",
+              "Ghoul_Lord/animations/Walk/north-west/frame_002.png",
+              "Ghoul_Lord/animations/Walk/north-west/frame_003.png",
+              "Ghoul_Lord/animations/Walk/north-west/frame_004.png",
+              "Ghoul_Lord/animations/Walk/north-west/frame_005.png"
+            ],
+            "north-east": [
+              "Ghoul_Lord/animations/Walk/north-east/frame_000.png",
+              "Ghoul_Lord/animations/Walk/north-east/frame_001.png",
+              "Ghoul_Lord/animations/Walk/north-east/frame_002.png",
+              "Ghoul_Lord/animations/Walk/north-east/frame_003.png",
+              "Ghoul_Lord/animations/Walk/north-east/frame_004.png",
+              "Ghoul_Lord/animations/Walk/north-east/frame_005.png"
+            ],
+            "north": [
+              "Ghoul_Lord/animations/Walk/north/frame_000.png",
+              "Ghoul_Lord/animations/Walk/north/frame_001.png",
+              "Ghoul_Lord/animations/Walk/north/frame_002.png",
+              "Ghoul_Lord/animations/Walk/north/frame_003.png",
+              "Ghoul_Lord/animations/Walk/north/frame_004.png",
+              "Ghoul_Lord/animations/Walk/north/frame_005.png"
+            ],
+            "south-west": [
+              "Ghoul_Lord/animations/Walk/south-west/frame_000.png",
+              "Ghoul_Lord/animations/Walk/south-west/frame_001.png",
+              "Ghoul_Lord/animations/Walk/south-west/frame_002.png",
+              "Ghoul_Lord/animations/Walk/south-west/frame_003.png",
+              "Ghoul_Lord/animations/Walk/south-west/frame_004.png",
+              "Ghoul_Lord/animations/Walk/south-west/frame_005.png"
+            ],
+            "south": [
+              "Ghoul_Lord/animations/Walk/south/frame_000.png",
+              "Ghoul_Lord/animations/Walk/south/frame_001.png",
+              "Ghoul_Lord/animations/Walk/south/frame_002.png",
+              "Ghoul_Lord/animations/Walk/south/frame_003.png",
+              "Ghoul_Lord/animations/Walk/south/frame_004.png",
+              "Ghoul_Lord/animations/Walk/south/frame_005.png"
+            ]
+          },
+          "Strike": {
+            "east": [
+              "Ghoul_Lord/animations/Strike/east/frame_000.png",
+              "Ghoul_Lord/animations/Strike/east/frame_001.png",
+              "Ghoul_Lord/animations/Strike/east/frame_002.png",
+              "Ghoul_Lord/animations/Strike/east/frame_003.png",
+              "Ghoul_Lord/animations/Strike/east/frame_004.png",
+              "Ghoul_Lord/animations/Strike/east/frame_005.png",
+              "Ghoul_Lord/animations/Strike/east/frame_006.png"
+            ],
+            "south": [
+              "Ghoul_Lord/animations/Strike/south/frame_000.png",
+              "Ghoul_Lord/animations/Strike/south/frame_001.png",
+              "Ghoul_Lord/animations/Strike/south/frame_002.png",
+              "Ghoul_Lord/animations/Strike/south/frame_003.png",
+              "Ghoul_Lord/animations/Strike/south/frame_004.png",
+              "Ghoul_Lord/animations/Strike/south/frame_005.png",
+              "Ghoul_Lord/animations/Strike/south/frame_006.png"
+            ],
+            "north-east": [
+              "Ghoul_Lord/animations/Strike/north-east/frame_000.png",
+              "Ghoul_Lord/animations/Strike/north-east/frame_001.png",
+              "Ghoul_Lord/animations/Strike/north-east/frame_002.png",
+              "Ghoul_Lord/animations/Strike/north-east/frame_003.png",
+              "Ghoul_Lord/animations/Strike/north-east/frame_004.png",
+              "Ghoul_Lord/animations/Strike/north-east/frame_005.png",
+              "Ghoul_Lord/animations/Strike/north-east/frame_006.png"
+            ],
+            "north": [
+              "Ghoul_Lord/animations/Strike/north/frame_000.png",
+              "Ghoul_Lord/animations/Strike/north/frame_001.png",
+              "Ghoul_Lord/animations/Strike/north/frame_002.png",
+              "Ghoul_Lord/animations/Strike/north/frame_003.png",
+              "Ghoul_Lord/animations/Strike/north/frame_004.png",
+              "Ghoul_Lord/animations/Strike/north/frame_005.png",
+              "Ghoul_Lord/animations/Strike/north/frame_006.png"
+            ],
+            "south-east": [
+              "Ghoul_Lord/animations/Strike/south-east/frame_000.png",
+              "Ghoul_Lord/animations/Strike/south-east/frame_001.png",
+              "Ghoul_Lord/animations/Strike/south-east/frame_002.png",
+              "Ghoul_Lord/animations/Strike/south-east/frame_003.png",
+              "Ghoul_Lord/animations/Strike/south-east/frame_004.png",
+              "Ghoul_Lord/animations/Strike/south-east/frame_005.png",
+              "Ghoul_Lord/animations/Strike/south-east/frame_006.png"
+            ]
+          },
+          "Death": {
+            "south": [
+              "Ghoul_Lord/animations/Death/south/frame_000.png",
+              "Ghoul_Lord/animations/Death/south/frame_001.png",
+              "Ghoul_Lord/animations/Death/south/frame_002.png",
+              "Ghoul_Lord/animations/Death/south/frame_003.png",
+              "Ghoul_Lord/animations/Death/south/frame_004.png",
+              "Ghoul_Lord/animations/Death/south/frame_005.png",
+              "Ghoul_Lord/animations/Death/south/frame_006.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "b2b65df5-e70b-4e67-8fa1-f3eda78af953",
+        "name": "arch magus",
+        "prompt": "A froglok ghoul with dark green skin and glowing amber eyes whose body is partially decayed with visible bones and dessicated organs, wearing shimmering purple metallic robes",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-11-30T00:39:54.681432+00:00"
+      },
+      "folder": "arch_magus",
+      "frames": {
+        "rotations": {
+          "south": "arch_magus/rotations/south.png",
+          "south-east": "arch_magus/rotations/south-east.png",
+          "east": "arch_magus/rotations/east.png",
+          "north-east": "arch_magus/rotations/north-east.png",
+          "north": "arch_magus/rotations/north.png",
+          "north-west": "arch_magus/rotations/north-west.png",
+          "west": "arch_magus/rotations/west.png",
+          "south-west": "arch_magus/rotations/south-west.png"
+        },
+        "animations": {
+          "Death": {
+            "south": [
+              "arch_magus/animations/Death/south/frame_000.png",
+              "arch_magus/animations/Death/south/frame_001.png",
+              "arch_magus/animations/Death/south/frame_002.png",
+              "arch_magus/animations/Death/south/frame_003.png",
+              "arch_magus/animations/Death/south/frame_004.png",
+              "arch_magus/animations/Death/south/frame_005.png",
+              "arch_magus/animations/Death/south/frame_006.png"
+            ]
+          },
+          "Walk": {
+            "south-west": [
+              "arch_magus/animations/Walk/south-west/frame_000.png",
+              "arch_magus/animations/Walk/south-west/frame_001.png",
+              "arch_magus/animations/Walk/south-west/frame_002.png",
+              "arch_magus/animations/Walk/south-west/frame_003.png",
+              "arch_magus/animations/Walk/south-west/frame_004.png",
+              "arch_magus/animations/Walk/south-west/frame_005.png"
+            ],
+            "south": [
+              "arch_magus/animations/Walk/south/frame_000.png",
+              "arch_magus/animations/Walk/south/frame_001.png",
+              "arch_magus/animations/Walk/south/frame_002.png",
+              "arch_magus/animations/Walk/south/frame_003.png",
+              "arch_magus/animations/Walk/south/frame_004.png",
+              "arch_magus/animations/Walk/south/frame_005.png"
+            ],
+            "west": [
+              "arch_magus/animations/Walk/west/frame_000.png",
+              "arch_magus/animations/Walk/west/frame_001.png",
+              "arch_magus/animations/Walk/west/frame_002.png",
+              "arch_magus/animations/Walk/west/frame_003.png",
+              "arch_magus/animations/Walk/west/frame_004.png",
+              "arch_magus/animations/Walk/west/frame_005.png"
+            ],
+            "north-east": [
+              "arch_magus/animations/Walk/north-east/frame_000.png",
+              "arch_magus/animations/Walk/north-east/frame_001.png",
+              "arch_magus/animations/Walk/north-east/frame_002.png",
+              "arch_magus/animations/Walk/north-east/frame_003.png",
+              "arch_magus/animations/Walk/north-east/frame_004.png",
+              "arch_magus/animations/Walk/north-east/frame_005.png"
+            ],
+            "north-west": [
+              "arch_magus/animations/Walk/north-west/frame_000.png",
+              "arch_magus/animations/Walk/north-west/frame_001.png",
+              "arch_magus/animations/Walk/north-west/frame_002.png",
+              "arch_magus/animations/Walk/north-west/frame_003.png",
+              "arch_magus/animations/Walk/north-west/frame_004.png",
+              "arch_magus/animations/Walk/north-west/frame_005.png"
+            ],
+            "south-east": [
+              "arch_magus/animations/Walk/south-east/frame_000.png",
+              "arch_magus/animations/Walk/south-east/frame_001.png",
+              "arch_magus/animations/Walk/south-east/frame_002.png",
+              "arch_magus/animations/Walk/south-east/frame_003.png",
+              "arch_magus/animations/Walk/south-east/frame_004.png",
+              "arch_magus/animations/Walk/south-east/frame_005.png"
+            ],
+            "north": [
+              "arch_magus/animations/Walk/north/frame_000.png",
+              "arch_magus/animations/Walk/north/frame_001.png",
+              "arch_magus/animations/Walk/north/frame_002.png",
+              "arch_magus/animations/Walk/north/frame_003.png",
+              "arch_magus/animations/Walk/north/frame_004.png",
+              "arch_magus/animations/Walk/north/frame_005.png"
+            ],
+            "east": [
+              "arch_magus/animations/Walk/east/frame_000.png",
+              "arch_magus/animations/Walk/east/frame_001.png",
+              "arch_magus/animations/Walk/east/frame_002.png",
+              "arch_magus/animations/Walk/east/frame_003.png",
+              "arch_magus/animations/Walk/east/frame_004.png",
+              "arch_magus/animations/Walk/east/frame_005.png"
+            ]
+          },
+          "Strike": {
+            "south": [
+              "arch_magus/animations/Strike/south/frame_000.png",
+              "arch_magus/animations/Strike/south/frame_001.png",
+              "arch_magus/animations/Strike/south/frame_002.png",
+              "arch_magus/animations/Strike/south/frame_003.png",
+              "arch_magus/animations/Strike/south/frame_004.png",
+              "arch_magus/animations/Strike/south/frame_005.png",
+              "arch_magus/animations/Strike/south/frame_006.png"
+            ],
+            "east": [
+              "arch_magus/animations/Strike/east/frame_000.png",
+              "arch_magus/animations/Strike/east/frame_001.png",
+              "arch_magus/animations/Strike/east/frame_002.png",
+              "arch_magus/animations/Strike/east/frame_003.png",
+              "arch_magus/animations/Strike/east/frame_004.png",
+              "arch_magus/animations/Strike/east/frame_005.png",
+              "arch_magus/animations/Strike/east/frame_006.png"
+            ],
+            "south-east": [
+              "arch_magus/animations/Strike/south-east/frame_000.png",
+              "arch_magus/animations/Strike/south-east/frame_001.png",
+              "arch_magus/animations/Strike/south-east/frame_002.png",
+              "arch_magus/animations/Strike/south-east/frame_003.png",
+              "arch_magus/animations/Strike/south-east/frame_004.png",
+              "arch_magus/animations/Strike/south-east/frame_005.png",
+              "arch_magus/animations/Strike/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "arch_magus/animations/Strike/north-east/frame_000.png",
+              "arch_magus/animations/Strike/north-east/frame_001.png",
+              "arch_magus/animations/Strike/north-east/frame_002.png",
+              "arch_magus/animations/Strike/north-east/frame_003.png",
+              "arch_magus/animations/Strike/north-east/frame_004.png",
+              "arch_magus/animations/Strike/north-east/frame_005.png",
+              "arch_magus/animations/Strike/north-east/frame_006.png"
+            ],
+            "north": [
+              "arch_magus/animations/Strike/north/frame_000.png",
+              "arch_magus/animations/Strike/north/frame_001.png",
+              "arch_magus/animations/Strike/north/frame_002.png",
+              "arch_magus/animations/Strike/north/frame_003.png",
+              "arch_magus/animations/Strike/north/frame_004.png",
+              "arch_magus/animations/Strike/north/frame_005.png",
+              "arch_magus/animations/Strike/north/frame_006.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "29c29acc-6fa5-4cbb-8554-1248bc11b21d",
+        "name": "frenzied",
+        "prompt": "A froglok ghoul with dark green skin and glowing amber eyes wearing rusted, decayed chain armor, whose body is partially decayed with visible bones and dessicated organs",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-11-30T00:40:24.979344+00:00"
+      },
+      "folder": "frenzied",
+      "frames": {
+        "rotations": {
+          "south": "frenzied/rotations/south.png",
+          "south-east": "frenzied/rotations/south-east.png",
+          "east": "frenzied/rotations/east.png",
+          "north-east": "frenzied/rotations/north-east.png",
+          "north": "frenzied/rotations/north.png",
+          "north-west": "frenzied/rotations/north-west.png",
+          "west": "frenzied/rotations/west.png",
+          "south-west": "frenzied/rotations/south-west.png"
+        },
+        "animations": {
+          "Walk": {
+            "east": [
+              "frenzied/animations/Walk/east/frame_000.png",
+              "frenzied/animations/Walk/east/frame_001.png",
+              "frenzied/animations/Walk/east/frame_002.png",
+              "frenzied/animations/Walk/east/frame_003.png",
+              "frenzied/animations/Walk/east/frame_004.png",
+              "frenzied/animations/Walk/east/frame_005.png"
+            ],
+            "north-west": [
+              "frenzied/animations/Walk/north-west/frame_000.png",
+              "frenzied/animations/Walk/north-west/frame_001.png",
+              "frenzied/animations/Walk/north-west/frame_002.png",
+              "frenzied/animations/Walk/north-west/frame_003.png",
+              "frenzied/animations/Walk/north-west/frame_004.png",
+              "frenzied/animations/Walk/north-west/frame_005.png"
+            ],
+            "south-west": [
+              "frenzied/animations/Walk/south-west/frame_000.png",
+              "frenzied/animations/Walk/south-west/frame_001.png",
+              "frenzied/animations/Walk/south-west/frame_002.png",
+              "frenzied/animations/Walk/south-west/frame_003.png",
+              "frenzied/animations/Walk/south-west/frame_004.png",
+              "frenzied/animations/Walk/south-west/frame_005.png"
+            ],
+            "west": [
+              "frenzied/animations/Walk/west/frame_000.png",
+              "frenzied/animations/Walk/west/frame_001.png",
+              "frenzied/animations/Walk/west/frame_002.png",
+              "frenzied/animations/Walk/west/frame_003.png",
+              "frenzied/animations/Walk/west/frame_004.png",
+              "frenzied/animations/Walk/west/frame_005.png"
+            ],
+            "south-east": [
+              "frenzied/animations/Walk/south-east/frame_000.png",
+              "frenzied/animations/Walk/south-east/frame_001.png",
+              "frenzied/animations/Walk/south-east/frame_002.png",
+              "frenzied/animations/Walk/south-east/frame_003.png",
+              "frenzied/animations/Walk/south-east/frame_004.png",
+              "frenzied/animations/Walk/south-east/frame_005.png"
+            ],
+            "north": [
+              "frenzied/animations/Walk/north/frame_000.png",
+              "frenzied/animations/Walk/north/frame_001.png",
+              "frenzied/animations/Walk/north/frame_002.png",
+              "frenzied/animations/Walk/north/frame_003.png",
+              "frenzied/animations/Walk/north/frame_004.png",
+              "frenzied/animations/Walk/north/frame_005.png"
+            ],
+            "north-east": [
+              "frenzied/animations/Walk/north-east/frame_000.png",
+              "frenzied/animations/Walk/north-east/frame_001.png",
+              "frenzied/animations/Walk/north-east/frame_002.png",
+              "frenzied/animations/Walk/north-east/frame_003.png",
+              "frenzied/animations/Walk/north-east/frame_004.png",
+              "frenzied/animations/Walk/north-east/frame_005.png"
+            ],
+            "south": [
+              "frenzied/animations/Walk/south/frame_000.png",
+              "frenzied/animations/Walk/south/frame_001.png",
+              "frenzied/animations/Walk/south/frame_002.png",
+              "frenzied/animations/Walk/south/frame_003.png",
+              "frenzied/animations/Walk/south/frame_004.png",
+              "frenzied/animations/Walk/south/frame_005.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-30T20:02:18.057290"
+}

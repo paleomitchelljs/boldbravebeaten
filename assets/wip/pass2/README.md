@@ -19,7 +19,9 @@ Ruled: spend to ≥ 7000 used this cycle, then check in (the user, 2026-11-30). 
 | Batch 5: kits | human/saltglaze, human/cottage, froglok/dome, dungeon ice, limestone, orcfort | 60 |
 | Batch 5: prop packs | chejeumu, barrow, catacomb, cove, library, salt, cenote, canalcity, colony (bronze statue), sarnak, dungeon, orc | 120 |
 | Batch 6: walls, floors, overworld, joins | cryptwall, frogruinwall, saltwall, minerails, librarytile, forgegrate, drownedsteps, badlands, oakforest, junglecanopy, shorerocks, heather, thornscrub, lavacrust; joins granite-snow, marsh-meadow, water-marsh, road-snow, road-savanna, jungle-limestone | 500 |
-| | | **2255** (balance 4462) |
+| Batch 7: cliffs, walls, interiors, farmland, forests | mesacliff, chalkcliff, sandruinwall, sewer, palacecarpet, shipdeck, graveyard, orchard, vineyard, ricepaddy, tundra, gravelpath, mushrooms, caveriver, peatbog, pineforest, snowpines; joins savanna-hill, granite-meadow, sand-limestone | 500 |
+| Batch 8: joins, wall feet, wanted, ground | joins savanna-rise, rise-granite, cavefloor-rock, sand-marsh, lake-cavefloor, sand-savanna, savanna-jungle, savanna-meadow, ash-granite, sand-rocksalt, road-limestone, marsh-jungle; tall feet lava, swamp, lake v cave rock; lavadeck2, oasis2, swampdeep, scree_granite, crackedmud, fordstones, plankbridge, reefshallows, wildflowers, bamboo, elephantgrass, cavemoss, obsidian2; re-rolls wildflowers2, plankbridge2 | 750 |
+| | | **3505** (balance 2991) |
 
 ## Wired
 - City kits: `assets/world/cities.yaml` (`iitanii_house` → house2; `sozhozengo_arcade`, `froglok_*`, `sarnak_*`,
@@ -27,5 +29,6 @@ Ruled: spend to ≥ 7000 used this cycle, then check in (the user, 2026-11-30). 
 - Not wired: tilesets, joins, dungeon kits, prop packs, batch 4-6 (`colony` frame 0 is a bronze swordsman: Moelra's Clearer) (phase 5 builds; joins when `tools/joins.js` reports a need).
 
 ## Notes
+- Batch 8 weak: `wildflowers` (no flowers; `wildflowers2` good), `plankbridge` (reads as brick; `plankbridge2` good), `bamboo` (reads as shrubs).
 - `emagrip/house2` still blue-grey, not white: recolour (free) before use; Moelra uses `emagrip/house`.
 - `hornwall` lower base is not `milkpool`'s: grounds differ slightly.

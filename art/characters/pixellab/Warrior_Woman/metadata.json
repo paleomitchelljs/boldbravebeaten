@@ -94,6 +94,17 @@
               "warrior_woman_with_orange_hair/animations/Walk/west/frame_005.png"
             ]
           },
+          "Death": {
+            "south": [
+              "warrior_woman_with_orange_hair/animations/Death/south/frame_000.png",
+              "warrior_woman_with_orange_hair/animations/Death/south/frame_001.png",
+              "warrior_woman_with_orange_hair/animations/Death/south/frame_002.png",
+              "warrior_woman_with_orange_hair/animations/Death/south/frame_003.png",
+              "warrior_woman_with_orange_hair/animations/Death/south/frame_004.png",
+              "warrior_woman_with_orange_hair/animations/Death/south/frame_005.png",
+              "warrior_woman_with_orange_hair/animations/Death/south/frame_006.png"
+            ]
+          },
           "Jump": {
             "south-east": [
               "warrior_woman_with_orange_hair/animations/Jump/south-east/frame_000.png",
@@ -569,5 +580,5 @@
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-10-28T14:40:20.273463"
+  "export_date": "2026-11-30T19:41:44.915795"
 }

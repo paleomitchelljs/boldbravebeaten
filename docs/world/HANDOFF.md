@@ -41,6 +41,11 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Art (PixelLab step 1, done 2026-11-30, 235, balance 6717): kits Iitanii, Emagrip, Free Cities; jetty `fr_barge`;
   7 city walls (`wall_<city>`). Iitanii house kit all red (no limestone above); Emagrip house grey, not white; Iitanii
   wall face all brick. Sharjavar stockade (C) not bought. Jetty, Muulautlu wall not seen in game.
+- [ ] PixelLab to 7000 (done 2026-11-30, 7009 used, balance 2991): tile pass 2 batches 7-8 (48 sets, `assets/wip/pass2/`),
+  none wired. Step 2 + 4 animations (ledger "Cycle of 2026-11-30"): gaps filled; the user's figures and the White
+  (`the-white`) animated and in `art.yaml`, not yet given to monsters (phase 5). No idle anims for them.
+  Step 3, sprites for the user to make: vampire; Kawe; human statue (Moelra's Clearer); redo Beren, Yuan-Ti,
+  skeletons, rats; raptor, red drake, fae drake; stand-ins efreet lord, legionnaire, slaver, warlord, prophet.
 
 - [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
   Insoma, Chirtavi). Ruled (the user, 2026-11-30): site moves fine to prevent overlap. Kit wall faces show a

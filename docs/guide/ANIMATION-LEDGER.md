@@ -499,3 +499,26 @@ long-legged widow: asked whether it is wanted at all (nothing uses it).
 | | | balance 8352 (1378 spent this cycle) | |
 | World art pass (the user: up to 1000 for it) | tiles `redcliff`, `moss`, `grassmoss`, `gslope`, `gledge`, `gsummit`; eleven map objects (grassland props, bones) | ledger in `assets/wip/w1/README.md` | 25 × 6 + 11 |
 | | | balance 8191 (1539 spent this cycle; 161 of the art pass's 1000) | |
+
+## Cycle of 2026-11-30: gaps, the user's new figures, the White
+
+The user: spend to ≥ 7000 used this cycle, then check in. Strikes ×5 (S, SE, E, NE, N) for monsters, ×8 for party;
+deaths south; walks template walking-6 ×8 unless noted. Idles not made (the figures stand on their rotations).
+
+| Figure (art key) | What | Notes | Gens |
+|---|---|---|---|
+| Jabiku | walk ×8 | good | 8 |
+| Spectre | rake ×5, death | first death barely moved: deleted, `Death2` kept | 5 + 2 |
+| Gowra | bite ×5, slither ×5 (`Slither`, now its walk), death | N bite frames 3, 5 had white specks: copied from 2, 4 in the repo | 5 + 5 + 1 |
+| Tevax | overhand ×8, death | S frame 6 a magenta smear: frame 0 copied in | 8 + 1 |
+| Farmer, old man | punch ×5, death | good | 12 |
+| Warrior woman, bear | death | good | 2 |
+| Frogfolk ghoul (`frogfolk-ghoul`, `-frenzied`, `-magus`, `-lord`) | walk ×8 each; scratch ×5, death (plain, magus, lord) | the first rake burst into fire: deleted, `Strike2` kept. Frenzied plays the plain ghoul's strike and death. Magus NE strike specks: frames 1-3, 6 copied from 0, 4, 5 | 32 + 1 + 15 + 3 |
+| Lizardfolk wight (`lizardfolk-wight`) | walk ×8, scratch ×5, death | first strike flashed white: deleted, `Strike2` kept | 8 + 1 + 5 + 1 |
+| Hooded thief (`hooded-thief`) | walk ×8, stab ×5, death | good | 14 |
+| Thysgnon (`thysgnon`, party) | walk ×8, staff blow ×8, death | the staff sparks pink on the blow (kept: a mage) | 17 |
+| Gargoyle (`stone-gargoyle`) | walk ×8, rake ×5, death | first death stayed standing: re-rolled | 8 + 5 + 2 |
+| Ice giant (`ice-giant`, 100 px) | walk ×8, smash ×5, death | side views 2 a direction | 8 + 8 + 1 |
+| The White (`the-white`, Vox 168 px) | walk ×5 (v3), bite ×5, death | 3-5 a direction. Death frames 5-6 had ice specks: frame 4 copied in | 20 + 20 + 3 |
+
+Not wired to monsters yet: the new art keys (phase 5 places them).

@@ -102,6 +102,64 @@
               "old_man_bald/animations/The_character_walks_forward_with_a_steady_rhythmic/south-east/frame_006.png"
             ]
           },
+          "Strike": {
+            "south-east": [
+              "old_man_bald/animations/Strike/south-east/frame_000.png",
+              "old_man_bald/animations/Strike/south-east/frame_001.png",
+              "old_man_bald/animations/Strike/south-east/frame_002.png",
+              "old_man_bald/animations/Strike/south-east/frame_003.png",
+              "old_man_bald/animations/Strike/south-east/frame_004.png",
+              "old_man_bald/animations/Strike/south-east/frame_005.png",
+              "old_man_bald/animations/Strike/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "old_man_bald/animations/Strike/north-east/frame_000.png",
+              "old_man_bald/animations/Strike/north-east/frame_001.png",
+              "old_man_bald/animations/Strike/north-east/frame_002.png",
+              "old_man_bald/animations/Strike/north-east/frame_003.png",
+              "old_man_bald/animations/Strike/north-east/frame_004.png",
+              "old_man_bald/animations/Strike/north-east/frame_005.png",
+              "old_man_bald/animations/Strike/north-east/frame_006.png"
+            ],
+            "north": [
+              "old_man_bald/animations/Strike/north/frame_000.png",
+              "old_man_bald/animations/Strike/north/frame_001.png",
+              "old_man_bald/animations/Strike/north/frame_002.png",
+              "old_man_bald/animations/Strike/north/frame_003.png",
+              "old_man_bald/animations/Strike/north/frame_004.png",
+              "old_man_bald/animations/Strike/north/frame_005.png",
+              "old_man_bald/animations/Strike/north/frame_006.png"
+            ],
+            "east": [
+              "old_man_bald/animations/Strike/east/frame_000.png",
+              "old_man_bald/animations/Strike/east/frame_001.png",
+              "old_man_bald/animations/Strike/east/frame_002.png",
+              "old_man_bald/animations/Strike/east/frame_003.png",
+              "old_man_bald/animations/Strike/east/frame_004.png",
+              "old_man_bald/animations/Strike/east/frame_005.png",
+              "old_man_bald/animations/Strike/east/frame_006.png"
+            ],
+            "south": [
+              "old_man_bald/animations/Strike/south/frame_000.png",
+              "old_man_bald/animations/Strike/south/frame_001.png",
+              "old_man_bald/animations/Strike/south/frame_002.png",
+              "old_man_bald/animations/Strike/south/frame_003.png",
+              "old_man_bald/animations/Strike/south/frame_004.png",
+              "old_man_bald/animations/Strike/south/frame_005.png",
+              "old_man_bald/animations/Strike/south/frame_006.png"
+            ]
+          },
+          "Death": {
+            "south": [
+              "old_man_bald/animations/Death/south/frame_000.png",
+              "old_man_bald/animations/Death/south/frame_001.png",
+              "old_man_bald/animations/Death/south/frame_002.png",
+              "old_man_bald/animations/Death/south/frame_003.png",
+              "old_man_bald/animations/Death/south/frame_004.png",
+              "old_man_bald/animations/Death/south/frame_005.png",
+              "old_man_bald/animations/Death/south/frame_006.png"
+            ]
+          },
           "Idle": {
             "south": [
               "old_man_bald/animations/Idle/south/frame_000.png",
@@ -144,5 +202,5 @@
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-11-24T17:47:49.981254"
+  "export_date": "2026-11-30T19:41:04.949466"
 }

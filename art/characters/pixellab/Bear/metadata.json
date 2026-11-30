@@ -237,6 +237,17 @@
               "flat_shaded_light_brown_bear/animations/Idle/north-east/frame_004.png"
             ]
           },
+          "Death": {
+            "south": [
+              "flat_shaded_light_brown_bear/animations/Death/south/frame_000.png",
+              "flat_shaded_light_brown_bear/animations/Death/south/frame_001.png",
+              "flat_shaded_light_brown_bear/animations/Death/south/frame_002.png",
+              "flat_shaded_light_brown_bear/animations/Death/south/frame_003.png",
+              "flat_shaded_light_brown_bear/animations/Death/south/frame_004.png",
+              "flat_shaded_light_brown_bear/animations/Death/south/frame_005.png",
+              "flat_shaded_light_brown_bear/animations/Death/south/frame_006.png"
+            ]
+          },
           "Walk": {
             "north": [
               "flat_shaded_light_brown_bear/animations/Walk/north/frame_000.png",
@@ -390,5 +401,5 @@
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-11-24T17:47:45.701631"
+  "export_date": "2026-11-30T19:42:06.394005"
 }

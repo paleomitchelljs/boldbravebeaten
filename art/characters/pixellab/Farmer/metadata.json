@@ -175,11 +175,69 @@
               "blonde_farmer_with_long_hair_and_a_dress/animations/Walk/south/frame_004.png",
               "blonde_farmer_with_long_hair_and_a_dress/animations/Walk/south/frame_005.png"
             ]
+          },
+          "Death": {
+            "south": [
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Death/south/frame_000.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Death/south/frame_001.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Death/south/frame_002.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Death/south/frame_003.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Death/south/frame_004.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Death/south/frame_005.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Death/south/frame_006.png"
+            ]
+          },
+          "Strike": {
+            "south-east": [
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south-east/frame_000.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south-east/frame_001.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south-east/frame_002.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south-east/frame_003.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south-east/frame_004.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south-east/frame_005.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north-east/frame_000.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north-east/frame_001.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north-east/frame_002.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north-east/frame_003.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north-east/frame_004.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north-east/frame_005.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north-east/frame_006.png"
+            ],
+            "south": [
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south/frame_000.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south/frame_001.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south/frame_002.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south/frame_003.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south/frame_004.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south/frame_005.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/south/frame_006.png"
+            ],
+            "north": [
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north/frame_000.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north/frame_001.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north/frame_002.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north/frame_003.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north/frame_004.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north/frame_005.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/north/frame_006.png"
+            ],
+            "east": [
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/east/frame_000.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/east/frame_001.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/east/frame_002.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/east/frame_003.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/east/frame_004.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/east/frame_005.png",
+              "blonde_farmer_with_long_hair_and_a_dress/animations/Strike/east/frame_006.png"
+            ]
           }
         }
       }
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-10-28T14:39:29.711355"
+  "export_date": "2026-11-30T19:41:00.995074"
 }
