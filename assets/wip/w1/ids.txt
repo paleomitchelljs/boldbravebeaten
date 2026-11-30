@@ -55,3 +55,10 @@ dunes cfd21ca5-8d66-431d-96aa-d0fac6ef942b
 citywall_try1 0a91c2a4-f282-4342-828b-c473609ae225
 citywall 1b4fdc70-9787-4a93-8ee5-4626c24b0374
 cenote 8becaba7-3d75-4b8b-95b3-b25218fc6625
+wall_zhomelonga 687e42ca-6cf3-4a89-87d5-a88c66f825b2
+wall_iitanii 2461f462-0262-40bc-a267-cef04f51ad13
+wall_edhavab ad2a9ff9-58d0-4aa4-b721-39dbf9b5480b
+wall_insoma 3a008e6a-cd11-4027-bc28-ec883d2ed77f
+wall_muulautlu e395bdc7-6a21-4497-892d-f38ac4fee19e
+wall_ixiumu b6561559-9f80-4d3a-bc02-5f09cdfdee37
+wall_moelra dbcb31a9-28cd-4146-add4-77f72aa6b116

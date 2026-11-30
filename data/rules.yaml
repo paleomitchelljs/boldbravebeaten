@@ -237,6 +237,13 @@ game:
     "{": {name: Hillside, tile: hill, color: "#5f8a46"}
     "`": {name: Scree, tile: scree, fight: rough, color: "#8a8a84"}
     "@": {name: Fortress wall, wall: true, tile: fort, color: "#6a6862"}
+    "◧": {name: City wall, wall: true, tile: wall_zhomelonga, color: "#9a9c98"}
+    "◨": {name: City wall, wall: true, tile: wall_iitanii, color: "#8a4a3a"}
+    "◩": {name: City wall, wall: true, tile: wall_edhavab, color: "#2e2e34"}
+    "◪": {name: City wall, wall: true, tile: wall_insoma, color: "#a8823a"}
+    "◰": {name: City wall, wall: true, tile: wall_muulautlu, color: "#c49a5a"}
+    "◱": {name: City wall, wall: true, tile: wall_ixiumu, color: "#22242c"}
+    "◲": {name: City wall, wall: true, tile: wall_moelra, color: "#e0dccf"}
     # The mountains climb in rings: the rock (#), a higher ledge ((), the summit (?), each a cliff set over the last.
     # Where the mountains are steep slopes (Tarnhold, the vales, the orc valley: assets/wip/orc/rings.py) they climb a
     # ring a square: # ( ? ▁ ▂ ▃ ▄.

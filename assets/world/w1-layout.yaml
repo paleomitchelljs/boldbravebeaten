@@ -519,11 +519,11 @@ sites:
     road: [sozhozengo, shezheua, numbagagu]
   - id: iitanii
     at: [-102.75, -4.75]
-    town: {kit: human, side: 18, wall: fort, record: iitanii}
+    town: {kit: human, side: 18, wall: wall_iitanii, record: iitanii}
     road: [insoma, chirtavi, kherba, biyiniy]
   - id: sozhozengo
     at: [-84.75, 14.75]
-    town: {kit: lizard, side: 22, wall: fort, record: sozhozengo}
+    town: {kit: lizard, side: 22, wall: wall_zhomelonga, record: sozhozengo}
     road: [mozhimonyo, nambawia]
   - id: numbagagu
     at: [-77.75, 10.25]
@@ -531,22 +531,22 @@ sites:
     road: [ighumu, ritromgago]
   - id: edhavab
     at: [-105.25, -14.25]
-    town: {kit: human, side: 14, wall: fort, record: edhavab}
+    town: {kit: human, side: 14, wall: wall_edhavab, record: edhavab}
     road: [muulautlu]
   - id: insoma
     at: [-105.25, -4.75]
-    town: {kit: froglok, side: 14, wall: fort, record: insoma}
+    town: {kit: froglok, side: 14, wall: wall_insoma, record: insoma}
     road: [oumorigo]
   - id: muulautlu
     at: [-107.75, -13.25]
-    town: {kit: sarnak, side: 14, wall: fort, record: muulautlu}
+    town: {kit: sarnak, side: 14, wall: wall_muulautlu, record: muulautlu}
     road: [migbo]
   - id: ixiumu
     at: [-66.25, -11.75]
-    town: {kit: froglok, side: 14, wall: fort, record: ixiumu}
+    town: {kit: froglok, side: 14, wall: wall_ixiumu, record: ixiumu}
   - id: moelra
     at: [-87.75, -24.75]
-    town: {kit: human, side: 14, wall: fort, record: moelra}
+    town: {kit: human, side: 14, wall: wall_moelra, record: moelra}
     road: [eimouch]
 
   # ---- Menu towns (side 12 ≥ 25k, else 10), villages (8), hamlets (4) ----

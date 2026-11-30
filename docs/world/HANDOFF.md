@@ -38,9 +38,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 
 - [ ] Calendar (5.0): month names and 12 × 30 are drafts (bible has none); festivals (Night of Masks, Night of Ebb)
   not events; `assay_sale` weekly placeholder (Ingouma plan: purchases set it); stormy nights need weather or a flag.
-- [ ] Art (PixelLab step 1): kits Iitanii, Emagrip, Free Cities (50), jetty `fr_barge` (10), balance 6892. Iitanii
-  house all red (no limestone above); Emagrip house grey, not white. City walls not bought: `create_topdown_tileset`
-  (citywall's tool) was not in the agent's brief.
+- [ ] Art (PixelLab step 1, done 2026-11-30, 235, balance 6717): kits Iitanii, Emagrip, Free Cities; jetty `fr_barge`;
+  7 city walls (`wall_<city>`). Iitanii house kit all red (no limestone above); Emagrip house grey, not white; Iitanii
+  wall face all brick. Sharjavar stockade (C) not bought. Jetty, Muulautlu wall not seen in game.
 
 ## Play notes (2026-11-11)
 - [ ] Random encounters too frequent; foes should stand on the map unless resting. Monsters don't move or patrol.

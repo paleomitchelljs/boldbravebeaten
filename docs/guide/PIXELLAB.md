@@ -30,7 +30,8 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-11-29 | world phase 2, all of `docs/world/ART.md` ≤ 745; stop 6918 | 136 + 125 (some not ours: character jobs on the account) | 7402 |
 | 2026-11-29 | same; 2.4 settlements A, B (wall, 5 kits, props, 3 gates) | 15 (not ours) + 170 | 7217 |
 | 2026-11-29 | same; 2.4 cities, sarnak; 2.5 doors; cenote retry | 265 | 6952 |
-| 2026-11-30 | step 1: 5 kits (Iitanii, Emagrip, Free Cities), ferry jetty; walls not bought (tool denied) | 60 | **6892** (242 to the check-in) |
+| 2026-11-30 | step 1: 5 kits (Iitanii, Emagrip, Free Cities), ferry jetty; walls not bought (tool denied) | 60 | 6892 |
+| 2026-11-30 | step 1: 7 city walls (`create_topdown_tileset` pro, tall, chained on citywall's grass) | 175 | **6717** (67 to the check-in) |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls

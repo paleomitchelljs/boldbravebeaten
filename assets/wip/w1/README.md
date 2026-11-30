@@ -176,3 +176,20 @@ Wired: `fr_barge` in `w1` (`art/worldtiles/w1/ferry.png`, the object cropped to 
 only `create_tiles_pro`, whose tileset makes 16 tiles at elevation 12 at most, not the 25-tile tall layout `cutsheet.py
 --cliff` reads. The auto-mode classifier denied the topdown call. Ruling needed: allow it or accept the 16-tile set.
 
+
+## City walls (2026-11-30; balance 6892 -> 6717, 175)
+`create_topdown_tileset` pro, 64, tall (transition 1.0), lower chained on citywall's grass `6cb738b4`, upper the
+city's paving. Ids `ids.txt`. Sheets -> `tools/wallsheet.py` (grass swapped for citywall's plain grass, then cut; no
+plaingrounds or grade). Terrains `wall_<city>` in w1, letters ◧◨◩◪◰◱◲ (rules.yaml), layout `wall:` per site.
+
+| Wall | City | Look | Cost |
+|---|---|---|---|
+| `wall_zhomelonga` | Sozhozengo (Hegemony; Zhomelonga's own walls are kit) | pale limestone, inscription bands | 25 |
+| `wall_iitanii` | Iitanii | red brick face, limestone merlons (no limestone upper course) | 25 |
+| `wall_edhavab` | Edhavab | black basalt, lizard faces, plaster flecks | 25 |
+| `wall_insoma` | Insoma | golden reed palisade, copper bands | 25 |
+| `wall_muulautlu` | Muulautlu | ochre sandstone, glyph frieze | 25 |
+| `wall_ixiumu` | Ixiumu | black basalt, signs, copper merlons | 25 |
+| `wall_moelra` | Moelra | white bastioned, cut corners | 25 |
+
+Seen in game (headless shots): Iitanii, Sozhozengo, Insoma, Ixiumu, Edhavab, Moelra clean. Muulautlu not shot.
