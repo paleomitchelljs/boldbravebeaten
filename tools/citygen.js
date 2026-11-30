@@ -3,6 +3,9 @@
  * The towns' streets, from assets/world/cities.yaml (its comments are the reference):
  *   data/cities.yaml    each town's map, legend and look, laid over its entry in data/places.yaml (Content merges
  *                       field by field), so the town keeps its name, locations and services, and its doors open them;
+ *   assets/world/towns/<town>.yaml
+ *                       for a town with `stamp:` (laid into the overworld, not walked as its own map): the plan as
+ *                       rows and legend for tools/worldgen.js (site `town: {plan: <town>}`); not in data/cities.yaml;
  *   data/citizens.yaml  the placeholder townsfolk (parley needs a person for each);
  *   assets/wip/cities/<town>-buildings.json
  *                       the building pictures the map asks for, for tools/buildings.py to draw.
@@ -31,7 +34,7 @@ function rng(seed) {
   return { next, int: (n) => Math.floor(next() * n), pick: (arr) => arr[Math.floor(next() * arr.length)], weighted: (obj) => { const e = Object.entries(obj); let t = e.reduce((s, [, w]) => s + w, 0) * next(); for (const [k, w] of e) { t -= w; if (t < 0) return k; } return e[e.length - 1][0]; } };
 }
 // Legend letters: anything that is not a ground letter or one the map reads itself.
-const POOL = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψωБГДЖЗИЙЛПФЦЧШЩЪЫЬЭЮЯбвгджзийклмнптфцчшщъыьэюяÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽž'].filter((c) => !(c in GROUND) && !'#.+ '.includes(c));
+const POOL = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψωБГДЖЗИЙЛПФЦЧШЩЪЫЬЭЮЯбвгджзийклмнптфцчшщъыьэюяÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽž'].filter((c) => !(c in GROUND) && !'#.+ '.includes(c) && !'NŇṄṆŊṈṊSŠṠȘŚṢṤEĒĖĘĚẸẺWŴẀẂẄẈẆ'.includes(c));   // (nor the overworld's place-edge exit letters)
 
 // One line of YAML flow: keys bare where YAML allows (`on` is quoted, a 1.1 boolean), strings JSON-quoted.
 function flow(v) {
@@ -84,6 +87,7 @@ function build(id, T) {
   const want = {};       // sprite -> what tools/buildings.py is to draw
   const doorsOf = [];    // [{x, y}] squares in front of doors, kept clear
   const notes = [];
+  const streetSq = new Set();   // squares of the streets (a stamp lays them as road)
 
   // Ground.
   for (const p of T.paint || []) { const [x0, y0, x1, y1] = p.rect; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, p.ground); }
@@ -104,7 +108,7 @@ function build(id, T) {
     }
   };
   for (const rv of T.rivers || []) line(rv.path, rv.width || 3, (x, y) => set(x, y, '~'));
-  for (const st of T.streets || []) line(st.path, st.width || 2, (x, y) => { if (!inside(x, y)) return; set(x, y, grid[y][x] === '~' ? '=' : (T.ground || '.')); });
+  for (const st of T.streets || []) line(st.path, st.width || 2, (x, y) => { if (!inside(x, y)) return; if (grid[y][x] !== '~') streetSq.add(x + ',' + y); set(x, y, grid[y][x] === '~' ? '=' : (T.ground || '.')); });
   for (const [x, y0, y1] of T.piers || []) for (let y = y0; y <= y1; y++) if (inside(x, y) && grid[y][x] === '~') set(x, y, '=');
 
   // The pyramid: risers (^) round terraces two squares wide, each a tier higher, the top a platform; a stair up the
@@ -116,7 +120,7 @@ function build(id, T) {
       const k = Math.floor(ring / 3), onRiser = ring % 3 === 0;
       const top = Math.floor((Math.min(x1 - x0, y1 - y0) / 2) / 3);
       set(x, y, onRiser && k <= top ? '^' : tiers[Math.min(k, tiers.length - 1)]);
-      if (onRiser && k <= top && y === y1 - ring && (x === P.stairs || x === P.stairs + 1) && k < 4) {
+      if (!T.stamp && onRiser && k <= top && y === y1 - ring && (x === P.stairs || x === P.stairs + 1) && k < 4) {
         put(x, y, { kind: 'prop', sprite: `pyr_stair_${x === P.stairs ? 'l' : 'r'}${k + 1}`, solid: false, on: '^', label: `Steps up ${P.label ? P.label.replace(/^The /, 'the ') : 'the pyramid'}` });
       }
     }
@@ -212,10 +216,10 @@ function build(id, T) {
 
   // The way out.
   const E = T.exit;
-  put(E.at[0], E.at[1], { kind: 'stairs', to: E.to, at: E.arrive, sprite: 'none', label: E.label });
+  if (!T.stamp) put(E.at[0], E.at[1], { kind: 'stairs', to: E.to, at: E.arrive, sprite: 'none', label: E.label });
 
   // Reachable from the way out, walking: every door must be.
-  const walkable = (x, y) => { if (!inside(x, y)) return false; const m = mark[y][x]; if (m) return m.kind === 'stairs' || m.kind === 'enter' || (m.kind === 'prop' && m.solid === false); const g = GROUND[grid[y][x]]; return !(g && (g.wall || g.walk === false)); };
+  const walkable = (x, y) => { if (!inside(x, y)) return false; const m = mark[y][x]; if (m) return m.kind === 'stairs' || m.kind === 'enter' || (m.kind === 'prop' && m.solid === false); const g = GROUND[grid[y][x]]; return !(g && !(T.stamp && grid[y][x] === '^') && (g.wall || g.walk === false)); };
   const reach = () => {
     const seen = new Set([E.at + '']), q = [E.at];
     while (q.length) { const [x, y] = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = [x + dx, y + dy] + ''; if (!seen.has(k) && walkable(x + dx, y + dy) && !(mark[y] && mark[y][x] && mark[y][x].kind === 'enter' && !(x === E.at[0] && y === E.at[1]))) { seen.add(k); q.push([x + dx, y + dy]); } } }
@@ -270,9 +274,13 @@ function build(id, T) {
   let li = 0;
   const rows = grid.map((row, y) => row.map((ch, x) => {
     const m = mark[y][x];
-    if (!m) return ch;
+    // A stamp: ground letters through the overworld's (`stamp.map`; `.` the land, `+` on the streets), and a door
+    // names its town.
+    const SM = T.stamp, gm = (c) => !SM ? c : c === '.' ? '·' : (SM.map && SM.map[c]) || c;
+    if (!m) return SM && ch === '.' && streetSq.has(x + ',' + y) ? '+' : gm(ch);
     const def = Object.assign({}, m);
-    if (!def.on && ch in GROUND) def.on = ch;
+    if (!def.on && (ch in GROUND || SM)) def.on = ch;
+    if (SM) { def.on = gm(def.on); if (def.kind === 'enter') def.town = id; }
     const key = flow(def);
     // The way out is '<', where a party coming in arrives.
     if (!letters.has(key) && def.kind === 'stairs') { letters.set(key, '<'); legend['<'] = def; }
@@ -282,7 +290,8 @@ function build(id, T) {
   // The menu's banner colours stay; its `ground` (a colour there) would read as a ground letter on a map.
   const look = Object.assign({}, town.look, { tileset: T.tileset, light: T.light || 30 });
   delete look.ground;
-  return { id, rows, legend, look, citizens, want, notes, placed };
+  const gate = T.stamp ? [E.at[0], E.at[1] - 4] : null;   // the gap in the south wall (its middle row)
+  return { id, rows, legend, look, citizens, want, notes, placed, gate };
 }
 
 // ---- Run --------------------------------------------------------------------------------------------------------------
@@ -292,9 +301,21 @@ const outPeople = ['# Generated by tools/citygen.js from assets/world/cities.yam
 for (const [id, T] of Object.entries(SPEC.towns)) {
   if (only && only !== id) continue;
   const b = build(id, T);
-  outPlaces.push(`${id}:`, '  open: true', `  look: ${flow(b.look)}`, '  map:', ...b.rows.map((r) => `    - ${JSON.stringify(r)}`), '  legend:');
-  for (const [ch, def] of Object.entries(b.legend)) outPlaces.push(`    ${JSON.stringify(ch)}: ${flow(def)}`);
-  outPlaces.push('');
+  if (T.stamp) {
+    const dirT = path.join(repo, 'assets/world/towns');
+    fs.mkdirSync(dirT, { recursive: true });
+    fs.writeFileSync(path.join(dirT, `${id}.yaml`), ['# Generated by tools/citygen.js from assets/world/cities.yaml. Do not edit; edit that and run it again.',
+      `# ${id}'s plan, laid into the overworld by tools/worldgen.js (site \`town: {plan: ${id}}\`), centred on the site.`,
+      '# Rows: `·` the land\'s ground, `+` road, else a ground letter or a legend letter. gate: the main gate\'s square [x, y].',
+      `town: ${id}`, `size: [${b.rows[0].length}, ${b.rows.length}]`, `gate: ${flow(b.gate)}`, `sea: ${T.sea ? T.sea.side : 'none'}`, 'rows:',
+      ...b.rows.map((r) => `  - ${JSON.stringify(r)}`), 'legend:',
+      ...Object.entries(b.legend).map(([ch, def]) => `  ${JSON.stringify(ch)}: ${flow(def)}`), ''].join('\n'));
+  }
+  else {
+    outPlaces.push(`${id}:`, '  open: true', `  look: ${flow(b.look)}`, '  map:', ...b.rows.map((r) => `    - ${JSON.stringify(r)}`), '  legend:');
+    for (const [ch, def] of Object.entries(b.legend)) outPlaces.push(`    ${JSON.stringify(ch)}: ${flow(def)}`);
+    outPlaces.push('');
+  }
   for (const [nid, c] of Object.entries(b.citizens)) {
     outPeople.push(`${nid}:`);
     for (const [k, v] of Object.entries(c)) {

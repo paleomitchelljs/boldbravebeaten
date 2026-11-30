@@ -385,10 +385,8 @@ sites:
       C: {kind: stairs, to: barjiy_city, sprite: keep, label: "The upper town", on: "·"}
   - id: zhomelonga
     at: [-80.25, 13.75]
-    town: {kit: lizard, side: 22, wall: fort, hall: C}
+    town: {plan: zhomelonga_city}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [sozhozengo, shezheua, numbagagu]
-    legend:
-      C: {kind: stairs, to: zhomelonga_city, sprite: keep, label: "The great gate of the inner city", on: "·"}
   - id: iitanii
     at: [-102.75, -4.75]
     town: {kit: human, side: 18, wall: fort, hall: C}
