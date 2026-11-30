@@ -88,13 +88,10 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   Game.go('town');   // stops the explore view's drawing
 });
 
-test('ui: the street and every location, shop tab, healer and trainer', () => {
-  const places = Content.world.places;
-  Game.ui = {};
-  show('town');
-  assert.match(text(), /Beyond the gate/);
+test('ui: every location of a town on the overworld, shop tab, healer and trainer', () => {
+  const places = Content.world.places, town = 'stonebridge';
   for (const loc of places.stonebridge.locations) {
-    Game.ui = { loc: loc.id };
+    Game.ui = { loc: loc.id, town };
     show('town', 'location ' + loc.id);
     for (const s of loc.services || []) {
       if (s.kind === 'shop') for (const tab of ['buy', 'sell', 'repair']) { Game.ui['shop_' + s.id] = tab; show('town', `${s.id} ${tab}`); }
@@ -103,14 +100,14 @@ test('ui: the street and every location, shop tab, healer and trainer', () => {
   Game.world.gold = 5000;
   Game.world.pack.gear.push(B.Items.makeWeapon('longsword', 'fine'), B.Items.makeArmor('mail', 'full', 'standard'));
   World.addGood(Game.world, 'tome_ember');
-  Game.ui = { loc: 'forge', shop_forge: 'sell' }; show('town', 'sell with goods');
-  Game.ui = { loc: 'forge', shop_forge: 'repair' };
+  Game.ui = { loc: 'forge', town, shop_forge: 'sell' }; show('town', 'sell with goods');
+  Game.ui = { loc: 'forge', town, shop_forge: 'repair' };
   World.party(Game.world)[0].armor.durability = 1;
   show('town', 'repair with damage');
-  Game.ui = { loc: 'yard', trainerTree: 'conditioning' }; World.party(Game.world)[0].level = 3;
+  Game.ui = { loc: 'yard', town, trainerTree: 'conditioning' }; World.party(Game.world)[0].level = 3;
   show('town', 'trainer');
   Game.debug = true; show('town', 'trainer in debug'); Game.debug = false;
-  Game.ui = { loc: 'lantern_house' };
+  Game.ui = { loc: 'lantern_house', town };
   World.party(Game.world)[1].status.dead = true;
   show('town', 'healer with the dead');
   World.party(Game.world)[1].status.dead = false;

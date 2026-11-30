@@ -9,12 +9,13 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done; 3.1-3.3 done (3.2 2026-11-30).
 PixelLab budget spent (6952, stop 6918): no generating without a new budget. Melee and magic wait unless the user says.
 
-1. World 3.4: settlements as overworld clusters (OVERWORLD §3; ruled: seamless, no town maps, no city pictures).
-   citygen and `tools/buildings.py` lay kit buildings, streets, walls into the place (replace worldgen `makeTown`);
-   services and citizens on squares; retire the five `C` doors, `*_city` maps and `data/cities.yaml` town places;
-   every tier; walked cities in order. Shape the square stamps' fitted land (world HANDOFF "Open world").
+1. World 3.4, rest (PLAN 3.4 note): (a) visible service doors: draw `enter` squares in the overworld (a door sprite
+   or a sign on the building's front; src/ui tilemap), clear clutter behind auto-laid doors (worldgen `makeTown`);
+   (b) town records for the menu towns and villages (§3 tiers: inn, shop, temple, trainer; placeholder people per
+   citygen `peoples`), `town.record` on each site; (c) walked cities' street plans wait on kits (PixelLab budget).
    Regenerate (`node tools/worldgen.js assets/world/w1-layout.yaml`), `node tools/joins.js`, `node tools/bundle.js`;
-   republish the preview (`--json`, `tools/worldpage.js`, PLAN 1.11 link).
+   republish the preview (`--json`, `tools/worldpage.js`, PLAN 1.11 link). Screenshots: `tools/shot.sh` (port 8765
+   may be taken: copy to a free port).
 2. Then 3.5 (starts), 3.5a, 3.6, 3.7 (encounters: read `Explore.levelAt`), 3.8, 3.9.
 3. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
    set (world HANDOFF, fault). Full `node --test` takes ≈10 min: run it in the background.

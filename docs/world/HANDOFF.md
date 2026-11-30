@@ -47,9 +47,11 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Land fitted square-edged round stamps (Umu, Ixiumu's causeway, Zhomelonga's wall in the old sea): shape it at
   3.4. Terrain rules (`upland`, `scarp`) still a draft over the GIS: Isdi's cell is 0.24 km yet drawn among rock.
   Check the generated land against the bible's physical and elevation maps (`notes/bible/gis/out/W1_*.png`) at 3.2.
-- [ ] Laid at 3.1 (2026-11-29), interim until 3.4: towns are kit props and front.png's houses on a street grid
-  (`makeTown`); lizard, froglok, sarnak have no building props. Isdi, Zhomelonga, Iitanii, Muawea, Migbo keep a door
-  (`C`, "the upper town") into their old map; retire with the maps at 3.4.
+- [ ] Towns (3.4, 2026-11-30): `makeTown` clusters (kit props, front.png houses); lizard, froglok, sarnak no building
+  props. Service doors (`enter`) are invisible squares beside a building; some have clutter behind them. Only six
+  town records (Zhomelonga, Isdi, Iitanii, Muawea, Migbo, Karvar): other menu towns and villages have no services or
+  people. No citizens have homes in the five menu records. Shezheua moved 1° south (its stamp lay over Zhomelonga's
+  gate). Migbo side 10 -> 14 (six doors).
 - [ ] Doors marked "(phase 5)" are props leading nowhere: ice fortress, labyrinth, Ingouma, Ngoumigami, Shegambea,
   Inggomi, Ritromgago, Ihizingo, salted fields, Ibrati, salt caves, Omomi, Namba, Nombangom catacombs, gnoll burrows.
 - [ ] Off the overworld since 3.1: the minotaur gorge (labyrinth phase 5), the spectres (D5: to Ngoumigami). Nsouga

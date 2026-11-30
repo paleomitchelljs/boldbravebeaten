@@ -49,6 +49,10 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [ ] 3.4 Settlements as overworld clusters (§3, ruled 2026-11-29: seamless, no town maps, no city pictures): citygen
   and `tools/buildings.py` lay kit buildings, streets, walls into the overworld place; services and citizens on
   squares; retire `*_city` maps and `data/cities.yaml` town places; every tier, walked cities in order.
+  2026-11-30 (part): town records reached from the overworld (`enter {town}`, record `at`); Zhomelonga's plan laid in
+  (citygen stamp, `town.plan`); Isdi, Iitanii, Muawea, Migbo, Karvar: `town.record`, six service doors each; all `C`
+  doors and town maps gone; `town.margin`; roads leave by the gate. Left: visible doors; records for the other towns;
+  street plans for the other walked cities (kits: PixelLab budget).
 - [ ] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
 - [ ] 3.5a Rename ids (D9).
 - [ ] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed).
