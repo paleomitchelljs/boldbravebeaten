@@ -73,7 +73,7 @@
     const lost = Math.floor(world.gold / 2);
     world.gold -= lost;
     W.advance(world, 3 * 1440, { asleep: true });
-    const home = (G.Content.world.start || {}).place || 'stonebridge';
+    const home = W.homeOf(world);
     world.battle = null; world.parley = null;
     G.Explore.leave(world, home);
     for (const c of survivors) {
@@ -89,8 +89,7 @@
   }
 
   // Nobody left standing (PROVISIONAL, the user, 2026-11-09, for testing): the heroes among the dead rise where they
-  // wait to be recruited (World.respawnAll), three days on and half the gold gone. The caller takes them to start.yaml's
-  // `go`. Returns { ok, back: [names] }.
+  // wait to be recruited (World.respawnAll), three days on and half the gold gone. The caller takes them to World.homeGo. Returns { ok, back: [names] }.
   function riseAgain(world) {
     const back = W.respawnAll(world);
     if (!W.living(world).length) return { ok: false, back };
@@ -98,7 +97,7 @@
     world.gold -= lost;
     W.advance(world, 3 * 1440, { asleep: true });
     world.explore = null; world.location = null; world.battle = null; world.parley = null;
-    W.logLine(world, `${back.join(', ')} ${back.length === 1 ? 'is' : 'are'} back in the village three days later. ${lost} gold went missing on the way.`, 'hurt');
+    W.logLine(world, `${back.join(', ')} ${back.length === 1 ? 'is' : 'are'} back in ${(G.Content.world.places[W.homeOf(world)] || {}).name || 'the village'} three days later. ${lost} gold went missing on the way.`, 'hurt');
     return { ok: true, back, lost };
   }
 

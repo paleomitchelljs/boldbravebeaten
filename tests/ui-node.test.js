@@ -71,7 +71,8 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   // Begin: the party is the four, as edited; those not picked wait in the village, those picked do not.
   [...fake.doc.querySelectorAll('button')].find((b) => /^Begin in/.test(b.textContent)).click();
   assert.equal(Game.screen, 'explore');
-  assert.equal(Game.world.place, Content.world.start.go.to);
+  assert.equal(Game.world.home, 'barjiy_city', 'Isdi is the default start');
+  assert.equal(Game.world.place, Content.world.places.barjiy_city.at.place);
   const party = World.party(Game.world);
   assert.deepEqual(party.map((c) => c.name), ['Beren the Bold', 'Kalavar', 'Spawnee', 'Jadier']);
   assert.equal(B.Character.wieldedWeapon(party[0]).type, 'warhammer');
@@ -82,8 +83,11 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   Game.draft = null;
   Game.go('heroes');
   for (const id of ['beren', 'lorc', 'cyrus', 'jabiku']) card(id).click();
+  fake.doc.querySelector('[data-start="iitanii"]').click();
   [...fake.doc.querySelectorAll('button')].find((b) => /^Begin$/.test(b.textContent)).click();
   assert.deepEqual(World.party(Game.world).map((c) => c.name), ['Beren', 'Lorc', 'Cyrus', 'Jabiku']);
+  assert.equal(Game.world.home, 'burbuma_city', 'the picked start city is home');
+  assert.equal(Game.world.place, Content.world.places.burbuma_city.at.place);
   Explore.leave(Game.world, 'stonebridge');
   Game.go('town');   // stops the explore view's drawing
 });

@@ -176,9 +176,8 @@ test('a fight spills over: it is played on the whole map, and a group it comes n
   } finally { CONFIG.game.joinDistance = saved; CONFIG.game.arena = savedArena; }
 });
 
-test('outside: a new game starts on the green before the home village; the open world leads to the orc valley and back', () => {
-  const start = Content.world.start;
-  assert.deepEqual(start.go, { to: 'bz_8_8', arrive: { x: 51, y: 47 } });
+test('outside: from the green before Karvar the open world leads to the orc valley and back', () => {
+  assert.deepEqual(Content.world.places.stonebridge.at, { place: 'bz_8_8', x: 51, y: 47 });
   const w = fresh(8);
   const go = (def, from) => { if (Content.world.places[def.to].kind === 'town') Explore.leave(w, def.to); else Explore.enter(w, def.to, def.at || '<', from); };
   const take = (ch) => {

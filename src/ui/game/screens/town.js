@@ -223,7 +223,7 @@
     if (!p || p.kind !== 'town') {
       // Not in a town (a loaded or teleported game): go where we should be.
       if (w.explore) { game.go('explore'); return h('div'); }
-      G.Explore.leave(w, G.Content.world.start.place);
+      G.Explore.leave(w, G.World.homeOf(w));
       if (w.explore) { game.go('explore'); return h('div'); }
       p = place(game);
     }

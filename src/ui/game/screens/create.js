@@ -15,8 +15,11 @@
   const NOUNS = ['fire', 'frost', 'storm', 'earth', 'force', 'life', 'death', 'mind'];
   const SIZE = () => G.CONFIG.game.party.size;
   const keyOf = (hero) => hero.id || hero.name;
-  const startName = () => { const S = G.Content.world.start || {}, id = (S.go && S.go.to) || S.place; return (G.Content.world.places[id] || {}).name || id; };
-  const begin = (game, specs) => { game.draft = null; game.newGame(specs, (G.Content.world.start || {}).go); };
+  // The start cities (start.yaml starts); the draft holds the one picked, Isdi (`start`) until the player says otherwise.
+  const starts = () => (G.Content.world.start || {}).starts || [];
+  const startId = (st) => (starts().find((s) => s.id === st.start) || G.World.startOf() || {}).id;
+  const startName = (st) => (G.World.startOf(st && st.start) || {}).name || 'town';
+  const begin = (game, specs) => { const id = startId(picks(game)); game.draft = null; game.newGame(specs, null, id); };
   const clone = (x) => JSON.parse(JSON.stringify(x));
 
   // What a hero carries, in a few words: the weapon in hand and the armor.
@@ -29,13 +32,22 @@
   // The new party being drawn up lives on the game (game.go clears game.ui), so going back from the editor keeps the
   // picks, and going on to it again keeps the edits for the same heroes. The title's New Game starts it afresh.
   function picks(game) {
-    if (!game.draft) game.draft = { picked: [], members: null, pools: null, keys: null, slot: 0 };
+    if (!game.draft) game.draft = { picked: [], start: null, members: null, pools: null, keys: null, slot: 0 };
     return game.draft;
   }
   function editPicks(game, st, chosen) {
     const keys = chosen.map(keyOf);
     if (!st.members || String(st.keys) !== String(keys)) { st.members = chosen.map((x) => clone(G.World.settle(x))); st.pools = chosen.map(spent); st.keys = keys; st.slot = 0; }
     game.go('create');
+  }
+
+  // Where the party begins, and where it wakes when left for dead (world.home).
+  function startPicker(game, st) {
+    const cur = startId(st);
+    return h('div', { class: 'start-pick', role: 'radiogroup', 'aria-label': 'Start city' },
+      starts().map((s) => h('button', { class: 'start-card' + (s.id === cur ? ' selected' : ''), role: 'radio', 'aria-checked': String(s.id === cur), 'data-start': s.id, onclick: () => { st.start = s.id; game.render(); } },
+        h('b', { class: 'hero-name' }, s.name),
+        s.blurb ? h('span', { class: 'small hero-blurb' }, s.blurb) : null)));
   }
 
   function heroCard(game, st, hero) {
@@ -62,14 +74,16 @@
     const n = chosen.length;
     return h('div', { class: 'create' },
       h('div', { class: 'view-head compact' },
-        h('div', { class: 'row' }, h('h1', null, 'Choose your company'), tip(`Pick up to ${SIZE()}. Those you leave wait in ${startName()}: you can recruit them there later, to fill a place or take a fallen friend's.`, 'Your company')),
+        h('div', { class: 'row' }, h('h1', null, 'Choose your company'), tip(`Pick up to ${SIZE()}. Those you leave wait to be recruited: you can take them on later, to fill a place or take a fallen friend's.`, 'Your company')),
         h('button', { onclick: () => game.go('title') }, 'Back')),
       h('p', { class: 'muted small' }, n ? `${n} of ${SIZE()} chosen: ${chosen.map((x) => x.name).join(', ')}.` : `Pick 1 to ${SIZE()} heroes.`),
       h('div', { class: 'hero-grid' }, all.map((hero) => heroCard(game, st, hero))),
+      h('div', { class: 'row' }, h('h2', null, 'Start city'), tip('Where the party begins. It is home: you wake there when left for dead, and it is where you rise again.', 'Start city')),
+      startPicker(game, st),
       h('div', { class: 'row create-foot' },
         h('button', { class: 'primary big', disabled: !n, onclick: () => begin(game, chosen.map(clone)) }, 'Begin'),
         h('button', { class: 'big', disabled: !n, onclick: () => editPicks(game, st, chosen) }, 'Edit Characters'),
-        n && n < SIZE() ? h('span', { class: 'small muted' }, `${SIZE() - n} place${SIZE() - n === 1 ? '' : 's'} left empty: recruit in ${startName()}.`) : null));
+        n && n < SIZE() ? h('span', { class: 'small muted' }, `${SIZE() - n} place${SIZE() - n === 1 ? '' : 's'} left empty: recruit them on the road.`) : null));
   };
 
   // ---- Editing the chosen ---------------------------------------------------------------------------------------------
@@ -242,7 +256,7 @@
       bad[st.slot].length ? h('p', { class: 'small warn-text' }, 'Needs: ' + bad[st.slot].join('; ') + '.') : null,
       memberEditor(game, st),
       h('div', { class: 'row create-foot' },
-        h('button', { class: 'primary big', disabled: !ok, onclick: () => begin(game, st.members.map((m) => Object.assign({}, m, { name: m.name.trim() }))) }, `Begin in ${startName()}`),
+        h('button', { class: 'primary big', disabled: !ok, onclick: () => begin(game, st.members.map((m) => Object.assign({}, m, { name: m.name.trim() }))) }, `Begin in ${startName(st)}`),
         !ok ? h('span', { class: 'small muted' }, 'Every hero needs a name, all their points spent, and feats they can hold. Hover the ! on a tab.') : null));
   };
 })(globalThis.BBB);
