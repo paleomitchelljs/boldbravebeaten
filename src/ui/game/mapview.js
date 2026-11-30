@@ -186,6 +186,8 @@
     switch (c.kind) {
       case 'chest': prop(ctx, st.opened ? 'chest_open' : 'chest', cx, feet - S * 1, S); break;
       case 'shrine': prop(ctx, 'statue', cx, feet - S * 1, S, { scale: 0.8 }); break;
+      // A building's door in the streets: its sign (`sprite`), if it has one; the party can stand on it.
+      case 'enter': if (d.sprite && propDef(d.sprite)) prop(ctx, d.sprite, cx, feet - S, S); break;
       case 'prop': {
         const key = d.sprite || 'crate';
         if (key === 'none') break; // the rest of something drawn from another square (a building's footprint)
@@ -651,7 +653,7 @@
       for (const c of plan.ground) {
         const cc = sc.cell(c.x, c.y);
         // A prop with `over: true` hangs overhead (a bridge between two towers): drawn after everyone, who walk beneath.
-        if (['chest', 'shrine', 'prop'].includes(cc.kind)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + 0.99, prop: { c: cc, x: c.x, y: c.y } });
+        if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + 0.99, prop: { c: cc, x: c.x, y: c.y } });
       }
       // Past the map's edge in the open world: the next place's trees and rocks (sc.outside gives its squares).
       if (sc.outside && ts) for (let y = y0 - 1; y <= y0 + rows + 2; y++) for (let x = x0 - 1; x <= x0 + cols + 1; x++) {
