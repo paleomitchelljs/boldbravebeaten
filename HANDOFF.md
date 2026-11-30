@@ -1,25 +1,28 @@
 # Handoff
 
-Last updated at commit: 2e0dfcf1
+Last updated at commit: e2364052
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **World** (`docs/world/PLAN.md`). Phase 1, 2.1, 2.2 done; 2.3 ground sets made and wired (not laid
-until 3.2). Melee and magic wait unless the user says.
+Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done (2.3 ticks when laid). PixelLab budget spent
+(6952, stop 6918): no generating without a new budget. Melee and magic wait unless the user says.
 
-1. World 2.4: settlements per `docs/world/ART.md` 12-16, priority A first (wall set + gate; human kit, props, gate),
-   then B, C. Kits: `tools/buildings.py`, `assets/wip/cities/README.md`, known-good settings in
-   `docs/guide/PIXELLAB.md`. Budget 745, spent ≈261 by the balance (7402 left; stop 6918). Log spend.
-2. 2.3 leftovers: retry `cenote` (`assets/wip/w1/README.md`, last section); sea set wired with 3.2's ocean class.
-3. Then 2.5 doors (`ART.md` table), 2.6, then phase 3 (3.1 sets `grid.size: 64`, `streams.strahler: 3`).
-4. Open rulings: `docs/world/HANDOFF.md` "Rulings" (new: Nambawia into the register).
+1. World 3.1: rewrite `assets/world/w1-layout.yaml` to `docs/world/OVERWORLD.md` §2 (register), §4 (roads), §7
+   (entrances); retire old sites; set `grid.size: 64`, `terrain.streams.strahler: 3` (§1a) and apply its nudges.
+   Use the new props: `city_<name>` for walked cities, `entry_<name>` for doors, `hu_ fr_ lz_ sa_` gates per §3 kit.
+   Run `node tools/worldgen.js assets/world/w1-layout.yaml`, then `node tools/joins.js` (recheck joins, ART.md 11),
+   save-version bump. Republish the preview (`tools/worldpage.js`, PLAN 1.11 link).
+2. Then 3.2 (worldgen lays thorn, snow, glacier, glass, ice, dunes, `cenote`; sea set), 3.3 onward.
+3. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
+   set (world HANDOFF, fault).
+4. Open rulings: `docs/world/HANDOFF.md` "Rulings" (Nambawia into the register at 3.1?; per-culture city walls?).
 
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 2.4 settlements art (budget 745, ≈261 spent). |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 3.1 layout to the register (art budget spent). |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 

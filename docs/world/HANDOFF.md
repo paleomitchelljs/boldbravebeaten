@@ -7,6 +7,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [x] Fauna (2026-11-29): reptiles on W1, mammals on Uvue. Dwarves include gnomes (Exeomo crew from Mihlin). New
   characters placed (bible `art_inventory.md`); new dungeon Namba (§2); the White redrawn to its sprite. Open:
   Nambawia (58,658, record) into the register at 3.1?
+- [ ] Per-culture city walls? One Barjiy granite set serves every city now (2.4).
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
   melee); barge as a road kind (3.2).
 - [ ] Mine's groups back after testing? Hall's side duct: give the mine a way in?
