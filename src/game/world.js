@@ -193,7 +193,7 @@
     return `Day ${world.day}, ${String(h).padStart(2, '0')}:${String(m % 60).padStart(2, '0')} (${part})`;
   }
 
-  const isNight = (world) => { const h = Math.floor((world.minutes % 1440) / 60); return h < 5 || h >= 21; };
+  const isNight = (world) => { if (G.Calendar && G.Content.world.calendar) return G.Calendar.isNight(world); const h = Math.floor((world.minutes % 1440) / 60); return h < 5 || h >= 21; };
 
   // ---- Flags --------------------------------------------------------------
   const flag = (world, id) => !!world.flags[id];

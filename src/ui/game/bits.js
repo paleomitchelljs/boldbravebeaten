@@ -20,7 +20,7 @@
     return h('header', { class: 'gamebar' },
       h('div', { class: 'gamebar-title' },
         h('h2', null, opts.title || (p && p.name) || ''),
-        h('span', { class: 'label' }, G.World.clockText(w))),
+        h('span', { class: 'label', title: G.Calendar.describe(w) }, `${G.World.clockText(w)} · ${G.Calendar.dateText(w)}`)),
       h('div', { class: 'row gamebar-actions' },
         opts.extra || null,
         opts.mapToggle ? ib('layers', UI.cleanMap ? 'Show the map\'s overlays (V)' : 'Hide the map\'s overlays: portraits, buttons, bars (V)', () => toggleCleanMap(game), { on: UI.cleanMap }) : null,

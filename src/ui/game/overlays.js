@@ -90,7 +90,7 @@
     } else {
       body = h('div', { class: 'gamelog tall' }, w.log.slice(-80).reverse().map((l) => h('p', { class: 'l ' + l.cls }, `Day ${l.day}: ${l.text}`)));
     }
-    return shell('Journal', h('div', { class: 'stack' }, h('div', { class: 'tabs' }, tabBtn('quests', 'Quests'), tabBtn('known', 'What you know'), tabBtn('log', 'Log')), body), close);
+    return shell('Journal', h('div', { class: 'stack' }, h('p', { class: 'small muted' }, G.Calendar.describe(w)), h('div', { class: 'tabs' }, tabBtn('quests', 'Quests'), tabBtn('known', 'What you know'), tabBtn('log', 'Log')), body), close);
   };
 
   // ---- Standing --------------------------------------------------------------------------------------------------------------

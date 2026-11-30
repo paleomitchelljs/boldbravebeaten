@@ -29,6 +29,7 @@ Every doc, by category. Add new docs here.
 | `docs/world/ART.md` | Phase 2: art list, estimates. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |
 | `docs/world/dungeons/*.md` | Per-dungeon plans (phase 4). |
+| `docs/world/CALENDAR.md` | 5.0: calendar model, data keys, conds, events by plan. |
 | `docs/world/METHOD.md` | How worldgen works. |
 | `archive/docs/world/ART-WANTED-OLD.md` | Old art wish list. |
 | `assets/world/w1-gaps.md` | Generated gap report. |

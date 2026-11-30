@@ -1,0 +1,66 @@
+# The calendar. PROVISIONAL: the bible fixes the year (10000 of the reckoning), "each new moon", "Moon Night at each full
+# moon", "the Night of ..." festivals, and no months or month names. Names, month lengths and the start date are drafts.
+# Schema: docs/guide/DATA.md. Model: docs/world/CALENDAR.md.
+era: the reckoning
+# world.day 1 is this date.
+start: { year: 10000, month: 1, day: 1 }
+months:
+  - { id: frost,   name: Frost,   days: 30 }
+  - { id: thaw,    name: Thaw,    days: 30 }
+  - { id: seed,    name: Seed,    days: 30 }
+  - { id: rain,    name: Rain,    days: 30 }
+  - { id: flood,   name: Flood,   days: 30 }
+  - { id: high,    name: Highsun, days: 30 }
+  - { id: dry,     name: Dry,     days: 30 }
+  - { id: reap,    name: Reap,    days: 30 }
+  - { id: ebb,     name: Ebb,     days: 30 }
+  - { id: fall,    name: Fall,    days: 30 }
+  - { id: dark,    name: Dark,    days: 30 }
+  - { id: turn,    name: Turn,    days: 30 }
+# One lunation per month: new moon on cycle day 0, full on 15. A phase runs from its `from` to the next phase's `from`.
+# `offset` shifts the cycle (the start date is cycle day `offset`).
+moon:
+  cycle: 30
+  offset: 0
+  phases:
+    - { id: new,             name: new moon,        from: 0 }
+    - { id: waxing_crescent, name: waxing crescent, from: 1 }
+    - { id: first_quarter,   name: first quarter,   from: 7 }
+    - { id: waxing_gibbous,  name: waxing gibbous,  from: 8 }
+    - { id: full,            name: full moon,       from: 15 }
+    - { id: waning_gibbous,  name: waning gibbous,  from: 16 }
+    - { id: last_quarter,    name: last quarter,    from: 22 }
+    - { id: waning_crescent, name: waning crescent, from: 23 }
+# Parts of the day, each from its hour to the next part's; the last runs through midnight to the first part's hour.
+parts:
+  - { id: dawn,  from: 5 }
+  - { id: day,   from: 7 }
+  - { id: dusk,  from: 19 }
+  - { id: night, from: 21 }
+# Counters: a cycle is 1..n, 1 on game day 1, stepping each day (Ihizingo's eleven nights).
+cycles:
+  ihizingo_night: 11
+# Named days and nights. `rule` keys all hold: every + offset (game day index mod every = offset; day 1 is index 0),
+# moon (phase id), month (id or number), day (of the month), year. `night: true`: the night of that date, from dusk's end
+# (night part) to the first part's hour next morning.
+events:
+  moon_night:
+    name: Moon Night
+    note: Shegambea. The wolves are men for the full moon's night.
+    rule: { moon: full }
+    night: true
+  new_moon_night:
+    name: New-moon night
+    note: Black barges to Shegambea; Weighing Night at Sharjavar.
+    rule: { moon: new }
+    night: true
+  ihizingo_night_1:  { name: "Ihizingo, first night", note: "First sack, west ramp", rule: { every: 11, offset: 0 },  night: true }
+  ihizingo_night_4:  { name: "Ihizingo, fourth night", note: "Snake sack, the mines", rule: { every: 11, offset: 3 },  night: true }
+  ihizingo_night_7:  { name: "Ihizingo, seventh night", note: "Elf sack, walls deadly", rule: { every: 11, offset: 6 },  night: true }
+  ihizingo_night_9:  { name: "Ihizingo, ninth night", note: "Harbour culvert open", rule: { every: 11, offset: 8 },  night: true }
+  ihizingo_night_11: { name: "Ihizingo, last night", note: "Palace stair burning", rule: { every: 11, offset: 10 }, night: true }
+  assay_sale:
+    name: Assay salvage sale
+    note: Drowned Ingouma. Edembe raids follow the sale nights. Every seventh day, a draft.
+    rule: { every: 7, offset: 4 }
+    night: true

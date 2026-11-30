@@ -47,6 +47,7 @@
     { file: 'cities.yaml', key: 'places', merge: 'fields', optional: true },
     { file: 'quests.yaml', key: 'quests' },
     { file: 'start.yaml', key: 'start' },
+    { file: 'calendar.yaml', key: 'calendar' },
     { file: 'art.yaml', key: 'art' },
     { file: 'tilesets.yaml', key: 'tilesets' },
     { file: 'fx.yaml', key: 'fx' },
@@ -114,6 +115,7 @@
     const factions = W.factions || {};
     const npcs = W.npcs || {};
     const quests = W.quests || {};
+    const CAL = W.calendar || {};
     const skillList = (W.skills && W.skills.skills) || {};
     const checks = (W.skills && W.skills.checks) || {};
     const skillOk = (where, id) => { if (!has(skillList, id)) err(`${where}: skill "${id}" is not in skills.yaml`); };
@@ -217,11 +219,46 @@
       if (e.good && !goodExists(e.good)) err(`${where}: good "${e.good}" is not in items.yaml`);
       if (e.table && !has(tables, e.table)) err(`${where}: table "${e.table}" is not in items.yaml`);
     };
+    // The calendar (calendar.yaml): months, moon phases, parts of the day, cycles and named events.
+    (function calendarOk() {
+      const c = CAL, at = 'calendar';
+      if (!Array.isArray(c.months) || !c.months.length) return err(`${at}: months missing`);
+      const ids = new Set();
+      for (const m of c.months) { if (!m.id || !m.name || !(m.days >= 1)) err(`${at}.months: "${m.id}" needs id, name and days >= 1`); if (ids.has(m.id)) err(`${at}.months: duplicate "${m.id}"`); ids.add(m.id); }
+      const s = c.start || {};
+      if (!Number.isInteger(s.year) || !ids.size || !(s.month >= 1 && s.month <= c.months.length) || !(s.day >= 1 && s.day <= (c.months[s.month - 1] || {}).days)) err(`${at}.start: not a date in the months`);
+      const mo = c.moon || {};
+      if (!(mo.cycle >= 1) || !Array.isArray(mo.phases) || !mo.phases.length) err(`${at}.moon: needs cycle and phases`);
+      else {
+        let last = -1;
+        mo.phases.forEach((p, i) => { if (!p.id || p.from == null || p.from <= last || p.from >= mo.cycle) err(`${at}.moon.phases[${i}]: "from" must rise within 0..cycle-1`); last = p.from; });
+        if (mo.phases[0].from !== 0) err(`${at}.moon.phases: the first must start at 0`);
+      }
+      const ps = c.parts || [];
+      if (!ps.length || ps.some((p, i) => !p.id || !(p.from >= 0 && p.from < 24) || (i && p.from <= ps[i - 1].from))) err(`${at}.parts: ids with hours rising within 0..23`);
+      else { if (!ps.some((p) => p.id === 'night')) err(`${at}.parts: needs a "night" part`); }
+      for (const [id, n] of Object.entries(c.cycles || {})) if (!(Number.isInteger(n) && n >= 2)) err(`${at}.cycles.${id}: length must be an integer >= 2`);
+      const keys = ['every', 'offset', 'moon', 'month', 'day', 'year'];
+      for (const [id, e] of Object.entries(c.events || {})) {
+        const r = e.rule;
+        if (!e.name || !r || typeof r !== 'object' || !Object.keys(r).length) { err(`${at}.events.${id}: needs name and a rule`); continue; }
+        for (const k of Object.keys(r)) if (!keys.includes(k)) err(`${at}.events.${id}: unknown rule key "${k}"`);
+        if (r.every != null && !(Number.isInteger(r.every) && r.every >= 1 && Number.isInteger(r.offset || 0) && (r.offset || 0) >= 0 && (r.offset || 0) < r.every)) err(`${at}.events.${id}: every needs an integer >= 1 and offset in 0..every-1`);
+        if (r.offset != null && r.every == null) err(`${at}.events.${id}: offset without every`);
+        for (const m of r.moon == null ? [] : [].concat(r.moon)) if (!(mo.phases || []).some((p) => p.id === m)) err(`${at}.events.${id}: moon phase "${m}" unknown`);
+        for (const m of r.month == null ? [] : [].concat(r.month)) if (!(ids.has(m) || (Number.isInteger(m) && m >= 1 && m <= c.months.length))) err(`${at}.events.${id}: month "${m}" unknown`);
+      }
+    })();
+
     const condOk = (where, c) => {
       if (!c) return;
       if (c.item && !goodExists(c.item)) err(`${where}: condition item "${c.item}" unknown`);
       if (c.standing && !has(factions, c.standing.faction)) err(`${where}: condition faction "${c.standing.faction}" unknown`);
       if (c.quest && !has(quests, String(c.quest).split(':')[0])) err(`${where}: condition quest "${c.quest}" unknown`);
+      for (const a of c.calendar == null ? [] : [].concat(c.calendar)) if (!(CAL.events || {})[a]) err(`${where}: condition calendar event "${a}" unknown`);
+      for (const a of c.moon == null ? [] : [].concat(c.moon)) if (!((CAL.moon || {}).phases || []).some((p) => p.id === a)) err(`${where}: condition moon phase "${a}" unknown`);
+      for (const a of c.part == null ? [] : [].concat(c.part)) if (!(CAL.parts || []).some((p) => p.id === a)) err(`${where}: condition part "${a}" unknown`);
+      for (const a of c.cycle == null ? [] : [].concat(c.cycle)) { const [id, n] = String(a).split(':'); if (!(CAL.cycles || {})[id] || !(Number(n) >= 1 && Number(n) <= CAL.cycles[id])) err(`${where}: condition cycle "${a}" unknown or out of range`); }
       for (const a of c.any || []) condOk(where, a);
       if (c.not) condOk(where, c.not);
     };

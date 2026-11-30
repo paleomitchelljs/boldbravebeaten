@@ -4,6 +4,8 @@
  *   flag: id | [ids]          noflag: id         item: id (in the pack)        gold: n
  *   quest: id | id:stage      standing: {faction, min, max}                   level: n (party best)
  *   renown: n   notoriety: n  any: [conditions]  not: condition               day: n (or later)
+ *   calendar: id | [ids] (a named day or night now)   night: bool   moon: phase | [phases]   part: dawn|day|dusk|night
+ *   cycle: id:n | [id:n] (calendar.yaml cycles)
  */
 (function (G) {
   'use strict';
@@ -30,6 +32,7 @@
         case 'renown': ok = world.rep.renown >= v; break;
         case 'notoriety': ok = world.rep.notoriety >= v; break;
         case 'day': ok = world.day >= v; break;
+        case 'calendar': case 'night': case 'moon': case 'part': case 'cycle': ok = G.Calendar.test(world, k, v); break;
         case 'any': ok = v.some((c) => test(world, c)); break;
         case 'not': ok = !test(world, v); break;
         default: ok = true;
