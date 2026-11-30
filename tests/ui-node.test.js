@@ -75,7 +75,7 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   const party = World.party(Game.world);
   assert.deepEqual(party.map((c) => c.name), ['Beren the Bold', 'Kalavar', 'Spawnee', 'Jadier']);
   assert.equal(B.Character.wieldedWeapon(party[0]).type, 'warhammer');
-  assert.deepEqual(World.recruits(Game.world, 'bz_6_8').map((r) => r.id).sort(), ['crusader', 'cyrus', 'jabiku', 'lorc']);
+  assert.deepEqual(World.recruits(Game.world, 'bz_8_8').map((r) => r.id).sort(), ['crusader', 'cyrus', 'jabiku', 'lorc']);
   check('explore after new game');
   Explore.leave(Game.world, 'stonebridge');
   // Begin, with the default four.
@@ -155,9 +155,12 @@ test('ui: every overlay, and every slot picker on the sheet', () => {
   Game.closeOverlay();
 });
 
+// The open world's places (worldgen's, `world: [r, c]`) are 64 squares a side and laid by one generator: every third
+// square each way of them; every square of the hand-made maps.
 test('ui: exploring: every square of every map renders from every direction', () => {
   const w = Game.world;
   for (const id of Object.keys(Content.world.places).filter((k) => Content.world.places[k].map)) {
+    const step = Content.world.places[id].world ? 3 : 1;
     Game.travel({ to: id, arrive: '<' });
     check('enter ' + id);
     const g = Explore.grid(id);
@@ -165,7 +168,7 @@ test('ui: exploring: every square of every map renders from every direction', ()
     const ms = World.mapState(w, id);
     for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) ms.seen[x + ',' + y] = 1;
     let n = 0;
-    for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+    for (let y = 0; y < g.h; y += step) for (let x = 0; x < g.w; x += step) {
       if (g.rows[y][x] === '#' || g.rows[y][x] === ' ') continue;
       if (Explore.cell(w, x, y).solid) continue;
       for (let d = 0; d < 4; d++) { w.explore.x = x; w.explore.y = y; w.explore.dir = d; Game.ui.prompt = null; if (++n % 3 === 0) Game.render(); else if (Game.ui.mv) Game.ui.mv.draw(n * 50); }

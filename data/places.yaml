@@ -15,10 +15,10 @@
 #   pickup {good} / note {text} / npc {npc} / shrine {heal}
 # Conditions (requires/hide/reveal): see src/game/conditions.js.
 
-# Shiwgoiwo, 'Rock-Bridge' in Mozashi, the Lizardfolk tongue of the stateless country round it (reference world:
-# lineage 84; head + modifier stem, as the story bible coins names). The id keeps the old English name.
+# Karvar, a Barjiy town south of Isdi: the old Shiwgoiwo green and its services, moved (docs/world/OVERWORLD.md D3).
+# The id keeps the old English name until 3.5a.
 stonebridge:
-  name: Shiwgoiwo
+  name: Karvar
   kind: town
   blurb: A river town on the trade road. A toll gate, a market, a temple, and a long list of things nobody discusses over drinks.
   look: {sky: "#6f8aa6", ground: "#7a6a52", accent: "#c8a05a"}
@@ -126,13 +126,13 @@ stonebridge:
       npcs: [captain_hollis]
       services: [{kind: bounty, name: "Bounty board", faction: town_watch}]
   exits:
-    - {to: bz_6_8, label: "Out to the village green", arrive: I}
+    - {to: bz_8_8, label: "Out to the village green", arrive: I}
     - {to: temple_court, label: "The temple in the jungle", arrive: "<"}
     - {to: ember_hall, label: "The fire-goblin mine", arrive: "<"}
     - {to: mill_cellars, label: "The old mill cellars", arrive: "<", requires: {flag: knows_mill}}
   secrets: []
 
-# The cellars beneath the old mill (the user's smuggler cellar quest). A small dungeon in Shiwgoiwo.
+# The cellars beneath the old mill (the user's smuggler cellar quest). A small dungeon in Karvar.
 mill_cellars:
   name: The Old Mill Cellars
   kind: dungeon
@@ -193,8 +193,8 @@ sarnak_fort:
     - "@....W...e.@xxx@.....E...f@"
     - "@@@@@@@@@@@@xxx@@@@@@@@@@@@"
   legend:
-    W: {kind: stairs, to: bz_6_10, at: Q, label: "Stairs down to the western door"}
-    E: {kind: stairs, to: bz_6_10, at: R, label: "Stairs down to the eastern door"}
+    W: {kind: stairs, to: bz_5_10, at: Q, label: "Stairs down to the western door"}
+    E: {kind: stairs, to: bz_5_10, at: R, label: "Stairs down to the eastern door"}
     x: {kind: prop, sprite: passage_below, label: "The gate passage, far below"}
     b: {kind: prop, sprite: ropebridge_span, solid: false, label: "The rope bridge"}
     X: {kind: chest, label: "The warden's coffer", loot: relic_cache, rolls: 2, tn: 11}
@@ -409,7 +409,7 @@ temple_court:
     t: {kind: prop, sprite: liz_totem, label: "A post topped with a crocodile skull, hung with feathers", on: ","}
     i: {kind: prop, sprite: liz_idol, label: "A coiled serpent idol, herbs smouldering in a bowl before it", on: ","}
     o: {kind: prop, sprite: liz_bones, label: "A heap of skulls and bones", on: ","}
-    "<": {kind: stairs, to: bz_6_9, at: G, sprite: door, wall: true, label: "Out through the gate"}
+    "<": {kind: stairs, to: bz_6_5, at: G, sprite: door, wall: true, label: "Out through the gate"}
     u: {kind: stairs, to: temple_wall, at: "1", up: true, sprite: wall_steps, label: "Steps up onto the wall"}
     v: {kind: stairs, to: temple_wall, at: "2", up: true, sprite: wall_steps, label: "Steps up onto the wall"}
     F: {kind: prop, sprite: fern_large, solid: false, label: "Ferns"}
@@ -871,8 +871,8 @@ temple_wall:
   legend:
     "1": {kind: stairs, to: temple_court, at: u, sprite: stairs_down_1, label: "Steps down into the court"}
     "2": {kind: stairs, to: temple_court, at: v, sprite: stairs_down_2, label: "Steps down into the court"}
-    N: {kind: stairs, to: bz_6_9, at: A, sprite: door, wall: true, label: "Out onto the top of the north pyramid"}
-    S: {kind: stairs, to: bz_6_9, at: B, sprite: door, wall: true, label: "Out onto the top of the south pyramid"}
+    N: {kind: stairs, to: bz_6_4, at: A, sprite: door, wall: true, label: "Out onto the top of the north pyramid"}
+    S: {kind: stairs, to: bz_6_5, at: B, sprite: door, wall: true, label: "Out onto the top of the south pyramid"}
     W: {kind: stairs, to: temple_sewer, at: G, sprite: well, label: "The well: rungs and a rope down into the dark"}
     h: {kind: monster, encounter: guardhouse, label: "The guardhouse watch"}
   encounters:

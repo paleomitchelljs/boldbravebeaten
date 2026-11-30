@@ -100,7 +100,7 @@ const slotOf = (gx, gy) => [Math.floor(gy / N), Math.floor(gx / N)];
 const slotKey = (r, c) => r + ',' + c;
 const land = {};
 for (const k of continent) { const c = cells.get(k); const [gx, gy] = toG(c.lon, c.lat); const [r, cc] = slotOf(gx, gy); if (r < 0 || cc < 0 || r >= rows || cc >= cols) continue; const s = (land[slotKey(r, cc)] = land[slotKey(r, cc)] || { n: 0, b: {} }); s.n++; s.b[c.biome] = (s.b[c.biome] || 0) + 1; }
-const sites = (L.sites || []).map((s) => Object.assign({}, s, { g: toG(s.at[0], s.at[1]) }));
+const sites = (L.sites || []).map((s) => Object.assign({}, s, { g: toG(s.at[0], s.at[1]) }, s.town ? makeTown(s) : {}));
 for (const s of sites) s.slot = slotOf(s.g[0], s.g[1]);
 const included = new Set(Object.keys(land).filter((k) => land[k].n >= (L.minLand || 1)));
 for (const s of sites) included.add(slotKey(...s.slot));
@@ -635,6 +635,66 @@ function alignCliffs() {
   return n;
 }
 
+// ---- Towns: a site's open cluster of a culture's buildings along streets, walled or open (OVERWORLD.md §3) -----------
+// Interim until citygen lays the kits' own buildings (PLAN 3.4). s.town: {kit, side (even; walled ≡ 2 mod 4), wall (a
+// wall terrain's tile, e.g. fort; none: open), gate (S, N, E, W: the wall's gateway and the road out), big (how many of
+// the kit's big buildings), hall (a letter for the building north of the square), marks ({letter: [dx, dy]} from the
+// square's centre)}. Layout `kits`: {house: [...], big: [...], well, green, clutter: [...], gate, legend}. A main street
+// from the gate to the square, cross streets every four rows, buildings fronting them from the north three squares
+// apart, clutter beside the streets. Returns the site's stamp, legend and parity.
+function makeTown(s) {
+  const t = s.town, K = (L.kits || {})[t.kit]; if (!K) throw new Error(`site ${s.id}: no kit ${t.kit}`);
+  const n = t.side; if (n % 2) throw new Error(`site ${s.id}: town side ${n} is odd`);
+  const wallCh = t.wall ? Object.keys(GROUND).find((k) => GROUND[k].tile === t.wall && GROUND[k].wall) : null;
+  if (t.wall && !wallCh) throw new Error(`site ${s.id}: no wall terrain ${t.wall}`);
+  if (wallCh && n % 4 !== 2) throw new Error(`site ${s.id}: a walled town's side is 2 mod 4 (its gateway on the wall's blocks)`);
+  const h = (x, y, k) => hash(x, y, 300 + k + s.id.length * 7 + s.id.charCodeAt(0));
+  const g = Array.from({ length: n }, () => Array(n).fill('·'));
+  const mid = n / 2, sq = n >= 10;
+  const rowsSt = [mid]; for (let r = mid - 4; r >= 2; r -= 4) rowsSt.push(r); for (let r = mid + 4; r <= n - 2; r += 4) rowsSt.push(r);
+  for (const r of rowsSt) for (let x = 0; x < n; x++) g[r][x] = '+';
+  for (let y = mid; y < n; y++) { g[y][mid - 1] = '+'; g[y][mid] = '+'; }
+  if (sq) for (let y = mid - 1; y <= mid + 1; y++) for (let x = mid - 3; x <= mid + 2; x++) g[y][x] = '+';
+  // Buildings: fronting a street from the north, three apart; the big ones nearest the square.
+  const spots = [];
+  for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) if (g[y][x] === '·' && g[y + 1][x] === '+' && g[y][x + 1] === '·') spots.push([x, y]);
+  spots.sort((a, b) => Math.hypot(a[0] - mid + 0.5, a[1] - mid) - Math.hypot(b[0] - mid + 0.5, b[1] - mid));
+  const taken = [];
+  const free = (x, y) => taken.every(([a, b]) => b !== y || Math.abs(a - x) >= 3);
+  let nBig = t.big ?? (n >= 14 ? K.big.length : n >= 10 ? 2 : n >= 8 ? 1 : 0);
+  if (t.hall) { const x = mid - 1, y = mid - 2; if (g[y][x] === '·') { g[y][x] = t.hall; taken.push([x, y]); } }
+  for (const [x, y] of spots) {
+    if (!free(x, y)) continue;
+    const big = nBig > 0 && taken.length - (t.hall ? 1 : 0) < K.big.length;
+    g[y][x] = big ? K.big[(taken.length - (t.hall ? 1 : 0)) % K.big.length] : K.house[Math.floor(h(x, y, 1) * K.house.length)];
+    if (big) nBig--;
+    taken.push([x, y]);
+  }
+  // The square: a well (a green in a village) at its west end.
+  if (sq) g[mid][mid - 3] = n <= 10 && K.green ? K.green : K.well; else if (g[mid - 1][0] === '·') g[mid - 1][0] = K.well;
+  for (const [ch, [dx, dy]] of Object.entries(t.marks || {})) { const x = mid + dx, y = mid + dy; if (g[y] && g[y][x] != null) g[y][x] = ch; }
+  // Clutter beside the streets, not under a building's eaves (the square east of one).
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (g[y][x] !== '·' || taken.some(([a, b]) => b === y && a === x - 1)) continue;
+    const bySt = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (g[y + dy] || [])[x + dx] === '+');
+    if (bySt && h(x, y, 2) < 0.14) g[y][x] = K.clutter[Math.floor(h(x, y, 3) * K.clutter.length)];
+  }
+  // Wall (two squares thick, on the even blocks), a ring of plain ground, the gateway and the road out on the south.
+  const wt = wallCh ? 2 : 0, W = n + 2 * wt + 2;
+  let out = Array.from({ length: W }, (_, y) => Array.from({ length: W }, (_, x) => {
+    const ix = x - 1 - wt, iy = y - 1 - wt;
+    if (ix >= 0 && iy >= 0 && ix < n && iy < n) return g[iy][ix];
+    if (wt && x >= 1 && y >= 1 && x < W - 1 && y < W - 1) return wallCh;
+    return '·';
+  }));
+  for (let y = 1 + wt + n; y < W; y++) for (const x of [mid + wt, mid + 1 + wt]) out[y][x] = '+';
+  if (wt && K.gate) out[W - 2][mid + wt] = K.gate;
+  // Turn it so the gateway faces `gate`.
+  const turn = (a) => a[0].map((_, x) => a.map((r) => r[x]).reverse());   // a quarter turn clockwise
+  for (let k = { S: 0, W: 1, N: 2, E: 3 }[t.gate || 'S']; k > 0; k--) out = turn(out);
+  return { stamp: out.map((r) => r.join('')), legend: Object.assign({}, K.legend, s.legend || {}), parity: wt ? 1 : s.parity };
+}
+
 // ---- Mazes: a site's labyrinth of two-square passages between two-square walls (so cliff tiles fit) ----------------------
 // m: {cols, rows, seed, loops, wall, floor, ring, doors: [{side, at}], rooms: [{cell, span, marks}], ends: [letter...],
 // litter: {letter: share}}. Returns stamp rows with a ring (`ring`, else the land as it is) round the outside, '+' (road)
@@ -715,6 +775,62 @@ function makeMaze(m) {
 // ---- Sites: stamps, rings' marks ---------------------------------------------------------------------------------------
 const recruits = [];
 const siteAnchor = {};                         // site id -> [gx, gy] squares the roads may start from
+const OWNER = [];                              // square -> the site whose stamp lies on it
+// The land gives way to a site (the bible places it; CLAUDE.md). Under its stamp's laid squares and a ring `fit`
+// squares wide round them (default 1): lake, sea and rock become plain ground, a cliff block broken by it cleared;
+// rivers and streams stay (roads bridge them); a stamp's own ground letters (water, wall) are left to it. A site left an
+// island (no land from it reaching `reach` squares beyond its stamp) gets a causeway of ground three wide to the nearest
+// shore. Returns the squares changed.
+const ROCK = new Set(['mountain', 'ledge', 'summit', 'rim', 'crag', 'cledge', 'csummit']);
+const SEA = new Set(['lake', 'ocean']);
+function fitLand(s, x0, y0, w, h, st) {
+  const m = s.fit ?? 1, reach = 6;
+  let n = 0;
+  const toLand = (i) => {
+    if (FIX[i] || SEAL[i]) return;
+    if (isCliff(i)) for (const j of blockOf(i)) if (!FIX[j] && isCliff(j)) clearSq(j);
+    if (SEA.has(CLS[i]) || ROCK.has(CLS[i]) || RIM[i] || !walkCh(CH[i])) { CLS[i] = 'ground'; RIM[i] = 0; CH[i] = groundCh(i); n++; }
+  };
+  const inside = (x, y) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h;
+  for (let y = y0 - m; y < y0 + h + m; y++) for (let x = x0 - m; x < x0 + w + m; x++) {
+    if (!zoneAt(x, y)) continue;
+    if (inside(x, y)) { const c = st[y - y0][x - x0]; if (c === ' ' || (c !== '·' && c !== '+' && groundOf(c))) continue; }
+    toLand(I(x, y));
+  }
+  // An island? Walk the land (anything not lake or sea) out from the stamp.
+  const far = (x, y) => x < x0 - m - reach || y < y0 - m - reach || x >= x0 + w + m + reach || y >= y0 + h + m + reach;
+  const seen = new Set(), q = [];
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (zoneAt(x, y) && !SEA.has(CLS[I(x, y)])) { seen.add(I(x, y)); q.push([x, y]); }
+  let ok = false;
+  for (let k = 0; k < q.length && !ok; k++) {
+    const [x, y] = q[k];
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, j = I(nx, ny);
+      if (!zoneAt(nx, ny) || seen.has(j) || SEA.has(CLS[j])) continue;
+      if (far(nx, ny)) { ok = true; break; }
+      seen.add(j); q.push([nx, ny]);
+    }
+  }
+  if (ok) return n;
+  // The causeway: the shortest way over the water from the stamp to land beyond the ring.
+  const prev = new Map(), bq = [];
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) { prev.set(I(x, y), -1); bq.push([x, y]); }
+  let end = null;
+  for (let k = 0; k < bq.length && end == null; k++) {
+    const [x, y] = bq[k];
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, j = I(nx, ny);
+      if (!zoneAt(nx, ny) || prev.has(j)) continue;
+      prev.set(j, I(x, y));
+      if (!SEA.has(CLS[j]) && !seen.has(j)) { end = j; break; }
+      bq.push([nx, ny]);
+    }
+  }
+  if (end == null) { console.warn(`site ${s.id}: an island, and no shore to join it to`); return n; }
+  for (let i = end; i >= 0; i = prev.get(i)) { const x = i % GW, y = Math.floor(i / GW); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (zoneAt(x + dx, y + dy) && !inside(x + dx, y + dy)) toLand(I(x + dx, y + dy)); }
+  console.log(`site ${s.id}: a causeway to the shore`);
+  return n;
+}
 function stampSite(s) {
   const z = zoneAt(...s.g); if (!z) throw new Error(`site ${s.id} is off the map`);
   // A site's legend and encounters go into its place; a canyon's, into each place a mark of it lands in (only the
@@ -724,31 +840,39 @@ function stampSite(s) {
     const same = (a, b) => JSON.stringify({ ...a, on: 0 }) === JSON.stringify({ ...b, on: 0 }) && (a.on === b.on || a.on === '·' || b.on === '·');
     if (lgz[k] && !same(lgz[k], d)) throw new Error(`site ${s.id}: legend "${k}" is taken in ${zz.id}`);
     if (!lgz[k]) lgz[k] = { ...d }; zz.encounters = Object.assign(zz.encounters || {}, s.encounters || {}); return lgz; };
-  const lg = (legendOf[z.key] = legendOf[z.key] || {});
-  if (!carvedBy[s.id]) for (const k of Object.keys(s.legend || {})) legendIn(z, k);
+  const stamp = s.maze ? makeMaze(s.maze) : s.stamp;
+  // A stamp's letters go into the place each lands in (a stamp may run across a place's edge); a ring's or marks' into
+  // the site's own place.
+  if (!carvedBy[s.id] && !stamp) for (const k of Object.keys(s.legend || {})) legendIn(z, k);
   z.encounters = Object.assign(z.encounters || {}, s.encounters || {});
   if (s.wandering) z.wandering = (z.wandering || []).concat(s.wandering);
   const anchors = [];
-  const stamp = s.maze ? makeMaze(s.maze) : s.stamp;
   if (stamp) {
     // `·` the ground of the square's region, `+` its road, a space the terrain as it is; any other letter as written.
     const st = stamp.map((row) => [...row]), h = st.length, w = st[0].length;
     st.forEach((r, i) => { if (r.length !== w) throw new Error(`site ${s.id}: stamp row ${i} is ${r.length} wide, not ${w}`); });
-    // Keep it inside its place, two squares off the edges (the edges are the ways across); a stamp with cliff letters
-    // laid so its blocks fall on the even grid (`parity`: the column and row of its first block, 0 or 1).
-    const zx0 = z.c * N, zy0 = z.r * N;
-    let x0 = Math.max(zx0 + 2, Math.min(zx0 + N - 2 - w, s.g[0] - Math.floor(w / 2)));
-    let y0 = Math.max(zy0 + 2, Math.min(zy0 + N - 2 - h, s.g[1] - Math.floor(h / 2)));
+    // Centred on the site where the bible puts it (CLAUDE.md: the land gives way, not the site), across a place's edge
+    // if it falls there; a stamp with cliff letters laid so its blocks fall on the even grid (`parity`: the column and
+    // row of its first block, 0 or 1).
+    let x0 = s.g[0] - Math.floor(w / 2), y0 = s.g[1] - Math.floor(h / 2);
     const par = s.maze ? 1 : s.parity;
     if (par != null) { if ((x0 - par) % 2) x0 -= 1; if ((y0 - par) % 2) y0 -= 1; }
     s.origin = [x0, y0];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const gx = x0 + x, gy = y0 + y, i = I(gx, gy);
+      const j = I(x0 + x, y0 + y);
+      if (st[y][x] !== ' ' && !zoneAt(x0 + x, y0 + y)) throw new Error(`site ${s.id}: stamp off the map at ${x0 + x},${y0 + y}`);
+      if (st[y][x] !== ' ' && OWNER[j] && OWNER[j] !== s.id) { console.warn(`site ${s.id}: stamp over ${OWNER[j]}'s at ${x0 + x},${y0 + y}`); y = h; break; }
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (st[y][x] !== ' ') OWNER[I(x0 + x, y0 + y)] = s.id;
+    fitLand(s, x0, y0, w, h, st);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const gx = x0 + x, gy = y0 + y, i = I(gx, gy), zz = zoneAt(gx, gy);
       let c = st[y][x]; if (c === ' ') continue;
-      if (lg[c] && lg[c].on === '·') lg[c] = Object.assign({}, lg[c], { on: groundCh(i) });
+      const lgz = legendIn(zz, c);
+      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: groundCh(i) });
       if (c === '+') { c = chOf(i, 'road'); anchors.push([gx, gy]); CLS[i] = 'road'; }
       else if (c === '·') c = groundCh(i);
-      if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: z.id, at: [gx - zx0, gy - zy0] }); c = groundCh(i); }
+      if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: zz.id, at: [gx - zz.c * N, gy - zz.r * N] }); c = groundCh(i); }
       CH[i] = c; FIX[i] = 1;
     }
   }

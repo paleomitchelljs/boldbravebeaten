@@ -4,7 +4,8 @@ Begun 2026-11-29. W1 only. Source: `notes/bible/` (brief §4 regions, §8 dungeo
 Cite the bible; don't copy its plot. Tick with commit. Leftovers to `HANDOFF.md`.
 
 **The bible wins** (the user, 2026-11-29): all existing world content may be redrawn, renamed or dropped. Keep old
-work only where it already fits. Saves: migrate where cheap, else bump the version and start fresh.
+work only where it already fits. The land shifts to the bible and GIS, not the sites to the land (ruled 2026-11-29).
+Saves: none kept; no migrations (ruled 2026-11-29).
 
 ## Phase 1. Overworld layout (`OVERWORLD.md`)
 - [x] 1.1 Site register (§2). 2026-11-29.
@@ -14,7 +15,7 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
 - [x] 1.5 Terrain classes per region (§5). 2026-11-29.
 - [x] 1.6 Levels from nearest starting city (§6). 2026-11-29.
 - [x] 1.6a Rescale and simplify (§1a): slots 64, rivers ≥ 3, smoothing, site nudges. 2026-11-29: settings checked
-  in a preview; applied to `w1-layout.yaml` with 3.1 (one regeneration, save bump). Nudges in 3.1.
+  in a preview; applied to `w1-layout.yaml` with 3.1.
 - [x] 1.7 Entrances table (§7). 2026-11-29.
 - [x] 1.8 Followers' homes and conditions (§8). 2026-11-29.
 - [x] 1.9 Keep slots (§9). 2026-11-29.
@@ -35,15 +36,19 @@ work only where it already fits. Saves: migrate where cheap, else bump the versi
   until 3.2-3.4).
 
 ## Phase 3. Build the overworld
-- [ ] 3.1 `w1-layout.yaml`: sites per §2, §7; retire old ones. Add Nambawia (ruled 2026-11-29). Wall per city: a
-  `wall:` terrain per site (ART.md 17), `fort` the default.
+- [x] 3.1 `w1-layout.yaml`: sites per §2, §7; retire old ones. Add Nambawia (ruled 2026-11-29). Wall per city: a
+  `wall:` terrain per site (ART.md 17), `fort` the default. 2026-11-29: 58 sites, 38 roads; worldgen `town:` (kit
+  props on streets, interim); sites at the bible's coordinates, the land fitted to them (`fitLand`); grid 64, rivers
+  ≥ 3; joins 0.
 - [ ] 3.2 `tools/worldgen.js`: multi-home levels, keep slots, new terrain.
-- [ ] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
+- [x] 3.3 Move content: mill cellars -> Karvar; temple door -> Goblin Wastes; labyrinth -> north of Eyenome.
+  2026-11-29 with 3.1: Shiwgoiwo's stamp and `stonebridge` place at Karvar; temple at bz_6_5; labyrinth a door
+  (phase 5); the old gorge and its minotaurs gone.
 - [ ] 3.4 Settlements as overworld clusters (§3, ruled 2026-11-29: seamless, no town maps, no city pictures): citygen
   and `tools/buildings.py` lay kit buildings, streets, walls into the overworld place; services and citizens on
-  squares; retire `*_city` maps and `data/cities.yaml` town places (save bump); every tier, walked cities in order.
+  squares; retire `*_city` maps and `data/cities.yaml` town places; every tier, walked cities in order.
 - [ ] 3.5 Starts: New Game choice of Isdi, Zhomelonga, Iitanii; `start.yaml` per start; home and respawn (D2, D3).
-- [ ] 3.5a Rename ids (D9) with a save migration.
+- [ ] 3.5a Rename ids (D9).
 - [ ] 3.6 Followers: `start.yaml` homes, conditions (data first; `src/game/companions.js` if needed).
 - [ ] 3.7 Encounters and wanderers by region and tier.
 - [ ] 3.8 Checks: tests, validate, pace, walls/diagonals/joins, tiers; screenshots (start, road, gate, door).

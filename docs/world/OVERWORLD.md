@@ -25,7 +25,8 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 ## 1a. D1: what it means
 - Every place walked at step scale.
 - 64 × 64 slots (12.8 squares a degree). Towns and dungeons entered by gate/door onto their own maps.
-- Geography gamified: true coordinates a guide. Sites nudged to play spacing (each start ring 1-2 places apart).
+- The bible's coordinates are the sites'; the terrain gives way to them (ruled 2026-11-29, CLAUDE.md). Move a site
+  only for a concrete reason, noted in the layout.
 - Simplify the raster: smooth relief, merge small lakes, rivers order ≥ 3, ranges as barriers with named passes,
   regions as broad bands.
 - Trim or merge empty slots.
@@ -33,6 +34,10 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 - Settings (1.6a, checked 2026-11-29 on the old sites): `grid.size: 64`, `terrain.streams.strahler: 3`. Result: 74
   places, 13 roads, 44 ways cut, 707 squares flooded (bz_4_4 loses two pieces), 0 falls, 0 cliff misfits. Smoothing:
   none added; the preview reads clean. Apply with 3.1, not before (old sites, `start.yaml` squares on the 40 grid).
+- Laid 2026-11-29 (3.1) at the bible's coordinates. Worldgen `fitLand`: water and rock under a stamp and a square
+  round it become ground; an island gets a causeway (Ixiumu). Stamps may cross a slot edge (the temple's pyramids
+  are in bz_6_4 and bz_6_5). Moved for a reason: Ngoumigami (Muulautlu's cell: outside its west wall). The High Road
+  pass runs round the Rain Sea's east shore from Umu to the orc valley.
 - Falls: 0 at order 3. Falls need a 0.4 km drop between cells; check after 3.1, lower `falls.drop` if wanted.
 
 ## 2. Site register
@@ -311,8 +316,7 @@ Opens on = first map; "new" = built in phase 5.
 | Nombangom catacombs | bz_7_5 [54,35] | in Nombangom | new | — |
 | Nsouga camp-town | moving | — | — | ruling: moving-site rule (3.2) |
 
-- Doors on a place edge or in water break worldgen (`marks on ... a place's edge`): Ice fortress y 0, Lost temple x 0
-  and Ihizingo, Chejeumu y 61 nudge inward in 1.6a.
+- Stamped doors may sit on or across a place edge since 3.1 (stamps cross edges); only canyon marks still may not.
 
 ## 8. Followers
 Ruled 2026-11-29 (the user): draft, not balanced; rings need no fixed count. Beren, Cyrus, Lorc: picked at New Game,

@@ -6,27 +6,26 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done (2.3 ticks when laid). PixelLab budget spent
-(6952, stop 6918): no generating without a new budget. Melee and magic wait unless the user says.
+Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done (2.3 ticks when laid); 3.1, 3.3 done 2026-11-29.
+PixelLab budget spent (6952, stop 6918): no generating without a new budget. Melee and magic wait unless the user says.
 
-1. World 3.1: rewrite `assets/world/w1-layout.yaml` to `docs/world/OVERWORLD.md` §2 (register), §4 (roads), §7
-   (entrances); retire old sites; set `grid.size: 64`, `terrain.streams.strahler: 3` (§1a) and apply its nudges.
-   Use the new props: `city_<name>` for walked cities, `entry_<name>` for doors, `hu_ fr_ lz_ sa_` gates per §3 kit.
-   Run `node tools/worldgen.js assets/world/w1-layout.yaml`, then `node tools/joins.js` (recheck joins, ART.md 11),
-   save-version bump. Republish the preview (`tools/worldpage.js`, PLAN 1.11 link).
-2. Then 3.2 (worldgen lays thorn, snow, glacier, glass, ice, dunes, `cenote`; sea set), 3.3 onward.
+1. World 3.2 in `tools/worldgen.js`: `homes: [isdi, zhomelonga, iitanii]` (levels from the nearest start, OVERWORLD
+   §6, door pockets); `keep:` and `overlays:` (§9); lay the §5 classes: thorn, snow + frost trees above the Frost
+   Line (the old gorge, bz_7_7), ice, dunes, salt (salted fields stamp), cenote and sinkhole bands; wire the sea set.
+   Rule barge as a road kind or ask. Regenerate (`node tools/worldgen.js assets/world/w1-layout.yaml`), `node
+   tools/joins.js`, `node tools/bundle.js`; republish the preview (`tools/worldpage.js`, PLAN 1.11 link). Tick 2.3.
+   Check the land against the bible's GIS maps (`notes/bible/gis/out/W1_*.png`): the land gives way, not the sites.
+2. Then 3.4 (settlements: citygen lays kit buildings into the overworld; retire the five `C` doors and `*_city`
+   maps), 3.5 onward.
 3. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
-   set (world HANDOFF, fault).
-   Add Nambawia (ruled). Give each city site its own wall terrain (default `fort`; ART.md 17, ruled 2026-11-29).
-   Settlements (ruled 2026-11-29): open clusters walked on the overworld, no town maps, no city pictures
-   (`CLAUDE.md`, OVERWORLD §3, PLAN 3.4). Size each site's stamp for real streets.
-4. Ask the user for a PixelLab budget: city walls (ART.md 17, 200-225), Zhomelonga outside (18, 10), joins (11).
+   set (world HANDOFF, fault). Full `node --test` takes ≈10 min: run it in the background.
+4. Ask the user for a PixelLab budget: city walls (ART.md 17, 200-225). Joins need none (0 wrong corners after 3.1).
 5. Open rulings: `docs/world/HANDOFF.md` "Rulings".
 
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 3.1 layout to the register (art budget spent). |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | 3.2 worldgen: homes, keep slots, new terrain. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 

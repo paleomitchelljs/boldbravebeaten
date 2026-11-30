@@ -8,10 +8,12 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [x] Dungeon sites (2026-11-29): same rule. A ruin, drowned city or fortress is built on the surface as terrain and
   buildings, or goes underground with only its entrance on the surface; never one picture. `entry_` ingouma, ihizingo, shegambea, omomi, inggomi removed. Kept as a mouth or one building
   inside a built site only: gnoll_burrows, ice_snout, labyrinth, salt_caves, ritromgago, library, namba.
-- [ ] Look at the preview (v9): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z. Register markers, 64 grid.
+- [x] Land v sites (2026-11-29): the land gives way to the bible's coordinates (CLAUDE.md). 3.1 laid that way.
+- [x] Saves (2026-11-29): no compatibility work until the HANDOFF work is done.
+- [ ] Look at the preview (v11, sites laid): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
 - [x] Fauna (2026-11-29): reptiles on W1, mammals on Uvue. Dwarves include gnomes (Exeomo crew from Mihlin). New
   characters placed (bible `art_inventory.md`); new dungeon Namba (§2); the White redrawn to its sprite. Open:
-  Nambawia: into `w1-layout.yaml` at 3.1 (ruled 2026-11-29), beside Namba's own door.
+  Nambawia: laid at 3.1; Namba's door just east of the town.
 - [x] City walls (2026-11-29): each city its own wall, at least one per state. List and cost: `ART.md` 17. Needs a
   PixelLab budget.
 - [ ] Unsure (§2, §5): Benijim read as Beitjiir; "Naarar salt flats" not in the bible; ice `slip` terrain (ask
@@ -36,11 +38,21 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Cities are menu shells; factions have no standing effects, kos, perks or quests.
 
 ## Open world
-- [ ] City walls: Barjiy granite on every city until `ART.md` 17 is bought; worldgen needs a wall terrain per site (3.1-3.2).
+- [ ] Land fitted square-edged round stamps (Umu, Ixiumu's causeway, Zhomelonga's wall in the old sea): shape it at
+  3.4. Terrain rules (`upland`, `scarp`) still a draft over the GIS: Isdi's cell is 0.24 km yet drawn among rock.
+  Check the generated land against the bible's physical and elevation maps (`notes/bible/gis/out/W1_*.png`) at 3.2.
+- [ ] Laid at 3.1 (2026-11-29), interim until 3.4: towns are kit props and front.png's houses on a street grid
+  (`makeTown`); lizard, froglok, sarnak have no building props. Isdi, Zhomelonga, Iitanii, Muawea, Migbo keep a door
+  (`C`, "the upper town") into their old map; retire with the maps at 3.4.
+- [ ] Doors marked "(phase 5)" are props leading nowhere: ice fortress, labyrinth, Ingouma, Ngoumigami, Shegambea,
+  Inggomi, Ritromgago, Ihizingo, salted fields, Ibrati, salt caves, Omomi, Namba, Nombangom catacombs, gnoll burrows.
+- [ ] Off the overworld since 3.1: the minotaur gorge (labyrinth phase 5), the spectres (D5: to Ngoumigami). Nsouga
+  camp-town and Eirenoumbe not laid (moving-site rule; a mark only).
+- [ ] Sharjavar: a widening in the pass with toll houses, not a walled city (stockade wall: ART.md 17, C).
+- [ ] City walls: Barjiy granite (`fort`) on every city until `ART.md` 17 is bought; `town.wall` names the terrain per site.
 - [ ] `tools/plaingrounds.py` over `assets/wip/w1/plain.json` no longer reproduces the committed plain sheets; `grade.py`
   over the folder re-grades hand-toned sets. Fix before the next full run (`assets/wip/w1/README.md`, 2.4).
-- [ ] Settlement props (`hu_ fr_ lz_ sa_`), gates, kits, `entry_*` made, not placed (3.1-3.4).
-- [ ] Cenote's limestone top has no join to the jungle floor. Joins (ART.md 11) unbought: budget spent (6952).
+- [ ] Cenote's limestone top has no join to the jungle floor. Joins (ART.md 11): `joins.js` 0 wrong corners after 3.1.
 - [ ] Repeated band across a coast at a place edge (IMG_7111): not reproduced.
 - [ ] Missing joins: hill|savanna, path|savanna, crag|hill, crag|floor, marsh|sand, floor|water, sand|savanna.
 - [ ] Pass hamlets props only; gorge and pass have no encounters but minotaurs; 7,7 wandering list empty (D6, D7).

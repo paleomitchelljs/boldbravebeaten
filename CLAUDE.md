@@ -28,7 +28,10 @@ Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track
 - Balance is differentiation, not parity. Hard counters fine. Every style needs a setting. Combat, sneaking, talking
   are equal settings.
 - The bible wins: any existing place, map, name, NPC, quest or faction may be redrawn, renamed or dropped to match
-  it (the user, 2026-11-29).
+  it (the user, 2026-11-29). The land too: the bible and its GIS layers are the goal; the game map's terrain shifts as
+  far as needed to fit them, never the sites to fit the terrain, unless there is a concrete reason (the user,
+  2026-11-29).
+- No save compatibility (migrations, version steps) until the HANDOFF work is done (the user, 2026-11-29).
 - No setting in code. Content in `data/`. Game bible: `notes/bible/` (local, git-ignored; repo is public). Cite it;
   don't paste its plot into committed docs.
 - Design docs (Philosophy, Mechanics Outline, Specifics) are drafts.

@@ -9,10 +9,10 @@
 cells: assets/world/w1-cells.csv
 seed: 103
 prefix: bz_                 # place ids: bz_<row>_<col>
-grid: {lon0: -117.5, lat0: 22.5, step: 5, cols: 13, rows: 11, size: 40}
+grid: {lon0: -117.5, lat0: 22.5, step: 5, cols: 13, rows: 11, size: 64}
 continent: [-86.25, -0.25]  # a land cell on the continent: its connected land is the continent
 minLand: 8                  # a slot with fewer land cells than this is left out (unless a site is in it)
-home: stonebridge           # levels rise with the distance in places from this site
+home: isdi                  # levels rise with the distance in places from this site (3.2: three homes)
 level: {base: 1, per: 0.6, max: 10}
 
 tileset: w1                 # every place draws from it, so land runs on across a place's edge as it lies
@@ -29,7 +29,7 @@ terrain:
                                           # `river`; in patches (`noise`)
   arid: {dry: [0.25, 0.65], trees: 0.6}   # dry grass everywhere drier than the first figure, in shrinking patches up to
                                           # the second; no trees drier than `trees`
-  streams: {strahler: 1, width: 0.35, spring: 1.6}   # rivers from this order up (the first order a stream a square wide);
+  streams: {strahler: 3, width: 0.35, spring: 1.6}   # rivers from this order up (the first order a stream a square wide);
                                           # a head out on open land rises from a spring pond about `spring` squares across
   falls: {drop: 0.4, char: "≀", label: "A waterfall, loud over the rim"}   # a waterfall where a river drops this much (km)
                                           # from one cell to the next, flowing south
@@ -147,11 +147,11 @@ props:
 slots:
   "1,5": {name: "Lake Shezedzendze", blurb: "Jungle round Shezedzendze, the Deep Lake of the lizardfolk, and the Mulozhaze, the Blood River, running out of it."}
   "1,6": {name: "Lake Shezeshee", blurb: "The Fish Lake in the jungle west of Zhomelonga, and the Rain and Snake rivers that feed it."}
-  "1,7": {name: "Zhomelonga", blurb: "Jungle and rivers round the capital of the Hegemony."}
+  "1,7": {name: "Zhomelonga Coast", blurb: "Jungle down to the sea north of Zhomelonga."}
   "2,4": {name: "Muawea", blurb: "Jungle coast round the lizardfolk city of Muawea."}
   "2,5": {name: "Muloewu", blurb: "Jungle along the Muloewu, the Rock River, east of Muawea."}
   "2,6": {name: "Lake Sheze", blurb: "The Moon Lake in the jungle, and the Tomb Water flowing out of it past old graves."}
-  "2,7": {name: "Mulomule", blurb: "Jungle along the Mulomule, the Honey River, south of the capital."}
+  "2,7": {name: "Mulomule", blurb: "Jungle along the Mulomule, the Honey River, round Zhomelonga, the capital of the Hegemony."}
   "2,8": {name: "Muruvure", blurb: "The basin of the Muruvure, the Jungle River, southeast of Zhomelonga."}
   "3,3": {name: "Paanemulefu", blurb: "The Long Coast: jungle down to the western sea."}
   "3,4": {name: "Mulua", blurb: "Jungle where the Mulua, the Flower River, meets the Nihirsus, the Horse River of the plains folk."}
@@ -172,7 +172,7 @@ slots:
   "4,10": {name: "Eilleioumlei", blurb: "Jungle round Eilleioumlei, the Old Lake, and the Rain Lake beside it."}
   "4,11": {name: "Iisiina Wood", blurb: "Forest round Iisiina, the Snake Lake, and the Frog River out of it."}
   "5,1": {name: "Oumaiinyo", blurb: "Jungle along the Oumaiinyo, the Bird Water, west of Iitanii."}
-  "5,2": {name: "Iitanii", blurb: "The Naalda's grassland round the frontier city of Iitanii."}
+  "5,2": {name: "Iitanii", blurb: "The Naalda's grassland round Iitanii, the oldest city of the plain."}
   "5,3": {name: "Nira", blurb: "Grassland along the Nira, the Grass River, and the Morngamonru, the lizardfolk's Human River."}
   "5,4": {name: "Saubiqae", blurb: "The Yellow Plain east of Iitanii."}
   "5,5": {name: "Langaba", blurb: "Grassland along the Langaba, the goblins' Yellow River."}
@@ -182,27 +182,27 @@ slots:
   "5,9": {name: "Uumaumbu", blurb: "Jungle along the Uumaumbu, the Rain Water, north of the temple."}
   "5,10": {name: "Eyenome", blurb: "Jungle down to Eyenome, the Ruin Sea, the greatest lake of the frogloks."}
   "5,11": {name: "Iisiuuma", blurb: "Jungle round Iisiuuma, the Flower Lake, and Eshenyo, the Bird Lake."}
-  "6,0": {name: "The Western Desert", blurb: "Sand and red rock on the western coast, an oasis lake and a ruined tower on an island in it."}
+  "6,0": {name: "The Western Desert", blurb: "Sand and red rock on the western coast, and an oasis lake."}
   "6,1": {name: "Muulangmuuel", blurb: "Grassland along the Muulangmuuel, the War River, at the desert's edge."}
   "6,2": {name: "Lake Birkelib", blurb: "Grassland round Birkelib, the Lion Lake, south of Iitanii."}
   "6,3": {name: "Naarar", blurb: "Grassland where the Naarar, the Sword River, and the Naalda, the Blood River, meet."}
   "6,4": {name: "Naershen", blurb: "Grassland along the Naershen, the Ivory River."}
   "6,5": {name: "Lake Birasah", blurb: "Grassland round Birasah, the Yellow Lake."}
-  "6,6": {name: "Bii'isaah", blurb: "The Yellow Plain, running south to the range's foot, where the high pass and the labyrinth come out onto it."}
-  "6,7": {name: "Umuisi", blurb: "Grassland along the Umuisi, the Frog River, west of Shiwgoiwo."}
-  "6,8": {name: "Shiwgoiwo", blurb: "Grassland and jungle edge round the frontier village of Shiwgoiwo, roads out to every side."}
-  "6,9": {name: "The Temple Swamp", blurb: "Jungle and swamp east of Shiwgoiwo, and the old temple of the lizardfolk in it."}
-  "6,10": {name: "Lake Eyenuma", blurb: "Forest down to a great lake, and a fortress of grey-green stone on its shore."}
+  "6,6": {name: "Bii'isaah", blurb: "The Yellow Plain, running south to the range's foot."}
+  "6,7": {name: "Umuisi", blurb: "Grassland along the Umuisi, the Frog River."}
+  "6,8": {name: "Oumombo", blurb: "Grassland and jungle edge along the Oumombo, north of the range."}
+  "6,9": {name: "The Swamp", blurb: "Jungle and swamp, an old dam across a stream in it."}
+  "6,10": {name: "Lake Eyenuma", blurb: "Forest down to a great lake, and Ixiumu, the frogloks' black city, on its shore."}
   "7,0": {name: "Muusang", blurb: "The Sand: desert down to the southwestern sea."}
   "7,1": {name: "Muuzmaand", blurb: "The Old Plain, between the desert and the grass."}
   "7,2": {name: "Meitour", blurb: "Grassland along the Meitour, the Bull Water."}
   "7,3": {name: "Beqaat", blurb: "The Plain: grass as far as the eye goes."}
   "7,4": {name: "Mojowanda", blurb: "The lizardfolk's Yellow Plain."}
   "7,5": {name: "Molodigo", blurb: "Grassland along the Molodigo, the Oak River, and the Naahernes, the Eagle River."}
-  "7,6": {name: "The Range's Foot", blurb: "Grassland at the foot of the southern range: the high pass comes down out of it here, and a little south the mouth of the minotaurs' labyrinth opens onto the plain."}
-  "7,7": {name: "The High Pass", blurb: "The Oumombo's valley, walled into a pass climbing from the plain toward Shiwgoiwo, hamlets in its widenings; in the high block south of it, the minotaurs' labyrinth of ravines."}
-  "7,8": {name: "Oumiina", blurb: "Jungle south of Shiwgoiwo along the Oumiina, the Snake Water, and the Honey River, where the high pass turns up to the village and a branch of it runs east through the old gate to the orc valley."}
-  "7,9": {name: "The Orc Valley", blurb: "Forested highlands, and in them a valley where the orc legion keeps its castle and works its slaves in a quarry, reached from the high pass through the old valley gate."}
+  "7,6": {name: "The Range's Foot", blurb: "Grassland at the foot of the southern range."}
+  "7,7": {name: "The Frost Line", blurb: "The southern range's high blocks, cold and bare above the trees."}
+  "7,8": {name: "Oumiina", blurb: "Jungle along the Oumiina, the Snake Water, and the Honey River."}
+  "7,9": {name: "The Orc Valley", blurb: "Forested highlands north of the Rain Sea, where the High Road comes out of its pass, and the orc legion keeps its castle and works its slaves in a quarry."}
   "7,10": {name: "Meije", blurb: "Forest along the Meije, the Forest Water."}
   "8,1": {name: "Arimoanda", blurb: "The Old Plain north of Emagshir."}
   "8,2": {name: "Varmoanda", blurb: "The Green Plain northeast of Emagshir."}
@@ -212,9 +212,9 @@ slots:
   "8,6": {name: "Chiboli", blurb: "The Jungle, south of the plains."}
   "8,7": {name: "Jiynaash", blurb: "The southern range above the Jiynaash, the Snake River, west of Isdi."}
   "8,8": {name: "Isdi", blurb: "Forest and coast round Isdi, the seat of Barjiy."}
-  "8,9": {name: "Iyinumbu", blurb: "Forest down to Iyinumbu, the Rain Sea."}
-  "9,1": {name: "Emagshir", blurb: "The dry southwestern tip and the port of Emagshir."}
-  "9,2": {name: "Mayomo", blurb: "Grassland along the Mayomo, the Field Water."}
+  "8,9": {name: "Iyinumbu", blurb: "Forest down to Iyinumbu, the Rain Sea, and the High Road climbing from Umu round its eastern shore."}
+  "9,1": {name: "Emagshir", blurb: "The dry southwestern tip, west of Migbo."}
+  "9,2": {name: "Mayomo", blurb: "Grassland along the Mayomo, the Field Water, round the port of Migbo."}
   "9,3": {name: "Mojovenda", blurb: "The Yellow Plain on the southern coast."}
   "9,4": {name: "Chizinshimba", blurb: "Grassland round Chizinshimba, the Lion Lake."}
   "9,5": {name: "Iyinumi", blurb: "Jungle down to Iyinumi, the Old Sea."}
@@ -223,126 +223,310 @@ slots:
 # Sites: a stamp laid with its centre at `at` (lon, lat). In a stamp, a letter in its `legend` is that entry; a ground
 # letter is that ground; `·` is the region's plain ground, `+` its road, a space leaves the terrain as it is; digits
 # 1-8 are recruits' home squares (reported, laid as ground).
-# `road: [site...]` joins it by road. `ring` raises a caldera round the centre (inner, rim, outer radii in squares).
-# `pass` and `gorge` carve a canyon into raised rock across as many places as it runs through (tools/worldgen.js
-# "Canyons"; highpass and the labyrinth below show the keys): `routes` (lines through the world's squares), `rooms` with
-# `marks`, `ponds`, `walls` (squares deep), `mouths` (where it opens onto the land round it), `top` (the highest tier of
-# its rock); a pass's routes carry a road, through its `gates`. Their marks are legend letters as in a stamp.
+# `road: [site...]` joins it by road (docs/world/OVERWORLD.md §4). `ring` raises a caldera round the centre (inner, rim,
+# outer radii in squares). `town` lays a settlement from a kit below (tools/worldgen.js "Towns"; OVERWORLD §3).
+# `pass` and `gorge` carve a canyon into raised rock (tools/worldgen.js "Canyons"): `routes` (lines through the world's
+# squares), `rooms` with `marks`, `ponds`, `walls` (squares deep), `mouths`, `top`; a pass's routes carry a road
+# through its `gates`.
+# Register: OVERWORLD.md §2 (sites), §3 (tiers, sides), §7 (doors). Laid 2026-11-29 (PLAN 3.1). Doors marked "phase 5"
+# lead nowhere yet. `C` in five towns: the old walked or menu map, until 3.4 lays the town on the overworld.
+
+# Kits: a culture's letters for tools/worldgen.js makeTown. Interim buildings (front.png's) until citygen lays the kits'
+# own (PLAN 3.4). Letters: Armenian and Georgian, clear of the grounds and the scatter's pool.
+kits:
+  human:
+    house: [ա, բ, գ]
+    big: [դ, ե, զ]
+    well: է
+    green: ը
+    clutter: [թ, ժ, ի, լ, խ, ծ, կ, հ]
+    gate: ձ
+    legend:
+      ա: {kind: prop, sprite: cottage, label: "A house", on: "·"}
+      բ: {kind: prop, sprite: cabin, label: "A timber house", on: "·"}
+      գ: {kind: prop, sprite: longhut, label: "A long house", on: "·"}
+      դ: {kind: prop, sprite: hu_inn, label: "An inn", on: "·"}
+      ե: {kind: prop, sprite: hu_market_hall, label: "The market hall", on: "·"}
+      զ: {kind: prop, sprite: hu_toll_house, label: "A toll house", on: "·"}
+      է: {kind: prop, sprite: hu_well, label: "A well", on: "·"}
+      ը: {kind: prop, sprite: hu_green, solid: false, label: "The green", on: "·"}
+      թ: {kind: prop, sprite: hu_stall_red, label: "A stall", on: "·"}
+      ժ: {kind: prop, sprite: hu_stall_blue, label: "A stall", on: "·"}
+      ի: {kind: prop, sprite: hu_barrels, label: "Barrels", on: "·"}
+      լ: {kind: prop, sprite: hu_crates, label: "Crates", on: "·"}
+      խ: {kind: prop, sprite: hu_hand_cart, label: "A hand cart", on: "·"}
+      ծ: {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", on: "·"}
+      կ: {kind: prop, sprite: hu_bench, solid: false, label: "A bench", on: "·"}
+      հ: {kind: prop, sprite: hu_trough, label: "A trough", on: "·"}
+      ձ: {kind: prop, sprite: hu_gate, solid: false, label: "The gate", on: "·"}
+  lizard:
+    house: [ղ, ճ]
+    big: [մ, յ]
+    well: ն
+    clutter: [շ, ո, չ, պ, ջ, ռ, ս]
+    gate: վ
+    legend:
+      ղ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
+      ճ: {kind: prop, sprite: cabin, label: "A house", on: "·"}
+      մ: {kind: prop, sprite: tavern, label: "A tavern", on: "·"}
+      յ: {kind: prop, sprite: keep, label: "A hall", on: "·"}
+      ն: {kind: prop, sprite: lz_well, label: "A well", on: "·"}
+      շ: {kind: prop, sprite: lz_stall_fruit, label: "A fruit stall", on: "·"}
+      ո: {kind: prop, sprite: lz_stall_cloth, label: "A cloth stall", on: "·"}
+      չ: {kind: prop, sprite: lz_brazier, label: "A brazier", on: "·"}
+      պ: {kind: prop, sprite: lz_jars, label: "Jars", on: "·"}
+      ջ: {kind: prop, sprite: lz_salt_cart, label: "A salt cart", on: "·"}
+      ռ: {kind: prop, sprite: lz_potted_palm, label: "A palm in a pot", on: "·"}
+      ս: {kind: prop, sprite: lz_serpent_statue, label: "A serpent in stone", on: "·"}
+      վ: {kind: prop, sprite: lz_gate, solid: false, label: "The gate", on: "·"}
+  froglok:
+    house: [տ, ր]
+    big: [ց]
+    well: ւ
+    clutter: [փ, ք, օ, ֆ]
+    gate: ა
+    legend:
+      տ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
+      ր: {kind: prop, sprite: cabin, label: "A house", on: "·"}
+      ց: {kind: prop, sprite: roadinn, label: "An inn", on: "·"}
+      ւ: {kind: prop, sprite: fr_well, label: "A well", on: "·"}
+      փ: {kind: prop, sprite: fr_stall_fish, label: "A fish stall", on: "·"}
+      ք: {kind: prop, sprite: fr_nets, label: "Nets drying", on: "·"}
+      օ: {kind: prop, sprite: fr_pots, label: "Pots", on: "·"}
+      ֆ: {kind: prop, sprite: fr_frog_idol, label: "An idol", on: "·"}
+      ა: {kind: prop, sprite: fr_gate, solid: false, label: "The gate", on: "·"}
+  sarnak:
+    house: [ბ, გ]
+    big: [დ]
+    well: ე
+    clutter: [ვ, ზ, თ, ი]
+    gate: კ
+    legend:
+      ბ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
+      გ: {kind: prop, sprite: cabin, label: "A house", on: "·"}
+      დ: {kind: prop, sprite: keep, label: "A hall", on: "·"}
+      ე: {kind: prop, sprite: sa_well, label: "A well", on: "·"}
+      ვ: {kind: prop, sprite: sa_stall_spice, label: "A spice stall", on: "·"}
+      ზ: {kind: prop, sprite: sa_amphorae, label: "Amphorae", on: "·"}
+      თ: {kind: prop, sprite: sa_spear_rack, label: "A spear rack", on: "·"}
+      ი: {kind: prop, sprite: sa_date_palm, label: "A date palm", on: "·"}
+      კ: {kind: prop, sprite: sa_gate, solid: false, label: "The gate", on: "·"}
+
 sites:
-  - id: stonebridge
-    at: [-75.6, -9.4]
-    road: [highpass, exeomo, temple, sarnak, orcs, isdi, labyrinth]
+  # ---- Walked cities (§3: side 22 ≥ 60k, 18 25-60k, 14 < 25k; walled `fort` until ART.md 17 is bought) ----
+  - id: isdi
+    at: [-73.75, -19.75]
+    town: {kit: human, side: 18, wall: fort, hall: C}
+    road: [beshwes, karvar, dummar, tsitnii]
+    legend:
+      C: {kind: stairs, to: barjiy_city, sprite: keep, label: "The upper town", on: "·"}
+  - id: zhomelonga
+    at: [-80.25, 13.75]
+    town: {kit: lizard, side: 22, wall: fort, hall: C}
+    road: [sozhozengo, shezheua, numbagagu]
+    legend:
+      C: {kind: stairs, to: zhomelonga_city, sprite: keep, label: "The great gate of the inner city", on: "·"}
+  - id: iitanii
+    at: [-102.75, -4.75]
+    town: {kit: human, side: 18, wall: fort, hall: C}
+    road: [insoma, chirtavi, kherba, biyiniy]
+    legend:
+      C: {kind: stairs, to: burbuma_city, sprite: keep, label: "The old town", on: "·"}
+  - id: sozhozengo
+    at: [-84.75, 14.75]
+    town: {kit: lizard, side: 22, wall: fort}
+    road: [mozhimonyo, nambawia]
+  - id: numbagagu
+    at: [-77.75, 10.25]
+    town: {kit: lizard, side: 22}          # no great wall (bible)
+    road: [ighumu, ritromgago]
+  - id: edhavab
+    at: [-105.25, -14.25]
+    town: {kit: human, side: 14, wall: fort}
+    road: [muulautlu]
+  - id: insoma
+    at: [-105.25, -4.75]
+    town: {kit: froglok, side: 14, wall: fort}
+    road: [oumorigo]
+  - id: muulautlu
+    at: [-107.75, -13.25]
+    town: {kit: sarnak, side: 14, wall: fort}
+    road: [migbo]
+  - id: ixiumu
+    at: [-66.25, -11.75]
+    town: {kit: froglok, side: 14, wall: fort}
+  - id: moelra
+    at: [-87.75, -24.75]
+    town: {kit: human, side: 14, wall: fort}
+    road: [eimouch]
+
+  # ---- Menu towns (side 12 ≥ 25k, else 10), villages (8), hamlets (4) ----
+  # Karvar: the old Shiwgoiwo green and its services, moved (D3); the place `stonebridge` is its inn and yards until
+  # 3.5a renames it. Its mill cellars go with it.
+  - id: karvar
+    at: [-73.25, -21.25]
+    road: [dummar]
     stamp:
       - "······················"
-      - "·xxx····xxx·····xxx···"
-      - "·xIx····xkx·····xhx···"
+      - "·XXX····XXX·····XXX···"
+      - "·XIX····XKX·····XHX···"
       - "··+······+·······+····"
       - "··++++++++++++++++++··"
-      - "··+··1·w·+··2····+····"
-      - "·P+l·····+······l+M···"
+      - "··+··1·V·+··2····+····"
+      - "·P+L·····+······L+M···"
       - "··+···3··+··4····+····"
-      - "··+++++++a++++++++++··"
+      - "··+++++++A++++++++++··"
       - "··+··5·T·+···6···+····"
-      - "·xxx····xxx·7···xxx8··"
-      - "·xcx····xcx·····xcx···"
+      - "·XXX····XXX·7···XXX8··"
+      - "·XDX····XDX·····XDX···"
       - "······················"
     legend:
-      I: {kind: stairs, to: stonebridge, sprite: inn, scale: 1.2, label: "The Tilted Cask (the inn)", on: ","}
-      k: {kind: prop, sprite: smithy, label: "The smithy", on: ","}
-      h: {kind: prop, sprite: shop, label: "The shop", on: ","}
-      c: {kind: prop, sprite: cottage, label: "A cottage", on: ","}
-      x: {kind: prop, sprite: none, on: ","}
-      w: {kind: prop, sprite: well, label: "The well", on: ","}
-      l: {kind: prop, sprite: lamppost, label: "A lamp post", on: ","}
-      a: {kind: prop, sprite: signpost, solid: false, label: "A signpost: the roads to the mine, the temple, the lake, the valley, Isdi and the plateau", on: "."}
-      P: {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: stonebridge, location: lantern_house}, on: ","}
-      M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: stonebridge, location: market}, on: ","}
-      T: {kind: npc, sprite: knight, label: "The drillmaster", services: {place: stonebridge, location: yard}, on: ","}
-
-  - id: wolves
-    at: [-76.9, -10.75]
-    stamp:
-      - "·····"
-      - "·····"
-      - "··F··"
-      - "·····"
+      I: {kind: stairs, to: stonebridge, sprite: hu_inn, label: "The Tilted Cask (the inn)", on: "·"}
+      K: {kind: prop, sprite: smithy, label: "The smithy", on: "·"}
+      H: {kind: prop, sprite: hu_market_hall, label: "The shop", on: "·"}
+      D: {kind: prop, sprite: cottage, label: "A cottage", on: "·"}
+      X: {kind: prop, sprite: none, on: "·"}
+      V: {kind: prop, sprite: hu_well, label: "The well", on: "·"}
+      L: {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", on: "·"}
+      A: {kind: prop, sprite: signpost, solid: false, label: "A signpost: Isdi, Dummar, the High Road", on: "."}
+      P: {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: stonebridge, location: lantern_house}, on: "·"}
+      M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: stonebridge, location: market}, on: "·"}
+      T: {kind: npc, sprite: knight, label: "The drillmaster", services: {place: stonebridge, location: yard}, on: "·"}
+  - id: umu
+    at: [-70.25, -18.25]
+    town: {kit: froglok, side: 10}
+    road: [high_road]
+  - id: ighumu
+    at: [-76.25, 9.25]
+    town: {kit: lizard, side: 12}
+    road: [muzhelula]
+  - id: nambawia
+    at: [-92.25, 11.25]
+    town: {kit: lizard, side: 12}
+    road: [muawea]
+  - id: yumbazhane
+    at: [-85.25, 9.75]
+    town: {kit: lizard, side: 12}
+  - id: muawea
+    at: [-93.75, 10.25]
+    town: {kit: lizard, side: 12, hall: C}
     legend:
-      F: {kind: monster, encounter: wolves, label: "Chokidai at a kill", on: ","}
-    encounters:
-      wolves: {foes: [{monster: chokidaiAlpha}, {monster: chokidai, n: 2}], flags: [alpha_wolf_dead], text: "The pack is on a guar carcass. The big one lifts her head, red to the frill, and the others fan out without a sound."}
-
-  - id: exeomo
-    at: [-76.25, -5.75]
-    ring: {inner: 5, rim: 8, outer: 11, crest: 1.6}
-    road: []
-    marks:
-      # entrances on the rim's outer foot, south and east (offsets in squares from the centre)
-      - {at: [0, 12], char: M}
-      - {at: [12, 2], char: K}
+      C: {kind: stairs, to: muawi_city, sprite: keep, label: "The causeway into the upper town", on: "·"}
+  - id: chirtavi
+    at: [-101.25, -6.75]
+    town: {kit: human, side: 12}
+    road: [jisrau]
+  - id: eimouch
+    at: [-86.25, -24.25]
+    town: {kit: human, side: 12}
+  - id: jisrau
+    at: [-101.25, -8.25]
+    town: {kit: human, side: 12}
+    road: [sutan]
+  - id: kherba
+    at: [-102.75, 1.25]
+    town: {kit: lizard, side: 12}
+  - id: shezheua
+    at: [-81.75, 11.75]
+    town: {kit: lizard, side: 10}
+    road: [mozhimonyo]
+  - id: migbo
+    at: [-107.75, -23.75]
+    town: {kit: human, side: 10, hall: C}
+    road: [kajam]
     legend:
-      M: {kind: stairs, to: ember_hall, at: "<", sprite: minemouth, label: "The mine, cut into the foot of the rim", on: ","}
-      K: {kind: stairs, to: ember_kobolds, at: S, sprite: minemouth, label: "A cave mouth in the rim, kobold tracks worn deep before it", on: ","}
-
-  - id: temple
-    at: [-70.4, -9.8]
-    road: []
-    stamp:
-      - "               "
-      - "  ···········  "
-      - " ··xxx···xxx·· "
-      - " ··xAx···xBx·· "
-      - " ······G······ "
-      - " ······+······ "
-      - "  ·····+·····  "
-      - "      ·+·      "
+      C: {kind: stairs, to: emagshir_city, sprite: keep, label: "Down to the docks", on: "·"}
+  - id: nombangom
+    at: [-88.25, -15.25]
+    town: {kit: human, side: 10, marks: {K: [3, 3]}}
     legend:
-      G: {kind: stairs, to: temple_court, at: "<", sprite: arch, label: "The temple gate", on: "·"}
-      A: {kind: stairs, to: temple_wall, at: N, sprite: pyramid, label: "The north pyramid: a door at its top", on: "·"}
-      B: {kind: stairs, to: temple_wall, at: S, sprite: pyramid, label: "The south pyramid: a door at its top", on: "·"}
-      x: {kind: prop, sprite: none, on: "·"}
+      K: {kind: prop, sprite: door_south, label: "The catacombs' stair, barred (phase 5)", on: "·"}
+  - id: oumorigo
+    at: [-111.75, -5.25]
+    town: {kit: froglok, side: 10}
+    road: [omomi]
+  - id: muzhelula
+    at: [-71.25, 6.75]
+    town: {kit: lizard, side: 10}
+    road: [shegambea]
+  - id: kajam
+    at: [-106.25, -23.75]
+    town: {kit: human, side: 10}
+    road: [moelra]
+  - id: sutan
+    at: [-98.25, -10.75]
+    town: {kit: human, side: 10}
+    road: [esana]
+  - id: molagago
+    at: [-88.75, -16.75]
+    town: {kit: lizard, side: 8}
+  - id: esana
+    at: [-102.25, -12.75]
+    town: {kit: human, side: 8}
+    road: [udhavab]
+  - id: teten
+    at: [-87.25, -13.25]
+    town: {kit: human, side: 8}
+  - id: mozhimonyo
+    at: [-83.75, 11.25]
+    town: {kit: lizard, side: 8}
+    road: [yumbazhane]
+  - id: udhavab
+    at: [-103.75, -13.75]
+    town: {kit: human, side: 8}
+    road: [edhavab]
+  - id: biyiniy
+    at: [-100.25, -2.75]
+    town: {kit: human, side: 8}
+  - id: numbazimu
+    at: [-90.75, -18.25]
+    town: {kit: lizard, side: 8}
+  - id: tsitnii
+    at: [-79.25, -21.75]
+    town: {kit: human, side: 8}
+  - id: beshwes
+    at: [-71.75, -19.75]
+    town: {kit: human, side: 8}
+    road: [benijim]
+  - id: dummar
+    at: [-70.75, -21.25]
+    town: {kit: human, side: 4}
+  - id: benijim
+    at: [-70.25, -19.75]
+    town: {kit: human, side: 4}
+    road: [umu]
 
-  - id: dam
-    at: [-68.9, -10.4]
-    # A dam of earth and timber across a stream: the pond behind it, the dry bed below.
-    stamp:
-      - " ··~~~·· "
-      - "··~~~~~··"
-      - "·~~~~~~~·"
-      - "···D·X···"
-      - " ······· "
+  # ---- Dungeons (§2, §7) ----
+  # 1. The High Road pass: from Umu round the Rain Sea's east shore, north through the Third Stone (the gnoll warrens' door) and Sharjavar's stockade to
+  # its north mouth, roads on to Ixiumu and the orc valley. Squares are the world's ([gx, gy]).
+  - id: high_road
+    at: [-68.4, -16.9]
+    road: [ixiumu, orcs]
+    pass:
+      seed: 5
+      floor: gorge
+      top: ledge
+      width: [1.4, 2.4]
+      walls: [3, 6]
+      mouths: [[626, 528], [616, 470]]
+      routes:
+        - {path: [[626, 528], [626, 522], [629, 519], [631, 515], [631, 509], [631, 503], [630, 498], [630, 492], [630, 486], [628, 482], [625, 479], [619, 479], [616, 476], [616, 470]]}
+      gates: [{at: [631, 509], ch: Q}, {at: [622, 479], ch: J}]
+      rooms:
+        - {at: [630, 499], radius: 2.5, marks: {b: [-1, -1], w: [2, 0]}}
+        - {at: [630, 489], radius: 4, marks: {h: [[-2, -2], [2, 2]], v: [-2, 1], e: [2, -2], o: [[-3, 0], [3, 0]], u: [-2, 3], p: [1, -3]}}
     legend:
-      D: {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. It could be broken.", on: "·"}
-      X: {kind: note, sets: [banks_restored], label: "Break the dam", text: "You pull the timbers loose. The earth gives, then the water does the rest — a brown flood pouring east through the gap, filling channels that have been dry for years. Somewhere below, something croaks. It sounds like a greeting.", on: "·"}
-
-  - id: sarnak
-    at: [-66.6, -10.9]
-    parity: 1                 # the fort's blocks start at the stamp's column and row 1 (cliff tiles need 2x2 blocks)
-    stamp:
-      - "··················"
-      - "·@@@@······@@@@···"
-      - "·@@@@··g···@@@@···"
-      - "·@@@@··+···@@@@···"
-      - "·@@@@··+···@@@@···"
-      - "···Q···+····R·····"
-      - "··c····+········p·"
-      - "·······+··········"
-      - "~~~~~~=j=~~~~~~~~~"
-      - "~~~~~~=X=~~~~~~~~~"
-      - "~~~~~~~~~~~~~~~~~~"
-    legend:
-      Q: {kind: stairs, to: sarnak_fort, at: W, up: true, sprite: door_south, label: "A low door in the western block", on: ","}
-      R: {kind: stairs, to: sarnak_fort, at: E, up: true, sprite: door_south, label: "A low door in the eastern block", on: ","}
-      X: {kind: chest, label: "A sea chest at the jetty's end", loot: relic_cache, rolls: 1, tn: 9, on: "="}
-      g: {kind: monster, encounter: gate, label: "The gate guard", on: "."}
-      j: {kind: monster, encounter: jetty, label: "A sarnak fishing off the jetty", on: "="}
-      c: {kind: monster, encounter: camp, label: "Sarnaks at a shore camp", on: ","}
-      p: {kind: monster, encounter: patrol, label: "A patrol on the shore", on: ","}
-    encounters:
-      gate: {foes: [{monster: sarnak}, {monster: sarnak}], text: "Two sarnaks between the blocks lower their spears. They look tired."}
-      jetty: {foes: [{monster: sarnak}], text: "The sarnak drops its fishing line and picks up a spear."}
-      camp: {foes: [{monster: sarnak}, {monster: sarnak}], text: "Sarnaks rise from beside a clutch of leathery eggs, hissing."}
-      patrol: {foes: [{monster: sarnak}, {monster: sarnakKnight}], text: "A patrol turns off the shore. The knight puts itself between you and the camp."}
-
+      Q: {kind: prop, sprite: gatehouse, solid: false, label: "The High Road's south gate"}
+      J: {kind: prop, sprite: gatehouse, solid: false, label: "The High Road's north gate"}
+      b: {kind: prop, sprite: standing_stone, label: "The Third Stone", on: "·"}
+      w: {kind: prop, sprite: entry_gnoll_burrows, label: "A burrow mouth, gnoll-reek on the air (phase 5)", on: "·"}
+      h: {kind: prop, sprite: hu_toll_house, label: "Sharjavar's toll house", on: "·"}
+      v: {kind: prop, sprite: tavern, label: "Sharjavar's tavern", on: "·"}
+      e: {kind: prop, sprite: shop, label: "A trader's shop", on: "·"}
+      o: {kind: prop, sprite: cabin, label: "A house of the stockade", on: "·"}
+      u: {kind: prop, sprite: hu_well, label: "A well", on: "·"}
+      p: {kind: prop, sprite: signpost, label: "A signpost: Umu south, Ixiumu north", on: "·"}
+  # The orc valley and slaver caves, off the pass's north mouth.
   - id: orcs
     at: [-70.6, -14.6]
     parity: 0
@@ -385,181 +569,194 @@ sites:
       - {w: 1, foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Two legionnaires marching in step. They break into a run when they see you."}
       - {w: 3, nothing: true}
 
-  - id: labyrinth
-    at: [-81.19, -15.81]
-    road: [iitanii]
-    # The minotaurs' gorge (after the Gorge of King Xorbb), cut into the high block south of the high pass and parallel
-    # to it, opening only west onto the plain: a stem from its mouth to a fork, a ravine looping round the whole block,
-    # a cross ravine dividing it into two islands of crag, the herd's camp in a widening on the loop, and in the eastern
-    # island a ravine hooking in to the den of the lord of the labyrinth. Squares are the world's ([gx, gy]).
-    gorge:
-      seed: 11
-      floor: gorge
-      top: ledge           # the islands rise to crag, not snow
-      width: [0.9, 1.4]    # a ravine's half-width, squares (by a noise along it)
-      walls: [3, 6]
-      mouths: [[258, 306]]
-      routes:
-        - {path: [[258, 306], [263, 306], [268, 305]]}
-        - {path: [[268, 305], [270, 299], [277, 296], [287, 295], [298, 295], [308, 297], [314, 302], [315, 309], [310, 315], [300, 317], [289, 317], [278, 316], [271, 311], [268, 305]]}
-        - {path: [[287, 295], [288, 302], [290, 309], [289, 317]]}
-        - {path: [[300, 317], [299, 312], [303, 309], [305, 305], [302, 302]]}
-      rooms:
-        - {at: [275, 298], radius: 3.5, marks: {y: [[-2, -1], [2, -2]], M: [1, 0], h: [-1, 1], P: [1, 2]}}
-        - {at: [300, 303], radius: 2.4, marks: {K: [0, 0]}}
-        - {at: [288, 310], radius: 1.6, marks: {X: [0, 0]}}
-      marks: {a: [[297, 295], [314, 309], [283, 317]]}
-      litter: {s: 0.012, r: 0.02}
+  # 2. Exeomo mine (re-theme in phase 4).
+  - id: exeomo
+    at: [-76.25, -5.75]
+    ring: {inner: 8, rim: 13, outer: 18, crest: 1.6}
+    marks:
+      # entrances on the rim's outer foot, south and east (offsets in squares from the centre)
+      - {at: [0, 19], char: M}
+      - {at: [19, 3], char: K}
     legend:
-      K: {kind: monster, encounter: bull, label: "The lord of the labyrinth", on: "·"}
-      M: {kind: monster, encounter: camp, label: "Minotaurs at their yurt", on: "·"}
-      P: {kind: monster, encounter: herd, label: "Minotaurs about a totem", on: "·"}
-      a: {kind: monster, encounter: lone, label: "A minotaur in the passage", on: "·"}
-      X: {kind: chest, label: "A hide-bound chest", loot: troll_hoard, rolls: 1, tn: 10, on: "·"}
-      y: {kind: prop, sprite: tent_minotaur, label: "A yurt of hides", on: "·"}
-      h: {kind: prop, sprite: horn_totem, label: "A totem of horns", on: "·"}
-      s: {kind: prop, sprite: skull, solid: false, label: "A skull, gnawed", on: "·"}
-      r: {kind: prop, sprite: bones, solid: false, label: "Bones", on: "·"}
-    encounters:
-      lone: {foes: [{monster: minotaur}], text: "A minotaur rounds the red rock and lowers its head. It doesn't charge yet. It's deciding where to put you."}
-      camp: {foes: [{monster: minotaur}, {monster: minotaur}], text: "Two minotaurs duck out of the yurt with axes in their fists."}
-      herd: {foes: [{monster: minotaur}, {monster: minotaur}], text: "The minotaurs at the totem lower their horns."}
-      bull: {foes: [{monster: minotaurLord}], text: "The lord of the labyrinth bellows, and the walls throw it back."}
+      M: {kind: stairs, to: ember_hall, at: "<", sprite: minemouth, label: "The mine, cut into the foot of the rim", on: ","}
+      K: {kind: stairs, to: ember_kobolds, at: S, sprite: minemouth, label: "A cave mouth in the rim, kobold tracks worn deep before it", on: ","}
 
-  - id: highpass
-    at: [-79.06, -11.44]
-    # The high pass (after Highpass Hold): the Oumombo's valley walled into a canyon from the plain up to Shiwgoiwo, the
-    # river along it. The plains gate in the narrows where it leaves the plain; hamlets in its widenings (a ford hamlet
-    # by a pond, the hub with its tavern, smithy and shop, the junction); the upper gate below the village; and from the
-    # junction a branch east through the old valley gate to the orc castle. Squares are the world's ([gx, gy]); a gate
-    # stands on its route, the route straight through it.
-    pass:
-      seed: 5
-      floor: gorge
-      top: ledge
-      width: [1.4, 2.4]
-      walls: [4, 8]
-      mouths: [[258, 277], [343, 264], [366, 297]]
-      routes:
-        - {path: [[258, 277], [262, 279], [266, 281], [270, 282], [274, 283], [280, 285], [286, 282], [292, 281], [298, 277], [304, 277], [310, 276], [316, 279], [322, 283], [328, 283], [334, 284], [340, 283], [343, 278], [344, 274], [344, 271], [344, 268], [343, 264]]}
-        - {path: [[340, 283], [346, 285], [351, 288], [353, 291], [357, 291], [361, 291], [364, 294], [366, 297]], width: [1.1, 1.8]}
-      gates: [{at: [270, 282], ch: Q}, {at: [344, 271], ch: J}, {at: [357, 291], ch: O}]
-      rooms:
-        - {at: [276, 281], radius: 2.5, marks: {q: [-1, 0], d: [2, 0]}}
-        - {at: [290, 276], radius: 3.5, marks: {n: [0, -2], o: [[-3, 0], [3, -1]], u: [-1, 1], j: [2, 2]}}
-        - {at: [307, 271], radius: 4.5, marks: {v: [-3, -2], b: [3, -2], e: [0, -3], u: [0, 0], z: [[-2, 2], [2, 2]], p: [4, 3]}}
-        - {at: [337, 286], radius: 3, marks: {o: [-2, 1], j: [2, 1], p: [0, 2]}}
-        - {at: [342, 266], radius: 2.5, marks: {q: [-2, 0], B: [-1, -2]}}
-      ponds: [{at: [295, 273], radius: 1.6}]
+  # 3. Ice fortress: its snout at the Frost Line.
+  - id: ice_fortress
+    at: [-79.0, -17.5]
+    stamp: ["·····", "··I··", "·····"]
     legend:
-      Q: {kind: prop, sprite: gatehouse, solid: false, label: "The plains gate, shut across the narrows where the pass leaves the plain"}
-      J: {kind: prop, sprite: gatehouse, solid: false, label: "The upper gate of the pass, below Shiwgoiwo"}
-      O: {kind: prop, sprite: gatetower, solid: false, label: "The old gate of the orc valley, its bar long gone"}
-      q: {kind: prop, sprite: watchtower, label: "A watchtower over the pass", on: "·"}
-      d: {kind: prop, sprite: woodpile, label: "A woodpile", on: "·"}
-      n: {kind: prop, sprite: roadinn, label: "A roadside inn", on: "·"}
-      o: {kind: prop, sprite: cottage, label: "A cottage of the pass", on: "·"}
-      u: {kind: prop, sprite: well, label: "A well", on: "·"}
-      j: {kind: prop, sprite: stall, label: "A stall by the road", on: "·"}
-      v: {kind: prop, sprite: tavern, label: "The pass's tavern, loud of an evening", on: "·"}
-      b: {kind: prop, sprite: smithy, label: "A smithy, shoeing the drovers' beasts", on: "·"}
-      e: {kind: prop, sprite: shop, label: "A trader's shop", on: "·"}
-      z: {kind: prop, sprite: lamppost, label: "A lamp on a post", on: "·"}
-      p: {kind: prop, sprite: signpost, label: "A signpost", on: "·"}
-      B: {kind: prop, sprite: banner, label: "A banner on the wall", on: "·"}
-  - id: spectres
-    at: [-114.0, -10.0]
+      I: {kind: prop, sprite: entry_ice_snout, label: "A tunnel into the glacier's snout, cold breathing out (phase 5)", on: "·"}
+
+  # 4. Lost temple, in the Goblin Wastes (moved from the old swamp, 3.3).
+  - id: temple
+    at: [-92.5, -8.5]
     stamp:
-      - "~~~~~~~~~"
-      - "~~~,,,~~~"
-      - "~~,,s,,~~"
-      - "~~,,X,,~~"
-      - "~~~,,,~~~"
-      - "~~~~_~~~~"
-      - "~~~~_~~~~"
+      - "               "
+      - "  ···········  "
+      - " ··xxx···xxx·· "
+      - " ··xAx···xBx·· "
+      - " ······G······ "
+      - " ······+······ "
+      - "  ·····+·····  "
+      - "      ·+·      "
     legend:
-      s: {kind: monster, encounter: spectres, label: "Something pale beside the tower", on: ","}
-      X: {kind: chest, label: "What is left in the tower's doorway", loot: relic_cache, rolls: 2, tn: 10, on: ","}
-    encounters:
-      spectres: {foes: [{monster: spectre}, {monster: spectre}], text: "Two pale shapes come round the tower without touching the ground. The air goes cold as a cellar, and they lift their scythes."}
+      G: {kind: stairs, to: temple_court, at: "<", sprite: arch, label: "The temple gate", on: "·"}
+      A: {kind: stairs, to: temple_wall, at: N, sprite: pyramid, label: "The north pyramid: a door at its top", on: "·"}
+      B: {kind: stairs, to: temple_wall, at: S, sprite: pyramid, label: "The south pyramid: a door at its top", on: "·"}
+      x: {kind: prop, sprite: none, on: "·"}
 
-  # The cities: a gate into each town (the town's exit arrives on C); the x squares are sealed stand-ins. To be
-  # replaced at 3.1/3.4: a city is an open cluster of buildings on the overworld, never one picture (CLAUDE.md).
-  - id: zhomelonga
-    at: [-80.2, 13.6]
-    road: [muawea, exeomo]
-    parity: 0
-    stamp: ["@@@@@@@@@@@@", "@@@@@@@@@@@@", "@@xxxxxxxx@@", "@@xkxxxixx@@", "@@xxxxxxxx@@", "@@xsxxxtxx@@", "@@@@@@@@@@@@", "@@@@@@@@@@@@", "·····C······", "·····+······"]
+  # 5. Labyrinth: its mouth north of Eyenome (D7; the old gorge goes to the Frost Line).
+  - id: labyrinth
+    at: [-68.5, -1.0]
+    stamp: ["·····", "··L··", "·····"]
     legend:
-      C: {kind: stairs, to: zhomelonga_city, sprite: gatehouse, label: "The great gate of Zhomelonga", on: "·"}
-      x: {kind: prop, sprite: none, sealed: true, on: "."}
-      k: {kind: prop, sprite: keep, label: "The city, behind its wall", sealed: true, on: "."}
-      i: {kind: prop, sprite: inn, label: "The city, behind its wall", sealed: true, on: "."}
-      h: {kind: prop, sprite: cottage, label: "The city, behind its wall", sealed: true, on: "."}
-      s: {kind: prop, sprite: shop, label: "The city, behind its wall", sealed: true, on: "."}
-      t: {kind: prop, sprite: tavern, label: "The city, behind its wall", sealed: true, on: "."}
-      c: {kind: prop, sprite: cabin, label: "The city, behind its wall", sealed: true, on: "."}
-  - id: muawea
-    at: [-93.6, 10.0]
-    road: [iitanii]
-    parity: 0
-    stamp: ["@@@@@@@@@@@@", "@@@@@@@@@@@@", "@@xxxxxxxx@@", "@@xixxxcxx@@", "@@xxxxxxxx@@", "@@xsxxxkxx@@", "@@@@@@@@@@@@", "@@@@@@@@@@@@", "·····C······", "·····+······"]
+      L: {kind: prop, sprite: entry_labyrinth, label: "A stair cut down into red rock, worn by hooves (phase 5)", on: "·"}
+
+  # 6. Drowned Ingouma: built on the surface in phase 5; a broken stair down for now.
+  - id: ingouma
+    at: [-66.25, -4.5]
+    stamp: ["·r·c·", "c·I·r", "·r·c·"]
     legend:
-      C: {kind: stairs, to: muawi_city, sprite: gatehouse, label: "The causeway into Muawea", on: "·"}
-      x: {kind: prop, sprite: none, sealed: true, on: "."}
-      k: {kind: prop, sprite: keep, label: "The city, behind its wall", sealed: true, on: "."}
-      i: {kind: prop, sprite: inn, label: "The city, behind its wall", sealed: true, on: "."}
-      h: {kind: prop, sprite: cottage, label: "The city, behind its wall", sealed: true, on: "."}
-      s: {kind: prop, sprite: shop, label: "The city, behind its wall", sealed: true, on: "."}
-      c: {kind: prop, sprite: cabin, label: "The city, behind its wall", sealed: true, on: "."}
-  - id: iitanii
-    at: [-102.6, -4.8]
-    road: [emagshir]
-    parity: 0
-    stamp: ["@@@@@@@@@@@@", "@@@@@@@@@@@@", "@@xxxxxxxx@@", "@@xkxxxhxx@@", "@@xxxxxxxx@@", "@@xixxxsxx@@", "@@@@@@@@@@@@", "@@@@@@@@@@@@", "·····C······", "·····+······"]
+      I: {kind: prop, sprite: rubble, label: "A drowned stair going down (phase 5)", on: "·"}
+      r: {kind: prop, sprite: ruinwall, label: "A broken wall", on: "·"}
+      c: {kind: prop, sprite: column, label: "A fallen column", on: "·"}
+
+  # 7. Ngoumigami: the library's roofs in the sand.
+  - id: ngoumigami
+    at: [-108.9, -12.75]       # same bible cell as Muulautlu: outside its west wall
+    stamp: ["·····", "··B··", "·····"]
     legend:
-      C: {kind: stairs, to: burbuma_city, sprite: gatehouse, label: "The gate of Iitanii", on: "·"}
-      x: {kind: prop, sprite: none, sealed: true, on: "."}
-      k: {kind: prop, sprite: keep, label: "The city, behind its wall", sealed: true, on: "."}
-      i: {kind: prop, sprite: inn, label: "The city, behind its wall", sealed: true, on: "."}
-      h: {kind: prop, sprite: cottage, label: "The city, behind its wall", sealed: true, on: "."}
-      s: {kind: prop, sprite: shop, label: "The city, behind its wall", sealed: true, on: "."}
-      c: {kind: prop, sprite: cabin, label: "The city, behind its wall", sealed: true, on: "."}
-  - id: isdi
-    at: [-73.8, -19.6]
-    road: []
-    parity: 0
-    stamp: ["@@@@@@@@@@@@", "@@@@@@@@@@@@", "@@xxxxxxxx@@", "@@xkxxxtxx@@", "@@xxxxxxxx@@", "@@xhxxxsxx@@", "@@@@@@@@@@@@", "@@@@@@@@@@@@", "·····C······", "·····+······"]
+      B: {kind: prop, sprite: entry_library, label: "Roofs in the sand, a way in under them (phase 5)", on: "·"}
+
+  # 8. Shegambea: walls in the rain.
+  - id: shegambea
+    at: [-73.75, 10.25]
+    stamp: ["r·r·r", "··G··", "c·r·c"]
     legend:
-      C: {kind: stairs, to: barjiy_city, sprite: gatehouse, label: "The gates of Isdi", on: "·"}
-      x: {kind: prop, sprite: none, sealed: true, on: "."}
-      k: {kind: prop, sprite: keep, label: "The city, behind its wall", sealed: true, on: "."}
-      i: {kind: prop, sprite: inn, label: "The city, behind its wall", sealed: true, on: "."}
-      h: {kind: prop, sprite: cottage, label: "The city, behind its wall", sealed: true, on: "."}
-      s: {kind: prop, sprite: shop, label: "The city, behind its wall", sealed: true, on: "."}
-      t: {kind: prop, sprite: tavern, label: "The city, behind its wall", sealed: true, on: "."}
-  - id: emagshir
-    at: [-107.6, -23.4]
-    road: [spectres]
-    parity: 0
-    stamp: ["@@@@@@@@@@@@", "@@@@@@@@@@@@", "@@xxxxxxxx@@", "@@xixxxhxx@@", "@@xxxxxxxx@@", "@@xsxxxcxx@@", "@@@@@@@@@@@@", "@@@@@@@@@@@@", "·····C······", "·····+······"]
+      G: {kind: prop, sprite: rubble, label: "Shegambea's broken gate (phase 5)", on: "·"}
+      r: {kind: prop, sprite: ruinwall, label: "A wall, black with rain", on: "·"}
+      c: {kind: prop, sprite: column, label: "A fallen column", on: "·"}
+
+  # 9. Inggomi: the burned quarter, behind a Lantern Order line (§6).
+  - id: inggomi
+    at: [-106.75, -4.75]
+    stamp: ["·r·r·", "r·Q·r", "·····"]
     legend:
-      C: {kind: stairs, to: emagshir_city, sprite: gatehouse, label: "The walls of Emagshir", on: "·"}
-      x: {kind: prop, sprite: none, sealed: true, on: "."}
-      k: {kind: prop, sprite: keep, label: "The city, behind its wall", sealed: true, on: "."}
-      i: {kind: prop, sprite: inn, label: "The city, behind its wall", sealed: true, on: "."}
-      h: {kind: prop, sprite: cottage, label: "The city, behind its wall", sealed: true, on: "."}
-      s: {kind: prop, sprite: shop, label: "The city, behind its wall", sealed: true, on: "."}
-      t: {kind: prop, sprite: tavern, label: "The city, behind its wall", sealed: true, on: "."}
-      c: {kind: prop, sprite: cabin, label: "The city, behind its wall", sealed: true, on: "."}
+      Q: {kind: prop, sprite: rubble, label: "A burned street, roped off with lanterns: quarantine (phase 5)", on: "·"}
+      r: {kind: prop, sprite: ruinwall, label: "A burned wall", on: "·"}
+
+  # 10. Ritromgago: the hill shrine.
+  - id: ritromgago
+    at: [-81.8, 9.8]
+    stamp: ["·····", "··R··", "·····"]
+    legend:
+      R: {kind: prop, sprite: entry_ritromgago, label: "A shrine on the hill, a stair under it (phase 5)", on: "·"}
+
+  # 11. Ihizingo: trench rings.
+  - id: ihizingo
+    at: [-107.25, -2.25]
+    stamp: ["r·r·r", "··H··", "r·r·r"]
+    legend:
+      H: {kind: prop, sprite: rubble, label: "A trench going down into the ground (phase 5)", on: "·"}
+      r: {kind: prop, sprite: ruinwall, label: "A trench wall, slumped", on: "·"}
+
+  # 12. Salted fields (salt ground in 3.2).
+  - id: salted_fields
+    at: [-97.0, -1.25]
+    stamp: ["·····", "··F··", "·····"]
+    legend:
+      F: {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt (phase 5)", on: "·"}
+
+  - id: ibrati
+    at: [-93.2, -2.2]
+    stamp: [" ⊙⊙⊙ ", "⊙⊙B⊙⊙", " ⊙⊙⊙ "]
+    legend:
+      B: {kind: prop, sprite: rubble, label: "The Ibrati tomb, in its fused glass (phase 5)", on: "⊙"}
+
+  - id: salt_caves
+    at: [-82.4, 10.1]
+    stamp: ["·····", "··T··", "·····"]
+    legend:
+      T: {kind: prop, sprite: entry_salt_caves, label: "A cave mouth crusted white (phase 5)", on: "·"}
+
+  - id: omomi
+    at: [-108.75, -3.25]
+    stamp: ["r·c·r", "··O··", "c·r·c"]
+    legend:
+      O: {kind: prop, sprite: rubble, label: "Omomi's ruin, a stair under it (phase 5)", on: "·"}
+      r: {kind: prop, sprite: ruinwall, label: "A broken wall", on: "·"}
+      c: {kind: prop, sprite: column, label: "A fallen column", on: "·"}
+
+  - id: namba
+    at: [-91.45, 11.25]
+    stamp: ["·····", "··B··", "·····"]
+    legend:
+      B: {kind: prop, sprite: entry_namba, label: "A door into the hill (phase 5)", on: "·"}
+
+  # Chejeumu: the sarnak fort recast (D4), on Eyenome's south shore.
+  - id: chejeumu
+    at: [-66.25, -7.25]
+    parity: 1                 # the fort's blocks start at the stamp's column and row 1 (cliff tiles need 2x2 blocks)
+    stamp:
+      - "··················"
+      - "·@@@@······@@@@···"
+      - "·@@@@··g···@@@@···"
+      - "·@@@@··+···@@@@···"
+      - "·@@@@··+···@@@@···"
+      - "···Q···+····R·····"
+      - "··k····+········p·"
+      - "·······+··········"
+      - "~~~~~~=j=~~~~~~~~~"
+      - "~~~~~~=X=~~~~~~~~~"
+      - "~~~~~~~~~~~~~~~~~~"
+    legend:
+      Q: {kind: stairs, to: sarnak_fort, at: W, up: true, sprite: door_south, label: "A low door in the western block", on: ","}
+      R: {kind: stairs, to: sarnak_fort, at: E, up: true, sprite: door_south, label: "A low door in the eastern block", on: ","}
+      X: {kind: chest, label: "A sea chest at the jetty's end", loot: relic_cache, rolls: 1, tn: 9, on: "="}
+      g: {kind: monster, encounter: gate, label: "The gate guard", on: "."}
+      j: {kind: monster, encounter: jetty, label: "A sarnak fishing off the jetty", on: "="}
+      k: {kind: monster, encounter: camp, label: "Sarnaks at a shore camp", on: ","}
+      p: {kind: monster, encounter: patrol, label: "A patrol on the shore", on: ","}
+    encounters:
+      gate: {foes: [{monster: sarnak}, {monster: sarnak}], text: "Two sarnaks between the blocks lower their spears. They look tired."}
+      jetty: {foes: [{monster: sarnak}], text: "The sarnak drops its fishing line and picks up a spear."}
+      camp: {foes: [{monster: sarnak}, {monster: sarnak}], text: "Sarnaks rise from beside a clutch of leathery eggs, hissing."}
+      patrol: {foes: [{monster: sarnak}, {monster: sarnakKnight}], text: "A patrol turns off the shore. The knight puts itself between you and the camp."}
+
+  # ---- Old content kept where it fits ----
+  - id: wolves
+    at: [-74.6, -21.3]
+    stamp:
+      - "·····"
+      - "·····"
+      - "··F··"
+      - "·····"
+    legend:
+      F: {kind: monster, encounter: wolves, label: "Chokidai at a kill", on: ","}
+    encounters:
+      wolves: {foes: [{monster: chokidaiAlpha}, {monster: chokidai, n: 2}], flags: [alpha_wolf_dead], text: "The pack is on a guar carcass. The big one lifts her head, red to the frill, and the others fan out without a sound."}
+
+  - id: dam
+    at: [-68.9, -10.4]
+    # A dam of earth and timber across a stream: the pond behind it, the dry bed below.
+    stamp:
+      - " ··~~~·· "
+      - "··~~~~~··"
+      - "·~~~~~~~·"
+      - "···D·X···"
+      - " ······· "
+    legend:
+      D: {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. It could be broken.", on: "·"}
+      X: {kind: note, sets: [banks_restored], label: "Break the dam", text: "You pull the timbers loose. The earth gives, then the water does the rest — a brown flood pouring east through the gap, filling channels that have been dry for years. Somewhere below, something croaks. It sounds like a greeting.", on: "·"}
 
 # What the tiles still draw badly that the generator cannot count (copied into the gap report), for the next art pass.
 gaps:
   - "Sea: drawn with the lake water, the same as lakes; the deep-navy sea set (assets/wip/w1/sheets/sea.png) is fetched but not wired (its hue wants shifting first, assets/wip/w1/README.md)."
   - "Rivers: the lake water with reedy banks; roads cross on fords (_), lakes on rope bridges (=); no current."
-  - "Mountains: open ranges rise on a tall cliff (gcliff in the grassland, jcliff in the jungle; 2x2-squared rock), then boulder ledges and snowy summits. Ranges a canyon is cut into (the high pass, the labyrinth) are the canyon's rock throughout, on 2x2 blocks: three tall granite cliffs stacked by depth (no snow on them)."
+  - "Mountains: open ranges rise on a tall cliff (gcliff in the grassland, jcliff in the jungle; 2x2-squared rock), then boulder ledges and snowy summits. A range the High Road's pass is cut into is the canyon's rock throughout, on 2x2 blocks: three tall granite cliffs stacked by depth (no snow on them)."
   - "Edges seen and not found: a band repeated across a coast at a place's edge (a screenshot of the user's); not reproduced on bz_1_6's south edge."
   - "Desert: two places of sand and red rock; one sand texture, no dunes."
-  - "Towns: Shiwgoiwo is village props on the green; each city outside its gate is a placeholder: a walled block of generic buildings (the orc castle's wall, front.png's houses) round a gatehouse; the walked city is inside."
-  - "The temple's pyramids are props, not walkable terrain; the sarnak blocks use the orc castle's fort wall, with door props in front."
-  - "Generated places carry no encounters or wandering monsters of their own yet: only the sites' (Shiwgoiwo's wolves, the temple, the sarnaks, the orcs, the labyrinth, the spectres)."
+  - "Towns: kit props and front.png's generic houses on a grid of streets (tools/worldgen.js makeTown); cities walled in Barjiy granite (fort) whatever their state; lizard, froglok and sarnak towns have no buildings of their own yet (PLAN 3.4). Five towns keep a door (C) into their old walked or menu map."
+  - "The temple's pyramids are props, not walkable terrain; Chejeumu's blocks use the city wall, with door props in front. Doors marked phase 5 are props that lead nowhere."
+  - "Generated places carry no encounters or wandering monsters of their own yet: only the sites' (the wolves by Isdi, Chejeumu's sarnaks, the orcs)."
