@@ -1066,6 +1066,30 @@ for (const s of sites) for (const t of s.road || []) {
   layPath(p, 'road'); roadsLaid++;
 }
 
+// ---- Ferries: a landing at each end (a `stairs` to the other's place, arriving on its landing); OVERWORLD.md §4 -------
+const WATER = new Set(['river', 'lake', 'ocean']);
+for (const f of L.ferries || []) {
+  const ends = f.ends.map((id, k) => {
+    const s = siteById[id]; if (!s) throw new Error(`ferry: unknown site ${id}`);
+    // The walkable square nearest the site, outside every stamp, with water beside it.
+    const seen = new Set(), q = siteAnchor[id].map(([x, y]) => I(x, y));
+    for (const i of q) seen.add(i);
+    for (let h = 0; h < q.length; h++) {
+      const i = q[h], x = i % GW, y = Math.floor(i / GW);
+      if (!FIX[i] && walk(x, y) && !isLegend(x, y) && CLS[i] !== 'road' && NEAR4.some(([dx, dy]) => WATER.has(CLS[I(x + dx, y + dy)]))) return { s, i, x, y, z: zoneAt(x, y), ch: f.letters[k] };
+      for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy, j = I(nx, ny); if (!seen.has(j) && zoneAt(nx, ny) && (walk(nx, ny) || FIX[j])) { seen.add(j); q.push(j); } }
+    }
+    throw new Error(`ferry: no landing by water near ${id}`);
+  });
+  ends.forEach((e, k) => {
+    const o = ends[1 - k], lg = (legendOf[e.z.key] = legendOf[e.z.key] || {});
+    if (lg[e.ch]) throw new Error(`ferry: the letter ${e.ch} is taken in ${e.z.id}`);
+    lg[e.ch] = { kind: 'stairs', to: o.z.id, at: o.ch, sprite: f.sprite, label: f.label, on: CH[e.i] };
+    CH[e.i] = e.ch; FIX[e.i] = 1;
+    console.log(`ferry: ${e.s.id} landing ${e.z.id} [${e.x % N},${e.y % N}]`);
+  });
+}
+
 // ---- One world: each place one piece of walkable ground, and every place reached from home's --------------------------
 const wet = (i) => wetCh(CH[i]);
 const sameZone = (x0, y0, x1, y1) => Math.floor(x0 / N) === Math.floor(x1 / N) && Math.floor(y0 / N) === Math.floor(y1 / N);

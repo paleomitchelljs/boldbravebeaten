@@ -16,6 +16,8 @@ homes: [isdi, zhomelonga, iitanii]   # the starts: levels rise with the places t
 level: {base: 1, per: 0.6, max: 10, pocket: {r: 12, fade: 24}}   # a site's `level:` holds within r squares, blends to open land by fade
 keep: []                    # places copied unchanged from data/outdoors.yaml (neighbours' edges meet them), e.g. [bz_8_8]
 overlays: []                # hand edits laid over a place after generation: [{place: bz_8_8, at: [x, y], rows: [...], legend: {...}}]
+ferries:                    # a landing at each end by the nearest water: walk on, come off at the other (ruled 2026-11-30)
+  - {ends: [zhomelonga, numbagagu], letters: ["ⓑ", "Ⓑ"], sprite: fr_jetty, label: "A barge landing: passage by river to the other town"}
 
 tileset: w1                 # every place draws from it, so land runs on across a place's edge as it lies
 
