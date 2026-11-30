@@ -42,7 +42,7 @@ Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track
 - AI sees only what its character sees. Weapons via `Items.weaponStats`. Tune fundamentals, not single monsters.
 - PixelLab: never `create_character`; animate only per `docs/guide/ANIMATION-LEDGER.md`; spend only in a set budget.
 - Settlements are open-world clusters of buildings (kits, streets, walls), walked on the overworld itself: no separate
-  town maps, no picture or decor item standing for a city, town, village, ruin or dungeon site (the user, 2026-11-29).
+  town maps, no picture or decor item standing for a city, town, village, ruin or dungeon site; a dungeon may instead lie underground behind a surface entrance (the user, 2026-11-29).
 - New sprite for a placeholder enemy: change the enemy to fit the sprite, wire it, check its tier.
 
 ## Terms

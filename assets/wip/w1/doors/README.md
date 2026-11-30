@@ -6,7 +6,7 @@ other candidates stay in review on PixelLab. Strip: `art/worldtiles/w1/doors.png
 Not laid: 3.1 places sites.
 
 **Ruled 2026-11-29 (the user):** no picture stands for a place. Removed from `w1`: ingouma, ihizingo, shegambea,
-omomi, inggomi (files kept for the record). The rest are a mouth or one building inside a site built as terrain.
+omomi, inggomi (files kept for the record). The rest are a mouth or one building inside a site built as terrain, or the entrance to one underground.
 
 | Door | Look |
 |---|---|
