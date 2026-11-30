@@ -29,9 +29,14 @@ placement rules) are in tools/buildings.py. Every kit unpacks as `p<index>.png` 
 | Froglok reed halls | froglok/reed | a539a8e1-6e23-4639-b27f-f243d0e85406 | bundled golden reed ribs on dark stilts / plank decking / reed thatch | round |
 | Froglok basalt (Ixiumu) | froglok/basalt | d6b09ea8-7403-43a9-95dd-f233e23c3ccf | black basalt, carved signs, copper trim / basalt flagstones / verdigris copper | round |
 | Sarnak (Muulautlu) | sarnak/house | 1c61d1a8-a858-4bd4-89c5-265445d3a18e | ochre sandstone and white lime plaster, glyph inscriptions / ochre sandstone paving / white lime plaster | round |
+| Iitanii houses | iitanii/house | 76254489-03cc-485c-9dd9-291f63b227e0 | dark red brick below, pale limestone above, parapet trim, dark shutters / worn dark red brick paving / pale limestone slab terrace | gable |
+| Iitanii civic | iitanii/civic | 196b7ce6-6be7-41bb-b4a5-30b8f925cda9 | massive pale limestone over a dark red brick footing, carved cornice / polished limestone, red brick borders / dark red clay tiles | gable |
+| Emagrip houses (Moelra) | emagrip/house | 3ffc5bc0-3932-41a4-b4a6-6583cb037a4a | whitewashed plaster over stone, narrow colonnade arches / swept pale dust-coloured paving / white plaster terrace | gable |
+| Emagrip civic (Moelra) | emagrip/civic | 1732d6bd-80b3-4524-8334-3589951c7cee | massive white dressed stone, colonnade piers, bronze-green trim / polished white marble / pale grey slate | gable |
+| Free Cities basalt (Edhavab) | freecities/basalt | 9737d785-f61b-4584-9af5-f01071fc09f8 | sloped black basalt carved with crested lizard faces, flaking pale plaster / dark basalt flagstones / grey felt and turf | round |
 
 All `seed: 7`. Barjiy, froglok, sarnak kits: 2026-11-29 (world 2.4; bible `cities_southeast.md`, `cities_west.md` looks).
-Not drawn into any town yet (3.4). Wall descriptions end "16-bit RPG pixel art". Download again:
+Iitanii, Emagrip, Free Cities kits: 2026-11-30 (bible `cities_west.md`, `cities_southeast.md` looks); seen as p20 only (Iitanii house reads all red; Emagrip house reads grey arches, not white). In `assets/world/cities.yaml` kits. Not drawn into any town yet (3.4). Wall descriptions end "16-bit RPG pixel art". Download again:
 `https://api.pixellab.ai/mcp/tiles-pro/<id>/download`.
 
 Trials, kept for reference: `saurian/kit` (f7db9f7c-…, default view: the squashed floor) and `saurian/kit90`
@@ -47,3 +52,4 @@ City art budget (the user, 2026-11-24): about 700 generations. Balance before: 7
 | Zhomelonga's three kits | 30 | 7905 |
 | World 2.4: Barjiy three, froglok two | 50 | (in the w1 log, 7217) |
 | World 2.4: sarnak | 10 | (w1 log, 6952) |
+| World art step 1: Iitanii, Emagrip, Free Cities (5 kits) | 50 | 6892 (with the jetty, below) |

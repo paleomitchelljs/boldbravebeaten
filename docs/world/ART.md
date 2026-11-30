@@ -80,4 +80,5 @@ Budget: all, ≤ 745 (the user, 2026-11-29). Spend A, then B, then C. Balance 72
 
 Done 2026-11-29: 2, 3, 4, 5 (A, B ground); 12 (wall); 13 human (3 kits), froglok (2); 14 human, lizard, froglok;
 15 human, lizard, froglok. Then: 6 (cenote retry, good), 13-15 sarnak, 16 (nine cities: wasted, dropped), every door (+ Namba).
-Log: `assets/wip/w1/README.md`. Balance 6952 (stop 6918). Not bought: 11 joins (175; recheck after 3.1).
+Done 2026-11-30: jetty (`fr_barge`); kits for Iitanii, Moelra, Edhavab (`cities/README.md`). 17 (walls) not bought: see `assets/wip/w1/README.md`.
+Log: `assets/wip/w1/README.md`. Balance 6892. Not bought: 11 joins (175; recheck after 3.1).
