@@ -522,16 +522,16 @@ sites:
     town: {plan: iitanii}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [insoma, chirtavi, kherba, biyiniy]
   - id: sozhozengo
-    at: [-84.75, 14.75]
-    town: {kit: lizard, side: 22, wall: wall_zhomelonga, record: sozhozengo}
+    at: [-85.25, 14.75]       # moved 0.5 deg west of the bible's point: the 50x44 plan would touch Zhomelonga's
+    town: {plan: sozhozengo}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [mozhimonyo, nambawia]
   - id: numbagagu
     at: [-77.75, 10.25]
     town: {kit: lizard, side: 22, record: numbagagu}          # no great wall (bible)
     road: [ighumu, ritromgago]
   - id: edhavab
-    at: [-105.25, -14.25]
-    town: {kit: human, side: 14, wall: wall_edhavab, record: edhavab}
+    at: [-103.75, -14.25]     # moved 1.5 deg east of the bible's point: the 46x42 plan would lie over Muulautlu's
+    town: {plan: edhavab}     # the street plan of assets/world/towns/ (tools/citygen.js); no town wall (bible), the fortress walled
     road: [muulautlu]
   - id: insoma
     at: [-105.25, -4.75]

@@ -36,14 +36,14 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   held (the user, 2026-11-30: balance broad strokes only). Cyan fringe on the road/grass edge in bz_2_7.
   Jetty sprite tiny.
 
-- [ ] Calendar (5.0): month names and 12 × 30 are drafts (bible has none); festivals (Night of Masks, Night of Ebb)
+- [x] Calendar (5.0): ruled fine (the user, 2026-11-30): month names, 12 × 30 kept. Open: festivals (Night of Masks, Night of Ebb)
   not events; `assay_sale` weekly placeholder (Ingouma plan: purchases set it); stormy nights need weather or a flag.
 - [ ] Art (PixelLab step 1, done 2026-11-30, 235, balance 6717): kits Iitanii, Emagrip, Free Cities; jetty `fr_barge`;
   7 city walls (`wall_<city>`). Iitanii house kit all red (no limestone above); Emagrip house grey, not white; Iitanii
   wall face all brick. Sharjavar stockade (C) not bought. Jetty, Muulautlu wall not seen in game.
 
 - [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
-  Insoma, Chirtavi). Ruling wanted: keep the moves, or shrink the cities to ≈25-30 squares. Kit wall faces show a
+  Insoma, Chirtavi). Ruled (the user, 2026-11-30): site moves fine to prevent overlap. Kit wall faces show a
   regular window-slit grid; cyan fringe on paving edges; door-sign sprites in doorways.
 
 ## Play notes (2026-11-11)

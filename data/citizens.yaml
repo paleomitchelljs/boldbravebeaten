@@ -1165,3 +1165,561 @@ iitanii_22_eskha:
   greeting: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+
+sozhozengo_01_sozhoze:
+  name: "Sozhoze"
+  title: "Innkeeper"
+  faction: "sozhozengo_crown"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "A mat, a meal from the barge, and the night bell's hour. Humans out before it rings."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+  home: {place: "sozhozengo", location: "sozhozengo_inn"}
+sozhozengo_02_buaweho:
+  name: "Buaweho"
+  title: "Stall-keeper"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "First price is an insult. Make me a second."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+sozhozengo_03_sozhozema:
+  name: "Sozhozema"
+  title: "Stall-keeper"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "First price is an insult. Make me a second."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+sozhozengo_04_munyolo:
+  name: "Munyolo"
+  title: "Stall-keeper"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "First price is an insult. Make me a second."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+sozhozengo_05_zhole:
+  name: "Zhole"
+  title: "Masked Hundred"
+  faction: "sozhozengo_crown"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Masked Hundred of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The palace is the Queen's. Your business is the Crown's stalls."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coil's master never lies. He just never answers the question you asked."}
+sozhozengo_06_thawama:
+  name: "Thawama"
+  title: "Masked Hundred"
+  faction: "sozhozengo_crown"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Masked Hundred of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The palace is the Queen's. Your business is the Crown's stalls."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+sozhozengo_07_lahu:
+  name: "Lahu"
+  title: "Tally soldier"
+  faction: "hegemony_court"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Tally soldier of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Resident keeps order here. Keep yours."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+sozhozengo_08_buhwesa:
+  name: "Buhwesa"
+  title: "Tally soldier"
+  faction: "hegemony_court"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Tally soldier of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The Resident keeps order here. Keep yours."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+sozhozengo_09_bulahaze:
+  name: "Bulahaze"
+  title: "Mask-maker"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Mask-maker of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "A bargaining face, friend? Take it off only when you mean to lose."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+sozhozengo_10_muzheyo:
+  name: "Muzheyo"
+  title: "Mask-maker"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Mask-maker of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "A bargaining face, friend? Take it off only when you mean to lose."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coil's master never lies. He just never answers the question you asked."}
+sozhozengo_11_mulonlo:
+  name: "Mulonlo"
+  title: "Boatman"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Boatman of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Barge south at the Lagoon Gate, ship north from the mole. Both cost."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+sozhozengo_12_mazma:
+  name: "Mazma"
+  title: "Boatman"
+  sprite: {art: "froglok", kind: "knight"}
+  placeholder: true
+  look: "Boatman of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Barge south at the Lagoon Gate, ship north from the mole. Both cost."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+sozhozengo_13_buawewa:
+  name: "Buawewa"
+  title: "Returner"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Returner of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "Every key on the wall is a house in Shegambea. We will open them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+sozhozengo_14_buzhedlo:
+  name: "Buzhedlo"
+  title: "Returner"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Returner of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["fearful"]
+  interests: []
+  greeting: "Every key on the wall is a house in Shegambea. We will open them."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+sozhozengo_15_yumma:
+  name: "Yumma"
+  title: "Townsfolk"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coil's master never lies. He just never answers the question you asked."}
+sozhozengo_16_muuzelu:
+  name: "Muuzelu"
+  title: "Townsfolk"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+sozhozengo_17_nggago:
+  name: "Nggago"
+  title: "Townsfolk"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+sozhozengo_18_erhaze:
+  name: "Erhaze"
+  title: "Townsfolk"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+sozhozengo_19_mujungo:
+  name: "Mujungo"
+  title: "Townsfolk"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+
+edhavab_01_moelorat:
+  name: "Moelorat"
+  title: "Innkeeper"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Innkeeper of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Your name and three ancestors, then the bed. Silence is the only rudeness here."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab has never been sacked. The plain and the riders are the wall."}
+  home: {place: "edhavab", location: "edhavab_inn"}
+edhavab_02_naarlo:
+  name: "Naarlo"
+  title: "Glassblower"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Glassblower of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Glass from the coast's sand: beads, windows, blades. The blades are for skin, not plate."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down the names of the dead. Writing is a crime here; they say the dead don't mind."}
+edhavab_03_enmog:
+  name: "Enmog"
+  title: "Glassblower"
+  sprite: {art: "old-man", kind: "knight"}
+  placeholder: true
+  look: "Glassblower of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["venal"]
+  interests: []
+  greeting: "Glass from the coast's sand: beads, windows, blades. The blades are for skin, not plate."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."}
+edhavab_04_shera:
+  name: "Shera"
+  title: "Speaker"
+  faction: "edhavab_council"
+  sprite: {art: "ambassador", kind: "knight"}
+  placeholder: true
+  look: "Speaker of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "Speak it in the Bowl and it is law. Write it and it is a lie."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron pledge-rim hangs over the Speakers' benches. Iron we buy; freedom we keep."}
+edhavab_05_mayrat:
+  name: "Mayrat"
+  title: "Speaker"
+  faction: "edhavab_council"
+  sprite: {art: "ambassador", kind: "knight"}
+  placeholder: true
+  look: "Speaker of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "Speak it in the Bowl and it is law. Write it and it is a lie."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."}
+edhavab_06_ishatsh:
+  name: "Ishatsh"
+  title: "Rider"
+  faction: "edhavab_council"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Rider of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Praise the horse first. Then we'll talk about you."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab has never been sacked. The plain and the riders are the wall."}
+edhavab_07_marri:
+  name: "Marri"
+  title: "Rider"
+  faction: "edhavab_council"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Rider of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Praise the horse first. Then we'll talk about you."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down the names of the dead. Writing is a crime here; they say the dead don't mind."}
+edhavab_08_betirm:
+  name: "Betirm"
+  title: "Rider"
+  faction: "edhavab_council"
+  sprite: {art: "warrior-woman", kind: "knight"}
+  placeholder: true
+  look: "Rider of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Praise the horse first. Then we'll talk about you."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."}
+edhavab_09_markra:
+  name: "Markra"
+  title: "Voice"
+  sprite: {art: "ambassador", kind: "knight"}
+  placeholder: true
+  look: "Voice of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["moral"]
+  interests: []
+  greeting: "Every tongue the Rite silenced can learn to speak again. Walk with us."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron pledge-rim hangs over the Speakers' benches. Iron we buy; freedom we keep."}
+edhavab_10_buawa:
+  name: "Buawa"
+  title: "Foundation elder"
+  sprite: {art: "lizardfolk", kind: "knight"}
+  placeholder: true
+  look: "Foundation elder of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["loyal"]
+  interests: []
+  greeting: "The chambers are ours by the oldest telling there is. The doors below stay shut."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."}
+edhavab_11_naark:
+  name: "Naark"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Answer when you're asked. Silence insults."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab has never been sacked. The plain and the riders are the wall."}
+edhavab_12_naashra:
+  name: "Naashra"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Answer when you're asked. Silence insults."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down the names of the dead. Writing is a crime here; they say the dead don't mind."}
+edhavab_13_moemoglo:
+  name: "Moemoglo"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Answer when you're asked. Silence insults."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."}
+edhavab_14_betir:
+  name: "Betir"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Answer when you're asked. Silence insults."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron pledge-rim hangs over the Speakers' benches. Iron we buy; freedom we keep."}
+edhavab_15_iriv:
+  name: "Iriv"
+  title: "Townsfolk"
+  sprite: {art: "farmer", kind: "knight"}
+  placeholder: true
+  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: ["provincial"]
+  interests: []
+  greeting: "Answer when you're asked. Silence insults."
+  topics:
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."}

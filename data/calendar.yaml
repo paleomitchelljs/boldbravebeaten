@@ -1,5 +1,5 @@
 # The calendar. PROVISIONAL: the bible fixes the year (10000 of the reckoning), "each new moon", "Moon Night at each full
-# moon", "the Night of ..." festivals, and no months or month names. Names, month lengths and the start date are drafts.
+# moon", "the Night of ..." festivals, and no months or month names. Names, month lengths ruled fine (2026-11-30); start date a draft.
 # Schema: docs/guide/DATA.md. Model: docs/world/CALENDAR.md.
 era: the reckoning
 # world.day 1 is this date.

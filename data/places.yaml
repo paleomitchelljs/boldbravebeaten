@@ -2313,20 +2313,20 @@ migbo:
 sozhozengo:
   name: Sozhozengo
   kind: town
-  blurb: "Crown-Market of the Hegemony, where every tribute road ends in a stall. Reed awnings, copper scales, and a clerk at every corner."
+  blurb: "Crown-Market of the Hegemony: islands round a lagoon, stucco arcades over canals, and every bargain sworn before the Crown."
   look: {sky: "#5a7a6a", ground: "#6a6a4a", accent: "#b8905a"}
   start: sozhozengo_inn
   locations:
     - id: sozhozengo_inn
       name: "The Tally Mat"
       glyph: "🍺"
-      blurb: "A plain inn. Travellers swap news over the fire."
+      blurb: "An arcade inn over a canal; its kitchen is a barge. Humans leave at the night bell."
       npcs: []
       services: [{kind: inn, name: "A mat and a receipt"}]
     - id: sozhozengo_market
-      name: "The Crown Market"
+      name: "The Crown"
       glyph: "⚖"
-      blurb: "Stalls under striped awnings. Everything is weighed twice and taxed once."
+      blurb: "A thousand stalls in a ring of arcades round the Old Palace. The Bell of Oaths hangs at the south arch."
       npcs: []
       services: 
         - kind: shop
@@ -2341,21 +2341,21 @@ sozhozengo:
             - {good: herbs}
             - {good: antidote}
     - id: sozhozengo_temple
-      name: "Lesser Temple of the Fire-Tongue"
+      name: "The Shrine Arcades"
       glyph: "🏮"
-      blurb: "A small temple where a priest tends the sick."
+      blurb: "Masked busts of the kings of Mujumbua, a Dragon-Temple chapel, river-spirits and merchants' saints. Someone always tends the sick."
       npcs: []
       services: [{kind: healer, name: "The fire's cleansing"}]
     - id: sozhozengo_yard
-      name: "The Tariff Yard"
+      name: "The Lagoon Pits"
       glyph: "🎯"
-      blurb: "A tributary garrison drills here against the day a stall-holder complains."
+      blurb: "A moored fighting barge. Licensed bouts every evening, heavy betting, gear tested against gear."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: tribute_hall
-      name: "The Tribute Hall"
+      name: "The Weighing House"
       glyph: "⚖"
-      blurb: "The counting-house where the provinces' copper is tallied. Bounties are posted for tax-dodgers."
+      blurb: "The Assay's counting-house, a brass balance taller than its mistress. Debts to collect, contracts to witness."
       npcs: []
       services: [{kind: bounty, name: "Tribute bounties"}]
   secrets: []
@@ -2413,20 +2413,20 @@ numbagagu:
 edhavab:
   name: Edhavab
   kind: town
-  blurb: "A Free City ruled by a council of guilds. Tall houses, a bell tower, and a vote on everything."
+  blurb: "Lizard-Fortress, seat of the Free Cities: round houses under felt and turf round a sloped basalt fortress. Law is spoken, never written."
   look: {sky: "#7a8a96", ground: "#6a6050", accent: "#a0784a"}
   start: edhavab_inn
   locations:
     - id: edhavab_inn
       name: "The Quorum"
       glyph: "🍺"
-      blurb: "A plain inn. Travellers swap news over the fire."
+      blurb: "A round house of rammed earth, bottle-glass windows, sour mare's milk by the fire. Give your name and three ancestors."
       npcs: []
       services: [{kind: inn, name: "A bed on the council's account"}]
     - id: edhavab_market
-      name: "The Guild Row"
+      name: "The Glass Kilns"
       glyph: "⚖"
-      blurb: "Guild halls side by side, each with its own stall and its own prices."
+      blurb: "Kilns smoking beside the corrals: beads, windows, wind-harps, and war-blades of wood edged with glass."
       npcs: []
       services: 
         - kind: shop
@@ -2441,21 +2441,21 @@ edhavab:
             - {good: herbs}
             - {good: antidote}
     - id: edhavab_temple
-      name: "The Star House"
+      name: "The Voices' Chapel"
       glyph: "🏮"
-      blurb: "A small temple where a priest tends the sick."
+      blurb: "The missionaries' chapel. They teach the silenced to speak, and tend whoever comes in."
       npcs: []
       services: [{kind: healer, name: "The star's healing"}]
     - id: edhavab_yard
-      name: "The Muster Ground"
+      name: "The Horse Fair"
       glyph: "🎯"
-      blurb: "The city levy drills here, loudly, on the council's coin."
+      blurb: "Corrals, races and mounts. The Riders recruit here; praise the horse before the rider."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: council_hall
-      name: "The Council Hall"
+      name: "The Writing House"
       glyph: "🛡"
-      blurb: "Where the guilds sit. The clerk posts what the council will pay for."
+      blurb: "The only legal ink in town, at a notary's price. Couriers wanted; no questions about what they carry."
       npcs: []
       services: [{kind: bounty, name: "Council notices"}]
   secrets: []

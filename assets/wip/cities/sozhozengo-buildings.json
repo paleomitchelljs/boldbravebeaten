@@ -1,0 +1,140 @@
+{
+ "town": "sozhozengo",
+ "tileset": "w1",
+ "art": "art/towns/sozhozengo",
+ "propdir": "../../towns/sozhozengo/",
+ "kits": {
+  "saurian_civic": {
+   "dir": "assets/wip/cities/saurian/civic/z",
+   "windows": "slit"
+  },
+  "freecities_basalt": {
+   "dir": "assets/wip/cities/freecities/basalt/z",
+   "windows": "slit"
+  },
+  "sozhozengo_arcade": {
+   "dir": "assets/wip/cities/sozhozengo/arcade/z",
+   "windows": "arch"
+  }
+ },
+ "sprites": {
+  "sz_wall_h_l": {
+   "kit": "saurian_civic",
+   "wall": "wall_h_l"
+  },
+  "sz_wall_h_m": {
+   "kit": "saurian_civic",
+   "wall": "wall_h_m"
+  },
+  "sz_wall_h_r": {
+   "kit": "saurian_civic",
+   "wall": "wall_h_r"
+  },
+  "sz_tower": {
+   "kit": "saurian_civic",
+   "w": 2,
+   "d": 2,
+   "door": "none",
+   "variant": 0
+  },
+  "sz_wall_v_n": {
+   "kit": "saurian_civic",
+   "wall": "wall_v_n"
+  },
+  "sz_wall_v_m": {
+   "kit": "saurian_civic",
+   "wall": "wall_v_m"
+  },
+  "sz_keep": {
+   "kit": "freecities_basalt",
+   "w": 7,
+   "d": 3,
+   "door": "double",
+   "variant": 0
+  },
+  "sz_hall": {
+   "kit": "saurian_civic",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "sz_arcade_1": {
+   "kit": "sozhozengo_arcade",
+   "w": 4,
+   "d": 1,
+   "door": "none",
+   "variant": 1
+  },
+  "sz_arcade": {
+   "kit": "sozhozengo_arcade",
+   "w": 4,
+   "d": 1,
+   "door": "none",
+   "variant": 0
+  },
+  "sz_office": {
+   "kit": "saurian_civic",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "sz_shrine": {
+   "kit": "saurian_civic",
+   "w": 4,
+   "d": 1,
+   "door": "double",
+   "variant": 0
+  },
+  "sz_inn": {
+   "kit": "sozhozengo_arcade",
+   "w": 6,
+   "d": 2,
+   "door": "double",
+   "variant": 0
+  },
+  "sz_fort": {
+   "kit": "saurian_civic",
+   "w": 6,
+   "d": 3,
+   "door": "double",
+   "variant": 0
+  },
+  "sz_house_s": {
+   "kit": "sozhozengo_arcade",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "sz_house_m_2": {
+   "kit": "sozhozengo_arcade",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
+  "sz_house_m_1": {
+   "kit": "sozhozengo_arcade",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "sz_house_s_1": {
+   "kit": "sozhozengo_arcade",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "sz_house_m": {
+   "kit": "sozhozengo_arcade",
+   "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  }
+ }
+}

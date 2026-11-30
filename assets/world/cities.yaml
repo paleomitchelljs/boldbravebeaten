@@ -16,10 +16,11 @@ kits:
   elven: {dir: assets/wip/cities/saurian/elven/z, windows: arch}            # lime plaster on timber, mossy shingles
   barjiy_house: {dir: assets/wip/cities/barjiy/house/z, windows: slit}      # cold grey granite, black-lacquered beams, blue-grey slate
   barjiy_civic: {dir: assets/wip/cities/barjiy/civic/z, windows: slit}      # pale dressed granite, wave frieze, cobalt porcelain tile
-  iitanii_house: {dir: assets/wip/cities/iitanii/house/z, windows: slit}    # dark red brick, pale limestone, limestone terrace
+  iitanii_house: {dir: assets/wip/cities/iitanii/house2/z, windows: slit}   # red brick below, cream limestone above (2026-11-30 retry; first try `house` read all red)
   iitanii_civic: {dir: assets/wip/cities/iitanii/civic/z, windows: slit}    # pale limestone over red brick, red clay tiles
   emagrip_house: {dir: assets/wip/cities/emagrip/house/z, windows: arch}    # whitewashed plaster, arcades, white terrace
   emagrip_civic: {dir: assets/wip/cities/emagrip/civic/z, windows: slit}    # white dressed stone, colonnade piers, slate
+  sozhozengo_arcade: {dir: assets/wip/cities/sozhozengo/arcade/z, windows: arch}  # cream lime stucco over round arcades, ochre and teal bands, terracotta
   freecities_basalt: {dir: assets/wip/cities/freecities/basalt/z, windows: slit}  # black basalt, lizard faces, flaking plaster, felt and turf
 
 # Name roots for placeholder townsfolk, per people: two are joined, a syllable or two of each (Muzhumewe word list,
@@ -395,3 +396,214 @@ towns:
       - "Everyone wants the bones. Nobody says why out loud."
       - "The wall was never finished on the plain side. Ask the militia why."
       - "A wicker dragon is speared at the river gate every year. This year it was late."
+
+  # Sozhozengo, `Crown-Market', the Hegemony's richest and least loyal city (story bible, cities_north "Sozhozengo";
+  # look: "Architecture and look"; map scaled from 120 x 110). Islands round a lagoon open to the sea: the Crown, a ring
+  # of arcades round the Old Palace on its island; the Coil on the north-west shore; the Weighing House, the Shrine
+  # Arcades, Mask Street and the Fort of the Tally in the east quarter; the Ash Ward and the Lagoon Pits on the south
+  # shore. Stucco arcades in ochre, rose and sea-green; copper domes.
+  sozhozengo:
+    size: [50, 44]
+    seed: 13
+    tileset: w1
+    propdir: ../../towns/sozhozengo/
+    prefix: sz_
+    letters: 33792                 # from U+8400
+    art: art/towns/sozhozengo
+    light: 30
+    people: saurian
+    exit: {at: [24, 43], to: bz_1_6, arrive: C, label: "The road out of the Lagoon Gate"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [0, 41, 49, 43], ground: ","}        # outside the walls
+      - {rect: [3, 3, 30, 31], ground: "~"}         # the lagoon
+      - {rect: [3, 3, 11, 7], ground: "."}          # the Coil's shore
+      - {rect: [19, 3, 30, 7], ground: "."}         # the north-east shore
+      - {rect: [8, 10, 25, 27], ground: "."}        # the Crown's island
+      - {rect: [1, 32, 12, 36], ground: ","}        # the Ash Ward's marsh edge
+    sea: {side: north, depth: 3}
+    streets:
+      - {path: [[24, 43], [24, 37]], width: 4}      # from the Lagoon Gate
+      - {path: [[1, 37], [48, 37]], width: 2}       # the road inside the south wall
+      - {path: [[16, 37], [16, 26]], width: 3}      # the south bridge to the Crown
+      - {path: [[25, 17], [48, 17]], width: 2}      # the east bridge and the street of the Weighing House
+      - {path: [[33, 3], [33, 36]], width: 2}       # the east quarter's spine
+      - {path: [[31, 10], [48, 10]], width: 2}      # Mask Street
+      - {path: [[31, 25], [48, 25]], width: 2}
+      - {path: [[31, 32], [48, 32]], width: 2}
+      - {path: [[9, 25], [24, 25]], width: 2}       # the Crown's arcade walk
+      - {path: [[9, 14], [24, 14]], width: 1}
+    piers:
+      - [20, 0, 3]                                  # the harbour mole
+      - [21, 28, 31]                                # the Lagoon Pits' gangway
+    walls:
+      - {kit: saurian_civic, from: [0, 40], to: [49, 40], gates: [[23, 4]], towers: tower, label: "The land wall"}
+      - {kit: saurian_civic, from: [0, 3], to: [0, 39], label: "The land wall"}
+      - {kit: saurian_civic, from: [49, 3], to: [49, 39], label: "The land wall"}
+    types:
+      house_s: {kit: sozhozengo_arcade, w: 3, d: 2, variants: 3, label: "A stucco house over an arcade"}
+      house_m: {kit: sozhozengo_arcade, w: 4, d: 2, variants: 3, label: "A stucco house over an arcade"}
+      house_l: {kit: sozhozengo_arcade, w: 5, d: 2, variants: 3, label: "A stucco house over an arcade"}
+      shed: {kit: sozhozengo_arcade, w: 4, d: 1, variants: 2, label: "A warehouse on the quay"}
+      arcade: {kit: sozhozengo_arcade, w: 4, d: 1, door: none, variants: 3, label: "The arcades of the Crown"}
+      inn: {kit: sozhozengo_arcade, w: 6, d: 2, door: double}
+      hall: {kit: saurian_civic, w: 6, d: 2, door: double}
+      office: {kit: saurian_civic, w: 4, d: 2}
+      shrine: {kit: saurian_civic, w: 4, d: 1, door: double}
+      keep: {kit: freecities_basalt, w: 7, d: 3, door: double, label: "The Old Palace"}
+      fort: {kit: saurian_civic, w: 6, d: 3, door: double, label: "The Fort of the Tally"}
+      tower: {kit: saurian_civic, w: 2, d: 2, door: none, label: "A gate tower"}
+    buildings:
+      - {type: keep, at: [13, 19], label: "The Old Palace"}
+      - {type: hall, at: [9, 24], location: sozhozengo_market, label: "The Crown"}
+      - {type: arcade, at: [9, 13]}
+      - {type: arcade, at: [14, 13]}
+      - {type: arcade, at: [20, 13]}
+      - {type: arcade, at: [19, 24]}
+      - {type: hall, at: [4, 6], label: "The Coil"}
+      - {type: office, at: [36, 16], location: tribute_hall, label: "The Weighing House"}
+      - {type: shrine, at: [42, 16], location: sozhozengo_temple, label: "The Shrine Arcades"}
+      - {type: inn, at: [36, 24], location: sozhozengo_inn}
+      - {type: fort, at: [38, 36], label: "The Fort of the Tally"}
+      - {type: hall, at: [3, 36], label: "The Returners' Hall"}
+      - {type: hall, at: [19, 36], location: sozhozengo_yard, label: "The Lagoon Pits"}
+    districts:
+      - {rect: [19, 3, 30, 6], rows: [6], types: {house_s: 2, house_m: 1, shed: 1}, gaps: [lz_jars, null], label: "the north quay"}
+      - {rect: [35, 3, 48, 9], rows: [9], types: {house_s: 2, house_m: 2, house_l: 1}, gaps: [lz_stall_cloth, null], label: "Mask Street"}
+      - {rect: [35, 11, 48, 16], rows: [16], types: {house_s: 1}, gaps: [lz_potted_palm, null], label: houses}
+      - {rect: [43, 18, 48, 24], rows: [24], types: {house_s: 2}, gaps: [lz_potted_palm, null], label: houses}
+      - {rect: [35, 26, 48, 31], rows: [31], types: {house_s: 3, house_m: 2, house_l: 1}, gaps: [lz_jars, lz_bench, null], label: houses}
+      - {rect: [31, 33, 37, 36], rows: [36], types: {house_s: 2}, gaps: [null], label: houses}
+      - {rect: [10, 32, 15, 36], rows: [36], types: {house_s: 2}, gaps: [null], label: "the Ash Ward"}
+      - {rect: [28, 33, 31, 36], rows: [36], types: {house_s: 1}, gaps: [null], label: houses}
+    props:
+      - {sprite: lz_stall_cloth, at: [[10, 26], [13, 26], [19, 26], [22, 26]], label: "A silk stall of the Crown"}
+      - {sprite: lz_stall_fruit, at: [[11, 20], [22, 20]], label: "A stall of the Crown"}
+      - {sprite: lz_basin, at: [[15, 26]], label: "The Bell of Oaths, under the south arch"}
+      - {sprite: lz_brazier, at: [[12, 15], [21, 15]], label: "A lantern of the Crown"}
+      - {sprite: lz_stall_cloth, at: [[37, 11], [41, 11], [45, 11]], label: "A mask stall: half-masks at every price"}
+      - {sprite: lz_serpent_statue, at: [[34, 4], [34, 31]], label: "A masked king of Mujumbua"}
+      - {sprite: fr_nets, at: [[22, 7], [26, 7]], label: "Nets drying on the quay"}
+      - {sprite: fr_lantern_post, at: [[25, 16], [32, 16], [25, 26]], label: "A lantern over the water"}
+      - {sprite: lz_potted_palm, at: [[2, 33], [9, 33], [44, 26]]}
+      - {sprite: lz_crates, at: [[29, 7]], label: "Cargo on the quay"}
+    roles:
+      - {title: Innkeeper, home: sozhozengo_inn, sprite: lizardfolk, faction: sozhozengo_crown, temper: venal}
+      - {title: Stall-keeper, n: 3, rect: [9, 26, 24, 26], sprite: lizardfolk, temper: venal, serves: sozhozengo_market}
+      - {title: Masked Hundred, n: 2, rect: [12, 20, 20, 21], sprite: lizardfolk, faction: sozhozengo_crown, temper: loyal}
+      - {title: Tally soldier, n: 2, rect: [36, 37, 44, 38], sprite: lizardfolk, faction: hegemony_court, temper: loyal}
+      - {title: Mask-maker, n: 2, rect: [35, 11, 48, 11], sprite: lizardfolk, temper: venal}
+      - {title: Boatman, n: 2, rect: [19, 7, 30, 7], sprite: froglok, people: saurian, temper: provincial}
+      - {title: Returner, n: 2, rect: [2, 37, 12, 38], sprite: lizardfolk, temper: fearful}
+      - {title: Townsfolk, n: 5, rect: [31, 17, 48, 33], sprite: lizardfolk, temper: provincial}
+    greetings:
+      Innkeeper: "A mat, a meal from the barge, and the night bell's hour. Humans out before it rings."
+      Stall-keeper: "First price is an insult. Make me a second."
+      Masked Hundred: "The palace is the Queen's. Your business is the Crown's stalls."
+      Tally soldier: "The Resident keeps order here. Keep yours."
+      Mask-maker: "A bargaining face, friend? Take it off only when you mean to lose."
+      Boatman: "Barge south at the Lagoon Gate, ship north from the mole. Both cost."
+      Returner: "Every key on the wall is a house in Shegambea. We will open them."
+      Townsfolk: "Bring news or don't bother coming in. Gossip is the second coin."
+    rumors:
+      - "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."
+      - "The Resident under-reports the tribute. Ask why the Assay pays him."
+      - "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."
+      - "On the Night of Masks no oath binds. Lend nothing that night."
+      - "The Coil's master never lies. He just never answers the question you asked."
+
+  # Edhavab, `Lizard-Fortress', the Free Cities' seat (story bible, cities_west "Edhavab"; map scaled from 100 x 90).
+  # Flat ground; the lizards' sloped basalt fortress, its plaster flaking off carved faces, is the only height, the
+  # Bowl of the Assembly inside it. The town round it has no wall: round houses of rammed earth under felt and turf,
+  # wide unpaved streets, corrals and glass kilns; the Naarar along the south.
+  edhavab:
+    size: [46, 42]
+    seed: 17
+    tileset: w1
+    propdir: ../../towns/edhavab/
+    prefix: ed_
+    letters: 34304                 # from U+8600
+    art: art/towns/edhavab
+    light: 30
+    people: western
+    exit: {at: [22, 41], to: bz_7_2, arrive: C, label: "The road south over the Naarar"}
+    stamp:
+      map: {}
+    paint:
+      - {rect: [1, 0, 10, 3], ground: ","}          # the Horse Fair's paddocks
+      - {rect: [17, 19, 28, 23], ground: ","}       # the Bowl
+      - {rect: [0, 41, 45, 41], ground: ","}
+    rivers:
+      - {path: [[0, 39], [45, 39]], width: 2}       # the Naarar, Sword-River
+    streets:
+      - {path: [[22, 41], [22, 18]], width: 3}      # from the river to the fortress gate and the Bowl
+      - {path: [[12, 0], [12, 18]], width: 3}       # the north road
+      - {path: [[0, 18], [14, 18]], width: 2}       # the west road, to Muulautlu
+      - {path: [[31, 18], [45, 18]], width: 2}      # the east road, to Udhavab
+      - {path: [[8, 8], [38, 8]], width: 2}
+      - {path: [[8, 28], [38, 28]], width: 2}
+      - {path: [[8, 8], [8, 34]], width: 2}
+      - {path: [[36, 8], [36, 28]], width: 2}
+      - {path: [[0, 35], [45, 35]], width: 2}
+    walls:
+      - {kit: freecities_basalt, from: [15, 26], to: [30, 26], gates: [[21, 4]], towers: tower, label: "The lizard fortress"}
+      - {kit: freecities_basalt, from: [15, 10], to: [30, 10], label: "The lizard fortress"}
+      - {kit: freecities_basalt, from: [15, 11], to: [15, 25], label: "The lizard fortress"}
+      - {kit: freecities_basalt, from: [30, 11], to: [30, 25], label: "The lizard fortress"}
+    types:
+      house_s: {kit: freecities_basalt, w: 3, d: 2, variants: 3, label: "A round house under felt and turf"}
+      house_m: {kit: freecities_basalt, w: 4, d: 2, variants: 3, label: "A round house under felt and turf"}
+      shed: {kit: freecities_basalt, w: 4, d: 1, variants: 2, label: "A kiln shed"}
+      inn: {kit: freecities_basalt, w: 6, d: 2, door: double}
+      hall: {kit: freecities_basalt, w: 6, d: 2, door: double}
+      office: {kit: freecities_basalt, w: 4, d: 2}
+      shrine: {kit: freecities_basalt, w: 4, d: 1, door: double}
+      tower: {kit: freecities_basalt, w: 2, d: 2, door: none, label: "A fortress tower"}
+    buildings:
+      - {type: office, at: [17, 17], label: "The chambers of the Foundation Folk"}
+      - {type: house_m, at: [25, 17], label: "The First Speaker's house, cut into the wall"}
+      - {type: hall, at: [2, 7], location: edhavab_yard, label: "The Horse Fair"}
+      - {type: hall, at: [38, 17], location: edhavab_market, label: "The Glass Kilns"}
+      - {type: shrine, at: [30, 7], location: edhavab_temple, label: "The Voices' chapel"}
+      - {type: office, at: [9, 34], location: council_hall, label: "The Writing House"}
+      - {type: hall, at: [26, 34], label: "The House of Rememberers"}
+      - {type: inn, at: [33, 34]}
+    districts:
+      - {rect: [15, 4, 29, 7], rows: [7], types: {house_s: 3, house_m: 2}, gaps: [hu_firewood, null], label: houses}
+      - {rect: [34, 3, 44, 7], rows: [7], types: {house_s: 2, house_m: 1}, gaps: [null], label: houses}
+      - {rect: [1, 12, 7, 17], rows: [17], types: {house_s: 2}, gaps: [hu_hay_bale, null], label: houses}
+      - {rect: [1, 21, 7, 27], rows: [27], types: {house_s: 2}, gaps: [null], label: houses}
+      - {rect: [38, 21, 44, 27], rows: [27], types: {shed: 1, house_s: 1}, gaps: [lz_brazier, null], label: "the kilns"}
+      - {rect: [14, 30, 20, 34], rows: [34], types: {house_s: 2}, gaps: [null], label: houses}
+      - {rect: [40, 30, 44, 34], rows: [34], types: {house_s: 1}, gaps: [null], label: houses}
+      - {rect: [1, 30, 7, 34], rows: [34], types: {house_s: 2}, gaps: [null], label: houses}
+    props:
+      - {sprite: hu_trough, at: [[3, 1], [7, 1]], label: "A trough at the Horse Fair"}
+      - {sprite: hu_hay_bale, at: [[5, 2], [9, 2]], label: "Fodder for the corrals"}
+      - {sprite: lz_stele, at: [[18, 21], [20, 22], [25, 22], [27, 21]], label: "One of the Stones, the Speakers' seats"}
+      - {sprite: lz_brazier, at: [[40, 19], [42, 23]], label: "A glass kiln, smoking"}
+      - {sprite: lz_serpent_statue, at: [[20, 30], [26, 30]], label: "A plastered lizard face, fallen from the fortress gate"}
+      - {sprite: hu_lantern_post, at: [[11, 27], [34, 27], [25, 36], [11, 36]], label: "A bottle-glass lantern"}
+    roles:
+      - {title: Innkeeper, home: edhavab_inn, sprite: farmer, temper: venal}
+      - {title: Glassblower, n: 2, rect: [37, 19, 44, 20], sprite: old-man, temper: venal, serves: edhavab_market}
+      - {title: Speaker, n: 2, rect: [17, 20, 28, 23], sprite: ambassador, faction: edhavab_council, temper: moral}
+      - {title: Rider, n: 3, rect: [1, 4, 11, 9], sprite: warrior-woman, faction: edhavab_council, temper: provincial}
+      - {title: Voice, n: 1, rect: [29, 8, 35, 9], sprite: ambassador, temper: moral}
+      - {title: Foundation elder, n: 1, rect: [17, 18, 21, 19], sprite: lizardfolk, people: saurian, temper: loyal}
+      - {title: Townsfolk, n: 5, rect: [1, 28, 44, 36], sprite: farmer, temper: provincial}
+    greetings:
+      Innkeeper: "Your name and three ancestors, then the bed. Silence is the only rudeness here."
+      Glassblower: "Glass from the coast's sand: beads, windows, blades. The blades are for skin, not plate."
+      Speaker: "Speak it in the Bowl and it is law. Write it and it is a lie."
+      Rider: "Praise the horse first. Then we'll talk about you."
+      Voice: "Every tongue the Rite silenced can learn to speak again. Walk with us."
+      Foundation elder: "The chambers are ours by the oldest telling there is. The doors below stay shut."
+      Townsfolk: "Answer when you're asked. Silence insults."
+    rumors:
+      - "Edhavab has never been sacked. The plain and the riders are the wall."
+      - "The Rememberers are writing down the names of the dead. Writing is a crime here; they say the dead don't mind."
+      - "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."
+      - "Muulau's iron pledge-rim hangs over the Speakers' benches. Iron we buy; freedom we keep."
+      - "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."

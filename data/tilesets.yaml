@@ -2830,6 +2830,44 @@ w1:
     ii_wall_v_m: [../../towns/iitanii/ii_wall_v_m.png, 0, 0, 64, 64, 0, 4]
     ii_wall_v_n: [../../towns/iitanii/ii_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
+    # >>> tools/buildings.py sozhozengo
+    sz_arcade: [../../towns/sozhozengo/sz_arcade.png, 0, 0, 294, 226, -19, -151]
+    sz_arcade_1: [../../towns/sozhozengo/sz_arcade_1.png, 0, 0, 294, 226, -19, -151]
+    sz_fort: [../../towns/sozhozengo/sz_fort.png, 0, 0, 384, 344, 0, -269]
+    sz_hall: [../../towns/sozhozengo/sz_hall.png, 0, 0, 384, 280, 0, -205]
+    sz_house_m: [../../towns/sozhozengo/sz_house_m.png, 0, 0, 256, 290, 0, -215]
+    sz_house_m_1: [../../towns/sozhozengo/sz_house_m_1.png, 0, 0, 256, 290, 0, -215]
+    sz_house_m_2: [../../towns/sozhozengo/sz_house_m_2.png, 0, 0, 256, 290, 0, -215]
+    sz_house_s: [../../towns/sozhozengo/sz_house_s.png, 0, 0, 192, 290, 0, -215]
+    sz_house_s_1: [../../towns/sozhozengo/sz_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    sz_inn: [../../towns/sozhozengo/sz_inn.png, 0, 0, 384, 290, 0, -215]
+    sz_keep: [../../towns/sozhozengo/sz_keep.png, 0, 0, 448, 354, 0, -279]
+    sz_office: [../../towns/sozhozengo/sz_office.png, 0, 0, 256, 280, 0, -205]
+    sz_shrine: [../../towns/sozhozengo/sz_shrine.png, 0, 0, 294, 216, -19, -141]
+    sz_tower: [../../towns/sozhozengo/sz_tower.png, 0, 0, 128, 280, 0, -205]
+    sz_wall_h_l: [../../towns/sozhozengo/sz_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_h_m: [../../towns/sozhozengo/sz_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_h_r: [../../towns/sozhozengo/sz_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_v_m: [../../towns/sozhozengo/sz_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    sz_wall_v_n: [../../towns/sozhozengo/sz_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py edhavab
+    ed_hall: [../../towns/edhavab/ed_hall.png, 0, 0, 384, 290, 0, -215]
+    ed_house_m: [../../towns/edhavab/ed_house_m.png, 0, 0, 256, 290, 0, -215]
+    ed_house_m_2: [../../towns/edhavab/ed_house_m_2.png, 0, 0, 256, 290, 0, -215]
+    ed_house_s: [../../towns/edhavab/ed_house_s.png, 0, 0, 192, 290, 0, -215]
+    ed_house_s_1: [../../towns/edhavab/ed_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    ed_house_s_2: [../../towns/edhavab/ed_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    ed_inn: [../../towns/edhavab/ed_inn.png, 0, 0, 384, 290, 0, -215]
+    ed_office: [../../towns/edhavab/ed_office.png, 0, 0, 256, 290, 0, -215]
+    ed_shrine: [../../towns/edhavab/ed_shrine.png, 0, 0, 294, 226, -19, -151]
+    ed_tower: [../../towns/edhavab/ed_tower.png, 0, 0, 128, 290, 0, -215]
+    ed_wall_h_l: [../../towns/edhavab/ed_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_m: [../../towns/edhavab/ed_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_r: [../../towns/edhavab/ed_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_v_m: [../../towns/edhavab/ed_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    ed_wall_v_n: [../../towns/edhavab/ed_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
 # The towns' streets (tools/citygen.js, assets/world/cities.yaml). Zhomelonga: paving and planks are the building
 # kits' floors; the lawn and the pyramid's tiers are the temple court's; water is the open world's. The buildings are
 # drawn by tools/buildings.py, which rewrites the props between its marks.

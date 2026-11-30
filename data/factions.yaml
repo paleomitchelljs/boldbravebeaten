@@ -163,6 +163,28 @@ muawea_spies:
   ranks: [[-10, Watched], [10, Useful], [30, Asset], [60, Handler]]
   perks: [[10, Hegemony intelligence], [30, Forged documents], [60, Hegemony safe passage]]
 
+# --- Sozhozengo (bible cities_north "Sozhozengo") ---
+sozhozengo_crown:
+  name: The Crown of Sozhozengo
+  blurb: The Mujungwana queens, tributary to the Hegemony and wanting otherwise. Every bargain in the city is sworn before their crown.
+  start: 0
+  kos: -50
+  allies: [hegemony_traders]
+  enemies: [hegemony_court]
+  ranks: [[0, Customer], [10, Known face], [30, Sworn], [60, Crown's agent]]
+  perks: [[10, Surety for a human], [30, Crown commissions], [60, Crown writs]]
+
+# --- Edhavab (bible cities_west "Edhavab") ---
+edhavab_council:
+  name: The Council of Speakers
+  blurb: The Free Cities' Assembly, free since 6005 and never sacked. Law is what is spoken in the Bowl; what is written is suspect.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Unnamed], [10, Named], [30, Heard], [60, Voice in the Bowl]]
+  perks: [[10, A voice at the Assembly], [30, Riders' remounts], [60, Council writs]]
+
 # --- Zhomelonga (Muzhumewe Hegemony capital) ---
 hegemony_court:
   name: The Hegemon's Court

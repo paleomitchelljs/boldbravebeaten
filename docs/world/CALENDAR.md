@@ -1,5 +1,5 @@
 # Calendar (World 5.0)
-Status: built, PROVISIONAL (names, month lengths, start date, weekly sale are drafts). Data `data/calendar.yaml`; module `src/game/calendar.js` (`BBB.Calendar`); test `tests/calendar.test.js`.
+Status: built; names, month lengths ruled fine (the user, 2026-11-30); start date, weekly sale drafts. Data `data/calendar.yaml`; module `src/game/calendar.js` (`BBB.Calendar`); test `tests/calendar.test.js`.
 
 ## Model
 - Clock was already kept: `world.minutes` (starts 08:00 day 1), `world.day = 1 + floor(minutes/1440)`, `World.advance`. Steps, search, rest (camp 8 h, inn to 08:00), left-for-dead (3 days) all advance it. No new state; no save change.
