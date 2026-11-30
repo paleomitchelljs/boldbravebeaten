@@ -48,9 +48,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   3.4. Terrain rules (`upland`, `scarp`) still a draft over the GIS: Isdi's cell is 0.24 km yet drawn among rock.
   Check the generated land against the bible's physical and elevation maps (`notes/bible/gis/out/W1_*.png`) at 3.2.
 - [ ] Towns (3.4, 2026-11-30): `makeTown` clusters (kit props, front.png houses); lizard, froglok, sarnak no building
-  props. Service doors (`enter`) are invisible squares beside a building; some have clutter behind them. Only six
-  town records (Zhomelonga, Isdi, Iitanii, Muawea, Migbo, Karvar): other menu towns and villages have no services or
-  people. No citizens have homes in the five menu records. Shezheua moved 1° south (its stamp lay over Zhomelonga's
+  props. Service doors: a sign per service and kit (`doorSprites`), in front of the doorway, or beside it where the
+  street square lay on the way to another door (3 of Isdi's 6). Zhomelonga's plan doors: signs not looked at. 36 town
+  records; the 30 new ones (2026-11-30) are draft: blurbs from §3 Style, no factions, no forges, no citizens. No
+  citizens in any menu record. Shezheua moved 1° south (its stamp lay over Zhomelonga's
   gate). Migbo side 10 -> 14 (six doors).
 - [ ] Doors marked "(phase 5)" are props leading nowhere: ice fortress, labyrinth, Ingouma, Ngoumigami, Shegambea,
   Inggomi, Ritromgago, Ihizingo, salted fields, Ibrati, salt caves, Omomi, Namba, Nombangom catacombs, gnoll burrows.
