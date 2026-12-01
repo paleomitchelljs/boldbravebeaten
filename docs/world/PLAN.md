@@ -71,7 +71,7 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [x] 3.9 Update `METHOD.md`; regenerate `w1-gaps.md`. 2026-11-30: METHOD rewritten to the current passes; layout
   `gaps:` current.
 
-- [ ] 3.10 **World finish** (the user, 2026-11-30: tiles and a clean map first; dungeons after, stand-ins fine; no
+- [x] 3.10 **World finish** (the user, 2026-11-30: tiles and a clean map first; dungeons after, stand-ins fine; no
   sprites; PixelLab cap 1200, tiles only). Steps:
   - [x] a. `tools/w1sheet.py`: a raw PixelLab sheet -> the `w1` look (each chained ground swapped pixel for pixel to
     w1's toned tile; the rest graded as `tools/grade.py`; savanna toned) and its `-cut`. Checked: w1 grounds = raw
@@ -102,7 +102,7 @@ Saves: none kept; no migrations (ruled 2026-11-29).
     picks the sheet for the ground a lower quarter is built on (trail over floor), reedbed cut peeled
     (`cutsheet.py --peel`); paving edges seen clean. Kept: sea hue (seen, reads as sea). Open: liquid rims (no
     overworld foot art; pass-2 feet are cave rock, phase 5).
-  - [ ] f. Checks (CHECKS.md), region screenshots, preview republished.
+  - [x] f. Checks (CHECKS.md), region screenshots, preview republished. 2026-11-30: all clean; v12 republished.
 
 ## Phase 4. Dungeon plans (`DUNGEONS.md`)
 - [x] 4.1 One plan per dungeon from the template, in order. 2026-11-30: 20 drafts in `dungeons/` (14 rows; perils split

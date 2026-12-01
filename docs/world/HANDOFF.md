@@ -10,7 +10,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   inside a built site only: gnoll_burrows, ice_snout, labyrinth, salt_caves, ritromgago, library, namba.
 - [x] Land v sites (2026-11-29): the land gives way to the bible's coordinates (CLAUDE.md). 3.1 laid that way.
 - [x] Saves (2026-11-29): no compatibility work until the HANDOFF work is done.
-- [ ] Look at the preview (v11, sites laid): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
+- [ ] Look at the preview (v12, 3.10 done): https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z.
 - [x] Fauna (2026-11-29): reptiles on W1, mammals on Uvue. Dwarves include gnomes (Exeomo crew from Mihlin). New
   characters placed (bible `art_inventory.md`); new dungeon Namba (§2); the White redrawn to its sprite. Open:
   Nambawia: laid at 3.1; Namba's door just east of the town.

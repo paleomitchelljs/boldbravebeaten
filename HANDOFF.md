@@ -6,30 +6,27 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **World** (`docs/world/PLAN.md`). Phases 1, 2 done; 3.1-3.9, 4.1 done (3.4: every walked city laid,
-2026-11-30). Melee and magic wait unless the user says.
+Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world finish, 2026-11-30); 4.1 done. Melee and
+magic wait unless the user says.
 
-0. **Order (the user, 2026-11-30):** tiles and a clean world map and layout first; then build the dungeons
-   with stand-in NPCs and monsters. No sprite generation or animation until the world and dungeons are built.
-1. World PLAN 3.10 (world finish), steps a-f in order; tick each with its commit. PixelLab: tiles only, cap 1200
-   (stop at balance 1791; `docs/guide/PIXELLAB.md`), only sets the map work shows missing. 3.10a-d done. Now:
-   3.10e, `docs/world/HANDOFF.md` "Open world" and "Art and maps", map items only: square-edged land round stamps
-   (Umu, Ixiumu causeway, Zhomelonga wall); generated land v bible GIS (`notes/bible/gis/out/W1_*.png`; Isdi among
-   rock); cenote top v jungle floor (pass-2 `cenotetop` is that join); straight south coast (row 8); sea hue; cyan
-   fringe on ponds and lake edges (seen 2026-11-30 at bz_4_10); liquid rims at walls. Unused pass-2 sets that may
-   serve: reefshallows (sea), fordstones (fords), oasis2 (bluer oasis), cenotetop. Then 3.10f (checks,
-   screenshots, preview republish). Pattern for a new terrain: PLAN 3.10c.
-2. Phase 5 builds in `DUNGEONS.md` order, stand-ins allowed. Rulings still open per plan ("Rulings wanted"); ask the user per plan.
+0. **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
+   generation or animation until the dungeons are built. PixelLab: tiles only, stop at balance 1791.
+1. Phase 5.1, `docs/world/DUNGEONS.md` row 1, High Road pass (`docs/world/dungeons/high_road_pass.md`). Its
+   "Rulings wanted" (11) were put to the user 2026-11-30: record the answers in the plan (Status: ruled <date>), then
+   build on a branch: maps (overlays A, C, D; doors B, D2, E), data, encounters (stand-ins), checks, sims; tick the
+   plan and the DUNGEONS row. No answers: ask again; don't build on defaults.
+2. Then rows 2+ in order, each plan's rulings asked before building.
 3. After editing `assets/world/cities.yaml`: full `node tools/citygen.js` (not `--only`: names shift), then
    `tools/buildings.py` per town, `node tools/worldgen.js assets/world/w1-layout.yaml`, `node tools/bundle.js`.
-   `node tools/sitegaps.js` checks site overlap.
+   `node tools/sitegaps.js` checks site overlap. Preview: `node tools/worldpage.js` on worldgen `--json`; republish
+   to the World HANDOFF link.
 4. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
-   set. Full `node --test` ≈10 min: background.
+   set. Full `node --test` ≈15 min: background. `tools/shot.sh` for in-game shots (set `Game.world.explore.x/y`).
 
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Tiles wired, map clean; then phase 5 (stand-ins). |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: High Road pass rulings, then build. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 

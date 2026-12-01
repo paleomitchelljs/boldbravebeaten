@@ -62,3 +62,24 @@ group size with place level (or koboldBand split into a small band for L1-2). go
 
 Faults left: the cyan fringe on the Zhomelonga-region road/grass edge (bz_2_7; tileset `also` join), the blocked
 second door square at bz_1_7 36,44.
+
+## 3.10f (2026-11-30, base 2a593772)
+| Tool | Result |
+|---|---|
+| validate.js | consistent |
+| joins.js, diagonals.js, walls.js | 0 everywhere |
+| pace.js | 4954 steps to see all; 13.8 h |
+| node --test | 409 pass |
+
+| Shot | Place | Notes |
+|---|---|---|
+| cenote | bz_3_6 38,23 | limestone top joins floor; no face or water line outside |
+| sinkhole | bz_4_5 8,36 | limestone ring on badlands/savanna, clean |
+| pond | bz_4_10 22,34 | reed beds' teal ring gone (peeled); heath on water keeps a green halo |
+| gate | bz_2_7 19,8 | cyan line gone; grass laps the trail |
+| paving | bz_1_6 44,26 | jade v grass clean |
+| sea | bz_8_7 40,58 | deep sea over teal shallows; reads as sea |
+| rock in sea | bz_1_5 12,47 | granite faces drop into water bare (open: foot art) |
+| regions | bz_2_6, bz_5_6, bz_7_1, bz_7_7 | jungle town, grassland sinkhole, savanna, snow cliffs: clean |
+
+Preview v12 republished. Faults left: liquid rims at walls; the blocked door square at bz_1_7 36,44.
