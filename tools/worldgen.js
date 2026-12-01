@@ -504,8 +504,8 @@ const groundCh = (i) => RG[REG[i]].chars.ground;
 function letter(i, gx, gy) {
   const k = CLS[i];
   if (RIM[i]) return RG[REG[i]].chars.rim;
-  // A jungle swamp is marsh with pools of dark water in it.
-  if (k === 'swamp' && RG[REG[i]].chars.pool && vnoise(gx / 2, gy / 2, 41) > 0.6) return RG[REG[i]].chars.pool;
+  // A jungle swamp is marsh with pools of dark water in it, deep water in the pools' hearts (`chars.deep`).
+  if (k === 'swamp' && RG[REG[i]].chars.pool) { const v = vnoise(gx / 2, gy / 2, 41); if (v > 0.6) return v > 0.7 && RG[REG[i]].chars.deep ? RG[REG[i]].chars.deep : RG[REG[i]].chars.pool; }
   // A region with `murky` rivers (the jungle's) runs them as its swamp water: dark water among the marsh, not the
   // lakes' blue (where one meets the other, the swamp water's blend sheet joins them).
   if (k === 'river' && RG[REG[i]].murky && RG[REG[i]].chars.pool) return RG[REG[i]].chars.pool;
@@ -1090,8 +1090,8 @@ keepPlaces();
 // are stamped and before the roads (so a road keeps round a cenote). A rule never touches a stamped square (FIX), a
 // canyon's walls (SEAL) or a caldera's rim, and only the classes it names:
 //   {set: class, from: [classes], reg: [regions], coast: squares from the sea (at most), inland: (at least; 12+ is far),
-//    elev: [lo, hi] km, share: 0-1 (patchiness)}  e.g. dune, thorn, salt, heath
-//   {frost: true}   above `terrain.frost.elev`: ground, woods, canopy, hills and swamp snow, lakes ice (no trees: the scatter's
+//    elev: [lo, hi] km, rim: squares kept clear of a place's edge, share: 0-1 (patchiness)}  e.g. dune, thorn, salt, heath
+//   {frost: true}   above `terrain.frost.elev`: ground, woods, hills and swamp snow, forest snow pines (`chars.snowwood`), lakes ice (no trees: the scatter's
 //                   snow table is the region's own); `terrain.frost.glacier`, if set, makes the ground above that height
 //                   glacier (a wall, in the whole 2x2 blocks the elevation is read by; the later passes cut ways through)
 //   {pit: cenote|sinkhole, on: [classes], reg: [regions], density: per eligible square, size: [min, max] squares of water across}
@@ -1137,6 +1137,7 @@ BANDS.forEach((b, bi) => {
         if (!bandFree(i) || !from.has(CLS[i]) || (regs && !regs.has(REG[i]))) continue;
         if (r.coast != null && COAST[i] > r.coast) continue;
         if (r.inland != null && COAST[i] < r.inland) continue;
+        if (r.rim != null && Math.min(gx % N, gy % N, N - 1 - gx % N, N - 1 - gy % N) < r.rim) continue;
         if (r.elev && (ELEV[i] < r.elev[0] || ELEV[i] > r.elev[1])) continue;
         if (r.share != null && fbm(gx / 6, gy / 6, 320 + bi * 7 + ri, 2) >= 0.5 + (r.share - 0.5) * 0.5) continue;
         CLS[i] = r.set; CH[i] = chOf(i, r.set); bump(r.set);
@@ -1150,6 +1151,7 @@ BANDS.forEach((b, bi) => {
         if (el < FROSTC.elev || CLS[i] === 'ocean') continue;
         FROST[i] = 1;
         if (SNOWABLE.has(CLS[i]) && FROSTC.glacier != null && el >= FROSTC.glacier) { CLS[i] = 'glacier'; CH[i] = chOf(i, 'glacier'); bump('glacier'); }
+        else if (CLS[i] === 'forest' && RG[REG[i]].chars.snowwood) { CLS[i] = 'snowwood'; CH[i] = chOf(i, 'snowwood'); bump('snowwood'); }
         else if (SNOWABLE.has(CLS[i])) { CLS[i] = 'snow'; CH[i] = chOf(i, 'snow'); bump('snow'); }
         else if (CLS[i] === 'lake') { CLS[i] = 'ice'; CH[i] = chOf(i, 'ice'); bump('ice'); }
       }
@@ -1542,6 +1544,7 @@ function zoneScene(z) {
 const misfits = {};
 for (const z of Object.values(zones)) { const m = Tm.planTiles(zoneScene(z), TS, 0, 0, N - 1, N - 1).misfit || []; if (m.length) misfits[z.id] = m; }
 const misfitLeft = Object.values(misfits).reduce((t, m) => t + m.length, 0);
+if (process.env.MISFITS) console.log(JSON.stringify(misfits));
 
 const POOL = [...'ŧɨƥǥǿʀƙϻƨçαβδεζηθικλμνξπρστυφχψωϐϑϒϕϖϗϙϛϝϟϡϣϥϧϩϫϭϯбгджзийклмнптфцчшщъыьэюяђѓєѕіїјљњћќўџѡѣѥѧѩѫѭѯѱѳѵѷѹѻѽѿ'];
 // ---- Herds: grazing beasts on the open ground of a region (the layout's `herds` for it) -------------------------------

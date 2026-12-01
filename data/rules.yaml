@@ -290,6 +290,17 @@ game:
     "⌧": {name: Cracked mud, tile: mud, color: "#8a6a48"}
     "∿": {name: High dunes, tile: erg, fight: rough, color: "#d8a850"}
     "⧖": {name: Mangrove, tile: mangrove, fight: rough, color: "#3a4a30"}
+    "⁖": {name: Ash, tile: ash, color: "#6a625a"}
+    "⁙": {name: Lava crust, tile: crust, fight: rough, color: "#2a2420"}
+    "◆": {name: Obsidian, tile: obsidian, fight: rough, color: "#1a1820"}
+    "⸙": {name: Tundra, tile: tundra, color: "#8a7a5a"}
+    "⁜": {name: Shore rocks, tile: rocks, fight: rough, color: "#4a4a48"}
+    "▓": {name: Deep swamp water, walk: false, fight: deepWater, tile: deep, color: "#142018"}
+    "♣": {name: Oak wood, wall: true, tile: oakwood, color: "#2a5a22"}
+    "♠": {name: Pine wood, wall: true, tile: pinewood, color: "#1a4a2a"}
+    "⍋": {name: Snow pines, wall: true, tile: snowwood, color: "#3a5a4a"}
+    "⌓": {name: Badlands, tile: badlands, fight: rough, color: "#9a6a40"}
+    "≀": {name: Peat, tile: peat, fight: rough, color: "#3a3020"}
     "≊": {name: Sea, walk: false, fight: deepWater, tile: sea, color: "#1f3a5a"}   # the open sea, told from lakes (3.2)
     "∩": {name: Rise, tile: jhill, color: "#a06a3a"}
     "▵": {name: Mossy crags, wall: true, tile: jslope, color: "#5a6a4a"}
