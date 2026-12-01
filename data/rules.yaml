@@ -301,6 +301,8 @@ game:
     "⍋": {name: Snow pines, wall: true, tile: snowwood, color: "#3a5a4a"}
     "⌓": {name: Badlands, tile: badlands, fight: rough, color: "#9a6a40"}
     "≀": {name: Peat, tile: peat, fight: rough, color: "#3a3020"}
+    "⊓": {name: Mesa, wall: true, tile: mesa, color: "#a04a2a"}
+    "⊔": {name: Chalk cliff, wall: true, tile: chalk, color: "#c8c0a8"}
     "≊": {name: Sea, walk: false, fight: deepWater, tile: sea, color: "#1f3a5a"}   # the open sea, told from lakes (3.2)
     "∩": {name: Rise, tile: jhill, color: "#a06a3a"}
     "▵": {name: Mossy crags, wall: true, tile: jslope, color: "#5a6a4a"}

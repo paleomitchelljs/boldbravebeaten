@@ -83,8 +83,10 @@ Saves: none kept; no migrations (ruled 2026-11-29).
     (H), flowers ✿ (G), tallgrass ⫶ (dry), mud ⌧, erg ∿ (D inland), mangrove ⧖ (J coast); seen. Batches 2-3: band
     `exeomo_ash` (ash ⁖ inverted corners, crust ⁙, obsidian ◆); tundra ⸙ on snow; shore rocks ⁜; deep ▓ (J pool
     hearts); oakwood ♣ (G), pinewood ♠ (H), snowwood ⍋ (frost forest); badlands ⌓ (Goblin Wastes); peat ≀ (G bogs);
-    rule options `rim`; snow mapped in `w1-grounds.json`; seen. Left: cliffs (mesacliff, chalkcliff, crevasse,
-    frostforest: 25-tile, `like: forest` or own `cliff:`), reedbed, reefshallows, fordstones, lakeice, scree_granite,
+    rule options `rim`; snow mapped in `w1-grounds.json`; seen. Cliffs: mesa ⊓ (Goblin Wastes, dry), chalk ⊔ (G/H
+    coast), `like: forest`; rule options `block` (whole 2x2), `apart`; diagonal-only blocks and blocks later passes
+    broke are put back; 0 cliff corners; seen. Skipped: crevasse (reads raised, not a hole), frostforest (snowwood
+    covers it). Left: reedbed, reefshallows, fordstones, lakeice, scree_granite,
     snowmeadow, oasis2, cenotetop, junglecanopy (variant), bamboo (weak); farmland in d.
   - [ ] d. Towns: paving per culture in citygen streets; quays, decks.
   - [ ] e. Open items in `HANDOFF.md` "Open world", "Art and maps" (square stamps, GIS check, cenote join, coast,

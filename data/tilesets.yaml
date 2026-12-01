@@ -2267,6 +2267,10 @@ w1:
     snowwood: {color: "#3a5a4a", wang: snowwood.png, cut: snowwood-cut.png, over: snow}
     badlands: {color: "#9a6a40", wang: badlands.png, cut: badlands-cut.png, over: savanna}
     peat: {color: "#3a3020", wang: peat.png, cut: peat-cut.png, over: marsh}
+    # Cliffs (3.10c; 25-tile, the forest's layout): scrub-topped red mesas over the savanna (dry hills of the Goblin
+    # Wastes and the high road), chalk cliffs over the sand (the highland coast).
+    mesa: {like: forest, color: "#a04a2a", wang: mesa.png, cut: mesa-cut.png, over: savanna, also: [], lift: true}
+    chalk: {like: forest, color: "#c8c0a8", wang: chalk.png, cut: chalk-cut.png, over: sand, also: [], lift: true}
     # Cenote rim (2.3 retry, 2026-11-29): white limestone over lake water, a sheer wall (tall). Its top needs a join to the jungle floor.
     cenote: {like: forest, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
     path: {color: "#9a6a44", wang: plain/west-road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-road-cut.png}

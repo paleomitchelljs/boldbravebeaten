@@ -42,7 +42,7 @@ Convert an overworld or town set: `~/.venvs/worldsim/bin/python tools/w1sheet.py
   `freecities_earth`). Used by the Sozhozengo, Edhavab, Insoma, Muulautlu, Ixiumu, Moelra plans.
 - Overworld (3.10c, `tools/w1sheet.py` -> `art/worldtiles/w1/`): heather heath, wildflowers2 flowers, elephantgrass
   tallgrass, crackedmud mud, dunes_high erg, mangrove, scorched ash, lavacrust crust, obsidian2 obsidian, tundra,
-  shorerocks rocks, swampdeep deep, oakforest oakwood, pineforest pinewood, snowpines snowwood, badlands, peatbog peat.
+  shorerocks rocks, swampdeep deep, oakforest oakwood, pineforest pinewood, snowpines snowwood, badlands, peatbog peat, mesacliff mesa, chalkcliff chalk.
 - Not wired: tilesets, joins, dungeon kits, prop packs, batch 4-6 (`colony` frame 0 is a bronze swordsman: Moelra's Clearer) (phase 5 builds; joins when `tools/joins.js` reports a need).
 
 ## Notes

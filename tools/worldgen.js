@@ -1090,7 +1090,8 @@ keepPlaces();
 // are stamped and before the roads (so a road keeps round a cenote). A rule never touches a stamped square (FIX), a
 // canyon's walls (SEAL) or a caldera's rim, and only the classes it names:
 //   {set: class, from: [classes], reg: [regions], coast: squares from the sea (at most), inland: (at least; 12+ is far),
-//    elev: [lo, hi] km, rim: squares kept clear of a place's edge, share: 0-1 (patchiness)}  e.g. dune, thorn, salt, heath
+//    elev: [lo, hi] km, rim: squares kept clear of a place's edge, share: 0-1 (patchiness),
+//    block: true (whole 2x2 blocks: a cliff set), apart: [classes none of which may touch the block]}  e.g. dune, thorn, salt, heath
 //   {frost: true}   above `terrain.frost.elev`: ground, woods, hills and swamp snow, forest snow pines (`chars.snowwood`), lakes ice (no trees: the scatter's
 //                   snow table is the region's own); `terrain.frost.glacier`, if set, makes the ground above that height
 //                   glacier (a wall, in the whole 2x2 blocks the elevation is read by; the later passes cut ways through)
@@ -1121,6 +1122,7 @@ const bandSquares = (b, bi) => {
 const bandFree = (i) => !FIX[i] && !SEAL[i] && !RIM[i] && !PLAIN[i];
 const SNOWABLE = new Set(['ground', 'dry', 'woods', 'forest', 'hill', 'swamp']);
 const pitsAt = [];
+const BLOCKPREV = new Map();                             // squares a `block` rule set: what they were, and the set
 const bandLog = [];
 const BANDID = new Int8Array(GW * GH).fill(-1);          // the smallest band (by box) over each square: its wander list and standing foes
 const bandArea = (b) => (b.box[1] - b.box[0]) * (b.box[3] - b.box[2]);
@@ -1131,15 +1133,43 @@ BANDS.forEach((b, bi) => {
   (b.rules || []).forEach((r, ri) => {
     const regs = r.reg ? new Set(r.reg) : null;
     if (r.set) {
-      const from = new Set(r.from || []);
-      for (const i of sq) {
+      const from = new Set(r.from || []), inSq = new Set(sq);
+      const fits = (i) => {
         const gx = i % GW, gy = Math.floor(i / GW);
-        if (!bandFree(i) || !from.has(CLS[i]) || (regs && !regs.has(REG[i]))) continue;
-        if (r.coast != null && COAST[i] > r.coast) continue;
-        if (r.inland != null && COAST[i] < r.inland) continue;
-        if (r.rim != null && Math.min(gx % N, gy % N, N - 1 - gx % N, N - 1 - gy % N) < r.rim) continue;
-        if (r.elev && (ELEV[i] < r.elev[0] || ELEV[i] > r.elev[1])) continue;
-        if (r.share != null && fbm(gx / 6, gy / 6, 320 + bi * 7 + ri, 2) >= 0.5 + (r.share - 0.5) * 0.5) continue;
+        if (!inSq.has(i) || !bandFree(i) || !from.has(CLS[i]) || (regs && !regs.has(REG[i]))) return false;
+        if (r.coast != null && COAST[i] > r.coast) return false;
+        if (r.inland != null && COAST[i] < r.inland) return false;
+        if (r.rim != null && Math.min(gx % N, gy % N, N - 1 - gx % N, N - 1 - gy % N) < r.rim) return false;
+        if (r.elev && (ELEV[i] < r.elev[0] || ELEV[i] > r.elev[1])) return false;
+        return true;
+      };
+      const patch = (gx, gy) => r.share == null || fbm(gx / 6, gy / 6, 320 + bi * 7 + ri, 2) < 0.5 + (r.share - 0.5) * 0.5;
+      if (r.block) {
+        // A cliff set: whole 2x2 blocks on the even grid, all four squares fit, or none.
+        const seen = new Set(), prev = new Map();
+        for (const i of sq) {
+          const bx = (i % GW) & ~1, by = Math.floor(i / GW) & ~1, k = I(bx, by);
+          if (seen.has(k)) continue; seen.add(k);
+          if (bx + 1 >= GW || by + 1 >= GH || !patch(bx, by)) continue;
+          const four = [I(bx, by), I(bx + 1, by), I(bx, by + 1), I(bx + 1, by + 1)];
+          if (!four.every(fits)) continue;
+          if (r.apart) { let near = false; for (let y = by - 1; y <= by + 2 && !near; y++) for (let x = bx - 1; x <= bx + 2; x++) if (x >= 0 && y >= 0 && x < GW && y < GH && r.apart.includes(CLS[I(x, y)])) { near = true; break; } if (near) continue; }
+          for (const j of four) { prev.set(j, [CLS[j], CH[j]]); BLOCKPREV.set(j, [CLS[j], CH[j], r.set]); }
+          for (const j of four) { CLS[j] = r.set; CH[j] = chOf(j, r.set); bump(r.set); }
+        }
+        // Blocks meeting only at a corner have no tile: put the later one back.
+        const on = (bx, by) => bx >= 0 && by >= 0 && bx < GW && by < GH && CLS[I(bx, by)] === r.set && prev.has(I(bx, by));
+        for (const k of [...prev.keys()]) {
+          const bx = k % GW, by = Math.floor(k / GW);
+          if ((bx & 1) || (by & 1) || !on(bx, by)) continue;
+          for (const [dx, dy] of [[2, 2], [-2, 2]]) {
+            if (!on(bx + dx, by + dy) || on(bx + dx, by) || on(bx, by + dy)) continue;
+            const ox = bx + dx, oy = by + dy;
+            for (const j of [I(ox, oy), I(ox + 1, oy), I(ox, oy + 1), I(ox + 1, oy + 1)]) { const [c, h] = prev.get(j); CLS[j] = c; CH[j] = h; bump(r.set, -1); }
+          }
+        }
+      } else for (const i of sq) {
+        if (!fits(i) || !patch(i % GW, Math.floor(i / GW))) continue;
         CLS[i] = r.set; CH[i] = chOf(i, r.set); bump(r.set);
       }
     } else if (r.frost) {
@@ -1528,6 +1558,14 @@ for (const z of Object.values(zones)) {
 
 // ---- What the cliff sets still cannot draw (should be nothing) -----------------------------------------------------------
 const TS = Tm.tileset(L.tileset);
+// A `block` rule's cliff squares that later passes broke out of their whole 2x2 block (a prop, a cut way): the rest
+// of that block goes back to what it was, since a cliff set has no tile for a part block.
+for (const [i, [c0, h0, set]] of BLOCKPREV) {
+  if (CLS[i] !== set) continue;
+  const bx = (i % GW) & ~1, by = Math.floor(i / GW) & ~1;
+  if ([I(bx, by), I(bx + 1, by), I(bx, by + 1), I(bx + 1, by + 1)].every((j) => CLS[j] === set && CH[j] === CH[i])) continue;
+  CLS[i] = c0; CH[i] = h0;
+}
 function zoneScene(z) {
   const zx0 = z.c * N, zy0 = z.r * N, lg = legendOf[z.key] || {};
   return { w: N, h: N, misfits: true, cell: (x, y) => {
