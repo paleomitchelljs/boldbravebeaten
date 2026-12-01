@@ -134,6 +134,12 @@ for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
   // alone leaves long straight shores (one on a place's edge reads as a wall of sea).
   const c = landAt(wl + (fbm(lon / 0.35, lat / 0.35, 3, 2) - 0.5) * 1.2, wt + (fbm(lon / 0.35, lat / 0.35, 4, 2) - 0.5) * 1.2);
   if (!c) continue;
+  // Sea along a place's edge with no place beyond it (the map's end): land there would stop dead in a straight line, so a
+  // ragged strip 2 to 14 squares deep is sea (bays a degree or so long).
+  { const ex = gx % N, ey = gy % N; let d = Infinity;
+    if (!zoneAt(gx - ex - 1, gy)) d = Math.min(d, ex); if (!zoneAt(gx - ex + N, gy)) d = Math.min(d, N - 1 - ex);
+    if (!zoneAt(gx, gy - ey - 1)) d = Math.min(d, ey); if (!zoneAt(gx, gy - ey + N)) d = Math.min(d, N - 1 - ey);
+    if (d < 2 + 10 * Math.min(1, Math.max(0, (fbm(lon / 0.9, lat / 0.9, 5) - 0.3) / 0.4)) + 2 * fbm(lon / 0.25, lat / 0.25, 6)) continue; }
   // The region: the smoothed shares with a noise of a few squares, so the jungle's edge comes in tongues and islands.
   const jn = field(wl, wt, 'jS') + (fbm(lon * 2.2, lat * 2.2, 51) - 0.5) * 0.55, dn = field(wl, wt, 'dS') + (fbm(lon * 2.2, lat * 2.2, 52) - 0.5) * 0.35;
   // Height (km) with a little noise, so the upland's edge wanders; how steeply the land rises (km a square, from the
@@ -903,11 +909,22 @@ function fitLand(s, x0, y0, w, h, st) {
     PLAIN[i] = 1;
   };
   const inside = (x, y) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h;
-  for (let y = y0 - m; y < y0 + h + m; y++) for (let x = x0 - m; x < x0 + w + m; x++) {
+  // The ring is round and ragged, not a box: a square outside the stamp is in it within a noisy distance of the stamp
+  // (m - 1 to m + 1 squares, round at the corners; at least 1.5, so a gate's step stays land). Land made from the sea
+  // there is beached with sand.
+  const dist = (x, y) => Math.hypot(Math.max(x0 - x, 0, x - (x0 + w - 1)), Math.max(y0 - y, 0, y - (y0 + h - 1)));
+  const reachAt = (x, y) => m <= 1 ? 1.5 : Math.max(1.5, m - 1 + 2 * Math.min(1, Math.max(0, (fbm(x / 3, y / 3, 83) - 0.3) / 0.4)));
+  const fromSea = [];
+  for (let y = y0 - m - 1; y < y0 + h + m + 1; y++) for (let x = x0 - m - 1; x < x0 + w + m + 1; x++) {
     if (!zoneAt(x, y)) continue;
     if (inside(x, y)) { const c = st[y - y0][x - x0]; if (c === ' ' || (c !== '·' && c !== '+' && groundOf(c))) continue; }
-    if (s.town) plain(I(x, y)); else toLand(I(x, y));
+    else if (dist(x, y) > reachAt(x, y)) continue;
+    const i = I(x, y), wasSea = CLS[i] === 'ocean';
+    if (s.town) plain(i); else toLand(i);
+    if (wasSea && !inside(x, y) && CLS[i] !== 'ocean') fromSea.push([x, y]);
   }
+  for (const [x, y] of fromSea) { const i = I(x, y);
+    if (NEAR8.some(([dx, dy]) => zoneAt(x + dx, y + dy) && CLS[I(x + dx, y + dy)] === 'ocean')) { CLS[i] = 'sand'; CH[i] = chOf(i, 'sand'); } }
   // An island? Walk the land (anything not lake or sea) out from the stamp.
   const far = (x, y) => x < x0 - m - reach || y < y0 - m - reach || x >= x0 + w + m + reach || y >= y0 + h + m + reach;
   const seen = new Set(), q = [];
@@ -1209,6 +1226,11 @@ BANDS.forEach((b, bi) => {
           const i = I(x, y), bxr = (x - ox) >> 1, byr = (y - oy) >> 1;
           if (bxr >= 1 && bxr <= wbw && byr >= 1 && byr <= wbh) { CLS[i] = 'lake'; CH[i] = chOf(i, 'lake'); FIX[i] = 1; }
           else { CLS[i] = 'cenote'; CH[i] = chOf(i, 'cenote'); }
+        }
+        // Its flat limestone top: a square-wide ring round the rim (the rim takes it for its own top; tileset `limestone`).
+        for (let y = oy - 1; y <= oy + th; y++) for (let x = ox - 1; x <= ox + tw; x++) {
+          if (x >= ox && x < ox + tw && y >= oy && y < oy + th) continue;
+          const i = I(x, y); CLS[i] = 'limestone'; CH[i] = chOf(i, 'limestone');
         }
         pitsAt.push([ox + tw / 2, oy + th / 2]); placed++; bump(r.pit);
       }

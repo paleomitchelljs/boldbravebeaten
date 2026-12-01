@@ -51,7 +51,7 @@ regions:
     look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28}
     mossBand: 1
     dryBand: 2          # squares of dry grass where the grassland meets the desert
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -87,7 +87,7 @@ regions:
     look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24}
     mossBand: 2
     murky: true         # its rivers run as swamp water, ringed with marsh
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 8, gap: 10, clear: 5}
     wander:
@@ -110,7 +110,7 @@ regions:
   H:
     look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28}
     mossBand: 1
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -132,7 +132,7 @@ regions:
       edge: {J: {mossoak: 0.03, ferns: 0.04}, G: {oak: 0.01, grass_tuft: 0.03}}
   D:
     look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28}
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:

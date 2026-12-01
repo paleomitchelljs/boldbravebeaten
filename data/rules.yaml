@@ -283,6 +283,7 @@ game:
     "⌗": {name: Ice, tile: ice, fight: shallows, color: "#cfe0ee"}       # ice = shallows until melee rules a slip
     "∾": {name: Dunes, tile: dunes, fight: rough, color: "#d8b060"}
     "⊚": {name: Limestone rim, tile: cenote, color: "#d8d0b8"}         # cenote sinkholes (3.2 lays it)
+    "⊝": {name: Limestone, tile: limestone, color: "#c8c0a4"}           # the flat top round a cenote's rim (3.10e)
     "⁘": {name: Salt crust, tile: salt, color: "#ece8dc"}          # salt flats and salted fields (3.2)
     "♧": {name: Heather, tile: heath, color: "#7a5a7a"}               # 3.10c
     "✿": {name: Wildflowers, tile: flowers, color: "#6aa04a"}

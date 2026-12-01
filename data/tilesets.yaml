@@ -22,6 +22,8 @@
 #               ULLU, LUUU]. PixelLab's tileset tool reports each tile's corners; copy them here if they differ.
 #               A code listed again is a variant of the first tile with those corners (a mosaic in a wall face).
 #     vary      the share of corners with variants that draw one (default 0.25), picked by position
+#     tops      (a flat ground) cliff sets it is the top of (a cenote's limestone): where one lies in a lower quarter, the
+#               corner takes the cut sheet, so the cliff's top shows
 #     apart     flat ground listed before this one doesn't count it as its own: it draws its own edge where it meets
 #               this (a plank deck over water, its sheet's lower ground transparent, lies over the walkway's lip).
 #               A bridge (ground with `under`) whose terrain has a wang sheet is drawn as that terrain, not laid over
@@ -2282,6 +2284,9 @@ w1:
     pave-basalt: {color: "#2a2a2a", wang: pave-basalt.png, cut: pave-basalt-cut.png, over: path}
     # Cenote rim (2.3 retry, 2026-11-29): white limestone over lake water, a sheer wall (tall). Its top needs a join to the jungle floor.
     cenote: {like: forest, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
+    # A cenote's limestone top round its rim (3.10e; pass-2 cenotetop): flat, ranked above the rim so the rim counts it as
+    # its own top (no cliff, no water edge outward); joins the jungle floor; cut over other ground.
+    limestone: {color: "#d8d0b8", wang: limestone.png, cut: limestone-cut.png, over: floor, tops: [cenote]}
     path: {color: "#9a6a44", wang: plain/west-road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-road-cut.png}
     soil: {color: "#c8a878", wang: plain/west-soil.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-soil-cut.png}
     hill: {color: "#7ac052", wang: plain/west-rise.png, over: grass, cut: plain/west-rise-cut.png, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 70, 512, 64, 61], [plain/decor.png, 136, 512, 74, 66], [plain/decor.png, 212, 512, 64, 53]]}, {density: 2, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 512, 7, 6], [plain/decor.png, 9, 512, 7, 6], [plain/decor.png, 18, 512, 7, 6], [plain/decor.png, 27, 512, 7, 6], [plain/decor.png, 36, 512, 7, 6], [plain/decor.png, 45, 512, 7, 6], [plain/decor.png, 54, 512, 6, 6], [plain/decor.png, 62, 512, 6, 5]]}]}

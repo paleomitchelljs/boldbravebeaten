@@ -33,7 +33,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   ruled (the user, 2026-11-30): Beren, Cyrus, Lorc always pickable, not the only ones. Flags: `DUNGEONS.md` list.
 
 - [x] Checks (3.8): group size scales by level (`groupScale`, PROVISIONAL; gorgeHound off W1, raptors). Finer tuning
-  held (the user, 2026-11-30: balance broad strokes only). Cyan fringe on the road/grass edge in bz_2_7.
+  held (the user, 2026-11-30: balance broad strokes only). Cyan fringe on the road/grass edge in bz_2_7: fixed 3.10e.
   Jetty sprite tiny.
 
 - [x] Calendar (5.0): ruled fine (the user, 2026-11-30): month names, 12 × 30 kept. Open: festivals (Night of Masks, Night of Ebb)
@@ -51,7 +51,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 
 - [ ] Street plans (3.4): Isdi, Iitanii moved ≈1° off the bible's points (plans would overlap Karvar, Beshwes;
   Insoma, Chirtavi). Ruled (the user, 2026-11-30): site moves fine to prevent overlap. Kit wall faces show a
-  regular window-slit grid; cyan fringe on paving edges; door-sign sprites in doorways.
+  regular window-slit grid; door-sign sprites in doorways. (Cyan fringe on paving: seen clean 3.10e.)
   2026-11-30: all walked cities laid. Moves: Insoma 2° SW (Iitanii, Inggomi), Muulautlu 2.25° N (Edhavab,
   Ngoumigami), Edhavab 0.5° E, Udhavab 1.8° E, Eimouch 1° E. Gaps < 3 squares left: Insoma-Inggomi 1.9,
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
@@ -74,9 +74,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Cities are menu shells; factions have no standing effects, kos, perks or quests.
 
 ## Open world
-- [ ] Land fitted square-edged round stamps (Umu, Ixiumu's causeway, Zhomelonga's wall in the old sea): shape it at
-  3.4. Terrain rules (`upland`, `scarp`) still a draft over the GIS: Isdi's cell is 0.24 km yet drawn among rock.
-  Check the generated land against the bible's physical and elevation maps (`notes/bible/gis/out/W1_*.png`) at 3.2.
+- [x] Land round stamps (3.10e, 2026-11-30): round, ragged, beached. GIS check: regions and relief agree; Isdi sits at
+  the range's south foot (`W1_elev`), its plan on plain ground. Isdi's and Zhomelonga's plans keep straight sea walls.
 - [ ] Towns (3.4, 2026-11-30): `makeTown` clusters (kit props, front.png houses); lizard, froglok, sarnak no building
   props. Service doors: a sign per service and kit (`doorSprites`), in front of the doorway, or beside it where the
   street square lay on the way to another door (3 of Isdi's 6). Zhomelonga's plan doors: signs not looked at. 36 town
@@ -91,12 +90,13 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] City walls: Barjiy granite (`fort`) on every city until `ART.md` 17 is bought; `town.wall` names the terrain per site.
 - [ ] `tools/plaingrounds.py` over `assets/wip/w1/plain.json` no longer reproduces the committed plain sheets; `grade.py`
   over the folder re-grades hand-toned sets. Fix before the next full run (`assets/wip/w1/README.md`, 2.4).
-- [ ] Cenote's limestone top has no join to the jungle floor. Joins (ART.md 11): `joins.js` 0 wrong corners after 3.1.
+- [x] Cenote top (3.10e): limestone ring ⊝ (pass-2 cenotetop) round every pit; tileset `tops`. `joins.js` 0.
 - [ ] Repeated band across a coast at a place edge (IMG_7111): not reproduced.
 - [ ] Missing joins: hill|savanna, path|savanna, crag|hill, crag|floor, marsh|sand, floor|water, sand|savanna.
 - [ ] Pass hamlets props only; gorge and pass have no encounters but minotaurs; 7,7 wandering list empty (D6, D7).
 - [ ] Falls only on southward rivers; rivers through canyon walls; temperature unused.
-- [ ] Art: sea hue, dune variety, canopy 2x2 steps, straight south coast (row 8). `w1-gaps.md`.
+- [ ] Art: dune variety, canopy 2x2 steps. `w1-gaps.md`. (3.10e: sea hue seen, kept; place edges with no place
+  beyond are ragged sea.)
 - [ ] Encounters (3.7): standing groups few where open ground is scarce (Barjiy 1, Hegemony 5, jungle and desert
   biomes 0). Tier III-IV thin (ogre, drake, wyvern, sarnak knights, big goblin/kobold bands). Gorge hounds and
   ogres: check v the fauna ruling (reptiles on W1). Suracayl and Legion groups wander outside their sites: check v
@@ -114,7 +114,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] 2026-11-23 zone items: obsolete (zones removed 2026-11-24); check and close.
 
 ## Art and maps
-- [ ] Liquid against walls: no rim. Needs a wall-foot piece per liquid.
+- [ ] Liquid against walls: no rim. Needs a wall-foot piece per liquid. Overworld (seen 3.10e, bz_1_5 12,47): granite
+  faces drop into sea and lake bare; pass-2 `foot_*` are cave rock (phase 5), no overworld foot.
 - [ ] Sewer wall tops lighter than floor; lava blobs repeat on a 3-square grid.
 - [ ] Restyle older sets to the lake country look: Tarnhold, pit mud, scree, forest wall, jungle, cinder, mine
   approach, swamp, temple; props and buildings.

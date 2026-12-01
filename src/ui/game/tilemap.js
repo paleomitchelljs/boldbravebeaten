@@ -463,7 +463,7 @@
       if (w.builtOnly) return builtOn(d, w);
       // `solo` (a built wall among a mountain's tiers): no other cliff set counts as its upper ground, only the rock
       // it runs under (underWalls).
-      if (w.solo && t !== ts.wall && !builtOn(d, w)) return false;
+      if (w.solo && t !== ts.wall && !builtOn(d, w) && !(d.tops && d.tops.includes(w.name))) return false;
       // `underWalls` (a pyramid built into a wall): a wall square beside this terrain, east or west, is taken as the
       // square beside it, so the tier runs on under the wall's edge, faces and all; the wall's `cut` sheet lies over it.
       // `underWalls: all` takes the squares north and south too (a built wall running into natural rock at its ends).
@@ -478,13 +478,19 @@
     const cutAt = (x, y) => [[-1, -1], [0, -1], [-1, 0], [0, 0]].some(([dx, dy]) => { const d = tdef(ts, T_(x + dx, y + dy).t); return d.underWalls && d.name !== ts.wall; });
     // Of a terrain's sheets (its own and its `also`), the one drawn over the ground most of a corner's lower quarters
     // are (ties: the first listed). `low`: the terrains of those quarters, cliff sets left out (they draw themselves).
+    // A ground drawn over another (the jungle trail over the floor) counts for the sheet over that one, less the further
+    // down (8 itself, 4 what it is drawn over, 2 the next...), so grass beside a trail takes its floor sheet, not the
+    // first (the water shore, whose cut keeps a line of water).
+    const overs = (t, o) => { if (t === o) return 8; for (let i = 0, d = ts.terrains[t]; d && d.over && i < 3; i++, d = ts.terrains[d.over]) if (d.over === o) return 4 >> i; return 0; };
     const pickSheet = (w, low) => {
       if (w.sheets.length < 2 || !low.length) return 0;
       let best = 0, bn = -1;
-      w.sheets.forEach((s, k) => { const n = low.filter((t) => t === s.over).length; if (n > bn) { bn = n; best = k; } });
+      w.sheets.forEach((s, k) => { const n = low.reduce((a, t) => a + overs(t, s.over), 0); if (n > bn) { bn = n; best = k; } });
       return best;
     };
-    const lowOf = (up, x, y) => [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]].filter(([a, b]) => !up(a, b)).map(([a, b]) => T_(a, b).t).filter((t) => !(ts.terrains[t] || {}).cliffTiles);
+    // (`tops`: cliff sets a flat ground is the top of, a cenote's limestone round its rim: they count, so its corner
+    // there takes the cut sheet and the rim's top shows, not the sheet's own lower ground.)
+    const lowOf = (up, x, y, w) => [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]].filter(([a, b]) => !up(a, b)).map(([a, b]) => T_(a, b).t).filter((t) => !(ts.terrains[t] || {}).cliffTiles || !!(w && w.tops && w.tops.includes(t)));
     for (const w of Object.values(ts.terrains)) {
       if (!w.wang) continue;
       if (w.cliffTiles) {
@@ -498,7 +504,9 @@
           const under = s.paints ? [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]].filter(([a, b]) => !up(a, b)).map(([a, b]) => T_(a, b).t) : low;
           return { s: k, cut: !!((wallCut && wallCut(x, y)) || (s.cut && under.some((t) => t !== (s.paints || s.over)))) };
         };
-        cliffCorners(out, w, up, x0, y0, x1, y1, pick);
+        // A flat ground that is this cliff's top (`tops`) is its upper ground but never its face row: no face at its edge.
+        const top = (xx, yy) => { const d = tdef(ts, T_(xx, yy).t); return !!(d.tops && d.tops.includes(w.name)); };
+        cliffCorners(out, w, up, x0, y0, x1, y1, pick, top);
         continue;
       }
       // `strict` (a tileset of many grounds, the open world's): a flat ground draws a corner only where one of its four
@@ -519,7 +527,7 @@
         // named (`foreign`) for tools/joins.js. A terrain with sheets over several grounds (`also`) takes the one for
         // the ground there first.
         if (m !== 15 && w.over && !w.apart) {
-          const low = lowOf(up, x, y), k = pickSheet(w, low), s = w.sheets[k];
+          const low = lowOf(up, x, y, w), k = pickSheet(w, low), s = w.sheets[k];
           if (k) c.s = k;
           const odd = low.find((t) => t !== s.over);
           if (odd) { if (s.cut) c.cut = true; else c.foreign = odd; }
@@ -543,12 +551,14 @@
   // walls do. Each corner takes the tile whose pattern scores best over the 4x4 squares around it (the middle four
   // count most), since the 25 tiles don't cover every shape.
   // `pick(x, y)`: the sheet ({s, cut}) for a corner (a terrain's `also` sheets share its tile layout unless they give one).
-  function cliffCorners(out, w, up, x0, y0, x1, y1, pick) {
-    const v = (x, y) => (up(x, y) ? (up(x, y + 1) ? 1 : 2) : 0);
+  function cliffCorners(out, w, up, x0, y0, x1, y1, pick, top) {
+    const v = (x, y) => (up(x, y) ? (up(x, y + 1) || (top && top(x, y)) ? 1 : 2) : 0);
     for (let y = y0; y <= y1 + 1; y++) for (let x = x0; x <= x1 + 1; x++) {
       const g = [];
       for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) g.push(v(x - 2 + j, y - 2 + i));
       if (!(g[5] || g[6] || g[9] || g[10])) continue;
+      // Its top's own edge (only `tops` squares upper here): the top ground draws it.
+      if (top && [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]].every(([a, b]) => !up(a, b) || top(a, b))) continue;
       const pk = pick ? pick(x, y) : { s: 0, cut: false }, tiles = (w.sheets[pk.s] || w).cliffTiles || w.cliffTiles;
       // Of tiles that score the same, the one that gets fewer squares wrong: a wall's end tile also scores as much as its
       // straight tile partway along it (one outer square right, one wrong), and drew a lip there. Ties left (a tile and

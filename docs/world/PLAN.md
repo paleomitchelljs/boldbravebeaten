@@ -94,8 +94,14 @@ Saves: none kept; no migrations (ruled 2026-11-29).
     Sozhozengo), granite ⊟ (Isdi), brick ⊠ (Iitanii), sandstone ⊗ (Edhavab, Muulautlu), basalt ⊘ (Insoma, Ixiumu),
     limestone ⊕ (Moelra); brick, sandstone `--mute`; seen. Quays and decks: the plank decks already laid serve; pass-2
     quay, deck_stilts, plankbridge2, gravelpath, graveyard, stockade, junglepave, saltglaze not laid (no need shown).
-  - [ ] e. Open items in `HANDOFF.md` "Open world", "Art and maps" (square stamps, GIS check, cenote join, coast,
-    cyan fringe, liquid rims, sea hue).
+  - [x] e. Open items in `HANDOFF.md` "Open world", "Art and maps" (square stamps, GIS check, cenote join, coast,
+    cyan fringe, liquid rims, sea hue). 2026-11-30: land round a stamp round and ragged (noisy reach, round corners),
+    beached where it was sea; GIS checked (regions, relief agree; Isdi's west rock is the range on `W1_elev`); cenote
+    top: pass-2 cenotetop as `limestone` ⊝, a ring round every pit, tileset field `tops` (the rim takes it for its top:
+    no face, no water edge); sea along a place edge with no place beyond (2-14 squares, ragged); cyan fringe: grass
+    picks the sheet for the ground a lower quarter is built on (trail over floor), reedbed cut peeled
+    (`cutsheet.py --peel`); paving edges seen clean. Kept: sea hue (seen, reads as sea). Open: liquid rims (no
+    overworld foot art; pass-2 feet are cave rock, phase 5).
   - [ ] f. Checks (CHECKS.md), region screenshots, preview republished.
 
 ## Phase 4. Dungeon plans (`DUNGEONS.md`)
