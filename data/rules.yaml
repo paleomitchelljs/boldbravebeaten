@@ -303,6 +303,13 @@ game:
     "≀": {name: Peat, tile: peat, fight: rough, color: "#3a3020"}
     "⊓": {name: Mesa, wall: true, tile: mesa, color: "#a04a2a"}
     "⊔": {name: Chalk cliff, wall: true, tile: chalk, color: "#c8c0a8"}
+    "⫼": {name: Reeds, tile: reedbed, fight: shallows, color: "#8a8a3a"}
+    "⊡": {name: Jade paving, tile: pave-saurian, color: "#5a8a6a"}           # town streets (3.10d)
+    "⊟": {name: Granite setts, tile: pave-granite, color: "#7a8a9a"}
+    "⊠": {name: Brick paving, tile: pave-brick, color: "#9a3a2a"}
+    "⊕": {name: Limestone flags, tile: pave-limestone, color: "#d8d4c8"}
+    "⊗": {name: Sandstone flags, tile: pave-sandstone, color: "#c89a4a"}
+    "⊘": {name: Basalt setts, tile: pave-basalt, color: "#2a2a2a"}
     "≊": {name: Sea, walk: false, fight: deepWater, tile: sea, color: "#1f3a5a"}   # the open sea, told from lakes (3.2)
     "∩": {name: Rise, tile: jhill, color: "#a06a3a"}
     "▵": {name: Mossy crags, wall: true, tile: jslope, color: "#5a6a4a"}

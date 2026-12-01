@@ -61,6 +61,7 @@ towns:
     # map. `.` becomes the land's ground (`+` road on the streets); `map` turns the town's ground letters into w1's:
     # the pyramid's tiers (not in w1) bands of soil and sand, its risers hillside (walkable; no stair props).
     stamp:
+      street: "⊡"                  # paving, 3.10d (pave-saurian)
       map: {"-": "∴", ":": "░", "*": "∴", "&": "░", "^": "{"}
     paint:
       - {rect: [0, 44, 59, 49], ground: ","}        # outside the walls
@@ -192,6 +193,7 @@ towns:
     people: western
     exit: {at: [28, 49], to: bz_8_8, arrive: C, label: "The road out of the gate"}
     stamp:
+      street: "⊟"                  # paving, 3.10d (pave-granite)
       map: {}
     paint:
       - {rect: [1, 3, 17, 6], ground: ","}          # the temple quarter's lawn
@@ -310,6 +312,7 @@ towns:
     people: western
     exit: {at: [19, 51], to: bz_5_2, arrive: C, label: "The road out of the gate"}
     stamp:
+      street: "⊠"                  # paving, 3.10d (pave-brick)
       map: {}
     paint:
       - {rect: [1, 3, 13, 9], ground: ","}          # the citadel's gardens
@@ -421,6 +424,7 @@ towns:
     people: saurian
     exit: {at: [24, 43], to: bz_1_6, arrive: C, label: "The road out of the Lagoon Gate"}
     stamp:
+      street: "⊡"                  # paving, 3.10d (pave-saurian)
       map: {}
     paint:
       - {rect: [0, 41, 49, 43], ground: ","}        # outside the walls
@@ -536,6 +540,7 @@ towns:
     people: western
     exit: {at: [22, 41], to: bz_7_2, arrive: C, label: "The road south over the Naarar"}
     stamp:
+      street: "⊗"                  # paving, 3.10d (pave-sandstone)
       map: {}
     paint:
       - {rect: [1, 0, 10, 3], ground: ","}          # the Horse Fair's paddocks
@@ -631,6 +636,7 @@ towns:
     people: saurian
     exit: {at: [34, 37], to: bz_5_2, arrive: C, label: "The east landing's road upriver"}
     stamp:
+      street: "⊘"                  # paving, 3.10d (pave-basalt)
       map: {}
     paint:
       - {rect: [0, 0, 32, 37], ground: "~"}         # the channels
@@ -725,6 +731,7 @@ towns:
     people: western
     exit: {at: [36, 23], to: bz_6_1, arrive: C, label: "The road east from the Hot-Gate"}
     stamp:
+      street: "⊗"                  # paving, 3.10d (pave-sandstone)
       map: {}
     paint:
       - {rect: [0, 0, 20, 4], ground: "∾"}          # the dunes and the Buried Quarter
@@ -805,6 +812,7 @@ towns:
     people: saurian
     exit: {at: [41, 39], to: bz_6_10, arrive: C, label: "The road off the Dry Quay"}
     stamp:
+      street: "⊘"                  # paving, 3.10d (pave-basalt)
       map: {}
     paint:
       - {rect: [0, 0, 43, 39], ground: "~"}         # the lake
@@ -894,6 +902,7 @@ towns:
     people: western
     exit: {at: [42, 39], to: bz_9_5, arrive: C, label: "The coast road east"}
     stamp:
+      street: "⊕"                  # paving, 3.10d (pave-limestone)
       map: {}
     paint:
       - {rect: [0, 0, 45, 3], ground: ","}          # the grant farms

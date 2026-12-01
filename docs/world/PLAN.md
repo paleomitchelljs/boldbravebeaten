@@ -78,7 +78,7 @@ Saves: none kept; no migrations (ruled 2026-11-29).
     ground graded + motifs out (plaingrounds), so a pixel match is exact. 2026-11-30: done; 27 grounds mapped.
   - [x] b. Sort tile pass 2 by use (`assets/wip/pass2/README.md` "Use": overworld, town, dungeon). Dungeon sets wait
     for phase 5. 2026-11-30: done (README "Use").
-  - [ ] c. Overworld: wire each overworld set as a `w1` terrain (letter in `data/rules.yaml`), laid by worldgen from
+  - [x] c. Overworld: wire each overworld set as a `w1` terrain (letter in `data/rules.yaml`), laid by worldgen from
     the GIS cells (biome, relief, wetness, temperature) or bands; regenerate, joins 0, look per region. 2026-11-30 (part): band `w1_ground` (rules gain `inland`, `elev`); heath ♧
     (H), flowers ✿ (G), tallgrass ⫶ (dry), mud ⌧, erg ∿ (D inland), mangrove ⧖ (J coast); seen. Batches 2-3: band
     `exeomo_ash` (ash ⁖ inverted corners, crust ⁙, obsidian ◆); tundra ⸙ on snow; shore rocks ⁜; deep ▓ (J pool
@@ -86,9 +86,14 @@ Saves: none kept; no migrations (ruled 2026-11-29).
     rule options `rim`; snow mapped in `w1-grounds.json`; seen. Cliffs: mesa ⊓ (Goblin Wastes, dry), chalk ⊔ (G/H
     coast), `like: forest`; rule options `block` (whole 2x2), `apart`; diagonal-only blocks and blocks later passes
     broke are put back; 0 cliff corners; seen. Skipped: crevasse (reads raised, not a hole), frostforest (snowwood
-    covers it). Left: reedbed, reefshallows, fordstones, lakeice, scree_granite,
-    snowmeadow, oasis2, cenotetop, junglecanopy (variant), bamboo (weak); farmland in d.
-  - [ ] d. Towns: paving per culture in citygen streets; quays, decks.
+    covers it). Reeds ⫼ on lake margins (G/H; rule option
+    `shore`). Closed 2026-11-30. Not laid, no clear home: lakeice, snowmeadow, oasis2 (terrains exist), scree_granite,
+    cenotetop, junglecanopy, bamboo (weak); reefshallows (sea only: after e's sea hue), fordstones (fords, e).
+  - [x] d. Towns: paving per culture in citygen streets; quays, decks. 2026-11-30: `stamp.street` per town
+    (`cities.yaml` -> town plan `street:` -> worldgen lays it for `+` and doors on the street): jade ⊡ (Zhomelonga,
+    Sozhozengo), granite ⊟ (Isdi), brick ⊠ (Iitanii), sandstone ⊗ (Edhavab, Muulautlu), basalt ⊘ (Insoma, Ixiumu),
+    limestone ⊕ (Moelra); brick, sandstone `--mute`; seen. Quays and decks: the plank decks already laid serve; pass-2
+    quay, deck_stilts, plankbridge2, gravelpath, graveyard, stockade, junglepave, saltglaze not laid (no need shown).
   - [ ] e. Open items in `HANDOFF.md` "Open world", "Art and maps" (square stamps, GIS check, cenote join, coast,
     cyan fringe, liquid rims, sea hue).
   - [ ] f. Checks (CHECKS.md), region screenshots, preview republished.

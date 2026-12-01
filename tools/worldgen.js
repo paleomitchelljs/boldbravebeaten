@@ -797,7 +797,7 @@ function makePlan(s) {
     const loc = d.kind === 'enter' && rec.locations.find((l) => l.id === d.location), sp = loc && doorSprite(null, s.town, loc);
     if (sp && !d.sprite) d.sprite = sp;
   }
-  return { stamp: P.rows, legend, parity: undefined };
+  return { stamp: P.rows, legend, parity: undefined, street: P.street };
 }
 
 // ---- Mazes: a site's labyrinth of two-square passages between two-square walls (so cliff tiles fit) ----------------------
@@ -983,8 +983,8 @@ function stampSite(s) {
       let c = st[y][x]; if (c === ' ') continue;
       const lgz = legendIn(zz, c);
       if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: groundCh(i) });
-      if (lgz[c] && lgz[c].on === '+') { lgz[c] = Object.assign({}, lgz[c], { on: chOf(i, 'road') }); CLS[i] = 'road'; }
-      if (c === '+') { c = chOf(i, 'road'); anchors.push([gx, gy]); CLS[i] = 'road'; }
+      if (lgz[c] && lgz[c].on === '+') { lgz[c] = Object.assign({}, lgz[c], { on: s.street || chOf(i, 'road') }); CLS[i] = 'road'; }
+      if (c === '+') { c = s.street || chOf(i, 'road'); anchors.push([gx, gy]); CLS[i] = 'road'; }   // `street`: the town's paving
       else if (c === '·') c = groundCh(i);
       if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: zz.id, at: [gx - zz.c * N, gy - zz.r * N] }); c = groundCh(i); }
       CH[i] = c; FIX[i] = 1;
@@ -1091,7 +1091,7 @@ keepPlaces();
 // canyon's walls (SEAL) or a caldera's rim, and only the classes it names:
 //   {set: class, from: [classes], reg: [regions], coast: squares from the sea (at most), inland: (at least; 12+ is far),
 //    elev: [lo, hi] km, rim: squares kept clear of a place's edge, share: 0-1 (patchiness),
-//    block: true (whole 2x2 blocks: a cliff set), apart: [classes none of which may touch the block]}  e.g. dune, thorn, salt, heath
+//    shore: true (water squares beside land only), block: true (whole 2x2 blocks: a cliff set), apart: [classes none of which may touch the block]}  e.g. dune, thorn, salt, heath
 //   {frost: true}   above `terrain.frost.elev`: ground, woods, hills and swamp snow, forest snow pines (`chars.snowwood`), lakes ice (no trees: the scatter's
 //                   snow table is the region's own); `terrain.frost.glacier`, if set, makes the ground above that height
 //                   glacier (a wall, in the whole 2x2 blocks the elevation is read by; the later passes cut ways through)
@@ -1139,6 +1139,7 @@ BANDS.forEach((b, bi) => {
         if (!inSq.has(i) || !bandFree(i) || !from.has(CLS[i]) || (regs && !regs.has(REG[i]))) return false;
         if (r.coast != null && COAST[i] > r.coast) return false;
         if (r.inland != null && COAST[i] < r.inland) return false;
+        if (r.shore && !NEAR4.some(([dx, dy]) => { const nx = gx + dx, ny = gy + dy; return nx >= 0 && ny >= 0 && nx < GW && ny < GH && !['ocean', 'lake', 'river', 'stream', r.set].includes(CLS[I(nx, ny)]); })) return false;
         if (r.rim != null && Math.min(gx % N, gy % N, N - 1 - gx % N, N - 1 - gy % N) < r.rim) return false;
         if (r.elev && (ELEV[i] < r.elev[0] || ELEV[i] > r.elev[1])) return false;
         return true;
