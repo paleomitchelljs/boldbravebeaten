@@ -46,7 +46,7 @@ marta_quill:
       need: 2
       kind: info
       sets: [knows_factions]
-      text: "Hollis keeps the peace, Pell keeps the books, Ysa keeps the dead polite. Cross one and the others know by supper."
+      text: "Irit Malo keeps the peace, Pell keeps the books, Ysa keeps the dead polite. Cross one and the others know by supper."
     - id: tab
       label: "Could you put a room on a tab?"
       need: 6
@@ -74,12 +74,12 @@ marta_quill:
       text: "I keep the taps clean and the beds dry. Last week two men who'd have killed each other on the road sat three stools apart and drank the same ale and neither one said a word. That's as close to holy ground as this town gets."
 
 captain_hollis:
-  name: Captain Hollis
-  title: Captain of the Watch
+  name: Warden-Captain Irit Malo
+  title: Warden-Captain of Karvar Gate
   faction: town_watch
   sprite: knight
   glyph: "🛡"
-  look: Grey temples, polished mail, a scar through one eyebrow that he never explains.
+  look: Grey temples, polished mail, a scar through one eyebrow, never explained.
   attrs: {WIS: 7, WIL: 7, CHA: 5, INT: 5}
   disposition: 0
   willingness: 2
@@ -386,7 +386,7 @@ wren_urchin:
       kind: info
       tag: coin
       sets: [knows_cellar_way]
-      text: "Round the back of the old mill, there's a door with a new lock on it. The lock faces out, which tells you everything. I can get you there after dark. Don't tell Hollis."
+      text: "Round the back of the old mill, there's a door with a new lock on it. The lock faces out, which tells you everything. I can get you there after dark. Don't tell Irit Malo."
     - id: corvin
       label: "What's Corvin's story?"
       need: 3
@@ -491,7 +491,7 @@ sly_corvin:
       need: 4
       kind: info
       tag: coin
-      text: "I care about the people in it. Not the wall and not the tax. Hollis keeps the gate and skims the toll. I skip the gate and skip the toll. His people eat. My people eat. The only difference is the paperwork."
+      text: "I care about the people in it. Not the wall and not the tax. Irit Malo keeps the gate and skims the toll. I skip the gate and skip the toll. His people eat. My people eat. The only difference is the paperwork."
 
 # ---- The fire-goblin mine: the gnomes of the cut-off fort ----
 gnome_sergeant:
@@ -1461,3 +1461,37 @@ ilu_jamar:
       need: 2
       kind: info
       text: "Froglok labour, on paper. Steel sold the other way. Everything weighed, everything written. My letters go to buyers in four cities. Please don't read them."
+
+# ---- Karvar cellars (docs/world/dungeons/karvar_cellars.md). Bible: dungeons_road_wastes.md "The cellars under Karvar".
+mother_ghost:
+  name: The mother
+  title: In the sealed rooms
+  faction: free_lizards
+  sprite: {art: spectre, kind: skeleton_mage, tint: "#c0d8f0", scale: 0.9}
+  glyph: "👻"
+  look: A pale lizard woman among the urns, half there, counting on her claws.
+  attrs: {WIS: 7, WIL: 8, CHA: 6, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 9
+  patience: 9
+  temperament: [moral]
+  interests: [her children, the names]
+  greeting: "Have you seen them? Six. I counted them in before the bricks. I count them every night."
+  topics:
+    - id: who
+      label: "Who are you?"
+      need: 1
+      kind: info
+      text: "A mother of this street. The men from the river towns came with a paper and a wall. They said Beitijava was finished. They bricked up the doors and built a mill on top."
+    - id: names
+      label: "Read her the names from the family-list"
+      need: 2
+      kind: favor
+      once: true
+      requires: {flag: lists_read}
+      sets: [names_given]
+      standing: {free_lizards: 15}
+      tag: the names
+      text: "(You read the strip of hide aloud, grandmother to newest egg. At each name she nods.) All of them. Then they are not lost, only here. Go through. The cold will not stop you now."
+

@@ -1,5 +1,5 @@
 # Karvar cellars
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The cellars under Karvar"; "The High Road pass" area B ("The Deep Den", rooms 8-9: the run and the breach); `cities_southeast.md` Karvar mentions.
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `karvar-cellars`). Bible: `dungeons_road_wastes.md` "Smaller perils", "The cellars under Karvar"; "The High Road pass" area B ("The Deep Den", rooms 8-9: the run and the breach); `cities_southeast.md` Karvar mentions.
 
 Tier I. Whole dungeon 40 × 40 squares (bible). Door in Karvar at bz_8_8 [54,48] (§7; a door in the town cluster). Lizard cellars of the cleared town Beitijava under human Karvar: a small clearance, sealed rooms, walled-in dead. Smugglers hold the front, the gnolls' Deep Den has broken in at the back.
 
@@ -75,9 +75,20 @@ node tools/pace.js karvar_breach
 Targets: a party of 3 at L1 clears area 1 with one rest; area 2 is a talking and sneaking area (ghosts excluded from the crawl; skeletons only); area 3 at L2-3. Results to `sim/FINDINGS.md`. The Deep Den side is swept in `high_road_pass.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps - [x] data - [x] art (stand-ins) - [x] tiers - [x] crawl - [x] pace - [x] tests, validate - [x] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Area | Place | What |
+|---|---|---|
+| 1 | `mill_cellars` ("The Karvar Cellars"), map kept | bricked arch `A` (lock: `cellar_key` from the captain's loot, tn 12, force 13) -> `N` stairs to 2; breach `K` moved to 3; `knows_mill` gate dropped |
+| 2 | `karvar_shrines` 26 × 22, new | six sealed rooms off a hall; shrines, urns, bones, idol, lamps; family-lists (`lists_read`); mother-ghost NPC (`spectre` art; read the names -> `names_given`, free_lizards +15); ghosts (`docile`, peace `names_given`); one lizard skeleton guarding the oldest room (`shrine_offerings`); broken back wall `X` -> 3 |
+| 3 | `karvar_breach` 16 × 12, new | gnoll tunnel: raiders (`gnollDaughter` + `gnollScout`, peace `den_audience`/`musk`), a carrier NPC, loose-roof trap; `D` <-> `hr_den` `B` |
+
+Also: faction `free_lizards`; monster `lizardSkeleton` (tier 3, M 1.3; one per room); captain renamed Warden-Captain Irit
+Malo (id `captain_hollis` kept). Not built: cattle-pen tunnel mouth; ghosts turning hostile on looting (`shrines_looted`);
+quests "Family-lists", "Fill the cellars"; Pixel Crawler cellar tiles.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Breach: a stairs link between area 3 and the Den's B9 (and a tunnel mouth by the cattle pens). It is an early path into a Tier II area for a Tier I party. Default: open from the cellar side, the Den side warns (musk, bones, laughter) at the door. Two-way, or gnolls collapse it behind you?
 2. The Free Lizards' cell: new faction (`free_lizards`), or fold into an existing one (`hegemony_dissidents`)? Bible names the cell, no leader (unsure). Default: new, standing only, no leader.
 3. Ghosts. `ghost` blurb: swords pass through it. A party with no magic cannot hurt one. Default: ghosts hostile only if disturbed, and avoidable, so no counter is forced. OK, or give a mundane way (silvered, salt, shrine lamps)?

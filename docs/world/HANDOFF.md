@@ -57,6 +57,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Karvar cellars (5.1 row 2, built 2026-12-05)
+- [ ] User to play: mill store arch (`cellar_key` off the captain) -> sealed rooms -> breach -> Deep Den.
+- [ ] Not built: plan "Built" list (pen tunnel mouth, ghosts hostile on looting, two quests, cellar tiles).
+
 ## High Road pass (5.1 row 1, built 2026-12-05)
 - [ ] User to play: warrens (bz_7_10 west), the pass (Mir Well to Sharjavar), the valley and the Camp, the den.
 - [ ] Not built: plan "Built" list (musk town penalty, goat path, toll bridge, Level duels, two quests, vat hazard,

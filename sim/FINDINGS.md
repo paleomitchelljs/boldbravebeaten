@@ -1,5 +1,11 @@
 # Simulation findings
 
+## Karvar cellars (2026-12-05; World 5.1 row 2)
+`lizardSkeleton` (new; `lizardfolk-skeleton` art): M 1.3-1.5 at L2 whatever its attributes (tireless, undead, slash
+resist 0.5 carry it); set tier 3, one per room. `--enc` 2 / 3 heroes: shrines guards (1) 88/100; breach raiders 100/100;
+mill boss 100/100. Crawl, party 3, n 20: `mill_cellars` 20/20, `karvar_breach` 19/20 (shrines: ghosts docile, skeleton
+only). Pace: 30, 48, 12 steps to see all.
+
 ## High Road pass: monsters, encounters, crawl, pace (2026-12-05; World 5.1)
 
 New monsters set to the plan's targets (`tools/tiers.js --n 24-32`): M measured.

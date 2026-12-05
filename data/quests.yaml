@@ -27,10 +27,10 @@ smuggler_cellar:
   name: The Cellars
   giver: captain_hollis
   faction: town_watch
-  summary: Goods move through the old mill cellars after dark. Hollis wants it stopped. Corvin wants it left alone. Both have their reasons.
+  summary: Goods move through the old mill cellars after dark. Irit Malo wants it stopped. Corvin wants it left alone. Both have their reasons.
   stages:
     - {text: "Clear the smugglers from the cellars beneath the old mill.", done_when: {flag: cellars_cleared}}
-    - {text: "Tell Captain Hollis the cellars are clear.", done_when: {flag: told_hollis_cellars}}
+    - {text: "Tell Warden-Captain Irit Malo the cellars are clear.", done_when: {flag: told_hollis_cellars}}
   reward: {gold: 80, xp: 120, standing: {town_watch: 15, cutthroats: -20}, renown: 2}
 
 temple_waters:
@@ -48,10 +48,10 @@ slave_road:
   name: The Slave Road
   giver: captain_hollis
   faction: town_watch
-  summary: The orcs raid the vales for labour. Hollis sent four men and has forty. The arithmetic is not in his favour.
+  summary: The orcs raid the vales for labour. Irit Malo sent four men and has forty. The arithmetic is not in the Watch's favour.
   stages:
     - {text: "Free the slaves in the orc quarry.", done_when: {flag: slaves_freed}}
-    - {text: "Tell Captain Hollis the slaves are free.", done_when: {flag: told_hollis_slaves}}
+    - {text: "Tell Warden-Captain Irit Malo the slaves are free.", done_when: {flag: told_hollis_slaves}}
   reward: {xp: 400, standing: {orc_company: -25}, renown: 4}
 
 arvir_bargain:
@@ -87,10 +87,10 @@ sarnak_scouts:
   name: The Fortress on the Lake
   giver: captain_hollis
   faction: town_watch
-  summary: "Something is building in the fortress on the lake south of Tarnhold. Hollis wants its warden dead before whatever it is finishes."
+  summary: "Something is building in the fortress on the lake south of Tarnhold. Irit Malo wants its warden dead before whatever it is finishes."
   stages:
     - {text: "Kill the sarnak warden in the fortress on the lake.", done_when: {flag: sarnak_warden_dead}}
-    - {text: "Tell Captain Hollis.", done_when: {flag: told_hollis_sarnaks}}
+    - {text: "Tell Warden-Captain Irit Malo.", done_when: {flag: told_hollis_sarnaks}}
   reward: {gold: 60, xp: 120, standing: {town_watch: 10}, renown: 2}
 
 palace_throne:

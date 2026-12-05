@@ -348,6 +348,15 @@ hegemony_traders:
   enemies: [hegemony_dissidents, migbo_pirates]
   ranks: [[0, Outsider], [10, Counter], [30, Scale-bearer], [60, Copper Lord]]
   perks: [[10, Hegemony market access], [30, Bulk trade prices], [60, Copper Scale contracts]]
+free_lizards:
+  name: The Free Lizards
+  blurb: "A cell of lizardfolk in Karvar who want the clearance of Beitijava proved and remembered. No leader anyone will name."
+  start: 0
+  kos: -60
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Friend of the names], [40, Keeper of the lists]]
+  perks: [[15, Safe houses in Karvar], [40, The cell's help]]
 hegemony_dissidents:
   name: The Broken Fang
   blurb: They remember the old clans — the ones the Hegemony swallowed. Some want independence. Some want revenge. All of them are willing to die for it, which makes them dangerous and hard to negotiate with.

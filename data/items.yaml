@@ -170,6 +170,8 @@ goods:
   shade_ash:
     {name: Shade ash, kind: part, value: 40, rarity: rare, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
+  cellar_key:
+    {name: Cellar key, kind: key, value: 1, rarity: common, blurb: "Brass, new. The smuggler captain's key to the bricked arch under the mill."}
   pen_key:
     {name: Pen-sergeant's key, kind: key, value: 1, rarity: common, blurb: "Iron, greasy, on a thong. Opens the slave pens and the cages at the mud pits."}
   contract_9741:
@@ -187,6 +189,11 @@ tables:
   # The High Road pass
   company_plate:
     - {w: 1, armor: plate, material: iron, coverage: half, craft: master}
+  cellar_captain:
+    - {w: 1, good: cellar_key}
+  shrine_offerings:
+    - {w: 3, gold: [5, 15]}
+    - {w: 1, good: salve}
   pen_sergeant:
     - {w: 1, good: pen_key}
   patient_silver:

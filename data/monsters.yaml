@@ -310,6 +310,24 @@ skeleton:
   traits: {tireless: true, undead: true, resist: {P: 0, S: 0.5}, finishes: true}
   feats: {}
   keepUnarmed: true
+lizardSkeleton:
+  name: Lizard skeleton
+  blurb: "A guard of lizard Beitijava, bricked in with the family it kept. Rotted harness, a bronze spear. Thrusts pass through; a mace breaks it."
+  faction: grave_cult
+  xp: 16
+  parts: {bone_dust: [1, 2]}
+  tier: 3
+  level: 2
+  glyph: "💀"
+  sprite: {art: lizardfolk-skeleton, kind: skeleton}
+  attrs: {STR: 3, CON: 2, DEX: 3, SPD: 4, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 0}
+  natural: []
+  weapons: [shortSpear]
+  craft: poor
+  traits: {tireless: true, undead: true, resist: {P: 0, S: 0.5}}
+  feats: {}
+  keepUnarmed: true
 skeletonSquad:
   name: Skeleton squad
   blurb: Three skeletons with swords and shields.

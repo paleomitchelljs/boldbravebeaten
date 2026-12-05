@@ -128,19 +128,19 @@ karvar:
     - {to: bz_8_8, label: "Out to the village green", arrive: I}
     - {to: temple_court, label: "The temple in the jungle", arrive: "<"}
     - {to: ember_hall, label: "The fire-goblin mine", arrive: "<"}
-    - {to: mill_cellars, label: "The old mill cellars", arrive: "<", requires: {flag: knows_mill}}
+    - {to: mill_cellars, label: "The old mill cellars", arrive: "<"}
   secrets: []
 
 # The cellars beneath the old mill (the user's smuggler cellar quest). A small dungeon in Karvar.
 mill_cellars:
-  name: The Old Mill Cellars
+  name: The Karvar Cellars
   kind: dungeon
-  blurb: Damp stone under the old mill. Crates, barrels, and people who would rather you hadn't come.
+  blurb: Damp stone under the old mill, lizard-cut and older than Karvar. Crates, barrels, people who would rather you hadn't come, and a bricked arch in the north wall.
   level: 1
   look: {wall: "#3a3634", floor: "#4a4640", ceiling: "#2a2826", fog: "#0a0908", torch: 1, tileset: orc_mine, light: 10}
   map:
-    - "######################"
-    - "######################"
+    - "########N#############"
+    - "########A#############"
     - "##..................##"
     - "##.g..........b.....##"
     - "##..................##"
@@ -155,12 +155,13 @@ mill_cellars:
     - "##..##......##......##"
     - "##..##..b.r.##......##"
     - "##..##......##......##"
-    - "##..##......##..<..K##"
+    - "##..##......##..<...##"
     - "######################"
     - "######################"
   legend:
     "<": {kind: stairs, to: karvar, sprite: none, label: "Up to the street"}
-    K: {kind: stairs, to: hr_den, at: B, sprite: none, label: "A breach in the old wall, gnoll-reek beyond"}
+    A: {kind: locked, label: "A bricked arch, lizard-cut, the mortar newer than the stone", key: cellar_key, tn: 12, forceTn: 13, text: "Beyond the bricks, a low aisle and the smell of old incense."}
+    N: {kind: stairs, to: karvar_shrines, at: U, sprite: none, label: "The sealed rooms, down a step"}
     c: {kind: prop, sprite: stoneblocks, solid: false, label: "Crates stacked against the wall"}
     b: {kind: prop, sprite: barrels, label: "Barrels"}
     g: {kind: monster, encounter: guards, label: "A smuggler on watch"}
@@ -170,10 +171,88 @@ mill_cellars:
   encounters:
     guards: {foes: [{monster: smuggler}], text: "A smuggler drops what he's carrying and pulls a club."}
     storeroom: {foes: [{monster: smuggler}, {monster: smuggler}], text: "Two smugglers sorting crates look up and reach for weapons."}
-    boss: {foes: [{monster: smugglerBoss}, {monster: smuggler}], flags: [cellars_cleared], text: "The captain puts down his ledger and draws his sword. The other one grabs a club. Neither of them looks surprised."}
+    boss: {foes: [{monster: smugglerBoss}, {monster: smuggler}], flags: [cellars_cleared], loot: cellar_captain, text: "The captain puts down his ledger and draws his sword. The other one grabs a club. Neither of them looks surprised."}
   wandering:
     - {w: 1, foes: [{monster: smuggler}], text: "A smuggler carrying a crate drops it and pulls a knife."}
     - {w: 4, nothing: true}
+  secrets: []
+
+# Karvar cellars area 2 (docs/world/dungeons/karvar_cellars.md): the walled-in dead of lizard Beitijava.
+karvar_shrines:
+  name: The Sealed Rooms
+  kind: dungeon
+  blurb: "Household shrines bricked up whole when Beitijava was cleared: lamps, urns, names on the shelves, and the families still in them."
+  level: 2
+  look: {wall: "#3a3634", floor: "#46423a", ceiling: "#22201c", fog: "#08080a", torch: 1, tileset: orc_mine, light: 8}
+  map:
+    - "##########################"
+    - "##########################"
+    - "##.......###..###.......##"
+    - "##.s.u...###..###....X..##"
+    - "##..b....###..###...k.u.##"
+    - "##.l.....###..###.......##"
+    - "##.......##....##.....i.##"
+    - "####..#####....####..#####"
+    - "####w.#####..f.####..#####"
+    - "##.......##.............##"
+    - "##.s..u..##........w....##"
+    - "##...m......b..##....l..##"
+    - "##.l...........##....s..##"
+    - "##.......##....##.......##"
+    - "####..#####....###########"
+    - "####..#####....###########"
+    - "##..........f...........##"
+    - "##.u.s...............u..##"
+    - "##..b..l............s...##"
+    - "##.......##.U..##.......##"
+    - "##########################"
+    - "##########################"
+  legend:
+    U: {kind: stairs, to: mill_cellars, at: N, sprite: none, label: "Up through the arch to the mill store"}
+    X: {kind: stairs, to: karvar_breach, at: S, sprite: none, label: "The back wall, broken from outside: a gnoll tunnel"}
+    s: {kind: prop, sprite: altar, label: "A household shrine, its lamp long out"}
+    u: {kind: prop, sprite: liz_urns, label: "Burial urns, lids sealed with wax"}
+    b: {kind: prop, sprite: liz_bones, label: "Bones, laid out as if asleep"}
+    i: {kind: prop, sprite: liz_idol, label: "An ancestor-idol, older than the rest"}
+    f: {kind: prop, sprite: brazier, label: "A shrine lamp, someone has lit it"}
+    l: {kind: note, sprite: none, sets: [lists_read], label: "A family-list on the shelf", text: "Names in lizard script, a family to a strip of hide: grandmother to newest egg, the last line left unfinished. The whole street is here, room by room."}
+    m: {kind: npc, npc: mother_ghost, label: "A pale figure among the urns, calling names"}
+    w: {kind: monster, encounter: ghosts, label: "Something cold drifts between the rooms"}
+    k: {kind: monster, encounter: guards, label: "Lizard skeletons standing guard over the oldest room"}
+  encounters:
+    ghosts: {foes: [{monster: ghost}], docile: true, peaceFlags: [names_given], text: "The cold gathers into a shape, and the shape turns its face to you."}
+    guards: {foes: [{monster: lizardSkeleton}], flags: [shrine_guards_down], loot: shrine_offerings, text: "A skeleton in rotted lizard harness lifts its spear, the way it was told to a hundred years ago."}
+  secrets: []
+
+# Karvar cellars area 3: the gnolls' tunnel from the Deep Den (High Road B).
+karvar_breach:
+  name: The Breach
+  kind: dungeon
+  blurb: "A raw tunnel clawed through the cellar wall, reeking of musk. It goes down toward the gnolls' den."
+  level: 3
+  look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0806", torch: 0, tileset: orc_mine, light: 6}
+  map:
+    - "################"
+    - "################"
+    - "##S.....########"
+    - "##..r...########"
+    - "####........####"
+    - "######..T...####"
+    - "######..v...####"
+    - "########...c..##"
+    - "########..r...##"
+    - "##########...D##"
+    - "################"
+    - "################"
+  legend:
+    S: {kind: stairs, to: karvar_shrines, at: X, sprite: none, label: "Back through the broken wall to the sealed rooms"}
+    D: {kind: stairs, to: hr_den, at: B, sprite: none, label: "Down to the Deep Den: musk, bones, and laughter"}
+    r: {kind: monster, encounter: raiders, label: "Red Daughters in the tunnel"}
+    c: {kind: npc, npc: carrier, label: "A carrier with a sack of cellar loot"}
+    v: {kind: prop, sprite: bones, label: "Gnawed bones"}
+    T: {kind: trap, tn: 9, disarm: 12, trigger: plate, label: "A loose roof over raw earth", tell: "clods drop from the roof when anything moves", how: "The gnolls dug fast and propped nothing.", effect: {blow: {name: "The roof", damage: [0, 0, 10], motion: power, aim: head}}, bypass: [edge, mark], text: "The roof slumps in on you."}
+  encounters:
+    raiders: {foes: [{monster: gnollDaughter}, {monster: gnollScout}], peaceFlags: [den_audience, musk], text: "Two gnolls coming up the tunnel stop, sniff, and start to laugh."}
   secrets: []
 
 sarnak_fort:
@@ -442,7 +521,7 @@ hr_den:
     - "####################################################"
   legend:
     S: {kind: stairs, to: bz_7_10, at: H, sprite: none, label: "The shaft, up to the Outer Warrens"}
-    B: {kind: stairs, to: mill_cellars, at: K, sprite: none, label: "The breach: old lizard cellars beyond, and Karvar above them"}
+    B: {kind: stairs, to: karvar_breach, at: D, sprite: none, label: "The breach: old lizard cellars beyond, and Karvar above them"}
     R: {kind: stairs, to: bz_7_10, at: R, sprite: none, label: "The Red Daughters' run: a raid tunnel heading south"}
     M: {kind: npc, npc: mboa, sprite: {art: gnoll, artTint: "#8a8a6a", kind: orc_warrior, scale: 0.9}, label: "Mboa, asleep by the shaft. One ear turns to you."}
     k: {kind: monster, encounter: carriers, label: "Carriers in their galleries"}
