@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: ce691e1b
+Last updated at commit: e3baef1e
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
@@ -11,11 +11,11 @@ magic wait unless the user says.
 
 0. **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only, stop at balance 1791.
-1. Phase 5.1, `docs/world/DUNGEONS.md` row 1, High Road pass (`docs/world/dungeons/high_road_pass.md`). Its
-   "Rulings wanted" (11) were put to the user 2026-11-30: record the answers in the plan (Status: ruled <date>), then
-   build on a branch: maps (overlays A, C, D; doors B, D2, E), data, encounters (stand-ins), checks, sims; tick the
-   plan and the DUNGEONS row. No answers: ask again; don't build on defaults.
-2. Then rows 2+ in order, each plan's rulings asked before building.
+1. Phase 5.1 row 1, High Road pass: built 2026-12-05 (e3baef1e, merged to main). Waits on the user playing it; open
+   items in `docs/world/HANDOFF.md` "High Road pass". Tick "user played" in its plan and the DUNGEONS row when they do.
+2. Row 2, Karvar cellars (`docs/world/dungeons/karvar_cellars.md`): put its "Rulings wanted" to the user; record the
+   answers (Status: ruled <date>); build on a branch. No answers: ask again; don't build on defaults. The den's
+   breach (`hr_den` B <-> `mill_cellars` K) already joins the cellars. Then rows 3+ the same way.
 3. After editing `assets/world/cities.yaml`: full `node tools/citygen.js` (not `--only`: names shift), then
    `tools/buildings.py` per town, `node tools/worldgen.js assets/world/w1-layout.yaml`, `node tools/bundle.js`.
    `node tools/sitegaps.js` checks site overlap. Preview: `node tools/worldpage.js` on worldgen `--json`; republish
@@ -26,7 +26,7 @@ magic wait unless the user says.
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: High Road pass rulings, then build. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: High Road built; Karvar cellars rulings. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 
