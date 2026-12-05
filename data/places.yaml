@@ -155,11 +155,12 @@ mill_cellars:
     - "##..##......##......##"
     - "##..##..b.r.##......##"
     - "##..##......##......##"
-    - "##..##......##..<...##"
+    - "##..##......##..<..K##"
     - "######################"
     - "######################"
   legend:
     "<": {kind: stairs, to: karvar, sprite: none, label: "Up to the street"}
+    K: {kind: stairs, to: hr_den, at: B, sprite: none, label: "A breach in the old wall, gnoll-reek beyond"}
     c: {kind: prop, sprite: stoneblocks, solid: false, label: "Crates stacked against the wall"}
     b: {kind: prop, sprite: barrels, label: "Barrels"}
     g: {kind: monster, encounter: guards, label: "A smuggler on watch"}
@@ -212,90 +213,120 @@ sarnak_fort:
 
 # The castle (key 2): the gate hall, a cross passage, the throne room with its marble pillars, the warlord's and the
 # emissaries' rooms off it, the prophet's shrine, the armoury, the mess and the barracks.
+# The Camp (High Road pass area E; docs/world/dungeons/high_road_pass.md): a moated stone fort that every orc calls a
+# camp. Bible plan, 56 x 48. Ways through: the pit duel, the moat culvert, the counting-house.
 orc_castle:
-  name: The Orc Castle
+  name: The Camp
   kind: dungeon
-  blurb: Grey-blue stone, green marble, the legion's banners on every wall. The emperor's throne sits under a gold coin the size of a shield.
-  level: 3
+  blurb: A moated stone fort that every orc calls a camp. Two hundred and fifty-nine years of ash jars, and a company still waiting to be paid.
+  level: 5
   look: {wall: "#283438", floor: "#24402f", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: orc_castle, light: 18}
   map:
-    - "##################################"
-    - "##################################"
-    - "##.......##............##.......##"
-    - "##.e...e.##...z|T||z...##.....e.##"
-    - "##..Y..........||||....O....L...##"
-    - "##.......##..o...E..o..##.......##"
-    - "##....k..##............##.m...H.##"
-    - "##.......##...g....g...##.......##"
-    - "#####.#####..o......o..#####.#####"
-    - "#####.#####............#####.#####"
-    - "##.a.....##............##.w...w.##"
-    - "##.....P.##............##.....u.##"
-    - "#####.##########..##########.#####"
-    - "#####.##########..##########.#####"
-    - "###.......r..........r.........###"
-    - "#######.########..########.#######"
-    - "#######.########..########.#######"
-    - "##..........##......##..........##"
-    - "##..........##.z..z.##.p.p.p.p..##"
-    - "##..t...t...##......##..........##"
-    - "##..........##..G...##..........##"
-    - "##....M.....##......##....B.....##"
-    - "##........b.##......##..........##"
-    - "##.c........##......##.p.p.p..x.##"
-    - "##..........##..SS..##..........##"
-    - "##################################"
-    - "##################################"
-    - "##################################"
+    - "########################################################"
+    - "########################################################"
+    - "##.................##..............##.................##"
+    - "##............d....##..............##..w...w...w...w..##"
+    - "##..p...p...p...p..##...z||||||z...##.................##"
+    - "##.................##....||T|||....##.................##"
+    - "##........B........##....|||L||....##.................##"
+    - "##..p...p...p...p..##....||||||....##.................##"
+    - "##...........................................u........##"
+    - "##.................##....g....g....##.................##"
+    - "##..p...p...p...p..##..............##.................##"
+    - "##....b............##..o........o..##.................##"
+    - "##.................##..............##...k.........k...##"
+    - "##..p...p...p...p..##..............##.................##"
+    - "##.................##.n............##.................##"
+    - "#########..##########..............#####################"
+    - "#########..##########..............#####################"
+    - "##.................##..............##.................##"
+    - "##.................##..............##.................##"
+    - "##..j...j...j...j..##..o........o..##.....m.....m.....##"
+    - "##.................##..............##........h........##"
+    - "##.................##..............##.................##"
+    - "##..j...j...j...j.....................................##"
+    - "##.................##..............##.................##"
+    - "##........J........##..............##.................##"
+    - "##..j...j...j...j..##..o........o..##.................##"
+    - "##.................##..............##.............X...##"
+    - "##.................##.......Z......##...b............C##"
+    - "##..j...j...j...j..##..............##.................##"
+    - "##.................##..............##.................##"
+    - "#########..################..###########################"
+    - "#########..################..###########################"
+    - "##.................##..............##.................##"
+    - "##.................##..............##.................##"
+    - "##..K..............##..............##....m........H...##"
+    - "##.................##...a......c...##.................##"
+    - "##.................##..............##........f........##"
+    - "##.....v....v......##..............##.................##"
+    - "##....................................................##"
+    - "##.......I............................................##"
+    - "##.................##......e.......##.................##"
+    - "##.....v....v......##..............##.................##"
+    - "##.................##..s...........##.......l.........##"
+    - "##.................##.........G....##..............x..##"
+    - "##.............r...##..............##.................##"
+    - "##.................##..............##.................##"
+    - "###########################..###########################"
+    - "###########################SS###########################"
   legend:
-    O: {kind: pickup, good: orcbane_oil, text: "A flask in a slave's hiding place behind the pillar, marked with a broken tusk."}
-    S: {kind: stairs, to: bz_7_9, at: G, sprite: none, label: "Out through the gate to the valley"}
-    T: {kind: prop, sprite: throne, label: "A stone throne heaped with furs, braziers either side; over it, set in the wall, a gold coin the size of a cartwheel", on: "|"}
-    E: {kind: monster, encounter: emperor, label: "The emperor"}
-    o: {kind: prop, sprite: pillar, label: "A pillar of green marble"}
+    S: {kind: stairs, to: bz_7_9, at: G, sprite: none, label: "Out through the gate and over the drawbridge"}
+    C: {kind: stairs, to: bz_7_9, at: C, sprite: none, label: "The moat culvert: a grate under the counting-house, and cold water"}
+    T: {kind: prop, sprite: throne, label: "Islag's seat, set on the jawbone of a great beast the company killed in its first year", on: "|"}
+    L: {kind: monster, encounter: hall, label: "Warlord Islag", hide: {any: [{flag: islag_dead}, {flag: pit_won}]}, on: "|"}
+    g: {kind: monster, encounter: throneguard, label: "An officer of the company"}
+    o: {kind: prop, sprite: pillar, label: "A pillar"}
     z: {kind: prop, sprite: brazier, label: "A brazier"}
-    g: {kind: monster, encounter: throneguard, label: "The throne guard"}
-    L: {kind: monster, encounter: warlord, label: "The warlord's quarters"}
-    m: {kind: prop, sprite: maptable, label: "A table spread with maps of the vales, a knife through Tarnhold"}
-    H: {kind: chest, label: "The warlord's strongbox", loot: relic_cache, rolls: 2, tn: 12}
-    e: {kind: prop, sprite: bed, label: "A bed of planks and furs"}
-    Y: {kind: monster, encounter: emissaries, label: "The emissaries"}
-    k: {kind: prop, sprite: chest, label: "An iron-bound chest of gifts for the tribes"}
-    a: {kind: prop, sprite: altar, label: "An altar with a green flame burning on a skull"}
-    P: {kind: monster, encounter: prophet, label: "The prophet"}
-    w: {kind: prop, sprite: rack, label: "A rack of axes and clubs"}
-    u: {kind: chest, label: "The armoury's chest", loot: relic_cache, rolls: 1, tn: 10}
-    t: {kind: prop, sprite: feast, label: "A long table with meat and tankards"}
-    c: {kind: prop, sprite: cauldron, label: "A cauldron over a fire"}
+    n: {kind: note, label: "The company's muster rolls", text: "Two hundred and fifty-nine years of rolls, nailed up by year. Every name has a pay-tag number and a column for the Debt, and every column is unpaid."}
+    Z: {kind: note, label: "A sealed stair", text: "Stone steps under the hall, going down, sealed with mortar older than the walls round it. Froglok marks in the lintel. No orc will say what is below."}
+    p: {kind: prop, sprite: pallet, label: "A bunk"}
     b: {kind: prop, sprite: barrels, label: "Barrels and crates"}
-    M: {kind: monster, encounter: mess, label: "Orcs at their meat"}
-    p: {kind: prop, sprite: pallet, label: "A straw pallet"}
-    x: {kind: prop, sprite: furs, label: "A heap of furs"}
-    B: {kind: monster, encounter: barracks, asleep: true, label: "Legionnaires asleep"}
+    d: {kind: note, label: "Dice and letters", text: "Dice, pay-tags, and letters home that no one will carry: addressed to towns across the sea that may not exist any more."}
+    B: {kind: monster, encounter: barracks, asleep: true, label: "The barracks, asleep"}
+    w: {kind: prop, sprite: rack, label: "A rack of company plate: eastern lamellar of lacquered iron"}
+    u: {kind: chest, label: "The armoury's chest", loot: company_plate, rolls: 1, tn: 12}
+    k: {kind: prop, sprite: chest, label: "A chest of lacquer and spare lames"}
+    j: {kind: prop, sprite: barrels, label: "Shelves of ash jars, by muster year"}
+    J: {kind: note, label: "The jar-rooms", text: "Thousands of clay jars, shelved by muster year, each with a name scratched in the lid. Nobody guards them. No orc would rob them, and none of them think anyone else would dare."}
+    h: {kind: monster, encounter: counting, label: "Paymaster Hilth at the Debt-ledger"}
+    m: {kind: prop, sprite: maptable, label: "A clerk's desk, ledgers and a counting-board"}
+    X: {kind: chest, label: "An iron box under the paymaster's desk", loot: contract_box, rolls: 1, tn: 13}
+    K: {kind: note, label: "The pit", text: "A ring of trodden sand, bones in the corners. Orcs fight here for rank, and outsiders who want to be heard. A challenge to the Warlord is given in the hall and fought here."}
+    v: {kind: prop, sprite: bones, label: "Bones in the pit's corner"}
+    I: {kind: monster, encounter: pit_duel, label: "Islag waits in the pit", requires: {flag: pit_challenge}, hide: {any: [{flag: islag_dead}, {flag: pit_won}]}}
+    r: {kind: monster, encounter: patrol, label: "Two of the company on watch"}
+    a: {kind: prop, sprite: cauldron, label: "The smithy's forge"}
+    c: {kind: prop, sprite: barrels, label: "The well"}
+    e: {kind: monster, encounter: drill, label: "Legionnaires at drill"}
     G: {kind: monster, encounter: gatehall, label: "Guards inside the gate"}
-    r: {kind: monster, encounter: patrol, label: "A patrol in the passage"}
+    s: {kind: prop, sprite: banner, label: "The company's banner"}
+    f: {kind: npc, npc: ilu_jamar, sprite: {art: ambassador, kind: rogue, tint: "#8a8a92"}, label: "Ilu Jamar, the Assay's factor"}
+    H: {kind: chest, label: "The factor's strongbox", loot: relic_cache, rolls: 1, tn: 12}
+    l: {kind: note, label: "The factor's letters", sets: [factor_letters], text: "Letters in a neat Assay hand: slaves bought, steel sold, and the buyers' names in four cities. One is signed in Kesvar Daap's own cipher."}
+    x: {kind: prop, sprite: bed, label: "A good bed"}
   encounters:
-    gatehall: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}], text: "The guards inside the gate step together, spears crossing. They've drilled this."}
-    patrol: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "A patrol turns the corner at a jog, shields already up."}
-    mess: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Orcs come up from the benches, knives still in their hands."}
-    barracks: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "A sleeper wakes, bellows, and the other two roll out of their cots reaching for shields."}
-    prophet: {foes: [{monster: orcProphet}], text: "The prophet turns from the green flame and says your name, which he should not know. He looks sorry about what comes next."}
-    emissaries: {foes: [{monster: orcEmissary}, {monster: orcEmissary}], text: "The emissaries draw their fine swords with genuine regret. They were the ones who argued for negotiation."}
-    warlord: {foes: [{monster: orcWarlord}], text: "The warlord looks up from his maps. He knows what the maps say. He reaches for the greatsword."}
-    throneguard: {foes: [{monster: orcCenturion}, {monster: orcCenturion}], text: "The throne guard close in from behind the green pillars, unhurried. They have done this before."}
-    emperor: {foes: [{monster: orcEmperor}], flags: [orc_emperor_dead], text: "The emperor rises from his throne and takes up the spear. He has been waiting for this his whole life."}
+    gatehall: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}], peaceFlags: [debt_gate_paid], text: "The guards inside the gate step together, spears crossing. They've drilled this."}
+    patrol: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Two of the company turn at a jog, shields already up."}
+    drill: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "The drill breaks off, and the line turns on you. They are very good at this."}
+    barracks: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}, {monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "A sleeper wakes and bellows, and the whole room rolls out of its bunks. There are two hundred bunks."}
+    throneguard: {foes: [{monster: orcCenturion}], text: "An officer steps between you and the seat."}
+    hall: {foes: [{monster: orcWarlord}, {monster: orcCenturion}], parley: islag, flags: [islag_dead], text: "Islag stands. \"Show me the money or show me your sword.\" You have chosen the sword."}
+    pit_duel: {foes: [{monster: orcWarlord}], parley: islag, flags: [pit_won, islag_dead], standing: {orc_company: 25}, text: "The company packs the pit's rim. Islag steps onto the sand and sets his spear. It is a fair fight, by the letter."}
+    counting: {foes: [{monster: orcPaymaster}, {monster: orcLegionnaire}], parley: hilth, text: "Hilth sighs, takes off his spectacles and folds them. The clerk behind him draws."}
   wandering:
-    - {w: 1, foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Castle guards round the corner at a march, spears levelled."}
+    - {w: 1, foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Two of the company round the corner at a march, spears levelled."}
     - {w: 4, nothing: true}
   secrets: []
 
-# The slaver caves (key 4): galleries hacked out of the quarried hill, the slaves' pens, the overseers' room, the ore
-# store, and an old shaft going on down.
+# The slaver caves (High Road pass area D2; docs/world/dungeons/high_road_pass.md): the iron mine under the quarried
+# hill, froglok debt-labour from Ixiumu's shore villages, the pens, the overseers' room. Ways through: the revolt
+# (Umezi, at the quarry), the pen-sergeant's key, a fight in the galleries.
 orc_mines:
-  name: The Slaver Caves
+  name: The Mine
   kind: dungeon
-  blurb: Galleries hacked from grey stone. Slaves at the rock face, overseers with clubs. The empire runs on this.
-  level: 2
+  blurb: Iron galleries hacked from grey stone under the quarry. Froglok captives at the face, overseers with clubs. The company calls it debt-labour.
+  level: 3
   look: {wall: "#222426", floor: "#3a3c3e", ceiling: "#1a1b1c", fog: "#060606", torch: 1, tileset: orc_mine, light: 16}
   map:
     - "####################################"
@@ -317,7 +348,7 @@ orc_mines:
     - "####......#######..#######..v...####"
     - "####.v....#######..#######......####"
     - "####.........................m..####"
-    - "####...m....x.......g...........####"
+    - "####...m....x.......g......P....####"
     - "####...................x........####"
     - "####......................##########"
     - "####......######....################"
@@ -329,7 +360,7 @@ orc_mines:
   legend:
     S: {kind: stairs, to: bz_7_9, at: M, sprite: none, label: "Out to the quarry and the valley"}
     z: {kind: prop, sprite: pallet, label: "A straw pallet"}
-    G: {kind: note, sets: [slaves_freed], label: "The slave pens", text: "Slaves asleep on straw in a pen of stakes, too exhausted to wake for you. You pull the stakes loose. Some of them wake, blinking. One says thank you; the rest just walk toward the light."}
+    G: {kind: locked, label: "The slave pens", key: pen_key, tn: 12, forceTn: 14, sets: [slaves_freed], standing: {orc_company: -10}, text: "Frogloks asleep on straw behind a fence of stakes and a chained gate: forty of them, from Ixiumu's shore villages.", alt: [{label: "Give Umezi's signal", requires: {flag: quarry_revolt}, sets: [slaves_freed], standing: {orc_company: -10}, opens: true, text: "You rap twice on the stakes. Inside, forty frogloks are already awake. The gate comes off its chain from within, and they go up the galleries fast, toward Umezi and the quarry."}]}
     q: {kind: prop, sprite: bucket, label: "A bucket of water"}
     o: {kind: monster, encounter: overseers, label: "The overseers' room"}
     t: {kind: prop, sprite: maptable, label: "A table with a tally of stone and slaves"}
@@ -343,15 +374,103 @@ orc_mines:
     v: {kind: prop, sprite: rubble, label: "Spoil from the face"}
     x: {kind: prop, sprite: ladder, label: "A ladder"}
     g: {kind: monster, encounter: gallery, label: "A slaver in the first gallery"}
+    P: {kind: monster, encounter: pens, label: "The pen-sergeant, keys at his belt"}
     D: {kind: note, label: "An old shaft", text: "A shaft going straight down, a rope ladder rotted to its last rungs. Cold air rises from below."}
   encounters:
     gallery: {foes: [{monster: orcSlaver}], text: "A slaver turns from the slaves he was counting, club already raised."}
     cut: {foes: [{monster: orcSlaver}, {monster: orcLegionnaire}], text: "The slavers at the cut leave off their shouting and come at you."}
     store: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Two guards by the stone pile get to their feet, reaching for spears."}
+    pens: {foes: [{monster: orcSlaver}, {monster: orcLegionnaire}], loot: pen_sergeant, text: "The pen-sergeant stands, a ring of keys swinging at his belt. \"Nobody comes down here without a tag.\""}
     overseers: {foes: [{monster: orcCenturion}, {monster: orcSlaver}], text: "The overseers look up from their tally of stones and slaves. One reaches for his whip, the other for his sword."}
   wandering:
     - {w: 1, foes: [{monster: orcSlaver}], text: "A slaver with a whip coiled at his belt spots you and reaches for his club."}
     - {w: 3, nothing: true}
+  secrets: []
+
+# The Deep Den (High Road pass area B; docs/world/dungeons/high_road_pass.md): warm, close tunnels under the warrens.
+# Bible plan scaled to 52 x 44. Ways through: an audience on the hide-bed, the adit's side tunnels, the Packmother.
+hr_den:
+  name: The Deep Den
+  kind: dungeon
+  blurb: Warm, close tunnels under the hill, smelling of marrow and musk. Laughter carries a long way down here, and it means things.
+  level: 4
+  look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0705", torch: 1, tileset: orc_mine, light: 9}
+  map:
+    - "####################################################"
+    - "####.###########.##################.........########"
+    - "####.###########.##################.........########"
+    - "#.......#####........###########..........H.########"
+    - "#...S...#####..k.....###########.......i......######"
+    - "##...M.######.......z..#########....l.........######"
+    - "###...######......z....#########..............######"
+    - "###...######.z.........########...............######"
+    - "####..######.....##.....#######...............######"
+    - "####....##......####....######......######....######"
+    - "####....##......#####...######......######....######"
+    - "####.............#####..######....#######d.....#####"
+    - "######...........######...........#######......#####"
+    - "######..............#####.................##########"
+    - "#####..n......#.....#####.................##########"
+    - "#####.........############................##########"
+    - "####.....q.....###########.....#.d....P....#########"
+    - "#####.........############....###.......f.##########"
+    - "#####......z..#######...#.....###.........##########"
+    - "######.......########...#.....###..........#########"
+    - "#########...#########..........##..........#########"
+    - "#####################......v...#............########"
+    - "#####################..t.......#............########"
+    - "####################.........................#######"
+    - "############.#######......r.........####.....#######"
+    - "############.#######...............######v.....#####"
+    - "############...#####.........t.....######......#####"
+    - "############...#####...............#####....R...####"
+    - "############...#####.................###.......#####"
+    - "#############........................###.....#######"
+    - "#############..c............................########"
+    - "#############..............................#########"
+    - "#############.............##...........#.###########"
+    - "############.....A.......#####.......###############"
+    - "#############...........########.....###############"
+    - "#############.......c...#########.....##############"
+    - "##############T.........#########.....##############"
+    - "################.......###########.#..##############"
+    - "#################......#############......##########"
+    - "##################.....############...B...##########"
+    - "###################....#############.....###########"
+    - "######################################.#############"
+    - "####################################################"
+    - "####################################################"
+  legend:
+    S: {kind: stairs, to: bz_7_10, at: H, sprite: none, label: "The shaft, up to the Outer Warrens"}
+    B: {kind: stairs, to: mill_cellars, at: K, sprite: none, label: "The breach: old lizard cellars beyond, and Karvar above them"}
+    R: {kind: stairs, to: bz_7_10, at: R, sprite: none, label: "The Red Daughters' run: a raid tunnel heading south"}
+    M: {kind: npc, npc: mboa, sprite: {art: gnoll, artTint: "#8a8a6a", kind: orc_warrior, scale: 0.9}, label: "Mboa, asleep by the shaft. One ear turns to you."}
+    k: {kind: monster, encounter: carriers, label: "Carriers in their galleries"}
+    z: {kind: prop, sprite: pallet, label: "A bed of hides"}
+    i: {kind: monster, encounter: iirajou, label: "Iirajou, a grey ribbon at her throat"}
+    H: {kind: chest, label: "A purse of silver under the hides", loot: patient_silver, rolls: 1, tn: 10}
+    l: {kind: note, label: "A ribbon and a list", sets: [heir_trade_found], text: "A grey hospice ribbon of the Quiet Houses, and a buyer's list in Barjiy script: dates, places on the road, and 'fresh' written beside each. The Patient buys the road's dead from someone in this den."}
+    q: {kind: monster, encounter: birthing, label: "The birthing den"}
+    n: {kind: note, label: "Pups", text: "Pups in a heap on warm hides, nursing mothers round them. Every gnoll on the road would know what you did here, and none would forget."}
+    P: {kind: monster, encounter: packmother, label: "Packmother Mouzriira on the hide-bed"}
+    f: {kind: prop, sprite: bed, label: "The hide-bed over warm stones"}
+    d: {kind: monster, encounter: daughter, label: "A daughter in a side passage"}
+    r: {kind: monster, encounter: marrow, label: "The marrow-hall: a fight for rank"}
+    t: {kind: prop, sprite: bones, label: "Cracked marrow-bones"}
+    v: {kind: prop, sprite: bones, label: "A heap of bones"}
+    A: {kind: trap, tn: 9, disarm: 12, trigger: plate, label: "Rotten props under a sagging roof", tell: "the props here are black and soft, and grit trickles from the roof when anything moves", how: "An old silver-lead adit; a footfall on the loose boards brings the roof down.", effect: {blow: {name: "The roof", damage: [0, 0, 14], motion: power, aim: head}}, bypass: [edge, mark], text: "The props give and the roof comes down."}
+    c: {kind: prop, sprite: minecart, label: "An ore cart from failed Beitjavar, its wheels rusted to the rail"}
+    T: {kind: prop, sprite: scaffold, label: "Rotten props"}
+  encounters:
+    carriers: {foes: [{monster: gnollCarrier}, {monster: gnollCarrier}], docile: true, parley: mboa, text: "The carriers get up slowly, scrapers in hand, looking past you for a daughter."}
+    iirajou: {foes: [{monster: gnollDaughter, sprite: {art: gnoll, artTint: "#9a9aa4"}}, {monster: gnollDaughter}], parley: iirajou, flags: [iirajou_dead], text: "Iirajou smooths her ribbon and nods to her sister. \"Mother eats the dead. I sell them. You, I will do neither with.\""}
+    birthing: {foes: [{monster: gnollDaughter}, {monster: gnollCarrier}], docile: true, flags: [den_massacre], standing: {old_den: -100, red_daughters: -60, carriers: -60}, text: "A mother rises over the pups, teeth bared, and another behind her."}
+    packmother: {foes: [{monster: gnollPackmother}, {monster: gnollDaughter}, {monster: gnollDaughter}], parley: mouzriira, peaceFlags: [den_audience], flags: [packmother_dead], text: "Mouzriira heaves up off the hides. The long, low laugh she gives is grief, and her daughters come out of the side passages."}
+    daughter: {foes: [{monster: gnollDaughter}], peaceFlags: [den_audience], text: "A daughter steps out of the side passage, spear low."}
+    marrow: {foes: [{monster: gnollDaughter}, {monster: gnollScout}, {monster: gnollScout}], peaceFlags: [den_audience], text: "The fight for rank stops. Every head turns. Then the winner and her sisters come for you, laughing."}
+  wandering:
+    - {w: 1, foes: [{monster: gnollScout}, {monster: gnollScout}], text: "Two scouts come down the tunnel at a lope, whooping."}
+    - {w: 4, nothing: true}
   secrets: []
 
 # ---- The temple (prototype dungeon 1; plan in archive/docs/world/temple-build-notes.md) ----------------------------------------
@@ -2657,6 +2776,71 @@ moelra:
       blurb: "Lady Governor Ravamir and the mace in the Hall of Grants. Bounties posted at the door."
       npcs: []
       services: [{kind: bounty, name: "Colonial bounties"}]
+  secrets: []
+
+# Sharjavar, the pass town (High Road pass, area S; bible part_sharjavar.md). Its Draw is laid on the pass (layout site
+# `sharjavar`); these are the doors along it.
+sharjavar:
+  name: Sharjavar
+  kind: town
+  blurb: "One long muddy street between two toll gates, a cold saddle on the High Road. Everything is legal here, and everything has a price."
+  look: {sky: "#6a7480", ground: "#5a5048", accent: "#c8a05a"}
+  start: sharjavar_inn
+  locations:
+    - id: sharjavar_inn
+      name: "The inn on the Draw"
+      glyph: "🍺"
+      blurb: "Toll stew in one pot, black barley spirit, orc beer, and gnoll gin (do not)."
+      npcs: []
+      services: [{kind: inn, name: "A loft for the night"}]
+    - id: sharjavar_assay
+      name: "The Assay"
+      glyph: "⚖"
+      blurb: "The Great Scale on the ground floor; the Ledger room above it, where nobody goes uninvited. Every coin weighed."
+      npcs: []
+      services:
+        - kind: shop
+          id: sharjavar_assay
+          name: "Receipts, seals and weighed coin"
+          buys: [good]
+          stock:
+            - {good: toll_receipt}
+            - {good: bandage}
+            - {good: salve}
+    - id: sharjavar_market
+      name: "The Hollow Market"
+      glyph: "🛒"
+      blurb: "Whatever the caravans bring: Isdi glass and steel going north, fish, hides and salvage coming south."
+      npcs: []
+      services:
+        - kind: shop
+          id: sharjavar_market
+          name: "Market goods"
+          buys: [good]
+          stock:
+            - {good: bandage}
+            - {good: arrows}
+            - {good: salve}
+            - {good: tonic}
+            - {good: herbs}
+    - id: sharjavar_alley
+      name: "Gods' Alley"
+      glyph: "🏮"
+      blurb: "A shed for every faith, rented by the month from the Assay: a froglok mourning-pool beside a lizard ancestor-shrine beside the Rite's missionary."
+      npcs: []
+      services: [{kind: healer, name: "Whichever priest is in"}]
+    - id: sharjavar_marshal
+      name: "The Marshal's Office"
+      glyph: "⭐"
+      blurb: "Bounties, called debts and lost-dog notices, nailed up beside the door."
+      npcs: []
+      services: [{kind: bounty, name: "Debts and bounties"}]
+    - id: sharjavar_level
+      name: "The Level"
+      glyph: "🎯"
+      blurb: "Trodden ground where duels are fought at noon, registered and taxed a tenth. Sellswords teach for coin between them."
+      npcs: []
+      services: [{kind: trainer, name: "Instruction"}]
   secrets: []
 
 umu:

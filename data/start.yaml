@@ -105,13 +105,13 @@ recruits:
   # An orc sellsword: a heavy chopping blade (a short sword until there is a falchion) behind a heater shield.
   - id: kalavar
     name: Kalavar
-    blurb: "Orc sellsword. Heavy blade, mail, no apologies."
+    blurb: "Orc sellsword, unpaid and tag-stripped, in a cage at the orc valley's mud pits. Heavy blade, mail, no apologies."
     place: bz_7_9
-    at: [54, 57]
+    at: [11, 29]          # beside his cage (High Road pass, D5): bought at 150, won in the mud, or freed
     join: {any: [{gold: 150}, {flag: kalavar_freed}, {flag: kalavar_duel_won}]}
     fee: 150
     feeFree: {any: [{flag: kalavar_freed}, {flag: kalavar_duel_won}]}
-    pitch: "The road south is thick with things that kill people, and I'm better at it than most of them. If your coin's good, so am I."
+    pitch: "The company stopped paying me, so I stopped fighting for it. They call that shame. I call it arithmetic. Get me out of here and I'll fight for you."
     kit: sword
     level: 1
     attrs: {STR: 8, CON: 7, DEX: 4, SPD: 4, INT: 3, WIL: 5, WIS: 4, CHA: 5}

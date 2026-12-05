@@ -28,8 +28,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
 
 - [ ] Starts (3.5): start blurbs are draft one-liners.
-- [ ] Followers (3.6): flags nothing sets yet: `ritromgago_done`, `ibrati_lodge_standing` (no Lodge faction),
-  `kalavar_freed`, `kalavar_duel_won` (no orc camp site); Kalavar only by gold (150). New Game offers every preset:
+- [ ] Followers (3.6): flags nothing sets yet: `ritromgago_done`, `ibrati_lodge_standing` (no Lodge faction).
+  Kalavar: cage at the mud pits, bz_7_9 [11, 29] (High Road, 2026-12-05). New Game offers every preset:
   ruled (the user, 2026-11-30): Beren, Cyrus, Lorc always pickable, not the only ones. Flags: `DUNGEONS.md` list.
 
 - [x] Checks (3.8): group size scales by level (`groupScale`, PROVISIONAL; gorgeHound off W1, raptors). Finer tuning
@@ -45,7 +45,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   none wired. Step 2 + 4 animations (ledger "Cycle of 2026-11-30"): gaps filled; the user's figures and the White
   (`the-white`) animated and in `art.yaml`, not yet given to monsters (phase 5). No idle anims for them.
   Step 3, sprites for the user to make: vampire; Kawe; human statue (Moelra's Clearer). Stand-ins (a monster drawn
-  with another figure's art) to check: legionnaire, slaver, warlord, prophet. Efreet lord now the efreeti drawn larger
+  with another figure's art) to check: legionnaire, slaver, warlord (now Islag, `orc-emperor`); prophet dropped. Efreet lord now the efreeti drawn larger
   (the user, 2026-11-30); Avatar of Fear kept unique. One efreet (ruled, the user 2026-11-30): the lord, with two fire
   elementals in the pit; lava-lake efreeti and `efreeti` monster dropped; mine plan updated (departs from bible draft).
 
@@ -56,6 +56,14 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Ngoumigami), Edhavab 0.5° E, Udhavab 1.8° E, Eimouch 1° E. Gaps < 3 squares left: Insoma-Inggomi 1.9,
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
+
+## High Road pass (5.1 row 1, built 2026-12-05)
+- [ ] User to play: warrens (bz_7_10 west), the pass (Mir Well to Sharjavar), the valley and the Camp, the den.
+- [ ] Not built: plan "Built" list (musk town penalty, goat path, toll bridge, Level duels, two quests, vat hazard,
+  one-on-one duels, Islag's money route). Arvir no longer in the valley; `arvir_bargain` unreachable.
+- [ ] Sharjavar's Barjiy buildings (`is_*`) overhang the 7-wide strip (screenshot 2026-12-05); kit scale (Art and maps).
+- [ ] `orc_castle` 56 × 48 rooms read empty at bible size; furniture thin. Front gate unclearable by design (crawl 0/30).
+- [ ] Legionnaire, slaver off tier (M 0.87, 0.86; retiers wait).
 
 ## Play notes (2026-11-11)
 - [ ] Random encounters too frequent; foes should stand on the map unless resting. Monsters don't move or patrol.
@@ -129,7 +137,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Wanted: stone deck over lava, bluer oasis, doors for other tilesets, distinct shallow/deep swamp.
 - [ ] Not built: web chasm, vestibule statue traps, kobold queen and pups, mine furniture, slaves and slave-cabin quest,
   desert people, inns, Tarnhold.
-- [ ] Figures: stand-ins ( legionnaire, slaver, warlord, prophet). Unwired figures: wire,
+- [ ] Figures: stand-ins (legionnaire, slaver; Islag on `orc-emperor`; gnolls tinted). Unwired figures: wire,
   refit monster. Floating figures don't bob. Waiting: Tevax unarmed, Nagafen skeleton; widow wanted?; Lizardfolk_Alt2
   missing. Ledger: `docs/guide/ANIMATION-LEDGER.md`.
 - [ ] No art: vampire. (2026-11-30: raptor, red drake (Singe), fae drake have art and are wired; "redo Beren, Yuan-Ti,

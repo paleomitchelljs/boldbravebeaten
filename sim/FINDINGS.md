@@ -1,5 +1,29 @@
 # Simulation findings
 
+## High Road pass: monsters, encounters, crawl, pace (2026-12-05; World 5.1)
+
+New monsters set to the plan's targets (`tools/tiers.js --n 24-32`): M measured.
+
+| Monster | L | Target | M | | Monster | L | Target | M |
+|---|---|---|---|---|---|---|---|---|
+| gnollScout | 1 | 0.35 | 0.24 | | assayTough | 2 | 0.6 | 0.50 |
+| gnollDaughter | 2 | 0.6 | 0.59 | | tollBreaker | 3 | 0.6 | 0.57 |
+| gnollCarrier | 1 | 0.35 | 0.44 | | orcPaymaster (Hilth) | 4 | 0.6 | 0.75 |
+| gnollPackmother | 4 | 2 | 2.32 | | orcWarlord (Islag) | 5 | 2 | 2.55 |
+
+Untouched, off target (retiers wait, ruled 2026-11-30): orcSlaver 0.86 (target 0.35), orcLegionnaire 0.87 (0.6).
+
+`--enc`, win % at 2 / 3 heroes: warrens blind 79/100, pits 88/100, Hollow 38/71 (avoid: by design); toll 92/100;
+Narrows 58/79; den marrow-hall 92/100, Packmother 13/63 (boss); mine pens 75/100, overseers 54/100; mud-pit
+champion 100/100; muster-ground drill (L2, open field) 38/54 (bible: the open loses at Tier I); Islag in the pit
+13/63, in the hall with an officer 0/38.
+
+`sim/crawl.js --party 3 --n 30` (fights every group nearest first, no talking): `orc_mines` cleared 18/30; `hr_den` 0/30
+(second fight 5 foes, 7% won: the open galleries join groups); `orc_castle` 0/30 (gate guard + drill join, 5 foes,
+0%). Both by design (B by audience or adit, E by pit or culvert, not the front); the crawl has no way to talk or sneak.
+`tools/pace.js`: `hr_den` 0.6 h to see all, `orc_mines` 0.2 h, `orc_castle` 0.3 h. Overlays (A, C, S, D) are open
+world: checked by `--enc` and walking. Pit duel is the party v Islag (no one-on-one rule; the plan's open item).
+
 ## Open-world groups scaled by level (2026-11-30; World 3.7; PROVISIONAL, `rules.yaml game.wanderers.groupScale`)
 
 Problem (`docs/world/CHECKS.md`): group size fixed whatever the square's level; at L2-3 two heroes won 33-42% v `koboldBand`, 0% v a gorge hound pair, 33% v an alligator pair at L4. Target: tier I (L1-3) a fair fight for 2 heroes (about 65-85%), harder for 1.

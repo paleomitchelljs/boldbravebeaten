@@ -718,8 +718,10 @@ sites:
     road: [umu]
 
   # ---- Dungeons (§2, §7) ----
-  # 1. The High Road pass: from Umu round the Rain Sea's east shore, north through the Third Stone (the gnoll warrens' door) and Sharjavar's stockade to
-  # its north mouth, roads on to Ixiumu and the orc valley. Squares are the world's ([gx, gy]).
+  # 1. The High Road pass (docs/world/dungeons/high_road_pass.md; ruled 2026-12-05). From Umu up the Rain Sea's east
+  # shore: C (Mir Well, Third Stone, the toll-house, the Narrows, the Toll-Breakers' tower) as canyon rooms and marks;
+  # Sharjavar (S) a strip on the road; the warrens (A) east of the Narrows; the orc valley (D) west of the north mouth.
+  # The bible's plans scaled to the land between the sites (ruling 8 departure). Squares are the world's ([gx, gy]).
   - id: high_road
     at: [-68.4, -16.9]
     level: 2
@@ -732,64 +734,215 @@ sites:
       walls: [3, 6]
       mouths: [[626, 528], [616, 470]]
       routes:
-        - {path: [[626, 528], [626, 522], [629, 519], [631, 515], [631, 509], [631, 503], [630, 498], [630, 492], [630, 486], [628, 482], [625, 479], [619, 479], [616, 476], [616, 470]]}
-      gates: [{at: [631, 509], ch: Q}, {at: [622, 479], ch: J}]
+        - {path: [[626, 528], [626, 522], [629, 519], [631, 515], [631, 509], [631, 503], [630, 498], [630, 492], [630, 486], [630, 480], [627, 478], [622, 478], [619, 477], [616, 474], [616, 470]]}
+        - {path: [[631, 504], [636, 504], [641, 503]], road: false, width: [1, 1.3]}     # the cairn path to the warrens (A)
+        - {path: [[631, 499], [634, 498], [637, 497]], road: false, width: [0.8, 1.1]}   # the side canyon to the Toll-Breakers' tower
+      gates: [{at: [623, 478], ch: J}]
       rooms:
-        - {at: [630, 499], radius: 2.5, marks: {b: [-1, -1], w: [2, 0]}}
-        - {at: [630, 489], radius: 4, marks: {h: [[-2, -2], [2, 2]], v: [-2, 1], e: [2, -2], o: [[-3, 0], [3, 0]], u: [-2, 3], p: [1, -3]}}
+        - {at: [626, 523], radius: 3, marks: {м: [-2, -1], т: [-2, 1], д: [2, -2], р: [-1, 2]}}         # Mir Well, drovers' camp
+        - {at: [628, 515], radius: 1.5, marks: {б: [0, 0]}}                                              # the Third Stone
+        - {at: [634, 507], radius: 3, marks: {х: [1, -1], к: [0, 1], ж: [-1, -1], ц: [2, 1]}}            # the toll-house
+        - {at: [632, 501], radius: 1.5, marks: {н: [1, 0]}}                                              # the Narrows
+        - {at: [637, 497], radius: 2.5, marks: {ш: [0, -1], щ: [1, 1], ч: [-1, 1]}}                     # the Toll-Breakers' tower
+        - {at: [630, 492], radius: 3}
+        - {at: [630, 487], radius: 3.5}
+        - {at: [630, 482], radius: 3}                                                                     # Sharjavar's widening
     legend:
-      Q: {kind: prop, sprite: gatehouse, solid: false, label: "The High Road's south gate"}
-      J: {kind: prop, sprite: gatehouse, solid: false, label: "The High Road's north gate"}
-      b: {kind: prop, sprite: standing_stone, label: "The Third Stone", on: "·"}
-      w: {kind: prop, sprite: entry_gnoll_burrows, label: "A burrow mouth, gnoll-reek on the air (phase 5)", on: "·"}
-      h: {kind: prop, sprite: hu_toll_house, label: "Sharjavar's toll house", on: "·"}
-      v: {kind: prop, sprite: tavern, label: "Sharjavar's tavern", on: "·"}
-      e: {kind: prop, sprite: shop, label: "A trader's shop", on: "·"}
-      o: {kind: prop, sprite: cabin, label: "A house of the stockade", on: "·"}
-      u: {kind: prop, sprite: hu_well, label: "A well", on: "·"}
-      p: {kind: prop, sprite: signpost, label: "A signpost: Umu south, Ixiumu north", on: "·"}
-  # The orc valley and slaver caves, off the pass's north mouth.
+      J: {kind: prop, sprite: gatehouse, solid: false, label: "Sharjavar's north toll gate"}
+      м: {kind: prop, sprite: well, label: "Mir Well", on: "·"}
+      т: {kind: npc, npc: tobi_shelem, sprite: {kind: rogue, tint: "#a08a6a"}, label: "Tobi Shelem, stationmaster", on: "·"}
+      д: {kind: prop, sprite: campfire, label: "The drovers' camp: cattle, mule trains, froglok porters from Umu", on: "·"}
+      р: {kind: npc, npc: drover, sprite: {kind: rogue, tint: "#7a6a4a"}, label: "A drover by the fire", on: "·"}
+      б: {kind: prop, sprite: milestone, label: "The Third Stone: drovers leave a pinch of salt for luck", on: "·"}
+      х: {kind: prop, sprite: hu_toll_house, label: "The Third Stone toll-house", on: "·"}
+      к: {kind: npc, npc: toll_clerk, sprite: {art: wolfpack-bandit, kind: rogue, tint: "#8a8a92"}, label: "The Assay's clerk and the receipt book", on: "·"}
+      ж: {kind: monster, encounter: toll, label: "Assay toughs in grey coats", on: "·"}
+      ц: {kind: chest, label: "The toll-house strongroom", loot: toll_strongbox, rolls: 1, tn: 12, on: "·"}
+      н: {kind: monster, encounter: narrows, label: "Riders on the cliffs above the Narrows", on: "·"}
+      ш: {kind: npc, npc: kasra_bet, sprite: {art: warrior-woman, kind: rogue}, label: "Kasra Bet", on: "·"}
+      щ: {kind: monster, encounter: tower, label: "Toll-Breakers at the ruined tower", on: "·"}
+      ч: {kind: note, label: "The stolen toll schedules", sets: [toll_schedules], text: "The Assay's own schedules: which strong-wagon carries what, and when. Half the rates on them are higher than the charter allows.", on: "·"}
+    encounters:
+      toll: {foes: [{monster: assayTough}, {monster: assayTough}, {monster: assayTough}], peaceFlags: [toll_paid, receipt_forged], text: "Three of the toughs come off the bench, cudgels out. \"Receipt, or pay twice.\""}
+      narrows: {foes: [{monster: tollBreaker}, {monster: tollBreaker}, {monster: tollBreaker}], peaceFlags: [toll_breakers_wave], text: "A rock bounces down the cliff, then arrows. They took you for the Assay's wagon."}
+      tower: {foes: [{monster: tollBreaker}, {monster: tollBreaker}], parley: kasra_bet, peaceFlags: [toll_breakers_wave], text: "Two riders step out of the ruin, bows drawn. Kasra Bet does not stand up."}
+
+  # Sharjavar, the pass town (bible part_sharjavar): the Draw, one muddy street between the toll gates, laid on the pass's
+  # widening (ruling 3: a strip at street scale). Its record's six locations are the doors.
+  - id: sharjavar
+    at: [-68.242, -15.586]
+    level: 2
+    record: sharjavar
+    stub: [3, 7]
+    stamp:
+      - "·ס·+·ס·"
+      - "·מ·+·נ·"
+      - "·ז·+·ח·"
+      - "···+···"
+      - "·ע·+·פ·"
+      - "·ט·+·י·"
+      - "··ק+צ··"
+      - "·ר·+·ש·"
+      - "·ת·+·ף·"
+      - "·כ·+·ל·"
+      - "···+···"
+      - "·ן·+·ן·"
+      - "···+···"
+      - "·ך·+·ם·"
+      - "···+···"
+      - "·ס·+·ס·"
+    legend:
+      ס: {kind: prop, sprite: hu_lantern_post, label: "A coloured glass lantern on a post", on: "·"}
+      מ: {kind: prop, sprite: is_inn, label: "The inn on the Draw", on: "·"}
+      נ: {kind: prop, sprite: is_office, label: "The Assay: stone, two floors, the Great Scale inside", on: "·"}
+      ע: {kind: prop, sprite: is_hall, label: "The Hollow Market", on: "·"}
+      פ: {kind: prop, sprite: is_tower, label: "The Marshal's Office", on: "·"}
+      ק: {kind: prop, sprite: ropepost, label: "The gallows nobody uses, on the Weighing Stone, facing the Assay's door", on: "·"}
+      צ: {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy; the toll to the Assayer. Every coin is weighed. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If the Assayer's scale is found false, the Assayer hangs.", on: "·"}
+      ר: {kind: npc, npc: kesvar_daap, sprite: {kind: wizard, tint: "#8a8a92"}, label: "Kesvar Daap, the Assayer", on: "·"}
+      ש: {kind: npc, npc: tarat_kel, sprite: {art: warrior-woman, kind: knight}, label: "Marshal Tarat Kel, a tin star on her coat", on: "·"}
+      ת: {kind: prop, sprite: hu_shrine, label: "Gods' Alley: a shed for every faith, rented by the month", on: "·"}
+      ף: {kind: prop, sprite: hu_hay_bale, label: "The Level, where duels are fought at noon", on: "·"}
+      ן: {kind: prop, sprite: is_house_s, label: "A false-fronted timber house", on: "·"}
+      ך: {kind: npc, npc: ilisar_kas, sprite: {kind: knight, tint: "#5a6a8a"}, label: "Factor Ilisar Kas, for the Crown", on: "·"}
+      ם: {kind: prop, sprite: hu_barrels, label: "Barrels on the boardwalk", on: "·"}
+      ז: {kind: enter, location: sharjavar_inn, town: sharjavar, sprite: hu_inn_sign, label: "The inn on the Draw", on: "·"}
+      ח: {kind: enter, location: sharjavar_assay, town: sharjavar, sprite: hu_stall_blue, label: "The Assay", on: "·"}
+      ט: {kind: enter, location: sharjavar_market, town: sharjavar, sprite: hu_stall_red, label: "The Hollow Market", on: "·"}
+      י: {kind: enter, location: sharjavar_marshal, town: sharjavar, sprite: hu_milestone, label: "The Marshal's Office", on: "·"}
+      כ: {kind: enter, location: sharjavar_alley, town: sharjavar, sprite: hu_shrine, label: "Gods' Alley", on: "·"}
+      ל: {kind: enter, location: sharjavar_level, town: sharjavar, sprite: hu_hay_bale, label: "The Level", on: "·"}
+
+  # A. The Outer Warrens: the gnolls' scrub hills east of the Narrows, reached by the cairn path (bible plan scaled ~0.4,
+  # mirrored: the road on its west side). Its down-shaft (H) is the Deep Den's door (hr_den).
+  - id: hr_warrens
+    at: [-66.367, -16.445]
+    level: 2
+    stamp:
+      - "            { {           "
+      - "          {{⁂{⁂{{         "
+      - "      {{{{⁂l·⁂⁂·⁂{{{{     "
+      - "     {⁂·⁂·⁂⁂⁂⁂·⁂⁂·⁂·⁂{    "
+      - "    {⁂⁂r⁂r⁂⁂···o·⁂·B·⁂{   "
+      - "    {·⁂⁂·⁂·⁂···⁂·⁂⁂⁂⁂·⁂{  "
+      - "  {{⁂⁂··k⁂⁂⁂⁂··⁂⁂⁂⁂⁂⁂··{  "
+      - "  {··⁂⁂····░░░░░░⁂⁂·⁂··{  "
+      - "  {⁂·⁂X·⁂⁂░░░░░░░░⁂⁂·⁂·⁂{{"
+      - " {⁂⁂X⁂⁂⁂⁂░░░░L░░░░⁂··⁂o··{"
+      - " {⁂⁂⁂⁂⁂·⁂░░░░░░░░░⁂··⁂⁂··{"
+      - " {·y·X⁂·⁂·░░░░░░░░⁂⁂·····{"
+      - " {⁂⁂⁂·⁂··⁂⁂░░░░░░⁂·⁂·⁂⁂⁂⁂{"
+      - " {···⁂·⁂···⁂·⁂⁂·⁂⁂·⁂⁂·⁂··{"
+      - " {·⁂·o·⁂⁂⁂⁂·⁂·⁂·⁂··⁂⁂⁂·⁂⁂{"
+      - " {·c·⁂⁂··⁂⁂·⁂⁂·⁂⁂⁂·⁂····{ "
+      - "····⁂·⁂⁂·⁂·⁂⁂·⁂⁂·v⁂v⁂⁂·⁂{ "
+      - "····⁂g⁂⁂··⁂⁂⁂·⁂···p⁂⁂v⁂⁂{ "
+      - "····⁂⁂··⁂··⁂K⁂·⁂b⁂⁂·p⁂·{  "
+      - "   c{·⁂⁂⁂⁂··⁂⁂K··⁂m⁂··{   "
+      - "    {{·o·⁂⁂⁂⁂a···⁂⁂⁂·⁂{   "
+      - "      {⁂T⁂⁂⁂⁂⁂·⁂R··{⁂{    "
+      - "       {⁂{⁂H⁂⁂··⁂{{ {     "
+      - "        { {{{{{{{         "
+    legend:
+      c: {kind: prop, sprite: cairn, label: "A bone-toll cairn: leave a carcass or a coin", on: "·"}
+      g: {kind: monster, encounter: cairn, label: "Gnoll scouts by the cairns, watching", on: "·"}
+      B: {kind: monster, encounter: blind, label: "The thorn-blind: Red Daughters' lookouts", on: "⁂"}
+      r: {kind: prop, sprite: hu_fish_rack, label: "Drying racks: hides, sinew, tallow", on: "·"}
+      k: {kind: monster, encounter: carriers, label: "Carriers at the racks", on: "·"}
+      L: {kind: monster, encounter: hollow, label: "The Laughing Hollow: twenty gnolls sit here at dusk", requires: {part: [dusk, night]}, on: "░"}
+      v: {kind: prop, sprite: cauldron, label: "A boiling vat", on: "·"}
+      p: {kind: trap, sprite: pit, tn: 6, trigger: step, knownTo: [red_daughters, old_den, carriers], label: "A glue-pan sunk in the ground, steaming", tell: "the ground by the vats is slick with tallow and a pan of glue steams level with the earth", how: "A sunken pan of boiling glue and tallow.", effect: {blow: {name: "Boiling glue", damage: [0, 0, 6], motion: power, aim: legs}, block: false, terrain: pit}, bypass: [leap, edge, mark], text: "A foot goes into the boiling pan.", on: "·"}
+      m: {kind: note, label: "The rendering-pit musk", sets: [musk], text: "You roll in the rendering-pit muck until you stink like the pack. The nose-hunters will take you for one of their own. Nobody in a town will sit near you for days.", on: "·"}
+      b: {kind: monster, encounter: pits, label: "Spear-gnolls by the vats", on: "·"}
+      X: {kind: prop, sprite: bones, label: "Bone heaps, sorted by kind and age", on: "·"}
+      y: {kind: note, label: "The sky-thing", sets: [griffon_found], text: "Under the oldest heap, a whole skeleton: a griffon, wings and all. The Ring of Scale would buy it quietly; the Ibrati Lodge would mount it.", on: "·"}
+      o: {kind: prop, sprite: entry_gnoll_burrows, label: "A burrow mouth (a short tunnel)", on: "·"}
+      T: {kind: npc, npc: old_tally, sprite: {art: gnoll, artScale: 0.7, artTint: "#a89a80", kind: orc_warrior, scale: 0.75}, label: "Old Tally, cords on every finger", on: "·"}
+      K: {kind: prop, sprite: forge, label: "A clay bone-ash kiln", on: "·"}
+      a: {kind: pickup, good: bone_ash, label: "Cakes of bone-ash stacked for the Assay's mules", on: "·"}
+      H: {kind: stairs, to: hr_den, at: S, sprite: entry_gnoll_burrows, label: "The down-shaft to the Deep Den", on: "·"}
+      R: {kind: stairs, to: hr_den, at: R, sprite: entry_gnoll_burrows, label: "A raid tunnel's mouth, hidden in thorn", on: "⁂"}
+      l: {kind: note, label: "A gnoll lookout cairn on the ridge", text: "From here the scouts see the whole road: the toll-house, the Narrows, every robbery and every murder on this stretch. Old Tally has it all on cords.", on: "·"}
+    encounters:
+      cairn: {foes: [{monster: gnollScout}, {monster: gnollScout}], parley: cairn_scout, peaceFlags: [cairn_paid, musk, den_audience], text: "Two scouts rise out of the thorn and start to laugh."}
+      blind: {foes: [{monster: gnollDaughter}, {monster: gnollScout}, {monster: gnollScout}], text: "Spear-gnolls break from the thorn-blind, whooping, and run toward the vats. They want you to follow."}
+      carriers: {foes: [{monster: gnollCarrier}, {monster: gnollCarrier}], docile: true, parley: carrier, text: "The carriers drop the hides and pick up their scrapers, looking round for a daughter."}
+      hollow: {foes: [{monster: gnollDaughter}, {monster: gnollDaughter}, {monster: gnollScout}, {monster: gnollScout}, {monster: gnollScout}, {monster: gnollScout}], peaceFlags: [den_audience, cairn_paid], text: "The laughter stops. Twenty heads turn. A guest would have been welcome."}
+      pits: {foes: [{monster: gnollDaughter}, {monster: gnollDaughter}], text: "The daughters by the vats were waiting. They come at you along the slick ground, trying to drive you into the pans."}
+    wandering:
+      - {w: 1, foes: [{monster: gnollScout}, {monster: gnollScout}], text: "Two scouts lope out of the thorn, laughing."}
+      - {w: 3, nothing: true}
+
+  # D. The orc valley: a cold valley floor west of the pass's north mouth, the Camp in its moat (E, orc_castle), the mine
+  # (D2, orc_mines), the quarry, pens, mud pits (Kalavar's cage), hovels, muster ground, burn-ground, the Debt-Gate.
+  # Bible plan scaled ~0.5, turned so the Debt-Gate faces the pass.
   - id: orcs
-    at: [-70.6, -14.6]
+    at: [-70.742, -14.102]
     parity: 0
     stamp:
-      - "################······"
-      - "################······"
-      - "##@@@@@@@@@@##····U···"
-      - "##@@@@@@@@@@##··L·····"
-      - "##@@@@@@@@@@##········"
-      - "##@@@@@@@@@@##········"
-      - "·····G················"
-      - "·····g········T·······"
-      - "·····+D···············"
-      - "·····+++++++++++++++++"
-      - "··Y··+················"
-      - "·····+··s·V···Z·······"
-      - "·····++++·············"
-      - "········M·············"
-      - "▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨····"
-      - "▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨····"
+      - "                   +                    "
+      - "                   + ·                  "
+      - "            · ·····+······· ······      "
+      - "          ·········+··············      "
+      - "       q···········+···········M        "
+      - "       ···++++++++++··············      "
+      - "     q····+·~~~~~~~~~~~~~~~~·······     "
+      - "   s··u···+·~~~~~~~~~~~~~~~~········    "
+      - "   ·····V·+·~~@@@@@@@@@@@@~~···h·····   "
+      - "   ·q·····+·~~@@@@@@@@@@@@~~··········  "
+      - "   ·······+·~~@@@@@@@@@@@@~C······h···  "
+      - "  ········+·~~@@@@@@@@@@@@~~··t··F····· "
+      - "  ·k·k····+·~~@@@@@@@@@@@@~~····h······ "
+      - "  ··Y·····+·~~@@@@@@@@@@@@~~·······h··· "
+      - "  ········+·~~~~~~~G~~~~~~~~············"
+      - " ·········+·~~~~~~~==~~~~~~~············"
+      - " ·········+········+··················· "
+      - "  ········+········+··················· "
+      - "   ····L··+········+··················A "
+      - "   ·⌧⌧⌧⌧⌧·+++++++++++++++++++++++++++D++"
+      - "   ·⌧⌧P⌧⌧·····························  "
+      - "    ⌧⌧⌧⌧⌧······················n····Z   "
+      - "   x ····Kx···········T·······X·····    "
+      - "      ·············B············X··     "
+      - "        ················U········       "
+      - "           ·····················        "
+      - "              ·············             "
+      - "                ···· ···                "
     legend:
-      G: {kind: stairs, to: orc_castle, at: S, sprite: gate, label: "The castle gate: green marble, the legion's banners either side", on: ","}
-      M: {kind: stairs, to: orc_mines, at: S, sprite: minemouth, label: "The slaver caves, cut into the quarried hill", on: ","}
-      L: {kind: monster, encounter: legion, label: "Legionnaires about their fire", on: ","}
-      U: {kind: monster, encounter: centurion, label: "A centurion's tent", on: ","}
-      g: {kind: monster, encounter: gate, label: "The gate guard", on: ","}
-      D: {kind: trap, sprite: pit, tn: 9, trigger: step, knownTo: [orc_legion], label: "Turf laid too neatly at the road's end", tell: "the grass at the end of the road is a shade yellower than the rest, as if it were cut and laid", how: "A pit under hurdles and turf, stakes in the bottom.", effect: {blow: {name: "The stakes", damage: [5, 0, 2], motion: thrust, punch: 1.5, aim: legs, wound: {kind: P, vital: 0.15, bleed: 1}}, block: false, terrain: pit}, bypass: [leap, edge, spring, mark], text: "The turf gives way over a pit of stakes.", on: ","}
-      Y: {kind: note, label: "The cabin door", text: "The bar across the door is heavy, and there are voices inside: tired ones, speaking low in several tongues. Slaves, kept between shifts at the quarry.", on: ","}
-      s: {kind: monster, encounter: slaver, label: "A slaver watching the work", on: ","}
-      V: {kind: note, label: "Slaves at work", text: "Humans, elves, a dwarf or two, in rags and ankle-chains, hauling blocks. None look up.", on: ","}
-      Z: {kind: npc, npc: arvir_npc, sprite: {art: arvir, kind: knight}, label: "A man in a cage, watching you", on: ","}
-      T: {kind: monster, encounter: drill, label: "Legionnaires at drill", on: ","}
+      G: {kind: stairs, to: orc_castle, at: S, sprite: gate, label: "The Camp's gate and drawbridge (raised at dusk)", on: "="}
+      C: {kind: stairs, to: orc_castle, at: C, sprite: none, label: "A culvert grate in the moat, under the counting-house", on: "_"}
+      M: {kind: stairs, to: orc_mines, at: S, sprite: minemouth, label: "The mine, cut into the quarried hill", on: "·"}
+      q: {kind: prop, sprite: rubble, label: "Cut stone and spoil", on: "·"}
+      u: {kind: npc, npc: umezi, sprite: {art: froglok-plain, kind: rogue}, label: "Umezi, a stonecutter from Ixiu, in chains", on: "·"}
+      V: {kind: note, label: "The quarry", text: "Froglok captives from Ixiumu's shore villages cut stone under the lash. None look up.", on: "·"}
+      s: {kind: monster, encounter: slaver, label: "A slaver watching the work", on: "·"}
+      Y: {kind: note, label: "The slave pens", text: "Stakes and a chained gate. The frogloks are down in the mine galleries by day; their pens are below, and the pen-sergeant has the one key.", on: "·"}
+      k: {kind: prop, sprite: stakes, label: "The pen fence", on: "·"}
+      P: {kind: monster, encounter: mudpit, label: "The pit champion in the mud", on: "⌧"}
+      K: {kind: locked, sprite: cage, label: "A cage behind the mud pits", text: "An orc in the cage, tag stripped: Kalavar, unpaid, and shamed for it. He watches the pits.", key: pen_key, tn: 13, forceTn: 15, sets: [kalavar_freed], standing: {orc_company: 10}, on: "·"}
+      x: {kind: prop, sprite: ropepost, label: "A chain post", on: "·"}
+      L: {kind: monster, encounter: legion, label: "Legionnaires about their fire", on: "·"}
+      h: {kind: prop, sprite: cabin, label: "A valley-born hovel: a garden, children who have never seen the sea", on: "·"}
+      F: {kind: npc, npc: favzhil, sprite: {art: orc-brute, kind: orc_warrior, tint: "#7a8a6a"}, label: "Captain Favzhil, tattooed with the valley's ridgeline", on: "·"}
+      t: {kind: prop, sprite: campfire, label: "A cookfire", on: "·"}
+      T: {kind: monster, encounter: drill, label: "Legionnaires at drill on the muster ground", on: "·"}
+      B: {kind: prop, sprite: stall, label: "The pay-table", on: "·"}
+      U: {kind: monster, encounter: centurion, label: "A centurion's tent", on: "·"}
+      X: {kind: prop, sprite: bones, label: "Pyre ash and bones", on: "·"}
+      n: {kind: note, label: "The burn-ground", sets: [burn_ground_seen], text: "Pyre-ash, and in it gnoll bones, burned whole. The orcs burn the gnolls they kill. Every gnoll on the road would call it a soul shut in.", on: "·"}
+      D: {kind: npc, npc: debt_collector, sprite: {art: orc-brute, kind: orc_warrior}, label: "The Debt-Gate: an orc collector and an Assay clerk", on: "+"}
+      A: {kind: prop, sprite: gatehouse, solid: false, label: "The Debt-Gate", on: "·"}
+      Z: {kind: monster, encounter: gate, label: "The gate guard", on: "·"}
     encounters:
-      legion: {foes: [{monster: orcLegionnaire}], text: "A legionnaire sees you and doesn't hesitate. Training."}
-      centurion: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}], text: "A centurion ducks out of his tent, already in formation. His men follow."}
-      gate: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "The gate guard levels their spears. They were expecting someone."}
-      slaver: {foes: [{monster: orcSlaver}, {monster: orcLegionnaire}], text: "The slaver drops his club on the nearest slave's back and turns to you."}
-      drill: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}], text: "The drill breaks off, and the line turns on you. They are very good at this."}
+      legion: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], peaceFlags: [debt_gate_paid], text: "Two of the company get up from the fire and level their spears."}
+      centurion: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}], peaceFlags: [debt_gate_paid], text: "A centurion ducks out of his tent, already in formation. His men follow."}
+      gate: {foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], peaceFlags: [debt_gate_paid], text: "The gate guard levels their spears. \"Toward the Debt.\""}
+      slaver: {foes: [{monster: orcSlaver}, {monster: orcLegionnaire}], text: "The slaver drops his whip on the nearest froglok's back and turns to you."}
+      drill: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}, {monster: orcLegionnaire}], peaceFlags: [debt_gate_paid], text: "The drill breaks off, and the line turns on you. In the open, they are very good at this."}
+      mudpit: {foes: [{monster: orcCenturion, sprite: {art: orc-mail}}], flags: [kalavar_duel_won], standing: {orc_company: 15}, text: "The champion grins and wades out to meet you. The soldiery packs the rim, betting. Win, and Kalavar's paper is yours."}
     wandering:
-      - {w: 1, foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Two legionnaires marching in step. They break into a run when they see you."}
-      - {w: 3, nothing: true}
+      - {w: 1, foes: [{monster: orcLegionnaire}, {monster: orcLegionnaire}], text: "Two of the company marching in step. They break into a run when they see you."}
+      - {w: 4, nothing: true}
 
   # 2. Exeomo mine (re-theme in phase 4).
   - id: exeomo
