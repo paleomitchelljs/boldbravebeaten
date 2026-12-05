@@ -117,3 +117,4 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [ ] 5.1 In order, one branch each: maps, data, encounters, art, checks, sims. Tick plan and `DUNGEONS.md` row.
   2026-12-05: row 1 High Road pass built (plan "Built"): A, S, D as layout stamps, C as pass rooms; B new, D2 and E
   redrawn; 11 factions, 3 quests, 20 NPCs; tiers, crawl, pace in `sim/FINDINGS.md`. Waits: the user plays it.
+  2026-12-05: row 2 Karvar cellars built on defaults (the user: defaults, no asking; world first, quests later).

@@ -7,8 +7,8 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 
 | # | Dungeon | Bible | Tiers | Existing | Plan | Built |
 |---|---|---|---|---|---|---|
-| 1 | High Road pass | `dungeons_road_wastes.md`; `cities_southeast.md` Sharjavar | I-II | `orc_castle`, `orc_mines` | [ruled 2026-12-05](dungeons/high_road_pass.md) | building |
-| 2 | Karvar cellars | `dungeons_road_wastes.md` Smaller perils | I | `mill_cellars` | [draft](dungeons/karvar_cellars.md) | [ ] |
+| 1 | High Road pass | `dungeons_road_wastes.md`; `cities_southeast.md` Sharjavar | I-II | `orc_castle`, `orc_mines` | [ruled 2026-12-05](dungeons/high_road_pass.md) | built e3baef1e; user to play |
+| 2 | Karvar cellars | `dungeons_road_wastes.md` Smaller perils | I | `mill_cellars` | [ruled 2026-12-05](dungeons/karvar_cellars.md) | built; user to play |
 | 3 | Lost temple | `dungeons_road_wastes.md` | I-III | `temple_*` (7) | [draft](dungeons/lost_temple.md) | [ ] |
 | 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [draft](dungeons/exeomo_mine.md) | [ ] |
 | 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [draft](dungeons/chejeumu.md) | [ ] |
@@ -23,6 +23,8 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 14 | Ice fortress | `dungeons_highlands.md` | III-IV | — | [draft](dungeons/ice_fortress.md) | [ ] |
 
 ## Cross-plan rulings (the user, 2026-11-30)
+Per-plan rulings: defaults, no asking (the user, 2026-12-05). World built and populated first; encounters and quests later.
+
 | Item | Ruling |
 |---|---|
 | Water | `wading` (slow) or blocking only; swimming only if a plan needs it. |
@@ -44,6 +46,7 @@ Add each new flag at build. Set by / read by.
 | `told_tally`, `tally_evidence`, `heir_trade_found`, `told_mouzriira_heir`, `iirajou_bargain`, `iirajou_dead`, `packmother_dead`, `den_massacre`, `griffon_found`, `mboa_quiet` | High Road A, B | topics, `packmother_asks` |
 | `toll_paid`, `receipt_forged`, `toll_breakers_wave`, `toll_schedules`, `kasra_has_evidence`, `marshal_has_evidence` | High Road C, S | toll and Narrows `peaceFlags`, topics |
 | `debt_gate_paid`, `quarry_revolt`, `burn_ground_seen`, `pit_challenge`, `pit_won`, `islag_dead`, `contract_found`, `contract_read`, `hilth_trust`, `factor_letters` | High Road D, D2, E | valley `peaceFlags`, pens alt, Islag, `the_debt` |
+| `lists_read`, `names_given`, `shrine_guards_down` | Karvar cellars 2: family-lists, mother-ghost, skeleton | ghosts `peaceFlags`, mother-ghost |
 | `salt_long_open` | salt caves or Ritromgago dig | both maps |
 | `sarnak_warden_dead` | Chejeumu C2 | Chejeumu |
 
