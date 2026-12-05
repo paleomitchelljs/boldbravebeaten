@@ -106,15 +106,106 @@ fire_giants:
   ranks: [[-20, Trespasser]]
   perks: []
 # The orc valley off the East Tarnvale (archive/docs/world/orc-valley-build-notes.md).
-orc_legion:
-  name: The orc legion
-  blurb: The last province of an empire that once stretched beyond the eastern mountains. They drill, they build, they raid the vales for labour — not from cruelty but from a conviction that order must be maintained, even as the thing they are maintaining crumbles.
-  start: -20
-  kos: 0
+# --- The High Road pass (docs/world/dungeons/high_road_pass.md; one faction per bible leader, ruled 2026-12-05) ---
+old_den:
+  name: The Old Den
+  blurb: Packmother Mouzriira's gnolls. Keep the carrion contract, never hunt the living, let the road come to them.
+  start: 0
+  kos: -40
+  allies: [carriers]
+  enemies: [orc_company]
+  ranks: [[-40, Meat], [0, Stranger on the road], [15, Guest at the cairn], [35, Friend of the den], [60, Pack-kin]]
+  perks: [[15, Scouts let you pass the cairns], [35, An audience on the hide-bed], [60, Bodies vanish; Old Tally's evidence for sale]]
+red_daughters:
+  name: The Red Daughters
+  blurb: War-daughter Gaasthoug's raiders. Why wait for the dying? Make them.
+  start: -15
+  kos: -30
+  allies: []
+  enemies: [town_watch, orc_company]
+  ranks: [[-15, Prey], [10, Tolerated], [30, Blood-sister]]
+  perks: [[30, Guides through the hills]]
+carriers:
+  name: The Carriers
+  blurb: Mboa's males, fed last. They want freedom from the den, and hire out to the orcs as diggers and scouts.
+  start: 0
+  kos: -50
+  allies: [old_den]
+  enemies: []
+  ranks: [[0, Stranger], [15, Friend], [35, Brother of the load]]
+  perks: [[15, Word of who comes and goes], [35, Carriers guide you through the warrens]]
+heirs_trade:
+  name: The heir's trade
+  blurb: Iirajou sells the freshest of the road's dead to the Patient for silver, and means to rule the den after her mother.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: [old_den, lantern_order]
+  ranks: [[0, Unknown], [20, Buyer's friend]]
+  perks: [[20, Patient silver for fresh bodies]]
+orc_company:
+  name: The Company
+  blurb: Warlord Islag's mercenary company, hired in 9741 to hold the valley and never paid. They collect the Debt at the Debt-Gate and keep the contract's letter.
+  start: -10
+  kos: -40
+  allies: [the_ledger]
+  enemies: [old_den, red_daughters]
+  ranks: [[-40, Debtor], [-10, Stranger], [10, Paid-up], [30, Respected], [60, Company friend]]
+  perks: [[10, Free passage at the Debt-Gate], [30, An audience with the Warlord], [60, Escorts and hired plate]]
+the_ledger:
+  name: The Ledger
+  blurb: Paymaster Hilth's side of the Camp. Be paid in full, carry the jars home, end the Camp.
+  start: 0
+  kos: -50
+  allies: [orc_company]
+  enemies: [valley_born]
+  ranks: [[0, Stranger], [15, A correct sum], [35, Friend of the jars]]
+  perks: [[15, The counting-house door], [35, The Debt-ledger opened to you]]
+valley_born:
+  name: The Valley-Born
+  blurb: Captain Favzhil's people, born in the valley and sworn to it. No home but this; take Sharjavar and make a kingdom.
+  start: -5
+  kos: -40
+  allies: []
+  enemies: [the_ledger, assay]
+  ranks: [[-5, Outsider], [15, Guest of the hovels], [35, Valley friend]]
+  perks: [[15, Shelter in the hovels], [35, The burn-ground path]]
+assay:
+  name: The Assay
+  blurb: Kesvar Daap's house. Holds the royal toll charter, weighs every coin, pays every side, and has a price for everything.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: [toll_breakers, crowns_factor]
+  ranks: [[0, Unregistered], [10, In the Ledger], [30, Sealed escort], [60, Assay agent]]
+  perks: [[10, Brass seal at the toll-houses], [30, Escort contracts], [60, The Assay's business in other cities]]
+toll_breakers:
+  name: The Toll-Breakers
+  blurb: Kasra Bet's riders in the Narrows. They rob the toll-houses' strongboxes and wave the drovers through.
+  start: 0
+  kos: -40
+  allies: []
+  enemies: [assay]
+  ranks: [[0, Drover], [15, Friend of the Narrows], [35, Rider]]
+  perks: [[15, Waved through the Narrows], [35, The stolen toll schedules]]
+marshals_office:
+  name: The Marshal's Office
+  blurb: Marshal Tarat Kel and her deputies. A court, a cell, and a law that is not a ledger.
+  start: 0
+  kos: -50
   allies: []
   enemies: []
-  ranks: [[-20, Trespasser]]
-  perks: []
+  ranks: [[0, Stranger], [15, Witness], [35, Deputy]]
+  perks: [[15, Evidence heard], [35, A deputy's star]]
+crowns_factor:
+  name: The Crown's Factor
+  blurb: Factor Ilisar Kas, for King Enmoglo of Barjiy. Audit the toll, find the tribute receipts, renew the charter on Crown terms or not at all.
+  start: 0
+  kos: -50
+  allies: [town_watch]
+  enemies: [assay]
+  ranks: [[0, Stranger], [15, Royal courier], [35, Crown's agent]]
+  perks: [[15, Royal letters to carry], [35, The Ledger room]]
 
 # --- Muawea (Lizardfolk lake city) ---
 muawea_elders:

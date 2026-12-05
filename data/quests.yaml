@@ -52,7 +52,7 @@ slave_road:
   stages:
     - {text: "Free the slaves in the orc quarry.", done_when: {flag: slaves_freed}}
     - {text: "Tell Captain Hollis the slaves are free.", done_when: {flag: told_hollis_slaves}}
-  reward: {xp: 400, standing: {orc_legion: -25}, renown: 4}
+  reward: {xp: 400, standing: {orc_company: -25}, renown: 4}
 
 arvir_bargain:
   name: Arvir's Bargain
@@ -116,3 +116,32 @@ old_wound:
     - {text: "Kill the faceless thing in the ritual chamber beneath the temple.", done_when: {flag: avatar_dead}}
     - {text: "Tell Warden Ysa what you found.", done_when: {flag: told_ysa_old_wound}}
   reward: {xp: 500, standing: {suracayl: 20}, renown: 5}
+
+# ---- The High Road pass (docs/world/dungeons/high_road_pass.md) ----
+packmother_asks:
+  name: The Packmother's Asks
+  giver: mouzriira
+  faction: old_den
+  summary: "Mouzriira wants three things: the Red Daughters reined in, Barjiy's bounty lifted, and whoever sells out of the den found. The first two are a war's business; the third is yours."
+  stages:
+    - {text: "Find who sells the den's dead, and the proof.", done_when: {flag: heir_trade_found}}
+    - {text: "Tell Mouzriira.", done_when: {flag: told_mouzriira_heir}}
+  reward: {xp: 200, standing: {old_den: 10, carriers: 5}, renown: 2}
+
+quarry_break:
+  name: Quarry Break
+  giver: umezi
+  summary: "Umezi and forty froglok captives from Ixiu's shore villages are worked in the company's quarry and mine. He has planned a break; he needs someone to give the signal at the pens."
+  stages:
+    - {text: "Give Umezi's signal at the slave pens in the mine.", done_when: {flag: slaves_freed}}
+  reward: {xp: 250, standing: {ixiu_throne: 15, orc_company: -10}, renown: 3}
+
+the_debt:
+  name: The Debt
+  giver: hilth
+  faction: the_ledger
+  summary: "The company was hired in 9741 and never paid. The contract is in an iron box under the paymaster's desk. Read aloud, it puts Barjiy's road and Moadab's debt in the same hand."
+  stages:
+    - {text: "Find the 9741 contract.", done_when: {flag: contract_found}}
+    - {text: "Read it aloud to Islag.", done_when: {flag: contract_read}}
+  reward: {xp: 250, standing: {the_ledger: 10}, renown: 2}

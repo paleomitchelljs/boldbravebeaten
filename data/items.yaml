@@ -169,10 +169,37 @@ goods:
     {name: Fire giant blood, kind: part, value: 45, rarity: rare, blurb: "It smokes in the cold."}
   shade_ash:
     {name: Shade ash, kind: part, value: 40, rarity: rare, blurb: "Red ash that drifts upward."}
+  # The High Road pass (docs/world/dungeons/high_road_pass.md)
+  pen_key:
+    {name: Pen-sergeant's key, kind: key, value: 1, rarity: common, blurb: "Iron, greasy, on a thong. Opens the slave pens and the cages at the mud pits."}
+  contract_9741:
+    {name: The 9741 contract, kind: book, value: 1, rarity: rare, sets: [contract_found], text: "Forty years' service at the north end of the pass, against great beasts and froglok raiders, for the Moadab governor of this province. The last instalment, 12,000 silver, due in 9781. Sealed by the governor and by a captain whose name is Islag's grandfather's.", blurb: "Older than Barjiy. Whoever claims Moadab's rights to the road inherits Moadab's debt."}
+  toll_receipt:
+    {name: Stamped toll receipt, kind: trade, value: 10, rarity: common, blurb: "The Assay's brass seal pressed into wax on a strip of hide. Shown at Sharjavar's south gate, the road is paid."}
+  bone_ash:
+    {name: Bone-ash cake, kind: trade, value: 6, rarity: common, blurb: "Grey, fine, pressed into a brick. Isdi's porcelain kilns pay for it through the Assay."}
+  pay_tag:
+    {name: Notched pay-tag, kind: trade, value: 2, rarity: common, blurb: "Bronze, notched for every pay-day missed. An orc without one is shamed."}
   dragon_scale:
     {name: Dragon scale, kind: part, value: 400, rarity: very rare, blurb: "A scale like a black-red shield, warm to the touch."}
 
 tables:
+  # The High Road pass
+  company_plate:
+    - {w: 1, armor: plate, material: iron, coverage: half, craft: master}
+  pen_sergeant:
+    - {w: 1, good: pen_key}
+  patient_silver:
+    - {w: 1, gold: [60, 120]}
+  contract_box:
+    - {w: 1, good: contract_9741}
+  toll_strongbox:
+    - {w: 3, gold: [30, 80]}
+    - {w: 2, good: toll_receipt, n: [2, 4]}
+  gnoll_leavings:
+    - {w: 4, nothing: true}
+    - {w: 3, good: bone_ash}
+    - {w: 2, gold: [1, 8]}
   vermin_nest:
     - {w: 4, nothing: true}
     - {w: 3, gold: [1, 6]}

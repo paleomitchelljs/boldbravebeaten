@@ -1317,7 +1317,7 @@ dragonLord:
 orcLegionnaire:
   name: Orc legionnaire
   blurb: "Quilted jack, spear, round shield. Fights in line and holds it."
-  faction: orc_legion
+  faction: orc_company
   xp: 35
   traits: {orc: true}
   parts: {orc_tusk: [0, 1]}
@@ -1334,7 +1334,7 @@ orcLegionnaire:
 orcSlaver:
   name: Orc slaver
   blurb: "A club and a ring of keys. Used to things that don't hit back."
-  faction: orc_legion
+  faction: orc_company
   xp: 35
   traits: {orc: true}
   parts: {orc_tusk: [0, 1]}
@@ -1351,7 +1351,7 @@ orcSlaver:
 orcCenturion:
   name: Orc centurion
   blurb: "Mail, longsword, iron shield. Barks orders between blows."
-  faction: orc_legion
+  faction: orc_company
   xp: 70
   traits: {orc: true}
   parts: {orc_tusk: 1}
@@ -1368,81 +1368,41 @@ orcCenturion:
   shield: [heater, iron]
   craft: average
   keepUnarmed: true
-orcEmissary:
-  name: Orc emissary
-  blurb: "Silk over mail, a fine sword, and a long memory for slights. The one who argued for negotiation."
-  faction: orc_legion
+orcPaymaster:
+  name: Paymaster Hilth
+  blurb: "Stooped, ink-black fingers, spectacles of polished quartz. Keeps the Debt to the copper and a sword he has not drawn in thirty years."
+  faction: the_ledger
   xp: 80
   traits: {orc: true}
   parts: {orc_tusk: 1}
-  tier: 3
-  glyph: "👹"
+  tier: 2
+  glyph: "📜"
   sprite: {art: ambassador, kind: orc_warrior, scale: 1}
   loot: humanoid_purse
-  level: 3
-  attrs: {STR: 7, CON: 9, DEX: 7, SPD: 6, INT: 7, WIL: 6, WIS: 6, CHA: 7}
-  skills: {melee: 5, anticipation: 3, persuasion: 3}
+  level: 4
+  attrs: {STR: 6, CON: 7, DEX: 6, SPD: 5, INT: 9, WIL: 7, WIS: 8, CHA: 6}
+  skills: {melee: 3, anticipation: 3, persuasion: 4}
   natural: []
-  armorItem: {type: mail, coverage: halfHead}
+  armorItem: {type: padded, coverage: half}
   weapons: [longsword]
   craft: master
   keepUnarmed: true
-orcProphet:
-  name: The orc prophet
-  blurb: "Hung with bones, reads the fire. Knows your name before you give it."
-  faction: orc_legion
-  xp: 140
-  armorItem: {type: padded, coverage: full}
-  traits: {tempo: 2.5, orc: true}
-  parts: {orc_tusk: 1}
-  tier: 4
-  glyph: "🧙"
-  sprite: {art: orc-brute, artTint: "#8a9a7a", kind: orc_shaman, scale: 1}
-  loot: humanoid_purse
-  level: 3
-  attrs: {STR: 6, CON: 10, DEX: 5, SPD: 5, INT: 8, WIL: 9, WIS: 8, CHA: 7}
-  skills: {melee: 2, arcane: 7}
-  natural: []
-  weapons: [staff]
-  keepUnarmed: true
-  nouns: [fire, fear]
-  feats: {verb_strike: 1, verb_give: 1}
 orcWarlord:
-  name: The warlord
-  blurb: "Scarred, heavy mail, greatsword. Has never lost a battle he chose. Knows which battles to choose."
-  faction: orc_legion
-  xp: 200
-  traits: {tempo: 1.4, orc: true}
+  name: Warlord Islag
+  blurb: "Huge, old, in company plate under a faded Barjiy captain's sash. Blunt, tired, honourable to the letter. Show him the money or show him your sword."
+  faction: orc_company
+  xp: 260
+  traits: {tempo: 1.2, orc: true}
   parts: {orc_tusk: 2}
   tier: 4
-  glyph: "👹"
-  sprite: {art: orc-warrior, artScale: 1.15, kind: orc_warrior, scale: 1.1}
-  loot: humanoid_purse
-  level: 3
-  attrs: {STR: 10, CON: 10, DEX: 7, SPD: 6, INT: 6, WIL: 8, WIS: 6, CHA: 7}
-  skills: {melee: 7, anticipation: 4, armor: 4, intimidation: 3}
-  natural: []
-  armorItem: {type: mail, coverage: full}
-  weapons: [greatsword]
-  craft: master
-  feats: {toughness: 1}
-  keepUnarmed: true
-orcEmperor:
-  name: The orc emperor
-  blurb: "Huge, blue-grey, a crested war helm and a barbed spear. He has been emperor a long time and will not stop now."
-  faction: orc_legion
-  xp: 300
-  traits: {tempo: 2.5, orc: true}
-  parts: {orc_tusk: 2}
-  tier: 5
   glyph: "👑"
-  sprite: {art: orc-emperor, kind: orc_warrior, scale: 1.3}
+  sprite: {art: orc-emperor, kind: orc_warrior, scale: 1.2}
   loot: humanoid_purse
-  level: 3
-  attrs: {STR: 11, CON: 10, DEX: 6, SPD: 5, INT: 6, WIL: 9, WIS: 6, CHA: 8}
-  skills: {melee: 9, block: 5, armor: 5, intimidation: 5}
+  level: 5
+  attrs: {STR: 10, CON: 9, DEX: 5, SPD: 5, INT: 6, WIL: 8, WIS: 7, CHA: 7}
+  skills: {melee: 6, anticipation: 3, armor: 4, intimidation: 4}
   natural: []
-  armorItem: {type: mail, coverage: full}
+  armorItem: {type: plate, coverage: full}
   weapons: [heavySpear]
   craft: master
   feats: {toughness: 1}
@@ -1791,3 +1751,114 @@ minotaurLord:
   keepUnarmed: true
   traits: {size: 1.4, grip: 2, tempo: 3}
   feats: {power_swing: 1, toughness: 1}
+
+# ---- The High Road pass (docs/world/dungeons/high_road_pass.md). Gnolls of the Laughing Hills, the Assay's toughs,
+# the Toll-Breakers. Targets in the plan (M); measured in sim/FINDINGS.md.
+gnollScout:
+  name: Gnoll scout
+  blurb: "Hyena-folk, lean and spotted, a spear and a hooked marrow-pick. Runs when hurt, toward something worse."
+  faction: red_daughters
+  xp: 20
+  parts: {}
+  tier: 1
+  level: 1
+  glyph: "🐺"
+  sprite: {art: gnoll, kind: orc_warrior, scale: 1}
+  loot: humanoid_purse
+  attrs: {STR: 4, CON: 4, DEX: 5, SPD: 6, INT: 4, WIL: 3, WIS: 6, CHA: 3}
+  skills: {melee: 1, evasion: 1, perception: 4, stealth: 3}
+  natural: []
+  weapons: [dagger]
+  traits: {pack: 2}
+  craft: poor
+gnollDaughter:
+  name: Red Daughter
+  blurb: "A war-daughter of the pack: bigger than any male, ears notched for kills, a long spear. Flanks, and laughs while she does it."
+  faction: red_daughters
+  xp: 35
+  parts: {}
+  tier: 2
+  level: 2
+  glyph: "🐺"
+  sprite: {art: gnoll, artTint: "#b06a4a", kind: orc_warrior, scale: 1.05}
+  loot: humanoid_purse
+  attrs: {STR: 5, CON: 5, DEX: 5, SPD: 6, INT: 4, WIL: 4, WIS: 6, CHA: 4}
+  skills: {melee: 1, perception: 4, stealth: 2, intimidation: 2}
+  natural: []
+  weapons: [shortSpear]
+  traits: {pack: 2, finishes: true}
+  armorItem: {type: fur, coverage: partial}
+  craft: average
+gnollCarrier:
+  name: Gnoll carrier
+  blurb: "A grown male, thin, fed last. A hide-scraper for a weapon. Would rather talk; will fight if a daughter is watching."
+  faction: carriers
+  xp: 15
+  parts: {}
+  tier: 1
+  level: 1
+  glyph: "🐺"
+  sprite: {art: gnoll, artTint: "#8a8a6a", kind: orc_warrior, scale: 0.9}
+  loot: humanoid_purse
+  attrs: {STR: 5, CON: 5, DEX: 6, SPD: 6, INT: 5, WIL: 4, WIS: 5, CHA: 4}
+  skills: {melee: 1, evasion: 2, perception: 3}
+  natural: []
+  weapons: [dagger]
+  craft: poor
+gnollPackmother:
+  name: Packmother Mouzriira
+  blurb: "A vast spotted gnoll, grey-muzzled, one eye milky, draped in hides and knotted cords. Slow, shrewd, laughs rarely. Everything on the road comes to her."
+  faction: old_den
+  xp: 220
+  parts: {}
+  tier: 4
+  level: 4
+  glyph: "🐺"
+  sprite: {art: gnoll-white, artScale: 1.25, kind: orc_warrior, scale: 1.25}
+  loot: humanoid_purse
+  attrs: {STR: 10, CON: 10, DEX: 5, SPD: 5, INT: 6, WIL: 8, WIS: 8, CHA: 6}
+  skills: {melee: 6, anticipation: 3, perception: 5, intimidation: 4}
+  natural: [alphaBite]
+  weapons: [heavySpear]
+  armorItem: {type: fur, coverage: full}
+  traits: {tempo: 1.3, size: 1}
+  feats: {toughness: 1}
+  craft: average
+  keepUnarmed: true
+assayTough:
+  name: Assay tough
+  blurb: "A long grey coat, a cudgel and a receipt book. Collects the royal toll and anything else that is owed."
+  faction: assay
+  xp: 30
+  parts: {}
+  tier: 2
+  level: 2
+  glyph: "🗡"
+  sprite: {art: wolfpack-bandit, kind: rogue, tint: "#8a8a92"}
+  loot: humanoid_purse
+  attrs: {STR: 7, CON: 7, DEX: 5, SPD: 5, INT: 5, WIL: 6, WIS: 5, CHA: 4}
+  skills: {melee: 4, block: 1, intimidation: 3, perception: 2}
+  natural: []
+  weapons: [club]
+  armorItem: {type: padded, coverage: half}
+  craft: average
+tollBreaker:
+  name: Toll-Breaker
+  blurb: "One of Kasra Bet's riders: scarf over the face, a short bow and a long knife. Robs the toll-houses' strongboxes, never the drovers."
+  faction: toll_breakers
+  xp: 30
+  parts: {}
+  tier: 2
+  level: 3
+  glyph: "🏹"
+  sprite: {art: hooded-knight, kind: rogue, scale: 1}
+  loot: humanoid_purse
+  attrs: {STR: 5, CON: 5, DEX: 7, SPD: 7, INT: 5, WIL: 5, WIS: 6, CHA: 5}
+  skills: {melee: 2, ranged: 3, evasion: 3, stealth: 3}
+  natural: []
+  weapons: [shortbow]
+  sidearm: shortsword
+  arrows: 12
+  armorItem: {type: leather, coverage: half}
+  craft: average
+  keepUnarmed: true

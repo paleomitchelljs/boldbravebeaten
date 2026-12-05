@@ -711,7 +711,7 @@ arvir_npc:
       kind: favor
       once: true
       sets: [freed_arvir]
-      standing: {orc_legion: -5}
+      standing: {orc_company: -5}
       text: "I'll remember that. Not because I owe you — debts are chains with better names. But because you are useful, and I respect that more than charity. I am going to the mine. If you get there first, don't get in my way."
     - id: philosophy
       label: "What are you after?"
@@ -749,3 +749,715 @@ arvir_npc:
       kind: info
       tag: the mine
       text: "No. I've seen what it does. The goblins bring it food and call it a god. The giants guard its door and call it a king. The kobolds tend its scales and call it the sun. None of them have ever asked what it calls itself. I'd like to."
+
+# ---- The High Road pass (docs/world/dungeons/high_road_pass.md). Bible: dungeons_road_wastes.md "The High Road pass",
+# part_sharjavar.md. Talking is one of the three ways through each area.
+
+# A. The Outer Warrens
+cairn_scout:
+  name: Gnoll scouts
+  title: At the bone-toll cairns
+  faction: old_den
+  sprite: {art: gnoll, kind: orc_warrior}
+  glyph: "🐺"
+  look: Two lean spotted gnolls in the thorn, spears grounded, giggling at something you can't see.
+  attrs: {WIS: 6, WIL: 4, CHA: 4, INT: 4}
+  disposition: 0
+  willingness: 2
+  courage: 3
+  patience: 4
+  temperament: [venal]
+  interests: [carrion, laughter]
+  greeting: "(A whoop, a run of giggles. One of them points at the cairn, then at you.)"
+  topics:
+    - id: coin
+      label: "Leave a coin on the cairn (5 gold)"
+      need: 0
+      kind: pass
+      once: true
+      requires: {gold: 5}
+      takes_gold: 5
+      sets: [cairn_paid]
+      standing: {old_den: 3}
+      text: "(The laughter changes: shorter, lower. They step back into the thorn and let you by. Behind you, one of them picks up the coin and bites it.)"
+    - id: carcass
+      label: "Leave a carcass on the cairn"
+      need: 0
+      kind: pass
+      once: true
+      requires: {item: chokidai_hide}
+      takes: chokidai_hide
+      sets: [cairn_paid]
+      standing: {old_den: 5}
+      tag: carrion
+      text: "(They sniff it, laugh long and pleased, and drag it off. Nobody follows you after that.)"
+    - id: laughter
+      label: "Laugh back, the way they do"
+      need: 2
+      kind: info
+      requires: {flag: gnoll_laughter}
+      tag: laughter
+      sets: [cairn_paid]
+      text: "(A long silence, then the long low laugh that means grief, and then a short one that means guest. They let you pass.)"
+
+carrier:
+  name: A carrier
+  title: At the drying racks
+  faction: carriers
+  sprite: {art: gnoll, artTint: "#8a8a6a", kind: orc_warrior, scale: 0.9}
+  glyph: "🐺"
+  look: A thin male gnoll with a hide-scraper, ribs showing, watching for daughters over your shoulder.
+  attrs: {WIS: 5, WIL: 4, CHA: 4, INT: 5}
+  disposition: 1
+  willingness: 3
+  courage: 2
+  patience: 5
+  temperament: [fearful]
+  interests: [freedom, food]
+  greeting: "Quiet. If a daughter hears me talking to meat, I eat last for a month. I eat last anyway."
+  topics:
+    - id: pack
+      label: "Who rules here?"
+      need: 1
+      kind: info
+      text: "Mothers rule. The biggest, oldest female is Packmother: Mouzriira, down in the den. Daughters outrank sons. Grown males carry, and are fed last. Mboa says that can change."
+    - id: cairn
+      label: "How do we pass the scouts?"
+      need: 2
+      kind: info
+      text: "Leave something on the cairn. A dead animal, or a coin. Leave nothing, and two of them follow you until something dies. They are patient. Or stink like us: roll in the pits by the vats. The noses will miss you."
+    - id: blind
+      label: "What is in the thorn to the north?"
+      need: 3
+      kind: info
+      text: "The Red Daughters' blind. They show themselves, three or four, and run. You follow. They run you to the vats, and the vats do the rest. Don't follow."
+
+old_tally:
+  name: Old Tally
+  title: The Bone-Counter
+  faction: old_den
+  sprite: {art: gnoll, artScale: 0.7, artTint: "#a89a80", kind: orc_warrior, scale: 0.75}
+  glyph: "🧶"
+  look: Tiny, ancient, cords knotted on every finger. Thousands more hang from the cave roof like roots.
+  attrs: {WIS: 9, WIL: 7, CHA: 5, INT: 8}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 8
+  temperament: [moral]
+  interests: [death, stories, the count]
+  greeting: "How did he die? Tell it well and I will tell you who killed him."
+  topics:
+    - id: cords
+      label: "What are the cords?"
+      need: 1
+      kind: info
+      text: "One for every body the pack takes. Where, when, how it died. Forty years of the road, on cords. The Assay pays us to take its dead and asks no questions. I ask the questions. Nobody pays me for the answers."
+    - id: tell
+      label: "Tell him a death you saw"
+      need: 2
+      kind: favor
+      once: true
+      sets: [told_tally]
+      standing: {old_den: 5}
+      tag: stories
+      text: "(He listens with his eyes shut, fingers moving. When you finish he ties a knot.) Good. True, mostly. Now ask me something."
+    - id: wardens
+      label: "Who was murdered on this road?"
+      need: 3
+      kind: info
+      requires: {flag: told_tally}
+      sets: [tally_evidence]
+      tag: the count
+      text: "Three road-wardens of Barjiy, in grey-blue, four years ago. Throats cut, not by teeth. The men who sent them up the hill wore long grey coats and carried receipt books. Here: three cords, three knots. Bring them to anyone who will listen. Few will."
+    - id: laughter
+      label: "Teach us to laugh as the pack does"
+      need: 3
+      kind: info
+      sets: [gnoll_laughter]
+      tag: stories
+      text: "Short and high: here. Long and low: grief. Two short: guest. Three: run. Travellers think we mock them. We are only talking. Laugh 'guest' at the cairns and the scouts will let you by."
+    - id: lookout
+      label: "Who robs the toll-houses?"
+      need: 4
+      kind: info
+      requires: {flag: told_tally}
+      text: "The lookout on the ridge sees all of it. Kasra Bet's riders rob the strongboxes in the Narrows, never the drovers. The Assay's toughs rob the drovers, at the toll-house, with a receipt."
+
+# B. The Deep Den
+mboa:
+  name: Mboa
+  title: Of the Carriers
+  faction: carriers
+  sprite: {art: gnoll, artTint: "#8a8a6a", kind: orc_warrior, scale: 0.9}
+  glyph: "🐺"
+  look: A thin male with clever hands, asleep by the shaft with one ear always up.
+  attrs: {WIS: 7, WIL: 6, CHA: 6, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 4
+  patience: 6
+  temperament: [venal]
+  interests: [freedom, money]
+  greeting: "I carry. I am not carried. And I heard you on the third rung."
+  topics:
+    - id: way
+      label: "Let us pass quietly"
+      need: 2
+      kind: pass
+      once: true
+      requires: {gold: 10}
+      takes_gold: 10
+      sets: [mboa_quiet]
+      standing: {carriers: 5}
+      text: "Ten silver says I sleep. Go by the galleries, not the marrow-hall. The adit is quieter, if you walk soft: the roof comes down for loud feet."
+    - id: free
+      label: "What do the Carriers want?"
+      need: 3
+      kind: info
+      tag: freedom
+      standing: {carriers: 5}
+      text: "Our own fire. The orcs hire us as diggers and scouts, and pay us, us, not the den. Mouzriira hates it. Iirajou says she'd allow it. Iirajou says many things."
+    - id: audience
+      label: "We want to see the Packmother"
+      need: 4
+      kind: favor
+      once: true
+      sets: [audience_asked]
+      text: "Then you go in by the front, slow, hands open, and you laugh 'guest' when the daughters come out of the side passages. If you don't know how, Old Tally does. She will hear you. Whether she lets you leave is hers."
+
+iirajou:
+  name: Iirajou
+  title: Eldest daughter
+  faction: heirs_trade
+  sprite: {art: gnoll, artTint: "#9a9aa4", kind: orc_warrior}
+  glyph: "🐺"
+  look: Sleek and quiet, a grey ribbon at her throat. Her chamber smells of silver polish.
+  attrs: {WIS: 7, WIL: 7, CHA: 8, INT: 8}
+  disposition: 0
+  willingness: 3
+  courage: 6
+  patience: 6
+  temperament: [venal]
+  interests: [money, power]
+  greeting: "Mother eats the dead. I sell them. Which of us feeds more pups?"
+  topics:
+    - id: who
+      label: "Who buys the dead?"
+      need: 3
+      kind: info
+      text: "Grey ribbons. The Quiet Houses, they call themselves. The Patient pays silver for the freshest, and asks no more than the Assay does. Mother burns nothing and wastes nothing, she says. I waste nothing either."
+    - id: deal
+      label: "We could keep quiet about it"
+      need: 4
+      kind: favor
+      once: true
+      sets: [iirajou_bargain]
+      standing: {heirs_trade: 15, old_den: -10}
+      lie: true
+      gives: {gold: 40}
+      text: "Then you are friends of the next Packmother. Take this. There will be more, after."
+
+mouzriira:
+  name: Packmother Mouzriira
+  title: Old-Fire
+  faction: old_den
+  sprite: {art: gnoll-white, artScale: 1.25, kind: orc_warrior, scale: 1.25}
+  glyph: "🐺"
+  look: A vast spotted gnoll on hides over warm stones, grey-muzzled, one eye milky, draped in knotted cords.
+  attrs: {WIS: 9, WIL: 8, CHA: 7, INT: 7}
+  disposition: -1
+  willingness: 2
+  courage: 9
+  patience: 6
+  temperament: [loyal]
+  interests: [the den, carrion, laughter]
+  greeting: "Everything on the road comes to us. We only wait. You came. Why?"
+  topics:
+    - id: audience
+      label: "We come as guests"
+      need: 2
+      kind: pass
+      once: true
+      requires: {any: [{flag: cairn_paid}, {flag: audience_asked}, {flag: gnoll_laughter}, {standing: {faction: old_den, min: 15}}]}
+      sets: [den_audience]
+      standing: {old_den: 10}
+      tag: laughter
+      text: "(The long low laugh, then two short ones. Her daughters step back into the side passages.) Guests. Then sit, and eat nothing, and hear what the den wants."
+    - id: asks
+      label: "What does the den want?"
+      need: 3
+      kind: quest
+      requires: {flag: den_audience}
+      starts: packmother_asks
+      hide: {quest: packmother_asks}
+      text: "Three things. My Red Daughters reined in: they hunt the living, and the living hunt back. Barjiy's bounty lifted: a silver piece an ear. And something sold out of this den that should not be. Find who, and bring me the proof."
+    - id: heir
+      label: "Iirajou sells the dead to the Patient"
+      need: 2
+      kind: favor
+      once: true
+      requires: {flag: heir_trade_found}
+      sets: [told_mouzriira_heir]
+      standing: {old_den: 15, heirs_trade: -30}
+      text: "(She looks at the ribbon a long while. The laugh, when it comes, is grief.) My eldest. Then the cords will say so, and the den will know what to do."
+    - id: burn
+      label: "The orcs burn your dead"
+      need: 2
+      kind: info
+      requires: {flag: burn_ground_seen}
+      tag: the den
+      text: "Whole. A body burned whole is wasted, and its soul shut in the ash. That is why there is no peace with the valley, whatever the Assay pays."
+
+# C. The road at Third Stone
+tobi_shelem:
+  name: Tobi Shelem
+  title: Stationmaster at Mir Well
+  faction: ~
+  sprite: {kind: rogue, tint: "#a08a6a"}
+  glyph: "🐴"
+  look: A round man with a mule-whip and a ledger, who knows the weight of every caravan before it unloads.
+  attrs: {WIS: 6, WIL: 5, CHA: 7, INT: 6}
+  disposition: 1
+  willingness: 3
+  courage: 3
+  patience: 6
+  temperament: [venal]
+  interests: [business, gossip]
+  greeting: "Fresh mules, water, a cheap loft. And news. Everyone buys news at Mir Well."
+  topics:
+    - id: road
+      label: "What's on the road north?"
+      need: 1
+      kind: info
+      text: "The Third Stone, then the toll-house: six Assay toughs, the first royal toll. Pay, and get a stamped receipt, or you pay twice at Sharjavar's gate. Past the bridge, the Narrows, where Kasra Bet's riders drop rocks on the Assay's strong-wagons. They wave drovers through."
+    - id: sells
+      label: "Who do you sell news to?"
+      need: 3
+      kind: info
+      text: "Everyone. The Assay, the Toll-Breakers, the gnolls up on the ridge. Nobody minds, because everybody's buying. That's what keeps me alive."
+
+drover:
+  name: A drover
+  title: With a mule train
+  faction: ~
+  sprite: {kind: rogue, tint: "#7a6a4a"}
+  glyph: "🐂"
+  look: Dust to the knees, a goad, and a froglok porter from Umu asleep on the packs behind him.
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 1
+  willingness: 3
+  courage: 3
+  patience: 5
+  temperament: [venal]
+  interests: [business]
+  greeting: "Going north? Walk with the train. The riders in the Narrows don't touch drovers."
+  topics:
+    - id: train
+      label: "Walk with your train"
+      need: 2
+      kind: pass
+      once: true
+      sets: [toll_breakers_wave]
+      text: "Take a goad and look bored. In the Narrows, don't look up. They'll wave us through."
+    - id: receipt
+      label: "Where can we get a receipt without paying the toll? (4 gold)"
+      need: 4
+      kind: trade
+      once: true
+      requires: {gold: 4}
+      takes_gold: 4
+      sets: [receipt_forged]
+      gives: {good: toll_receipt}
+      lie: true
+      text: "You didn't get this from me. The seal's off a melted one. Hold it up quick and keep your thumb on the corner."
+
+toll_clerk:
+  name: The Assay's clerk
+  title: Third Stone toll-house
+  faction: assay
+  sprite: {art: wolfpack-bandit, kind: rogue, tint: "#8a8a92"}
+  glyph: "📒"
+  look: A grey coat, ink on the cuffs, a receipt book open on a board across two barrels. Six toughs on the bench behind him.
+  attrs: {WIS: 6, WIL: 6, CHA: 5, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 4
+  temperament: [venal]
+  interests: [business, the charter]
+  greeting: "The road belongs to the Crown of Barjiy. The toll belongs to the Assayer. Ten silver a head, stamped."
+  topics:
+    - id: pay
+      label: "Pay the toll (10 gold)"
+      need: 0
+      kind: pass
+      requires: {gold: 10}
+      takes_gold: 10
+      sets: [toll_paid]
+      gives: {good: toll_receipt}
+      standing: {assay: 2}
+      text: "Stamped. Show it at Sharjavar's south gate, or pay again. The road is safe for those who pay."
+    - id: argue
+      label: "Argue the rate (5 gold)"
+      need: 4
+      kind: pass
+      once: true
+      requires: {gold: 5}
+      takes_gold: 5
+      sets: [toll_paid]
+      gives: {good: toll_receipt}
+      tag: the charter
+      text: "(He looks at the toughs; they look at the ceiling.) Half rate, for walkers without a beast. Stamped. Don't tell the next one."
+    - id: schedules
+      label: "Your rates are higher than the charter allows"
+      need: 3
+      kind: info
+      requires: {flag: toll_schedules}
+      standing: {assay: -5, crowns_factor: 5}
+      text: "(He shuts the book.) The Assayer sets the rates. Take it up with him. Or with the Crown's factor, if you want to see the Assayer smile."
+
+kasra_bet:
+  name: Kasra Bet
+  title: Of the Toll-Breakers
+  faction: toll_breakers
+  sprite: {art: warrior-woman, kind: rogue}
+  glyph: "🏹"
+  look: A lean woman in a scarf, a bow across her knees, sitting in the door of a ruined watchtower with the Assay's own schedules in her lap.
+  attrs: {WIS: 7, WIL: 7, CHA: 7, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 7
+  patience: 5
+  temperament: [moral]
+  interests: [freedom, the charter]
+  greeting: "If you're the Assay's, you're lost. If you're a drover, you're early."
+  topics:
+    - id: who
+      label: "Who are the Toll-Breakers?"
+      need: 1
+      kind: info
+      text: "People the toll broke. We rob the strongboxes, not the drovers. The Assay charges what the charter allows and then half again, and calls the difference protection. I call it theft, and I take it back."
+    - id: through
+      label: "Let us through the Narrows"
+      need: 3
+      kind: pass
+      once: true
+      sets: [toll_breakers_wave]
+      standing: {toll_breakers: 10, assay: -5}
+      text: "Go with the drovers, or go alone and keep your hands where my riders can see them. Nobody drops a rock on a friend."
+    - id: evidence
+      label: "Old Tally's cords name the Assay's murderers"
+      need: 3
+      kind: favor
+      once: true
+      requires: {flag: tally_evidence}
+      sets: [kasra_has_evidence]
+      standing: {toll_breakers: 15, assay: -10}
+      text: "Three road-wardens. I knew one. (She ties the cords to her bow.) That's a lever, and Kesvar Daap has a heavy door."
+
+# S. Sharjavar
+kesvar_daap:
+  name: Kesvar Daap
+  title: The Assayer
+  faction: assay
+  sprite: {kind: wizard, tint: "#8a8a92"}
+  glyph: "⚖"
+  look: A neat old moneychanger with a brass seal on his hatband and very still hands.
+  attrs: {WIS: 9, WIL: 9, CHA: 8, INT: 9}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 6
+  temperament: [venal]
+  interests: [business, the charter]
+  greeting: "Everything has a price. Most people only want to know it."
+  topics:
+    - id: charter
+      label: "Who owns the road?"
+      need: 1
+      kind: info
+      text: "The Crown of Barjiy. I rent the toll. Seven years at a time, at a fixed rent, four times renewed. The gnolls and the orcs take a quiet tithe to raid only the unsealed. The honest pay gladly."
+    - id: gallows
+      label: "Whose gallows is that?"
+      need: 2
+      kind: info
+      text: "Mine. If my scale is ever found false, I hang from it. Thirty-five years. People nail lost-dog notices to it now."
+    - id: escort
+      label: "Do you have work?"
+      need: 3
+      kind: info
+      standing: {assay: 3}
+      text: "Sealed escorts, collections. Register in the Ledger first. A name, a mark, a balance. Nobody asks for more."
+    - id: wardens
+      label: "Three road-wardens were sent up the hill"
+      need: 2
+      kind: info
+      requires: {flag: tally_evidence}
+      standing: {assay: -10}
+      text: "(He does not answer. He declines to answer. Learn to hear the difference.)"
+
+tarat_kel:
+  name: Tarat Kel
+  title: Marshal of Sharjavar
+  faction: marshals_office
+  sprite: {art: warrior-woman, kind: knight}
+  glyph: "⭐"
+  look: A tin star on a long oiled coat, a cord through her sword's guard like everyone else's.
+  attrs: {WIS: 7, WIL: 8, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 3
+  courage: 8
+  patience: 5
+  temperament: [moral]
+  interests: [the law]
+  greeting: "Steel inside the markers is peace-bound. Duels at noon on the Level, registered and taxed. Anything else, you answer to me."
+  topics:
+    - id: law
+      label: "Whose law is it here?"
+      need: 2
+      kind: info
+      text: "The Assayer's book, mostly. The Assayer pays the marshal. I'd like a court and a cell and a law that isn't a ledger. Some weeks I get closer."
+    - id: evidence
+      label: "We have evidence against the Assay"
+      need: 3
+      kind: favor
+      once: true
+      requires: {any: [{flag: tally_evidence}, {flag: factor_letters}]}
+      sets: [marshal_has_evidence]
+      standing: {marshals_office: 15, assay: -10}
+      text: "(She takes off the star and puts it in her pocket.) For the next hour I'm not the marshal. Tell me all of it."
+
+ilisar_kas:
+  name: Ilisar Kas
+  title: The Crown's factor
+  faction: crowns_factor
+  sprite: {kind: knight, tint: "#5a6a8a"}
+  glyph: "👑"
+  look: Barjiy grey-blue, a royal seal on a chain, and the expression of a man auditing a town that doesn't want to be audited.
+  attrs: {WIS: 7, WIL: 6, CHA: 6, INT: 8}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 5
+  temperament: [provincial]
+  interests: [the charter, the Crown]
+  greeting: "The Crown's rent goes south under guard on Charter Day. I'd like to know what goes south without one."
+  topics:
+    - id: audit
+      label: "What does the Crown want?"
+      need: 2
+      kind: info
+      text: "The tribute receipts. The Assay's Ledger room. The charter renewed on Crown terms, or not at all."
+    - id: schedules
+      label: "The toll schedules overcharge"
+      need: 2
+      kind: favor
+      once: true
+      requires: {flag: toll_schedules}
+      standing: {crowns_factor: 15, assay: -10}
+      text: "In the Assay's own hand. The King will want to read this. So will I."
+
+# D. The orc valley
+umezi:
+  name: Umezi
+  title: Stonecutter, from Ixiu
+  faction: ~
+  sprite: {art: froglok-plain, kind: rogue}
+  glyph: "🐸"
+  look: A froglok in an ankle-chain with a stonecutter's hands, working slowly so the overseer has nothing to shout about.
+  attrs: {WIS: 7, WIL: 8, CHA: 6, INT: 7}
+  disposition: 1
+  willingness: 3
+  courage: 7
+  patience: 6
+  temperament: [moral]
+  interests: [freedom, home]
+  greeting: "Don't look at me when you talk. Look at the stone."
+  topics:
+    - id: who
+      label: "Who are you?"
+      need: 1
+      kind: info
+      text: "A stonecutter from Ixiu's shore villages. The company calls it debt-labour. Forty of us in the pens, down in the mine galleries by night. One key, on the pen-sergeant's belt."
+    - id: break
+      label: "We'll join the break"
+      need: 3
+      kind: quest
+      once: true
+      starts: quarry_break
+      sets: [quarry_revolt]
+      tag: freedom
+      text: "Then go down to the pens. Rap twice on the stakes. We'll already be awake. Don't fight the company in the open: in the cuts, in the mine, at night."
+
+favzhil:
+  name: Favzhil
+  title: Captain of the Valley-Born
+  faction: valley_born
+  sprite: {art: orc-brute, kind: orc_warrior, tint: "#7a8a6a"}
+  glyph: "🔥"
+  look: Valley-born, tattooed with the valley's ridgeline, proud and quick to laugh.
+  attrs: {WIS: 5, WIL: 7, CHA: 8, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 4
+  temperament: [provincial]
+  interests: [the valley, glory]
+  greeting: "Across the sea? My grandmother was born in this mud."
+  topics:
+    - id: camp
+      label: "Why won't you call it a fort?"
+      need: 1
+      kind: info
+      text: "Ask the old ones. They call it the Camp because a camp is something you leave. None of us are leaving. We're the ones they'll leave behind."
+    - id: kingdom
+      label: "What do the Valley-Born want?"
+      need: 3
+      kind: info
+      tag: the valley
+      standing: {valley_born: 5}
+      text: "A kingdom here, with Sharjavar for its market. The Debt will never be paid. Hilth knows it. Islag knows it and won't say it. We say it."
+
+debt_collector:
+  name: The Debt-Gate collector
+  title: An orc of the company
+  faction: orc_company
+  sprite: {art: orc-brute, kind: orc_warrior}
+  glyph: "🪙"
+  look: A notched bronze pay-tag on a thong, a ledger, and an Assay clerk at a separate table taking his own cut.
+  attrs: {WIS: 5, WIL: 6, CHA: 4, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 4
+  temperament: [loyal]
+  interests: [the Debt]
+  greeting: "Toward the Debt. Ten silver. The Assay's clerk wants his too."
+  topics:
+    - id: pay
+      label: "Pay toward the Debt (10 gold)"
+      need: 0
+      kind: pass
+      requires: {gold: 10}
+      takes_gold: 10
+      sets: [debt_gate_paid]
+      standing: {orc_company: 3}
+      text: "Booked. Against the principal, not the interest. Walk on, and don't draw in the valley."
+    - id: real
+      label: "The Debt is real; how much stands?"
+      need: 2
+      kind: info
+      once: true
+      tag: the Debt
+      standing: {orc_company: 5, the_ledger: 5}
+      text: "(He looks up, surprised.) Two hundred and seventy-four thousand eight hundred, by the Paymaster's count. Somebody owes it. Go and tell Barjiy."
+
+# E. The Camp
+islag:
+  name: Islag
+  title: Warlord of the Company
+  faction: orc_company
+  sprite: {art: orc-emperor, kind: orc_warrior, scale: 1.2}
+  glyph: "👑"
+  look: Huge and old, in company plate under a faded Barjiy captain's sash, on a seat set on a great beast's jawbone.
+  attrs: {WIS: 7, WIL: 9, CHA: 7, INT: 6}
+  disposition: -1
+  willingness: 2
+  courage: 10
+  patience: 3
+  temperament: [loyal]
+  interests: [the Debt, honour]
+  greeting: "Show me the money or show me your sword. Talk is for paymasters."
+  topics:
+    - id: pit
+      label: "We'll show you a sword. In the pit."
+      need: 2
+      kind: favor
+      once: true
+      sets: [pit_challenge]
+      tag: honour
+      text: "(He stands, slowly.) The pit, then. By the letter: one of you, one of me, no one steps in. Win, and the company will remember you."
+    - id: contract
+      label: "Read the 9741 contract aloud"
+      need: 2
+      kind: favor
+      once: true
+      requires: {item: contract_9741}
+      sets: [contract_read]
+      standing: {orc_company: 20, the_ledger: 10, valley_born: -5}
+      tag: the Debt
+      text: "(The hall goes quiet. You read it all, the seals too. Islag says nothing until the end.) Older than Barjiy. If Barjiy wants Moadab's road, it takes Moadab's debt. (He laughs, for the first time.) Hilth. Did you hear that?"
+    - id: debt
+      label: "Who owes you?"
+      need: 3
+      kind: info
+      tag: the Debt
+      text: "Moadab hired us in 9741: forty years, the north end of the pass. A year later the province broke away as Barjiy. The last twelve thousand never came. It went up the road and never came down the other side."
+
+hilth:
+  name: Hilth
+  title: Paymaster of the Company
+  faction: the_ledger
+  sprite: {art: ambassador, kind: orc_warrior}
+  glyph: "📜"
+  look: Stooped, ink-black fingers, spectacles of polished quartz. The Debt-ledger open in front of him, every column summed twice.
+  attrs: {WIS: 8, WIL: 7, CHA: 6, INT: 9}
+  disposition: 0
+  willingness: 2
+  courage: 4
+  patience: 7
+  temperament: [moral]
+  interests: [the Debt, a correct sum, home]
+  greeting: "The Debt is 274,800 silver. I will accept the principal and an apology."
+  topics:
+    - id: sum
+      label: "Check his sum aloud"
+      need: 2
+      kind: favor
+      once: true
+      sets: [hilth_trust]
+      standing: {the_ledger: 10}
+      tag: a correct sum
+      text: "(You add a tenth of the principal a year, as he does, and get his figure to the silver.) Correct. Nobody has done that in my presence in eleven years. Sit, if you like."
+    - id: jars
+      label: "What do you want?"
+      need: 3
+      kind: info
+      tag: home
+      text: "To be paid in full, and carry the jars home. Two hundred and fifty-nine years of us in clay. Then the Camp can be whatever the valley-born want it to be."
+    - id: contract
+      label: "Is there a contract?"
+      need: 3
+      kind: quest
+      starts: the_debt
+      hide: {quest: the_debt}
+      tag: the Debt
+      text: "In an iron box under this desk, where it has been since my grandfather's grandfather. I cannot read it to him. He would hear it from me as an accounting. From a stranger, it would be a judgement."
+    - id: kalavar
+      label: "Kalavar's paper"
+      need: 3
+      kind: info
+      text: "Unpaid, tag stripped, in a cage at the mud pits. A hundred and fifty buys his paper at the pay-table. Or win it in the mud. Or, I suppose, steal it, though I would not write that down."
+
+ilu_jamar:
+  name: Ilu Jamar
+  title: The Assay's factor at the Camp
+  faction: assay
+  sprite: {art: ambassador, kind: rogue, tint: "#8a8a92"}
+  glyph: "⚖"
+  look: A neat human factor in a grey Assay coat, polite, frightened of Islag, more frightened of Kesvar.
+  attrs: {WIS: 6, WIL: 4, CHA: 6, INT: 7}
+  disposition: 1
+  willingness: 2
+  courage: 2
+  patience: 5
+  temperament: [fearful]
+  interests: [business]
+  greeting: "The Assay has no view. The Assay has a price."
+  topics:
+    - id: trade
+      label: "What does the Assay buy here?"
+      need: 2
+      kind: info
+      text: "Froglok labour, on paper. Steel sold the other way. Everything weighed, everything written. My letters go to buyers in four cities. Please don't read them."

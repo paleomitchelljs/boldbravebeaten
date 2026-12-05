@@ -808,7 +808,11 @@
     const ev = [];
     const party = W.active(world);
     let pending = null;
-    const open = (why) => { c.st.open = true; c.st.unlocked = true; ev.push({ type: 'log', text: why, cls: 'find' }); };
+    const open = (why) => {
+      c.st.open = true; c.st.unlocked = true; ev.push({ type: 'log', text: why, cls: 'find' });
+      for (const fl of c.def.sets || []) W.setFlag(world, fl);   // a lock that frees someone (a cage)
+      for (const [f, d] of Object.entries(c.def.standing || {})) for (const t of G.Factions.change(world, f, d, c.def.label)) ev.push({ type: 'log', text: t });
+    };
     const roll = (skill, tn, bonus) => {
       const who = S.best(party, skill);
       const r = S.check(who, skill, tn, bonus);
@@ -848,7 +852,8 @@
         if (!a || !G.Cond.test(world, a.requires)) break;
         if (a.takes) W.removeGood(world, a.takes, 1);
         for (const fl of a.sets || []) W.setFlag(world, fl);
-        if (a.opens) c.st.open = true;
+        for (const [f, d] of Object.entries(a.standing || {})) for (const t of G.Factions.change(world, f, d, c.def.label)) ev.push({ type: 'log', text: t });
+        if (a.opens) { c.st.open = true; c.st.unlocked = true; }
         if (a.seals) seal(world, a.seals);
         ev.push({ type: 'log', text: a.text, cls: 'find' });
         break;

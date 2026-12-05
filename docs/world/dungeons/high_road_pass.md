@@ -1,5 +1,5 @@
 # High Road pass
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "The High Road pass" (areas A-E, Three ways through, Allies, Ties); `cities_southeast.md` "Sharjavar, the pass town"; `part_sharjavar.md`; `adventures.md` "The Woman the Gnolls Took" (Dry Gully warren: side quest, not planned here).
+Status: ruled 2026-12-05; building (branch `high-road-pass`). Bible: `dungeons_road_wastes.md` "The High Road pass" (areas A-E, Three ways through, Allies, Ties); `cities_southeast.md` "Sharjavar, the pass town"; `part_sharjavar.md`; `adventures.md` "The Woman the Gnolls Took" (Dry Gully warren: side quest, not planned here).
 
 Tier I-II. One chain on the road (OVERWORLD §4, §7): south gate (`umu` link) -> A -> C -> Sharjavar -> D -> E; north mouth to `ixiumu`. B hangs under A; D2 opens off D. Walked on the overworld (CLAUDE.md): A, C, D are overlays on the pass slots, not separate maps; B, D2, E are doors.
 
@@ -113,17 +113,49 @@ node tools/pace.js orc_castle
 Overlays (A, C, D) are open ground: `crawl.js` and `pace.js` take places; unsure they accept an overworld slot. If not, sweep doors only and check overlays by `--enc` and walking. Targets: a party of 3 clears A with one rest; B at L4+; E at L5 by pit or culvert, not the barracks. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps - [x] data - [x] art (stand-ins) - [x] tiers - [x] crawl - [x] pace - [x] tests, validate - [x] screenshots - [ ] user played
 
-## Rulings wanted
-1. Warrens site. Bible: hills above Karvar. Game road reaches the pass from Umu (§7). Default: A at the pass's south end, goat trail down to Karvar.
-2. Breach. B9 to Karvar's cellars crosses ~40 squares. Default: a stairs link between maps, no walked tunnel. Shared with the Karvar plan.
-3. Sharjavar size. §3 gives stamp 2; the bible's Draw is 800 paces. Default: grow to a ~20 × 6 strip at street scale (3.4).
-4. Orc cast. Bible: Warlord Islag, Hilth, Favzhil, a factor; no emperor, prophet or emissaries. Default: `orcWarlord` becomes Islag (art `orc-emperor`, tier 4); Kalavar keeps `orc-warrior`; drop `orcEmperor` (tier 5, too high for Tier II) and `orcProphet`; `orcEmissary` (`ambassador`) becomes the factor or Hilth.
-5. Kalavar. Cage at the mud pits, three routes above; the duel is against a pit champion, not Kalavar (the engine has no yield rule). Agree?
-6. Vats. A shove into a vat kills; no such hazard terrain exists (melee HANDOFF wants trap art). Default: `terrain: pit` stand-in until melee adds it.
-7. Faction cost of the free routes for Kalavar: lose `orc_company` standing, or gain it (pit duel)?
-8. Footprints exceed the slot (D 80 × 64, C 90 × 30). Overlays may cross slot edges (§1a). Keep the bible's sizes or shrink? Default keep; pace sim decides.
-9. Factions: rename `orc_legion` -> `orc_company`; add `gnoll_pack` (one standing, the three gnoll leaders split by flags) and `assay`. Or one faction per bible leader?
-10. Defer F (undercroft) and the High Road War to later phases? Default yes.
-11. Overlay areas have no `crawl.js` sweep. Accept sweeping doors only?
+## Built (branch `high-road-pass`, 2026-12-05)
+| Area | Where | How |
+|---|---|---|
+| A | layout site `hr_warrens` (stamp 26 × 24, bz_7_10 west), cairn path off the Narrows | cairn scouts (parley `cairn_scout`: coin, carcass, laughter -> `cairn_paid`), musk (`musk`), thorn-blind, vats (trap `pit` stand-in), Hollow (dusk/night), Old Tally, kilns, down-shaft `H` -> B, raid mouth `R` |
+| B | place `hr_den` (52 × 44, orc_mine tiles) | Mboa, carriers (docile), Iirajou + list (`heir_trade_found`), birthing den (`den_massacre`: gnoll factions -100/-60), Packmother (parley; `den_audience` stands the den down), marrow-hall, adit roof trap, breach `B` <-> `mill_cellars` `K` |
+| C | `high_road` pass rooms and marks (Cyrillic letters) | Mir Well (Tobi, drover: train -> `toll_breakers_wave`, forged receipt), Third Stone, toll-house (clerk: pay / argue -> `toll_paid`; toughs; strongroom), Narrows, tower (Kasra Bet; schedules) |
+| S | layout site `sharjavar` (stamp 7 × 16 on the pass widening), town record `sharjavar` | six doors (inn, Assay, Hollow Market, Gods' Alley, Marshal, the Level); Kesvar Daap, Tarat Kel, Ilisar Kas; Charter Board; gallows |
+| D | layout site `orcs` (stamp 40 × 28) | Camp in its moat (gate `G`, culvert `C`), mine `M`, quarry (Umezi: `quarry_revolt`), pens note, mud pits (champion -> `kalavar_duel_won`, +15), Kalavar's cage (`pen_key`; `kalavar_freed`, +10), hovels (Favzhil), muster ground, burn-ground, Debt-Gate (collector: pay -> `debt_gate_paid` stands the valley down) |
+| D2 | `orc_mines` (map kept) | pen-sergeant (drops `pen_key`); pens a lock (key, pick, force, or Umezi's signal) -> `slaves_freed` |
+| E | `orc_castle` redrawn 56 × 48 | barracks, armoury (company plate), Warlord's hall (Islag, parley), sealed stair (note), jar-rooms, counting-house (Hilth, parley; iron box -> `contract_9741`), pit (`pit_challenge` -> duel, +25), yard, factor's house (Ilu Jamar, letters) |
+
+Engine: a lock's `sets`/`standing` on opening; an `alt`'s `standing`; an encounter's `standing` on a win (DATA.md).
+Quests: `packmother_asks`, `quarry_break`, `the_debt`. Factions: table below. Kalavar at bz_7_9 [11, 29], by the cage.
+
+Not built (open): musk's town penalty; goat path round the bridge; the gorge and toll bridge; Weighing Night and Level duels; quests "Sealed escort", "Gnoll ears"; the Red Daughters' run reaches A, not Karvar's pens; a vat hazard (pit stand-in); one-on-one duels (the pit is party v Islag); Islag's "money" route; Arvir left the valley (`arvir_bargain` unreachable).
+
+## Rulings (the user, 2026-12-05; defaults unless noted)
+| # | Item | Ruling |
+|---|---|---|
+| 1 | Warrens site | A at the pass's south end; goat trail down toward Karvar. |
+| 2 | Breach | stairs link B9 -> Karvar cellars; no walked tunnel. |
+| 3 | Sharjavar | ~20 × 6 strip at street scale. |
+| 4 | Orc cast | Islag = `orcWarlord` (art `orc-emperor`, tier 4); Kalavar keeps `orc-warrior`; `orcEmperor`, `orcProphet` dropped; `orcEmissary` becomes Hilth. |
+| 5 | Kalavar | cage at the mud pits; three routes; duel v a pit champion. |
+| 6 | Vats | `terrain: pit` stand-in until melee adds a vat hazard. |
+| 7 | Free routes | **gain** `orc_company` standing, both (story tuning later). |
+| 8 | Footprints | keep. **Departure:** the bible's coordinates put Umu, Sharjavar and the orc valley within ~50 squares; A + C + D at full size run ~200 squares of road and would push Sharjavar and the valley ~150 squares off their points. Overlays keep each plan's numbered layout, scaled to the land between the sites (A ≈ 0.5, C ≈ 0.4, D ≈ 0.5). Doors (B, D2, E) keep full size. Pace sim decides if they grow. |
+| 9 | Factions | **one per leader** (table below). |
+| 10 | F, the War | deferred. |
+| 11 | Overlay sims | doors swept by `crawl.js`; overlays by `--enc` and walking. |
+
+| Faction id | Leader | Bible group |
+|---|---|---|
+| `old_den` | Packmother Mouzriira | gnolls: the Old Den |
+| `red_daughters` | Gaasthoug | gnolls: the Red Daughters |
+| `carriers` | Mboa | gnolls: the Carriers |
+| `heirs_trade` | Iirajou | gnolls: the heir's trade (secret) |
+| `orc_company` | Warlord Islag | orcs: the Company (was `orc_legion`) |
+| `the_ledger` | Paymaster Hilth | orcs: the Ledger |
+| `valley_born` | Captain Favzhil | orcs: the Valley-Born |
+| `assay` | Kesvar Daap | Sharjavar: the Assay |
+| `toll_breakers` | Kasra Bet | the Narrows |
+| `marshals_office` | Marshal Tarat Kel | Sharjavar |
+| `crowns_factor` | Factor Ilisar Kas | Sharjavar (Barjiy) |

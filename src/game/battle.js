@@ -427,6 +427,7 @@
       for (const [fac, n] of Object.entries(dead)) if (fac && fac !== 'null') out.lines.push(...G.Factions.killed(world, fac, n));
       out.loot = G.Loot.give(world, loot);
       for (const fl of b.spec.flags || []) World.setFlag(world, fl);
+      for (const [f, d] of Object.entries(b.spec.standing || {})) out.lines.push(...G.Factions.change(world, f, d, b.spec.label || 'the fight'));
       if (b.ctx && b.ctx.x != null) G.Explore.resolveSquare(world, b.ctx.x, b.ctx.y, 'defeated', b.spec);
       for (const j of b.joined || []) G.Explore.resolveSquare(world, j.x, j.y, 'defeated', j.spec);
     }

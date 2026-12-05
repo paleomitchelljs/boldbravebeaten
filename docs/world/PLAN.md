@@ -108,9 +108,12 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [x] 4.1 One plan per dungeon from the template, in order. 2026-11-30: 20 drafts in `dungeons/` (14 rows; perils split
   in five); each ends with "Rulings wanted".
 - [ ] 4.2 **Ruling** per plan. 2026-11-30: cross-plan items ruled (`DUNGEONS.md`); Jabiku, spectres, Moon Night ruled.
+  2026-12-05: High Road pass ruled (plan "Rulings").
 
 ## Phase 5. Build dungeons
 - [x] 5.0 Calendar: days, nights, named nights and dates for events (Moon Night, Ihizingo's eleven nights, salvage
   sale); `data/` calendar, shown on rest. Before the first plan that needs it. 2026-11-30: `CALENDAR.md`; months
   draft (12 × 30, PROVISIONAL); conds `calendar`, `night`, `moon`, `part`, `cycle`.
 - [ ] 5.1 In order, one branch each: maps, data, encounters, art, checks, sims. Tick plan and `DUNGEONS.md` row.
+  2026-12-05: row 1 High Road pass built (plan "Built"): A, S, D as layout stamps, C as pass rooms; B new, D2 and E
+  redrawn; 11 factions, 3 quests, 20 NPCs; tiers, crawl, pace in `sim/FINDINGS.md`. Waits: the user plays it.

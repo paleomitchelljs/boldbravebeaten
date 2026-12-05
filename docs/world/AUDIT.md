@@ -77,7 +77,7 @@ Ruled 2026-11-29 (the user): no holdover quests. Every quest now in `quests.yaml
 | `cinder_goblins` | keep | bible's Cinder goblins |
 | `deep_gnomes` | keep | gnomes ruled in |
 | `kobolds`, `fire_giants` | keep | Exeomo |
-| `orc_legion` | keep, redraw | orcs of the valley, the Warlord's company |
+| `orc_legion` | done 2026-12-05: `orc_company` + `the_ledger`, `valley_born` | orcs of the valley, the Warlord's company |
 | `muawi_*` (5) | redraw | Muawea menu town: Hegemony tributary |
 | `hegemony_*` (5) | redraw | Hegemony court, Dragon-Temple (Numbagagu), Ring, Black Moon (Kawe) |
 | `barjiy_*` (5) | redraw | Barjiy crown (Enmoglo), Assay, Lantern, Patient |
@@ -92,7 +92,7 @@ Ruled 2026-11-29 (the user): no holdover quests. Every quest now in `quests.yaml
 | `gnomeWarrior`, `clockworkGnome` | keep |
 | `dreadShaman`, `avatarOfFear` | redraw: temple's Breathing Statues, the Eater |
 | `venril` | keep (§7) |
-| `orc*` | keep; `orcEmperor`, `orcProphet` check v the Warlord |
+| `orc*` | done 2026-12-05: emperor, prophet dropped; warlord = Islag; emissary = Hilth (`orcPaymaster`) |
 | `sarnak*` | keep: Chejeumu, Muulau |
 | `minotaur*` | keep: labyrinth |
 | `fireGiant*`, `efreeti`, `efreetLord`, `koboldKing` | keep; koboldKing -> Thouga-Aama |
