@@ -3866,3 +3866,106 @@ ih_culvert:
   encounters: {}
   wandering: []
   secrets: []
+
+# Inggomi I2: the Quiet House, the old temple-hospice where Mother Ibexu keeps the dead in order (bible grid, 2x).
+ig_quiet:
+  name: The Quiet House
+  kind: dungeon
+  blurb: "The old temple-hospice of Inggomi, swept and silent. The dead lie in rows until their hour comes. At dusk the choir sings, and the song is the leash."
+  level: 4
+  look: {wall: "#5a5650", floor: "#6a665e", ceiling: "#1a1816", fog: "#060606", torch: 1, tileset: ember_masonry, light: 10}
+  map:
+    - "####################################################################################"
+    - "####################################################################################"
+    - "##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##"
+    - "##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##"
+    - "##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##"
+    - "##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##"
+    - "##############________g.____H.____##########______________________________##########"
+    - "##############________..____..____##########______________________________##########"
+    - "####................##..........................##..............................####"
+    - "####................##..........................##..............................####"
+    - "####....w...........##............c.............##..............i...............####"
+    - "####................##..........................##..............................####"
+    - "####................##..........................##..............................####"
+    - "####................##..........................##..............................####"
+    - "############..################..........##################..############..##########"
+    - "############..################..........##################..############..##########"
+    - "####................##..........................##..............................####"
+    - "####................##..........................##..............................####"
+    - "####....h...........##............s.............##..............L...............####"
+    - "####................##..........................##..............................####"
+    - "####................##..........................##..............................####"
+    - "####................##..........................##..............................####"
+    - "##################..################..################..############################"
+    - "##################..################..################..############################"
+    - "##..................................................S.............................##"
+    - "##................................................................................##"
+    - "####################################################################################"
+    - "####################################################################################"
+  legend:
+    S: {kind: stairs, to: bz_5_2, at: Д, sprite: none, label: "The street back to the Burn"}
+    w: {kind: monster, encounter: wards, label: "The wards: the dead in rows on reed beds, hands folded"}
+    c: {kind: npc, npc: oumbe, label: "The choir hall: forty dead singers and their master"}
+    i: {kind: npc, npc: ibexu, label: "Ibexu's cell: a black-glassed lantern, a reed bed"}
+    h: {kind: monster, encounter: washers, label: "The washing rooms: the dead dressing the newly dead"}
+    s: {kind: note, sets: [stone_wall_seen], label: "The Stone Wall", text: "Twenty thousand ancestor stones, one for every forebear of every family in the city, floor to ceiling. Some have names you could read. One, low down, bears a crown cut over a sun."}
+    L: {kind: npc, npc: zhaze, label: "The landing: a reed-boat, a storeroom, bodies wrapped in grey"}
+    g: {kind: monster, encounter: keepers, label: "The sea-gate: tide-gates worked by dead keepers", on: "_"}
+    H: {kind: note, label: "The harbour", text: "Black water. A mooring post rubbed bright, though no boat is tied to it. On moonless nights, the orderly says, a ship without lights.", on: "_"}
+  encounters:
+    wards: {foes: [{monster: zombie, n: 3}], docile: true, text: "The dead in the nearest beds sit up, slowly, as if called."}
+    washers: {foes: [{monster: zombie}, {monster: zombie}], docile: true, text: "The washers put down their cloths."}
+    keepers: {foes: [{monster: zombie}, {monster: zombie}], docile: true, text: "The keepers let go of the wheel. The tide-gate groans."}
+  wandering: []
+  secrets: []
+
+# Inggomi I3: the Reed-Market Cistern under the Burn, the plague's source (bible grid, 2x).
+ig_cistern:
+  name: The Cistern
+  kind: dungeon
+  blurb: "Under the Burn: the Reed-Market Cistern, black water, the cracked sewer that fed it, and things the song cannot hold."
+  level: 5
+  look: {wall: "#4a3e36", floor: "#5a4e44", ceiling: "#141010", fog: "#040302", torch: 0, tileset: ember_masonry, light: 6}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "##U...............##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##..............##"
+    - "##................##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##..............##"
+    - "##................##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##......r.......##"
+    - "##................##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##..............##"
+    - "##................##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##..............##"
+    - "##................##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##..............##"
+    - "########..##########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######..##########"
+    - "########..##########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######..##########"
+    - "##................##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##..............##"
+    - "##................##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##..............##"
+    - "##......k.......d.______________________________________________......P.......##"
+    - "##................______________________________________________..............##"
+    - "##................##__________________________________________##..............##"
+    - "##................##__________________________________________##..............##"
+    - "########..##################..################..################..##############"
+    - "########..##################..################..################..##############"
+    - "##................##..................o...................##..................##"
+    - "##................##......................................##..................##"
+    - "##......m.........##......................................##........B.........##"
+    - "##................##......................................##..................##"
+    - "##................##......................................##..................##"
+    - "##................##......................................##..................##"
+    - "################################################################################"
+    - "################################################################################"
+  legend:
+    U: {kind: stairs, to: bz_5_2, at: Ж, up: true, sprite: none, label: "The shaft up to the cistern-house"}
+    d: {kind: monster, encounter: drowned, label: "The cistern: drowned dead standing in the water to the chin. A wading-line crosses it."}
+    k: {kind: note, sets: [cistern_sewer_seen], label: "The cracked sewer", text: "A sewer wall split along a seam, seeping into the cistern. Beside the crack, old chalk marks in a healer's hand: a date in 9985, an arrow, and the word WATER, underlined three times."}
+    o: {kind: note, sets: [ossuary_ledger_read], label: "The ossuary", text: "Bones the Patient judged unfit, sorted and stacked to the roof. On a lectern, a ledger: every body shipped north, by name, by date, by the ship's mark."}
+    m: {kind: monster, encounter: ime, label: "A burned young froglok on a chain, thin as a reed"}
+    r: {kind: monster, encounter: warren, label: "The ghoul warren"}
+    P: {kind: note, label: "The passage", text: "A low passage under the Quiet House toward the sea-gate. Bricked up at the far end, recently, from the other side."}
+    B: {kind: note, label: "The Quiet Barge's landing", text: "A water-stair to a sealed sluice, iron-bound, new locks. (Opens on a revisit.)"}
+  encounters:
+    drowned: {foes: [{monster: zombie}, {monster: zombie}], text: "The drowned dead turn in the water, toward the sound of you."}
+    ime: {foes: [{monster: ghoul, sprite: {art: frogfolk-ghoul, tint: "#4a3020"}}], docile: true, flags: [ime_dead], text: "\"Mama,\" she says, and pulls at the chain."}
+    warren: {foes: [{monster: ghoulPackLeader}, {monster: ghoul}, {monster: ghoul}], text: "The dead the song cannot hold come out of the dark all at once."}
+  wandering: []
+  secrets: []

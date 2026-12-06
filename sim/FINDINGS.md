@@ -2851,3 +2851,11 @@ subset(s, verdict == "FAIL")
 | bz_5_2/tollparty | 44% | 100% | kept |
 | ih_mines/toll | 100% | 100% | kept |
 | bz_4_2/market, ih_mines/engineers (ghosts) | 0% (0 dead) | 0% | docile: steel cannot hurt ghosts; layer weapons not built |
+
+## Inggomi (2026-12-05, `tools/tiers.js --n 16`)
+| Encounter | 2 heroes | 3 heroes | Call |
+|---|---|---|---|
+| bz_5_2/ashgate (2 lanternWarden) | 31% | 81% | docile; peace on Sirrip's pass |
+| ig_quiet/wards (3 zombies) | 0% | 38% | docile: the song holds them |
+| ig_cistern/drowned | 44% | 100% | kept |
+| ig_cistern/warren (pack-leader + 2) | 31% | 81% | kept |

@@ -1,5 +1,5 @@
 # Inggomi
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Inggomi" (what happened, Mother Ibexu's city, areas I1-I3, cast, Allies, The map, The return, Three ways through, Ties, Revisits, Art). Plot stays in the bible; this file plans mechanics.
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `inggomi`). Was: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Inggomi" (what happened, Mother Ibexu's city, areas I1-I3, cast, Allies, The map, The return, Three ways through, Ties, Revisits, Art). Plot stays in the bible; this file plans mechanics.
 
 Tier II (I3 II-III). Door: trail from `insoma` to bz_5_2 [10,29] (OVERWORLD §7); layout stamp `inggomi` at -106.75,-4.75 (`Q` burned street roped off with lanterns). Open land L1 (Iitanii d 0), area 1 L4: gap **+3** (§6), ruled: stays in Iitanii's slot with a Lantern Order quarantine line as the tell. The line is the dungeon's first area, not a wall: three ways past it (below).
 
@@ -87,9 +87,23 @@ node tools/pace.js ig_burn ; node tools/pace.js ig_quiet ; node tools/pace.js ig
 Targets: a party of 3 at L1 loses to a fight anywhere inside (the +3 gap: hard counter); at L4 the Burn is a sneak or talk area; ghouls at L5-6. Crawl excludes the choir and ash-ghosts. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, I2, I3) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Area | Place | What |
+|---|---|---|
+| Q, I1 | layout site `inggomi` (bz_5_2), one 40 × 11 stamp (bible I1 grid) | Lantern post (Sirrip: pass `sirrip_pass`; the fire topic needs `ibexu_map_seen`), Ash Gate wardens (docile, peace `sirrip_pass`), pyre-ground, refugee camp (Umeja, `umeja_met`), cistern-house shaft, ash-ghost ring (docile), dead market (docile), looters' cellar (`dead_patrol_known`), way on to I2 |
+| I2 | `ig_quiet` 84 × 28, new (bible grid at 2x) | wards, washers, sea-gate keepers (all docile: the song holds them), Oumbe, Ibexu (map `ibexu_map_seen`), Stone Wall (`stone_wall_seen`), Zhaze at the landing, harbour |
+| I3 | `ig_cistern` 80 × 26, new (bible grid at 2x) | wading-line across the cistern (rows 6-7 shallows), drowned dead, cracked sewer (`cistern_sewer_seen`), ossuary ledger (`ossuary_ledger_read`), Ime (docile, `ime_dead`), ghoul warren, passage and barge landing as notes |
+
+New: factions `patient`, `refugees`; monster `lanternWarden`; NPCs `ibexu`, `oumbe`, `zhaze`, `sirrip`, `umeja`,
+`ig_scavengers`.
+Departures: site moved east from -106.75 to -105.9 (bz_5_1 does not exist); I1 at the bible grid's size (40 × 11),
+walls burned rubble (walkable); I2, I3 doubled so walls are 2 thick; cistern band shallows so the far rooms are
+reachable. Not built: the song as leash and noise radius (Ruling 2), ash-ghosts on flame (Ruling 3), Ime's mercy
+choice (Ruling 6), the return and the Barge (Ruling 5).
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. The +3 gap: line at the door, not a wall. Recommend: Sirrip's warning text below L4 and no hard block; wardens refuse looters but pass the unarmed with a purpose.
 2. Song as leash: any fight within earshot stops the choir. Needs a "noise radius" and a dusk timer in the area script. Recommend a flag-driven zone check (`choir_silenced`) over a new system.
 3. Ash-ghosts "rise only against flame carriers": a torch or fire spell triggers. Recommend an item/spell tag (`fire`) checked on entry to the Burn at dusk; steel does little.

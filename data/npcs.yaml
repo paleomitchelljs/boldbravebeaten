@@ -2376,3 +2376,145 @@ old_idu:
       kind: info
       sets: [idu_count]
       text: "Eleven sacks, eleven nights, in order. The first: spearmen, and the west ramp opens. The fourth: snake-folk in the mines. The seventh: elves on the walls; stay home. The ninth: everyone at the Sun Gate, and the harbour culvert is open. The eleventh: knights, and the palace burning. The others I am still learning."
+
+# ---- Inggomi (docs/world/dungeons/inggomi.md). Bible: dungeons_road_wastes.md "Inggomi".
+ibexu:
+  name: Mother Ibexu
+  title: Of the Quiet House
+  faction: patient
+  sprite: {art: froglok-zombie, kind: priest, scale: 1.3, tint: "#8a9a7a"}
+  glyph: "🏮"
+  look: An old, vast, mottled grey-green froglok in a stained hospice apron, a lantern with black-painted glass.
+  attrs: {WIS: 9, WIL: 9, CHA: 8, INT: 8}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 8
+  temperament: [moral]
+  interests: [the sick, the dead, order]
+  greeting: "Hush, little one. Nobody here is sick any more."
+  topics:
+    - id: burning
+      label: "What happened here?"
+      need: 3
+      kind: info
+      text: "The fever came by sea. I marked the sick, house by house, and they gathered round one cistern. I begged the warden to close it. He sealed the quarter instead, and then he burned it."
+    - id: map
+      label: "Your map of the sick"
+      need: 5
+      kind: info
+      sets: [ibexu_map_seen]
+      standing: {patient: 5}
+      text: "(She takes a reed tube from the shelf.) Every house, every name, every day. Look where they cluster. It was the water. It was always the water. The fire only proved it by accident."
+oumbe:
+  name: Choir-Master Oumbe
+  title: Of the dead choir
+  faction: patient
+  sprite: {art: froglok-zombie, kind: priest, tint: "#a0a0b0"}
+  glyph: "🎶"
+  look: A dead froglok chorister, scroll open, throat sac torn.
+  attrs: {WIS: 3, WIL: 9, CHA: 3, INT: 3}
+  disposition: 0
+  willingness: 0
+  courage: 10
+  patience: 10
+  temperament: [loyal]
+  interests: [the song]
+  greeting: "(A low hymn that never quite ends.)"
+  topics: []
+zhaze:
+  name: Orderly Zhaze
+  title: Of the Patient
+  faction: patient
+  sprite: {art: lizardfolk-alt, kind: priest, tint: "#8a8a8a"}
+  glyph: "🛶"
+  look: A living lizardfolk in Patient grey, unloading bodies wrapped in grey from a reed-boat.
+  attrs: {WIS: 6, WIL: 5, CHA: 6, INT: 6}
+  disposition: 1
+  willingness: 2
+  courage: 3
+  patience: 7
+  temperament: [moral]
+  interests: [comfort, rest]
+  greeting: "They were alone in Insoma. Here they have a mother."
+  topics:
+    - id: ship
+      label: "The ship without lights"
+      need: 4
+      kind: info
+      text: "(He looks at the harbour.) The best ones go north. Mother chooses. I only row. I do not ask where north."
+sirrip:
+  name: Warden Sirrip
+  title: Of the Lantern Order
+  faction: lantern_order
+  sprite: {kind: warrior, tint: "#5a4a3a"}
+  glyph: "🔥"
+  look: An old human in a scorched coat of the Lantern Order, a hooded lantern on his belt.
+  attrs: {WIS: 7, WIL: 9, CHA: 6, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 4
+  temperament: [loyal]
+  interests: [the seal, cleansing]
+  greeting: "I saved Insoma. Tell me what you would have done."
+  topics:
+    - id: pass
+      label: "Let us through, unarmed, with a purpose"
+      need: 3
+      kind: pass
+      once: true
+      sets: [sirrip_pass]
+      standing: {lantern_order: 5}
+      text: "Looters, no. Fools with a purpose, perhaps. Burn anything that follows you out. If you come back coughing, I burn you."
+    - id: fire
+      label: "Did the burning work?"
+      need: 5
+      kind: info
+      requires: {flag: ibexu_map_seen}
+      text: "(A long silence.) The outbreak ended. The cistern-house fell in the fire. Nobody drank there again. You are telling me those are the same thing. Get out of my sight."
+umeja:
+  name: Umeja
+  title: Of the stone-seekers
+  faction: refugees
+  sprite: {art: froglok-plain, kind: rogue}
+  glyph: "🪨"
+  look: A young froglok refugee with ropes and a sack.
+  attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 6}
+  disposition: 1
+  willingness: 2
+  courage: 7
+  patience: 3
+  temperament: [moral]
+  interests: [the ancestor stones]
+  greeting: "My grandmother's stone is in there. She is not."
+  topics:
+    - id: stones
+      label: "What are you waiting for?"
+      need: 1
+      kind: info
+      sets: [umeja_met]
+      standing: {refugees: 5}
+      text: "A moonless night. The wardens can't see past their lanterns, and the dead sing at dusk and don't look up. The Stone Wall is in the Quiet House. Twenty thousand stones. We only want ours."
+ig_scavengers:
+  name: Looters
+  title: Of the Siege Belt
+  faction: ~
+  sprite: {kind: rogue, tint: "#5a5a4a"}
+  glyph: "🛷"
+  look: Three looters in a cellar with a sledge of green bronze.
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 4
+  temperament: [venal]
+  interests: [bronze]
+  greeting: "Tide-gate bronze. Worth a lot in Iitanii. Worth nothing if you tell the wardens."
+  topics:
+    - id: patrol
+      label: "You know the dead's hours"
+      need: 2
+      kind: info
+      sets: [dead_patrol_known]
+      text: "The patrol comes down the street at the third bell and goes back at the fifth. Between, the dead market's empty and the choir's warming up. That's your gap."
