@@ -2002,6 +2002,52 @@ giantEel:
   level: 3
   glyph: "🐍"
   sprite: {art: alligator, kind: beast, scale: 0.9, tint: "#2a2a30"}
-  attrs: {STR: 7, CON: 6, DEX: 7, SPD: 7, INT: 1, WIL: 4, WIS: 4, CHA: 1}
-  skills: {melee: 1, perception: 2}
+  attrs: {STR: 10, CON: 8, DEX: 7, SPD: 7, INT: 1, WIL: 5, WIS: 4, CHA: 1}
+  skills: {melee: 2, athletics: 3, perception: 2}
+  armor: gatorHide
+  traits: {slippery: 1}
   natural: [gatorJaws]
+
+# ---- Drowned Ingouma (docs/world/dungeons/drowned_ingouma.md). Bible: dungeon_ingouma.md.
+ghoul:
+  name: Ghoul
+  blurb: "A drowned froglok of Ingouma, gnawed and grey, quick in the water. Its bite stiffens the limbs."
+  faction: ingouma_drowned
+  xp: 30
+  tier: 2
+  level: 3
+  glyph: "🧟"
+  sprite: {art: frogfolk-ghoul, kind: skeleton}
+  attrs: {STR: 7, CON: 7, DEX: 7, SPD: 7, INT: 4, WIL: 5, WIS: 4, CHA: 2}
+  skills: {melee: 2, athletics: 3, stealth: 2}
+  natural: [claws, zombieBite]
+  traits: {tireless: true, undead: true, resist: {P: 0.75}}
+  feats: {}
+ghoulPackLeader:
+  name: Ghoul pack-leader
+  blurb: "A ghoul that still wears the tags of the knights it ate, and leads the raids by the old wall."
+  faction: ingouma_drowned
+  xp: 50
+  tier: 3
+  level: 4
+  glyph: "🧟"
+  sprite: {art: frogfolk-ghoul-frenzied, kind: skeleton}
+  attrs: {STR: 8, CON: 8, DEX: 7, SPD: 7, INT: 5, WIL: 6, WIS: 5, CHA: 3}
+  skills: {melee: 3, athletics: 3, stealth: 2}
+  natural: [claws, zombieBite]
+  traits: {tireless: true, undead: true, resist: {P: 0.75}}
+  feats: {}
+unslept:
+  name: Unslept
+  blurb: "A drowned froglok of 1664 walking the old market at dusk as if it never ended. It ignores anyone still and silent."
+  faction: ingouma_drowned
+  xp: 25
+  tier: 2
+  level: 3
+  glyph: "👤"
+  sprite: {art: froglok-zombie, kind: skeleton, tint: "#7a9aa0"}
+  attrs: {STR: 8, CON: 9, DEX: 4, SPD: 4, INT: 3, WIL: 6, WIS: 3, CHA: 2}
+  skills: {melee: 1, athletics: 2}
+  natural: [claws]
+  traits: {tireless: true, undead: true, resist: {P: 0.5}}
+  feats: {}

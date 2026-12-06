@@ -5,6 +5,7 @@
 ## Sprites the tileset has no picture for (drawn as a stone block)
 
 - door: bz_5_8, bz_6_5
+- shrine: bz_5_10
 
 ## Known kludges (from the layout's `gaps`)
 

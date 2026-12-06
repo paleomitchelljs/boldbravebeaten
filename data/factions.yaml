@@ -385,6 +385,24 @@ sarnak_raiders:
   enemies: []
   ranks: [[-10, Mark], [10, Paid passage], [30, Company friend]]
   perks: [[10, Safe passage on the Wet Road], [30, A share of the take]]
+froglok_return:
+  name: The Return
+  blurb: "Host knights and settler families of the froglok return, holding the dry crown of Ingouma behind the Reed Wall."
+  start: 0
+  kos: -50
+  allies: []
+  enemies: [ingouma_drowned]
+  ranks: [[0, Stranger], [15, On the wall], [40, Of the Return]]
+  perks: [[15, Diving gear at the dive-stage], [40, The coral staff lent]]
+ingouma_drowned:
+  name: The Drowned of Ingouma
+  blurb: "Ingouma's dead: Quxamba's court, the Unslept, Edembe's ghouls. Not all of them hungry all of the time."
+  start: -20
+  kos: -40
+  allies: []
+  enemies: [froglok_return]
+  ranks: [[-20, Meat], [0, Guest], [30, Truce-bearer]]
+  perks: [[0, Safe on the truce-reed], [30, The court receives you]]
 hegemony_dissidents:
   name: The Broken Fang
   blurb: They remember the old clans — the ones the Hegemony swallowed. Some want independence. Some want revenge. All of them are willing to die for it, which makes them dangerous and hard to negotiate with.

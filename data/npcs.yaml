@@ -2096,3 +2096,157 @@ froglok_scavengers:
       need: 1
       kind: info
       text: "New-New-Hero-Village. Built by the ones who left the old hero-village. A raid ended it. The names are on the stone up in the hall, under the lizards' flag."
+
+# ---- Drowned Ingouma (docs/world/dungeons/drowned_ingouma.md). Bible: dungeon_ingouma.md "The people of Ingouma".
+umiwia:
+  name: Umiwia
+  title: Settler-captain of the Reed Wall
+  faction: froglok_return
+  sprite: {art: froglok, kind: warrior, tint: "#8a7a5a"}
+  glyph: "🐸"
+  look: A stocky froglok matron in a reed-mail cape over mismatched plate, a fish-spear and a whistle.
+  attrs: {WIS: 6, WIL: 8, CHA: 6, INT: 5}
+  disposition: 1
+  willingness: 2
+  courage: 8
+  patience: 3
+  temperament: [loyal]
+  interests: [the wall, the clutches]
+  greeting: "My eggs hatch on this hill. Whatever lived here first can take it up with me."
+  topics:
+    - id: wall
+      label: "Need a hand on the wall?"
+      need: 2
+      kind: info
+      sets: [reed_wall_asked]
+      standing: {froglok_return: 5}
+      text: "On a raiding night, every hand. They come through the sluice at low water and over the north gate when the tide's up. Edembe knows the wall better than I do. He held it, last year."
+qumbe:
+  name: Elder Qumbe
+  title: Of the reed-temple
+  faction: froglok_return
+  sprite: {art: froglok-plain, kind: priest, tint: "#e0dcd0"}
+  glyph: "🪸"
+  look: A thin froglok priest in white clay, with a coral staff he never lets lean on anything.
+  attrs: {WIS: 8, WIL: 7, CHA: 6, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 7
+  temperament: [moral]
+  interests: [the Still, the songs]
+  greeting: "The staff stays here until its mistress does. Bring me one of ours and I will lend it."
+  topics:
+    - id: stair
+      label: "The Kings' Stair: two names cut out"
+      need: 3
+      kind: info
+      text: "The first and the last. We sing five kings. The dead sing seven, they say. I tell the settlers the dead are wrong. I am not sure I believe it."
+quiwo:
+  name: Herald Quiwo
+  title: Voice of the Deep Throne
+  faction: ingouma_drowned
+  sprite: {art: frogfolk-ghoul-magus, kind: wizard}
+  glyph: "🌿"
+  look: A tall ghoul in a herald's tabard of rotted reed-silk, carrying a green truce-reed.
+  attrs: {WIS: 7, WIL: 7, CHA: 8, INT: 8}
+  disposition: 0
+  willingness: 2
+  courage: 7
+  patience: 8
+  temperament: [loyal]
+  interests: [protocol, the king]
+  greeting: "My king receives on any night but the first of the spawning. Bring no copper."
+  topics:
+    - id: audience
+      label: "Ask for an audience"
+      need: 4
+      kind: info
+      sets: [quiwo_truce]
+      standing: {ingouma_drowned: 10}
+      text: "(He bows, exactly.) Carry this reed to the head of the Down Stair at low water. I will be there. The king is a host of the oldest manners. Eat nothing he does not eat first."
+wenmar:
+  name: Brother Wenmar
+  title: Of the Quiet Houses
+  faction: grave_cult
+  sprite: {kind: priest, tint: "#8a8a8a"}
+  glyph: "🏮"
+  look: A plump human in grey, waders to the chest, a lantern of green glass.
+  attrs: {WIS: 7, WIL: 7, CHA: 7, INT: 6}
+  disposition: 1
+  willingness: 2
+  courage: 5
+  patience: 8
+  temperament: [moral]
+  interests: [the dead, the dig]
+  greeting: "Nobody up there asked them. I asked."
+  topics:
+    - id: barrels
+      label: "What is in the barrels?"
+      need: 3
+      kind: info
+      text: "Letters, mostly. The dead write home, if someone carries the post. And lime, and copper weights, and food the living would not eat. The settlers call it trading with the enemy. I call it manners."
+iwomba:
+  name: Iwomba
+  title: A young ghoul
+  faction: ingouma_drowned
+  sprite: {art: frogfolk-ghoul, kind: skeleton, tint: "#8aa070"}
+  glyph: "💌"
+  look: A young ghoul, still green, a diver's breathing-reed on a cord, a widow's collar-tag beside his own.
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 1
+  willingness: 3
+  courage: 3
+  patience: 5
+  temperament: [fearful]
+  interests: [his wife]
+  greeting: "Tell her I am well. No. Tell her the truth, and then tell her I am well."
+  topics:
+    - id: wife
+      label: "Who is she?"
+      need: 1
+      kind: info
+      sets: [iwomba_letter]
+      text: "Ixiwa. In Ixiumu. She still waits on the landing every barge-day. I write by Wenmar's barrels. I cannot write: stop."
+assay_foreman:
+  name: The Assay's foreman
+  title: Salvage weigher
+  faction: assay
+  sprite: {kind: rogue, tint: "#6a6a4a"}
+  glyph: "⚖"
+  look: A human with Barjiy silver in a strongbox and a scale that never quite balances in your favour.
+  attrs: {WIS: 6, WIL: 6, CHA: 6, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 4
+  patience: 6
+  temperament: [venal]
+  interests: [salvage]
+  greeting: "Bronze by weight, house-gods by the piece, tags by the dozen. Javarmir pays in Barjiy silver."
+  topics:
+    - id: sales
+      label: "When do you sell?"
+      need: 3
+      kind: info
+      text: "Sale nights, when the barge comes. Funny thing: the dead raid the night after. Every time. The settlers think I'm cursed. I think someone's counting."
+host_knights:
+  name: Knights of the Host
+  title: Of Ixiu and of Umu
+  faction: froglok_return
+  sprite: {art: froglok, kind: warrior}
+  glyph: "🛡"
+  look: Froglok knights in lily-pad plate, quarrelling over who sits nearer the door.
+  attrs: {WIS: 5, WIL: 7, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 7
+  patience: 3
+  temperament: [loyal]
+  interests: [precedence, diving]
+  greeting: "Ixiu sits on the right. Everyone knows Ixiu sits on the right. Umu, sit down."
+  topics:
+    - id: dive
+      label: "Diving gear?"
+      need: 2
+      kind: info
+      text: "Breathing-reeds from the dive-stage. Plate stays here: over your head, plate drowns you. Edembe knew that. Edembe went down anyway."
