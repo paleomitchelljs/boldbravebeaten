@@ -16,7 +16,7 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [ruled 2026-12-05](dungeons/ihizingo.md) | built (overlay + 2 doors); user to play |
 | 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [ruled 2026-12-05](dungeons/inggomi.md) | built (overlay + 2 doors); user to play |
 | 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | ruled 2026-12-05: [salt caves](dungeons/salt_caves.md), [salted fields](dungeons/salted_fields.md), [Omomi](dungeons/omomi.md), [Ibrati](dungeons/ibrati_tomb.md), [catacombs](dungeons/nombangom_catacombs.md) | built (marks + 1 door each); user to play |
-| 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [draft](dungeons/labyrinth.md) | [ ] |
+| 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [ruled 2026-12-05](dungeons/labyrinth.md) | areas 1-2 built; 3-4 later; user to play |
 | 11 | Ritromgago | `dungeons_dead.md` | II-IV | — | [draft](dungeons/ritromgago.md) | [ ] |
 | 12 | Ngoumigami | `dungeons_dead.md` | III | — | [draft](dungeons/ngoumigami.md) | [ ] |
 | 13 | Shegambea | `dungeons_dead.md` | III-IV | — | [draft](dungeons/shegambea.md) | [ ] |
@@ -54,6 +54,7 @@ Add each new flag at build. Set by / read by.
 | `idu_count`, `thaada_toll_paid`, `pickers_met`, `crown_bounty_seen`, `children_escaped_seen`, `dexenga_told`, `dexenga_laid`, `crown_regalia_seen`, `snake_glass_found` | Ihizingo | nights clock, Inggomi stone |
 | `sirrip_pass`, `umeja_met`, `dead_patrol_known`, `ibexu_map_seen`, `stone_wall_seen`, `cistern_sewer_seen`, `ossuary_ledger_read`, `ime_dead` | Inggomi | the return, Ihizingo stone |
 | `salt_warden_paid`, `convict_chart`, `salt_ledger_read`, `miisib_records_read`, `sluice_plans_asked`, `sluice_plans_found`, `lampmen_stash_found`, `omomi_beast_dead`, `ring_cell_helped`, `lodge_told_ribs`, `slayers_oath_read`, `nb_bull_dead`, `nb_far_door`, `nb_leave` | Smaller perils | Ritromgago link, Burbuma, Lodge oath |
+| `thread_named`, `howl_stones_learned`, `twelfth_foundation_seen`, `lessa_named`, `mourner_grandson`, `first_things_seen`, `compact_read` | Labyrinth 1-2 | the Centre, Karvar (Lessa) |
 | `salt_long_open` | salt caves or Ritromgago dig | both maps |
 | `sarnak_warden_dead` | Chejeumu C2 | Chejeumu |
 

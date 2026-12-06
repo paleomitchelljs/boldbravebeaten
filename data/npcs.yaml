@@ -2721,3 +2721,95 @@ nb_priest:
       sets: [nb_leave]
       standing: {bull_cult: 10}
       text: "Twenty, for the temple. Go down. If you meet the Bull, you will learn why we sell its blood and not its company."
+
+# ---- Labyrinth (docs/world/dungeons/labyrinth.md). Bible: dungeons_highlands.md "The Labyrinth".
+mira:
+  name: Mira the Thread-Keeper
+  title: Oldest of the minotaurs
+  faction: lab_thread
+  sprite: {art: minotaur, kind: priest, scale: 1.2, tint: "#9a9a9a"}
+  glyph: "🧵"
+  look: The oldest minotaur, grey and blind, her horns braided with reed-cord.
+  attrs: {WIS: 9, WIL: 8, CHA: 7, INT: 7}
+  disposition: 1
+  willingness: 2
+  courage: 6
+  patience: 9
+  temperament: [moral]
+  interests: [the Thread, the takings]
+  greeting: "I was small once, and green, and I had a mother in Omo."
+  topics:
+    - id: thread
+      label: "Teach us the Thread"
+      need: 3
+      kind: pass
+      once: true
+      sets: [thread_named]
+      standing: {lab_thread: 15}
+      text: "Listen at dawn. Three dawns, and you will know the way to the centre. When a sentinel asks who sent you, say: the Thread. They will let you by. They are not sure why, any more."
+masha_dzenga:
+  name: Horn-Lord Masha-Dzenga
+  title: Of the Herd
+  faction: lab_herd
+  sprite: {art: minotaur-large, kind: orc_warrior, scale: 1.5, tint: "#2a2020"}
+  glyph: "🐂"
+  look: Black hide seamed with scars, horns capped in iron.
+  attrs: {WIS: 6, WIL: 9, CHA: 6, INT: 6}
+  disposition: -1
+  willingness: 1
+  courage: 10
+  patience: 3
+  temperament: [loyal]
+  interests: [the Compact, strength]
+  greeting: "You call us dragons. We call you the reason."
+  topics:
+    - id: compact
+      label: "Why the tithe?"
+      need: 3
+      kind: info
+      text: "We are the wall. Something comes up out of the drowned city every century, and we stand in its road. The children are the price of the wall. Bring me a better law, or a stronger arm in the yard."
+ijucha:
+  name: Ijucha
+  title: Of the Calf-Hall
+  faction: lab_calves
+  sprite: {art: minotaur, kind: orc_warrior, tint: "#a07a5a"}
+  glyph: "🎵"
+  look: A young minotaur with a mule-driver's brass ring through one ear, humming the same tune over and over.
+  attrs: {WIS: 5, WIL: 8, CHA: 6, INT: 5}
+  disposition: 1
+  willingness: 3
+  courage: 5
+  patience: 4
+  temperament: [moral]
+  interests: [his daughter]
+  greeting: "Her name is Lessa. Say it back to me, so I know it is still a name."
+  topics:
+    - id: lessa
+      label: "Who is Lessa?"
+      need: 1
+      kind: info
+      sets: [lessa_named]
+      standing: {lab_calves: 10}
+      text: "My daughter, in Karvar. I was a carter on the High Road three years ago. I sing her song so I don't stop knowing it. Tell her I am well. Tell her not to come."
+lab_mourner:
+  name: An old froglok mourner
+  title: At the shrine
+  faction: ~
+  sprite: {art: froglok-plain, kind: priest, tint: "#8a8a7a"}
+  glyph: "🎎"
+  look: An old woman setting a reed doll among hundreds of others.
+  attrs: {WIS: 6, WIL: 6, CHA: 6, INT: 5}
+  disposition: 1
+  willingness: 3
+  courage: 3
+  patience: 7
+  temperament: [moral]
+  interests: [her grandson]
+  greeting: "Have you come from inside? Did you see a boy with a burn on his hand?"
+  topics:
+    - id: grandson
+      label: "Your grandson"
+      need: 1
+      kind: info
+      sets: [mourner_grandson]
+      text: "Taken last spring, on the shore. They say the taken keep their first life for a year. The year is nearly up. If you go in, find him. Ask him his name before he forgets it."

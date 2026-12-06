@@ -4155,3 +4155,63 @@ nb_catacombs:
     bull: {foes: [{monster: minotaur}], flags: [nb_bull_dead], text: "The Bull of Nombangom, raised from a calf in the dark, comes down the gallery at a run."}
   wandering: []
   secrets: []
+
+# Labyrinth area 2: the Horn-Halls, the minotaurs' city inside the maze (bible grid at 2x; Breathing Walls drawn as
+# walls until the breath rule exists).
+lab_halls:
+  name: The Horn-Halls
+  kind: dungeon
+  blurb: "The minotaurs' city inside the maze: halls roofed in granite slabs, yards, a well. Walls that move when the Mother breathes."
+  level: 6
+  look: {wall: "#6a6058", floor: "#7a7068", ceiling: "#2a2622", fog: "#0a0908", torch: 1, tileset: ember_masonry, light: 10}
+  map:
+    - "##############################################################################"
+    - "##############################################################################"
+    - "##............##..................##########..................##............##"
+    - "##............##..................##########..................##............##"
+    - "##....k.......##........f.........##..s...##........y.........##....w.......##"
+    - "##............##..................##......##..................##............##"
+    - "##................................##......##................................##"
+    - "##................................##......##................................##"
+    - "##............##..................####..####..................##............##"
+    - "##............##..................####..####..................##............##"
+    - "######..########..............................................########..######"
+    - "######..########..............................................########..######"
+    - "##................########..........................########................##"
+    - "##................########..........................########................##"
+    - "##......................##..........................##......................##"
+    - "##......................##..........................##......................##"
+    - "##........b.............##..........................##..........p...........##"
+    - "##......................##..........................##......................##"
+    - "##......................##########..........##########......................##"
+    - "##......................##########..........##########......................##"
+    - "##..........................................................................##"
+    - "##..........................................................................##"
+    - "######################..##############..##############..######################"
+    - "######################..##############..##############..######################"
+    - "##................##......................................##................##"
+    - "##................##......................................##................##"
+    - "##......v.......................U.....C...........................o.........##"
+    - "##..........................................................................##"
+    - "##................##......................................##................##"
+    - "##................##......................................##................##"
+    - "##############################################################################"
+    - "##############################################################################"
+  legend:
+    U: {kind: stairs, to: bz_4_9, at: Ի, up: true, sprite: none, label: "The inner passage out to the Outer Ring"}
+    k: {kind: npc, npc: ijucha, label: "The Calf-Hall: the newly made, still remembering"}
+    f: {kind: note, sets: [first_things_seen], label: "The Hall of First Things", text: "Shelves of tokens: a doll, a carter's whip, a lizard's tail-ring, a child's slate. Every minotaur left one here the year it stopped remembering."}
+    y: {kind: monster, encounter: herd, label: "The Herd's yard: Horn-Lord Masha-Dzenga and his warriors"}
+    w: {kind: npc, npc: mira, label: "The Thread-Keeper's well: an old grey minotaur, singing"}
+    b: {kind: monster, encounter: westpatrol, label: "The west Breathing maze: a patrol between breaths"}
+    s: {kind: note, sets: [compact_read], label: "The Compact stone", text: "The oath of 6000, cut in old Batrachian: a tithe of children, and in return a wall of horns against what comes up from the drowned city. The Asking is held before it."}
+    p: {kind: monster, encounter: eastpatrol, label: "The east Breathing maze: a Herd patrol crossing"}
+    v: {kind: note, label: "The ossuary", text: "Minotaur bones stacked by hall. At the back, a fresh tunnel in the floor, and claw-marks: something is digging up from below."}
+    o: {kind: note, label: "The calf-ways", text: "Low passages the young use. Small folk only. They run toward the Centre."}
+    C: {kind: note, label: "The way down to the Centre", text: "A stair down into warm dark that smells of milk and blood, sealed with a stone the Herd will not move without the Mother's word. (The Centre is not built.)"}
+  encounters:
+    herd: {foes: [{monster: minotaurLord, sprite: {tint: "#2a2020"}}, {monster: minotaur}, {monster: minotaurRaider}], docile: true, parley: masha_dzenga, text: "\"You call us dragons. We call you the reason.\""}
+    westpatrol: {foes: [{monster: minotaurRaider}, {monster: minotaurSentinel}], peaceFlags: [thread_named], text: "The wall swings, and a patrol is suddenly on your side of it."}
+    eastpatrol: {foes: [{monster: minotaurRaider}, {monster: minotaurRaider}], peaceFlags: [thread_named], text: "Herd raiders between breaths, and no time to argue."}
+  wandering: []
+  secrets: []

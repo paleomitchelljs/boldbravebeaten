@@ -1,5 +1,5 @@
 # Labyrinth
-Status: draft (2026-11-30). Bible: `notes/bible/drafts/dungeons_highlands.md` "The Labyrinth" (The place, History, The minotaurs, The Mother, The court, Areas 1-4, The choice at the Centre, Allies, Three ways through, Ties, Revisits, Art); `dungeon_ingouma.md` "Ties". Cited, not pasted.
+Status: ruled 2026-12-05 (defaults); areas 1-2 built 2026-12-05 (branch `labyrinth`). Was: draft (2026-11-30). Bible: `notes/bible/drafts/dungeons_highlands.md` "The Labyrinth" (The place, History, The minotaurs, The Mother, The court, Areas 1-4, The choice at the Centre, Allies, Three ways through, Ties, Revisits, Art); `dungeon_ingouma.md` "Ties". Cited, not pasted.
 
 Tier II-IV. Door: bz_4_9 [51,45] by trail; site [32,28] (OVERWORLD §2, §7, D7). Open land L3; area 1 L4 (§6, gap +1). Distinct from "The Maze" (`temple_maze`, lost temple T3; AUDIT D9): different people, place, tier. Walked on the overworld (CLAUDE.md): area 1 stands on the shore and massif foot, so it is an overlay on the slot; 2-4 lie in and under the granite behind the Horn Gate and are doors.
 
@@ -99,9 +99,22 @@ node tools/pace.js lab_road
 Area 1 is an overlay: check by `--enc` and walking; sweep doors only (Ruling 7). Targets: 1 cleared at L4-5 with a rest; 2 reached by Thread or walls without a fight at L6; the Duel fair at L6-7 in plate; 3-4 at L8+, by bargain from L6. Sweep plate vs hide in 3-wide passages at `--party 3`. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, halls) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Area | Place | What |
+|---|---|---|
+| 1 | layout site `labyrinth` (bz_4_9/bz_4_10): bible grid at 2x, 78 × 36 (`@` walls) | mourners' shrine (old mourner, `mourner_grandson`), Tithe Stair, Horn Gate (2 sentinels, docile, peace `thread_named`), sentinels behind it, howl-stones (`howl_stones_learned`), broken wall (goblin scavengers), griffon roost (docile), twelfth foundation (`twelfth_foundation_seen`), shore landing, inner passage `Ի` -> halls |
+| 2 | `lab_halls` 78 × 32, new (bible grid at 2x) | Calf-Hall (Ijucha, `lessa_named`), Hall of First Things, Herd's yard (Masha-Dzenga with minotaurLord, docile, parley), Mira at the well (`thread_named`), Compact stone (`compact_read`), west and east patrols (peace `thread_named`), ossuary, calf-ways, the Centre stair sealed |
+| 3, 4 | not built | after Ingouma 3-4 (Ruling 2) |
+
+New: factions `lab_herd`, `lab_thread`, `lab_calves` (Ruling 9); monsters `minotaurSentinel`, `minotaurRaider`
+(Ruling 3); NPCs `mira`, `masha_dzenga`, `ijucha`, `lab_mourner`.
+Departures: Breathing Walls drawn as walls (Ruling 5, no breath rule); doors added into the halls' corner rooms 8
+and 9 (bible grid has none); the gorge entrance `entry_labyrinth` replaced by the overlay. Not built: charge rule,
+the Asking, the Horn-Duel, the Centre, the Tithe Road.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Ids. `labyrinth` is the gorge entrance today (D7 moves it). Recommend: overlay `labyrinth`, doors `lab_*`; "The Maze" stays the temple's.
 2. Scope now. Recommend: plan all four, build 1-2 first, stub the Centre as a sealed door; 3-4 after Ingouma 3-4.
 3. Minotaur tiers. Recommend: add Sentinel (M .6) and Raider (M 1); stock bull as Herd champion; Masha-Dzenga is `minotaurLord`.

@@ -2113,3 +2113,33 @@ griffon:
   skills: {melee: 3, athletics: 3, perception: 4}
   natural: [claws]
   traits: {size: 1.4}
+
+# ---- Labyrinth (docs/world/dungeons/labyrinth.md): the Herd's sentinels and raiders.
+minotaurSentinel:
+  name: Herd sentinel
+  blurb: "A young minotaur of the Herd on the Outer Ring's walls, spear and horn-call. Speaks stiff old Batrachian."
+  faction: lab_herd
+  xp: 60
+  tier: 3
+  level: 4
+  glyph: "🐂"
+  sprite: {art: minotaur, kind: orc_warrior, scale: 1.1, tint: "#8a6a50"}
+  attrs: {STR: 11, CON: 8, DEX: 6, SPD: 6, INT: 5, WIL: 6, WIS: 5, CHA: 3}
+  skills: {melee: 2, athletics: 3, perception: 3}
+  natural: [gore]
+  weapons: [spear]
+  traits: {size: 1.1}
+minotaurRaider:
+  name: Herd raider
+  blurb: "A minotaur of the Herd's raids, axe and iron-capped horns."
+  faction: lab_herd
+  xp: 90
+  tier: 3
+  level: 5
+  glyph: "🐂"
+  sprite: {art: minotaur-axe, kind: orc_warrior, scale: 1.2, tint: "#6a4a30"}
+  attrs: {STR: 13, CON: 9, DEX: 5, SPD: 6, INT: 4, WIL: 7, WIS: 5, CHA: 3}
+  skills: {melee: 3, athletics: 4, intimidation: 3}
+  natural: [gore]
+  weapons: [greatAxe]
+  traits: {size: 1.2}

@@ -57,6 +57,11 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Labyrinth (5.1 row 10, areas 1-2 built 2026-12-05)
+- [ ] User to play: site `labyrinth` (bz_4_9/bz_4_10), the Horn-Halls.
+- [ ] Centre and Tithe Road after Ingouma 3-4; Breathing Walls, charge rule, Horn-Duel not built.
+- [ ] East patrol (2 raiders) 100% at L6, west 63%: check why the pair is soft.
+
 ## Smaller perils (5.1 row 9, built 2026-12-05)
 - [ ] User to play: salt caves, salted fields, Omomi, Ibrati, Nombangom catacombs.
 - [ ] Minotaur soft at L5 (94% / 100%); `nb_priest` unplaced (town has no temple mark).

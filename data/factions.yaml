@@ -439,6 +439,33 @@ bull_cult:
   enemies: []
   ranks: [[0, Stranger], [15, Petitioner], [40, Pardoned]]
   perks: [[15, The priests' leave to enter], [40, The Bull's blood at cost]]
+lab_herd:
+  name: The Herd
+  blurb: "Horn-Lord Masha-Dzenga's warriors of the Labyrinth: the raids and the wall. The Compact is their honour."
+  start: -20
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[-20, Tithe-meat], [0, Asked], [30, Horn-friend]]
+  perks: [[0, The Horn Gate opens], [30, The Horn-Duel offered]]
+lab_thread:
+  name: The Thread
+  blurb: "Mira the Thread-Keeper and those who listen to her song: the oldest minotaurs, who want the takings ended."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Listener], [40, Of the Thread]]
+  perks: [[15, The route sung], [40, The calf-ways shown]]
+lab_calves:
+  name: The Calf-Hall
+  blurb: "The newly made, who still remember who they were, and want messages carried home."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Messenger], [40, Remembered]]
+  perks: [[15, Messages home], [40, The Calf-Hall at your side]]
 hegemony_dissidents:
   name: The Broken Fang
   blurb: They remember the old clans — the ones the Hegemony swallowed. Some want independence. Some want revenge. All of them are willing to die for it, which makes them dangerous and hard to negotiate with.
