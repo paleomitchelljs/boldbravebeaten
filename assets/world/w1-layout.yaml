@@ -1088,11 +1088,65 @@ sites:
   - id: ingouma
     at: [-66.25, -4.5]
     level: 2
-    stamp: ["·r·c·", "c·I·r", "·r·c·"]
+    # bible areas 2 (Wading Streets, top) and 1 (Crown and Reed Wall, bottom), 40 x 28 (bible grids). Stand-ins:
+    # knee/chest-deep -> shallows, over-head -> deep water, the Reed Wall -> reeds (walkable), houses -> rubble.
+    stamp:
+      - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+      - "~~~~⊕⊕⊕⊕~~~~~~~___________~~~~~⊕⊕⊕⊕~~~~~"
+      - "~~~⊕⊕α⊕⊕⊕~~~_______ι________~~~⊕⊕ζ⊕~~~~~"
+      - "~~~~⊕⊕⊕⊕_______________________⊕⊕⊕⊕~~~~~"
+      - "~~~~_______;;;;________;;;;________~~~~~"
+      - "~~~________;β;;________;;ε;_________~~~~"
+      - "~~_________;;;;________;;;;__________~~~"
+      - "~~_________________γ__________________~~"
+      - "~_______;;;_________________;;;________~"
+      - "~_______;δ;_________________;η;________~"
+      - "~_______;;;_________________;;;________~"
+      - "~__________________________________θ___~"
+      - "~~____________________________________~~"
+      - "⫼⫼⫼⫼⫼⫼⫼⫼⫼κ⫼⫼⫼⫼⫼⫼⫼⫼+⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼"
+      - "~⫼·······λ········+·········μ········⫼~~"
+      - "~⫼···⊕⊕⊕⊕⊕········+····;;;··;;;······⫼~~"
+      - "~⫼···⊕⊕ν⊕⊕····ξ···+····;π;··;;;······⫼~~"
+      - "~⫼···⊕⊕⊕⊕⊕········+····;;;··;;;······⫼~~"
+      - "~⫼················+·········ρ········⫼~~"
+      - "~~⫼···σ···········+·················⫼~~~"
+      - "~~~⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼+⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼⫼~~~"
+      - "_________~~~~~~~~~=~~~~~~~~~~___________"
+      - "__⫼⫼⫼⫼⫼__~~~~~~~~~=~~~~~~~~~~__⫼⫼⫼⫼⫼____"
+      - "_⫼⫼⫼⫼⫼⫼⫼_~~~~~~~~~τ~~~~~~~~~~_⫼⫼⫼⫼⫼⫼⫼___"
+      - "__⫼⫼⫼⫼⫼__~~~~~~~~~=~~~~~~~~~~__⫼⫼⫼⫼⫼____"
+      - "_________~~~~~~~~~=~~~~~~~~~~___________"
+      - "··;;;·····υ···············φ····;;;······"
+      - "·;;;;;·························;;;;;····"
     legend:
-      I: {kind: prop, sprite: rubble, label: "A drowned stair going down (phase 5)", on: "·"}
-      r: {kind: prop, sprite: ruinwall, label: "A broken wall", on: "·"}
-      c: {kind: prop, sprite: column, label: "A fallen column", on: "·"}
+      α: {kind: note, sprite: shrine, sets: [house_of_sun_seen], label: "The House of the Sun", text: "A domed shrine whose roof still clears the water, a sun-mosaic on its floor. A sealed niche in the wall, the plaster newer than the rest.", on: "⊕"}
+      β: {kind: monster, encounter: salvagers, label: "Salvagers stripping a drowned noble house", on: ";"}
+      γ: {kind: monster, encounter: tide, label: "The Market of Shells: figures standing knee-deep, trading", on: "_"}
+      δ: {kind: note, sprite: ruinwall, label: "The Bell-House", text: "A drowned bronze bell hung in a half-sunk tower. The Unslept ring it at dusk. Rung at noon, the settlers say, it calls the Herald up.", on: ";"}
+      ε: {kind: monster, encounter: nest, label: "The scouts' house: a smell of old meat", on: ";"}
+      ζ: {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. No warm lake does that. Somebody's summer froze here.", on: "⊕"}
+      η: {kind: note, sprite: ruinwall, label: "Iyenja's last stand", text: "A drowned house. On the lintel, a blood-mark in the shape of a hand. The sea master fell here; her body went below.", on: ";"}
+      θ: {kind: monster, encounter: eels, label: "The eel-pens: fish-pens gone wild", on: "_"}
+      ι: {kind: note, sprite: rubble, label: "The Down Stair", text: "A great well-stair going down under eight metres of water. A dive of twenty breaths, or a walk with breathing-reeds. (The lower city is not built yet.)", on: "_"}
+      κ: {kind: monster, encounter: sluice, label: "The drowned sluice: an old culvert under the wall", on: "⫼"}
+      λ: {kind: npc, npc: umiwia, label: "The Drowned Gate: Settler-captain Umiwia's post", on: "·"}
+      μ: {kind: npc, npc: quiwo, label: "A tall ghoul with a green reed, waiting politely outside the settlers' rows", on: "·"}
+      ν: {kind: npc, npc: qumbe, label: "The reed-temple", on: "⊕"}
+      ξ: {kind: note, sprite: standing_stone, label: "The Kings' Stair", text: "The one stair of the first city still dry, cut with the kings' names. Seven steps, seven names: two chiselled out, the first and the last.", on: "·"}
+      π: {kind: npc, npc: host_knights, label: "The Host's hall", on: ";"}
+      ρ: {kind: npc, npc: iwomba, label: "The dive-stage: a young ghoul at the shaft's edge, a letter in his hand", on: "·"}
+      σ: {kind: note, label: "The Still Pond", text: "A cistern inside the wall. Under the water, shapes weighted with copper, sleeping.", on: "·"}
+      τ: {kind: monster, encounter: tax, label: "The causeway: an alligator the settlers call the Tax", on: "="}
+      υ: {kind: npc, npc: assay_foreman, label: "The Assay's tent", on: "·"}
+      φ: {kind: npc, npc: wenmar, label: "The Enggomo landing: a man in grey with a green lantern, and barrels", on: "·"}
+    encounters:
+      salvagers: {foes: [{monster: ghoul}, {monster: ghoul}], text: "The salvage crew is gone. What is in the house is not the salvage crew."}
+      tide: {foes: [{monster: unslept, n: 4}], docile: true, text: "One of the market-goers stops trading and turns its open eyes on you."}
+      nest: {foes: [{monster: ghoulPackLeader}, {monster: ghoul}, {monster: ghoul}], text: "Two collar-tags hang from a beam. Below them, the nest wakes."}
+      eels: {foes: [{monster: giantEel}, {monster: giantEel}], text: "The pens boil."}
+      sluice: {foes: [{monster: ghoul}, {monster: ghoul}], peaceFlags: [quiwo_truce], text: "Low water: grey shapes coming through the sluice in single file."}
+      tax: {foes: [{monster: alligator}], docile: true, text: "The Tax opens one eye, and then its mouth."}
 
   # 7. Ngoumigami: the library's roofs in the sand.
   - id: ngoumigami

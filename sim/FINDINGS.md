@@ -2832,4 +2832,13 @@ subset(s, verdict == "FAIL")
 | sarnak_fort/hall (2 raiders + sergeant) | 19% | 81% |
 | sarnak_fort/brood | 100% | 100% |
 | chejeumu_cellars/cache | 56% | 88% |
-| chejeumu_cellars/eels2 | 100% | 100% (soft; wait for wading) |
+| chejeumu_cellars/eels2 | 100% -> 63% | 100% -> 94% (giantEel raised: STR 10, CON 8, gator hide) |
+
+## Drowned Ingouma areas 1-2 (2026-12-05, `tools/tiers.js --n 16`)
+| Encounter | 2 heroes | 3 heroes |
+|---|---|---|
+| bz_5_10/salvagers (2 ghouls) | 56% | 100% |
+| bz_5_10/sluice (2 ghouls) | 56% | 100% |
+| bz_5_10/nest (pack-leader + 2) | 31% | 81% |
+| bz_5_10/tide (4 Unslept, docile) | 13% | 69% |
+| bz_5_10/eels (2 giantEel, raised) | 63% | 94% |

@@ -57,9 +57,14 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Drowned Ingouma (5.1 row 6, areas 1-2 built 2026-12-05)
+- [ ] User to play: site `ingouma` on bz_5_10 (Reed Wall, Wading Streets).
+- [ ] Areas 3-4 (Silt Halls, Deep Throne) after the labyrinth; Down Stair is a note.
+- [ ] Depth terrain and drowning (Rulings 3-4, shared with Chejeumu C3): melee ask.
+
 ## Chejeumu (5.1 row 5, built 2026-12-05)
 - [ ] User to play: bz_5_10 ruin, Hero-Hall, Flooded Cellars.
-- [ ] Eels soft (2 eels 100% for 2 heroes at L4): tune with wading terrain.
+- [x] Eels soft: `giantEel` raised (63% / 94%).
 - [ ] `old_wound` topic still cites Suracayl.
 
 ## Exeomo mine (5.1 row 4, built 2026-12-05)
