@@ -2842,3 +2842,12 @@ subset(s, verdict == "FAIL")
 | bz_5_10/nest (pack-leader + 2) | 31% | 81% |
 | bz_5_10/tide (4 Unslept, docile) | 13% | 69% |
 | bz_5_10/eels (2 giantEel, raised) | 63% | 94% |
+
+## Ihizingo (2026-12-05, `tools/tiers.js --n 16`)
+| Encounter | 2 heroes | 3 heroes | Call |
+|---|---|---|---|
+| bz_4_2/ramp (2 skeletons) | 25% | 38% | cut to 1: 88% / 81% |
+| bz_5_2/drowned (2 zombies) | 38% | 94% | kept |
+| bz_5_2/tollparty | 44% | 100% | kept |
+| ih_mines/toll | 100% | 100% | kept |
+| bz_4_2/market, ih_mines/engineers (ghosts) | 0% (0 dead) | 0% | docile: steel cannot hurt ghosts; layer weapons not built |

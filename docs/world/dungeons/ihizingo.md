@@ -1,5 +1,5 @@
 # Ihizingo (the Crown)
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Ihizingo "Crown"" (the eleven nights, areas C1-C2, cast, Dexenga's story, Allies, Three ways through, Ties, Revisits, Art).
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `ihizingo`). Was: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Ihizingo "Crown"" (the eleven nights, areas C1-C2, cast, Dexenga's story, Allies, Three ways through, Ties, Revisits, Art).
 
 Tier I-II. Door: trail to bz_4_2 [3,61] (OVERWORLD §7); layout stamp `ihizingo` at -107.25,-2.25 (trench rings, `H` = trench going down). Open land L2, area 1 L2 (§6, gap 0). Nearest start Iitanii (d 1). Per CLAUDE.md: the Lines, Little Crown and the hill are walked on the overworld (overlays on the slot); only holes in the ground are door maps.
 
@@ -89,9 +89,24 @@ node tools/pace.js ih_lines ; node tools/pace.js ih_mines ; node tools/pace.js i
 Targets: party of 3 at L2 clears C1 and the mines with one rest; the gate fight at L4-5; ghosts excluded from the crawl except as scripted gate-guard. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, C1b, C2a) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Area | Place | What |
+|---|---|---|
+| C1, C1a, C2 | layout site `ihizingo`, one 40 × 38 stamp (bz_4_2, south edge in bz_5_2) | Little Crown as marks (Muriro, Old Idu `idu_count`, bounty board, garrison docile); two trench rings and rampart; west ramp (one skeleton), breach-gap, east trenches (drowned dead), Pickers' camp (Ketta, `pickers_met`), Thaada's toll party (peace `thaada_toll_paid`), sea SE; the Crown: 2-thick walls, four terraces, Sun Gate (Dexenga + ghost-guard, docile, parley; flag `dexenga_laid`), Terrace of Eleven Cities, market (ghosts, docile), palace (`crown_regalia_seen`), plague pits (sealed note), dig (stub note) |
+| C1b | `ih_mines` 30 × 20, new | Thaada (throne docile, parley; toll 5 gold), toll and warren goblins, a snake-folk engineer ghost (docile), sighting-glass (`snake_glass_found`), the sap under the hill (blocked) |
+| C2a | `ih_culvert` 24 × 10, new | the children's scratches (`children_escaped_seen`); open every night (no clock yet) |
+| C2b | not built | stub note at the dig (Ruling 8) |
+
+NPCs: `dexenga`, `thaada`, `ketta`, `muriro`, `old_idu`. Dexenga's "children" topic needs `children_escaped_seen`,
+sets `dexenga_told`.
+Departures: site moved east from -107.25 to -105.9 (bz_4_1 does not exist; the stamp must start in bz_4_2 and stop short of Iitanii's plan);
+Lines scaled to 40 × 38 (Ruling 7); trenches walkable mud, not cuts; Little Crown marks, not a `lizard` kit cluster
+(Ruling 4: later with citygen); ghosts docile where steel cannot hurt them (layer weapons not built, Ruling 2).
+Not built: the nights clock (Ruling 1), layer weapons, Dexenga's stone, the twelfth night.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Nights: clock = world day mod 11, five authored plus six generic. Recommend yes; authoring the other six later, one deed each.
 2. Ghost counters. Steel passes through ghosts except "weapons from their own sack's layer". Recommend: a dug-up weapon (found in the trench cuts, one set per sack) counts as the counter; layered loot table. Else no counter forced since ghosts avoidable.
 3. Dexenga's gate fight: allowed (boss, Tier II) with her rising each dusk, or no fight (talk, night 9 only)? Recommend allowed; killing her costs `dexenga_laid` and the stone route stays shut.

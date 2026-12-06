@@ -1185,12 +1185,77 @@ sites:
 
   # 11. Ihizingo: trench rings.
   - id: ihizingo
-    at: [-107.25, -2.25]
+    at: [-105.9, -2.25]        # moved east from -107.25: bz_4_1 does not exist, the stamp must start in bz_4_2; Iitanii's plan lies east
     level: 2
-    stamp: ["r·r·r", "··H··", "r·r·r"]
+    parity: 0
+    # C1 the Lines (two trench rings, rampart between; Little Crown on the north spur, the sea SE) round C2 the Crown
+    # (upper-city walls 2 thick, four terraces, the Sun Gate south). 40 x 38; bible 90 x 60 scaled (Ruling 7).
+    stamp:
+      - "····················+···················"
+      - "················ā···+···ē···············"
+      - "····················+···················"
+      - "··············ō·····ī···················"
+      - "····················+···················"
+      - "⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧"
+      - "⌧;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;⌧"
+      - "⌧;····································;⌧"
+      - "⌧;·⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧·;⌧"
+      - "⌧;·⌧································⌧·;⌧"
+      - "⌧;·⌧··@@@@@@@@@@@@@@@@@@@@@@@@@@@@··⌧·;⌧"
+      - "⌧;·⌧··@@@@@@@@@@@@@@@@@@@@@@@@@@@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕ǘ⊕⊕ǜ⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕ǚ⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧ǒ;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@@@@@⊕⊕@@@@@@@@@@@@⊕⊕@@@@@@··⌧·;⌧"
+      - "⌧;·⌧··@@@@@@⊕⊕@@@@@@@@@@@@⊕⊕@@@@@@··⌧·;⌧"
+      - "++++··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;ū⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·;⌧"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕ǖ⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕ḃ⊕⊕⊕⊕⊕@@··⌧·~~"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·~~"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕ḋ⊕@@··⌧·~~"
+      - "⌧;·⌧··@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@··⌧·~~"
+      - "⌧;·⌧··@@@@@@@@@@@@⊕⊕@@@@@@@@@@@@@@··~~~~"
+      - "⌧;·⌧··@@@@@@@@@@@@⊕⊕@@@@@@@@@@@@@@··~~~~"
+      - "⌧;·⌧··············+ǔ···············ḟ~~~~"
+      - "⌧;·⌧··············++················~~~~"
+      - "⌧;·⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧++⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧~~~~"
+      - "⌧;················ǎ+················~~~~"
+      - "⌧;;;;;;;;;;;;;;;;;++;;;;;;;;;ě;;;;;;~~~~"
+      - "⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧++⌧⌧ṁ⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧⌧~~~~"
+      - "····ǐ·············++················~~~~"
+      - "··················++················~~~~"
     legend:
-      H: {kind: prop, sprite: rubble, label: "A trench going down into the ground (phase 5)", on: "·"}
-      r: {kind: prop, sprite: ruinwall, label: "A trench wall, slumped", on: "·"}
+      ā: {kind: npc, npc: muriro, label: "Little Crown: Captain Muriro's garrison", on: "·"}
+      ē: {kind: npc, npc: old_idu, label: "An old froglok counting knots on a cord", on: "·"}
+      ī: {kind: note, sprite: signpost, label: "The bounty board", text: "GOBLIN EARS, BY THE PAIR. Free Lizard silver, paid at the garrison. Below, in another hand: the Pickers pay better.", on: "+"}
+      ō: {kind: monster, encounter: garrison, label: "Free Lizard garrison", on: "·"}
+      ū: {kind: monster, encounter: ramp, label: "The west ramp: earth and bones, and skeletons of the first sack in the trench", on: "+"}
+      ǎ: {kind: note, label: "The breach-gap", text: "The way into the Crown, overlooked by the inner wall. Above it, the Sun Gate, and someone standing in it.", on: "+"}
+      ě: {kind: stairs, to: ih_mines, at: U, sprite: minemouth, label: "A sap-mouth in the south trench, a toll-rope across it", on: ";"}
+      ǐ: {kind: npc, npc: ketta, label: "The Pickers' camp: tents, sledges, a woman with a spade", on: "·"}
+      ǒ: {kind: monster, encounter: drowned, label: "The east trenches, deep and wet", on: "·"}
+      ǔ: {kind: monster, encounter: sungate, label: "The Sun Gate: a ghost in bronze scale with a broken gate-bar", on: "+"}
+      ǖ: {kind: monster, encounter: terrace, label: "The Terrace of Eleven Cities: a cut through every layer, ghosts in each", on: "⊕"}
+      ǘ: {kind: stairs, to: ih_culvert, at: T, sprite: none, label: "The children's stair: a culvert going down", on: "⊕"}
+      ǚ: {kind: note, sets: [crown_regalia_seen], label: "The palace treasury", text: "Burnt and rebuilt eleven times. In a cracked strongbox, a lizard regalia crown with an empty socket for a scale, and a ledger page, half burnt, with a line naming who prised it out.", on: "⊕"}
+      ǜ: {kind: monster, encounter: market, label: "The market square: ghosts of the ninth sack's last stand", on: "⊕"}
+      ḃ: {kind: note, label: "The plague pits", text: "Sealed with lime and stones in 9350. Quiet. Somebody has scratched a twelfth mark beside the eleven on the capstone.", on: "⊕"}
+      ḋ: {kind: note, label: "The Pickers' great dig", text: "A shaft going down through the layers toward the First Crown. Ladders, a windlass, and a sign: KETTA'S. NO ENTRY. (Not built.)", on: "⊕"}
+      ḟ: {kind: stairs, to: ih_culvert, at: B, up: true, sprite: minemouth, label: "A culvert-mouth at the silted harbour", on: "·"}
+      ṁ: {kind: monster, encounter: tollparty, label: "Goblins with a toll-rope across the south road", on: "⌧"}
+    encounters:
+      garrison: {foes: [{monster: scaleward, sprite: {art: lizardfolk-warrior}}, {monster: scaleward, sprite: {art: lizardfolk-warrior}}], docile: true, text: "The garrison lowers its spears. \"Little Crown is ours. Mind your manners.\""}
+      ramp: {foes: [{monster: skeleton}], text: "A spearman of the first sack stands up out of the trench mud."}
+      drowned: {foes: [{monster: zombie}, {monster: zombie}], text: "The drowned dead of a dozen sieges heave up out of the trench water."}
+      sungate: {foes: [{monster: ghost, sprite: {art: spectre, tint: "#c0b070"}}, {monster: ghost}], docile: true, parley: dexenga, flags: [dexenga_laid], text: "\"Not this gate. Not again.\""}
+      terrace: {foes: [{monster: ghost}], docile: true, text: "A ghost of one layer turns from a fight five hundred years old."}
+      market: {foes: [{monster: ghost}, {monster: ghost}], docile: true, text: "The ninth sack's defenders turn on you: one more attacker."}
+      tollparty: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], peaceFlags: [thaada_toll_paid], text: "\"The king's toll! The king's road!\""}
 
   # 12. Salted fields (Uktiw and Mii'isib stood here: no site of their own): a salt crust stamp, and the `salted_fields` band round it.
   - id: salted_fields

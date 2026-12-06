@@ -3791,3 +3791,78 @@ beshwes:
             - {good: arrows}
             - {good: salve}
   secrets: []
+
+# Ihizingo C1b: the snake mines, sap tunnels of the fourth sack under the north lines; King Thaada's goblins.
+ih_mines:
+  name: The Snake Mines
+  kind: dungeon
+  blurb: "Sap tunnels from the fourth sack, shored with old timber, running under the Lines toward the hill. King Thaada's goblins live here and charge the king's toll."
+  level: 3
+  look: {wall: "#4a4038", floor: "#5a5048", ceiling: "#1a1612", fog: "#080604", torch: 1, tileset: ember_basalt, light: 8}
+  map:
+    - "##############################"
+    - "##############################"
+    - "##..U.....####......##########"
+    - "##........####..t...##########"
+    - "####..########......####..####"
+    - "####..########......####..####"
+    - "##........................####"
+    - "##..k.....g.........w.....####"
+    - "##........................####"
+    - "######..####..######..########"
+    - "######..####..######..########"
+    - "##......####......##......####"
+    - "##..h...####..e...##..s...####"
+    - "##......####......##......####"
+    - "######..######..##############"
+    - "######..######..##############"
+    - "##..............x.....########"
+    - "##..........o.........########"
+    - "##############################"
+    - "##############################"
+  legend:
+    U: {kind: stairs, to: bz_5_2, at: ě, up: true, sprite: none, label: "Up into the south trench"}
+    k: {kind: monster, encounter: throne, label: "King Thaada on a tin throne"}
+    g: {kind: monster, encounter: toll, label: "Goblins at the toll-rope"}
+    w: {kind: monster, encounter: warren, label: "Goblins asleep in a side-sap"}
+    h: {kind: note, sets: [snake_glass_found], label: "A snake-folk sighting-glass", text: "Bronze and crystal, wedged in a timber where the fourth sack's engineers left it. Through it the tunnel ahead looks straighter than it is."}
+    e: {kind: monster, encounter: engineers, label: "Something coiled in the dark, measuring the walls"}
+    t: {kind: chest, label: "The king's toll-chest", loot: humanoid_purse, rolls: 3, tn: 9}
+    s: {kind: prop, sprite: barrels, label: "Stolen Pickers' sledges"}
+    x: {kind: note, label: "A sap under the hill", text: "The tunnel runs on under the Crown, toward its eleven layers. It is blocked with fallen timber a dozen paces in. Someone has been digging at the fall from the other side."}
+    o: {kind: prop, sprite: bones, label: "Bones of the fourth sack, in snake-folk bronze"}
+  encounters:
+    throne: {foes: [{monster: goblinWarrior}, {monster: goblinWarrior}, {monster: goblin}], docile: true, parley: thaada, text: "\"Thaada the Third! Who pays the king's toll?\" The bodyguard does not look cheerful."}
+    toll: {foes: [{monster: goblin}, {monster: goblinArcher}], peaceFlags: [thaada_toll_paid], text: "The goblins at the toll-rope want paying. You have not paid."}
+    warren: {foes: [{monster: goblin}, {monster: goblin}], peaceFlags: [thaada_toll_paid], asleep: true, text: "The sleepers wake up cross."}
+    engineers: {foes: [{monster: ghost, sprite: {art: snake-person, tint: "#a0c0c0"}}], docile: true, text: "A snake-folk engineer of the fourth sack, measuring a wall that fell five hundred years ago. It notices you."}
+  wandering: []
+  secrets: []
+
+# Ihizingo C2a: the children's stair, a culvert from the upper city down to the harbour (bible: open only night 9).
+ih_culvert:
+  name: The Children's Stair
+  kind: dungeon
+  blurb: "A culvert stair from the upper city down to the silted harbour. The ninth sack's children went down it, one rope at a time."
+  level: 4
+  look: {wall: "#4a4a44", floor: "#5a5a52", ceiling: "#1a1a18", fog: "#060606", torch: 0, tileset: ember_masonry, light: 6}
+  map:
+    - "########################"
+    - "########################"
+    - "##..T...........v.....##"
+    - "##....................##"
+    - "####..############..####"
+    - "####..############..####"
+    - "##....b..........c..B.##"
+    - "##....................##"
+    - "########################"
+    - "########################"
+  legend:
+    T: {kind: stairs, to: bz_4_2, at: ǘ, up: true, sprite: none, label: "Up into the Crown, behind the Sun Gate"}
+    B: {kind: stairs, to: bz_5_2, at: ḟ, sprite: none, label: "Out at the harbour"}
+    v: {kind: note, sets: [children_escaped_seen], label: "Scratches on the culvert wall", text: "Small hands, a lot of them: names, a rope-count, and at the bottom, a boat drawn with a sun on its sail. They got out."}
+    b: {kind: prop, sprite: bones, solid: false, label: "A child's sandal, very old"}
+    c: {kind: prop, sprite: barrels, label: "A rotted rope-coil"}
+  encounters: {}
+  wandering: []
+  secrets: []
