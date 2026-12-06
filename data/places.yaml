@@ -255,9 +255,9 @@ karvar_breach:
   secrets: []
 
 sarnak_fort:
-  name: The Fortress on the Lake
+  name: The Hero-Hall
   kind: dungeon
-  blurb: The upper floor of the fortress. A hall in each block, a rope bridge between them. Nesting materials line every wall.
+  blurb: "The upper floor of Chejeumu's old hero-hall, two blocks and a rope bridge. The Wet Road Company sleeps here, by its eggs."
   level: 3
   look: {wall: "#5a6458", floor: "#6f7868", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: lakeland, light: 18}
   map:
@@ -268,25 +268,68 @@ sarnak_fort:
     - "@...........bbb...........@"
     - "@..........@xxx@......@@..@"
     - "@f......q..@xxx@...e..@@..@"
-    - "@....W...e.@xxx@.....E...f@"
+    - "@.D..W...e.@xxx@.....E...f@"
     - "@@@@@@@@@@@@xxx@@@@@@@@@@@@"
   legend:
     W: {kind: stairs, to: bz_5_10, at: Q, label: "Stairs down to the western door"}
     E: {kind: stairs, to: bz_5_10, at: R, label: "Stairs down to the eastern door"}
+    D: {kind: stairs, to: chejeumu_cellars, at: U, sprite: none, label: "Stairs down to the gate passage and the flooded cellars"}
     x: {kind: prop, sprite: passage_below, label: "The gate passage, far below"}
     b: {kind: prop, sprite: ropebridge_span, solid: false, label: "The rope bridge"}
     X: {kind: chest, label: "The warden's coffer", loot: relic_cache, rolls: 2, tn: 11}
     f: {kind: prop, sprite: brazier, label: "A brazier"}
     n: {kind: prop, sprite: tusk_standard, label: "A standard of tusks and hide"}
     e: {kind: prop, sprite: egg_nest, label: "A clutch of big leathery eggs"}
-    i: {kind: note, sprite: standing_stone, sets: [read_sarnak_glyphs], label: "A stone cut with glyphs", text: "The stone is old — older than the fortress. The glyphs are not sarnak: they are Suracayl, the same script cut into the temple walls to the north. A map of rivers, a clutch of eggs, and a line dividing them. Below it, a shape like a coiled shadow with no face."}
+    i: {kind: note, sprite: standing_stone, sets: [read_sarnak_glyphs], label: "A froglok hero-stone", text: "Older than the raiders' tusk-standards: a froglok hero-stone, cut with the names of Chejeumu's dead in the year the raid ended the village. The sarnaks have hung a standard over it. Below the names, a barge and a banner nobody here would fly now."}
     a: {kind: monster, encounter: hall, label: "Sarnaks in the western hall"}
     q: {kind: monster, encounter: brood, asleep: true, label: "A sarnak dozing by the eggs"}
     k: {kind: monster, encounter: warden, label: "The warden of the fortress"}
   encounters:
-    hall: {foes: [{monster: sarnak}, {monster: sarnakKnight}], text: "Sarnaks snatch spears from the wall. This was a dining hall, once."}
-    brood: {foes: [{monster: sarnak}], text: "The brood-keeper uncoils between you and the eggs."}
-    warden: {foes: [{monster: sarnakWarden}, {monster: sarnakKnight}], flags: [sarnak_warden_dead], text: "The warden rises, a head taller than its guard. It has been expecting you."}
+    hall: {foes: [{monster: sarnakRaider}, {monster: sarnakRaider}, {monster: sarnakSergeant}], peaceFlags: [raiders_parley], text: "Raiders snatch spears from the wall. This was a feast hall, once."}
+    brood: {foes: [{monster: sarnakBroodkeeper}], text: "The brood-keeper uncoils between you and the eggs."}
+    warden: {foes: [{monster: sarnakWarden}, {monster: sarnakKnight}], docile: true, parley: sarnak_warden, flags: [sarnak_warden_dead], text: "The warden rises, a head taller than its guard. It has been expecting you."}
+  secrets: []
+
+# Chejeumu C3: the gate passage and the flooded cellars (raiders' cache, a froglok tomb-niche, eels; culvert out).
+chejeumu_cellars:
+  name: The Flooded Cellars
+  kind: dungeon
+  blurb: "Under the hero-hall: store-rooms half drowned, the raiders' loot-cache from the Wet Road barges, and an old froglok tomb-niche."
+  level: 4
+  look: {wall: "#4a5450", floor: "#5a6458", ceiling: "#141c1c", fog: "#040808", torch: 1, tileset: lakeland, light: 10}
+  map:
+    - "##############################"
+    - "##############################"
+    - "##....##..........##....######"
+    - "##.U..##..........##..t.######"
+    - "##....##__________##....######"
+    - "####..####______####..########"
+    - "####..####______####..########"
+    - "##....................____####"
+    - "##..s....____....e....____####"
+    - "##.......____.........____####"
+    - "####..######____######__######"
+    - "####..######____######__######"
+    - "##....##______________..##..##"
+    - "##..n.##______________..##..##"
+    - "##....##____w_____k___......##"
+    - "######################..C...##"
+    - "######################......##"
+    - "##############################"
+  legend:
+    U: {kind: stairs, to: sarnak_fort, at: D, up: true, sprite: none, label: "Up to the hero-hall"}
+    C: {kind: stairs, to: bz_5_10, at: ч, sprite: none, label: "The culvert: a short swim out to the boat-slip"}
+    t: {kind: chest, label: "The raiders' cache: barge-salvage under a tarp", loot: relic_cache, rolls: 2, tn: 10, sets: [chejeumu_cache_taken]}
+    n: {kind: note, sprite: standing_stone, sets: [chejeumu_niche_read], label: "A froglok tomb-niche", text: "A niche in the old wall, a clay jar sealed with reed and pitch. A name on the seal, in froglok marks: someone from Chejeumu who never got onto the Wall of Names at Ingouma."}
+    s: {kind: monster, encounter: cache, label: "The cache guard"}
+    e: {kind: monster, encounter: eels, label: "Something long in the water", on: "_"}
+    w: {kind: monster, encounter: eels2, label: "A wake in the drowned store-room", on: "_"}
+    k: {kind: prop, sprite: barrels, solid: false, on: "_", label: "Drowned barrels"}
+  encounters:
+    cache: {foes: [{monster: sarnakRaider}, {monster: sarnakRaider}], peaceFlags: [raiders_parley], text: "The cache guard has been asleep on the tarp. Not any more."}
+    eels: {foes: [{monster: giantEel}], text: "The water bulges, and a black eel comes up under you."}
+    eels2: {foes: [{monster: giantEel}, {monster: giantEel}], text: "Two of them, in the drowned store-room, circling."}
+  wandering: []
   secrets: []
 
 # The castle (key 2): the gate hall, a cross passage, the throne room with its marble pillars, the warlord's and the

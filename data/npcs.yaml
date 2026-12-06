@@ -1993,3 +1993,106 @@ kobold_runaway:
       need: 1
       kind: info
       text: "Children in the deep veins. Mine was one. The Lamp-Talk says strike, not run. I ran anyway."
+
+# ---- Chejeumu (docs/world/dungeons/chejeumu.md). Bible: no dungeon entry; brief/data_cities.md Chejeumu.
+raider_sergeant:
+  name: Sergeant Ghurr
+  title: Of the Wet Road Company
+  faction: sarnak_raiders
+  sprite: {art: sarnak-figure, kind: orc_warrior, tint: "#6a5a4a"}
+  glyph: "🦎"
+  look: An old sarnak on an upturned barge, a tally-stick in one claw, a tusk-standard at its back.
+  attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 7
+  patience: 5
+  temperament: [venal]
+  interests: [the take, news]
+  greeting: "Everything that comes down the Wet Road pays the Company. You came down the Wet Road."
+  topics:
+    - id: passage
+      label: "Passage, for a share (15 gold)"
+      need: 2
+      kind: pass
+      once: true
+      takes_gold: 15
+      sets: [raiders_parley]
+      standing: {sarnak_raiders: 15}
+      text: "Paid. Walk where you like; the Company knows your face now. Don't touch the eggs."
+    - id: who
+      label: "Who hired you?"
+      need: 4
+      kind: info
+      text: "Someone who wants the salvage barges stopped and doesn't want it said. Paid in the lot, and the lot is good. The froglok who brought the coin had a Muulau ring on and tried to hide it."
+
+sarnak_warden:
+  name: The Warden
+  title: Of the Wet Road Company
+  faction: sarnak_raiders
+  sprite: {art: sarnak-figure, artScale: 1.2, artTint: "#7a8a6a", kind: orc_warrior, scale: 1.2, tint: "#7a8a6a"}
+  glyph: "🛡"
+  look: A head taller than its guard, old bronze plates, a voice like a drum under water.
+  attrs: {WIS: 7, WIL: 8, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 6
+  temperament: [loyal]
+  interests: [the Company, the eggs]
+  greeting: "Old speech or new? Either way, you are in my hall."
+  topics:
+    - id: stone
+      label: "The names on the hero-stone"
+      need: 3
+      kind: pass
+      once: true
+      requires: {flag: read_sarnak_glyphs}
+      sets: [raiders_parley]
+      standing: {sarnak_raiders: 10}
+      text: "You read them aloud. Good. We hung our standard over them so the dead would know someone held the hall. Go in peace, and down to the cellars if you like; mind the eels."
+
+portage_boss:
+  name: Portage crew
+  title: Ixiumu boatmen
+  faction: ~
+  sprite: {art: froglok, kind: rogue}
+  glyph: "🛶"
+  look: Frogloks with ropes over their shoulders, rolling a barge over the dyke on logs.
+  attrs: {WIS: 6, WIL: 6, CHA: 6, INT: 6}
+  disposition: 1
+  willingness: 2
+  courage: 4
+  patience: 5
+  temperament: [moral]
+  interests: [the Wet Road]
+  greeting: "Out of Ixiumu, north to Ingouma's landing. If the Company lets us."
+  topics:
+    - id: escort
+      label: "Need an escort?"
+      need: 2
+      kind: info
+      sets: [portage_asked]
+      text: "Every barge needs one now. The Company watches from the roofs and takes a share, or takes the barge. Stand by us till we're over the dyke and we'll pay what we'd have paid them."
+
+froglok_scavengers:
+  name: Scavengers
+  title: In the ruins
+  faction: ~
+  sprite: {art: froglok-plain, kind: rogue}
+  glyph: "🐸"
+  look: Frogloks with sacks, prying tiles off the domed roofs.
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 3
+  patience: 5
+  temperament: [fearful]
+  interests: [salvage]
+  greeting: "Nobody lives here. We are not here either."
+  topics:
+    - id: village
+      label: "What was Chejeumu?"
+      need: 1
+      kind: info
+      text: "New-New-Hero-Village. Built by the ones who left the old hero-village. A raid ended it. The names are on the stone up in the hall, under the lizards' flag."

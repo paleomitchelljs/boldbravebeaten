@@ -57,6 +57,11 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Chejeumu (5.1 row 5, built 2026-12-05)
+- [ ] User to play: bz_5_10 ruin, Hero-Hall, Flooded Cellars.
+- [ ] Eels soft (2 eels 100% for 2 heroes at L4): tune with wading terrain.
+- [ ] `old_wound` topic still cites Suracayl.
+
 ## Exeomo mine (5.1 row 4, built 2026-12-05)
 - [ ] User to play: caldera floor (bz_5_8), Counting-House, Cinder Caves, chimney, pens, gallery, Forge-Hall, Throat.
 - [ ] Not built: plan "Built" list (heat, eruption, quota bell, strike, Pyre, ferry, Pavur's release, endings).

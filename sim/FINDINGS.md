@@ -2823,3 +2823,13 @@ subset(s, verdict == "FAIL")
 | bz_5_8/queen | 0% -> 19% | 31% -> 75% | brood cut from 3 to 2 |
 | ember_gallery_x/counters (2 lizardSkeleton) | 69% | 63% | kept (L6 place) |
 | ember_barracks/captain | 94% | 100% | kept; guards docile |
+
+## Chejeumu (2026-12-05, `tools/tiers.js --n 16`)
+| Encounter | 2 heroes | 3 heroes |
+|---|---|---|
+| bz_5_10/patrol (sergeant + raider) | 56% | 88% |
+| bz_5_10/gator | 94% | 100% |
+| sarnak_fort/hall (2 raiders + sergeant) | 19% | 81% |
+| sarnak_fort/brood | 100% | 100% |
+| chejeumu_cellars/cache | 56% | 88% |
+| chejeumu_cellars/eels2 | 100% | 100% (soft; wait for wading) |

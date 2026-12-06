@@ -120,3 +120,4 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-12-05: row 2 Karvar cellars built on defaults (the user: defaults, no asking; world first, quests later).
   2026-12-05: row 3 Lost temple: T1 court and the Eye on the overworld, T5d new, interiors relinked and repopulated.
   2026-12-05: row 4 Exeomo mine: caldera floor marks, chimney and gallery new, the court as NPCs, giants social.
+  2026-12-05: row 5 Chejeumu: Wet Road Company raiders retiered, C1 marks, cellars new, hero-stone recast.

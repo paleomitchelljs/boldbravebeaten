@@ -1947,3 +1947,61 @@ blindCrawler:
   traits: {}
   feats: {}
 
+
+# ---- Chejeumu (docs/world/dungeons/chejeumu.md): a hired free company of sarnak raiders on the Wet Road.
+sarnakRaider:
+  name: Sarnak raider
+  blurb: "A sarnak of a free company, in a patched bronze cuirass, a spear and a share of whatever comes down the river."
+  faction: sarnak_raiders
+  xp: 30
+  tier: 2
+  level: 2
+  glyph: "🦎"
+  sprite: {art: sarnak-figure, kind: orc_warrior, tint: "#7a6a5a"}
+  loot: humanoid_purse
+  attrs: {STR: 7, CON: 7, DEX: 6, SPD: 6, INT: 5, WIL: 5, WIS: 5, CHA: 4}
+  skills: {melee: 1, perception: 2}
+  weapons: [spear]
+  armorItem: {type: plate, material: bronze, coverage: partial}
+  craft: average
+sarnakSergeant:
+  name: Sarnak sergeant
+  blurb: "A raider sergeant, older, with a tusk-standard on its back and a voice for the dyke-tops."
+  faction: sarnak_raiders
+  xp: 50
+  tier: 3
+  level: 3
+  glyph: "🦎"
+  sprite: {art: sarnak-figure, artScale: 1.08, kind: orc_warrior, scale: 1.08, tint: "#6a5a4a"}
+  loot: humanoid_purse
+  attrs: {STR: 8, CON: 8, DEX: 6, SPD: 6, INT: 6, WIL: 7, WIS: 5, CHA: 6}
+  skills: {melee: 2, perception: 2}
+  weapons: [spear]
+  armorItem: {type: plate, material: bronze, coverage: halfHead}
+  craft: average
+sarnakBroodkeeper:
+  name: Sarnak brood-keeper
+  blurb: "An old sarnak who sleeps curled round the eggs and wakes at any sound."
+  faction: sarnak_raiders
+  xp: 30
+  tier: 2
+  level: 2
+  glyph: "🦎"
+  sprite: {art: sarnak-figure, kind: orc_warrior, tint: "#9a8a6a"}
+  loot: humanoid_purse
+  attrs: {STR: 7, CON: 8, DEX: 6, SPD: 6, INT: 5, WIL: 6, WIS: 6, CHA: 3}
+  skills: {melee: 1, perception: 3}
+  natural: [claws, tail]
+  craft: average
+giantEel:
+  name: Giant eel
+  blurb: "A black eel as long as a boat, living in drowned rooms. It bites and drags."
+  faction: wilds
+  xp: 30
+  tier: 2
+  level: 3
+  glyph: "🐍"
+  sprite: {art: alligator, kind: beast, scale: 0.9, tint: "#2a2a30"}
+  attrs: {STR: 7, CON: 6, DEX: 7, SPD: 7, INT: 1, WIL: 4, WIS: 4, CHA: 1}
+  skills: {melee: 1, perception: 2}
+  natural: [gatorJaws]
