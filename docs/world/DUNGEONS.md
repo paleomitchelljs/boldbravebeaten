@@ -11,7 +11,7 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 2 | Karvar cellars | `dungeons_road_wastes.md` Smaller perils | I | `mill_cellars` | [ruled 2026-12-05](dungeons/karvar_cellars.md) | built; user to play |
 | 3 | Lost temple | `dungeons_road_wastes.md` | I-III | `temple_*` (7) | [ruled 2026-12-05](dungeons/lost_temple.md) | built (interiors kept); user to play |
 | 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [ruled 2026-12-05](dungeons/exeomo_mine.md) | built (interiors kept); user to play |
-| 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [draft](dungeons/chejeumu.md) | [ ] |
+| 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [ruled 2026-12-05](dungeons/chejeumu.md) | built (C2 map kept); user to play |
 | 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [draft](dungeons/drowned_ingouma.md) | [ ] |
 | 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [draft](dungeons/ihizingo.md) | [ ] |
 | 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [draft](dungeons/inggomi.md) | [ ] |
@@ -49,6 +49,7 @@ Add each new flag at build. Set by / read by.
 | `lists_read`, `names_given`, `shrine_guards_down` | Karvar cellars 2: family-lists, mother-ghost, skeleton | ghosts `peaceFlags`, mother-ghost |
 | `thaarnou_water`, `nyumbe_leads`, `ntaba_name_read`, `midwife_broken`, `eater_stilled`, `ntaba_eater_dead` | Lost temple: Thaarnou, Nyumbe, the dais, the Midwife, (nothing yet), the Eater | raiders/diggers, stair Statue, Eater `peaceFlags` |
 | `short_freedom_seen`, `mboa_leave`, `factor_hire`, `brigsaavr_guest`, `pavur_promise`, `overseers_ledger_read`, `lodge_scout_met` | Exeomo: cairns, Mboa, Factor, Brigsaavr, Pavur, gallery ledger, carter | Jouwa, later quests |
+| `raiders_parley`, `portage_asked`, `chejeumu_cache_taken`, `chejeumu_niche_read` | Chejeumu: sergeant or warden, portage crew, cellars | portage quest, Ingouma names |
 | `salt_long_open` | salt caves or Ritromgago dig | both maps |
 | `sarnak_warden_dead` | Chejeumu C2 | Chejeumu |
 

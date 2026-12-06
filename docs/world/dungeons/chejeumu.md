@@ -1,5 +1,5 @@
 # Chejeumu
-Status: draft (2026-11-30). Bible: no dungeon entry. Facts: `brief/data_cities.md` (Chejeumu, "New-New-Hero-Village", froglok, -66.25, -7.25, abandoned, ended by a raid); `drafts/part_ixiumu.md` and `cities_southeast.md` "Ixiumu" Exits (the Wet Road, "staging at the froglok ruins of Chejeumu and Omoumu"); `drafts/dungeon_ingouma.md` (Enggomo, "the first raid under Venril's banner", Assay salvage); `drafts/lexicon.md` (Muulau); `drafts/factions.md` Muulau (sarnak). OVERWORLD §1 D4, §6, §7. Everything below the facts is invented to fit them (Ruling 1).
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `chejeumu`). Was: draft (2026-11-30). Bible: no dungeon entry. Facts: `brief/data_cities.md` (Chejeumu, "New-New-Hero-Village", froglok, -66.25, -7.25, abandoned, ended by a raid); `drafts/part_ixiumu.md` and `cities_southeast.md` "Ixiumu" Exits (the Wet Road, "staging at the froglok ruins of Chejeumu and Omoumu"); `drafts/dungeon_ingouma.md` (Enggomo, "the first raid under Venril's banner", Assay salvage); `drafts/lexicon.md` (Muulau); `drafts/factions.md` Muulau (sarnak). OVERWORLD §1 D4, §6, §7. Everything below the facts is invented to fit them (Ruling 1).
 
 Tier I-II. Door: bz_5_10 [16,61], trail (OVERWORLD §7); open land L3, area 1 L2 (§6, gap -1). Same slot as Ingouma [16,26]: Chejeumu is the staging stop on the Wet Road, the first stop out of Ixiumu or the last before the Reed Wall (Ruling 2). Walked on the overworld (CLAUDE.md): C1 is an overlay on the slot; C2, C3 are doors.
 
@@ -78,9 +78,22 @@ node tools/pace.js chejeumu_cellars
 C1 is an overlay: check by `--enc` and walking (as `high_road_pass.md`). Targets: a party of 3 at L2 clears C1 by lanes without a rest; C2 at L3-4 with one rest; C3 at L4. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (C3) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Area | Place | What |
+|---|---|---|
+| C1 | layout site `chejeumu` (bz_5_10), stamp marks | Sergeant Ghurr (passage 15 gold, `raiders_parley`), portage crew (`portage_asked`), froglok scavengers, bog alligator, culvert `ч` <-> C3; gate/jetty/camp raiders docile, patrol hostile; all retiered to `sarnakRaider`/`sarnakSergeant` |
+| C2 | `sarnak_fort` "The Hero-Hall" (map kept, 27 × 9) | hall: 2 raiders + sergeant; brood: `sarnakBroodkeeper`; warden docile, parley `sarnak_warden` (stone topic -> `raiders_parley`); stone recast as froglok hero-stone (flag `read_sarnak_glyphs` kept); stair `D` -> C3 |
+| C3 | `chejeumu_cellars` 30 × 18, new | cache (`chejeumu_cache_taken`), tomb-niche (`chejeumu_niche_read`), eels (`giantEel`, alligator art), culvert out |
+
+New: faction `sarnak_raiders` "The Wet Road Company"; monsters `sarnakRaider`, `sarnakSergeant`, `sarnakBroodkeeper`,
+`giantEel`; NPCs `raider_sergeant`, `sarnak_warden`, `portage_boss`, `froglok_scavengers`.
+Departures: C2 not redrawn bigger; knight and warden not retiered (warden is talked to, not fought, by default).
+Not built: wading/swim terrain (Ruling 5, engine ask), the portage set-piece, the bridge cut, quest "The Portage",
+`old_wound` topic (still says Suracayl; quests later), `sarnak_scouts` quest redraw.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Bible gap. No dungeon for Chejeumu; it is a ruin and a Wet Road stop. Default: keep it, small (3 areas), a Tier I-II stop between Ixiumu and Ingouma; add a short bible entry later.
 2. Site. AUDIT puts Chejeumu at [16,61] and Ingouma at [16,26], one slot, 35 squares apart. Default: keep, the trail runs north from Chejeumu to Ingouma's landing.
 3. Why sarnaks. Bible: Muulau sarnak are old-speech heavy arms; none raid. Default: a hired free company working the Wet Road for salvage and smuggling (ties to the Assay-salvage raids), `sarnak_raiders` faction, recruitable talk route.

@@ -376,6 +376,15 @@ free_lizards:
   enemies: []
   ranks: [[0, Stranger], [15, Friend of the names], [40, Keeper of the lists]]
   perks: [[15, Safe houses in Karvar], [40, The cell's help]]
+sarnak_raiders:
+  name: The Wet Road Company
+  blurb: "A free company of sarnak, hired to take what comes down the Wet Road and paid in the lot. They camp in the ruins of Chejeumu."
+  start: -10
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[-10, Mark], [10, Paid passage], [30, Company friend]]
+  perks: [[10, Safe passage on the Wet Road], [30, A share of the take]]
 hegemony_dissidents:
   name: The Broken Fang
   blurb: They remember the old clans — the ones the Hegemony swallowed. Some want independence. Some want revenge. All of them are willing to die for it, which makes them dangerous and hard to negotiate with.

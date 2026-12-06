@@ -1187,8 +1187,8 @@ sites:
       - "·@@@@··+···@@@@···"
       - "·@@@@··+···@@@@···"
       - "···Q···+····R·····"
-      - "··k····+········p·"
-      - "·······+··········"
+      - "··k····+····ш···p·"
+      - "·щ··ч··+········ыа"
       - "~~~~~~=j=~~~~~~~~~"
       - "~~~~~~=X=~~~~~~~~~"
       - "~~~~~~~~~~~~~~~~~~"
@@ -1200,11 +1200,17 @@ sites:
       j: {kind: monster, encounter: jetty, label: "A sarnak fishing off the jetty", on: "="}
       k: {kind: monster, encounter: camp, label: "Sarnaks at a shore camp", on: ","}
       p: {kind: monster, encounter: patrol, label: "A patrol on the shore", on: ","}
+      ш: {kind: npc, npc: raider_sergeant, label: "A sarnak sergeant on an upturned barge, counting the take", on: ","}
+      щ: {kind: npc, npc: froglok_scavengers, label: "Frogloks picking through the domed ruins", on: ","}
+      ы: {kind: npc, npc: portage_boss, label: "Ixiumu boatmen hauling a barge over the dyke", on: ","}
+      а: {kind: monster, encounter: gator, label: "A bog alligator, watching the portage", on: ","}
+      ч: {kind: stairs, to: chejeumu_cellars, at: C, sprite: minemouth, label: "The old water-gate: a flooded culvert, barred from inside", on: ","}
     encounters:
-      gate: {foes: [{monster: sarnak}, {monster: sarnak}], text: "Two sarnaks between the blocks lower their spears. They look tired."}
-      jetty: {foes: [{monster: sarnak}], text: "The sarnak drops its fishing line and picks up a spear."}
-      camp: {foes: [{monster: sarnak}, {monster: sarnak}], text: "Sarnaks rise from beside a clutch of leathery eggs, hissing."}
-      patrol: {foes: [{monster: sarnak}, {monster: sarnakKnight}], text: "A patrol turns off the shore. The knight puts itself between you and the camp."}
+      gate: {foes: [{monster: sarnakRaider}, {monster: sarnakRaider}], docile: true, peaceFlags: [raiders_parley], text: "Two raiders between the blocks lower their spears. They look tired."}
+      jetty: {foes: [{monster: sarnakRaider}], docile: true, text: "The raider drops its fishing line and picks up a spear."}
+      camp: {foes: [{monster: sarnakRaider}, {monster: sarnakRaider}], docile: true, peaceFlags: [raiders_parley], text: "Raiders rise from round a cook-fire and a pile of barge-salvage."}
+      patrol: {foes: [{monster: sarnakSergeant}, {monster: sarnakRaider}], peaceFlags: [raiders_parley], text: "A patrol comes off the dyke-top. They have the height, and they know it."}
+      gator: {foes: [{monster: alligator}], text: "The log by the slip opens its eyes."}
 
   # ---- Old content kept where it fits ----
   - id: wolves
