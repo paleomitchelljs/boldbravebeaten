@@ -1697,3 +1697,299 @@ old_iisa:
       takes: salt
       standing: {iisa_band: 10, ntaba: 3}
       text: "Salt! The lizards will give a great deal for this. I give you a blessing, which is worth less, but it is mine."
+
+# ---- Exeomo mine (docs/world/dungeons/exeomo_mine.md). Bible: dungeons_highlands.md "The Volcano Mine of Exeomo".
+chief_mboa:
+  name: Chief Mboa
+  title: Of the Cinder goblins
+  faction: cinder_goblins
+  sprite: {art: goblin-king, kind: orc_warrior}
+  glyph: "👺"
+  look: A broad goblin on a seat of black rock, salt in one bowl and stolen iron in another.
+  attrs: {WIS: 6, WIL: 7, CHA: 7, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 7
+  patience: 5
+  temperament: [venal]
+  interests: [salt, iron, raids]
+  greeting: "Salt or iron. Or a strong arm on the switchbacks. What else is there?"
+  topics:
+    - id: chimney
+      label: "Let us use the chimney (iron or salt)"
+      need: 3
+      kind: pass
+      once: true
+      requires: {any: [{item: salt}, {gold: 20}]}
+      takes_gold: 20
+      sets: [mboa_leave]
+      standing: {cinder_goblins: 10}
+      text: "Up the crack, out on the north rim, and nobody at the gate counts you. Down it the same way. Don't bring giants."
+    - id: lamp
+      label: "Who buys your knives?"
+      need: 4
+      kind: info
+      text: "The lamp-tenders. Small hands, small knives. The giants don't know. The Factor guesses. I sell to whoever pays."
+
+factor_bulale:
+  name: Factor Bulale-Sozho
+  title: Of the Ring
+  faction: merchants_guild
+  sprite: {art: dragonborn-blue, kind: rogue, tint: "#6a6a7a"}
+  glyph: "⚖"
+  look: An elderly dragonborn in a clerk's coat, ink to the elbow, a scale under his tongue.
+  attrs: {WIS: 8, WIL: 7, CHA: 6, INT: 9}
+  disposition: 0
+  willingness: 2
+  courage: 4
+  patience: 7
+  temperament: [moral]
+  interests: [the ledger, the Pyre]
+  greeting: "Every ingot here keeps a necromancer poor. Remember that when you feel sorry for the diggers."
+  topics:
+    - id: hire
+      label: "Do you have work?"
+      need: 2
+      kind: info
+      sets: [factor_hire]
+      text: "Guards for the ore trains, up the switchbacks and out along the Ore Road. And someone is stealing ingots. Find who, and I'll double your fee."
+    - id: reform
+      label: "A strike would stop the ore"
+      need: 5
+      kind: info
+      text: "(He sets down his pen.) It would. The Ring needs the money more than it needs the diggers afraid. Rations, perhaps. No children in the deep veins. A share of the salt. Bring me a strike that can be ended, and I will bargain."
+
+thouga_aama:
+  name: Thouga-Aama
+  title: King of kobolds
+  faction: kobolds
+  sprite: {art: kobold-king, kind: orc_warrior}
+  glyph: "👑"
+  look: A fat kobold in a red-painted crown of slag, Fire-Tongue brands on both arms.
+  attrs: {WIS: 6, WIL: 5, CHA: 7, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 3
+  patience: 7
+  temperament: [fearful]
+  interests: [rations, the Red]
+  greeting: "Free? The Short Freedom killed my grandmother. Here we eat."
+  topics:
+    - id: quota
+      label: "How do you keep the quota?"
+      need: 2
+      kind: info
+      text: "I beg. Thirty years I have begged. A short gallery loses rations; I beg them back. The Red is a god. If it is not, then I have begged to a lizard, and I cannot bear that."
+
+jouwa:
+  name: Jouwa
+  title: Of the Lamp-Talk
+  faction: kobolds
+  sprite: {art: kobold-claws, kind: orc_rogue, scale: 0.8, tint: "#c0a060"}
+  glyph: "🕯"
+  look: A young lamp-tender with burnt fingertips, trimming wicks in a pattern.
+  attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 5
+  temperament: [moral]
+  interests: [freedom, the strike]
+  greeting: "The lamps talk, if you know how to trim them. Do you?"
+  topics:
+    - id: lamp
+      label: "What is the Lamp-Talk?"
+      need: 3
+      kind: info
+      requires: {flag: short_freedom_seen}
+      text: "You found the ninth cairn. Then you know we talk. We steal ingots and buy knives from Mboa. Not to run: the Short Freedom taught us what running is. To strike. All the galleries at once. Then they have to bargain."
+
+esrsaur:
+  name: Overseer Esrsaur
+  title: The jarl's nephew
+  faction: fire_giants
+  sprite: {art: fire-giant, kind: orc_warrior, scale: 1.3}
+  glyph: "🔥"
+  look: A younger fire giant with a whip of chain, counting loads.
+  attrs: {WIS: 5, WIL: 7, CHA: 5, INT: 5}
+  disposition: -1
+  willingness: 1
+  courage: 8
+  patience: 2
+  temperament: [venal]
+  interests: [quotas, the jarl's hall]
+  greeting: "A spark that stops working is a spark that has gone out."
+  topics:
+    - id: hall
+      label: "You want the jarl's hall"
+      need: 4
+      kind: info
+      text: "(He laughs.) Everyone wants a hall. I have a whip. The jarl has an oath. One day the oath will be old and the whip will be new."
+
+brigsaavr:
+  name: Jarl Brigsaavr
+  title: Of the fire giants
+  faction: fire_giants
+  sprite: {art: fire-giant-king, kind: orc_warrior, scale: 1.5}
+  glyph: "🔨"
+  look: A fire giant smith, beard of slow flame, leather apron over red-iron mail.
+  attrs: {WIS: 7, WIL: 9, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 9
+  patience: 5
+  temperament: [loyal]
+  interests: [craft, the oath]
+  greeting: "Show me your blade. No. Show me who made it, and I will tell you what you are."
+  topics:
+    - id: guest
+      label: "Ask guest-right"
+      need: 3
+      kind: pass
+      once: true
+      sets: [brigsaavr_guest]
+      standing: {fire_giants: 10}
+      tag: craft
+      text: "Guest-right, for one who asks it properly. Bring craft to the anvil, or wrestle me, and you may ask for more. The Deep Door opens by my leave."
+
+thewe:
+  name: Thewe
+  title: The Red Moon
+  faction: wilds
+  sprite: {art: dread-shaman, kind: wizard, tint: "#c04040"}
+  glyph: "🌘"
+  look: An elven fire-witch, white hair, red-black robes, barefoot on hot stone, imps on her shoulders.
+  attrs: {WIS: 8, WIL: 8, CHA: 8, INT: 9}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 6
+  temperament: [venal]
+  interests: [dragon blood, secrets]
+  greeting: "I am here for the warmth, darling. Everyone is."
+  topics:
+    - id: ferry
+      label: "Stop the ferry, or cross it?"
+      need: 3
+      kind: info
+      text: "My elemental pulls the chain. It stops when I say. Everything here stops when someone says. Bring me something I want, and I say less often."
+    - id: egg
+      label: "What do you want?"
+      need: 5
+      kind: info
+      tag: dragon blood
+      text: "(She smiles.) One egg. The Red has three, in the deepest vent. It will not miss one. It will, of course. That is why I need you."
+
+pavur:
+  name: Pavur
+  title: The bound efreet
+  faction: wilds
+  sprite: {art: efreeti, kind: wizard, scale: 1.4}
+  glyph: "🔥"
+  look: The Furnace's fire has a face in it, and the face is very bored.
+  attrs: {WIS: 7, WIL: 9, CHA: 6, INT: 8}
+  disposition: -1
+  willingness: 2
+  courage: 9
+  patience: 2
+  temperament: [venal]
+  interests: [freedom]
+  greeting: "Three hundred years in a furnace. Talk quickly."
+  topics:
+    - id: free
+      label: "Swear to free him"
+      need: 4
+      kind: favor
+      once: true
+      sets: [pavur_promise]
+      tag: freedom
+      text: "A promise. Good. Break the binding and I fight for you once, and then I go. Break the promise and I burn half the hall on my way out."
+
+mutluzhulu:
+  name: Mutluzhulu
+  title: The Red
+  faction: fire_giants
+  sprite: {art: dragon-lord, kind: orc_shaman, scale: 2.0, tint: "#b03020"}
+  glyph: "🐉"
+  look: A great red dragon, heavy as a hill, belly plates scorched black, opals set into the old wounds on its brow.
+  attrs: {WIS: 9, WIL: 10, CHA: 8, INT: 9}
+  disposition: -1
+  willingness: 1
+  courage: 10
+  patience: 4
+  temperament: [venal]
+  interests: [the ledger, the clutch]
+  greeting: "You are standing on my floor. That is already a debt."
+  topics:
+    - id: debt
+      label: "What do we owe?"
+      need: 3
+      kind: info
+      text: "Everything you have touched since the rim. I keep a ledger. I keep everything. My sibling the White has become a thief. Thieves are the one debt I collect myself."
+
+salt_cutters:
+  name: Salt-cutters
+  title: Kobolds of the Salt Pens
+  faction: kobolds
+  sprite: {art: kobold-claws, kind: orc_rogue, scale: 0.8}
+  glyph: "🧂"
+  look: Kobolds with salt-saws and raw feet, cutting blocks from the crust.
+  attrs: {WIS: 5, WIL: 4, CHA: 4, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 2
+  patience: 5
+  temperament: [fearful]
+  interests: [food]
+  greeting: "(They keep cutting. One of them glances at the whip-hand, then at you.)"
+  topics:
+    - id: work
+      label: "Ask about the work"
+      need: 1
+      kind: info
+      text: "Salt by the block, sulphur at the Boil. Short a block, short a meal. The cairns by the cliff are the Short Freedom. Don't ask about the ninth."
+
+lodge_carter:
+  name: A carter
+  title: With an ore train
+  faction: ~
+  sprite: {kind: rogue, tint: "#6a5a3a"}
+  glyph: "🐂"
+  look: A carter who counts the giants under his breath and writes nothing down.
+  attrs: {WIS: 7, WIL: 6, CHA: 5, INT: 7}
+  disposition: 1
+  willingness: 2
+  courage: 6
+  patience: 6
+  temperament: [moral]
+  interests: [dragons]
+  greeting: "Ore train to the rim gate. Keep clear of the switchbacks at dusk; Mboa's lot like the dark."
+  topics:
+    - id: count
+      label: "You're counting the giants"
+      need: 4
+      kind: info
+      sets: [lodge_scout_met]
+      text: "(He stops counting.) Twenty-two, and the young ones. The Ibrati Lodge likes to know what stands between it and a dragon. You didn't hear that."
+
+kobold_runaway:
+  name: A kobold runaway
+  title: In the cells
+  faction: kobolds
+  sprite: {art: kobold-claws, kind: orc_rogue, scale: 0.8, tint: "#8a6a5a"}
+  glyph: "⛓"
+  look: Chained by one leg, a Fire-Tongue brand half burned over with a second, crooked one.
+  attrs: {WIS: 5, WIL: 6, CHA: 4, INT: 5}
+  disposition: 1
+  willingness: 3
+  courage: 4
+  patience: 4
+  temperament: [fearful]
+  interests: [freedom]
+  greeting: "The goblins caught me on the rim. They sell runaways back. Do you?"
+  topics:
+    - id: run
+      label: "Why run?"
+      need: 1
+      kind: info
+      text: "Children in the deep veins. Mine was one. The Lamp-Talk says strike, not run. I ran anyway."

@@ -1,5 +1,5 @@
 # Exeomo mine
-Status: draft. Bible: `notes/bible/drafts/dungeons_highlands.md`, "The Volcano Mine of Exeomo" (history, "The kobolds' question", "What the Red guards", "The ruler and the court", Areas 1-4, "Allies among the denizens", "Three ways through", "Ties", "Revisits", "Art").
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `exeomo-mine`), interiors kept. Bible: `notes/bible/drafts/dungeons_highlands.md`, "The Volcano Mine of Exeomo" (history, "The kobolds' question", "What the Red guards", "The ruler and the court", Areas 1-4, "Allies among the denizens", "Three ways through", "Ties", "Revisits", "Art").
 
 Tier II-IV. Door: bz_5_8 [16,42], trail (OVERWORLD §7). Open land there L3; area 1 L4 (§6, gap +1). Levels: A1 4, A2 5, A3 6-7, A4 8-10.
 The prototype layout (a traced adventure map: goblin halls, kobold realm, giants' citadel, dragon king) is replaced; its places are reused where the bible's shape fits.
@@ -136,9 +136,31 @@ Holdovers `ember_king`, `lost_miner`, `cartographers_legacy` (gnome quests) are 
 - Not reviewed for edges (world HANDOFF): `ember_hall`, `ember_warrens`; check them with `tools/walls.js` first.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (1e, 2x) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Area | Place | What |
+|---|---|---|
+| 1a | caldera floor of layout site `exeomo` (marks) | Counting-House door `ж`, Short Freedom cairns (`short_freedom_seen`), Salt Pens (salt-cutters; whip-hand and Fire-Tongues, docile: 0% for L3 parties), the Boil (beetles), the Salt Pans and the beetle queen (queen + 2), a Lodge carter (`lodge_scout_met`), chimney top `о` on the north rim; `M` -> Cinder Caves, `K` -> Mine Mouth |
+| 1a/1c | `ember_hall` "The Cinder Caves", `ember_castle` "Mboa's Seat" (maps kept) | Chief Mboa (throne docile, parley; chimney leave `mboa_leave`); chimney door `ч`; old duct links dropped |
+| 1b | `ember_barracks` "The Counting-House" | Factor Bulale-Sozho (hire `factor_hire`, reform); hired guards (docile; `assayTough` stand-ins); door `о` <-> floor |
+| 1d | `ember_jail` "The Cave Cells" | a kobold runaway; duct stair dropped |
+| 1e | `ember_chimney` 12 × 30, new | the climb (no feat check yet) |
+| 2a | `ember_kobolds` "The Pens and the Bell Hall" | Thouga-Aama (king, docile, parley), Esrsaur, Jouwa (Lamp-Talk), false vein `ж` -> 2x, lift `л` <-> Forge-Hall |
+| 2b | `ember_warrens` "The Workings" | renamed only |
+| 2x | `ember_gallery_x` 24 × 16, new | dead overseers (`lizardSkeleton`), the ledger (`overseers_ledger_read`) |
+| 3a | `ember_citadel` "The Forge-Hall" | every giant group docile; Brigsaavr (warlord parley; guest-right `brigsaavr_guest`); lift landing |
+| 3b | `ember_lake` | Thewe; vent-shaft `в` <-> Deep Door |
+| 3c | `ember_pit` "The Great Furnace" | Pavur (efreet docile, parley; `pavur_promise`) |
+| 3d | `ember_duct` "The Deep Door" | hall, castle and jail links dropped; vent-shaft in |
+| 4 | `ember_lair` "The Throat" | Mutluzhulu (parley) |
+
+Departures: interior maps kept (bible layouts not matched); surface features as marks on the existing caldera ring,
+not a full Area 1 stamp. Not built: heat, eruption cycle, the climb's feat check, Mboa's leave gating the chimney,
+the quota bell, the strike, the Pyre and clutch, the ferry, Pavur's release, endings, Ore Road ambush, Thewe's sprite.
+Gnome fort kept as is (who they are: plan default, a Mihlin survey crew; not yet written in).
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Side duct (world HANDOFF, §7): Rec: no duct door. Use the bible's chimney (`ember_chimney`, north rim, Mboa's leave or a climb) as second way in; `ember_duct` stays an inner link. Update OVERWORLD §7. Square on the north rim: set at 3.x.
 2. "Mine's groups back after testing?" Rec: no; all encounters are rewritten by tier here. Unsure what "groups" meant (stripped encounter groups, or faction groups): say if the second.
 3. Area 1 surface: door map (§7, `ember_hall`) or overworld terrain (the rule: a village or ruin is walked)? Rec: door map for the Cinder Caves, Counting-House and Mine Mouth; the switchbacks, cairns, Boil and Pans as caldera terrain on the overworld if worldgen can carry them, else keep `ember_hall`. Lead (2026-11-30): CLAUDE.md rules a settlement or ruin built on the surface, walked on the overworld, or underground behind an entrance; a village on a door map breaks it. Default: surface parts on the overworld (stamp/overlay), only underground parts behind doors.

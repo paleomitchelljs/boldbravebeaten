@@ -2814,3 +2814,12 @@ metric, value, target, verdict) for analysis in R:
 s <- read.csv("sim/results/tuned/summary.csv")
 subset(s, verdict == "FAIL")
 ```
+
+## Exeomo mine (2026-12-05, `tools/tiers.js --n 16`)
+| Encounter | 2 heroes | 3 heroes | Call |
+|---|---|---|---|
+| bz_5_8/pens (fireGiantGuard + 2 koboldSpearman) | 0% | 0% | docile; a giant is not a Tier II fight |
+| bz_5_8/boil (3 lavaBeetle) | 19% | 75% | kept |
+| bz_5_8/queen | 0% -> 19% | 31% -> 75% | brood cut from 3 to 2 |
+| ember_gallery_x/counters (2 lizardSkeleton) | 69% | 63% | kept (L6 place) |
+| ember_barracks/captain | 94% | 100% | kept; guards docile |

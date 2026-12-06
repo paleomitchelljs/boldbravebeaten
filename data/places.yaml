@@ -960,9 +960,9 @@ temple_deep:
 # TUNED DOWN FOR TESTING (the user, 2026-11-04): every encounter and wanderer here is one foe, not a group. The groups
 # as designed are at commit 691d44f (`git show 691d44f:data/places.yaml`).
 ember_hall:
-  name: The Cinder Hall
+  name: The Cinder Caves
   kind: dungeon
-  blurb: Black basalt caves. A stair down to a lava ledge, warrens, storerooms, a fungus farm, and a gate court at the south end.
+  blurb: "The Cinder goblins' outer caves in the foot of the rim: salt and stolen iron change hands here, and guides can be hired."
   level: 1
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
   map:
@@ -1010,7 +1010,7 @@ ember_hall:
     - "#####.$$$......########...#####..###....$$$$$$))$$$$...........###############"
     - "#####..$$.....#########..#######..#####...$$$$))$$$$$........#################"
     - "#####.$$$....#########...#######..#######...$$))$$$$$$......##################"
-    - "#####..$$...##########...########...#######......$$$$$$.....###########D.#####"
+    - "#####..$$...##########...########...#######......$$$$$$.....###########..#####"
     - "#####.......#########....#########..##########....###$$$$$.......######..#####"
     - "#####..o....#########.......######...#########....####$$$$$......######...####"
     - "####M.......#########.......#####....########.....#####$$$$$..............####"
@@ -1058,7 +1058,6 @@ ember_hall:
     p: {kind: monster, encounter: patrol, label: "A goblin patrol"}
     r: {kind: monster, encounter: priests, label: "The war-priests' hall"}
     v: {kind: monster, encounter: riverpost, label: "The river guard post"}
-    D: {kind: stairs, to: ember_duct, at: h, sprite: none, label: "The tunnel drops away into heat and dark, toward the deep"}
     x: {kind: monster, encounter: guards, label: "A guards' cave"}
     y: {kind: monster, encounter: guards, label: "A guards' cave"}
     m: {kind: monster, encounter: mines, label: "Picks ringing in the mines"}
@@ -1089,7 +1088,7 @@ ember_hall:
   secrets: []
 
 ember_warrens:
-  name: The Warrens
+  name: The Workings
   kind: dungeon
   blurb: Low winding tunnels of black rock. Hidden doors, the barracks at the far end, and a drake that hunts in the dark.
   level: 2
@@ -1205,8 +1204,8 @@ ember_lake:
     - "#l........$$$$$$$$$$$$$$..$$$$$$$$$$$$$$$$##"
     - "##.....$$...$$$$$$$$$$$$.$$$$$$$$$$$$$$$$$##"
     - "##.....$$$$....$$$$........$$$$$$$$$$$$$$$##"
-    - "##.....$$$$$$$...$$........$$$$$$$$$$$$$$$##"
-    - "##.....$$$$$$$$$.......X...$$$$$$$$$$$$$$$##"
+    - "##.....$$$$$$$...$$....т...$$$$$$$$$$$$$$$##"
+    - "##.....$$$$$$$$$......вX...$$$$$$$$$$$$$$$##"
     - "##$$$$$$$$$$$$$$$$$........$$$$$$$$$$$$$$$##"
     - "##$$$$$$$$$$$$$$$$$..e.....$$$$$$$$$$$$$$$##"
     - "##$$$$$$$$$$$$$$$$$........$$$$$$$$$$$$$$$##"
@@ -1225,6 +1224,8 @@ ember_lake:
     y: {kind: stairs, to: ember_warrens, at: Y, up: true, sprite: door, wall: true, label: "Up into the warrens"}
     X: {kind: chest, label: "A chest on the island, its iron blackened", loot: relic_cache, tn: 10}
     e: {kind: monster, encounter: keepers, label: "Flame standing on the island"}
+    т: {kind: npc, npc: thewe, label: "A barefoot elf in red-black robes, imps on her shoulders"}
+    в: {kind: stairs, to: ember_duct, at: в, sprite: none, label: "A vent-shaft in the tower floor, hot air rising"}
   encounters:
     keepers: {foes: [{monster: fireElemental, n: 2}], text: "The flames on the island stand up into the shapes of two men."}
   wandering:
@@ -1234,9 +1235,9 @@ ember_lake:
   secrets: []
 
 ember_pit:
-  name: The Burning Pit
+  name: The Great Furnace
   kind: dungeon
-  blurb: A round pit under the warrens, floor cracked with lava. Something lives here.
+  blurb: "The fire at the heart of the Forge-Hall is Pavur, an efreet bound into it three hundred years ago."
   level: 6
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
   map:
@@ -1267,13 +1268,13 @@ ember_pit:
     z: {kind: secret, tn: 10, label: "A seam in the pit wall"}
     u: {kind: stairs, to: ember_warrens, at: U, up: true, sprite: door, wall: true, label: "A narrow way up into the warrens"}
   encounters:
-    efreet: {foes: [{monster: efreetLord}, {monster: fireElemental, n: 2}], text: "The fire in the middle of the pit stands up, and up, and looks down at you. Two smaller fires stand up beside it."}
+    efreet: {foes: [{monster: efreetLord}, {monster: fireElemental, n: 2}], docile: true, parley: pavur, text: "The fire in the middle of the pit stands up, and up, and looks down at you. Two smaller fires stand up beside it."}
   secrets: []
 
 ember_barracks:
-  name: The Goblin Barracks
+  name: The Counting-House
   kind: dungeon
-  blurb: Goblin masonry at the north end of the warrens. Drill hall, bunks, mess, armory.
+  blurb: "The Ring's counting-house on the salt floor: scales, ledgers, ingots under guard, and Factor Bulale-Sozho."
   level: 2
   look: {wall: "#6a6866", floor: "#57534f", ceiling: "#1a1614", fog: "#0e0a08", torch: 1, tileset: ember_masonry, light: 8}
   map:
@@ -1298,9 +1299,9 @@ ember_barracks:
     - "#######.#######......######.########"
     - "####.......####......####.......####"
     - "####.r.....####......####...4...####"
-    - "####.......####......####.......####"
+    - "####.......####......####...ф...####"
     - "####.......####......####...C...####"
-    - "###############......###############"
+    - "###############..о...###############"
     - "#################b##################"
     - "####################################"
   legend:
@@ -1311,14 +1312,14 @@ ember_barracks:
     "4": {kind: monster, encounter: captain, label: "The barracks captain"}
     C: {kind: chest, label: "The captain's strongbox", loot: strongbox, tn: 10}
     r: {kind: pickup, good: repair_kit, text: "A whetstone and rivets on the armorer's bench."}
+    ф: {kind: npc, npc: factor_bulale, label: "Factor Bulale-Sozho at his scales"}
+    о: {kind: stairs, to: bz_5_8, at: ж, sprite: none, label: "Out onto the salt floor"}
   encounters:
-    bunks: {foes: [{monster: goblinWarrior, n: 2}], text: "Two goblins roll out of the bunks grabbing for whatever's nearest. They sleep in their mail."}
-    mess: {foes: [{monster: goblinWarrior}, {monster: fireGoblin, n: 2}], text: "The mess goes over in a crash of bowls. Three goblins come up with knives."}
-    drill: {foes: [{monster: goblinWarrior, n: 2}], text: "Two warriors at drill turn, still warm and loose from sparring."}
-    captain: {foes: [{monster: goblinChampion}], text: "A goblin as big as a man stands up from a table of maps."}
-  wandering:
-    - {w: 1, foes: [{monster: goblinWarrior}], text: "A warrior on its rounds catches your scent and comes at a trot."}
-    - {w: 4, nothing: true}
+    bunks: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, text: "Hired guards off duty, in the Ring's grey. They reach for clubs."}
+    mess: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, text: "The guards at mess look up from the pot."}
+    drill: {foes: [{monster: assayTough}], docile: true, text: "A guard at the ingot store steps into your way."}
+    captain: {foes: [{monster: assayTough}, {monster: tollBreaker, sprite: {art: wolfpack-bandit}}], docile: true, parley: factor_bulale, text: "The Factor's own guard, a bow and a club, between you and the scales."}
+  wandering: []
   secrets: []
 
 ember_gnomes:
@@ -1380,9 +1381,9 @@ ember_gnomes:
   secrets: []
 
 ember_castle:
-  name: The Inferno Realm
+  name: Mboa's Seat
   kind: dungeon
-  blurb: Behind the portcullis. Hewn halls, a bar, prison pits, the forge, and the king's audience chamber.
+  blurb: "The deep caves of the Cinder goblins, round Chief Mboa's seat of black rock. A chimney climbs from here to the north rim."
   level: 3
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
   map:
@@ -1407,7 +1408,7 @@ ember_castle:
     - "########...............#####........###########################.........$$####"
     - "########..p............#####.........#######.....##############..##...F.$$####"
     - "########........#####..#####.........#######.....##############..###....$$####"
-    - "#####################..........###...######..D...####.........#..###...#$$####"
+    - "#####################..........###...######......####.........#..###...#$$####"
     - "#####################........#######.######......####..y......#..###...#$$####"
     - "##########################.#########.....#####...####.........#..###...#$$####"
     - "##########################.#########.....#####...........x.......####.f.$$####"
@@ -1434,7 +1435,7 @@ ember_castle:
     - "###################......Z....#####.......####.......###.............#########"
     - "##########################e...#####...k...#####.....####.....##.###....#######"
     - "##########################.q..#####.......#######.########.########....#######"
-    - "#########################.................###########################..#######"
+    - "#########################.............ч...###########################..#######"
     - "#########################...H.........T...###########################..#######"
     - "#####################################################################..#######"
     - "#####################################################################..#######"
@@ -1467,7 +1468,6 @@ ember_castle:
     y: {kind: pickup, good: tome_ember, text: "A book of fire-words lies open on a dingy carpet."}
     m: {kind: note, sets: [knows_castle_seam], label: "Slates on a shelf", text: "Slates scratched with plans of the caves. One shows the warrens' southern lobe going on through the rock into the king's own rooms, though the wall there looks solid. Another runs a line from behind the baron's throne, far to the west, to inside the portcullis."}
     # G-20, the harvester pit
-    D: {kind: stairs, to: ember_duct, at: p, sprite: pit_still, label: "A pit under boards weighed down with rock, a hundred feet of rope tied off beside it: down to the deep"}
     # G-21, the guard post, and the tunnel to the gnomes
     u: {kind: monster, encounter: guardpost, label: "The guard post"}
     N: {kind: stairs, to: ember_gnomes, at: e, sprite: door, wall: true, label: "The south-east tunnel, towards the gnomes' fort"}
@@ -1479,6 +1479,7 @@ ember_castle:
     e: {kind: prop, sprite: bunk, label: "The king's bed: bags of down on the stone"}
     H: {kind: chest, label: "The king's hoard", loot: relic_cache, rolls: 2, tn: 12}
     q: {kind: monster, encounter: bodyguard, label: "The king's bodyguard"}
+    ч: {kind: stairs, to: ember_chimney, at: B, sprite: none, label: "The chimney: a crack climbing toward daylight"}
   encounters:
     gateguard: {foes: [{monster: goblinWarrior, n: 2}], text: "Two goblins with longspears step across the corridor."}
     bar: {foes: [{monster: fireGoblin, n: 2}, {monster: fireGoblinArcher}], text: "The drinkers come over the bar at you; one grabs a bow off the wall."}
@@ -1488,15 +1489,15 @@ ember_castle:
     shaman: {foes: [{monster: goblinHighShaman}], text: "The high shaman looks up from its slates, and the torches lean toward it."}
     guardpost: {foes: [{monster: goblinWarrior, n: 2}], text: "A goblin painted like a broken clockwork man comes at you, to the others' delight."}
     champions: {foes: [{monster: goblinChampion}], text: "A champion rolls off its furs and takes up its blade. It's been waiting for something worth killing."}
-    throne: {foes: [{monster: goblinKing}], flags: [ember_king_dead], text: "The king heaves himself up from the throne. He has been king a long time and does not intend to stop."}
-    bodyguard: {foes: [{monster: goblinChampion}], text: "A champion turns, astonished, as the wall opens."}
+    throne: {foes: [{monster: goblinKing}], docile: true, parley: chief_mboa, flags: [ember_king_dead], text: "The king heaves himself up from the throne. He has been king a long time and does not intend to stop."}
+    bodyguard: {foes: [{monster: goblinChampion}], docile: true, text: "A champion turns, astonished, as the wall opens."}
   wandering:
     - {w: 1, foes: [{monster: goblinWarrior}], text: "An inferno goblin rounds the bend, torch guttering. It spots you and snarls."}
     - {w: 4, nothing: true}
   secrets: []
 
 ember_jail:
-  name: The Goblin Jail
+  name: The Cave Cells
   kind: dungeon
   blurb: Cells and question rooms under the throne. A stair goes on down.
   level: 2
@@ -1523,8 +1524,8 @@ ember_jail:
     - "###........###....###........###"
     - "###........###....###........###"
     - "###........###....###........###"
-    - "##############....#########//###"
-    - "###############j############D###"
+    - "##############.ш..#########//###"
+    - "###############j############.###"
     - "################################"
   legend:
     j: {kind: stairs, to: ember_castle, at: J, up: true, sprite: door, wall: true, label: "Up to the prison pits"}
@@ -1533,24 +1534,24 @@ ember_jail:
     g: {kind: monster, encounter: jailers, label: "Jailers"}
     p: {kind: npc, npc: gnome_prisoner, label: "A gnome in a cell"}
     o: {kind: note, label: "An empty cell", text: "Chains, and what is left of whoever wore them."}
-    D: {kind: stairs, to: ember_duct, at: j, sprite: none, label: "The stair goes on down into heat and dark, toward the deep"}
+    ш: {kind: npc, npc: kobold_runaway, label: "A kobold in chains, branded on one arm"}
   encounters:
     questioner: {foes: [{monster: goblinShaman}], text: "The questioner puts down its irons."}
     jailers: {foes: [{monster: goblinWarrior}], text: "The jailer grabs its keys and its spear."}
   secrets: []
 
 ember_duct:
-  name: The Black Glass Duct
+  name: The Deep Door
   kind: dungeon
-  blurb: Below the goblins the rock turns to black glass. Three ways down into one lava duct, winding past a magma lake to the giants' gate.
+  blurb: "Black glass, heat, and the Deep Door down to the Throat. A vent-shaft comes in from Thewe's tower."
   level: 5
   look: {wall: "#1e1a1c", floor: "#2e2a2a", ceiling: "#0c0808", fog: "#100404", torch: 1, tileset: ember_basalt, light: 8}
   map:
-    - "##############################j#####"
+    - "##############################.#####"
     - "#####k#########......#########/#####"
-    - "###.....#######..p...#######.....###"
+    - "###.....#######......#######.....###"
     - "###..b..#######......#######.....###"
-    - "h................................###"
+    - ".................................###"
     - "###..............................###"
     - "###.....#########//#########.....###"
     - "#################//#################"
@@ -1583,20 +1584,18 @@ ember_duct:
     - "##########..$$$$$$$$$$$$$$$$$$$#####"
     - "##########.....$$$$$$$$$$$$$$#######"
     - "##########.............///##########"
-    - "##########.............///##########"
+    - "##########............в///##########"
     - "########################/###########"
     - "########################C###########"
   legend:
     k: {kind: stairs, to: ember_kobolds, at: E, up: true, sprite: door, wall: true, label: "A tunnel up toward the kobolds' caves"}
-    h: {kind: stairs, to: ember_hall, at: D, up: true, sprite: none, label: "Back up the east tunnel to the hall"}
-    p: {kind: stairs, to: ember_castle, at: D, up: true, sprite: none, label: "The rope back up to the harvester pit"}
-    j: {kind: stairs, to: ember_jail, at: D, up: true, sprite: none, label: "The stair up to the goblin jail"}
     C: {kind: stairs, to: ember_citadel, at: D, sprite: none, label: "The ramp down to the giants' gates"}
     b: {kind: note, label: "Black glass", text: "The walls here are glass, black and rippled where the rock ran like water and froze. Your torch looks back at you from every face."}
     o: {kind: note, label: "The ledge", text: "The duct opens on a ledge over a lake of magma. Across it, cut square into the cavern wall, is a gate taller than a goblin's castle: iron doors, and a barred window looking out over the fire."}
     e: {kind: monster, encounter: crawlers, label: "Something scrapes in the duct"}
     f: {kind: monster, encounter: flare, label: "A light in the dark that is not a torch"}
     i: {kind: monster, encounter: imps, label: "Shapes over the magma"}
+    в: {kind: stairs, to: ember_lake, at: в, up: true, sprite: none, label: "The vent-shaft up to Thewe's tower"}
   encounters:
     crawlers: {foes: [{monster: lavaBeetle, n: 3}], text: "Three lava beetles back out of a side crack, mandibles open."}
     flare: {foes: [{monster: fireElemental, n: 2}], text: "Two fire elementals drift up the duct, lighting the glass."}
@@ -1611,9 +1610,9 @@ ember_duct:
 # by assets/wip/ember/kobolds/ (trace.py, clean.py, dens.py), two squares to the map's 20-ft square. The source's names
 # are left out (every place is a test draft). Encounters are first guesses: tuning is deferred.
 ember_kobolds:
-  name: The Kobold Dens
+  name: The Pens and the Bell Hall
   kind: dungeon
-  blurb: "The kobolds' caves on the mountainside. Guard rooms, clan dens, steaming pools, the hall of howling, the king's fire-pit, and obsidian workings."
+  blurb: "Inside the dome: the kobolds' pens and the Bell Hall, where the quota bell rings. Hot, loud, lit by lamps on poles."
   level: 4
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
   map:
@@ -1632,7 +1631,7 @@ ember_kobolds:
     - "######...##############................###...U...........############"
     - "#######..##############....########...............####..#############"
     - "#######..############....##########..........##.######..#############"
-    - "########...##########...######..E........############...#############"
+    - "########...##########...######.лE........############...#############"
     - "########...##########...######.....##....############...####.......##"
     - "#########....#######...#####.......###...############...####.......##"
     - "#########....#######...#####.......###...########.............f....##"
@@ -1652,15 +1651,15 @@ ember_kobolds:
     - "####...###.......###....###....###............##.........####..######"
     - "####...###.......###.#####....##...........k..##.........############"
     - "###............###########....##..............##.........############"
-    - "########.......###########....##..z......z...z##..........###########"
+    - "########.......###########....##..zэ.....z...z##..........###########"
     - "########.......###.................K.......$$.##....##....###########"
-    - "########.......###.........................$$ù###...##....###........"
+    - "########.......###.........................$$ù###...##....###.......ж"
     - "########.......###............................###...###...###.......M"
     - "##............o###..V..x..##.........##.....#####...####.........##.M"
     - "##...####......####....#####.........###....#####...####......#######"
     - "#########......####...#####..........####...........####....#########"
     - "#########...n...####.######...H.......###...........###.....#########"
-    - "#####...........###########...........###...........###.......#######"
+    - "#####...ю.......###########...........###...........###.......#######"
     - "#####...C.......###########............##.....P.....###.....g.#######"
     - "##.....####...C.................z......##....p..Q...###........######"
     - "##...######...............W.........................###.......#######"
@@ -1769,6 +1768,10 @@ ember_kobolds:
     G: {kind: monster, encounter: watchpost, label: "A watch station"}
     U: {kind: monster, encounter: watchleader, label: "The cavern of the watch"}
     F: {kind: note, label: "The sparring ground", text: "The middle of the cavern is open and flat, flecked with old blood. No bedding anywhere: the watch sleep on the hot stone, to prove they can."}
+    э: {kind: npc, npc: esrsaur, label: "Overseer Esrsaur, chain whip coiled"}
+    ю: {kind: npc, npc: jouwa, label: "A lamp-tender trimming wicks, watching you"}
+    ж: {kind: stairs, to: ember_gallery_x, at: U, sprite: none, label: "A false vein: the rock here is mortar, painted"}
+    л: {kind: stairs, to: ember_citadel, at: л, sprite: none, label: "The lift: a cage on a chain, walked by thirty kobolds"}
   encounters:
     firstguard: {foes: [{monster: koboldHunter}, {monster: koboldHunter}, {monster: koboldShaman}], text: "Two kobolds by the tunnel mouth are watching it; the others drop their dice. A shaman among them lifts a skull on a staff."}
     watchers: {foes: [{monster: koboldHunter}, {monster: koboldSpearman}, {monster: koboldShaman}], text: "They were listening for you choking in the tunnel. They come round the corner fast."}
@@ -1778,7 +1781,7 @@ ember_kobolds:
     lessons: {foes: [{monster: koboldShaman}, {monster: koboldElder}], text: "The pups scatter. Two shamans step between you and them."}
     guardians: {foes: [{monster: koboldWarrior}, {monster: koboldWarrior}, {monster: koboldElder}], text: "Warriors come out of the dens on both sides; behind them an elder raises its staff, and their muscles swell."}
     sacredpool: {foes: [{monster: koboldHighShaman}, {monster: koboldElder}], text: "Two figures rise out of the steam: the high shaman, and an elder at its side."}
-    king: {foes: [{monster: koboldKing}, {monster: koboldSpearman}], flags: [kobold_king_dead], text: "The old king rises from his black throne and takes up a bronze axe. His champion is already moving."}
+    king: {foes: [{monster: koboldKing}, {monster: koboldSpearman}], docile: true, parley: thouga_aama, flags: [kobold_king_dead], text: "The old king rises from his black throne and takes up a bronze axe. His champion is already moving."}
     howling: {foes: [{monster: koboldWarrior}, {monster: koboldWorker}], text: "Kobolds at the pool's edge stop their howling and turn on you."}
     keeper: {foes: [{monster: koboldElder}, {monster: koboldSpearman}], text: "The keeper of the hall comes out between its guards, beads clicking at the doorway."}
     spirit: {foes: [{monster: steamElemental}], text: "A shape of steam stands up out of the pool. It does not want you here."}
@@ -1794,9 +1797,9 @@ ember_kobolds:
   secrets: []
 
 ember_citadel:
-  name: The Giants' Citadel
+  name: The Forge-Hall
   kind: dungeon
-  blurb: A city of fire giants at the bottom of the mine. Black basalt veined with glowing quartz, a cavern lit by braziers. Past the king's palace, a guardhouse keeps the way to the dragon.
+  blurb: "The fire giants' hall, built round the Great Furnace. Twenty smiths at their anvils. Guest-right is everything here."
   level: 7
   look: {wall: "#2b2731", floor: "#37323e", ceiling: "#0c0b0e", fog: "#0c0608", torch: 1, tileset: ember_citadel, light: 9}
   map:
@@ -1870,7 +1873,7 @@ ember_citadel:
     - "#@....@.......@.......@@@@@@.@@@.@@@@...@..@.###############"
     - "#@@.@@@.......@..........u.@.@.....@@.r.@..@.###############"
     - "#@@.@@@.......@............@.@.....@@...@..@.###############"
-    - "DG............@...C...@.k..@.@.....@@...@..@.###############"
+    - "DGл...........@...C...@.k..@.@.....@@...@..@.###############"
     - "DG............@.......@....@.@@@@@@@@@@@@@@@.###############"
     - "##############@@@@@@@@@@@@@@#@@@@@@@@@@@@@@@################"
     - "##############@@@@@@@@@@@@@@################################"
@@ -1940,19 +1943,20 @@ ember_citadel:
     y: {kind: prop, sprite: c_dragon, label: "A bronze dragon rearing, its eyes two rubies"}
     x: {kind: prop, sprite: c_whitedragon, label: "An alabaster dragon, slender, its eyes two sapphires"}
     L: {kind: stairs, to: ember_lair, at: V, sprite: none, label: "The tunnel to the dragon's lair"}
+    л: {kind: stairs, to: ember_kobolds, at: л, sprite: none, label: "The lift landing: down to the galleries"}
   encounters:
-    gate: {foes: [{monster: fireGiantGuard}], text: "A giant in black iron plate turns from the window and draws a sword as long as you are tall."}
-    lattice: {foes: [{monster: fireGiantGuard}], text: "A young giant on the lattice watch straightens up, glad of something to do at last."}
-    sleeper: {foes: [{monster: fireGiant}], text: "A giant heaves up off its furs, blinking. It was dreaming of something better."}
-    hall: {foes: [{monster: fireGiant}, {monster: fireGiantYoung}], text: "A giant and a young one at the long tables put down their cups. The young one reaches for her axe first."}
-    cook: {foes: [{monster: fireGiant}], text: "The cook comes round the cauldron with a ladle like a club."}
-    arena: {foes: [{monster: fireGiantYoung, n: 2}], text: "The sparring stops. The two young giants look at each other, then at you, and grin."}
-    warlord: {foes: [{monster: fireGiantWarlord}, {monster: fireGiantYoung}], text: "The warlord does not parley. He has not parlayed in a hundred years. His daughter feigns fear, until she sees an opening."}
-    smith: {foes: [{monster: fireGiant}], text: "The smith turns from the anvil with the hammer still in his fist."}
-    miners: {foes: [{monster: fireGiant}, {monster: fireGiantYoung}], text: "The young giant drops her pick for her fists; the foreman wades in after."}
-    jeweller: {foes: [{monster: fireGiant}], text: "The jeweller sets down something delicate and stands up, and up."}
-    magus: {foes: [{monster: fireGiantMagus}], text: "The old magus rises in a wash of crystal light. Its magic was stronger once. It remembers."}
-    wizard: {foes: [{monster: fireGiantWizard}], text: "A giant wizard looks up from a book of fire, delighted. It has been a long time since anything interesting happened."}
+    gate: {foes: [{monster: fireGiantGuard}], docile: true, text: "A giant in black iron plate turns from the window and draws a sword as long as you are tall."}
+    lattice: {foes: [{monster: fireGiantGuard}], docile: true, text: "A young giant on the lattice watch straightens up, glad of something to do at last."}
+    sleeper: {foes: [{monster: fireGiant}], docile: true, text: "A giant heaves up off its furs, blinking. It was dreaming of something better."}
+    hall: {foes: [{monster: fireGiant}, {monster: fireGiantYoung}], docile: true, text: "A giant and a young one at the long tables put down their cups. The young one reaches for her axe first."}
+    cook: {foes: [{monster: fireGiant}], docile: true, text: "The cook comes round the cauldron with a ladle like a club."}
+    arena: {foes: [{monster: fireGiantYoung, n: 2}], docile: true, text: "The sparring stops. The two young giants look at each other, then at you, and grin."}
+    warlord: {foes: [{monster: fireGiantWarlord}, {monster: fireGiantYoung}], docile: true, parley: brigsaavr, text: "The warlord does not parley. He has not parlayed in a hundred years. His daughter feigns fear, until she sees an opening."}
+    smith: {foes: [{monster: fireGiant}], docile: true, text: "The smith turns from the anvil with the hammer still in his fist."}
+    miners: {foes: [{monster: fireGiant}, {monster: fireGiantYoung}], docile: true, text: "The young giant drops her pick for her fists; the foreman wades in after."}
+    jeweller: {foes: [{monster: fireGiant}], docile: true, text: "The jeweller sets down something delicate and stands up, and up."}
+    magus: {foes: [{monster: fireGiantMagus}], docile: true, text: "The old magus rises in a wash of crystal light. Its magic was stronger once. It remembers."}
+    wizard: {foes: [{monster: fireGiantWizard}], docile: true, text: "A giant wizard looks up from a book of fire, delighted. It has been a long time since anything interesting happened."}
     shades: {foes: [{monster: giantShade}, {monster: giantShade}], text: "The red mist in the marble gathers itself into two dead giants, and they rise to serve."}
     royalguard: {foes: [{monster: fireGiantGuard}], text: "The king's guard steps forward and closes the doors behind you. No one leaves."}
     king: {foes: [{monster: fireGiantKing}], flags: [giant_king_dead], text: "The king of the giants takes up his maul. He has kept the dragon's peace for two centuries. He is very tired of it."}
@@ -1964,9 +1968,9 @@ ember_citadel:
   secrets: []
 
 ember_lair:
-  name: The Dragon's Lair
+  name: The Throat
   kind: dungeon
-  blurb: A domed cavern afire with lava light. A moat of molten rock, one bridge across, and the great red dragon on its hoard.
+  blurb: "The crater inside the dome, open to the sky: the hoard on its basalt shelf, the Pyre of black glass, and the clutch in the deepest vent."
   level: 8
   look: {wall: "#2a1e16", floor: "#3c2c22", ceiling: "#140604", fog: "#200604", torch: 1, tileset: ember_basalt, light: 12}
   map:
@@ -2007,7 +2011,90 @@ ember_lair:
     d: {kind: monster, encounter: dragon, label: "The great red dragon"}
     H: {kind: chest, label: "The dragon's hoard", loot: relic_cache, rolls: 5, tn: 0}
   encounters:
-    dragon: {foes: [{monster: dragonLord}], flags: [dragon_lord_dead], text: "The dragon lifts its head off its gold. The roar shakes the deep. Then it speaks, almost gently: it wants to know who you think you are, and what you think will be different when you are dead."}
+    dragon: {foes: [{monster: dragonLord}], parley: mutluzhulu, flags: [dragon_lord_dead], text: "The dragon lifts its head off its gold. The roar shakes the deep. Then it speaks, almost gently: it wants to know who you think you are, and what you think will be different when you are dead."}
+  secrets: []
+
+# Exeomo mine 1e: the goblins' chimney, a climb from Mboa's Seat to the north rim (secret; Mboa's leave or the climb).
+ember_chimney:
+  name: The Chimney
+  kind: dungeon
+  blurb: "A crack in the rim rock climbing from the goblin caves to daylight, warm air breathing up it. Handholds worn by goblin feet."
+  level: 4
+  look: {wall: "#3a2e2a", floor: "#4a3a32", ceiling: "#1a1412", fog: "#0a0606", torch: 0, tileset: ember_basalt, light: 6}
+  map:
+    - "############"
+    - "############"
+    - "####....####"
+    - "####.T..####"
+    - "####....####"
+    - "#####..#####"
+    - "#####..#####"
+    - "####...#####"
+    - "####..######"
+    - "####..######"
+    - "####...#####"
+    - "#####..#####"
+    - "#####...####"
+    - "######..####"
+    - "######..####"
+    - "#####...####"
+    - "#####..#####"
+    - "####...#####"
+    - "####..######"
+    - "####..######"
+    - "####...#####"
+    - "#####..#####"
+    - "#####...####"
+    - "######..####"
+    - "######..####"
+    - "####....####"
+    - "####..B.####"
+    - "####....####"
+    - "############"
+    - "############"
+  legend:
+    T: {kind: stairs, to: bz_5_8, at: о, up: true, sprite: none, label: "Out of the crack onto the north rim"}
+    B: {kind: stairs, to: ember_castle, at: ч, sprite: none, label: "Down into Mboa's Seat"}
+  encounters: {}
+  wandering: []
+  secrets: []
+
+# Exeomo mine 2x: the Overseers' Gallery, Mujumbua's lizard overseers, dead and still counting (secret, off the pens).
+ember_gallery_x:
+  name: The Overseers' Gallery
+  kind: dungeon
+  blurb: "A sealed gallery older than the giants' hall: lizard overseers of Mujumbua at their tally-desks, dead, and still counting."
+  level: 6
+  look: {wall: "#3a3634", floor: "#4a4640", ceiling: "#2a2826", fog: "#0a0908", torch: 1, tileset: ember_masonry, light: 8}
+  map:
+    - "########################"
+    - "########################"
+    - "##....######..........##"
+    - "##.U..######..l.....k.##"
+    - "##....######..........##"
+    - "####..##########..######"
+    - "####..##########..######"
+    - "##....................##"
+    - "##..o.......d.......o.##"
+    - "##....................##"
+    - "####..######..######..##"
+    - "####..######..######..##"
+    - "##......##......##....##"
+    - "##..t...##..l...##..c.##"
+    - "########################"
+    - "########################"
+  legend:
+    U: {kind: stairs, to: ember_kobolds, at: ж, up: true, sprite: none, label: "Back through the false vein"}
+    l: {kind: prop, sprite: table, label: "A tally-desk, the slate still chalked"}
+    o: {kind: prop, sprite: liz_bones, label: "A lizard overseer slumped at his post"}
+    t: {kind: chest, label: "An overseer's strongbox", loot: strongbox, tn: 10}
+    c: {kind: note, sets: [overseers_ledger_read], label: "The ledger", text: "A ledger in Mujumbua's script, kept to the last page: tonnage, deaths, and a buyer's mark in every column. The same mark the Ring's Factor stamps on his ingots today."}
+    k: {kind: monster, encounter: counters, label: "Dead overseers, still counting"}
+    d: {kind: monster, encounter: desk, label: "An overseer at the long desk"}
+  encounters:
+    counters: {foes: [{monster: lizardSkeleton}, {monster: lizardSkeleton}], text: "The dead at the desks look up from their slates, and stand."}
+    desk: {foes: [{monster: lizardSkeleton, sprite: {art: lizardfolk-wight}}], text: "The overseer at the long desk sets down his chalk."}
+  wandering: []
   secrets: []
 
 # ---- Burazese cities (inside the walls). Their gates stand in the open world (data/outdoors.yaml, tools/worldgen.js).

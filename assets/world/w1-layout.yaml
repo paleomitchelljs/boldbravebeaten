@@ -953,9 +953,33 @@ sites:
       # entrances on the rim's outer foot, south and east (offsets in squares from the centre)
       - {at: [0, 19], char: M}
       - {at: [19, 3], char: K}
+      # the caldera floor (bible Area 1): Counting-House, cairns, Salt Pens, the Boil, the Salt Pans, a carter; the
+      # goblins' chimney top on the north rim's outer foot
+      - {at: [-5, 3], char: ж}
+      - {at: [-4, -4], char: з}
+      - {at: [3, 4], char: и}
+      - {at: [4, 5], char: й}
+      - {at: [5, -3], char: к}
+      - {at: [0, 6], char: л}
+      - {at: [-1, 6], char: м}
+      - {at: [6, 1], char: н}
+      - {at: [2, -19], char: о}
     legend:
-      M: {kind: stairs, to: ember_hall, at: "<", sprite: minemouth, label: "The mine, cut into the foot of the rim", on: ","}
-      K: {kind: stairs, to: ember_kobolds, at: S, sprite: minemouth, label: "A cave mouth in the rim, kobold tracks worn deep before it", on: ","}
+      M: {kind: stairs, to: ember_hall, at: "<", sprite: minemouth, label: "The Cinder Caves: goblin caves in the foot of the rim", on: ","}
+      K: {kind: stairs, to: ember_kobolds, at: S, sprite: minemouth, label: "The Mine Mouth: giants check every load", on: ","}
+      ж: {kind: stairs, to: ember_barracks, at: о, sprite: door, label: "The Counting-House", on: ","}
+      з: {kind: note, sprite: cairn, sets: [short_freedom_seen], label: "The Short Freedom cairns", text: "Kobold graves, 9513 to 9540, a name scratched on each stone. Under the ninth, a hollow with a lamp-wick knotted in a pattern: someone leaves messages here.", on: ","}
+      и: {kind: npc, npc: salt_cutters, label: "Salt-cutters at the pens", on: ","}
+      й: {kind: monster, encounter: pens, label: "A giant whip-hand and Fire-Tongue foremen", on: ","}
+      к: {kind: monster, encounter: boil, label: "Beetles grazing the sulphur crust at the Boil", on: ","}
+      л: {kind: note, label: "The Salt Pans", text: "A thin white crust over brine pools that steam in the sun. The crust rings hollow. In the middle of the pans something large has made a nest of black glass.", on: ","}
+      м: {kind: monster, encounter: queen, label: "A beetle queen on her glass nest", on: ","}
+      н: {kind: npc, npc: lodge_carter, label: "A carter with an ore train, counting under his breath", on: ","}
+      о: {kind: stairs, to: ember_chimney, at: T, sprite: minemouth, label: "A crack in the rock, warm air breathing out of it", on: ","}
+    encounters:
+      pens: {foes: [{monster: fireGiantGuard}, {monster: koboldSpearman}, {monster: koboldSpearman}], docile: true, text: "The whip-hand turns. The Fire-Tongues beside him lift their spears, without much hope."}
+      boil: {foes: [{monster: lavaBeetle}, {monster: lavaBeetle}, {monster: lavaBeetle}], text: "At dusk the beetles come up out of the crust, glowing, all at once."}
+      queen: {foes: [{monster: lavaBeetle, n: 2}, {monster: lavaBeetle, sprite: {scale: 1.4}}], text: "The crust cracks and the queen heaves up out of the brine, her brood round her."}
 
   # 3. Ice fortress: its snout at the Frost Line.
   - id: ice_fortress
