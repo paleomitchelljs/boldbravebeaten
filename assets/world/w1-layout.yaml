@@ -661,7 +661,7 @@ sites:
     level: 2
     town: {kit: human, side: 10, marks: {K: [3, 3], record: nombangom}}
     legend:
-      K: {kind: prop, sprite: door_south, label: "The catacombs' stair, barred (phase 5)", on: "·"}
+      K: {kind: stairs, to: nb_catacombs, at: U, sprite: door_south, label: "The catacombs of the Bull, under the temple: a barred stair", on: "·"}
   - id: oumorigo
     at: [-111.75, -5.25]
     town: {kit: froglok, side: 10, record: oumorigo}
@@ -1285,32 +1285,57 @@ sites:
   - id: salted_fields
     at: [-97.0, -1.25]
     level: 2
-    stamp: [" ⁘⁘⁘⁘⁘⁘⁘ ", "⁘⁘⁘⁘⁘⁘⁘⁘⁘", "⁘⁘⁘⁘F⁘⁘⁘⁘", "⁘⁘⁘⁘⁘⁘⁘⁘⁘", " ⁘⁘⁘⁘⁘⁘⁘ "]
+    stamp: [" ⁘⁘⁘⁘⁘⁘⁘⁘⁘ ", "⁘⁘h⁘⁘⁘⁘⁘q⁘⁘", "⁘⁘⁘⁘F⁘⁘⁘⁘⁘⁘", "⁘p⁘⁘⁘⁘⁘⁘⁘b⁘", "⁘⁘⁘⁘⁘d⁘⁘⁘⁘⁘", " ⁘⁘⁘⁘⁘⁘⁘⁘⁘ "]
     legend:
-      F: {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt (phase 5)", on: "⁘"}
+      F: {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt: a crust over grey mud, dead orchards", on: "⁘"}
+      h: {kind: note, sets: [miisib_records_read], label: "Mii'isib's council house", text: "Salt-glazed walls, a records room. The council's minutes, two hundred years of them: every generation noted the salt coming, and voted to keep irrigating.", on: "⁘"}
+      q: {kind: stairs, to: miisib_granary, at: U, sprite: rubble, label: "The grain hall: a cellar stair, and the smell of standing water", on: "⁘"}
+      p: {kind: monster, encounter: pressgang, label: "A press-gang crossing the salt", on: "⁘"}
+      b: {kind: npc, npc: burbuma_foreman, label: "A cotton tract's edge: a foreman and his hired spears", on: "⁘"}
+      d: {kind: npc, npc: salt_deserters, label: "Deserters sheltering in a salt-glazed house", on: "⁘"}
+    encounters:
+      pressgang: {foes: [{monster: assayTough}, {monster: assayTough}, {monster: tollBreaker}], text: "\"Strong backs! The levy wants strong backs.\""}
 
   - id: ibrati
     at: [-93.2, -2.2]
     level: 2
-    stamp: [" ⊙⊙⊙ ", "⊙⊙B⊙⊙", " ⊙⊙⊙ "]
+    stamp: ["  ⊙⊙⊙⊙⊙  ", " ⊙⊙⊙G⊙⊙⊙ ", "⊙⊙⊙⊙B⊙⊙⊙⊙", "⊙r⊙⊙+⊙⊙c⊙", " ⊙⊙⊙+⊙⊙⊙ ", "  ·w+ե·  "]
     legend:
-      B: {kind: prop, sprite: rubble, label: "The Ibrati tomb, in its fused glass (phase 5)", on: "⊙"}
+      B: {kind: stairs, to: ibrati_ribhall, at: U, sprite: rubble, label: "The Rib Hall: a barrow roofed by a dragon's ribs", on: "⊙"}
+      G: {kind: monster, encounter: griffons, label: "Griffons nesting in the pelvis arch", on: "⊙"}
+      r: {kind: npc, npc: ring_cell, label: "Diggers with a sledge and a rib, working fast", on: "⊙"}
+      c: {kind: note, label: "Green glass", text: "The dragon's death-fire glazed the field. The glass cuts boots to ribbons; the Lodge has marked a path with white stones.", on: "⊙"}
+      w: {kind: npc, npc: lodge_warden, label: "The Lodge's warden-house", on: "·"}
+      ե: {kind: monster, encounter: lodgeguard, label: "Lodge garrison and pilgrims at the oath-stone", on: "·"}
+    encounters:
+      griffons: {foes: [{monster: griffon}, {monster: griffon}], docile: true, text: "The griffons rise off the nest, screaming."}
+      lodgeguard: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, text: "\"The Slayers' ground. Swear or go.\""}
 
   - id: salt_caves
     at: [-82.4, 10.1]
     level: 2
-    stamp: ["·····", "··T··", "·····"]
+    stamp: ["···g···", "·w·T···", "·······"]
     legend:
-      T: {kind: prop, sprite: entry_salt_caves, label: "A cave mouth crusted white (phase 5)", on: "·"}
+      T: {kind: stairs, to: salt_works, at: U, sprite: entry_salt_caves, label: "The Muzhunmunyo salt caves: a cave mouth crusted white", on: "·"}
+      g: {kind: monster, encounter: saltguard, label: "Hegemony guards at the cave mouth", on: "·"}
+      w: {kind: note, label: "Salt-ruined fields", text: "Fields gone white near Shezheua. A convict gang shuffles past in a chain, carrying brine in leather buckets.", on: "·"}
+    encounters:
+      saltguard: {foes: [{monster: assayTough, sprite: {art: lizardfolk-warrior-tan}}, {monster: assayTough, sprite: {art: lizardfolk-warrior-tan}}], docile: true, text: "\"Convicts only, and the warden's guests.\" The guards are not sure which you are."}
 
   - id: omomi
     at: [-108.75, -3.25]
     level: 2
-    stamp: ["r·c·r", "··O··", "c·r·c"]
+    stamp: ["r·c·r··~~~", "··O··l·=~~", "c·r·c··=~~", "·····s·=m~", "~~~~~~~=~~", "~~~~~~~=~~"]
     legend:
-      O: {kind: prop, sprite: rubble, label: "Omomi's ruin, a stair under it (phase 5)", on: "·"}
+      O: {kind: stairs, to: omo_market, at: U, sprite: rubble, label: "Omomi's ruin: a stair going down into the drowned market", on: "·"}
       r: {kind: prop, sprite: ruinwall, label: "A broken wall", on: "·"}
       c: {kind: prop, sprite: column, label: "A fallen column", on: "·"}
+      l: {kind: monster, encounter: lampmen, label: "Lamp-Men on the mole, lanterns unlit", on: "·"}
+      m: {kind: monster, encounter: lampmen2, label: "Wreckers at the mole's end, a false light on a pole", on: "="}
+      s: {kind: npc, npc: omomi_smuggler, label: "A smuggler's boat drawn up on the shingle", on: "·"}
+    encounters:
+      lampmen: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "Knives and gaffs. The Lamp-Men do not like being seen by day."}
+      lampmen2: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "On the narrow footing, the wreckers come at you one at a time."}
 
   - id: namba
     at: [-91.45, 11.25]

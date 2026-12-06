@@ -124,3 +124,4 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-12-05: row 6 Drowned Ingouma: areas 1-2 one overlay stamp, every key marked, seven NPCs; 3-4 after the labyrinth.
   2026-12-05: row 7 Ihizingo: Lines and Crown one overlay, snake mines and children's stair doors, five NPCs.
   2026-12-05: row 8 Inggomi: line and Burn one overlay, Quiet House and Cistern doors (bible grids at 2x), six NPCs.
+  2026-12-05: row 9 smaller perils: salt caves, salted fields, Omomi, Ibrati, Nombangom catacombs: marks and one door each.

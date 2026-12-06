@@ -2859,3 +2859,13 @@ subset(s, verdict == "FAIL")
 | ig_quiet/wards (3 zombies) | 0% | 38% | docile: the song holds them |
 | ig_cistern/drowned | 44% | 100% | kept |
 | ig_cistern/warren (pack-leader + 2) | 31% | 81% | kept |
+
+## Smaller perils (2026-12-05, `tools/tiers.js --n 16`)
+| Encounter | 2 heroes | 3 heroes | Call |
+|---|---|---|---|
+| bz_5_1/lampmen (3 lampMan) | 75% | 94% | kept |
+| omo_market/beast (omomiBeast) | 56% | 94% | kept |
+| salt_works/crawlers (2 blindCrawler) | 100% | 100% | kept (Tier I) |
+| miisib_granary/drowned (2 zombies) | 50% | 100% | kept |
+| bz_4_4/pressgang | 75% | 100% | kept |
+| nb_catacombs/bull (minotaur) | 94% | 100% | soft; Ruling 3 (level 5) not applied |

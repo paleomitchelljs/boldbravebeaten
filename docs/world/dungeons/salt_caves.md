@@ -1,5 +1,5 @@
 # Muzhunmunyo salt caves
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The Muzhunmunyo salt caves"; `dungeons_dead.md` "Ritromgago" (area 2 "The Salt Caves and the Dig", the lock, Nzhola's tunnels).
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `smaller-perils`). Was: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The Muzhunmunyo salt caves"; `dungeons_dead.md` "Ritromgago" (area 2 "The Salt Caves and the Dig", the lock, Nzhola's tunnels).
 
 Tier I-II (stub III at the link). Door: bz_2_7 [2,30], trail from `shezheua` (OVERWORLD §7); layout stamp `salt_caves` at -82.4,10.1 (`T` cave mouth crusted white). Open land L2, area 1 L2 (gap 0): Zhomelonga's only Tier I. 60 × 40 (bible). Second way in: the oldest gallery -> Ritromgago's Old Workings (OVERWORLD §7: "salt caves -> Ritromgago").
 
@@ -65,9 +65,18 @@ node tools/pace.js salt_works ; node tools/pace.js salt_old
 Target: party of 3 at L2 clears 1 with one rest, 2 at L3; 3 is not swept. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Place | What |
+|---|---|
+| layout site `salt_caves` (bz_2_7) | cave mouth `T` -> `salt_works`; guards (docile); salt-ruined fields note |
+| `salt_works` 30 × 17, new (areas 1 and 2 joined) | salt-warden (bribe 10 gold, `salt_warden_paid`), convicts (`convict_chart`), guards (docile), the warden's other ledger (`salt_ledger_read`), salt-dead props, brine crawlers, Jabiku's buyers |
+| `salt_long` 22 × 6, new (area 3 stub) | the fall, half dug from the far side; no link (Ruling 1) |
+
+Departures: areas 1 and 2 one map (Ruling 3 asked three). Not built: selling the salt-dead (Ruling 4), the link.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. The link to Ritromgago: build the stub area 3 now and the link at the Ritromgago plan? Recommend yes; one-way blocked, the other side opens from the dig (flag `salt_long_open`).
 2. Salt-dead as props (bible: "not undead"), not monsters. Recommend yes; hostile ones live in Ritromgago's kin graves.
 3. Footprint 60 × 40: accept three joined maps (36×28, 40×26, 24×10). Recommend yes.

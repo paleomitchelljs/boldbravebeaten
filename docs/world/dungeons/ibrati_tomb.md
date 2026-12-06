@@ -1,5 +1,5 @@
 # Ibrati dragon-tomb
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The Ibrati dragon-tomb"; `dungeons_dead.md` "Ritromgago" (the claw daggers; slaying-date mismatch, Ruling 6).
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `smaller-perils`). Was: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The Ibrati dragon-tomb"; `dungeons_dead.md` "Ritromgago" (the claw daggers; slaying-date mismatch, Ruling 6).
 
 Tier II (I for the glass field). Door: trail to bz_4_4 [54,61] (OVERWORLD §7); layout stamp `ibrati` at -93.2,-2.2 (`B` tomb in fused glass, `⊙` glass ground). Open land L2, area 1 L2 (gap 0); Iitanii d 2. 60 × 50 (bible). The field is the glass terrain class (OVERWORLD §5, "glass | Ibrati tomb stamp only").
 
@@ -61,9 +61,17 @@ node tools/pace.js ib_field ; node tools/pace.js ib_ribs
 Target: L2-3 party handles field and cell; griffons at L4. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Place | What |
+|---|---|
+| layout site `ibrati` (bz_4_4), 10 × 6 glass | Rib Hall `B` -> `ibrati_ribhall`; griffons (docile, spared by default); Ring diggers (help: `ring_cell_helped`); Lodge warden (`lodge_told_ribs`); garrison (docile); glass note |
+| `ibrati_ribhall` 26 × 11, new | slayers' tombs, oath-stone (`slayers_oath_read`), Ring cell (docile, peace `ring_cell_helped`) |
+
+New monster `griffon` (art exists). Not built: glass hazard (Ruling 2), quest `lodge_oath`.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Standing flag: quest-completion flag or faction threshold on `join`? Recommend the flag via quest `lodge_oath`; no engine change.
 2. Glass hazard: foot damage each step without boots or on a run; safe on the marked path. Recommend a terrain hazard (small bleed, `glass` class), disabled with armored feet.
 3. Griffons: new `griffon` monster (art exists), tier 4, avoidable; killed or spared. Recommend avoidable, spared by default.

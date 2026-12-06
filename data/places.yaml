@@ -3969,3 +3969,189 @@ ig_cistern:
     warren: {foes: [{monster: ghoulPackLeader}, {monster: ghoul}, {monster: ghoul}], text: "The dead the song cannot hold come out of the dark all at once."}
   wandering: []
   secrets: []
+
+# Row 9, smaller perils (docs/world/dungeons/: salt_caves, salted_fields, omomi, ibrati_tomb, nombangom_catacombs).
+salt_works:
+  name: The Salt Caves
+  kind: dungeon
+  blurb: "Brine caves under Shezheua's ruined fields, worked by Hegemony convicts. Behind the working face, the old galleries and their salt-dead."
+  level: 2
+  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: ember_basalt, light: 10}
+  map:
+    - "##############################"
+    - "##############################"
+    - "##.U....##........##....######"
+    - "##......##..f..g..##..d.######"
+    - "##..w........................."
+    - "##......##........##....######"
+    - "####..######..########..######"
+    - "####..######..########..######"
+    - "##....##..........##......####"
+    - "##.s..##..c...c...##..b...####"
+    - "##....##..........##......####"
+    - "####..########..######..######"
+    - "####..########..######..######"
+    - "##.........................###"
+    - "##..r.....c.....c.....L....###"
+    - "##############################"
+    - "##############################"
+  legend:
+    U: {kind: stairs, to: bz_2_7, at: T, up: true, sprite: none, label: "Up to the cave mouth"}
+    w: {kind: npc, npc: salt_warden, label: "The salt-warden at his ledger"}
+    f: {kind: npc, npc: salt_convicts, label: "A convict gang at the working face"}
+    g: {kind: monster, encounter: guards, label: "Guards with switches, watching the face"}
+    d: {kind: note, sets: [salt_ledger_read], label: "The warden's other ledger", text: "Two columns: what the Hegemony pays for salt, and what a man from Ritromgago pays for bodies. The second column is longer."}
+    s: {kind: prop, sprite: bones, label: "A salt-dead miner, leathery and perfect, curled where the roof came down"}
+    c: {kind: prop, sprite: bones, label: "Salt-dead in rows, laid out by someone"}
+    b: {kind: monster, encounter: crawlers, label: "Pale things in the brine pools"}
+    r: {kind: npc, npc: jabiku_buyer, label: "Two men with a cart and a list"}
+    L: {kind: stairs, to: salt_long, at: D, sprite: none, label: "The oldest gallery, running north-east"}
+  encounters:
+    guards: {foes: [{monster: assayTough, sprite: {art: lizardfolk-warrior-tan}}, {monster: assayTough, sprite: {art: lizardfolk-warrior-tan}}], docile: true, text: "The guards drop their switches and pick up clubs."}
+    crawlers: {foes: [{monster: blindCrawler}, {monster: blindCrawler}], text: "The brine pool heaves and white crawlers come up out of it."}
+  wandering: []
+  secrets: []
+
+salt_long:
+  name: The Long Gallery
+  kind: dungeon
+  blurb: "The oldest gallery, running north-east toward Ritromgago. A fall blocks it, half dug open from the far side."
+  level: 3
+  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: ember_basalt, light: 6}
+  map:
+    - "######################"
+    - "######################"
+    - "##..D.........X.....##"
+    - "##..................##"
+    - "######################"
+    - "######################"
+  legend:
+    D: {kind: stairs, to: salt_works, at: L, up: true, sprite: none, label: "Back to the old galleries"}
+    X: {kind: note, label: "The fall", text: "Rock and salt to the roof. Pick-marks on this side, old. On the far side, faintly, new ones. (Ritromgago: not built.)"}
+  encounters: {}
+  wandering: []
+  secrets: []
+
+miisib_granary:
+  name: The Granary of Mii'isib
+  kind: dungeon
+  blurb: "The flooded cellar under Mii'isib's grain hall. Salt-preserved dead sit against the walls; the water has not kept the others."
+  level: 4
+  look: {wall: "#8a8478", floor: "#9a9488", ceiling: "#2a2824", fog: "#0a0a08", torch: 0, tileset: ember_masonry, light: 6}
+  map:
+    - "########################"
+    - "########################"
+    - "##.U....##....##..t...##"
+    - "##......##....##......##"
+    - "##..s.........##......##"
+    - "##......##.......d....##"
+    - "######..##....##......##"
+    - "######..##....##......##"
+    - "##....................##"
+    - "##..z...........z.....##"
+    - "########################"
+    - "########################"
+  legend:
+    U: {kind: stairs, to: bz_4_4, at: q, up: true, sprite: none, label: "Up into the grain hall"}
+    s: {kind: prop, sprite: bones, label: "Salt-preserved dead against the wall"}
+    t: {kind: chest, label: "A sealed chest: the sluice-plans", loot: relic_cache, rolls: 1, tn: 10, sets: [sluice_plans_found]}
+    d: {kind: monster, encounter: drowned, label: "Shapes in the cellar water"}
+    z: {kind: prop, sprite: barrels, label: "Grain jars, burst"}
+  encounters:
+    drowned: {foes: [{monster: zombie}, {monster: zombie}], text: "The dead the salt did not keep stand up out of the water."}
+  wandering: []
+  secrets: []
+
+omo_market:
+  name: The Drowned Market
+  kind: dungeon
+  blurb: "Omomi's market, slid half into the sea: columns, a dry arcade, and something large that eats the wreckers' leftovers."
+  level: 3
+  look: {wall: "#5a6460", floor: "#6a7470", ceiling: "#1a2020", fog: "#060808", torch: 0, tileset: lakeland, light: 10}
+  map:
+    - "##############################"
+    - "##############################"
+    - "##.U..........##____________##"
+    - "##............##____________##"
+    - "##..s.....c...__________B___##"
+    - "##............##____________##"
+    - "######..########____________##"
+    - "######..########____________##"
+    - "##..........z.....__________##"
+    - "##....c...........____z_____##"
+    - "##..........d.....__________##"
+    - "##############################"
+    - "##############################"
+  legend:
+    U: {kind: stairs, to: bz_5_1, at: O, up: true, sprite: none, label: "Up into the ruin"}
+    s: {kind: chest, label: "The wreckers' stash", loot: relic_cache, rolls: 2, tn: 10, sets: [lampmen_stash_found]}
+    c: {kind: prop, sprite: column, label: "A market column"}
+    z: {kind: prop, sprite: column, label: "A drowned column", on: "_"}
+    d: {kind: monster, encounter: drowned, label: "Drowned dead in the shallows", on: "_"}
+    B: {kind: monster, encounter: beast, label: "Something large, lying in the warm shallows", on: "_"}
+  encounters:
+    drowned: {foes: [{monster: zombie}, {monster: zombie}], text: "Plague dead of Omomi, still standing where the sea came in."}
+    beast: {foes: [{monster: omomiBeast}], flags: [omomi_beast_dead], text: "The water slides off a back as broad as a door."}
+  wandering: []
+  secrets: []
+
+ibrati_ribhall:
+  name: The Rib Hall
+  kind: dungeon
+  blurb: "The Ibrati dragon-tomb: a barrow roofed by the dragon's own ribs, its slayers buried at its side."
+  level: 4
+  look: {wall: "#6a6a5a", floor: "#7a7a6a", ceiling: "#2a2a22", fog: "#0a0a08", torch: 1, tileset: ember_masonry, light: 10}
+  map:
+    - "##########################"
+    - "##########################"
+    - "##.U....................##"
+    - "##......................##"
+    - "##..t...t...o...t...t...##"
+    - "##......................##"
+    - "##..t...t.......t...t...##"
+    - "##......................##"
+    - "##..........k...........##"
+    - "##########################"
+    - "##########################"
+  legend:
+    U: {kind: stairs, to: bz_4_4, at: B, up: true, sprite: none, label: "Out onto the glass"}
+    t: {kind: prop, sprite: bones, label: "A slayer's tomb, a tooth-blade carved on the lid"}
+    o: {kind: note, sets: [slayers_oath_read], label: "The oath-stone", text: "The Slayers' Oath, cut deep and worn shallow by hands. Under it, newer: a list of ribs, numbered, with gaps where some have been taken."}
+    k: {kind: monster, encounter: ringcell, label: "Ring diggers prying out a rib"}
+  encounters:
+    ringcell: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, peaceFlags: [ring_cell_helped], text: "\"The bones go home. Stand aside.\""}
+  wandering: []
+  secrets: []
+
+nb_catacombs:
+  name: The Catacombs of the Bull
+  kind: dungeon
+  blurb: "Under Nombangom's temple: bull-masked dead in their niches and a maze of galleries. The condemned go in; whoever comes out by the far door at dawn is pardoned."
+  level: 5
+  look: {wall: "#5a4a3e", floor: "#6a5a4e", ceiling: "#1a1410", fog: "#060402", torch: 0, tileset: ember_masonry, light: 6}
+  map:
+    - "################################"
+    - "################################"
+    - "##U.......##..........##......##"
+    - "##........##..........##......##"
+    - "##..s.....##..s...s...##..s...##"
+    - "##........##..........##......##"
+    - "####..######..........####..####"
+    - "####..######..........####..####"
+    - "##............................##"
+    - "##............................##"
+    - "##..s...########....##..M.....##"
+    - "##......########....##........##"
+    - "##..........................F.##"
+    - "##............................##"
+    - "################################"
+    - "################################"
+  legend:
+    U: {kind: stairs, to: bz_7_5, at: K, up: true, sprite: none, label: "Up into the temple"}
+    s: {kind: prop, sprite: bones, label: "Bull-masked dead in a niche"}
+    M: {kind: monster, encounter: bull, label: "Breathing in the dark, and hooves"}
+    F: {kind: note, sets: [nb_far_door], label: "The far door", text: "A bronze door with a bull's head, barred from outside. It opens at dawn, the priests say, for whoever reaches it. (The dawn clock is not built.)"}
+  encounters:
+    bull: {foes: [{monster: minotaur}], flags: [nb_bull_dead], text: "The Bull of Nombangom, raised from a calf in the dark, comes down the gallery at a run."}
+  wandering: []
+  secrets: []
