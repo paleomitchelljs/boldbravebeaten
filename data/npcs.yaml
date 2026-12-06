@@ -2250,3 +2250,129 @@ host_knights:
       need: 2
       kind: info
       text: "Breathing-reeds from the dive-stage. Plate stays here: over your head, plate drowns you. Edembe knew that. Edembe went down anyway."
+
+# ---- Ihizingo (docs/world/dungeons/ihizingo.md). Bible: dungeons_road_wastes.md "Ihizingo "Crown"".
+dexenga:
+  name: Marshal Dexenga
+  title: Gold-Fortress, of the Sun Gate
+  faction: ~
+  sprite: {art: spectre, kind: warrior, tint: "#c0b070"}
+  glyph: "👻"
+  look: The ghost of a tall froglok in bronze scale, a broken gate-bar in her hands.
+  attrs: {WIS: 7, WIL: 10, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 10
+  patience: 6
+  temperament: [loyal]
+  interests: [the gate, the children]
+  greeting: "I opened it once. Ask the city what that bought."
+  topics:
+    - id: gate
+      label: "Why do you hold the gate?"
+      need: 2
+      kind: info
+      text: "The ninth sack. They promised mercy if I opened. I opened. They lied. I hold it now against every sack, every night, and against you."
+    - id: children
+      label: "The children got out"
+      need: 3
+      kind: info
+      requires: {flag: children_escaped_seen}
+      sets: [dexenga_told]
+      text: "(The gate-bar lowers, a little.) You have seen the culvert. Scratches are not proof. Bring me a stone with the Crown's sign, from wherever they went, and I will believe you."
+thaada:
+  name: King Thaada
+  title: The Third
+  faction: cinder_goblins
+  sprite: {art: goblin-king, kind: orc_warrior, scale: 0.9}
+  glyph: "👑"
+  look: A goblin in a tin crown, with a bodyguard of six and a toll-rope across the tunnel.
+  attrs: {WIS: 4, WIL: 6, CHA: 7, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 5
+  patience: 4
+  temperament: [venal]
+  interests: [crowns, tolls]
+  greeting: "Thaada the Third! Pay the king's toll."
+  topics:
+    - id: toll
+      label: "Pay the king's toll (5 gold)"
+      need: 1
+      kind: pass
+      once: true
+      takes_gold: 5
+      sets: [thaada_toll_paid]
+      text: "Paid! Pass, pass. The king is gracious. Seventeen powers took the Crown. Thaada will be the eighteenth."
+    - id: crown
+      label: "What would make you a duke-maker?"
+      need: 3
+      kind: info
+      text: "A real crown. From the palace up the hill. Bring it and Thaada names you duke, and the mines are yours to walk."
+ketta:
+  name: Ketta "Spade" Imra
+  title: Boss of the Pickers
+  faction: assay
+  sprite: {kind: rogue, tint: "#6a5038"}
+  glyph: "⛏"
+  look: A human scavenger boss, mud to the hips, a spade on her back.
+  attrs: {WIS: 6, WIL: 8, CHA: 6, INT: 6}
+  disposition: 1
+  willingness: 2
+  courage: 9
+  patience: 4
+  temperament: [venal]
+  interests: [the First Crown, finds]
+  greeting: "Ghosts don't buy. I do."
+  topics:
+    - id: dig
+      label: "What are you digging for?"
+      need: 2
+      kind: info
+      sets: [pickers_met]
+      text: "The First Crown. 7790, the bottom of eleven cities. My shaft's in the upper city, past the plague pits. I hire diggers and guards and pay in shares. The Assay's house in Iitanii buys the rest."
+muriro:
+  name: Captain Muriro
+  title: Of the Free Lizards, Little Crown
+  faction: free_lizards
+  sprite: {art: lizardfolk-warrior, kind: warrior}
+  glyph: "🦎"
+  look: A Free Lizard officer in brine-cured leather, watching the Lines from the spur.
+  attrs: {WIS: 7, WIL: 7, CHA: 5, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 5
+  temperament: [loyal]
+  interests: [the hill, bounties]
+  greeting: "This hill has had seventeen masters. We are the last."
+  topics:
+    - id: bounty
+      label: "The bounty board"
+      need: 1
+      kind: info
+      sets: [crown_bounty_seen]
+      standing: {free_lizards: 5}
+      text: "Goblin ears, by the pair. Thaada's lot raid the Pickers and then sell us the Pickers' finds. A bed here for anyone who brings ears."
+old_idu:
+  name: Old Idu
+  title: The ghost-reckoner
+  faction: free_lizards
+  sprite: {art: froglok-plain, kind: priest, tint: "#8a9a7a"}
+  glyph: "🧶"
+  look: An elderly froglok with a knotted calendar-cord, counting knots with her thumb.
+  attrs: {WIS: 8, WIL: 6, CHA: 7, INT: 7}
+  disposition: 1
+  willingness: 3
+  courage: 4
+  patience: 8
+  temperament: [moral]
+  interests: [the count, rest for the ghosts]
+  greeting: "Tonight is the snake night. Mind your feet."
+  topics:
+    - id: count
+      label: "Teach me the count"
+      need: 1
+      kind: info
+      sets: [idu_count]
+      text: "Eleven sacks, eleven nights, in order. The first: spearmen, and the west ramp opens. The fourth: snake-folk in the mines. The seventh: elves on the walls; stay home. The ninth: everyone at the Sun Gate, and the harbour culvert is open. The eleventh: knights, and the palace burning. The others I am still learning."

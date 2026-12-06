@@ -57,6 +57,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Ihizingo (5.1 row 7, built 2026-12-05)
+- [ ] User to play: site `ihizingo` (bz_4_2/bz_5_2), snake mines, children's stair.
+- [ ] Nights clock, layer weapons (ghosts docile till then), Little Crown as a kit cluster.
+
 ## Drowned Ingouma (5.1 row 6, areas 1-2 built 2026-12-05)
 - [ ] User to play: site `ingouma` on bz_5_10 (Reed Wall, Wading Streets).
 - [ ] Areas 3-4 (Silt Halls, Deep Throne) after the labyrinth; Down Stair is a note.

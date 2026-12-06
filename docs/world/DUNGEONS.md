@@ -13,7 +13,7 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [ruled 2026-12-05](dungeons/exeomo_mine.md) | built (interiors kept); user to play |
 | 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [ruled 2026-12-05](dungeons/chejeumu.md) | built (C2 map kept); user to play |
 | 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [ruled 2026-12-05](dungeons/drowned_ingouma.md) | areas 1-2 built (overlay); 3-4 later; user to play |
-| 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [draft](dungeons/ihizingo.md) | [ ] |
+| 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [ruled 2026-12-05](dungeons/ihizingo.md) | built (overlay + 2 doors); user to play |
 | 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [draft](dungeons/inggomi.md) | [ ] |
 | 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | draft: [salt caves](dungeons/salt_caves.md), [salted fields](dungeons/salted_fields.md), [Omomi](dungeons/omomi.md), [Ibrati](dungeons/ibrati_tomb.md), [catacombs](dungeons/nombangom_catacombs.md) | [ ] |
 | 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [draft](dungeons/labyrinth.md) | [ ] |
@@ -51,6 +51,7 @@ Add each new flag at build. Set by / read by.
 | `short_freedom_seen`, `mboa_leave`, `factor_hire`, `brigsaavr_guest`, `pavur_promise`, `overseers_ledger_read`, `lodge_scout_met` | Exeomo: cairns, Mboa, Factor, Brigsaavr, Pavur, gallery ledger, carter | Jouwa, later quests |
 | `raiders_parley`, `portage_asked`, `chejeumu_cache_taken`, `chejeumu_niche_read` | Chejeumu: sergeant or warden, portage crew, cellars | portage quest, Ingouma names |
 | `quiwo_truce`, `reed_wall_asked`, `iwomba_letter`, `house_of_sun_seen`, `ice_split_seen` | Ingouma 1-2: Quiwo, Umiwia, Iwomba, roofs | Down Stair, Ixiumu talkers |
+| `idu_count`, `thaada_toll_paid`, `pickers_met`, `crown_bounty_seen`, `children_escaped_seen`, `dexenga_told`, `dexenga_laid`, `crown_regalia_seen`, `snake_glass_found` | Ihizingo | nights clock, Inggomi stone |
 | `salt_long_open` | salt caves or Ritromgago dig | both maps |
 | `sarnak_warden_dead` | Chejeumu C2 | Chejeumu |
 

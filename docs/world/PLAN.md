@@ -122,3 +122,4 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-12-05: row 4 Exeomo mine: caldera floor marks, chimney and gallery new, the court as NPCs, giants social.
   2026-12-05: row 5 Chejeumu: Wet Road Company raiders retiered, C1 marks, cellars new, hero-stone recast.
   2026-12-05: row 6 Drowned Ingouma: areas 1-2 one overlay stamp, every key marked, seven NPCs; 3-4 after the labyrinth.
+  2026-12-05: row 7 Ihizingo: Lines and Crown one overlay, snake mines and children's stair doors, five NPCs.
