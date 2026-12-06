@@ -206,25 +206,25 @@ test('ui: prompts: doors, locks, chests, people, stairs, traps and sleepers', ()
   Game.closeOverlay();
 });
 
-test('ui: the temple court: drawn from its tileset at 4x, a drop prompt, and a fight on the court that others join', () => {
+test('ui: the sewers: drawn from their tileset at 4x, a drop prompt, and a fight in the channel that others join', () => {
   const w = Game.world;
-  Game.travel({ to: 'temple_court', arrive: '<' });
-  check('enter the temple');
+  Game.travel({ to: 'temple_sewer', arrive: 'G' });
+  check('enter the sewers');
   assert.equal(Game.ui.mv.S, 4, '64-px tiles: the map is drawn at 4x');
-  const ms = World.mapState(w, 'temple_court');
-  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) ms.seen[x + ',' + y] = 1;
-  for (const [x, y] of [[2, 15], [15, 15], [26, 26], [29, 2]]) { w.explore.x = x; w.explore.y = y; Game.ui.mv.draw(x * 100 + y); }
-  check('walked the court');
-  // A drop prompt (the well is one way).
-  Game.ui = { prompt: { type: 'stairs', def: { kind: 'drop', to: 'temple_wall', at: '1', label: 'A well' } } };
+  const ms = World.mapState(w, 'temple_sewer');
+  for (let y = 0; y < 34; y++) for (let x = 0; x < 50; x++) ms.seen[x + ',' + y] = 1;
+  for (const [x, y] of [[4, 6], [14, 12], [32, 13], [45, 29]]) { w.explore.x = x; w.explore.y = y; Game.ui.mv.draw(x * 100 + y); }
+  check('walked the sewers');
+  // A drop prompt (the maze's false door is one way).
+  Game.ui = { prompt: { type: 'stairs', def: { kind: 'drop', to: 'temple_sewer', at: 'L', label: 'A well' } } };
   show('explore', 'drop prompt');
   assert.match(text(), /no climbing back up/);
-  // A fight at the gate with the court group close: they come too, and the battle screen draws the court.
-  w.explore.x = 12; w.explore.y = 15;
-  const def = Content.world.places.temple_court.legend.g;
-  Game.startBattle(Explore.encounterSpec(w, def), { ctx: { x: 6, y: 15 } });
+  // A fight with the alligators in the channel: a group close by comes too, and the battle screen draws the sewer.
+  w.explore.x = 32; w.explore.y = 13;
+  const def = Content.world.places.temple_sewer.legend.b;
+  Game.startBattle(Explore.encounterSpec(w, def), { ctx: { x: 32, y: 12 } });
   check('temple battle');
-  assert.equal(w.battle.joined.length, 1, 'the group in the middle of the court joins');
+  assert.equal(w.battle.joined.length, 1, 'the group close by joins');
   assert.equal(Game.ui.mv.S, 4);
   Game.ui.mv.draw(1);
   check('temple battle drawn');

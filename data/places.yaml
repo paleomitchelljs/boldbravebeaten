@@ -126,7 +126,6 @@ karvar:
       services: [{kind: bounty, name: "Bounty board", faction: town_watch}]
   exits:
     - {to: bz_8_8, label: "Out to the village green", arrive: I}
-    - {to: temple_court, label: "The temple in the jungle", arrive: "<"}
     - {to: ember_hall, label: "The fire-goblin mine", arrive: "<"}
     - {to: mill_cellars, label: "The old mill cellars", arrive: "<"}
   secrets: []
@@ -552,83 +551,6 @@ hr_den:
     - {w: 4, nothing: true}
   secrets: []
 
-# ---- The temple (prototype dungeon 1; plan in archive/docs/world/temple-build-notes.md) ----------------------------------------
-temple_court:
-  name: The Temple Court
-  kind: dungeon
-  blurb: A walled court of broken sandstone, gone to grass. Snakes and lizards worked into every surface.
-  level: 1
-  look: {wall: "#cdb98a", floor: "#4d6a33", ceiling: "#2a3a22", fog: "#0c120a", torch: 1, tileset: temple_court, ground: ",", light: 20}
-  map:
-    - "################################"
-    - "################################"
-    - "##F,,,,,,,,,f,,,,,,,,f,,,,,,,F##"
-    - "##,,,%%,,xxx,,xxx,,,,,,,,xxx,,##"
-    - "##,,,%%,,,h,,,,j,,,,,,,,,,h,,,##"
-    - "##,,,,,,,,,,,,,,,,,%%%%,,,,,,,##"
-    - "##,,,,,,,;;,,,,,,q,%%%%,,,,,,,##"
-    - "##,,,,,,;;;;,k,,,,,%%%,,,,,,,,##"
-    - "##,,,,,,r;;,,,,,,,,,,,,,n,,,,,##"
-    - "##,,,,,,,,,,t,,,,,,,;;,,,,,,,,##"
-    - "##,,,,,,,,,,;;,,,,,;;;,,%%,,,,##"
-    - "##,,,,,,,,,,;;,,,,,;;;,,%%%%,,##"
-    - "##,,,,,,,,,,,,,,,,,,,,,,%%%%,f##"
-    - "##u,,,,,,,,,,,,,,,,,,,,,%%%%,,##"
-    - "##,f,,,,,,,,,,,,,,,,,,,,,,,,,,##"
-    - "#<,,S,g,,,,,,,,,c,,,,,,,,,p,,,P#"
-    - "##,f,,,,,,,,,,,,,,,,,,,,,,,,,,##"
-    - "##v,,,,,,,,,,,,,,,,,,,,,,,,,,,##"
-    - "##,,,,,,,,,,;;,,,,,,,,,,,,,,,,##"
-    - "##,,,,,%%,,;;;;,,,,,,,,,,,,,,f##"
-    - "##,,,,,%%%%,;;,,,,,,i,,;;,,,,,##"
-    - "##,,,,t,,%%,,,,,,,,,,,,;;o,,,,##"
-    - "##,,,,,,,,,,,,,,,,,,,,,,,,,,,,##"
-    - "##,xxx,,,,,b,,,,,%%%%%%,,,xxx,##"
-    - "##,,h,,,,,,,,,,,,%%%%%%,,,,j,,##"
-    - "##,,,,,,,,,,,,,,,,,%%%%,,,,,,,##"
-    - "##,,,;;;,,,,,,,l,,,,,,,,,,,,,,##"
-    - "##,,;;;;,q,,,,,,,,r,,,,,,,;;,,##"
-    - "##,,;;,,,,,,,,,D,,,,,,,,,,;;,,##"
-    - "##F,,,,f,,,,,,,,,,,,,,F,,,,,,F##"
-    - "###############L################"
-    - "################################"
-  legend:
-    # The Suracayl live in the court: huts round a cooking fire to the north, a bonfire and a shrine to the south.
-    # A hut stands on its door square; `x` holds the rest of it.
-    x: {kind: prop, sprite: none, label: "A hut", on: ","}
-    h: {kind: prop, sprite: hut_round, label: "A round hut of mud and reed, charms over its door", on: ","}
-    j: {kind: prop, sprite: hut_stilts, label: "A reed hut on stilts, fish drying on a string", on: ","}
-    k: {kind: prop, sprite: cookfire, label: "A cauldron over a fire", on: ","}
-    b: {kind: prop, sprite: bonfire, label: "A bonfire", on: ","}
-    r: {kind: prop, sprite: liz_fishrack, label: "A rack of fish and eels drying", on: ","}
-    q: {kind: prop, sprite: liz_urns, label: "Painted clay urns", on: ","}
-    n: {kind: prop, sprite: liz_nest, label: "A nest of reeds and mud holding big speckled eggs", on: ","}
-    t: {kind: prop, sprite: liz_totem, label: "A post topped with a crocodile skull, hung with feathers", on: ","}
-    i: {kind: prop, sprite: liz_idol, label: "A coiled serpent idol, herbs smouldering in a bowl before it", on: ","}
-    o: {kind: prop, sprite: liz_bones, label: "A heap of skulls and bones", on: ","}
-    "<": {kind: stairs, to: bz_6_5, at: G, sprite: door, wall: true, label: "Out through the gate"}
-    u: {kind: stairs, to: temple_wall, at: "1", up: true, sprite: wall_steps, label: "Steps up onto the wall"}
-    v: {kind: stairs, to: temple_wall, at: "2", up: true, sprite: wall_steps, label: "Steps up onto the wall"}
-    F: {kind: prop, sprite: fern_large, solid: false, label: "Ferns"}
-    f: {kind: prop, sprite: fern_small, solid: false, label: "Ferns"}
-    L: {kind: stairs, to: temple_maze, at: N, sprite: door, wall: true, label: "Door to the labyrinth"}
-    P: {kind: stairs, to: temple_palace, at: W, sprite: door, wall: true, label: "The arched door to the palace"}
-    g: {kind: monster, encounter: gate, label: "Guards at the gate"}
-    S: {kind: trap, tn: 9, disarm: 7, trigger: wire, knownTo: [suracayl], label: "A sapling bent back in the ferns", tell: "a sapling by the gate is bent further than any wind would bend it", how: "A vine across the path holds back a sapling with a sharpened stake lashed to it.", effect: {blow: {name: "A sharpened sapling", damage: [5, 0, 1], motion: thrust, punch: 1.6, aim: torso, wound: {kind: P, vital: 0.15, bleed: 1}}}, text: "A sapling whips round out of the ferns, a stake lashed to it."}
-    D: {kind: trap, tn: 10, disarm: 9, trigger: plate, knownTo: [suracayl], label: "A loose flagstone under a leaning lintel", tell: "the stone of the arch above leans out further than it should", how: "A flagstone that sinks under a foot and lets a block fall from the arch.", effect: {blow: {name: "A falling block", damage: [0, 0, 18], motion: power, aim: head}}, text: "A block of sandstone drops from the arch."}
-    c: {kind: monster, encounter: court, label: "Suracayl in the court"}
-    l: {kind: monster, encounter: maze_door, label: "Guards at the labyrinth door"}
-    p: {kind: monster, encounter: palace_door, label: "Gorillas at the palace door"}
-  encounters:
-    gate: {foes: [{monster: scaleward}], text: "A Suracayl warrior by the gate turns. It was sleeping. It doesn't look surprised."}
-    court: {foes: [{monster: scaleward}, {monster: scaleward, sprite: {art: lizardfolk-warrior-tan}}], text: "Two Suracayl in the court turn to face you. They were painting the wall."}
-    maze_door: {foes: [{monster: scaleward, sprite: {art: lizardfolk-warrior-tan}}], text: "The Suracayl at the south door hisses and sets its feet. Behind it, children's voices."}
-    palace_door: {foes: [{monster: templeGorillaPair}], text: "The two great apes under the palace arch come up off their knuckles."}
-  wandering:
-    - {w: 1, foes: [{monster: scaleward, sprite: {art: lizardfolk-warrior-tan}}], text: "A Suracayl rounds the wall at a crouch, spear-point first."}
-    - {w: 4, nothing: true}
-  secrets: []
-
 temple_maze:
   name: The Maze
   kind: dungeon
@@ -671,25 +593,25 @@ temple_maze:
     - "####################################################"
     - "####################################################"
   legend:
-    N: {kind: stairs, to: temple_court, at: L, sprite: door, wall: true, label: "Back to the court"}
+    N: {kind: stairs, to: bz_6_5, at: б, sprite: door, wall: true, label: "Back out through the maze gate to the court"}
     E: {kind: stairs, to: temple_court2, at: S, sprite: door, wall: true, label: "Door to the second court"}
     W: {kind: drop, to: temple_sewer, at: L, sprite: well, label: "A well, its rope long gone", text: "There is nothing to climb by. You lower yourselves over the edge and let go, and land in a foul shallow pool."}
     C: {kind: chest, label: "A niche with a sealed jar", loot: strongbox, tn: 8}
     o: {kind: pickup, good: golem_bane_oil, text: "A stoppered flask lies against the wall, its wax seal unbroken."}
     b: {kind: pickup, good: maze_journal, text: "A small book lies face down in the grit."}
     "1": {kind: monster, encounter: snake, label: "Something in the dead end"}
-    "2": {kind: monster, encounter: pair, label: "Suracayl at their fire"}
+    "2": {kind: monster, encounter: pair, label: "The youngest clutch at a fire"}
     "3": {kind: monster, encounter: raptors, label: "Something quick in the dark"}
-    "4": {kind: monster, encounter: watch, label: "A Suracayl watch"}
+    "4": {kind: monster, encounter: watch, label: "Young Ntaba in a side passage"}
     "5": {kind: monster, encounter: raptors2, label: "Clicking claws on stone"}
-    G: {kind: monster, encounter: golem, label: "A great figure of clay in the dead end"}
+    G: {kind: monster, encounter: golem, label: "The Statue Gallery"}
   encounters:
     snake: {foes: [{monster: constrictor}], text: "A great snake uncoils from the end of the passage."}
-    pair: {foes: [{monster: suracaylSkink, n: 2}, {monster: suracaylSkink, sprite: {art: lizardfolk-alt-purple}}], text: "Three Suracayl skinks look up from their fire, and are on their feet before you are through the turn."}
-    raptors: {foes: [{monster: raptor, n: 4}], text: "Four raptors come out of the dark at a run, spreading as they come."}
+    pair: {foes: [{monster: suracaylSkink, n: 2}, {monster: suracaylSkink, sprite: {art: lizardfolk-alt-purple}}], docile: true, text: "Three of the youngest clutch at a fire in the maze, waiting for their trial. They watch you, and let you pass."}
+    raptors: {foes: [{monster: raptor, n: 4}], text: "Maze-lizards, the builders' guard-lizards gone feral, come out of the dark at a run: they heard you three turns back."}
     raptors2: {foes: [{monster: raptor, n: 4}], text: "The hall is a hunting ground. Raptors fan out across it."}
-    watch: {foes: [{monster: suracaylSkink, n: 2, sprite: {art: lizardfolk-alt-purple}}], text: "Two Suracayl skinks drop out of a side passage, claws out."}
-    golem: {foes: [{monster: clayGolem}], text: "The clay figure at the end of the passage turns its head, and steps down off its plinth."}
+    watch: {foes: [{monster: suracaylSkink, n: 2, sprite: {art: lizardfolk-alt-purple}}], docile: true, text: "Two of the youngest clutch drop out of a side passage, then see you are not goblins."}
+    golem: {foes: [{monster: breathingStatue}], text: "The Statue Gallery: three figures on one vent pipe. The pipe breathes, and the nearest steps down."}
   wandering:
     - {w: 1, foes: [{monster: suracaylSkink}, {monster: suracaylSkink, sprite: {art: lizardfolk-alt-purple}}], text: "Two Suracayl skinks drop from a side passage, claws out and clicking."}
     - {w: 1, foes: [{monster: raptor, n: 2}], text: "Two raptors come round the corner at a sprint, fanning apart."}
@@ -709,7 +631,7 @@ temple_court2:
   map:
     - "######################################"
     - "######################################"
-    - "##,,,,,,,,%%,,,,,,,,,,,,;;,,,,,,,,,,##"
+    - "##,,,,,,,,%%,,,,,,P,,,,,;;,,,,,,,,,,##"
     - "##,F,,,,,,%,,,,,,,,,,,,,;,,,,,,,,,F,##"
     - "##,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,##"
     - "##,,,^^^^^^^^^^^^^^^^^^^^^^^^^^^^,,,##"
@@ -727,7 +649,7 @@ temple_court2:
     - "##,,,^--^::^**^&&&A&&&&^**^::^--^,,,##"
     - "##,,,^--^::^**^&&&&&&D&^**^::^--^,,,##"
     - "##,,,^--^::^**^&&&&&&&&^**^::^--^,,,##"
-    - "##,,,^--^::^**^&&&&&W&&^**^::^--^%%,##"
+    - "##,,,^--^::^**^&&&&&&&&^**^::^--^%%,##"
     - "##,,,^--^::^**^&&&&&&&&^**^::^--^%%,##"
     - "##,,,^--^::^**^&&&&&&&&^**^::^--^,,,##"
     - "##,,,^--^::^**^^^^de^^^^**^::^--^,,,##"
@@ -742,7 +664,7 @@ temple_court2:
     - "##,,,^^^ij^^^^^^^^^^^^^^^^^^^^^^^,,,##"
     - "##,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,##"
     - "##,Fp,,,,,,,,,,,,,,g,,,,,,%%%,,,,,F,##"
-    - "##,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,##"
+    - "##,,,,,,,G,,,,,,,,,,,,,,,,,,,,,,,,,,##"
     - "###################S##################"
     - "######################################"
   legend:
@@ -757,21 +679,22 @@ temple_court2:
     d: {kind: prop, sprite: pyr_stair_l4, solid: false, on: "^", label: "The stair to the top"}
     e: {kind: prop, sprite: pyr_stair_r4, solid: false, on: "^", label: "The stair to the top"}
     A: {kind: prop, sprite: altar, on: "&", label: "A small altar, stained dark"}
-    W: {kind: drop, to: temple_sewer, at: P, sprite: well, on: "&", label: "A well in the top of the pyramid", text: "The shaft runs straight down through the pyramid. You drop, and drop, and come down in shallow, stinking water."}
+    G: {kind: stairs, to: bz_6_5, at: а, sprite: stair_down, label: "Down the great stair to the court"}
+    P: {kind: stairs, to: temple_palace, at: W, sprite: palace_gate, label: "The causeway north to the palace"}
     F: {kind: prop, sprite: fern_large, solid: false, label: "Ferns"}
     g: {kind: monster, encounter: door, label: "Guards at the door"}
     p: {kind: monster, encounter: patrol, label: "A patrol at the foot of the pyramid"}
-    k: {kind: monster, encounter: bones, on: "-", label: "Bones on the first terrace"}
+    k: {kind: monster, encounter: bones, on: "-", label: "Statues in niches, facing out"}
     h: {kind: monster, encounter: terrace, on: "*", label: "A watch on the third terrace"}
     s: {kind: monster, encounter: snake, on: "*", label: "Something coiled below the top stair"}
     D: {kind: monster, encounter: top, on: "&", label: "On the top of the pyramid"}
   encounters:
-    door: {foes: [{monster: suracaylVaranus}, {monster: suracaylVaranus, sprite: {art: lizardfolk-varanus-brown}}], text: "Two heavy Suracayl varanus at the door turn as it opens, tongues flicking."}
-    patrol: {foes: [{monster: suracaylVaranus, sprite: {art: lizardfolk-varanus-brown}}], text: "A Suracayl varanus comes round the corner of the pyramid."}
-    bones: {foes: [{monster: skeleton, n: 2}], text: "Bones laid out on the terrace pull themselves together: two of them."}
-    terrace: {foes: [{monster: suracaylVaranus, sprite: {art: lizardfolk-varanus-black}}], text: "A black varanus at the head of the steps lifts its head and opens its jaws."}
+    door: {foes: [{monster: suracaylVaranus}, {monster: suracaylVaranus, sprite: {art: lizardfolk-varanus-brown}}], docile: true, text: "Two of the eldest clutch, scarred and slow, rise from the lower door with clubs. Ntaba does not let strangers climb."}
+    patrol: {foes: [{monster: suracaylVaranus, sprite: {art: lizardfolk-varanus-brown}}], docile: true, text: "An elder of the clutches comes round the pyramid's foot and stops you with a raised club."}
+    bones: {foes: [{monster: breathingStatue, sprite: {art: stone-golem}}], text: "Steam bursts from a niche, and the statue in it steps out on the breath."}
+    terrace: {foes: [{monster: goblinArcher}, {monster: goblinArcher}], text: "Thaarnou's archers, flat on the third terrace, loose at whoever climbs."}
     snake: {foes: [{monster: constrictor}], text: "A great snake slides down the carved face."}
-    top: {foes: [{monster: dreadShaman}, {monster: suracaylVaranus, sprite: {art: lizardfolk-varanus-black}}], text: "A Suracayl in a bone mask turns from the altar and lifts its staff. The two varanus at its feet rise."}
+    top: {foes: [{monster: goblinArcher}, {monster: goblinArcher}, {monster: goblin}], text: "Goblins crouched behind the summit altar: Thaarnou shoots at anyone who stands where the sun is born."}
   wandering:
     - {w: 1, foes: [{monster: suracaylVaranus}], text: "A heavy varanus rounds the pyramid, tongue tasting the air."}
     - {w: 4, nothing: true}
@@ -817,31 +740,32 @@ temple_sewer:
     - "########..~~~.#####...~~############.....###~~..##"
     - "#########..~..####...~~~####################~~~.##"
     - "#########.....####...~~~####################.~~.##"
-    - "##########...#####.._~~################.....r...##"
+    - "##########...#####.._~~################.....r.O.##"
     - "##################._L~~################.........##"
     - "##################.._~~################.......####"
     - "##################################################"
     - "##################################################"
   legend:
     o: {kind: chest, label: "A mason's chest, half sunk in the silt", loot: mason_chest, tn: 4}
-    G: {kind: stairs, to: temple_wall, at: W, up: true, sprite: shaft, label: "Rungs and a rope up the well to the gatehouse"}
+    G: {kind: stairs, to: bz_6_5, at: в, up: true, sprite: shaft, label: "Rungs up to the grate in the court"}
     L: {kind: note, on: "_", label: "Under the labyrinth's well", text: "A shaft of grey light falls from far above. There is no climbing back up it."}
-    P: {kind: note, on: "_", label: "Under the pyramid's well", text: "The shaft above is too smooth and too far to climb."}
+    P: {kind: note, on: "_", label: "The source grating", text: "Warm water pours through bronze bars from under the pyramid. The bars are the builders', and they hold."}
+    O: {kind: stairs, to: bz_6_5, at: х, sprite: none, label: "The outfall: a swim out into the Mother's Eye"}
     C: {kind: chest, label: "A rotten crate wedged in the alcove", loot: strongbox, tn: 8}
-    r: {kind: monster, encounter: rats, label: "Rats in the dead end"}
-    g: {kind: monster, encounter: golem, label: "A stone figure where the planks begin"}
+    r: {kind: monster, encounter: rats, label: "Something white in the dead end"}
+    g: {kind: monster, encounter: golem, label: "Goblins digging where the planks begin"}
     a: {kind: monster, encounter: gator, label: "A log in the channel"}
-    k: {kind: monster, encounter: hunter, label: "Skinks hunting rats"}
+    k: {kind: monster, encounter: hunter, label: "The youngest clutch, hunting"}
     b: {kind: monster, encounter: gators, label: "Ripples in the water"}
     X: {kind: drop, to: temple_ritual, at: D, sprite: drain, on: "=", label: "A great grate over the drain, rusted half through", text: "The grate gives under your weight. You fall through the dark with the sewer water and come down in a shallow pool."}
   encounters:
-    rats: {foes: [{monster: ratPack}], text: "The dead end is a nest. The rats come out of it all at once."}
-    golem: {foes: [{monster: stoneGolem}], text: "The statue at the head of the planks is not a statue. It steps into your way."}
+    rats: {foes: [{monster: blindCrawler, n: 4}], text: "The nest comes alive on the vibration of your feet: blind white crawlers as long as a spear."}
+    golem: {foes: [{monster: goblinMiner}, {monster: goblinMiner}], peaceFlags: [thaarnou_water], text: "Thaarnou's diggers, nearly through to the court, drop picks for knives."}
     gator: {foes: [{monster: alligator}], text: "The log in the channel opens its eyes, and its jaws."}
     gators: {foes: [{monster: alligator, n: 2}], text: "Two alligators slide up out of the water onto the walkway."}
     hunter: {foes: [{monster: suracaylSkink}, {monster: suracaylSkink, sprite: {art: lizardfolk-alt-purple}}], text: "Two Suracayl skinks crouched over a dead rat look up, and come at you along the walkway."}
   wandering:
-    - {w: 1, foes: [{monster: ratPack}], text: "Rats pour along the walkway in a tide of teeth and scratching claws."}
+    - {w: 1, foes: [{monster: blindCrawler, n: 3}], text: "The walkway trembles under you, and the crawlers come for the tremor."}
     - {w: 1, foes: [{monster: alligator}], text: "Something heavy comes up out of the water."}
     - {w: 4, nothing: true}
   secrets: []
@@ -867,18 +791,19 @@ temple_ritual:
     - " #..._____...# "
     - " #...........# "
     - " #.y...A...y.# "
-    - " #...o.......# "
+    - " #...o....E..# "
     - " ############# "
     - "               "
   legend:
     o: {kind: pickup, good: warding_oil, text: "A pilgrim's flask lies by a dead pilgrim. The oil in it is warm and faintly bright."}
     D: {kind: note, on: "_", text: "Water roars down from the dark above and the pool takes you. It is only knee deep. In the middle of the chamber a green orb the size of a cart hangs over a dais, and something moves inside it."}
-    O: {kind: prop, sprite: orb, label: "The orb on its dais. Something coiled inside it watches you."}
+    O: {kind: prop, sprite: orb, label: "In the vent, between the Midwife's clay hands, a palm-sized scale catches the light. The hands open at the top of each breath."}
     y: {kind: prop, sprite: pyramid, label: "A small pyramid of dark stone"}
     S: {kind: stairs, to: temple_palace_stair, at: R, up: true, sprite: stair_up, label: "A narrow stair up toward the palace"}
-    A: {kind: monster, encounter: avatar, label: "The avatar of fear"}
+    A: {kind: monster, encounter: midwife, label: "The Midwife, kneeling in the vent"}
+    E: {kind: stairs, to: temple_deep, at: U, sprite: stair_down, label: "The feeding channel, down into the Drowned Deep"}
   encounters:
-    avatar: {foes: [{monster: avatarOfFear}], flags: [avatar_dead], text: "The orb clouds, and what was inside it is outside it: a hunched, faceless thing that has to stoop under the ceiling."}
+    midwife: {foes: [{monster: midwife}], flags: [midwife_broken], text: "The vent surges. The kneeling Statue lifts its head, and stands, scalding water running off it."}
   wandering: []
   secrets: []
 
@@ -893,7 +818,7 @@ temple_palace:
   map:
     - "##########################################"
     - "##########################################"
-    - "##...U...##.......########################"
+    - "##.......##.......########################"
     - "##.......##.......##....................##"
     - "##.......##.......##..b.................##"
     - "##.......##....r..##....................##"
@@ -925,80 +850,29 @@ temple_palace:
     - "##########################################"
   legend:
     o: {kind: pickup, good: scale_rot_oil, text: "Under a loose flagstone, a flask that smells of swamp rot."}
-    W: {kind: stairs, to: temple_court, at: P, sprite: palace_gate, wall: true, label: "Back out to the court"}
-    U: {kind: stairs, to: temple_palace_up, at: U, up: true, sprite: stair_up, label: "Stairs up to the living quarters"}
+    W: {kind: stairs, to: temple_court2, at: P, sprite: palace_gate, wall: true, label: "The causeway back to the pyramid"}
     D: {kind: stairs, to: temple_palace_stair, at: U, sprite: stair_down, label: "A stair down, in a niche off the great hall"}
-    s: {kind: prop, sprite: statue, label: "A statue of a Suracayl warrior"}
+    s: {kind: prop, sprite: statue, label: "A Breathing Statue, cold between breaths"}
     c: {kind: prop, sprite: column, label: "A column"}
     b: {kind: prop, sprite: brazier, label: "A brazier, burning"}
-    T: {kind: prop, sprite: throne, on: "|", label: "The throne"}
+    T: {kind: prop, sprite: throne, on: "|", label: "The Empty Seat. No one sits here but the Mother."}
     C: {kind: chest, loot: strongbox, tn: 8, label: "A chest"}
-    v: {kind: note, sets: [read_palace_frieze], label: "A frieze above the gallery", text: "Carved along the gallery's lintel: Suracayl splitting into two columns — one marching north toward a lake, the other staying. Between them a faceless shape, coiled, with hands raised over both. The column that left has its eggs in a fortress; the column that stayed kneels before the shape. The last panel is defaced."}
-    h: {kind: monster, encounter: hall, label: "A guard in the great hall"}
-    k: {kind: monster, encounter: throne, on: "|", label: "Venril over its throne"}
+    v: {kind: note, sets: [read_palace_frieze], label: "The mural gallery", text: "Panel after panel: a crested, wingless dragon in warm shallows, eggs round her; the builders feeding her their dead; the dragon old, then dead, laid in the hottest vent; the builders singing; and a last panel, a white child rising from the vent, blind."}
+    h: {kind: monster, encounter: hall, label: "Statues in the great hall"}
+    k: {kind: note, on: "|", sets: [ntaba_name_read], label: "The dais", text: "A name is carved round the base of the dais, in the builders' script, over and over. On the lowest step lies a bronze diadem, its brow-setting empty."}
     r: {kind: monster, encounter: rats, label: "Rats in a side chamber"}
   encounters:
-    hall: {foes: [{monster: scaleward, n: 2}], text: "Two Suracayl guards pacing the hall wheel about, spear-points dropping to level."}
-    # One skeleton guard, not two: two of them alone beat the example level-1 party (13%, tools/encounters.js), and Venril
-    # raises the fallen besides.
-    throne: {foes: [{monster: venril}, {monster: skeleton}], flags: [venril_dead], text: "Above the throne a horned lizard in a dark robe drifts upright, its hands lifting. The skeleton at the foot of the dais steps down to meet you."}
+    hall: {foes: [{monster: breathingStatue}], text: "The vent under the hall breathes, and one of the statues breathes with it."}
     rats: {foes: [{monster: ratPack}], text: "The chamber is alive with rats, boiling over each other in the dark."}
   wandering:
-    - {w: 1, foes: [{monster: scaleward, sprite: {art: lizardfolk-warrior-tan}}], text: "A Suracayl guard comes through the gallery."}
     - {w: 4, nothing: true}
   secrets: []
 
-temple_palace_up:
-  name: The Palace, Upper Floor
-  kind: dungeon
-  blurb: Quarters, servants' hall, stores.
-  level: 4
-  look: {wall: "#b4a26a", floor: "#433d34", ceiling: "#2a2620", fog: "#0c0a08", torch: 1, tileset: temple_palace, light: 12}
-  map:
-    - "##################################"
-    - "##################################"
-    - "##.......##.......##............##"
-    - "##.B...B.##.B...B.##..B.......B.##"
-    - "##......z##.......##......C.....##"
-    - "##.......##.......##.....g......##"
-    - "##.......##.......##O...........##"
-    - "#####..#######..#########..#######"
-    - "#####..#######..#########..#######"
-    - "##..............................##"
-    - "##U.............................##"
-    - "##..............................##"
-    - "########..#################..#####"
-    - "########..#################..#####"
-    - "##................##............##"
-    - "##.o.o.o..........##.a........a.##"
-    - "##.........qt..t..##............##"
-    - "##................##......t.....##"
-    - "##................##.a..........##"
-    - "##.o.o.o..........##............##"
-    - "##################################"
-    - "##################################"
-  legend:
-    O: {kind: pickup, good: tome_ember, text: "A charred book behind the wardrobe, its one readable page a lesson in fire. Someone underlined: iron runs."}
-    U: {kind: stairs, to: temple_palace, at: U, sprite: stair_down, label: "Stairs down to the great hall"}
-    B: {kind: prop, sprite: bed, label: "A bed"}
-    o: {kind: prop, sprite: cot, label: "A cot"}
-    t: {kind: prop, sprite: table, label: "A table"}
-    a: {kind: prop, sprite: barrels, label: "Barrels"}
-    C: {kind: chest, loot: strongbox, tn: 8, label: "A chest at the foot of a bed"}
-    z: {kind: monster, encounter: sleeper, asleep: true, label: "Someone asleep"}
-    q: {kind: monster, encounter: servants, label: "Servants at the table"}
-    g: {kind: monster, encounter: golem, label: "An iron figure by the chest"}
-  encounters:
-    sleeper: {foes: [{monster: scaleward, sprite: {art: lizardfolk-warrior-tan}}], text: "The sleeper rolls off the bed with a hammer already in hand."}
-    servants: {foes: [{monster: koboldBand}], text: "The servants drop their bowls and grab knives. They're faster than they look."}
-    golem: {foes: [{monster: ironGolem}], text: "The iron figure at the foot of the bed grinds round to face you."}
-  wandering: []
-  secrets: []
 
 temple_palace_stair:
-  name: The Stair Below the Palace
+  name: The Keeper's Stair
   kind: dungeon
-  blurb: A long stair down from the palace. Small rooms off it, and the ritual chamber at the bottom.
+  blurb: Nyumbe's stair behind the Empty Seat: two small rooms, sulphur in the air, and the ritual chamber at the bottom.
   level: 4
   look: {wall: "#b4a26a", floor: "#433d34", ceiling: "#2a2620", fog: "#0c0a08", torch: 1, tileset: temple_palace, light: 9}
   map:
@@ -1032,50 +906,53 @@ temple_palace_stair:
     U: {kind: stairs, to: temple_palace, at: D, up: true, sprite: stair_up, label: "Up to the palace"}
     R: {kind: stairs, to: temple_ritual, at: S, sprite: stair_down, label: "Down to the ritual chamber"}
     o: {kind: prop, sprite: cot, label: "A cot"}
-    t: {kind: prop, sprite: table, label: "A table"}
     a: {kind: prop, sprite: barrels, label: "Barrels"}
     C: {kind: chest, loot: strongbox, tn: 8, label: "A chest"}
-    g: {kind: monster, encounter: stairguard, label: "A guard on the stair"}
+    g: {kind: monster, encounter: stairguard, label: "A Breathing Statue on the stair"}
+    t: {kind: npc, npc: nyumbe, label: "Nyumbe, Keeper of the Deep"}
   encounters:
-    stairguard: {foes: [{monster: suracaylVaranus}, {monster: scaleward}], text: "A Suracayl and a heavy varanus on the stair block the way down."}
+    stairguard: {foes: [{monster: breathingStatue}], peaceFlags: [nyumbe_leads], text: "The statue on the landing straightens with the breath."}
   wandering: []
   secrets: []
 
-temple_wall:
-  name: On the Temple Wall
+# Lost temple T5d: the Eater's flooded caves under the Mother's Eye. A second way out (the swim).
+temple_deep:
+  name: The Drowned Deep
   kind: dungeon
-  blurb: The wall walk over the gate. A guardhouse, a door onto each pyramid.
-  level: 1
-  look: {wall: "#cdb98a", floor: "#bba57a", ceiling: "#2a3a22", fog: "#0c120a", torch: 1, tileset: temple_walltop, light: 20}
+  blurb: "Flooded caves running out under the Mother's Eye, warm near the vent and cold beyond. Something very large lives in the water."
+  level: 6
+  look: {wall: "#806062", floor: "#244440", ceiling: "#1a2e2c", fog: "#081210", torch: 0, tileset: temple_ritual, light: 5}
   map:
-    - "             "
-    - " ########### "
-    - " #####...1.# "
-    - " #####.....# "
-    - " #####.....# "
-    - " ##N##.....# "
-    - " #...#.....# "
-    - " #...#.....# "
-    - " #.W.+.....# "
-    - " #...#.....# "
-    - " #.h.#.....# "
-    - " #...#.....# "
-    - " ##S##.....# "
-    - " #####.....# "
-    - " #####...2.# "
-    - " ########### "
-    - "             "
+    - "####################################"
+    - "####################################"
+    - "########.v........####..........####"
+    - "########..c.......####..........####"
+    - "####......~~~~~~........~~~~~X..####"
+    - "####......~~~~~~........~~~~~~..####"
+    - "##....~~~~~~~~~~~~~~~~~~~~~~~~..####"
+    - "##U...~~~~~~~~~~~~~~~~~~~~~~~~..####"
+    - "##....~~~~~~~~~~.....E~~~~~~~~..####"
+    - "##...b~~~~~~~~~~......~~~~~~~~..####"
+    - "####....~~~~..........~~~~~~....####"
+    - "####....~~~~..........~~~~~~....####"
+    - "##############...........t....######"
+    - "##############................######"
+    - "####################################"
+    - "####################################"
   legend:
-    "1": {kind: stairs, to: temple_court, at: u, sprite: stairs_down_1, label: "Steps down into the court"}
-    "2": {kind: stairs, to: temple_court, at: v, sprite: stairs_down_2, label: "Steps down into the court"}
-    N: {kind: stairs, to: bz_6_4, at: A, sprite: door, wall: true, label: "Out onto the top of the north pyramid"}
-    S: {kind: stairs, to: bz_6_5, at: B, sprite: door, wall: true, label: "Out onto the top of the south pyramid"}
-    W: {kind: stairs, to: temple_sewer, at: G, sprite: well, label: "The well: rungs and a rope down into the dark"}
-    h: {kind: monster, encounter: guardhouse, label: "The guardhouse watch"}
+    U: {kind: stairs, to: temple_ritual, at: E, sprite: stair_up, label: "Up the feeding channel to the ritual chamber"}
+    X: {kind: stairs, to: bz_6_5, at: х, sprite: none, on: "~", label: "Swim up and out, into the Mother's Eye"}
+    E: {kind: monster, encounter: eater, label: "Something white and vast, lying in the warm water by the ledge"}
+    c: {kind: monster, encounter: crawlers, label: "Pale shapes on the ledges"}
+    b: {kind: prop, sprite: bones, label: "Stone ribs reaching out of the clear water: a great beast's, turned to stone"}
+    t: {kind: pickup, good: eater_tooth, text: "A tooth as long as a forearm, shed, lying in the silt."}
+    v: {kind: note, label: "Tally marks", text: "Tally marks cut in the rock at the waterline, row on row, older than the village. The clutch-count, before anyone counted aloud."}
   encounters:
-    guardhouse: {foes: [{monster: scaleward, sprite: {art: lizardfolk-warrior-tan}}], text: "The Suracayl in the guardhouse was dozing. Not any more."}
+    eater: {foes: [{monster: eater}], flags: [ntaba_eater_dead], peaceFlags: [eater_stilled], text: "The water lifts. A blind white head the size of a boat turns toward the sound of you, gills flaring pink."}
+    crawlers: {foes: [{monster: blindCrawler, n: 3}], text: "Blind crawlers come off the ledges toward the ripples."}
   wandering: []
   secrets: []
+
 
 # ---- The fire-goblin mine (prototype dungeon 2; plan in archive/docs/world/exeomo-build-notes.md). Maps laid out by
 # assets/wip/ember/layout.py, then hand-edited here; the Cinder Hall instead follows the flame goblins' half of a

@@ -22,7 +22,7 @@
  *       [--lab] [--monsters a,b,c] [--json file]
  *   (--lab: for each feat the hero's skills do not open, the hero with the feat and the skills and feats it needs)
  *   (--also adds feat trees outside the body, combat and magic groups whose feats touch a fight)
- *   node sim/feats.js --crawl temple_court [--party Beren,Cyrus,Lorc] [--n 20] [--level 1]
+ *   node sim/feats.js --crawl temple_maze [--party Beren,Cyrus,Lorc] [--n 20] [--level 1]
  *       the same changes (on --hero, default the party's first) over a crawl of a place with a party of those heroes:
  *       cleared of n, heroes dead a fight (Metrics), against the party as planned.
  *

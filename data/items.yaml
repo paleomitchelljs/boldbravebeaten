@@ -72,6 +72,8 @@ goods:
     {name: Giantsbane oil, kind: oil, value: 250, rarity: rare, coat: {slay: [{trait: giant, damage: 6}], hits: 8}, blurb: "Worked into a blade: +6 damage to giants for the next 8 blows that land."}
   wyrmbane_oil:
     {name: Wyrmbane oil, kind: oil, value: 300, rarity: rare, coat: {slay: [{trait: dragon, damage: 6}], hits: 8}, blurb: "Worked into a blade: +6 damage to dragons and drakes for the next 8 blows that land."}
+  eater_tooth:
+    {name: The Eater's shed tooth, kind: trade, value: 60, rarity: rare, blurb: "As long as a forearm, translucent, faintly warm."}
   maze_journal:
     {name: Water-stained journal, kind: book, value: 1, rarity: common, text: "Most pages have run. One line is still clear: \"This oil should help if we lose control of the golem.\"", blurb: "A few pages in a cramped hand."}
   tome_ember:

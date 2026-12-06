@@ -60,15 +60,34 @@ wilds:
   enemies: []
   ranks: [[0, Prey]]
   perks: []
-suracayl:
-  name: The Suracayl
-  blurb: The lizardfolk who hold the jungle temple — their last sacred ground, taken after the lowland rivers were dammed and the old nesting banks drowned. They remember who did it.
-  start: -20
-  kos: 0
+ntaba:
+  name: Ntaba
+  blurb: "About three hundred tribal lizardfolk in the lost temple by the Mother's Eye. Stateless, no king, no money; decided by the Shade Council and the wall."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: [thaarnou_band]
+  ranks: [[-40, Given to the Mother], [0, Stranger], [15, Guest], [35, Sworn], [60, Named in the count]]
+  perks: [[15, The maze gate opened], [35, The Listener teaches the breaths], [60, The Keeper takes you below]]
+thaarnou_band:
+  name: Thaarnou's band
+  blurb: "The jungle goblins of the dry scrub under Thaarnou the Iron-Snake. They want the Eye's water in the dry season, and the pools' eggs."
+  start: -10
+  kos: -30
+  allies: []
+  enemies: [ntaba]
+  ranks: [[-30, Prey], [0, Outsider], [20, Respected], [50, Iron-friend]]
+  perks: [[20, Water-rights talk], [50, A guide across the Wastes]]
+iisa_band:
+  name: Old Iisa's band
+  blurb: "A small goblin band that trades in peace at the temple, led by a tiny shaman who wants to see the sun born from the pyramid's top."
+  start: 5
+  kos: -40
   allies: []
   enemies: []
-  ranks: [[-20, Trespasser]]
-  perks: []
+  ranks: [[0, Stranger], [20, Friend], [40, Guard of the House]]
+  perks: [[20, Salt trade], [40, Iisa's band guards the House]]
+
 cinder_goblins:
   name: The fire goblins
   blurb: Miners, soldiers, and servants of a king who serves the dragon. Most of them have never seen daylight.

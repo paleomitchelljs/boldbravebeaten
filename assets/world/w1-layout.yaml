@@ -965,24 +965,92 @@ sites:
     legend:
       I: {kind: prop, sprite: entry_ice_snout, label: "A tunnel into the glacier's snout, cold breathing out (phase 5)", on: "·"}
 
-  # 4. Lost temple, in the Goblin Wastes (moved from the old swamp, 3.3).
+  # 4. Lost temple: Ntaba, the court and the Mother's Eye on the surface (Lost temple T1; bible dungeons_road_wastes.md
+  # "The lost temple"); the maze, pyramid, palace, sewers and the deep behind doors. Site moved from [-92.5, -8.5]
+  # (bible) 2.5 east, 1.3 south so the court lies inside one place (bz_6_5), not across two edges.
   - id: temple
-    at: [-92.5, -8.5]
+    at: [-90.0, -9.77]
     level: 2
+    parity: 0
     stamp:
-      - "               "
-      - "  ···········  "
-      - " ··xxx···xxx·· "
-      - " ··xAx···xBx·· "
-      - " ······G······ "
-      - " ······+······ "
-      - "  ·····+·····  "
-      - "      ·+·      "
+      - "                  ··············                            "
+      - "                  ··············                            "
+      - "                  ··············                            "
+      - "                  ··············                            "
+      - "                  ·····чччч·····                            "
+      - "                  ·····чачч·····                            "
+      - "                  ······++······                            "
+      - "                  ······++······                            "
+      - "    ◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰··◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰                  "
+      - "    ◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰··◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰                  "
+      - "    ◰◰п································п◰◰                  "
+      - "    ◰◰·б···········э·но·················◰◰                  "
+      - "    ◰◰··································◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝"
+      - "    ◰◰··································◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝"
+      - "    ◰◰····ззз··ззз·······д·м····ззз·ззз·◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
+      - "    ◰◰····зез··зез··············зез·зез·◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
+      - "    ◰◰··································◰◰⊚⊚⊚⊚~~~~~~~~~~⊚⊚⊚⊚"
+      - "    ◰◰··················р···············◰◰⊚⊚⊚⊚~~~~~~~~~~⊚⊚⊚⊚"
+      - "    ◰◰··································◰◰⊚⊚~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰·········и···············и········◰◰⊚⊚~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰·······~~~~~···········~~~~~··········~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰·······~~~~~···········~~~~~··········~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰······и·····и·········и·····и········х~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰······································~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰··············р···················◰◰⊚⊚~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰······················р···········◰◰⊚⊚~~~~~~~~~~~~~~⊚⊚"
+      - "    ◰◰····ззз······················ззз··◰◰⊚⊚⊚ю~~~~~~~~~~⊚⊚⊚⊚"
+      - "    ◰◰····зез······················зез··◰◰⊚⊚⊚⊚~~~~~~~~~~⊚⊚⊚⊚"
+      - "    ◰◰··································◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
+      - "    ◰◰·············⫶⫶⫶⫶⫶···⫶⫶⫶⫶⫶········◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
+      - "    ◰◰·············⫶⫶⫶⫶⫶···⫶⫶⫶⫶⫶········◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝ф⊝⊝⊝⊝⊝⊝⊝⊝"
+      - "    ◰◰········р····⫶⫶⫶⫶⫶···⫶⫶⫶⫶⫶········◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝"
+      - "    ·ъ·············⫶⫶⫶⫶⫶···⫶⫶⫶⫶⫶········◰◰                  "
+      - "  с ············в···············к·······◰◰                  "
+      - "    ···ж·························л······◰◰                  "
+      - "    ·ъ··································◰◰                  "
+      - "    ◰◰··································◰◰                  "
+      - "    ◰◰п············щ··щ················п◰◰                  "
+      - "    ◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰+ц◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰                  "
+      - "    ◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰++◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰                  "
+      - "                    ++                                      "
+      - " ь                  ++                                      "
+      - "  т                 ++                                      "
+      - "   ь                ++ у                                    "
+      - "                    ++   ь                                  "
+      - "                    ++                                      "
     legend:
-      G: {kind: stairs, to: temple_court, at: "<", sprite: arch, label: "The temple gate", on: "·"}
-      A: {kind: stairs, to: temple_wall, at: N, sprite: pyramid, label: "The north pyramid: a door at its top", on: "·"}
-      B: {kind: stairs, to: temple_wall, at: S, sprite: pyramid, label: "The south pyramid: a door at its top", on: "·"}
-      x: {kind: prop, sprite: none, on: "·"}
+      а: {kind: stairs, to: temple_court2, at: G, sprite: pyramid, label: "The great stair up the pyramid", on: "·"}
+      ч: {kind: prop, sprite: none, on: "·"}
+      б: {kind: stairs, to: temple_maze, at: N, sprite: door, label: "The maze gate, barred from this side", on: "·"}
+      в: {kind: stairs, to: temple_sewer, at: G, sprite: well, label: "The sewer grate: rungs down into warm steam", on: "·"}
+      д: {kind: note, sprite: standing_stone, label: "The Long Stone", on: "·", text: "The council stone. Shadow-lines are cut into the paving round it, worn smooth: the hours, and two deeper lines for the solstices. When the pyramid's shadow leaves the stone, those against climb onto the wall."}
+      е: {kind: prop, sprite: longhut, label: "A clutch-house: thatch on old foundations", on: "·"}
+      з: {kind: prop, sprite: none, on: "·"}
+      и: {kind: prop, sprite: egg_nest, label: "A sand nest on the pool's rim. The eggs are cold.", on: "·"}
+      к: {kind: prop, sprite: campfire, label: "Tuku's fire", on: "·"}
+      л: {kind: npc, npc: tuku, label: "Tuku, by the fire", on: "·"}
+      м: {kind: npc, npc: old_mazi, label: "Old Mazi, the Speaker", on: "·"}
+      н: {kind: npc, npc: ijuba, label: "Ijuba, ear to the stone", on: "·"}
+      о: {kind: note, sprite: lz_basin, label: "The water-door", on: "·", text: "A stone sluice under the pyramid's foot. The dead go down it to the Mother, sung. The water that comes up beside it should steam. This year it barely does."}
+      э: {kind: prop, sprite: lz_shrine, label: "The Listener's niche", on: "·"}
+      п: {kind: monster, encounter: watch, label: "A watch-post of the youngest clutch", on: "·"}
+      р: {kind: npc, npc: ntaba_villager, label: "Ntaba villagers at work", on: "·"}
+      щ: {kind: prop, sprite: liz_totem, label: "A post painted sunrise orange", on: "·"}
+      ъ: {kind: prop, sprite: rubble, label: "The breach: a slumped stretch of wall", on: "·"}
+      с: {kind: monster, encounter: raiders, label: "Goblins waiting in the scrub by the breach"}
+      ь: {kind: prop, sprite: tent, label: "A goblin hide-tent"}
+      т: {kind: npc, npc: thaarnou, label: "Thaarnou, the Iron-Snake"}
+      у: {kind: npc, npc: old_iisa, label: "A tiny goblin in a cloak of bird skins"}
+      х: {kind: stairs, to: temple_deep, at: X, sprite: none, label: "The water stair: down into the Mother's Eye", on: "·"}
+      ф: {kind: monster, encounter: gators, label: "Logs on the Eye's shelf", on: "⊝"}
+      ж: {kind: trap, tn: 9, disarm: 7, trigger: wire, knownTo: [ntaba], label: "A sapling bent back by the breach", tell: "a sapling by the breach is bent further than any wind would bend it", how: "A vine across the gap holds back a sapling with a sharpened stake lashed to it.", effect: {blow: {name: "A sharpened sapling", damage: [5, 0, 1], motion: thrust, punch: 1.6, aim: torso, wound: {kind: P, vital: 0.15, bleed: 1}}}, text: "A sapling whips round out of the rubble, a stake lashed to it.", on: "·"}
+      ц: {kind: trap, tn: 10, disarm: 9, trigger: plate, knownTo: [ntaba], label: "A loose flagstone under the gate's lintel", tell: "the stone of the gate above leans out further than it should", how: "A flagstone that sinks under a foot and lets a block fall from the lintel.", effect: {blow: {name: "A falling block", damage: [0, 0, 18], motion: power, aim: head}}, text: "A block of sandstone drops from the gate.", on: "+"}
+      ю: {kind: prop, sprite: liz_fishrack, label: "Fish drying by the rafts", on: "⊚"}
+    encounters:
+      watch: {foes: [{monster: scaleward, sprite: {art: lizardfolk-alt}}], docile: true, text: "The watch drops from the wall with obsidian spear levelled. Ntaba does not forgive a raid."}
+      raiders: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], peaceFlags: [thaarnou_water], text: "Thaarnou's raiders come out of the thorn, whooping, for the pools."}
+      gators: {foes: [{monster: alligator}], text: "A log on the shelf opens its jaws."}
 
   # 5. Labyrinth: its mouth north of Eyenome (D7; the old gorge goes to the Frost Line).
   - id: labyrinth

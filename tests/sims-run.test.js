@@ -42,8 +42,8 @@ test('sims: the rebuilt and new sims run at a tiny n', { timeout: 1800000 }, () 
   assert.match(out, /graded checks pass/);
   out = sim(['sim/gauntlet.js', '--n', '1', '--only', 'core', '--mode', 'reset', '--level', '2', '--out', tmp()]);
   assert.match(out, /# Gauntlet/);
-  out = sim(['sim/partysize.js', 'temple_court', '--sizes', '1,5', '--n', '1', '--jobs', '1']);
-  assert.match(out, /temple_court/);
+  out = sim(['sim/partysize.js', 'temple_maze', '--sizes', '1,5', '--n', '1', '--jobs', '1']);
+  assert.match(out, /temple_maze/);
   assert.doesNotMatch(out, /ERROR/);
   out = sim(['sim/aicheck.js', '--hero', 'Beren', '--level', '1', '--change', 'attr:SPD', '--pin', 'noBareApproach', '--n', '1', '--jobs', '1']);
   assert.match(out, /verdict: /);

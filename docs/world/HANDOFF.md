@@ -57,6 +57,12 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Lost temple (5.1 row 3, built 2026-12-05)
+- [ ] User to play: the court and the Eye (bz_6_5), sewers, maze, pyramid, palace, Keeper's stair, ritual, the Deep.
+- [ ] Interior maps kept, not redrawn to the bible's layouts and sizes; Statues one a group until breath is built.
+- [ ] bz_6_5 still named "Lake Birasah"; the court has no name of its own on screen.
+- [ ] Not built: plan "Built" list (breath, scald, wall vote, stillable Eater, Eye item, Rite, quests, raised wall).
+
 ## Karvar cellars (5.1 row 2, built 2026-12-05)
 - [ ] User to play: mill store arch (`cellar_key` off the captain) -> sealed rooms -> breach -> Deep Den.
 - [ ] Not built: plan "Built" list (pen tunnel mouth, ghosts hostile on looting, two quests, cellar tiles).

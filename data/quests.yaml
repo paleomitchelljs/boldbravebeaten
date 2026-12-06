@@ -42,7 +42,7 @@ temple_waters:
     - {text: "Find the dam in the swamp east of the temple approach.", done_when: {flag: found_dam}}
     - {text: "Break the dam, or find another way to restore the banks.", done_when: {flag: banks_restored}}
     - {text: "Tell Warden Ysa the banks are restored.", done_when: {flag: told_ysa_banks}}
-  reward: {xp: 250, standing: {suracayl: 30}, renown: 3}
+  reward: {xp: 250, standing: {ntaba: 30}, renown: 3}
 
 slave_road:
   name: The Slave Road
@@ -101,7 +101,7 @@ palace_throne:
   stages:
     - {text: "Kill the shaman Venril in the temple palace.", done_when: {flag: venril_dead}}
     - {text: "Tell Warden Ysa.", done_when: {flag: told_ysa_venril}}
-  reward: {gold: 40, xp: 150, standing: {suracayl: 10}, renown: 2}
+  reward: {gold: 40, xp: 150, standing: {ntaba: 10}, renown: 2}
 
 # ---- Epic quest: the Faceless Thing ----
 old_wound:
@@ -115,7 +115,7 @@ old_wound:
     - {text: "Find proof of the bargain in the fire giant citadel.", done_when: {flag: read_citadel_tablet}}
     - {text: "Kill the faceless thing in the ritual chamber beneath the temple.", done_when: {flag: avatar_dead}}
     - {text: "Tell Warden Ysa what you found.", done_when: {flag: told_ysa_old_wound}}
-  reward: {xp: 500, standing: {suracayl: 20}, renown: 5}
+  reward: {xp: 500, standing: {ntaba: 20}, renown: 5}
 
 # ---- The High Road pass (docs/world/dungeons/high_road_pass.md) ----
 packmother_asks:

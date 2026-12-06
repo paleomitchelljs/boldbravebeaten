@@ -275,7 +275,7 @@ A fight on the map keeps the map's ground (water, shallows, rubble), and every o
 game.traps`). It is one object exploring and fighting:
 
 ```yaml
-S: {kind: trap, tn: 9, disarm: 7, trigger: wire, knownTo: [suracayl],
+S: {kind: trap, tn: 9, disarm: 7, trigger: wire, knownTo: [ntaba],
     label: "A sapling bent back in the ferns",
     tell: "a sapling by the gate is bent further than any wind would bend it",
     how: "A vine across the path holds back a sapling with a sharpened stake lashed to it.",

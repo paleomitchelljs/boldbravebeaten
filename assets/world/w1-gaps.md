@@ -2,6 +2,10 @@
 
 74 places from assets/world/w1-layout.yaml, all on the `w1` tileset: 18 mostly jungle, 35 mostly grassland or forest, 19 mostly highland, 2 mostly desert.
 
+## Sprites the tileset has no picture for (drawn as a stone block)
+
+- door: bz_6_5
+
 ## Known kludges (from the layout's `gaps`)
 
 - Sea: its own deep set (sea, a recolour), over the lake water at the coast; no surf.

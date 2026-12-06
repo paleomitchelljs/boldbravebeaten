@@ -11,10 +11,10 @@
 | `sarnak_fort` | The Fortress on the Lake | redraw (D4) | Chejeumu, sarnak raiders | 5 |
 | `orc_castle` | The Orc Castle | redraw | High Road E, the Camp (Warlord, pit duel) | 5 |
 | `orc_mines` | The Slaver Caves | redraw | High Road D, the orc valley quarry | 5 |
-| `temple_court` | The Temple Court | redraw | Lost temple T1, Ntaba court | 3.3, 5 |
+| `temple_court` | The Temple Court | done 2026-12-05: dropped; T1 on the overworld (site `temple`) | Lost temple T1, Ntaba court | 3.3, 5 |
 | `temple_sewer` | The Sewers | keep, redraw | T2 | 5 |
 | `temple_maze` | The Labyrinth | rename (D9) | "The Maze", T3 | 3.5a |
-| `temple_palace`, `_up`, `_stair`, `temple_wall` | Palace, wall | keep, redraw | T4 | 5 |
+| `temple_palace`, `_up`, `_stair`, `temple_wall` | Palace, wall | done 2026-12-05: `_up`, `temple_wall` dropped; rest kept, relinked | T4 | 5 |
 | `temple_ritual` | The Ritual Chamber | keep, redraw | T5, the Eater | 5 |
 | `ember_hall` | The Cinder Hall | redraw | Exeomo area 1, rim and salt floor (Chief Mboa's Cinder Caves) | 5 |
 | `ember_warrens`, `ember_barracks`, `ember_jail` | goblin areas | redraw | area 1 Cinder Caves | 5 |

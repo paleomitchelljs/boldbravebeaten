@@ -565,7 +565,7 @@ bogPatrol: {name: Bogfolk patrol, blurb: Three bogfolk., group: [bogfolk, bogfol
 scaleward:
   name: Suracayl warrior
   blurb: A Suracayl warrior with a warhammer and a tail that sweeps legs. It was here before you were.
-  faction: suracayl
+  faction: ntaba
   xp: 55
   parts: {suracayl_scale: [1, 2]}
   tier: 3
@@ -585,7 +585,7 @@ scalewardPair: {name: Suracayl warriors, blurb: Two Suracayl warriors., group: [
 suracaylSkink:
   name: Suracayl skink
   blurb: "Quick Suracayl of the labyrinth. Raking claws, slick scales. Weak alone; they come in threes."
-  faction: suracayl
+  faction: ntaba
   xp: 30
   parts: {suracayl_scale: [0, 1]}
   tier: 2
@@ -603,7 +603,7 @@ suracaylSkinkPair: {name: Suracayl skinks, blurb: Two Suracayl skinks., group: [
 suracaylVaranus:
   name: Suracayl varanus
   blurb: "Heavy monitor-folk of the pyramid. Claws, bite, tail. Carries nothing; needs nothing."
-  faction: suracayl
+  faction: ntaba
   xp: 60
   parts: {suracayl_scale: [1, 2]}
   tier: 3
@@ -621,7 +621,7 @@ suracaylVaranusPair: {name: Suracayl varanus pair, blurb: Two Suracayl varanus.,
 templeGorilla:
   name: Temple gorilla
   blurb: "A great ape the Suracayl keep to guard the palace. Long arms, a crushing grip. Nothing on it but its hide."
-  faction: suracayl
+  faction: ntaba
   xp: 70
   parts: {gorilla_pelt: 1}
   tier: 2
@@ -639,7 +639,7 @@ templeGorillaPair: {name: Temple gorillas, blurb: Two temple gorillas., group: [
 dreadShaman:
   name: Dread shaman
   blurb: "A Suracayl priest in a bone mask. Bolts of decay, a word of fear, a staff for anyone who gets close."
-  faction: suracayl
+  faction: ntaba
   xp: 150
   armorItem: {type: padded, coverage: full}
   traits: {tempo: 3, suracayl: true, finishes: true}
@@ -660,7 +660,7 @@ dreadShaman:
 venril:
   name: Venril
   blurb: "The master of the palace, floating above its throne. The dead rise at its word."
-  faction: suracayl
+  faction: ntaba
   xp: 250
   traits: {tempo: 3.5, suracayl: true}
   parts: {suracayl_scale: 3}
@@ -1880,3 +1880,70 @@ tollBreaker:
   armorItem: {type: leather, coverage: half}
   craft: average
   keepUnarmed: true
+
+# ---- Lost temple (docs/world/dungeons/lost_temple.md). Breath (Statues inert between surges) not built: awake always.
+breathingStatue:
+  name: Breathing Statue
+  blurb: "A hollow guardian of clay, driven by the temple's steam through pipes and hide bladders. Blades skid; hammers and picks crack it. Slow."
+  faction: grave_cult
+  xp: 90
+  parts: {golem_clay: [0, 1]}
+  tier: 4
+  level: 4
+  glyph: "🗿"
+  sprite: {art: clay-golem, kind: skeleton_warrior, scale: 1.3, tint: "#a89070"}
+  attrs: {STR: 8, CON: 6, DEX: 3, SPD: 3, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 1}
+  natural: [golemFists]
+  armor: golemBody
+  traits: {size: 1.2, tireless: true, golem: true, resist: {S: 1.3, P: 1.1, B: 0, fire: 0, mind: 0, life: 0}}
+  feats: {}
+midwife:
+  name: The Midwife
+  blurb: "The greatest Statue, kneeling in the vent with the Stranger's Eye in its hands. It drinks from the vent itself: always awake."
+  faction: grave_cult
+  xp: 400
+  parts: {golem_clay: [2, 3]}
+  tier: 5
+  level: 6
+  glyph: "🗿"
+  sprite: {art: clay-golem, kind: skeleton_warrior, scale: 2.0, tint: "#c0a080"}
+  attrs: {STR: 13, CON: 12, DEX: 3, SPD: 3, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 4}
+  natural: [golemFists]
+  armor: golemBody
+  traits: {size: 1.6, tireless: true, golem: true, resist: {S: 1.5, P: 1.2, B: 0, fire: 0, mind: 0, life: 0}}
+  feats: {}
+eater:
+  name: The Eater
+  blurb: "A blind white salamander longer than a riverboat, translucent, pink gills feathered like a fan. What came back of the Mother. Hunts by ripple and smell."
+  faction: wilds
+  xp: 900
+  tier: 5
+  level: 7
+  glyph: "🦎"
+  sprite: {art: alligator, kind: orc, scale: 2.2, tint: "#e8e0e8"}
+  attrs: {STR: 20, CON: 20, DEX: 5, SPD: 5, INT: 1, WIL: 8, WIS: 6, CHA: 1}
+  skills: {melee: 6, athletics: 6}
+  natural: [gatorJaws, tail]
+  armor: gatorHide
+  traits: {size: 2.2, constrict: {stamina: 8, harm: 2}, slippery: 2, finishes: true, tempo: 2}
+  feats: {pin: 1}
+  policy: {grappler: true}
+blindCrawler:
+  name: Blind crawler
+  blurb: "White, eyeless, as long as a spear. Swarms on vibration."
+  faction: wilds
+  xp: 12
+  parts: {beetle_chitin: [0, 1]}
+  tier: 1
+  level: 1
+  glyph: "🐛"
+  sprite: {art: lava-beetle, kind: orc, scale: 0.7, tint: "#e8e4dc"}
+  attrs: {STR: 4, CON: 4, DEX: 5, SPD: 6, INT: 1, WIS: 4, CHA: 1}
+  skills: {melee: 1}
+  natural: [mandibles]
+  armor: chitin
+  traits: {}
+  feats: {}
+

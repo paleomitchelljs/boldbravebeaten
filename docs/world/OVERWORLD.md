@@ -300,7 +300,7 @@ Opens on = first map; "new" = built in phase 5.
 | Karvar cellars | bz_8_8 [54,48] | in Karvar | `mill_cellars` | -> Deep Den (bible) |
 | Exeomo mine | bz_5_8 [16,42] | trail | `ember_hall` | `ember_duct` (side duct: open ruling) |
 | Ice fortress | bz_8_7 [45,0] | trail from `tsitnii` | new | — |
-| Lost temple | bz_6_5 [0,13] | trail | `temple_court` | `temple_sewer` |
+| Lost temple | bz_6_5 (court on the surface, 2026-12-05) | trail | `temple_maze`, `temple_court2` | `temple_sewer`, `temple_deep` |
 | Labyrinth | bz_4_9 [51,45] | trail | `labyrinth` (tools/labyrinth.js) | — |
 | Drowned Ingouma | bz_5_10 [16,26] | trail from `ixiumu` | new (upper) | deep -> Tithe Road (bible) |
 | Chejeumu | bz_5_10 [16,61] | trail | `sarnak_fort` (recast, D4) | — |
