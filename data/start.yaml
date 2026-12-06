@@ -178,7 +178,7 @@ recruits:
 trials:
   - id: tevax
     label: "Trial: Tevax alone (level 8)"
-    go: {to: temple_court, arrive: "<"}
+    go: {to: bz_6_5, arrive: а}
     party:
       # A death knight: mostly martial, in Ebony Mail with the silk sash, and able to raise the dead. Raise sits deep
       # in the magic tree (8 magic feats with Battle Casting), more than a level-8 budget of 10 leaves for fighting, so

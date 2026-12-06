@@ -1,5 +1,13 @@
 # Simulation findings
 
+## Lost temple (2026-12-05; World 5.1 row 3)
+New monsters, M measured (target): `blindCrawler` 0.32 (0.35); `breathingStatue` 2.7 (2); `midwife` 2.7 (3.5);
+`eater` 2.2 (6+, epic). Statues and the Eater ignore attribute changes (golem body, grapple carry them): left for the
+breath rule (Statues inert between surges) and the Eater's water. `--enc` win % 2 / 3 heroes: court raiders 75/100;
+sewer crawlers 94/100, diggers 94/100; maze-lizards 94/100; maze Statue (1) 0/50; pyramid archers 88/100, Statue
+(2) 0/0 -> 1; palace Statue (2) 0/0 -> (1) 13/38; Midwife 6/31; Eater 31/81. Statue groups cut to one each until breath.
+Pace (steps to see all): sewer 188, maze 296, pyramid 330, palace 130, Keeper's stair 33, ritual 11, Deep 87.
+
 ## Karvar cellars (2026-12-05; World 5.1 row 2)
 `lizardSkeleton` (new; `lizardfolk-skeleton` art): M 1.3-1.5 at L2 whatever its attributes (tireless, undead, slash
 resist 0.5 carry it); set tier 3, one per room. `--enc` 2 / 3 heroes: shrines guards (1) 88/100; breach raiders 100/100;

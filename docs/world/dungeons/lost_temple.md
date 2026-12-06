@@ -1,5 +1,5 @@
 # Lost temple
-Status: draft. Bible: `notes/bible/drafts/dungeons_road_wastes.md`, "The lost temple" (areas T1-T5, "Elders and powers", "Three ways through", "Ties", "Art"); `epics.md` (Scale 4 ties).
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `lost-temple`), interiors kept. Bible: `notes/bible/drafts/dungeons_road_wastes.md`, "The lost temple" (areas T1-T5, "Elders and powers", "Three ways through", "Ties", "Art"); `epics.md` (Scale 4 ties).
 
 Tier I-III. Door: bz_6_5 [0,13] (OVERWORLD §7). Open land there L3; area 1 L2 (§6, gap -1).
 
@@ -117,9 +117,30 @@ Holdovers rewritten from the bible (AUDIT): `temple_waters` (Drowned Banks, Ysa)
 - Checks after maps: `node tools/walls.js`, `node tools/diagonals.js`, `node tools/joins.js`, `node tools/validate.js`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (T1, T5d) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [x] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Area | Place | What |
+|---|---|---|
+| T1, T1w | layout site `temple` (stamp 60 × 46, bz_6_5) | walled court (sandstone `◰`), pyramid great stair `а`, maze gate `б`, sewer grate `в`, Long Stone, Listener's niche, water-door, six clutch-houses, two cold pools with nests, gardens, Tuku's fire, watch-posts (docile), villagers, the breach (sapling trap `ж`), south gate (flagstone `ц`), the Mother's Eye (water stair `х` <-> T5d, alligators), Thaarnou's camp, Iisa on the trail. Wall-tops not walkable (no raised layer) |
+| T2 | `temple_sewer` (map kept) | grate `G` <-> court; outfall `O` -> Eye; blind crawlers; Thaarnou's diggers (`goblinMiner`, peace `thaarnou_water`); youngest clutch (docile); source grating note |
+| T3 | `temple_maze` (map kept) | gate `N` <-> court; maze-lizards (`raptor`); youngest clutch (docile); Statue Gallery (1 Statue) |
+| T4 | `temple_court2` (map kept) | great stair `G` <-> court; causeway `P` <-> palace; eldest (docile); a Statue on the second tier; Thaarnou's archers on the third tier and the summit; pyramid well dropped |
+| T4p | `temple_palace` (map kept) | causeway `W`; the Empty Seat; the dais note (`ntaba_name_read`, the diadem); murals (`read_palace_frieze`); 1 Statue; Venril, skeleton dropped |
+| T4u | `temple_palace_up` | dropped |
+| T5k | `temple_palace_stair` ("The Keeper's Stair", map kept) | Nyumbe; 1 Statue (peace `nyumbe_leads`) |
+| T5 | `temple_ritual` (map kept) | the Midwife (`midwife`; `midwife_broken`), the Midwife's hands note (the Eye), feeding channel `E` -> T5d; Avatar dropped |
+| T5d | `temple_deep` 36 × 16, new | the Eater (peace `eater_stilled`; `ntaba_eater_dead`), crawlers, stone ribs, tally marks, a shed tooth (`eater_tooth`); swim out `X` -> the Eye |
+
+Departures: site moved [-92.5, -8.5] -> [-90.0, -9.77] so the court lies in one place, not across two place edges.
+Interior maps kept as drawn (bible layouts and sizes not matched); `temple_court`, `temple_wall` dropped (T1 on the
+surface). Faction `suracayl` -> `ntaba` (neutral, start 0); new `thaarnou_band`, `iisa_band`. NPCs: Old Mazi, Ijuba,
+Nyumbe, Tuku, villagers, Thaarnou, Old Iisa. Monsters: `breathingStatue`, `midwife`, `eater`, `blindCrawler`.
+Not built: breath (Statues always awake; one per group until it is), scald, the wall vote, the stillable Eater
+(`eater_stilled` set by nothing), the Eye item, the Rite, quests (The Cooling etc.; `temple_waters`, `palace_throne`
+holdovers kept), the green pocket's jungle, raised wall-tops, sealing the breach, Iisa's climb.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. T1 on the surface or behind a door? The rule says a village is walked on the overworld. Rec: door map as OVERWORLD §7 now says (T1 is a dungeon area with 4 encounters, Tier I; the stamp draws the pyramid and wall on the overworld as landmark). If surface: T1 rows become a stamp and `temple_wall` joins it as raised wall tiles. Lead (2026-11-30): CLAUDE.md rules a settlement or ruin built on the surface, walked on the overworld, or underground behind an entrance; a village on a door map breaks it. Default: surface parts on the overworld (stamp/overlay), only underground parts behind doors.
 2. Wall-top as its own place (archive option A) or a raised layer (B)? Rec: A until archers on the wall matter.
 3. Ntaba neutral by default; hostile only after standing falls. Rec: yes; the village is the setting for talkers, not a mob.

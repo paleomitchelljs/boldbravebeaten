@@ -1495,3 +1495,205 @@ mother_ghost:
       tag: the names
       text: "(You read the strip of hide aloud, grandmother to newest egg. At each name she nods.) All of them. Then they are not lost, only here. Go through. The cold will not stop you now."
 
+
+# ---- Lost temple (docs/world/dungeons/lost_temple.md). Bible: dungeons_road_wastes.md "The lost temple".
+old_mazi:
+  name: Old Mazi
+  title: Speaker of the Star-Fall Clutch
+  faction: ntaba
+  sprite: {art: dread-shaman, kind: rogue, tint: "#d8c080"}
+  glyph: "🦎"
+  look: Nearly blind, throat-fan faded to pale gold, clutch-cords knotted down her staff.
+  attrs: {WIS: 9, WIL: 9, CHA: 7, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 9
+  temperament: [loyal]
+  interests: [the count, the Mother, the old ways]
+  greeting: "Four hundred and twelve clutches. You want me to be the one who forgets?"
+  topics:
+    - id: count
+      label: "What is the count?"
+      need: 1
+      kind: info
+      tag: the count
+      text: "Every clutch, named for its year. Star-Fall. Goblin-Fire. Long-Rain. I say them at the solstice, all of them, and that is the whole of us. Before the first name, nothing is remembered."
+    - id: dais
+      label: "Who rules here?"
+      need: 2
+      kind: info
+      text: "No one. The seat on the dais is the Mother's. A stranger from the north sat on it once, with spears and a bronze crown. The clutches gave him to her. His crown is still on the step."
+    - id: cold
+      label: "Why are the pools cold?"
+      need: 3
+      kind: info
+      tag: the Mother
+      text: "The Mother is angry. The young trade with goblins and want iron. Three clutches of daughters, and this year no clutch at all. Ijuba says she turns in her sleep. Ijuba is young."
+
+ijuba:
+  name: Ijuba
+  title: The Listener (Quiet Clutch)
+  faction: ntaba
+  sprite: {art: lizardfolk-alt, kind: rogue, tint: "#b07040"}
+  glyph: "🦎"
+  look: Sits with one ear to the stone, fingers tapping time.
+  attrs: {WIS: 8, WIL: 6, CHA: 6, INT: 7}
+  disposition: 1
+  willingness: 3
+  courage: 4
+  patience: 8
+  temperament: [moral]
+  interests: [the Mother, the breaths]
+  greeting: "She breathes slower this year. I do not know why. I only know she does."
+  topics:
+    - id: breath
+      label: "What do you hear?"
+      need: 1
+      kind: info
+      tag: the breaths
+      text: "A surge, then quiet, then a surge. The Statues move when she breathes out. Since the cooling they wake only on every third breath. Count with me: one, two, and on three, stand still."
+    - id: below
+      label: "Something is wrong below"
+      need: 3
+      kind: info
+      text: "There is a cold note under the warm one. It came with the last rains. The old ones will not hear it. Go down the grate and listen in the channels, if you are not afraid of crawlers."
+
+nyumbe:
+  name: Nyumbe
+  title: Keeper of the Deep (Long-Rain Clutch)
+  faction: ntaba
+  sprite: {art: lizardfolk-alt, kind: rogue, tint: "#8a7a6a"}
+  glyph: "🦎"
+  look: Thin, scarred by hot water, smelling of sulphur.
+  attrs: {WIS: 8, WIL: 7, CHA: 5, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 7
+  temperament: [loyal]
+  interests: [the Mother, secrets]
+  greeting: "The Mother is below. Do not ask me what she looks like."
+  topics:
+    - id: below
+      label: "Take us below"
+      need: 4
+      kind: pass
+      once: true
+      requires: {standing: {faction: ntaba, min: 60}}
+      sets: [nyumbe_leads]
+      text: "You are in the count. Then come, at the feeding, and keep off the wet stone. Whatever you see, it is the Mother."
+    - id: eye
+      label: "What does the Midwife hold?"
+      need: 5
+      kind: info
+      tag: secrets
+      text: "(A long silence.) A piece of the Mother, the village says. Mazi and I know better. It is a scale, from a crown. Not hers. Ask me nothing more about it."
+
+tuku:
+  name: Tuku
+  title: Of the Goblin-Fire Clutch
+  faction: ntaba
+  sprite: {art: lizardfolk-alt, kind: rogue, tint: "#c06030"}
+  glyph: "🦎"
+  look: Young, crested, fan painted sunrise orange, a goblin-iron knife in the belt.
+  attrs: {WIS: 5, WIL: 6, CHA: 7, INT: 6}
+  disposition: 1
+  willingness: 3
+  courage: 7
+  patience: 3
+  temperament: [provincial]
+  interests: [iron, trade, the young]
+  greeting: "The old ones say the Mother is angry. I say the old ones are cold."
+  topics:
+    - id: trade
+      label: "What does Ntaba need?"
+      need: 1
+      kind: info
+      tag: trade
+      text: "Salt. Steel. A voice for the young clutches at the council, and for the daughters' clutches most. Bring salt or steel and the old ones will sit you by the Long Stone."
+    - id: raid
+      label: "The goblins?"
+      need: 2
+      kind: info
+      text: "Thaarnou's band comes through the breach in the dry season, for water and eggs. Iisa's band comes by the gate, to trade. Not all goblins are Thaarnou. The old ones don't know the difference."
+
+ntaba_villager:
+  name: Ntaba villagers
+  title: Of the middle clutches
+  faction: ntaba
+  sprite: {art: lizardfolk-alt, kind: rogue, tint: "#9a6a40"}
+  glyph: "🦎"
+  look: Small, brown, quilted cotton stiffened with brine, nets and gourd baskets.
+  attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 5
+  temperament: [loyal]
+  interests: [the Mother]
+  greeting: "(They speak an old tongue. You catch \"guest\", and \"the Long Stone\".)"
+  topics:
+    - id: who
+      label: "Ask about the village"
+      need: 1
+      kind: info
+      text: "(Through gestures and a few shared words.) Fish from the Eye, gourds on the old paving, eggs in the pools. The pools are cold. Go to the Long Stone; the old ones speak there."
+
+thaarnou:
+  name: Thaarnou
+  title: The Iron-Snake
+  faction: thaarnou_band
+  sprite: {art: goblin-warlord, kind: orc_warrior}
+  glyph: "👺"
+  look: A goblin war-chief with the band's only iron sword, lean with thirst.
+  attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 6}
+  disposition: -1
+  willingness: 2
+  courage: 8
+  patience: 3
+  temperament: [venal]
+  interests: [water, iron]
+  greeting: "Your god drinks. My children die of thirst. Which is the monster?"
+  topics:
+    - id: water
+      label: "Broker water-rights: one night a week at the water stair"
+      need: 4
+      kind: favor
+      once: true
+      sets: [thaarnou_water]
+      standing: {thaarnou_band: 20, ntaba: 5}
+      tag: water
+      text: "One night a week. Not the eggs. (He spits.) The lizards will never agree. If they do, I keep to it. Iron-Snake keeps his word; ask anyone still alive."
+
+old_iisa:
+  name: Old Iisa
+  title: "\"Moon\", a goblin shaman"
+  faction: iisa_band
+  sprite: {art: goblin-shaman, kind: orc_rogue, scale: 0.8}
+  glyph: "🌙"
+  look: Tiny, in a cloak of bird skins, eyes on the pyramid's top.
+  attrs: {WIS: 8, WIL: 7, CHA: 6, INT: 6}
+  disposition: 1
+  willingness: 3
+  courage: 4
+  patience: 8
+  temperament: [moral]
+  interests: [the sun, true things]
+  greeting: "I am old. I want to see one true thing."
+  topics:
+    - id: climb
+      label: "What do you want?"
+      need: 1
+      kind: info
+      tag: true things
+      text: "To stand on the pyramid's top at the solstice and see the sun born. The lizards will not let a goblin climb. Thaarnou's archers shoot anyone who stands there. I am patient. I am also old."
+    - id: salt
+      label: "Trade salt"
+      need: 2
+      kind: favor
+      once: true
+      requires: {item: salt}
+      takes: salt
+      standing: {iisa_band: 10, ntaba: 3}
+      text: "Salt! The lizards will give a great deal for this. I give you a blessing, which is worth less, but it is mine."

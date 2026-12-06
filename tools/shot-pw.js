@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // tools/shot.sh by Playwright, for where headless Chrome's --virtual-time-budget never ends (the cloud container).
-//   node tools/shot-pw.js out.png "Game.newGame(BBB.World.presetParty()); Game.travel({to: 'temple_court', arrive: '<'});"
+//   node tools/shot-pw.js out.png "Game.newGame(BBB.World.presetParty()); Game.travel({to: 'temple_maze', arrive: 'N'});"
 // SIZE=w,h sets the viewport (default 1280,900; a phone: SIZE=390,844). Serves this folder on port 8765 (starts a server
 // if none is there). The script runs in the page as the body of an async function (so it may `await`), with
 // Game = BBB.UI.Game; the page renders after it. Lines it logs starting "SHOT" are printed here, with page errors.

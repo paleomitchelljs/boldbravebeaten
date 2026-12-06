@@ -5,12 +5,12 @@ const assert = require('node:assert/strict');
 const B = require('./load.js');
 const { World, Explore, Rand, Content } = B;
 
-test('sewers: the gatehouse well goes down and back up; the labyrinth and pyramid wells only down', () => {
+test('sewers: the court grate goes down and back up; the maze\'s false door only down', () => {
   const pl = Content.world.places;
-  assert.equal(pl.temple_wall.legend.W.kind, 'stairs');
-  assert.equal(pl.temple_wall.legend.W.to, 'temple_sewer');
-  assert.equal(pl.temple_sewer.legend.G.to, 'temple_wall');
-  for (const id of ['temple_maze', 'temple_court2']) {
+  assert.equal(pl.bz_6_5.legend['в'].kind, 'stairs');
+  assert.equal(pl.bz_6_5.legend['в'].to, 'temple_sewer');
+  assert.equal(pl.temple_sewer.legend.G.to, 'bz_6_5');
+  for (const id of ['temple_maze']) {
     assert.equal(pl[id].legend.W.kind, 'drop');
     assert.equal(pl[id].legend.W.to, 'temple_sewer');
   }

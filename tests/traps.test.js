@@ -8,7 +8,8 @@ const { World, Explore, Skills, Traps, Terrain, Combat, Character: C, Enemies, I
 
 const fresh = (seed) => { Rand.seed(seed || 1); return World.create(World.presetParty(), { log: false }); };
 const legend = (place, ch) => Content.world.places[place].legend[ch];
-const sapling = () => legend('temple_court', 'S');
+const sapling = () => legend('bz_6_5', 'ж');
+const TX = 9, TY = 40;   // the sapling, inside the temple court's breach (bz_6_5)
 const roller = async (req) => Array.from({ length: req.count }, () => Rand.d(req.sides));
 const byName = (w, n) => World.party(w).find((c) => c.name === n);
 
@@ -21,11 +22,11 @@ function rigged(margin, fn, fumble) {
   try { return fn(); } finally { Skills.groupCheck = g; Skills.check = c; }
 }
 
-// The temple court's gate, the party two squares short of the sapling trap at (4, 15), facing east.
+// The temple court's breach, the party two squares short of the sapling trap at (TX, TY), facing east.
 function atGate(seed) {
   const w = fresh(seed);
-  Explore.enter(w, 'temple_court', '<');
-  w.explore.x = 2; w.explore.y = 15; w.explore.dir = 1;
+  Explore.enter(w, 'bz_6_5', 'в');
+  w.explore.x = TX - 2; w.explore.y = TY; w.explore.dir = 1;
   w.peaceful = false;
   return w;
 }
@@ -34,17 +35,17 @@ test('traps: finding by degrees: nothing, the tell, the square, the square and i
   const want = [[-6, {}], [-2, { wary: true }], [1, { wary: true, found: true }], [4, { wary: true, found: true, known: true }]];
   for (const [margin, got] of want) {
     const w = atGate(3);
-    w.explore.x = 3; // beside it: the passive look
+    w.explore.x = TX - 1; // beside it: the passive look
     rigged(margin, () => Explore.turn(w, 0));
-    const st = Explore.state(w, 4, 15);
+    const st = Explore.state(w, TX, TY);
     for (const k of ['wary', 'found', 'known']) assert.equal(!!st[k], !!got[k], `margin ${margin}: ${k}`);
-    assert.equal(Explore.cell(w, 4, 15).solid, !!got.found, 'a found trap stands in the way; a tell does not');
+    assert.equal(Explore.cell(w, TX, TY).solid, !!got.found, 'a found trap stands in the way; a tell does not');
   }
 });
 
 test('traps: the tell gives text but no square; knowing (reveal) gives the working without a roll', () => {
   const w = atGate(4);
-  w.explore.x = 3;
+  w.explore.x = TX - 1;
   const ev = rigged(-2, () => Explore.turn(w, 0)).events;
   assert.ok(ev.some((e) => /Something is off here: a sapling/.test(e.text)));
   // Knowledge beats skill: a trap whose reveal holds is made out whatever the roll.
@@ -53,44 +54,44 @@ test('traps: the tell gives text but no square; knowing (reveal) gives the worki
   try {
     const w2 = atGate(5);
     World.setFlag(w2, 'knows_snares');
-    w2.explore.x = 3;
+    w2.explore.x = TX - 1;
     const ev2 = rigged(-20, () => Explore.turn(w2, 0)).events;
-    assert.ok(Explore.state(w2, 4, 15).known);
+    assert.ok(Explore.state(w2, TX, TY).known);
     assert.ok(ev2.some((e) => /You know this one/.test(e.text)));
   } finally { delete def.reveal; }
 });
 
 test('traps: the facing prompt offers the ways past, by what is known and carried', () => {
   const w = atGate(6);
-  w.explore.x = 3;
+  w.explore.x = TX - 1;
   rigged(1, () => Explore.turn(w, 0));
   let ids = Explore.facing(w).actions.map((a) => a.id);
   assert.ok(ids.includes('disarm') && ids.includes('leap') && ids.includes('mark'));
   assert.ok(!ids.includes('stone') && !ids.includes('pole'), 'the working unknown: no stone; no pole carried');
   World.addGood(w, 'pole', 1);
-  Explore.state(w, 4, 15).known = true;
+  Explore.state(w, TX, TY).known = true;
   ids = Explore.facing(w).actions.map((a) => a.id);
   assert.ok(ids.includes('pole') && ids.includes('stone') && ids.includes('shield'), ids.join());
 });
 
 function facingFound(seed) {
   const w = atGate(seed);
-  w.explore.x = 3;
-  Object.assign(Explore.state(w, 4, 15), { wary: true, found: true, known: true, passive: true, passiveNear: true });
+  w.explore.x = TX - 1;
+  Object.assign(Explore.state(w, TX, TY), { wary: true, found: true, known: true, passive: true, passiveNear: true });
   return w;
 }
 
 test('traps: disarm: success makes it safe; a fumble springs it on the one disarming, who knew it was coming', async () => {
   let w = facingFound(7);
   let r = rigged(2, () => Explore.act(w, 'disarm'));
-  assert.ok(Explore.state(w, 4, 15).disarmed);
+  assert.ok(Explore.state(w, TX, TY).disarmed);
   assert.ok(!r.pending);
-  assert.ok(!Explore.cell(w, 4, 15).solid);
+  assert.ok(!Explore.cell(w, TX, TY).solid);
   w = facingFound(8);
   const t0 = w.minutes;
   r = rigged(-3, () => Explore.act(w, 'disarm'), true);
   assert.ok(w.minutes - t0 >= 10, 'time passes');
-  assert.ok(Explore.state(w, 4, 15).sprung);
+  assert.ok(Explore.state(w, TX, TY).sprung);
   const more = await r.pending;
   const who = Skills.best(World.active(w), 'trapcraft');
   assert.ok(more.some((e) => e.text.includes(who.name)), 'it is the disarmer it catches: ' + JSON.stringify(more));
@@ -99,13 +100,13 @@ test('traps: disarm: success makes it safe; a fumble springs it on the one disar
 test('traps: leap and edge: the party ends past it; the first to fall short in marching order sets it off', async () => {
   let w = facingFound(9);
   let r = rigged(1, () => Explore.act(w, 'leap'));
-  assert.deepEqual([w.explore.x, w.explore.y], [5, 15]);
-  assert.ok(!Explore.state(w, 4, 15).sprung && !r.pending);
+  assert.deepEqual([w.explore.x, w.explore.y], [TX + 1, TY]);
+  assert.ok(!Explore.state(w, TX, TY).sprung && !r.pending);
   w = facingFound(10);
   sapling().bypass = ['edge'];
   try { r = rigged(-1, () => Explore.act(w, 'edge')); } finally { delete sapling().bypass; }
-  assert.deepEqual([w.explore.x, w.explore.y], [5, 15]);
-  assert.ok(Explore.state(w, 4, 15).sprung);
+  assert.deepEqual([w.explore.x, w.explore.y], [TX + 1, TY]);
+  assert.ok(Explore.state(w, TX, TY).sprung);
   const lead = World.active(w)[0];
   const more = await r.pending;
   assert.ok(r.events.some((e) => e.text === `${lead.name} puts a foot wrong.`));
@@ -117,12 +118,12 @@ test('traps: spring it from a distance (a pole, a stone: loud, nobody hurt), und
   World.addGood(w, 'pole', 1);
   const d0 = w.explore.danger || 0;
   let r = Explore.act(w, 'pole');
-  assert.ok(Explore.state(w, 4, 15).sprung);
+  assert.ok(Explore.state(w, TX, TY).sprung);
   assert.deepEqual(await r.pending, [], 'nobody stands on it');
   assert.ok((w.explore.danger || 0) > d0, 'loud: it counts toward wanderers');
   w = facingFound(12);
   r = Explore.act(w, 'stone');
-  assert.ok(Explore.state(w, 4, 15).sprung, 'a wire is set off by a thrown stone');
+  assert.ok(Explore.state(w, TX, TY).sprung, 'a wire is set off by a thrown stone');
   w = facingFound(13);
   r = Explore.act(w, 'shield');
   const bearer = World.active(w).find((c) => C.shieldReady(c));
@@ -130,7 +131,7 @@ test('traps: spring it from a distance (a pole, a stone: loud, nobody hurt), und
   assert.ok(more.some((e) => e.text.includes(bearer.name)), JSON.stringify(more));
   w = facingFound(14);
   Explore.act(w, 'mark');
-  assert.ok(Explore.state(w, 4, 15).marked && !Explore.state(w, 4, 15).sprung);
+  assert.ok(Explore.state(w, TX, TY).marked && !Explore.state(w, TX, TY).sprung);
   assert.ok(!Explore.facing(w).actions.some((a) => a.id === 'mark'));
 });
 
@@ -139,8 +140,8 @@ test('traps: walked onto unseen, it strikes the first in marching order', async 
   // Put Cyrus in front.
   const cy = byName(w, 'Cyrus');
   w.partyIds = [cy.id].concat(w.partyIds.filter((id) => id !== cy.id));
-  Object.assign(Explore.state(w, 4, 15), { passive: true, passiveNear: true });
-  w.explore.x = 3;
+  Object.assign(Explore.state(w, TX, TY), { passive: true, passiveNear: true });
+  w.explore.x = TX - 1;
   const r = Explore.move(w, 0);
   assert.ok(r.events.some((e) => e.type === 'trap'));
   const more = await r.pending;
@@ -222,15 +223,15 @@ test('traps in a fight: a foe shoved onto a trap the party has found springs it;
 
 test('traps in a fight: a fight on the map lays its live traps as hidden terrain, and writes back what sprang', () => {
   const w = fresh(30);
-  Explore.enter(w, 'temple_court', '<');
-  w.explore.x = 3; w.explore.y = 15;
-  const def = legend('temple_court', 'g');
-  Battle.start(w, Object.assign({ name: 'Gate' }, Explore.encounterSpec(w, def)), { ctx: { x: 6, y: 15 } });
+  Explore.enter(w, 'bz_6_5', 'в');
+  w.explore.x = TX - 1; w.explore.y = TY;
+  const def = legend('bz_6_5', 'п');
+  Battle.start(w, Object.assign({ name: 'Breach' }, Explore.encounterSpec(w, def)), { ctx: { x: TX + 2, y: TY } });
   const enc = w.battle.enc, A = w.battle.arena;
-  const f = Terrain.at(enc, 4 - A.ox, 15 - A.oy).find((x) => x.kind === 'trap');
+  const f = Terrain.at(enc, TX - A.ox, TY - A.oy).find((x) => x.kind === 'trap');
   assert.ok(f, 'the sapling trap is in the fight');
   assert.ok(f.hidden && f.knownBy.includes('enemy') && !f.knownBy.includes('party'), JSON.stringify(f.knownBy));
   f.sprung = true;
   Battle.finish(w, 'fled');
-  assert.ok(Explore.state(w, 4, 15).sprung && Explore.state(w, 4, 15).found);
+  assert.ok(Explore.state(w, TX, TY).sprung && Explore.state(w, TX, TY).found);
 });
