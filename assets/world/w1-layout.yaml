@@ -1080,9 +1080,60 @@ sites:
   - id: labyrinth
     at: [-68.5, -1.0]
     level: 4
-    stamp: ["·····", "··L··", "·····"]
+    # bible area 1 grid at 2x (walls 2 thick): the Outer Ring on the massif, the Tithe Stair, King-Town on the shore.
+    stamp:
+      - "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+      - "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+      - "@@Ի·@@··········@@··············@@··········@@··············@@··········@@··@@"
+      - "@@··@@··········@@··············@@··········@@··············@@··········@@··@@"
+      - "@@··@@··@@@@@@··@@··@@@@@@@@@@··@@··@@@@@@··@@··@@@@@@@@@@··@@··@@@@@@··@@··@@"
+      - "@@··@@··@@@@@@··@@··@@@@@@@@@@··@@··@@@@@@··@@··@@@@@@@@@@··@@··@@@@@@··@@··@@"
+      - "@@······@@······@@······@@······@@··@@··········@@··Ե···@@······@@······@@··@@"
+      - "@@······@@······@@······@@······@@··@@··········@@······@@······@@······@@··@@"
+      - "@@@@@@··@@··@@@@@@@@@@··@@··@@@@@@··@@@@@@@@@@@@@@··@@··@@@@@@@@@@··@@@@@@··@@"
+      - "@@@@@@··@@··@@@@@@@@@@··@@··@@@@@@··@@@@@@@@@@@@@@··@@··@@@@@@@@@@··@@@@@@··@@"
+      - "@@······@@··········@@··@@······@@··········@@······@@··········@@······@@··@@"
+      - "@@······@@··········@@··@@······@@··········@@······@@··········@@······@@··@@"
+      - "@@··@@@@@@@@@@@@@@··@@··@@@@@@··@@@@@@@@@@··@@··@@@@@@@@@@@@@@··@@@@@@··@@··@@"
+      - "@@··@@@@@@@@@@@@@@··@@··@@@@@@··@@@@@@@@@@··@@··@@@@@@@@@@@@@@··@@@@@@··@@··@@"
+      - "@@··········Դ·······@@······@@··········@@··@@··············@@······@@······@@"
+      - "@@··················@@······@@··········@@··@@··············@@······@@······@@"
+      - "@@@@@@@@@@··@@@@@@@@@@@@@@··@@@@@@@@@@··@@··@@@@@@@@@@@@@@··@@@@@@··@@@@@@··@@"
+      - "@@@@@@@@@@··@@@@@@@@@@@@@@··@@@@@@@@@@··@@··@@@@@@@@@@@@@@··@@@@@@··@@@@@@··@@"
+      - "@@··········@@··········@@··········@@······@@··········@@······@@··········@@"
+      - "@@··········@@··········@@··········@@······@@··········@@······@@··········@@"
+      - "@@··@@@@@@@@@@··@@@@@@··@@@@@@@@@@··@@@@@@@@@@··@@@@@@··@@@@@@··@@@@@@@@@@··@@"
+      - "@@··@@@@@@@@@@··@@@@@@··@@@@@@@@@@··@@@@@@@@@@··@@@@@@··@@@@@@··@@@@@@@@@@··@@"
+      - "@@··················@@··············Գ···················@@··············Զ···@@"
+      - "@@··················@@··································@@··················@@"
+      - "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Թ+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+      - "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@++@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+      - "····················++++++++++++++++++Բ·++++++++++++··························"
+      - "····················++++++++++++++++++··++++++++++++··························"
+      - "····;;;;;;····;;;;··············++················;;;;;;······;;;;············"
+      - "····;;;;;;····;;;;··············++················;;;;;;······;;;;············"
+      - "··;;;;Ա·;;;;··;;;;;;············++··············;;;;Է·;;;;····;;;;;;··········"
+      - "··;;;;··;;;;··;;;;;;············++··············;;;;··;;;;····;;;;;;··········"
+      - "····;;;;;;········;;············++················;;;;;;······················"
+      - "····;;;;;;········;;············++················;;;;;;······················"
+      - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Ը·~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+      - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~··~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
     legend:
-      L: {kind: prop, sprite: entry_labyrinth, label: "A stair cut down into red rock, worn by hooves (phase 5)", on: "·"}
+      Ա: {kind: npc, npc: lab_mourner, label: "The mourners' shrine: reed dolls for the taken", on: ";"}
+      Բ: {kind: note, label: "The Tithe Stair", text: "Where children were handed over for a century. The steps are worn into cups.", on: "+"}
+      Թ: {kind: monster, encounter: horngate, label: "The Horn Gate: a sentinel on the wall asks who sent you", on: "+"}
+      Գ: {kind: monster, encounter: sentinels, label: "Herd sentinels behind the gate", on: "·"}
+      Դ: {kind: note, sets: [howl_stones_learned], label: "The howl-stones", text: "Pierced stones that sing in the wind, each at its own pitch. Each pitch is a direction. Listen long enough and the Outer Ring draws itself in your head.", on: "·"}
+      Ե: {kind: monster, encounter: scavengers, label: "The broken wall: goblin scavengers", on: "·"}
+      Զ: {kind: monster, encounter: roost, label: "The griffon roost on a roofed section", on: "·"}
+      Է: {kind: note, sets: [twelfth_foundation_seen], label: "The twelfth foundation", text: "The last King-Town, left in 9915: a schoolroom, slates still on the benches. One slate has a name on it, and under it, in the same hand, a pair of horns.", on: ";"}
+      Ը: {kind: note, label: "The shore landing", text: "The Eyenome shore. Froglok boats from Ingouma's side put in here with mourners.", on: "·"}
+      Ի: {kind: stairs, to: lab_halls, at: U, sprite: none, label: "An inner passage under a roofed wall, toward the Horn-Halls", on: "·"}
+    encounters:
+      horngate: {foes: [{monster: minotaurSentinel}, {monster: minotaurSentinel}], docile: true, peaceFlags: [thread_named], text: "\"Who sent you?\" The wrong answer comes down off the wall."}
+      sentinels: {foes: [{monster: minotaurSentinel}, {monster: minotaurRaider}], peaceFlags: [thread_named], text: "Two of the Herd come round the bend, horns down."}
+      scavengers: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], text: "Goblins with sacks, very sorry to be seen."}
+      roost: {foes: [{monster: griffon}, {monster: griffon}], docile: true, text: "The griffons rise off the roof. Their nest holds a satchel."}
 
   # 6. Drowned Ingouma: built on the surface in phase 5; a broken stair down for now.
   - id: ingouma

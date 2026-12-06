@@ -2869,3 +2869,11 @@ subset(s, verdict == "FAIL")
 | miisib_granary/drowned (2 zombies) | 50% | 100% | kept |
 | bz_4_4/pressgang | 75% | 100% | kept |
 | nb_catacombs/bull (minotaur) | 94% | 100% | soft; Ruling 3 (level 5) not applied |
+
+## Labyrinth areas 1-2 (2026-12-05, `tools/tiers.js --n 16`)
+| Encounter | 2 heroes | 3 heroes |
+|---|---|---|
+| bz_4_9/sentinels (sentinel + raider) | 44% | 88% |
+| bz_4_9/scavengers | 81% | 100% |
+| lab_halls/westpatrol (raider + sentinel) | 63% | 94% |
+| lab_halls/eastpatrol (2 raiders) | 100% | 100% (unexplained; open item) |
