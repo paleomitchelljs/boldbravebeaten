@@ -2051,3 +2051,20 @@ unslept:
   natural: [claws]
   traits: {tireless: true, undead: true, resist: {P: 0.5}}
   feats: {}
+
+# ---- Inggomi (docs/world/dungeons/inggomi.md): the Lantern Order's quarantine wardens.
+lanternWarden:
+  name: Lantern warden
+  blurb: "A warden of the Lantern Order in a long scorched coat, a hooded lantern and a torch-spear. Burns what walks out."
+  faction: lantern_order
+  xp: 35
+  tier: 2
+  level: 3
+  glyph: "🔥"
+  sprite: {art: wolfpack-bandit, kind: warrior, tint: "#5a4a3a"}
+  loot: humanoid_purse
+  attrs: {STR: 7, CON: 7, DEX: 6, SPD: 6, INT: 6, WIL: 7, WIS: 6, CHA: 5}
+  skills: {melee: 2, perception: 2}
+  weapons: [spear]
+  armorItem: {type: leather, coverage: half}
+  craft: average

@@ -3537,11 +3537,11 @@ bz_5_1:
     "Ė": {kind: stairs, to: bz_5_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Iitanii", "on": "░"}
     "Ę": {kind: stairs, to: bz_5_2, at: "Ẁ", edge: true, sprite: none, label: "East, to Iitanii", "on": "⧖"}
     "Ě": {kind: stairs, to: bz_5_2, at: "Ẃ", edge: true, sprite: none, label: "East, to Iitanii", "on": "≈"}
-    "Ẹ": {kind: stairs, to: bz_5_2, at: "Ẅ", edge: true, sprite: none, label: "East, to Iitanii", "on": ","}
+    "Ẹ": {kind: stairs, to: bz_5_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Iitanii", "on": ","}
     "S": {kind: stairs, to: bz_6_1, at: "N", edge: true, sprite: none, label: "South, to Muulangmuuel", "on": "░"}
     "Š": {kind: stairs, to: bz_6_1, at: "N", edge: true, sprite: none, label: "South, to Muulangmuuel", "on": ","}
     "Ṡ": {kind: stairs, to: bz_6_1, at: "Ṅ", edge: true, sprite: none, label: "South, to Muulangmuuel"}
-  pockets: [{at: [73, 28], level: 4, r: 12, fade: 24}, {at: [84, -4], level: 2, r: 12, fade: 24}, {at: [48, 9], level: 2, r: 12, fade: 24}]
+  pockets: [{at: [84, 28], level: 4, r: 12, fade: 24}, {at: [84, -4], level: 2, r: 12, fade: 24}, {at: [48, 9], level: 2, r: 12, fade: 24}]
   encounters: {}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -3582,47 +3582,47 @@ bz_5_2:
     - "≈≋≈∷≈∷∷ɨ∷∷∷∷≈≈≈≈≈≈≈∷∷∷≈≈≈ǥ≈≈≈ǿ≈≈≈≈≈ǥ≈ǥ∷∷≡舷舸舸舸舸舸舸舸舸舸舸舸舸舸舸舸舑舍⊠⊠⊠⊠舑"
     - "Ẃ≈≈≈ɨ∷∷∷∷∷ʀ∷≈≈≈≈≈≈∷∷∷∷∷≈≈≈≈≈≈≈≈∷∷∷≈≈≈≈∷∷≡舅⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
     - "≈≈≈≈≈≈∷∷∷∷∷∷≈≈≈≈≈≈∷∷∷∷∷∷ǿ≈≈≈≈≈∷ʀ∷∷∷ǥ≈∷∷∷≡舅⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
-    - "Ẃ≈≈ǿ≈≈ʀ∷∷ŧ∷∷≈≈≈≈≈≈∷∷∷≈≈≈≈≈≈≈≈≈∷∷∷∷≈≈∷∷∷∷≡舅∷∷舺舺舺舺舺舔舔舔舔,,,,,,⊠⊠⊠⊠Ē"
-    - "Ẃ≋≈≈≈≈≈∷∷ŧ∷∷≈≈≈≈≈≈∷∷ŧ≈≈≈≈≈≋≈≈≈≈∷∷∷≈≈ŧ∷∷∷≡舅∷∷舺舺舺舺舺舔舔舔舔,,,,,,⊠⊠⊠⊠Ē"
-    - "Ẃ≈≈≈≈≋≈∷∷∷∷∷∷≈≈≈≈≈∷∷≈≈≈▓▓≈≈≈≈≈≈≈≈∷ƥ∷∷∷ɨ∷≡舅,,舺舺舺舺舺舔舔舔舔舻,,,,舘⊠⊠⊠⊠舘"
-    - "Ŵ∷ǿ≋≈≈≈ʀ∷∷ɨ∷∷≈≈≈≈≈ƙ≈≈≈≈≈≈≈≋≈≈≈≈≈≈∷∷∻∻∻∻,.舅,,舼舽舽舺舺舾舔舔舔,,,,,,⊠⊠⊠⊠Ē"
-    - "Ŵ∷≈≈≈≈ŧ∷∷∷∷∷∷∷≈≈≈≈∷≈≈ǥ≈≈≈≈≈≈≈≈ǿ≈≈≈ϻ∻ƨ∻≀,.舅⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
-    - "Ŵ∷≈≈≈≈≈∷r∷r∷∷ç≈≈≈∻∻≈≈≈≈≈≈ʀ≈α≈≈≈≈≈≈∻∻∻∻∻,.舅⊠⊠⊠⊠⊠⊠艁⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
-    - "Ŵ∷≈≈≈≋≈r∷Q∷r∷≈≋ǥ∻∻∻ǿ≈∷▓▓∷∷∻≈≈≈≈≈≈≈≈∻β∻,δ.舅,,艂艂艂艂艂艂,艂艂艂艂艂艂,,⊠⊠⊠⊠Ē"
-    - "Ŵ∷∷∷∷≈≈∷∷∷∷∷≈∷≈α∻∻∻≈∷∷∷∷∷∷∷∷∷≈≈≈≈∷∻,,,ε,.舅,,艂艂艂艂艂艂,艂艂艂艂艂艂艄,⊠⊠⊠⊠Ē"
-    - "Ŵ∷∷ƙ∷∷∷∷∷∷∷∷∷∷ŧ∻∻∻ζ∻∻∷∷ɨ∷∷∷∷∻∷∷ƙ∷∷η,,,,,.舅,,艂艂艂艂艂艂,艂艂艂艂艂艂,舘⊠⊠⊠⊠舘"
-    - "Ŵ∷∷∷∷∷∷∷∻∻∻∷∷∷∷,,,,,,,,,∷∷∻∻∻.∷∷∷∻∻,,,,ε.舅,,艅艂艂艂艂艂,艅艂艂艂艂艂,,⊠⊠⊠⊠Ē"
-    - "~~~~~~~~~~~~~~~~~~~~~~~~~~~,⊘⊘,,,,,,,,,,.舅⊠⊠⊠⊠⊠⊠⊠⊠艉⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
-    - "Ẅ蠀,,,~~~~~~~~~~~~~~~~~~~~~~,⊘⊘,,,,,,,,,,.舅⊠⊠⊠⊠艋⊠⊠艌⊠⊠⊠⊠⊠⊠⊠舍舍⊠⊠⊠⊠舍"
+    - "Ẃ≈≈≈≈≈∷∷∷ŧ∷∷≈≈≈≈≈≈∷∷∷≈≈≈≈≈≈≈≈≈∷∷∷∷≈≈∷∷∷∷≡舅∷∷舺舺舺舺舺舔舔舔舔,,,,,,⊠⊠⊠⊠Ē"
+    - "Ẅ≡≡≡Б≡≡≡≡;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;≡舅∷∷舺舺舺舺舺舔舔舔舔,,,,,,⊠⊠⊠⊠Ē"
+    - "Ŵ∷∷∷∷∷∷∷∷;⁖⁖⁖⁖;⁖⁖⁖⁖;∷∷∷∷;∷∷∷∷;∷∷∷∷;∷∷∷∷;≡舅,,舺舺舺舺舺舔舔舔舔舻,,,,舘⊠⊠⊠⊠舘"
+    - "Ŵ∷Г∷∷∷∷∷∷;⁖⁖⁖⁖⁖⁖⁖⁖⁖;∷∷∷∷;∷∷∷∷;∷∷∷∷;∷∷∷∷;.舅,,舼舽舽舺舺舾舔舔舔,,,,,,⊠⊠⊠⊠Ē"
+    - "Ŵ∷∷∷∷∷∷∷∷;⁖⁖;⁖⁖⁖⁖;⁖;∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷Д,;.舅⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
+    - "Ẅ≡≡≡≡≡≡≡≡П⁖⁖⁖⁖⁖⁖⁖⁖⁖∷∷∷∷;∷∷∷∷;∷∷∷∷∷∷∷∷,,;.舅⊠⊠⊠⊠⊠⊠艁⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
+    - "Ŵ∷∷∷∷∷∷∷∷;⁖⁖;⁖⁖Ж⁖⁖⁖∷∷∷∷;∷∷∷∷∷∷∷;∷∷∷,;,,;.舅,,艂艂艂艂艂艂,艂艂艂艂艂艂,,⊠⊠⊠⊠Ē"
+    - "Ŵ∷И∷∷∷∷∷∷;⁖⁖⁖⁖Ф⁖⁖⁖;∷∷∷∷;∷∷∷∷∷∷∷;∷∷,,,,,;.舅,,艂艂艂艂艂艂,艂艂艂艂艂艂艄,⊠⊠⊠⊠Ē"
+    - "Ŵ∷∷∷∷∷∷∷∷;⁖⁖;⁖⁖⁖⁖⁖⁖,,∷∷З∷∷∷∷,∷∷∷∷∷,,,,,;.舅,,艂艂艂艂艂艂,艂艂艂艂艂艂,舘⊠⊠⊠⊠舘"
+    - "Ŵ∷∷∷∷∷∷∷∷;⁖⁖⁖⁖⁖;⁖⁖;,,,,,∷;,,,,;∷∷,,;,,,;.舅,,艅艂艂艂艂艂,艅艂艂艂艂艂,,⊠⊠⊠⊠Ē"
+    - "∷∷∷∷∷∷∷∷∷;⁖⁖⁖⁖⁖⁖⁖⁖;,,,,;,,,,,,,Л,,,,,,,;.舅⊠⊠⊠⊠⊠⊠⊠⊠艉⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠⊠E"
+    - "Ŵ∷∷∷∷∷∷∷∷;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;.舅⊠⊠⊠⊠艋⊠⊠艌⊠⊠⊠⊠⊠⊠⊠舍舍⊠⊠⊠⊠舍"
     - "蠁蠁蠁,,~~~~~~~~~~~~~~~~~~~~~~,⊘⊘蠂蠂蠂,,蠂蠂蠂,,.舀舀舀舀舀舀舀舀舀舀舀舀舀舀舀舀舍舍⊠⊠⊠⊠舍"
     - "蠁蠁蠁,,~~~~~~~~~~~~~~~~~~~~~~,⊘⊘蠂蠂蠂,,蠂蠂蠂,,.舀舀舀舀舀舀舀舀舀舀舀舀舀舀舀舀舍舍⊠艎艏艐舍"
     - "蠃蠁蠁,,===~~~~~~~~~~~~~~~~~~~,⊘⊘蠂蠂蠂,,蠂蠂蠂,,.舁舂舂舂舂舂舂舂舂舂舂舂舂舂舂舂舑舍⊠⊠⊠⊠舑"
-    - "Ẅ,,,,~~⊘================⊘~~,⊘⊘蠄蠂蠂,,蠅蠂蠂,,.,,,,,,,,,,,,,,,,,,⊠⊠⊠⊠Ē"
-    - "Ẅ,蠆,,~~=~~~~~~~~~~~~~~~~=~~,⊘⊘,,,,,,,,...,,,,,,,,,,,,,,,,,,⊠⊠⊠⊠Ē"
-    - "Ẅ,,,,~~=~蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇~=~~,⊘⊘,蠈蠈蠈蠈蠈蠈,,,,,,,,,,,,,,,,,,,,,,⊠⊠⊠⊠Ē"
-    - "蠉,,,,~~=~蠊蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠊~=~~,⊘⊘,蠈蠈蠈蠈蠈蠈,θ,,,,,,,,,,,,,,,,,,,,.,,.Ė"
-    - "~~~~~~~=~蠋蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠋~=~~,⊘⊘,蠈蠈蠈蠈蠈蠈,,,,,,,,,,,,,,,,,,ι,,,,,,,Ē"
-    - "~~~~~~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,蠍蠈蠎蠎蠈蠈,,,,,,,,,,,,,θ,,,,,,κ,,λ≃≃Ę"
-    - "~~~~~~~=~蠋,,,,,,,,,蠏,,蠋~=~~,⊘⊘,,,,,,,,,,,,,ε,,,,,,,✿✿,,,,,,,≃≃≃Ē"
-    - "Ẅ,,,,~~=~蠋,,,,,蠐,,,,,,蠋~=~~,⊘⊘,,,,,,,,,,,,,κ,,κ,,,✿✿✿✿✿✿✿μ,κ≃≃,Ē"
-    - "Ẅ,,蠑,~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,,,,,,,,,,,,,,,,,,,,,✿✿✿✿✿✿,,,,,,Ě"
-    - "Ẅ,,,,~~=~蠋,,蠓蠓蠓蠓蠓蠓蠓蠓,,蠋~=~~,⊘⊘,,,,,,,,,,,,,,,,,,,,ι✿✿✿✿✿✿✿,,,,,Ě"
+    - "Ẉ,,,,~~⊘================⊘~~,⊘⊘蠄蠂蠂,,蠅蠂蠂,,.,,,,,,,,,,,,,,,,,,⊠⊠⊠⊠Ē"
+    - "Ẉ,蠆,,~~=~~~~~~~~~~~~~~~~=~~,⊘⊘,,,,,,,,...,,,,,,,,,,,,,,,,,,⊠⊠⊠⊠Ē"
+    - "Ẉ,,,,~~=~蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇~=~~,⊘⊘,蠈蠈蠈蠈蠈蠈,,,,,,,,,,,,,,,,,,,,,,⊠⊠⊠⊠Ē"
+    - "蠉,,,,~~=~蠊蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠊~=~~,⊘⊘,蠈蠈蠈蠈蠈蠈,ƙ,,,,,,,,,,,,,,,,,,,,.,,.Ė"
+    - "~~~~~~~=~蠋蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠋~=~~,⊘⊘,蠈蠈蠈蠈蠈蠈,,,,,,,,,,,,,,,,,,ϻ,,,,,,,Ē"
+    - "~~~~~~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,蠍蠈蠎蠎蠈蠈,,,,,,,,,,,,,ƙ,,,,,,ƨ,,ç≃≃Ę"
+    - "~~~~~~~=~蠋,,,,,,,,,蠏,,蠋~=~~,⊘⊘,,,,,,,,,,,,,α,,,,,,,✿✿,,,,,,,≃≃≃Ē"
+    - "Ẉ,,,,~~=~蠋,,,,,蠐,,,,,,蠋~=~~,⊘⊘,,,,,,,,,,,,,ƨ,,ƨ,,,✿✿✿✿✿✿✿β,ƨ≃≃,Ē"
+    - "Ẉ,,蠑,~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,,,,,,,,,,,,,,,,,,,,,✿✿✿✿✿✿,,,,,,Ě"
+    - "Ẉ,,,,~~=~蠋,,蠓蠓蠓蠓蠓蠓蠓蠓,,蠋~=~~,⊘⊘,,,,,,,,,,,,,,,,,,,,ϻ✿✿✿✿✿✿✿,,,,,Ě"
     - "蠔蠔,,,==⊘~蠋,,蠓蠓蠓蠓蠓蠓蠓蠓,,蠋~===⊘⊘⊘,蠕蠕蠕蠕蠕蠕,,,,,,,,,,,,,,✿✿✿✿✿✿,,,,,,Ě"
-    - "蠔蠔,,,~~=~蠋,,蠓蠓蠓蠓蠓蠓蠓蠓,,蠋~==蠖⊘⊘⊘,蠕蠕蠕蠕蠕蠕,,,,,,κ,,,,,,✿✿✿✿✿✿,,,,,,✿Ě"
-    - "蠘蠔,,,~~=~蠋,,蠓蠓蠓蠓蠓蠓蠓蠓,,蠋~=~~,⊘⊘蠙蠕蠕蠕蠕蠕蠕,,ι,,,,,,,,,✿✿✿✿✿,,,,,,,,✿Ě"
-    - "Ẅ,,,,~~=~蠋,,蠚蠓蠓蠓蠓蠓蠓蠓,,蠋~=~~,⊘⊘,蠛蠕蠕蠕蠕蠕,ν,,,,,,,,,θ,,,,,,,,,,,,ν✿Ě"
-    - "~~~~~~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,,,,,蠜,,,,,,,,,,ξ,,,,,,θ,ε,,,,,,,Ē"
-    - "~~~~~~~=~蠋,蠝,,,,,,,,蠝,蠋~=~~,⊘⊘,,,,,蠞,,,,,,,,π✿,,,,,,,,,κ,,,,,,εĒ"
-    - "~~~~~~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,,,,,,,,,,,,,,,,,,,,,,,,,,,κ,,,,,Ē"
-    - "~~~~~~~=~蠋,,蠟蠟,⊘⊘蠟蠟,,,蠋~=~~,⊘⊘蠂蠂蠂,蠂蠂蠂,,κ,,,,,,,,,,,,,,,,,θ,,,,,Ē"
-    - "Ẅ,,蠠蠠蠠~=~蠇蠇蠇蠟蠟,⊘⊘蠟蠟蠇蠇蠇蠇~=~~,⊘⊘蠂蠂蠂,蠂蠂蠂,,,,,,,,,,,,,,,,,,,,,,,,,,Ē"
-    - "Ẅ,,蠠蠠蠠~=~蠇蠇蠇蠟蠟,⊘⊘蠟蠟蠇蠇蠇蠇~=~~,⊘⊘蠂蠂蠂,蠂蠂蠂,,κ,,,ρ,,,,,,,,,,,μ,,,,,κκĒ"
-    - "蠡蠡蠡蠢蠠蠠~=~蠣蠌蠌蠤蠟,⊘⊘蠤蠟蠌蠌蠌蠥~=~~,⊘⊘蠅蠂蠂,蠦蠂蠂,,,,,,,,,,,,,,∵σ∵,,κ,,,,,κĒ"
-    - "蠡蠡蠡蠧,,~⊘=======⊘⊘===⊘===⊘~~,⊘⊘,,,,,,,,,,,,,,,,,,κ,⫶∵∵∵∵,,,,,,,,Ẹ"
-    - "蠡蠡蠡,蠨,==~~~~~~~蠩,蠪蠪蠪蠪蠪蠪,,~~,⊘⊘,蠫,,,,,,,,,,,,κ,,,,,⫶∵∵∵∵,,,,,,,,Ẹ"
+    - "蠔蠔,,,~~=~蠋,,蠓蠓蠓蠓蠓蠓蠓蠓,,蠋~==蠖⊘⊘⊘,蠕蠕蠕蠕蠕蠕,,,,,,ƨ,,,,,,✿✿✿✿✿✿,,,,,,✿Ě"
+    - "蠘蠔,,,~~=~蠋,,蠓蠓蠓蠓蠓蠓蠓蠓,,蠋~=~~,⊘⊘蠙蠕蠕蠕蠕蠕蠕,,ϻ,,,,,,,,,✿✿✿✿✿,,,,,,,,✿Ě"
+    - "Ẉ,,,,~~=~蠋,,蠚蠓蠓蠓蠓蠓蠓蠓,,蠋~=~~,⊘⊘,蠛蠕蠕蠕蠕蠕,δ,,,,,,,,,ƙ,,,,,,,,,,,,δ✿Ě"
+    - "~~~~~~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,,,,,蠜,,,,,,,,,,ε,,,,,,ƙ,α,,,,,,,Ē"
+    - "~~~~~~~=~蠋,蠝,,,,,,,,蠝,蠋~=~~,⊘⊘,,,,,蠞,,,,,,,,ζ✿,,,,,,,,,ƨ,,,,,,αĒ"
+    - "~~~~~~~=~蠋,,,,,,,,,,,,蠋~=~~,⊘⊘,,,,,,,,,,,,,,,,,,,,,,,,,,,ƨ,,,,,Ē"
+    - "~~~~~~~=~蠋,,蠟蠟,⊘⊘蠟蠟,,,蠋~=~~,⊘⊘蠂蠂蠂,蠂蠂蠂,,ƨ,,,,,,,,,,,,,,,,,ƙ,,,,,Ē"
+    - "Ẉ,,蠠蠠蠠~=~蠇蠇蠇蠟蠟,⊘⊘蠟蠟蠇蠇蠇蠇~=~~,⊘⊘蠂蠂蠂,蠂蠂蠂,,,,,,,,,,,,,,,,,,,,,,,,,,Ē"
+    - "Ẉ,,蠠蠠蠠~=~蠇蠇蠇蠟蠟,⊘⊘蠟蠟蠇蠇蠇蠇~=~~,⊘⊘蠂蠂蠂,蠂蠂蠂,,ƨ,,,η,,,,,,,,,,,β,,,,,ƨƨĒ"
+    - "蠡蠡蠡蠢蠠蠠~=~蠣蠌蠌蠤蠟,⊘⊘蠤蠟蠌蠌蠌蠥~=~~,⊘⊘蠅蠂蠂,蠦蠂蠂,,,,,,,,,,,,,,∵θ∵,,ƨ,,,,,ƨĒ"
+    - "蠡蠡蠡蠧,,~⊘=======⊘⊘===⊘===⊘~~,⊘⊘,,,,,,,,,,,,,,,,,,ƨ,⫶∵∵∵∵,,,,,,,,Ẹ"
+    - "蠡蠡蠡,蠨,==~~~~~~~蠩,蠪蠪蠪蠪蠪蠪,,~~,⊘⊘,蠫,,,,,,,,,,,,ƨ,,,,,⫶∵∵∵∵,,,,,,,,Ẹ"
     - "蠭蠡蠡,,,~~~~~~~~~,,蠪蠪蠪蠪蠪蠪蠮,~~,⊘⊘,蠯蠯蠯蠯,,,,,,,,,,,,,,,⫶∵∵∵∵,,,,,,,,Ẹ"
-    - "Ẅ,,,,,~~~~~~~~~,,蠪蠪蠪蠪蠪蠪,,~~,⊘⊘,蠯蠯蠯蠯,,,,,,,κκ,,,,,,,∵∵τ∵θ,,,,,,,Ē"
-    - "~~~~~~~~~~~~~~~,,蠱蠪蠲蠲蠪蠪,,~~,⊘⊘,蠯蠯蠯蠯,,,,,,,,,,,,,,κ✿∵σ∵∵,,,,,,,,Ē"
+    - "Ẉ,,,,,~~~~~~~~~,,蠪蠪蠪蠪蠪蠪,,~~,⊘⊘,蠯蠯蠯蠯,,,,,,,ƨƨ,,,,,,,∵∵ι∵ƙ,,,,,,,Ē"
+    - "~~~~~~~~~~~~~~~,,蠱蠪蠲蠲蠪蠪,,~~,⊘⊘,蠯蠯蠯蠯,,,,,,,,,,,,,,ƨ✿∵θ∵∵,,,,,,,,Ē"
     - "~~~~~~~~~~~~~~~S蠮SSSSS,蠳S~~SŠŠS蠴蠯蠵蠯SSSSSSSSSSSSSSṠṠṠȘȘṠṠṠṠṠṠṠSS,"
   legend:
     "舎": {kind: prop, sprite: none, label: "The wall of the Crown Ring", "on": "∷"}
@@ -3675,7 +3675,6 @@ bz_5_2:
     "艐": {kind: npc, npc: iitanii_07_naashjare, label: "Naashjare, militia guard", "on": ","}
     "舁": {kind: prop, sprite: ii_wall_h_l, label: "The city wall", "on": ","}
     "舂": {kind: prop, sprite: ii_wall_h_m, label: "The city wall", "on": ","}
-    "蠀": {kind: npc, npc: insoma_08_zhomega, label: "Zhomega, refugee", "on": ","}
     "蠁": {kind: prop, sprite: none, label: "A refugee's reed hut", "on": ","}
     "蠂": {kind: prop, sprite: none, label: "A reed hall on stilts", "on": ","}
     "蠃": {kind: prop, sprite: in_hut, label: "A refugee's reed hut", "on": ","}
@@ -3725,8 +3724,15 @@ bz_5_2:
     "蠳": {kind: prop, sprite: fr_stall_fish, label: "A fish raft", "on": ","}
     "蠴": {kind: prop, sprite: in_office, label: "The Lantern Order's Post", "on": ","}
     "蠵": {kind: enter, location: breach_wall, label: "The Lantern Order's Post", "on": ",", town: insoma, sprite: hu_milestone}
-    "r": {kind: prop, sprite: ruinwall, label: "A burned wall", "on": "∷"}
-    "Q": {kind: prop, sprite: rubble, label: "A burned street, roped off with lanterns: quarantine (phase 5)", "on": "∷"}
+    "Б": {kind: npc, npc: sirrip, label: "The Lantern post: a stockade, hooded lanterns on poles, a rope across the road", "on": "≡"}
+    "Г": {kind: note, label: "The pyre-ground", text: "Fresh ash every week. The wardens burn any dead who walk out of the gate. Some of the bones are small.", "on": "∷"}
+    "Д": {kind: stairs, to: ig_quiet, at: S, sprite: none, label: "The way on: streets where the dead go about their hours, toward the Quiet House", "on": "∷"}
+    "П": {kind: monster, encounter: ashgate, label: "The Ash Gate: lantern-ropes, and wardens who ask for papers", "on": "⁖"}
+    "Ж": {kind: stairs, to: ig_cistern, at: U, sprite: minemouth, label: "The cistern-house: a fallen dome over a sealed shaft", "on": "⁖"}
+    "И": {kind: npc, npc: umeja, label: "The refugee camp: froglok stone-seekers waiting for a moonless night", "on": "∷"}
+    "Ф": {kind: monster, encounter: ashghosts, label: "The cistern-house ring: figures of ash, standing", "on": "⁖"}
+    "З": {kind: monster, encounter: market, label: "The dead market: stalls opened at dawn by the dead, bare", "on": "∷"}
+    "Л": {kind: npc, npc: ig_scavengers, label: "A cellar-mouth: three looters and a sledge of tide-gate bronze", "on": ","}
     "ǖ": {kind: monster, encounter: terrace, label: "The Terrace of Eleven Cities: a cut through every layer, ghosts in each", "on": "⊕"}
     "ḃ": {kind: note, label: "The plague pits", text: "Sealed with lime and stones in 9350. Quiet. Somebody has scratched a twelfth mark beside the eleven on the capstone.", "on": "⊕"}
     "ḋ": {kind: note, label: "The Pickers' great dig", text: "A shaft going down through the layers toward the First Crown. Ladders, a windlass, and a sign: KETTA'S. NO ENTRY. (Not built.)", "on": "⊕"}
@@ -3742,27 +3748,18 @@ bz_5_2:
     "ǥ": {kind: prop, sprite: cypress, label: "A swamp cypress", "on": "≈"}
     "ǿ": {kind: prop, sprite: mangrove, label: "A mangrove", "on": "≈"}
     "ʀ": {kind: prop, sprite: strangler, label: "A strangler fig", "on": "∷"}
-    "ƙ": {kind: prop, sprite: bush, label: "A dry thicket", "on": "∷"}
-    "ϻ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∻"}
-    "ƨ": {kind: prop, sprite: mossleaning, label: "A leaning tree, hung with moss", "on": "∻"}
-    "ç": {kind: prop, sprite: oak, label: "An oak", "on": "≈"}
-    "α": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "≈"}
-    "β": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∻"}
-    "δ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": ","}
-    "ε": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
-    "ζ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "∻"}
-    "η": {kind: prop, sprite: gbush, label: "A thicket", "on": "∻"}
-    "θ": {kind: prop, sprite: wildflowers, solid: false, label: Wildflowers, "on": ","}
-    "ι": {kind: prop, sprite: broadleaf, label: "A spreading tree", "on": ","}
-    "κ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
-    "λ": {kind: prop, sprite: reeds, solid: false, label: Reeds, "on": "≃"}
-    "μ": {kind: prop, sprite: oak, label: "An oak", "on": ","}
-    "ν": {kind: prop, sprite: flowerbush, solid: false, label: "A flowering shrub", "on": ","}
-    "ξ": {kind: prop, sprite: boulder, label: "A boulder", "on": ","}
-    "π": {kind: prop, sprite: birch, label: "A birch", "on": ","}
-    "ρ": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
-    "σ": {kind: prop, sprite: tallgrass_gold, solid: false, label: "Tall grass", "on": "∵"}
-    "τ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∵"}
+    "ƙ": {kind: prop, sprite: wildflowers, solid: false, label: Wildflowers, "on": ","}
+    "ϻ": {kind: prop, sprite: broadleaf, label: "A spreading tree", "on": ","}
+    "ƨ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
+    "ç": {kind: prop, sprite: reeds, solid: false, label: Reeds, "on": "≃"}
+    "α": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
+    "β": {kind: prop, sprite: oak, label: "An oak", "on": ","}
+    "δ": {kind: prop, sprite: flowerbush, solid: false, label: "A flowering shrub", "on": ","}
+    "ε": {kind: prop, sprite: boulder, label: "A boulder", "on": ","}
+    "ζ": {kind: prop, sprite: birch, label: "A birch", "on": ","}
+    "η": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
+    "θ": {kind: prop, sprite: tallgrass_gold, solid: false, label: "Tall grass", "on": "∵"}
+    "ι": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∵"}
     "N": {kind: stairs, to: bz_4_2, at: S, edge: true, sprite: none, label: "North, to Siufa Downs", "on": ";"}
     "Ň": {kind: stairs, to: bz_4_2, at: "Š", edge: true, sprite: none, label: "North, to Siufa Downs", "on": "∷"}
     "Ṅ": {kind: stairs, to: bz_4_2, at: "Ṡ", edge: true, sprite: none, label: "North, to Siufa Downs", "on": "⌧"}
@@ -3783,15 +3780,18 @@ bz_5_2:
     "Ŵ": {kind: stairs, to: bz_5_1, at: E, edge: true, sprite: none, label: "West, to Oumaiinyo", "on": "∷"}
     "Ẁ": {kind: stairs, to: bz_5_1, at: "Ę", edge: true, sprite: none, label: "West, to Oumaiinyo", "on": "⧖"}
     "Ẃ": {kind: stairs, to: bz_5_1, at: "Ę", edge: true, sprite: none, label: "West, to Oumaiinyo", "on": "≈"}
-    "Ẅ": {kind: stairs, to: bz_5_1, at: "Ẹ", edge: true, sprite: none, label: "West, to Oumaiinyo", "on": ","}
-  pockets: [{at: [9, 28], level: 4, r: 12, fade: 24}, {at: [20, -4], level: 2, r: 12, fade: 24}, {at: [-16, 9], level: 2, r: 12, fade: 24}]
+    "Ẅ": {kind: stairs, to: bz_5_1, at: "Ē", edge: true, sprite: none, label: "West, to Oumaiinyo", "on": "≡"}
+    "Ẉ": {kind: stairs, to: bz_5_1, at: "Ẹ", edge: true, sprite: none, label: "West, to Oumaiinyo", "on": ","}
+  pockets: [{at: [20, 28], level: 4, r: 12, fade: 24}, {at: [20, -4], level: 2, r: 12, fade: 24}, {at: [-16, 9], level: 2, r: 12, fade: 24}]
   encounters:
+    ashgate: {foes: [{monster: lanternWarden}, {monster: lanternWarden}], docile: true, peaceFlags: [sirrip_pass], text: "\"Papers, or the fire.\" The wardens lower their torch-spears."}
+    market: {foes: [{monster: ghost}, {monster: ghost}], docile: true, text: "The ninth sack's defenders turn on you: one more attacker."}
+    ashghosts: {foes: [{monster: ghost, sprite: {art: spectre, tint: "#6a6a6a"}}, {monster: ghost, sprite: {art: spectre, tint: "#6a6a6a"}}], docile: true, text: "The ash-ghosts turn toward your torch."}
     garrison: {foes: [{monster: scaleward, sprite: {art: "lizardfolk-warrior"}}, {monster: scaleward, sprite: {art: "lizardfolk-warrior"}}], docile: true, text: "The garrison lowers its spears. \"Little Crown is ours. Mind your manners.\""}
     ramp: {foes: [{monster: skeleton}], text: "A spearman of the first sack stands up out of the trench mud."}
     drowned: {foes: [{monster: zombie}, {monster: zombie}], text: "The drowned dead of a dozen sieges heave up out of the trench water."}
     sungate: {foes: [{monster: ghost, sprite: {art: spectre, tint: "#c0b070"}}, {monster: ghost}], docile: true, parley: dexenga, flags: [dexenga_laid], text: "\"Not this gate. Not again.\""}
     terrace: {foes: [{monster: ghost}], docile: true, text: "A ghost of one layer turns from a fight five hundred years old."}
-    market: {foes: [{monster: ghost}, {monster: ghost}], docile: true, text: "The ninth sack's defenders turn on you: one more attacker."}
     tollparty: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], peaceFlags: [thaada_toll_paid], text: "\"The king's toll! The king's road!\""}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}

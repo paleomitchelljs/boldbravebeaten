@@ -1168,12 +1168,36 @@ sites:
 
   # 9. Inggomi: the burned quarter, behind a Lantern Order line (§6).
   - id: inggomi
-    at: [-106.75, -4.75]
+    at: [-105.9, -4.75]        # moved east from -106.75: bz_5_1 does not exist, the stamp must start in bz_5_2
     level: 4
-    stamp: ["·r·r·", "r·Q·r", "·····"]
+    # bible I1 grid, one square per cell (Ruling 7): the Lantern post and camp outside, the Burn inside. Walls are
+    # burned rubble (walkable), the Reed Quarter ash.
+    stamp:
+      - "++++Б++++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+      - "·········;⁖⁖⁖⁖;⁖⁖⁖⁖;····;····;····;····;"
+      - "··Г······;⁖⁖⁖⁖⁖⁖⁖⁖⁖;····;····;····;····;"
+      - "·········;⁖⁖;⁖⁖⁖⁖;⁖;·················Д·;"
+      - "+++++++++П⁖⁖⁖⁖⁖⁖⁖⁖⁖····;····;··········;"
+      - "·········;⁖⁖;⁖⁖Ж⁖⁖⁖····;·······;····;··;"
+      - "··И······;⁖⁖⁖⁖Ф⁖⁖⁖;····;·······;·······;"
+      - "·········;⁖⁖;⁖⁖⁖⁖⁖⁖····З···············;"
+      - "·········;⁖⁖⁖⁖⁖;⁖⁖;······;····;····;···;"
+      - "·········;⁖⁖⁖⁖⁖⁖⁖⁖;····;·······Л·······;"
+      - "·········;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
     legend:
-      Q: {kind: prop, sprite: rubble, label: "A burned street, roped off with lanterns: quarantine (phase 5)", on: "·"}
-      r: {kind: prop, sprite: ruinwall, label: "A burned wall", on: "·"}
+      Б: {kind: npc, npc: sirrip, label: "The Lantern post: a stockade, hooded lanterns on poles, a rope across the road", on: "+"}
+      Г: {kind: note, label: "The pyre-ground", text: "Fresh ash every week. The wardens burn any dead who walk out of the gate. Some of the bones are small.", on: "·"}
+      Д: {kind: stairs, to: ig_quiet, at: S, sprite: none, label: "The way on: streets where the dead go about their hours, toward the Quiet House", on: "·"}
+      Ж: {kind: stairs, to: ig_cistern, at: U, sprite: minemouth, label: "The cistern-house: a fallen dome over a sealed shaft", on: "⁖"}
+      З: {kind: monster, encounter: market, label: "The dead market: stalls opened at dawn by the dead, bare", on: "·"}
+      И: {kind: npc, npc: umeja, label: "The refugee camp: froglok stone-seekers waiting for a moonless night", on: "·"}
+      Л: {kind: npc, npc: ig_scavengers, label: "A cellar-mouth: three looters and a sledge of tide-gate bronze", on: "·"}
+      П: {kind: monster, encounter: ashgate, label: "The Ash Gate: lantern-ropes, and wardens who ask for papers", on: "⁖"}
+      Ф: {kind: monster, encounter: ashghosts, label: "The cistern-house ring: figures of ash, standing", on: "⁖"}
+    encounters:
+      ashgate: {foes: [{monster: lanternWarden}, {monster: lanternWarden}], docile: true, peaceFlags: [sirrip_pass], text: "\"Papers, or the fire.\" The wardens lower their torch-spears."}
+      market: {foes: [{monster: zombie, n: 3}], docile: true, text: "The stall-keepers turn their heads, all together."}
+      ashghosts: {foes: [{monster: ghost, sprite: {art: spectre, tint: "#6a6a6a"}}, {monster: ghost, sprite: {art: spectre, tint: "#6a6a6a"}}], docile: true, text: "The ash-ghosts turn toward your torch."}
 
   # 10. Ritromgago: the hill shrine.
   - id: ritromgago
