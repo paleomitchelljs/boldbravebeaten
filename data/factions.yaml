@@ -421,6 +421,24 @@ refugees:
   enemies: []
   ranks: [[0, Stranger], [15, Friend of the camp], [40, Stone-bearer]]
   perks: [[15, Guides past the line], [40, The camp's help]]
+burbuma:
+  name: Burbuma
+  blurb: "The Free Cities' cotton tract on the salt plain, held since 9900 and fought for since. Wants the salt flushed out with the Naalda's floods."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Hired], [40, Partner]]
+  perks: [[15, Work on the tract], [40, A share of the reclamation]]
+bull_cult:
+  name: The Bull of Nombangom
+  blurb: "The priests of Nombangom's temple, keepers of the catacombs and of the Bull raised in the dark."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Petitioner], [40, Pardoned]]
+  perks: [[15, The priests' leave to enter], [40, The Bull's blood at cost]]
 hegemony_dissidents:
   name: The Broken Fang
   blurb: They remember the old clans — the ones the Hegemony swallowed. Some want independence. Some want revenge. All of them are willing to die for it, which makes them dangerous and hard to negotiate with.

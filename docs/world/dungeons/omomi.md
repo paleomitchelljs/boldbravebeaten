@@ -1,5 +1,5 @@
 # Omomi, the drowned port
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "Omomi, the drowned port".
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `smaller-perils`). Was: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "Omomi, the drowned port".
 
 Tier I-II. Door: bz_5_1 [48,10] on the `omomi` road end from `oumorigo` (OVERWORLD §4, §7); layout stamp `omomi` at -108.75,-3.25 (`O` ruin with stair under it; walls, columns). Open land L2, area 1 L2 (gap 0); Iitanii d 1. 60 × 50 (bible). Half the port has slid into the sea.
 
@@ -58,9 +58,17 @@ node tools/pace.js omo_mole ; node tools/pace.js omo_market
 Target: L2 party clears the mole with a rest; the beast at L3-4 dry. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Place | What |
+|---|---|
+| layout site `omomi` (bz_5_1), 10 × 6 | ruin stair `O` -> `omo_market`; the mole (plank) into the sea; two Lamp-Men groups; a smuggler |
+| `omo_market` 30 × 13, new | the beast (`omomiBeast`, alligator art at 1.4; `omomi_beast_dead`), drowned dead, the wreckers' stash (`lampmen_stash_found`) |
+
+New monsters `lampMan`, `omomiBeast`. Not built: stormy night, false lights, the sea-arch exit.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Stormy night: a weather/time state for the false-lights event. Recommend a time-of-night flag set on rest or a timer, no weather system.
 2. The large thing: plain alligator (tier 3), or a bigger `omomiBeast`? Recommend a bigger alligator variant (no new art; bible "Alligator").
 3. Water: fighting in shallows or deep water gives the beast an edge. Recommend terrain `water` (deep) slows the party; no new mechanic.

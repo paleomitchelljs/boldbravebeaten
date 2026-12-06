@@ -1,5 +1,5 @@
 # Salted fields (Uktiw and Mii'isib)
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The salted fields of Uktiw and Mii'isib".
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `smaller-perils`). Was: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The salted fields of Uktiw and Mii'isib".
 
 Tier I-II. Open ground, no door to the plain: salt stamp at -97.0,-1.25 (layout `salted_fields`, `F` fields) and the band `salted_fields` (box -98.5..-95.5, -2.2..-0.3; salt share 0.75; wander: skeletons, zombies, raptors, bandits). Open land L2, area levels 2 (gap 0). Trail from `biyiniy` (OVERWORLD §7, bz_4_4 [6,48]). Per CLAUDE.md the ruins are walked on the overworld; only the flooded granary is below ground behind a surface mouth. 80 × 60 (bible).
 
@@ -61,9 +61,17 @@ node tools/pace.js sf_plain ; node tools/pace.js miisib_granary
 Target: L2 party survives the plain via the glazed path; granary at L3-4. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Place | What |
+|---|---|
+| layout stamp `salted_fields` (bz_4_4), 11 × 6 | council house records (`miisib_records_read`), grain-hall stair `q` -> granary, press-gang, Burbuma's foreman (`sluice_plans_asked`), deserters |
+| `miisib_granary` 24 × 12, new | salt-preserved dead (props), drowned dead, the sluice-plans chest (`sluice_plans_found`) |
+
+New faction `burbuma`. Not built: brine sinks (Ruling 1), buyers for the plans (Ruling 3), the plain at 80 × 60.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Brine sinks: a terrain hazard (a walked square drops a laden character / mule; unlaid ground safe). Recommend a hidden hazard tile, revealed by the sink map or Perception.
 2. The granary as a single door map versus a stair in the grain hall. Recommend door map behind the hall.
 3. Who gets the sluice-plans: Iitanii only, or a rival too? Recommend Iitanii and the Free Cities' rival as two buyers (no faction code; flags).

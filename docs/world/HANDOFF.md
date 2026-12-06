@@ -57,6 +57,11 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Smaller perils (5.1 row 9, built 2026-12-05)
+- [ ] User to play: salt caves, salted fields, Omomi, Ibrati, Nombangom catacombs.
+- [ ] Minotaur soft at L5 (94% / 100%); `nb_priest` unplaced (town has no temple mark).
+- [ ] Not built: brine sinks, glass hazard, stormy night, dawn clock, salt-dead sale.
+
 ## Inggomi (5.1 row 8, built 2026-12-05)
 - [ ] User to play: site `inggomi` (bz_5_2), Quiet House, Cistern.
 - [ ] The song as leash, ash-ghosts on flame, Ime's mercy: area scripts not built.

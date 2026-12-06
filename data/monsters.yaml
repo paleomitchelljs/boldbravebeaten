@@ -2068,3 +2068,48 @@ lanternWarden:
   weapons: [spear]
   armorItem: {type: leather, coverage: half}
   craft: average
+
+# ---- Row 9, smaller perils.
+lampMan:
+  name: Lamp-Man
+  blurb: "A wrecker of the coast: knife, gaff, and a lantern for false lights on stormy nights."
+  faction: cutthroats
+  xp: 25
+  tier: 2
+  level: 2
+  glyph: "🏮"
+  sprite: {art: wolfpack-bandit, kind: rogue, tint: "#4a5a6a"}
+  loot: humanoid_purse
+  attrs: {STR: 6, CON: 6, DEX: 7, SPD: 6, INT: 5, WIL: 5, WIS: 5, CHA: 4}
+  skills: {melee: 1, stealth: 2, athletics: 2}
+  weapons: [dagger]
+  armorItem: {type: leather, coverage: partial}
+  craft: average
+omomiBeast:
+  name: The beast of Omomi
+  blurb: "An alligator grown huge on the wreckers' leftovers, lying in the drowned market."
+  faction: wilds
+  xp: 120
+  tier: 4
+  level: 4
+  glyph: "🐊"
+  sprite: {art: alligator, kind: orc, scale: 1.4, tint: "#4a5a3a"}
+  attrs: {STR: 18, CON: 14, DEX: 4, SPD: 4, INT: 1, WIL: 6, WIS: 4, CHA: 1}
+  skills: {melee: 3, athletics: 4, stealth: 3}
+  natural: [gatorJaws, tail]
+  armor: gatorHide
+  traits: {size: 1.6, constrict: {stamina: 6, harm: 1}, slippery: 1, finishes: true}
+  feats: {pin: 1}
+griffon:
+  name: Griffon
+  blurb: "A great beast of the old age, eagle and lion, nesting in a dragon's pelvis arch."
+  faction: wilds
+  xp: 100
+  tier: 4
+  level: 4
+  glyph: "🦅"
+  sprite: {art: griffon, kind: beast, scale: 1.3}
+  attrs: {STR: 12, CON: 10, DEX: 8, SPD: 9, INT: 3, WIL: 7, WIS: 6, CHA: 3}
+  skills: {melee: 3, athletics: 3, perception: 4}
+  natural: [claws]
+  traits: {size: 1.4}

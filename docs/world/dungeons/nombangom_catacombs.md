@@ -1,5 +1,5 @@
 # Nombangom catacombs
-Status: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The bull-cult catacombs of Nombangom"; `cities_southeast.md` (Exits note: Tier II; Nombangom has no own section there).
+Status: ruled 2026-12-05 (defaults); built 2026-12-05 (branch `smaller-perils`). Was: draft (2026-11-30). Bible: `dungeons_road_wastes.md` "Smaller perils", "The bull-cult catacombs of Nombangom"; `cities_southeast.md` (Exits note: Tier II; Nombangom has no own section there).
 
 Tier I-III (bible: II-III). Door: a door in Nombangom, bz_7_5 [54,35] (OVERWORLD §7); settlement `nombangom` (kit `human`, side 10, record `nombangom`, `K` mark at [3,3] "The catacombs' stair, barred (phase 5)"). Open land L3, area 1 L2 (gap -1): easiest start of the three Isdi-ring Tier I-II doors. 60 × 60 (bible). Ruled by Shimbangolo (the bible's city; the town text is in `cities_*`, check before data).
 
@@ -67,9 +67,18 @@ node tools/pace.js nb_niches ; node tools/pace.js nb_maze ; node tools/pace.js n
 Target: party of 3 at L2 clears area 1 with one rest; minotaur at L4-5 (M 2: a hard counter, fine). Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-05)
+| Place | What |
+|---|---|
+| town `nombangom` mark `K` (bz_7_5) | stair -> `nb_catacombs` |
+| `nb_catacombs` 32 × 16, new (grid at 2x) | bull-masked dead (props), the Bull (`minotaur`, `nb_bull_dead`), far door (`nb_far_door`) |
+
+New faction `bull_cult`; NPC `nb_priest` (leave 20 gold, `nb_leave`) not yet placed (the town has no temple mark).
+Minotaur unchanged: 94% / 100% at L5 (Ruling 3 raises its level; not done). Not built: dawn clock, condemned entry.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Condemned entry: a scripted sentence after a Nombangom crime, or only a rescue. Recommend rescue and priests' leave only; condemned as an optional route.
 2. The dawn clock: the far door opens only at dawn (time of day). Recommend a rest-timer (a minimum-night count), not a real clock.
 3. Minotaur: existing `minotaur` tier 4 (L4) at an L5-6 den. Recommend keep tier 4, raise level to 5; no new monster.

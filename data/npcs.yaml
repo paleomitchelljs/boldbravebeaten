@@ -2518,3 +2518,206 @@ ig_scavengers:
       kind: info
       sets: [dead_patrol_known]
       text: "The patrol comes down the street at the third bell and goes back at the fifth. Between, the dead market's empty and the choir's warming up. That's your gap."
+
+# ---- Row 9, smaller perils (docs/world/dungeons/). Bible: dungeons_road_wastes.md "Smaller perils".
+salt_warden:
+  name: The salt-warden
+  title: Of the Muzhunmunyo caves
+  faction: hegemony_court
+  sprite: {art: lizardfolk-alt, kind: rogue, tint: "#c0b8a0"}
+  glyph: "🧂"
+  look: A lizardfolk official with salt in the creases of his coat and two ledgers on his desk.
+  attrs: {WIS: 6, WIL: 5, CHA: 6, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 3
+  patience: 6
+  temperament: [venal]
+  interests: [coin]
+  greeting: "Salt for the Hegemony. Everything else is a private matter."
+  topics:
+    - id: bribe
+      label: "A private matter (10 gold)"
+      need: 2
+      kind: pass
+      once: true
+      takes_gold: 10
+      sets: [salt_warden_paid]
+      text: "The old galleries are behind the face. The guards will look at the salt. Don't take anything you can't carry out past them."
+salt_convicts:
+  name: Convicts
+  title: At the working face
+  faction: ~
+  sprite: {art: lizardfolk-alt, kind: rogue, tint: "#8a8070"}
+  glyph: "⛓"
+  look: A chained gang cutting brine-salt, raw-handed.
+  attrs: {WIS: 5, WIL: 6, CHA: 5, INT: 5}
+  disposition: 1
+  willingness: 2
+  courage: 4
+  patience: 4
+  temperament: [fearful]
+  interests: [out]
+  greeting: "(The nearest one doesn't stop cutting.) Got a key? Then you're no use."
+  topics:
+    - id: gallery
+      label: "The old gallery"
+      need: 3
+      kind: info
+      sets: [convict_chart]
+      text: "Runs north-east, past the dead. Old Muomba says it goes all the way to the tombs at Ritromgago. Someone's digging at the far end. We hear it at night."
+jabiku_buyer:
+  name: Jabiku's buyers
+  title: From Ritromgago
+  faction: grave_cult
+  sprite: {kind: rogue, tint: "#3a3a4a"}
+  glyph: "📜"
+  look: Two men with a handcart, a list, and very clean hands.
+  attrs: {WIS: 6, WIL: 6, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 4
+  patience: 6
+  temperament: [venal]
+  interests: [salt-dead]
+  greeting: "Salt-kept bodies make the best servants. We pay by the whole one."
+  topics:
+    - id: buy
+      label: "Who are they for?"
+      need: 4
+      kind: info
+      text: "Ritromgago. Our master Jabiku has a great deal of digging to do, and the dead don't tire. These ones aren't dead, you understand. Not yet. Not the way he means."
+burbuma_foreman:
+  name: Burbuma's foreman
+  title: Of the cotton tract
+  faction: burbuma
+  sprite: {kind: warrior, tint: "#7a6a4a"}
+  glyph: "🌾"
+  look: A sunburnt foreman with a ledger, standing where the cotton meets the salt.
+  attrs: {WIS: 6, WIL: 6, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 5
+  temperament: [venal]
+  interests: [the tract, the plans]
+  greeting: "This is Burbuma's. Since 9900. Whatever the Free Cities say."
+  topics:
+    - id: plans
+      label: "Do you need anything?"
+      need: 2
+      kind: info
+      sets: [sluice_plans_asked]
+      text: "Mii'isib's sluice-plans. Flush the salt with the Naalda's floods and the whole plain grows again. The plans are in the granary cellar. So, they say, is the granary's old staff."
+salt_deserters:
+  name: Deserters
+  title: On the salt
+  faction: ~
+  sprite: {kind: rogue, tint: "#6a6a5a"}
+  glyph: "🏚"
+  look: Three soldiers with their badges cut off, sharing one pot.
+  attrs: {WIS: 5, WIL: 4, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 3
+  patience: 4
+  temperament: [fearful]
+  interests: [hiding]
+  greeting: "We're salt-cutters. Ask anyone. Don't ask anyone."
+  topics:
+    - id: sinks
+      label: "Is the crust safe?"
+      need: 1
+      kind: info
+      text: "Mostly. The brine sinks swallow a laden mule. Walk where the crust is grey, not white. Press-gangs come through at noon."
+omomi_smuggler:
+  name: A smuggler
+  title: At Omomi's mole
+  faction: merchants_guild
+  sprite: {kind: rogue, tint: "#3a5a6a"}
+  glyph: "⚓"
+  look: A smuggler mending a net by a boat with no name on it.
+  attrs: {WIS: 6, WIL: 6, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 5
+  temperament: [venal]
+  interests: [cargo]
+  greeting: "Assay boats, Coilship boats. Nobody's boats, at night."
+  topics:
+    - id: lampmen
+      label: "The Lamp-Men"
+      need: 2
+      kind: info
+      text: "Wreckers. False lights on the mole on stormy nights. They strip what founders and leave the rest for the thing in the market. The Free Lizards would pay to see them ended. So would I, quietly."
+lodge_warden:
+  name: The Lodge warden
+  title: Of the Ibrati Lodge
+  faction: ~
+  sprite: {kind: warrior, tint: "#5a6a5a"}
+  glyph: "🗡"
+  look: An old slayer with a tooth-blade at her hip, keeping the warden-house on the glass.
+  attrs: {WIS: 7, WIL: 8, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 6
+  temperament: [loyal]
+  interests: [the oath, the bones]
+  greeting: "The Slayers' ground. Swear, or keep to the white stones."
+  topics:
+    - id: ribs
+      label: "Someone is taking ribs"
+      need: 3
+      kind: info
+      sets: [lodge_told_ribs]
+      text: "We know. A rib a month, at night. Catch them and the Lodge owes you. And the griffons: an omen, the old ones say. Don't touch them."
+ring_cell:
+  name: Ring diggers
+  title: Of the Ring of Scale
+  faction: ~
+  sprite: {art: dragonborn-blue, kind: rogue, tint: "#5a6a7a"}
+  glyph: "🦴"
+  look: Diggers in dun cloaks with a sledge and a rib, working fast and looking up often.
+  attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 4
+  temperament: [moral]
+  interests: [the bones]
+  greeting: "The bones go home. That is all. Keep walking."
+  topics:
+    - id: help
+      label: "Help them carry"
+      need: 3
+      kind: favor
+      once: true
+      sets: [ring_cell_helped]
+      text: "(A long look.) Then lift. The griffons came back when we started. That is not an omen. That is a homecoming."
+nb_priest:
+  name: A priest of the Bull
+  title: Of Nombangom's temple
+  faction: bull_cult
+  sprite: {kind: priest, tint: "#6a3a2a"}
+  glyph: "🐂"
+  look: A priest in a bull mask of red clay, at the barred stair.
+  attrs: {WIS: 7, WIL: 7, CHA: 7, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 6
+  temperament: [loyal]
+  interests: [the Bull, the law]
+  greeting: "The condemned go down. The pardoned come up at dawn. Which are you?"
+  topics:
+    - id: leave
+      label: "Ask leave to go down"
+      need: 3
+      kind: pass
+      once: true
+      takes_gold: 20
+      sets: [nb_leave]
+      standing: {bull_cult: 10}
+      text: "Twenty, for the temple. Go down. If you meet the Bull, you will learn why we sell its blood and not its company."

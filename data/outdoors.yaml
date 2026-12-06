@@ -767,8 +767,8 @@ bz_2_6:
     - "Ẁ≈∷ǿ∷∷∷≈ŧ≈ǥǿ≈≈∷≈≈≈∷∷∷∷∷∷∷∷∷∷∷∷ǿ∷∷∷∷∷∷∷≋≋≈≡≡≡≈≈≈∷ǥ≈≈≈∷∷∷≈≈≈ŧ≈≈∷∷Ė"
     - "Ẁ∷∷ǿ∷ɨ∷≈≋≈∷∷≈≈≈≈ʀ≈∷∷∷∷∷∷∷∷∷∷∷∷ǿ∷ǿ∷∷∷∷∷≋≈≈≡ŧ≈≈≈≈∷∷≈≋≈∷ɨ∷≈≋≈≈≈∷∷∷Ė"
     - "Ẁ∷∷∷∷∷≈≈≈≈≈≈≈≈≋≈≈≈∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷≈≈≡≡≈≈≈≈≈∷≈≈≈≈∷∷∷≈≈≈≈∷∷∷∷Ė"
-    - "Ẁ∷∷∷∷∷≈≋≈≈≈≈≈≈≈≈≈ǥ∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷≡≡≡≡≡≡∷≈≈ʀ≈≈≈≈≈≈≈≈∷∷∷∷≈≈ǿ∷ǥ∷Ė"
-    - "Ẁ∷∷∷ϻ∷≈≈≈ǥ∷∷∷≈≈≈∷∷∷∷∷∷∷∷ճ∷պղ∷∷ղ∷∷∷∷∷∷≈∷∷∷=≈≈≈∷∷∷≈≈▓≈≈≈≈ŧ∷∷∷≈≈∷∷Ė"
+    - "Ẁ∷∷∷∷∷≈≋≈≈≈≈≈≈≈≈≈ǥ∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷≡≡≡≡≡≡∷≈≈ʀ≈≈≈≈≈≈≈≈∷∷∷∷≈≈ǿ∷∷∷Ė"
+    - "Ẁ∷∷∷ϻ∷≈≈≈ǥ∷∷∷≈≈≈∷∷∷∷∷∷∷∷ճ∷պղ∷∷ղ∷∷∷∷∷∷≈∷∷∷=≈≈≈∷∷∷≈≈▓≈≈≈≈ŧ∷∷∷≈≈∷∷w"
     - "Ẁ≈∷∷∷∷∷∷∷∷∷∷ǥ∷∷ǥ∷∷ƥ∷∷∷≡≡≡≡≡≡≡≡≡≡≡≡∷∷ƙ≈∷ǥ▓≈≈∷∷∷∷∷∷≈≈≈≈≈≈≈≈∷∷≈≈≈∷Ė"
     - "Ẁ≈∷∷ɨ∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷ռ∷պ∷∷∷∷∷∷∷∷∷∷∷ǿ∷▓≈≈∷∷∷∷∷∷∷≈≈≈ŧ≈≈≈∷ǿ∷▓≈∷Ė"
     - "Ẁ≈≈≈≈∷∷∷∷∷∷≈ʀ≈≈ƥ∷∷∷∷∷∷∷∷∷∷∷մ∷∷յ∷ռ∷∷∷∷∷∷ǿ∷≈≈≈∷∷∷∷∷∷∷∷∷∷≈≈≈∷∷∷∷∷∷Ė"
@@ -822,6 +822,7 @@ bz_2_6:
     "佑": {kind: enter, location: yumbazhane_market, town: yumbazhane, label: "The Yumbazhane Market", sprite: lz_stall_fruit, "on": "∷"}
     "僐": {kind: enter, location: mozhimonyo_inn, town: mozhimonyo, label: "The Mozhimonyo Inn", sprite: lz_inn_sign, "on": "∷"}
     "僑": {kind: enter, location: mozhimonyo_market, town: mozhimonyo, label: "Mozhimonyo Stall", sprite: lz_stall_fruit, "on": "∷"}
+    "w": {kind: note, label: "Salt-ruined fields", text: "Fields gone white near Shezheua. A convict gang shuffles past in a chain, carrying brine in leather buckets.", "on": "∷"}
     "ŧ": {kind: prop, sprite: mangrove, label: "A mangrove", "on": "≈"}
     "ɨ": {kind: prop, sprite: mossoak, label: "A mossy oak", "on": "∷"}
     "ƥ": {kind: prop, sprite: strangler, label: "A strangler fig", "on": "∷"}
@@ -849,6 +850,7 @@ bz_2_6:
     "α": {kind: monster, encounter: stand1, label: Raptors, "on": "∷"}
   pockets: [{at: [72, 34], level: 4, r: 12, fade: 24}, {at: [65, 30], level: 2, r: 12, fade: 24}]
   encounters:
+    saltguard: {foes: [{monster: assayTough, sprite: {art: "lizardfolk-warrior-tan"}}, {monster: assayTough, sprite: {art: "lizardfolk-warrior-tan"}}], docile: true, text: "\"Convicts only, and the warden's guests.\" The guards are not sure which you are."}
     stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
@@ -900,9 +902,9 @@ bz_2_7:
     - "Ẁ∷∷∷∷∷∷∷≡≡∷∷∷∷∷∷∷≈≈ƨ∷∷ʀ≈≈≈≈≈∷∷∷∷≈≈≈≈≈≈≈≈≈≈≈≈≈∷∷∷∷∷∷∷∷∷∷∷պ∷∷մ∷∷յ∷"
     - "Ẁ∷∷∷∷∷∷∷≡≡∷∷∷∷∷∷∷≈≈≈≈≈≈≈ç≈≈≈∷∷∷∷∷≈≈≈≈≈≋≈≈∷ǥ≈≈∷∷∷∷ղ∷∷ճ∷∷ճ乤≡≡习≡≡≡ղ"
     - "Ẁ∷∷∷∷ʀ∷∷≡≡∷∷∷∷∷∷ǥ∷≈≈≋≈≈≈≈≋≈∷ʀ∷∷∷∷≈≈≈≈≈≈≈∷∷ʀ≈≈≈∷∷∷≡≡≡≡≡≡≡≡ն≡≡≡≡≡Ę"
-    - "Ẁ∷∷∷∷∷∷∷∷≡∷∷∷∷∷∷∷≈≈≈≈≈≈∷≈≈≈∷≈∷∷∷∷≈≈≈≈≈≈ʀ∷∷∷∷≈≈∷∷∷∷∷պ∷∷∷∷∷≡≡≡≡≡≡Ē"
-    - "ẀT∷∷∷∷∷≈≈≡≈∷ǥ∷∷∷≈≈▓▓≈≈∷≈∷∷∷∷∷ç≈≈≈≈≈ǿ≈≈≈∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷ռ≡≡∷չĒ"
-    - "Ẁ∷∷∷≈∷≈▓≈≡≈≈∷∷∷ƨ∷≈▓≈≈≈≈ǥ∷ƨ∷α≈≈≈≈≈≈≈∷∷∷ǥʀ∷∷∷∷∷∷∷∷∷ս∷ղ∷∷ղ∷∷ճ乣≡≡ճ乡∷"
+    - "Ẁg∷∷∷∷∷∷∷≡∷∷∷∷∷∷∷≈≈≈≈≈≈∷≈≈≈∷≈∷∷∷∷≈≈≈≈≈≈ʀ∷∷∷∷≈≈∷∷∷∷∷պ∷∷∷∷∷≡≡≡≡≡≡Ē"
+    - "∷T∷∷∷∷∷≈≈≡≈∷ǥ∷∷∷≈≈▓▓≈≈∷≈∷∷∷∷∷ç≈≈≈≈≈ǿ≈≈≈∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷ռ≡≡∷չĒ"
+    - "Ẁ∷∷∷∷∷≈▓≈≡≈≈∷∷∷ƨ∷≈▓≈≈≈≈ǥ∷ƨ∷α≈≈≈≈≈≈≈∷∷∷ǥʀ∷∷∷∷∷∷∷∷∷ս∷ղ∷∷ղ∷∷ճ乣≡≡ճ乡∷"
     - "Ẁ∷∷∷≈∷≈∷≈≡≈≈ƨ∷∷∷ʀ≈≈≈≈≈≈∷∷∷∷∷≈≋ǿ≈≈≈≈∷∷∷∷∷∷∷∷∷∷∷ƨ∷∷≡≡≡≡≡≡≡≡≡≡≡≡≡≡Ę"
     - "Ẁ∷∷∷≈≈∷∷∷∷∷≈∷≈ʀ∷∷▓≈≋≈ǿ≈≈∷∷∷∷≈≈≈≈ǿ≈≈≈≈∷▓∷∷∷∷∷∷∷∷∷∷չ∷չ∷∷∷∷∷ջչ≡≡∷∷Ē"
     - "Ẁǥ∷∷∷∷∷∷R∷∷≈≈≈≈∷ʀ▓≈≈≈≈≈≈∷ǥ∷ǥ∷∷≈≈≈≈ǿ≈≈≈▓▓∷ƥ∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷≡≡∷∷Ē"
@@ -975,7 +977,8 @@ bz_2_7:
     "俠": {kind: enter, location: shezheua_inn, town: shezheua, label: "The Shezheua Inn", sprite: lz_inn_sign, "on": "∷"}
     "信": {kind: enter, location: shezheua_market, town: shezheua, label: "The Shezheua Market", sprite: lz_stall_fruit, "on": "∷"}
     "R": {kind: prop, sprite: entry_ritromgago, label: "A shrine on the hill, a stair under it (phase 5)", "on": "∷"}
-    "T": {kind: prop, sprite: entry_salt_caves, label: "A cave mouth crusted white (phase 5)", "on": "∷"}
+    "g": {kind: monster, encounter: saltguard, label: "Hegemony guards at the cave mouth", "on": "∷"}
+    "T": {kind: stairs, to: salt_works, at: U, sprite: entry_salt_caves, label: "The Muzhunmunyo salt caves: a cave mouth crusted white", "on": "∷"}
     "ⓑ": {kind: stairs, to: bz_2_8, at: "Ⓑ", sprite: fr_barge, label: "A barge landing: passage by river to the other town", "on": "∷"}
     "ŧ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "∷"}
     "ɨ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "░"}
@@ -1002,7 +1005,8 @@ bz_2_7:
     "N": {kind: stairs, to: bz_1_7, at: S, edge: true, sprite: none, label: "North, to Zhomelonga Coast", "on": "∷"}
     "Ň": {kind: stairs, to: bz_1_7, at: "Š", edge: true, sprite: none, label: "North, to Zhomelonga Coast", "on": "⊡"}
   pockets: [{at: [8, 34], level: 4, r: 12, fade: 24}, {at: [1, 30], level: 2, r: 12, fade: 24}]
-  encounters: {}
+  encounters:
+    saltguard: {foes: [{monster: assayTough, sprite: {art: "lizardfolk-warrior-tan"}}, {monster: assayTough, sprite: {art: "lizardfolk-warrior-tan"}}], docile: true, text: "\"Convicts only, and the warden's guests.\" The guards are not sure which you are."}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
     - {w: 3, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
@@ -2432,10 +2436,10 @@ bz_4_4:
     - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵⁘⁘⁘⁘,⁘⁘⁘⁘,,,,ǥ,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵ϻ∵∵∵∵,,,Ē"
     - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵∵∵∵⁘⁘✿✿⁘⁘⁘⁘,η,,,,,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵,,Ė"
     - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⫶,,,,,,,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵α∵∵∵∵∵∵∵∵∵⌓⌓Ė"
-    - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘✿✿,,,,,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶ϻα∵∵∵∵∵∵∵∵∵∵∵∵⌓Ě"
-    - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ϻ✿,,,çǿ,,∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ě"
-    - "Ẁ⁘⁘⁘⁘⁘F⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ϻ∵∵∵∵∵∵,,,,,,,,,∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵ϻ∵∵∵α∵⌓⌓Ě"
-    - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵∵∵∵∵,ǿǿ,,,∵,,∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⌓⌓Ė"
+    - "Ẁ⁘⁘h⁘⁘⁘⁘⁘q⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘✿✿,,,,,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶ϻα∵∵∵∵∵∵∵∵∵∵∵∵⌓Ě"
+    - "Ẁ⁘⁘⁘⁘F⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ϻ✿,,,çǿ,,∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ě"
+    - "Ẁ⁘p⁘⁘⁘⁘⁘⁘⁘b⁘⁘⁘⁘⁘⁘⁘⁘ϻ∵∵∵∵∵∵,,,,,,,,,∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵ϻ∵∵∵α∵⌓⌓Ě"
+    - "Ẁ⁘⁘⁘⁘⁘d⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵∵∵∵∵,ǿǿ,,,∵,,∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⌓⌓Ė"
     - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵ϻ∵∵,,,,,∵∵∵∵∵,,∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵α∵∵∵∵⫶⫶⌓⌓Ė"
     - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵∵∵,,,∵∵∵∵ϻ∵∵∵ǿ,✿∵∵∵∵⫶⫶⫶⫶∵∵∵∵ϻ∵∵∵∵∵∵∵∵∵⌓⌓⌓Ė"
     - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵∵∵✿ζ,⫶∵∵∵∵∵α∵∵,,,∵ƙ∵∵∵∵∵∵ϻ∵∵ϻ∵∵ϻ∵∵∵∵∵∵α⌓⌓⌓Ę"
@@ -2443,16 +2447,26 @@ bz_4_4:
     - "Ẁ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘∵∵∵∵⫶⫶⫶⫶⫶⫶⫶∵ϻ∵∵∵∵∵∵∵∵∵∵∵ϻ∵∵∵∵ϻϻ∵∵α∵∵∵∵∵∵∵∵⌓⌓∵Ě"
     - "Ẃ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘,,⫶⁘⁘⁘⫶⫶⫶⫶⫶⫶⫶⫶∵α∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⌓⌓⌓∵∵Ě"
     - "Ẅ✿✿⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵ϻ⫶⫶∵ϻ∵∵∵∵∵∵ϻ∵∵∵∵∵⌓⌓⌓⌓∵∵Ė"
-    - "Ẃ✿✿⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵ϻϻ∵∵ϻ∵∵∵,∵∵∵∵∵∵∵∵⌓⌓⌓⌓∵ϻĖ"
-    - "Ẁ⁘⁘⁘⁘⁘⁘⁘⫶⁘⁘⁘∵∵∵⁘⁘⁘⁘⁘,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵α∵ϻ∵∵∵∵ϻ∵∵∵∵,,,∵∵α∵∵∵⌓⌓⌓⌓∵∵∵Ė"
-    - "Ẁ⁘⁘⁘⁘⁘⫶⫶⫶⫶∵∵∵∵∵∵,,⁘⁘ç⫶⫶⫶⁘⫶∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵,,,,⫶⫶∵∵⊙⊙⊙⌓⌓∵∵∵∵Ė"
-    - "Ẁ⁘⁘⁘⁘⫶⫶⫶⫶⫶∵∵∵∵∵∵∵,,,∵ϻ⫶⫶⫶∵∵∵ƙ⫶⫶⫶⫶⫶⫶∵∵α∵∵∵∵∵✿,,,,,,⫶⫶⫶⊙⊙B⊙⊙⌓⌓∵∵∵Ě"
-    - "Ẁ⁘⁘⁘⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵α∵∵∵⫶∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵✿,,,,ʀ,⫶⫶⫶⫶∵⊙⊙⊙⌓⌓⌓⌓∵ϻĚ"
-    - "W⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵,,,,,⫶⫶⫶⫶⫶∵∵⌓⌓⌓⌓⌓⌓∵∵Ě"
+    - "Ẃ✿✿⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵ϻϻ∵∵ϻ∵∵∵,∵∵∵∵⊙⊙⊙⊙⊙⌓⌓⌓∵ϻĖ"
+    - "Ẁ⁘⁘⁘⁘⁘⁘⁘⫶⁘⁘⁘∵∵∵⁘⁘⁘⁘⁘,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵α∵ϻ∵∵∵∵ϻ∵∵∵∵,,,∵∵⊙⊙⊙G⊙⊙⊙⌓∵∵∵Ė"
+    - "Ẁ⁘⁘⁘⁘⁘⫶⫶⫶⫶∵∵∵∵∵∵,,⁘⁘ç⫶⫶⫶⁘⫶∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵,,,,⫶⊙⊙⊙⊙B⊙⊙⊙⊙∵∵∵Ė"
+    - "Ẁ⁘⁘⁘⁘⫶⫶⫶⫶⫶∵∵∵∵∵∵∵,,,∵ϻ⫶⫶⫶∵∵∵ƙ⫶⫶⫶⫶⫶⫶∵∵α∵∵∵∵∵✿,,,,,,⫶⊙r⊙⊙.⊙⊙c⊙∵∵∵Ě"
+    - "Ẁ⁘⁘⁘⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵α∵∵∵⫶∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵✿,,,,ʀ,⫶⫶⫶⊙⊙⊙.⊙⊙⊙⌓⌓∵ϻĚ"
+    - "W⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵,,,,,⫶⫶⫶⫶⫶,w.ե,⌓⌓⌓∵∵Ě"
     - "∵SSŠŠŠŠŠŠŠŠSSSSSSSSSSSSSSSSSSSŠŠŠŠŠŠŠŠŠŠŠŠSSSSSSŠŠŠŠŠSSṠṠṠṠṠṠSS∵"
   legend:
-    "F": {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt (phase 5)", "on": "⁘"}
-    "B": {kind: prop, sprite: rubble, label: "The Ibrati tomb, in its fused glass (phase 5)", "on": "⊙"}
+    "h": {kind: note, sets: [miisib_records_read], label: "Mii'isib's council house", text: "Salt-glazed walls, a records room. The council's minutes, two hundred years of them: every generation noted the salt coming, and voted to keep irrigating.", "on": "⁘"}
+    "q": {kind: stairs, to: miisib_granary, at: U, sprite: rubble, label: "The grain hall: a cellar stair, and the smell of standing water", "on": "⁘"}
+    "F": {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt: a crust over grey mud, dead orchards", "on": "⁘"}
+    "p": {kind: monster, encounter: pressgang, label: "A press-gang crossing the salt", "on": "⁘"}
+    "b": {kind: npc, npc: burbuma_foreman, label: "A cotton tract's edge: a foreman and his hired spears", "on": "⁘"}
+    "d": {kind: npc, npc: salt_deserters, label: "Deserters sheltering in a salt-glazed house", "on": "⁘"}
+    "G": {kind: monster, encounter: griffons, label: "Griffons nesting in the pelvis arch", "on": "⊙"}
+    "B": {kind: stairs, to: ibrati_ribhall, at: U, sprite: rubble, label: "The Rib Hall: a barrow roofed by a dragon's ribs", "on": "⊙"}
+    "r": {kind: npc, npc: ring_cell, label: "Diggers with a sledge and a rib, working fast", "on": "⊙"}
+    "c": {kind: note, label: "Green glass", text: "The dragon's death-fire glazed the field. The glass cuts boots to ribbons; the Lodge has marked a path with white stones.", "on": "⊙"}
+    "w": {kind: npc, npc: lodge_warden, label: "The Lodge's warden-house", "on": ","}
+    "ե": {kind: monster, encounter: lodgeguard, label: "Lodge garrison and pilgrims at the oath-stone", "on": ","}
     "ŧ": {kind: monster, encounter: herd1, label: "An Eolambia grazing", "on": "∵"}
     "ɨ": {kind: monster, encounter: herd2, label: "Guar grazing", "on": ","}
     "ƥ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∵"}
@@ -2489,6 +2503,9 @@ bz_4_4:
     "θ": {kind: monster, encounter: stand2, label: Bandits, "on": ","}
   pockets: [{at: [6, 48], level: 2, r: 12, fade: 24}, {at: [55, 60], level: 2, r: 12, fade: 24}]
   encounters:
+    pressgang: {foes: [{monster: assayTough}, {monster: assayTough}, {monster: tollBreaker}], text: "\"Strong backs! The levy wants strong backs.\""}
+    griffons: {foes: [{monster: griffon}, {monster: griffon}], docile: true, text: "The griffons rise off the nest, screaming."}
+    lodgeguard: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, text: "\"The Slayers' ground. Swear or go.\""}
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     stand1: {foes: [{template: bandit, "n": 1, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -3408,65 +3425,65 @@ bz_5_1:
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊E"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊E"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░░≊≊≊≊≊≊≊≊≊≊≊≊∾∾∾≊≊≊∾E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∷░≊░░░∾∾∾∾≊≊≊∾⧖⧖⧖∾∾∾∾Ē"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊ŧ░∷∷∷░ɨr,c∷r∾≊≊≊∾∾⧖⧖⧖⧖⧖ƥE"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∾∷∷∷ǥ∷░✿,,O∷∷∾≊≊≊∾∷∷⧖⧖⧖⧖∾E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∷ǿ∷∷∷∷∷∷░c∷r∷c∾≊≊≊≊∾∷∷⧖⧖∾≊E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∾∾∾∾∾⁜░∷∷∷∷ʀ∷∷ʀƙ░∷≡∷∷∷∾∾≊≊≊≊∾∾∾∾≊≊E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊ϻ∻∻∻ʀ∾∾ʀ∷∷ʀ∷ƙ∷∷∷≡≡≡≡≡≡∷ʀ∷∷∾∾≊≊≊≊≊≊≊≊≊E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∻∻∻∷∷∷∷∷≡≡≡≡≡≡≡≡∷≈∷∷∷∷∷∷∷∾∾≊≊∾∾∾∾∾∾∾Ė"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∻ƨ]]]]∷≡ƙ∷∷∷ç≈≈≈≈≈∷∷∷ʀ∷∷⧖⧖∾∾⧖⧖⧖⧖⧖⧖⧖Ę"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾≊≊≊≊≊≊∾∾∷∷]]]]∷≡∾∷ʀ∷≈≈≈≋≈≈∷∷∷ç∷∷⧖⧖∾∾⧖⧖⧖⧖⧖ƥ⧖Ę"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾≊∾∾∾∾∾∾ʀ]]]]∷∷∾≡≊∾∷∷⧖≈≈≈≈α∷∷∷∷∷ʀ≈⧖⧖⧖⧖⧖⧖⧖⧖⧖⧖Ě"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∻∾∾∾∾∷∷]]]]∷∷∷≡∾ç∷∷∷∷∷∷▓≈≈∷∷ç∷∷≈≈⧖⧖∷ʀ≈≈≈≈≈≈"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾ϻ∻β∻ƨ∷δ]]]]∷∷∷∷ʀ≡⧖⧖⧖∷∷∷∷∷∷≈ʀç∷≈≈≈∷≈≈≈≈∷≈≈≈≈≈Ě"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∻∻∻∻∷∷]]]]∷ʀ∷∷∷≡⧖⧖≈∷∷∷∷∷∷∷∷∷∷≈≋≈≈≈≈≈ç≈≈≈≈≈≈▓"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∾ƙ∷∷∷]]]]≡≡≡≡≡≡⧖≈∷∷∷ε∷∷∷≈∷ζ∷≈≈≈≋≈∷∷≈≈≋≈≈≈≈Ě"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∷∷∷]]]]≡∷ε∷∷∷∷∷∷∷∷∷∷≈≈≈≈∷∷≈≈≈≈≈≈≈≈≈≈≈≈≈≈≋"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∷ǥ∷]]]]≡∷∷∷∷çç∷∷∷∷ζ≈≈≈≈α≈≈≈≋≈≈≈≈≈▓≈≈≈≈η≈Ě"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊∾≊≊≊≊≊≊≊≊░░∷∷∷]]]]≡∷∷ʀ∷∷∷∷∷≈≈≈≈≈≈≈≈≈≈≈≈≈η∷∷≈≈≈≈≈≈≈≈Ē"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊∾≊≊≊≊≊≊ŧ░░∷∷∷∷]]]]≡ç∷∷∷∷∷∷≈≈≋α≈≈≈η∷∷∷ζ∷≈▓∷ʀ∷≈≈≈≈≈α∷Ē"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊,,░≊░░≊░░∷∷∷∷∷]]]]≡∷∷∷∷∷∷η≈≈≈≈≈α≈∷∷∷∷∷∷∷∷∷∷∷≈≈≈≈≈≈∷Ē"
-    - "≊≊≊≊≊≊░░░θ░░,ι░░░░░░∷∷∷∷]]]]]]≡ʀ∷∷∷∷∷≈≈≈≈≈≈∷∷∷≈≈≈ǥ∷ζ∷ζ∷∷≈≈≈≈η∷∷Ē"
-    - "≊≊≊░░░░,κ,,,,∷ƙ∷∷∷░∷∷∷∷∷]]]]]]≡∷∷çç∷∷∷≈≈α≈∷∷ε∷≈≋≈≈∷≈≈≈∷∷≈≈≈≈∷∷∷Ē"
-    - "≊░░░,,,,,,,,,∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷≡≡∷∷∷∷∷∷≈≈≈≈∷∷∷∷∷≈≈≈≈η≈≋≈∷ʀ≈≈≈≈∷ζ∷Ē"
-    - "≊░,,,,,,,,,,∷∷∷∷ƙ∷ʀ∷∷∷∷ʀ∷∷∷≡≡≡ʀ∷∷ʀ∷∷∷≈≈≈≈∷∷∷∷ç≈≋≈≈≈≈≈≈≈≈≈∷∷∷∷∷∷Ē"
-    - "≊░,,,,,,,,,,∷∷,∷ç≡≡≡≡≡≡≡≡≡≡≡≈≈∷∷∷∷∷∷≈α≈≈∷∷∷∷∷∷≈≈≈≈≈≈≈≈≈∷∷∷∷∷∷∷∷Ē"
-    - "≊░,,,,,,,,,,∷∷∷∷≡≡∷∷∷∷∷∷∷ç∷ʀ≈≈ζ∷∷∷∷∷≈≋≈≈∷∷∷∷∷ʀ∷∷≈≋≈≈α≈≈∷ε∷∷∷∷∷∷Ē"
-    - "≊░,,,,,օ,,,,∷∷∷∷≡ǥ∷ǥ∷∷ç∷∷∷∷≈≈≈≈≈∷∷≈≈≈≈≈≈≈∷∷η≈≈∷≈≈≈≈≈≈≈≈∷∷∷~~~~~~"
-    - "≊░,,,ք,倫ց,,տ∷փ∷∷≡∷∷∷≈≈≈∷çç▓≈≈≈≋≈∷∷∷ç≈≋≈≋≈∷∷≈≋≈≈≈≈≈≈≈≈≈≈ç∷∷~~,,,Ẹ"
-    - "≊░λ,ր倪..倨...տ倩∷∷≡ç∷ʀ≈≈≈≈∷∷≈≈≈≈≈≈εç∷∷≈≈≈≈≈ʀ∷≈≈≈≈≈≋≈≈≈≈≈≈∷∷∷~~蠁蠁蠁,"
-    - "≊░,,..ւ......≡∷≡≡∷∷∷≈≈≈ʀ∷≈≈≈≈≈∷∷∷∷∷∷∷≈≈∷∷∷∷≈≈≈α≈≈≈≈≈≈∷∷∷∷∷~~蠁蠁蠁,"
-    - "≊░,,,,..≡≡≡≡∷ք∷∷∷≈∷∷η≈≈∷∷≈α≈≈=▓∷∷∷∷ʀ≈η≈∷∷∷ʀ∷≈≈≈≈≈≈≈≈∷∷∷∷∷∷~~蠃蠁蠁,"
-    - "≊░,,,,,,≡≡∷∷∷∷∷∷∷≈∷≈≈≈ǥ∷ζ≈≈≈▓≈≈≈≈≈∷∷≈≈≈≈∷∷∷∷≈≈≈≈≈≈≈∷∷∷∷∷∷∷~~,,,Ẹ"
-    - "≊░,,,,,,≡≡ֆ∷∷∷∷∷∷∷≈≈≈≈∷∷∷≈η≈≈≈≈≈≈η≈ç∷≈▓≈∷δ∷∷∷δ▓≈≈η∷∷∷∷∷∷∷∷~~,,,Ẹ"
-    - "≊░,,,,∷∷≡≡∷∷∷∷∷∷∷∷≈≈η≈≈∷∷≈≈≈≈≈≈≈≈≈≈≈∷≈≈≈∷∷∷∷≈≈≈≈≈≈∻∻∻∻∻μ∻∻~~,,,Ẹ"
-    - "░░,,,,,∷≡≡∷∷∷∷∷∷∷∷≈≈≈≈≈ʀ∷∷∷≈≈≈≈≈≈≈≈≈≈≈≈≈≈ην≈≈≈∻ν≋≈∻∻∻∻∻μ∻∻~~,,,,"
-    - "≊░,,,ξƙ∷∷≡≡≡≡≡≡≡∷∷≈η≈≈≈≈∷∷∷≈≈≈▓≈≈≈≈≈≈≈≈≈≈≈≈∻∻∻∻≈≈∻∻∻πρ∻∻∻∻~~~~~~"
-    - "≊░░,,,∷∷∷∷∷∷∷∷∷≡∷∷≈≈≈≈≈≈η∷∷≈≈≈▓▓≈≈≈≈α≈≈≈≈≈≈σ∻∻∻∻∻τ,κ,,,,,,~~~~~~"
-    - "≊≊░░░∷∷ζƙ∷∷ε∷ζ∷≡≈≈≈≈≈≈≈≈≈∷∷≈∷∷≈≈≈≈≈≈≈≈ν≈≈≈≈∻μ∻∻∻,,,,,,,,,κ~~~~~~"
-    - "≊≊≊≊░∷∷∷∷∷∷∷∷∷∷≡≡≈≈≈≈≈≈≈≈∷≈ʀ∷∷η≈≈α≈≈≈≈≈≈≈,,,,,,,,,,,,✿✿,,,~~,,,Ẹ"
-    - "≊≊≊≊≊∾∾ƨ≈≈≈∷∷∷∷∷≡∻∻∻≈≋≈≈≈∻≈≈≈≈≈≈≈≈≈≈≈≈≈τ,,,,,,,,,✿✿✿✿✿✿✿,,~~,蠑,Ẹ"
-    - "≊≊≊≊≊∾∾∻≈≋≈υ∻∻∻∻≡∻∻∻≈≈≈≈≈∻≈≋≈≋≈≈α≈≈σ▓∻∻,,,,,,,,,,✿✿✿✿✿✿✿,,~~,,蠒Ẹ"
-    - "≊≊≊≊∾,∻σ≈≈≈∻∻∻∻ρ≡∻✿∻▓▓≈≈≈μ∻≈≈≈≈∻∻≈≈∻∻φ∻,,,χψ,,κ,,✿✿✿✿✿✿✿,,~~,,蠔蠔"
-    - "≊≊≊≊ϻ,∻∻∻∻ω∻∻β✿∻≡ƨ∻,≈≈≈≈∻∻,≈≈≈≈ν∻∻,,,,,,ψ,,,,,,ψ,,✿✿λ,,,,,~~,,蠔蠔"
-    - "≊≊≊≊∾,∻ϐ∻∻✿∻✿✿✿ϑ.∻,,,≋≈≈≈τ,≈≈≈≈≈≈ψ,,,,,ψτ,λ,,,,,,,,,,,,χ,,~~,,蠗蠘"
-    - "≊≊≊≊∾,⊔⊔,,∻∻π,,,.,λ,,≈≈≋≈▓▓,,,▓≈≈ξ,τ,,,,,,,,,,,,,,,,κ,,κ,,~~,,,Ẹ"
-    - "≊≊≊≊∾✿⊔⊔,,τ,,,,τ.,,,,ϒ≈≈≈≈▓τ,,,≈,,,,,,,,,χ,,,,,,,,,,,,,,,,~~~~~~"
-    - "≊≊≊≊∾✿⊔⊔,,,,,,,,.,,λ,,,≈≋≈,,,,,,χ,λ,,,,,,,κ,,,,,,,,,,,,,,,~~~~~~"
-    - "≊≊≊≊≊∾⊔⊔,,,,,,,,.,,,,,λκψ,χλ,,τ,,,,,,κ,,,,,,,,,,ψ,λ,,,,,,,~~~~~~"
-    - "≊≊≊≊≊░░,,,,,,,,,.,,,,,,,,,,,,τ,,,ξ,,,,,,,,λ,,,,,,,,κκ,,,,,~~~~~~"
-    - "≊≊≊≊≊░,,,,,,λ,,,..,,,κ,,κ,,,,,,,,,,,,,,,,,,,,κ,✿✿✿✿ξ,κ,,,,~~,,,Ẹ"
-    - "≊≊≊≊≊░,,,ψ,,,,,,,..,,,,,,κ,,,,,,,,,,,,,,,,,,∵∵∵✿✿✿✿,,,,,,,~~,,,Ẹ"
-    - "≊≊≊≊≊∾,,,,,,κ,,,,,......,,,λ,,,,,,,,,,,,,,,,∵∵∵✿✿✿✿,ϕ,,,,,~~,蠡蠡蠡"
-    - "≊≊≊≊≊≊∾,,,κ,,,✿,,,λ,,,,....,,,,,,,,,,,,,,,,,∵∵✿✿✿✿✿,,,✿✿,,~~,蠡蠡蠡"
-    - "≊≊≊≊≊≊∾κ,,,,,,,,,,,,,ψ,,,κ.,,,,,,,,,,,,,,,,,,✿✿✿✿,,,,,✿✿,,~~,蠡蠡蠡"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░≊≊≊≊≊≊≊≊≊≊≊≊≊∾E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░░░░░░░░∾∾∾∾≊≊≊≊≊≊≊≊∾E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░r,c,r,,~~~∾≊≊∾∾∾≊≊≊∾E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∷∷,O,,l,=~~∾≊∾⧖⧖⧖∾∾∾∾Ē"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊ŧ░∷∷c∷r,c,∷=~~∾≊∾∾⧖⧖⧖⧖⧖ɨE"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∾≡≡≡≡∷∷,,,s∷=m~∾≊∾ƥ∷⧖⧖⧖⧖∾E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░≡≡≡∷∷∷~~~~~~~=~~∾≊≊∾∷∷⧖⧖∾≊E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∾∾∾∾∾⁜░∷≡∷∷ǥ∷∷~~~~~~~=~~∾≊≊≊∾∾∾∾≊≊E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊ǿ∻∻∻ǥ∾∾ǥ∷∷≡≡ƥ∷∷∷∷∷∷∷∷∷∷∷∷∷∾∾≊≊≊≊≊≊≊≊≊E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∻∻∻∷∷∷∷∷≡≡∷∷∷∷∷∷∷≈∷∷∷∷ǥ∷∷∾∾≊≊∾∾∾∾∾∾∾Ė"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∻ʀ]]]]∷≡ƥ∷∷∷ƙ≈≈≈≈≈∷∷∷∷∷∷ɨ⧖∾∾⧖⧖⧖⧖⧖⧖⧖Ę"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾≊≊≊≊≊≊∾∾∷∷]]]]∷≡∾∷ǥ∷≈≈≈≋≈≈∷∷∷ƙ∷∷⧖⧖∾∾⧖⧖⧖⧖⧖ɨ⧖Ę"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾≊∾∾∾∾∾∾ǥ]]]]∷∷∾≡≊∾∷∷⧖≈≈≈≈ϻ∷∷∷∷∷ǥ≈⧖⧖⧖⧖⧖⧖⧖⧖⧖⧖Ě"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∻∾∾∾∾∷∷]]]]∷∷∷≡∾ƙ∷∷∷∷∷∷▓≈≈∷∷ƙ∷∷≈≈⧖⧖∷ǥ≈≈≈≈≈≈"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾ǿ∻ƨ∻ʀ∷ç]]]]∷∷∷∷ǥ≡⧖⧖⧖∷∷∷∷∷∷≈ǥƙ∷≈≈≈∷≈≈≈≈∷≈≈≈≈≈Ě"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊∾∾∻∻∻∻∷∷]]]]∷ǥ∷∷∷≡⧖⧖≈∷∷∷∷∷∷∷∷∷∷≈≋≈≈≈≈≈ƙ≈≈≈≈≈≈▓"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∾ƥ∷∷∷]]]]≡≡≡≡≡≡⧖≈∷∷∷α∷∷∷≈∷β∷≈≈≈≋≈∷∷≈≈≋≈≈≈≈Ě"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∷∷∷]]]]≡∷α∷∷∷∷∷∷∷∷∷∷≈≈≈≈∷∷≈≈≈≈≈≈≈≈≈≈≈≈≈≈≋"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∷δ∷]]]]≡∷∷∷∷ƙƙ∷∷∷∷β≈≈≈≈ϻ≈≈≈≋≈≈≈≈≈▓≈≈≈≈ε≈Ě"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊∾≊≊≊≊≊≊≊≊░░∷∷∷]]]]≡∷∷ǥ∷∷∷∷∷≈≈≈≈≈≈≈≈≈≈≈≈≈ε∷∷≈≈≈≈≈≈≈≈Ē"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊∾≊≊≊≊≊≊ŧ░░∷∷∷∷]]]]≡ƙ∷∷∷∷∷∷≈≈≋ϻ≈≈≈ε∷∷∷β∷≈▓∷ǥ∷≈≈≈≈≈ϻ∷Ē"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊,,░≊░░≊░░∷∷∷∷∷]]]]≡∷∷∷∷∷∷ε≈≈≈≈≈ϻ≈∷∷∷∷∷∷∷∷∷∷∷≈≈≈≈≈≈∷Ē"
+    - "≊≊≊≊≊≊░░░ζ░░,η░░░░░░∷∷∷∷]]]]]]≡ǥ∷∷∷∷∷≈≈≈≈≈≈∷∷∷≈≈≈δ∷β∷β∷∷≈≈≈≈ε∷∷Ē"
+    - "≊≊≊░░░░,θ,,,,∷ƥ∷∷∷░∷∷∷∷∷]]]]]]≡∷∷ƙƙ∷∷∷≈≈ϻ≈∷∷α∷≈≋≈≈∷≈≈≈∷∷≈≈≈≈∷∷∷Ē"
+    - "≊░░░,,,,,,,,,∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷≡≡∷∷∷∷∷∷≈≈≈≈∷∷∷∷∷≈≈≈≈ε≈≋≈∷ǥ≈≈≈≈∷β∷Ē"
+    - "≊░,,,,,,,,,,∷∷∷∷ƥ∷ǥ∷∷∷∷ǥ∷∷∷≡≡≡ǥ∷∷ǥ∷∷∷≈≈≈≈∷∷∷∷ƙ≈≋≈≈≈≈≈≈≈≈≈∷∷∷∷∷∷Ē"
+    - "≊░,,,,,,,,,,∷∷,∷ƙ≡≡≡≡≡≡≡≡≡≡≡≈≈∷∷∷∷∷∷≈ϻ≈≈∷∷∷∷∷∷≈≈≈≈≈≈≈≈≈∷∷∷∷∷∷∷∷Ē"
+    - "≊░,,,,,,,,,,∷∷∷∷≡≡∷∷∷∷∷∷∷ƙ∷ǥ≈≈β∷∷∷∷∷≈≋≈≈∷∷∷∷∷ǥ∷∷≈≋≈≈ϻ≈≈∷α∷∷∷∷∷∷Ē"
+    - "≊░,,,,,օ,,,,∷∷∷∷≡δ∷δ∷∷ƙ∷∷∷∷≈≈≈≈≈∷∷≈≈≈≈≈≈≈∷∷ε≈≈∷≈≈≈≈≈≈≈≈∷∷∷~~~~~~"
+    - "≊░,,,ք,倫ց,,տ∷փ∷∷≡∷∷∷≈≈≈∷ƙƙ▓≈≈≈≋≈∷∷∷ƙ≈≋≈≋≈∷∷≈≋≈≈≈≈≈≈≈≈≈≈ƙ∷∷~~,,,Ẹ"
+    - "≊░ι,ր倪..倨...տ倩∷∷≡ƙ∷ǥ≈≈≈≈∷∷≈≈≈≈≈≈αƙ∷∷≈≈≈≈≈ǥ∷≈≈≈≈≈≋≈≈≈≈≈≈∷∷∷~~蠁蠁蠁,"
+    - "≊░,,..ւ......≡∷≡≡∷∷∷≈≈≈ǥ∷≈≈≈≈≈∷∷∷∷∷∷∷≈≈∷∷∷∷≈≈≈ϻ≈≈≈≈≈≈∷∷∷∷∷~~蠁蠁蠁,"
+    - "≊░,,,,..≡≡≡≡∷ք∷∷∷≈∷∷ε≈≈∷∷≈ϻ≈≈=▓∷∷∷∷ǥ≈ε≈∷∷∷ǥ∷≈≈≈≈≈≈≈≈∷∷∷∷∷∷~~蠃蠁蠁,"
+    - "≊░,,,,,,≡≡∷∷∷∷∷∷∷≈∷≈≈≈δ∷β≈≈≈▓≈≈≈≈≈∷∷≈≈≈≈∷∷∷∷≈≈≈≈≈≈≈∷∷∷∷∷∷∷~~,,,Ẹ"
+    - "≊░,,,,,,≡≡ֆ∷∷∷∷∷∷∷≈≈≈≈∷∷∷≈ε≈≈≈≈≈≈ε≈ƙ∷≈▓≈∷ç∷∷∷ç▓≈≈ε∷∷∷∷∷∷∷∷~~,,,Ẹ"
+    - "≊░,,,,∷∷≡≡∷∷∷∷∷∷∷∷≈≈ε≈≈∷∷≈≈≈≈≈≈≈≈≈≈≈∷≈≈≈∷∷∷∷≈≈≈≈≈≈∻∻∻∻∻κ∻∻~~,,,Ẹ"
+    - "░░,,,,,∷≡≡∷∷∷∷∷∷∷∷≈≈≈≈≈ǥ∷∷∷≈≈≈≈≈≈≈≈≈≈≈≈≈≈ελ≈≈≈∻λ≋≈∻∻∻∻∻κ∻∻~~,,,,"
+    - "≊░,,,μƥ∷∷≡≡≡≡≡≡≡∷∷≈ε≈≈≈≈∷∷∷≈≈≈▓≈≈≈≈≈≈≈≈≈≈≈≈∻∻∻∻≈≈∻∻∻νξ∻∻∻∻~~~~~~"
+    - "≊░░,,,∷∷∷∷∷∷∷∷∷≡∷∷≈≈≈≈≈≈ε∷∷≈≈≈▓▓≈≈≈≈ϻ≈≈≈≈≈≈π∻∻∻∻∻ρ,θ,,,,,,~~~~~~"
+    - "≊≊░░░∷∷βƥ∷∷α∷β∷≡≈≈≈≈≈≈≈≈≈∷∷≈∷∷≈≈≈≈≈≈≈≈λ≈≈≈≈∻κ∻∻∻,,,,,,,,,θ~~~~~~"
+    - "≊≊≊≊░∷∷∷∷∷∷∷∷∷∷≡≡≈≈≈≈≈≈≈≈∷≈ǥ∷∷ε≈≈ϻ≈≈≈≈≈≈≈,,,,,,,,,,,,✿✿,,,~~,,,Ẹ"
+    - "≊≊≊≊≊∾∾ʀ≈≈≈∷∷∷∷∷≡∻∻∻≈≋≈≈≈∻≈≈≈≈≈≈≈≈≈≈≈≈≈ρ,,,,,,,,,✿✿✿✿✿✿✿,,~~,蠑,Ẹ"
+    - "≊≊≊≊≊∾∾∻≈≋≈σ∻∻∻∻≡∻∻∻≈≈≈≈≈∻≈≋≈≋≈≈ϻ≈≈π▓∻∻,,,,,,,,,,✿✿✿✿✿✿✿,,~~,,蠒Ẹ"
+    - "≊≊≊≊∾,∻π≈≈≈∻∻∻∻ξ≡∻✿∻▓▓≈≈≈κ∻≈≈≈≈∻∻≈≈∻∻τ∻,,,υφ,,θ,,✿✿✿✿✿✿✿,,~~,,蠔蠔"
+    - "≊≊≊≊ǿ,∻∻∻∻χ∻∻ƨ✿∻≡ʀ∻,≈≈≈≈∻∻,≈≈≈≈λ∻∻,,,,,,φ,,,,,,φ,,✿✿ι,,,,,~~,,蠔蠔"
+    - "≊≊≊≊∾,∻ψ∻∻✿∻✿✿✿ω.∻,,,≋≈≈≈ρ,≈≈≈≈≈≈φ,,,,,φρ,ι,,,,,,,,,,,,υ,,~~,,蠗蠘"
+    - "≊≊≊≊∾,⊔⊔,,∻∻ν,,,.,ι,,≈≈≋≈▓▓,,,▓≈≈μ,ρ,,,,,,,,,,,,,,,,θ,,θ,,~~,,,Ẹ"
+    - "≊≊≊≊∾✿⊔⊔,,ρ,,,,ρ.,,,,ϐ≈≈≈≈▓ρ,,,≈,,,,,,,,,υ,,,,,,,,,,,,,,,,~~~~~~"
+    - "≊≊≊≊∾✿⊔⊔,,,,,,,,.,,ι,,,≈≋≈,,,,,,υ,ι,,,,,,,θ,,,,,,,,,,,,,,,~~~~~~"
+    - "≊≊≊≊≊∾⊔⊔,,,,,,,,.,,,,,ιθφ,υι,,ρ,,,,,,θ,,,,,,,,,,φ,ι,,,,,,,~~~~~~"
+    - "≊≊≊≊≊░░,,,,,,,,,.,,,,,,,,,,,,ρ,,,μ,,,,,,,,ι,,,,,,,,θθ,,,,,~~~~~~"
+    - "≊≊≊≊≊░,,,,,,ι,,,..,,,θ,,θ,,,,,,,,,,,,,,,,,,,,θ,✿✿✿✿μ,θ,,,,~~,,,Ẹ"
+    - "≊≊≊≊≊░,,,φ,,,,,,,..,,,,,,θ,,,,,,,,,,,,,,,,,,∵∵∵✿✿✿✿,,,,,,,~~,,,Ẹ"
+    - "≊≊≊≊≊∾,,,,,,θ,,,,,......,,,ι,,,,,,,,,,,,,,,,∵∵∵✿✿✿✿,ϑ,,,,,~~,蠡蠡蠡"
+    - "≊≊≊≊≊≊∾,,,θ,,,✿,,,ι,,,,....,,,,,,,,,,,,,,,,,∵∵✿✿✿✿✿,,,✿✿,,~~,蠡蠡蠡"
+    - "≊≊≊≊≊≊∾θ,,,,,,,,,,,,,φ,,,θ.,,,,,,,,,,,,,,,,,,✿✿✿✿,,,,,✿✿,,~~,蠡蠡蠡"
     - "≊≊≊≊≊≊░░⊔⊔,,,,,,,,,,,,,,,,......,,,,,,,,,,,✿✿✿,,,,,,✿✿✿,,,~~,蠬蠡蠭"
-    - "≊≊≊≊≊≊░░⊔⊔,,,,,,,λ,κ,,,,,,,,,ϖ,.,,,,,,,κ,,,✿✿,,,,,,,,✿,,,,~~,,蠰Ẹ"
-    - "≊≊≊≊≊≊░,✿,,,,,,,,,,,,,,,,,,,,,,.✿,,,,,κ,,,,,,,,,,,,,,,,,,,~~~~~~"
+    - "≊≊≊≊≊≊░░⊔⊔,,,,,,,ι,θ,,,,,,,,,ϒ,.,,,,,,,θ,,,✿✿,,,,,,,,✿,,,,~~,,蠰Ẹ"
+    - "≊≊≊≊≊≊░,✿,,,,,,,,,,,,,,,,,,,,,,.✿,,,,,θ,,,,,,,,,,,,,,,,,,,~~~~~~"
     - "≊≊≊≊≊≊SŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠṠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠ~~~~~~"
   legend:
     "蠁": {kind: prop, sprite: none, label: "A refugee's reed hut", "on": ","}
@@ -3494,44 +3511,45 @@ bz_5_1:
     "ֆ": {kind: prop, sprite: fr_frog_idol, label: "An idol", "on": "∷"}
     "r": {kind: prop, sprite: ruinwall, label: "A broken wall", "on": ","}
     "c": {kind: prop, sprite: column, label: "A fallen column", "on": ","}
-    "O": {kind: prop, sprite: rubble, label: "Omomi's ruin, a stair under it (phase 5)", "on": "∷"}
+    "O": {kind: stairs, to: omo_market, at: U, sprite: rubble, label: "Omomi's ruin: a stair going down into the drowned market", "on": ","}
+    "l": {kind: monster, encounter: lampmen, label: "Lamp-Men on the mole, lanterns unlit", "on": ","}
+    "s": {kind: npc, npc: omomi_smuggler, label: "A smuggler's boat drawn up on the shingle", "on": "∷"}
+    "m": {kind: monster, encounter: lampmen2, label: "Wreckers at the mole's end, a false light on a pole", "on": "="}
     "ŧ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "░"}
-    "ɨ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "░"}
-    "ƥ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "⧖"}
-    "ǥ": {kind: prop, sprite: mossoak, label: "A mossy oak", "on": "∷"}
-    "ǿ": {kind: prop, sprite: oak, label: "An oak", "on": "∾"}
-    "ʀ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∷"}
-    "ƙ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "∷"}
-    "ϻ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∾"}
-    "ƨ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∻"}
-    "ç": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∷"}
-    "α": {kind: prop, sprite: cypress, label: "A swamp cypress", "on": "≈"}
-    "β": {kind: prop, sprite: mossoak, label: "A mossy oak", "on": "∻"}
-    "δ": {kind: prop, sprite: mossleaning, label: "A leaning tree, hung with moss", "on": "∷"}
-    "ε": {kind: prop, sprite: bush, label: "A dry thicket", "on": "∷"}
-    "ζ": {kind: prop, sprite: strangler, label: "A strangler fig", "on": "∷"}
-    "η": {kind: prop, sprite: mangrove, label: "A mangrove", "on": "≈"}
-    "θ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "░"}
-    "ι": {kind: prop, sprite: broadleaf, label: "A spreading tree", "on": ","}
-    "κ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
-    "λ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
-    "μ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "∻"}
-    "ν": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "≈"}
-    "ξ": {kind: prop, sprite: flowerbush, solid: false, label: "A flowering shrub", "on": ","}
-    "π": {kind: prop, sprite: gbush, label: "A thicket", "on": "∻"}
-    "ρ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∻"}
-    "σ": {kind: prop, sprite: strangler, label: "A strangler fig", "on": "∻"}
-    "τ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": ","}
-    "υ": {kind: prop, sprite: oak, label: "An oak", "on": "∷"}
-    "φ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": "∻"}
-    "χ": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
-    "ψ": {kind: prop, sprite: wildflowers, solid: false, label: Wildflowers, "on": ","}
-    "ω": {kind: prop, sprite: mossleaning, label: "A leaning tree, hung with moss", "on": "∻"}
-    "ϐ": {kind: prop, sprite: broadleaf, label: "A spreading tree", "on": "∻"}
-    "ϑ": {kind: prop, sprite: oak, label: "An oak", "on": "∻"}
-    "ϒ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": ","}
-    "ϕ": {kind: prop, sprite: boulder, label: "A boulder", "on": ","}
-    "ϖ": {kind: prop, sprite: oak, label: "An oak", "on": ","}
+    "ɨ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "⧖"}
+    "ƥ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "∷"}
+    "ǥ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∷"}
+    "ǿ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∾"}
+    "ʀ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∻"}
+    "ƙ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∷"}
+    "ϻ": {kind: prop, sprite: cypress, label: "A swamp cypress", "on": "≈"}
+    "ƨ": {kind: prop, sprite: mossoak, label: "A mossy oak", "on": "∻"}
+    "ç": {kind: prop, sprite: mossleaning, label: "A leaning tree, hung with moss", "on": "∷"}
+    "α": {kind: prop, sprite: bush, label: "A dry thicket", "on": "∷"}
+    "β": {kind: prop, sprite: strangler, label: "A strangler fig", "on": "∷"}
+    "δ": {kind: prop, sprite: mossoak, label: "A mossy oak", "on": "∷"}
+    "ε": {kind: prop, sprite: mangrove, label: "A mangrove", "on": "≈"}
+    "ζ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "░"}
+    "η": {kind: prop, sprite: broadleaf, label: "A spreading tree", "on": ","}
+    "θ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
+    "ι": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
+    "κ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "∻"}
+    "λ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": "≈"}
+    "μ": {kind: prop, sprite: flowerbush, solid: false, label: "A flowering shrub", "on": ","}
+    "ν": {kind: prop, sprite: gbush, label: "A thicket", "on": "∻"}
+    "ξ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∻"}
+    "π": {kind: prop, sprite: strangler, label: "A strangler fig", "on": "∻"}
+    "ρ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": ","}
+    "σ": {kind: prop, sprite: oak, label: "An oak", "on": "∷"}
+    "τ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": "∻"}
+    "υ": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
+    "φ": {kind: prop, sprite: wildflowers, solid: false, label: Wildflowers, "on": ","}
+    "χ": {kind: prop, sprite: mossleaning, label: "A leaning tree, hung with moss", "on": "∻"}
+    "ψ": {kind: prop, sprite: broadleaf, label: "A spreading tree", "on": "∻"}
+    "ω": {kind: prop, sprite: oak, label: "An oak", "on": "∻"}
+    "ϐ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": ","}
+    "ϑ": {kind: prop, sprite: boulder, label: "A boulder", "on": ","}
+    "ϒ": {kind: prop, sprite: oak, label: "An oak", "on": ","}
     "E": {kind: stairs, to: bz_5_2, at: W, edge: true, sprite: none, label: "East, to Iitanii", "on": "∾"}
     "Ē": {kind: stairs, to: bz_5_2, at: W, edge: true, sprite: none, label: "East, to Iitanii", "on": "∷"}
     "Ė": {kind: stairs, to: bz_5_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Iitanii", "on": "░"}
@@ -3542,7 +3560,9 @@ bz_5_1:
     "Š": {kind: stairs, to: bz_6_1, at: "N", edge: true, sprite: none, label: "South, to Muulangmuuel", "on": ","}
     "Ṡ": {kind: stairs, to: bz_6_1, at: "Ṅ", edge: true, sprite: none, label: "South, to Muulangmuuel"}
   pockets: [{at: [84, 28], level: 4, r: 12, fade: 24}, {at: [84, -4], level: 2, r: 12, fade: 24}, {at: [48, 9], level: 2, r: 12, fade: 24}]
-  encounters: {}
+  encounters:
+    lampmen: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "Knives and gaffs. The Lamp-Men do not like being seen by day."}
+    lampmen2: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "On the narrow footing, the wreckers come at you one at a time."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -7203,7 +7223,7 @@ bz_7_5:
     "ա": {kind: prop, sprite: cottage, label: "A house", "on": ","}
     "ը": {kind: prop, sprite: hu_green, solid: false, label: "The green", "on": ","}
     "լ": {kind: prop, sprite: hu_crates, label: Crates, "on": ","}
-    "K": {kind: prop, sprite: door_south, label: "The catacombs' stair, barred (phase 5)", "on": ","}
+    "K": {kind: stairs, to: nb_catacombs, at: U, sprite: door_south, label: "The catacombs of the Bull, under the temple: a barred stair", "on": ","}
     "ճ": {kind: prop, sprite: cabin, label: "A house", "on": "∷"}
     "մ": {kind: prop, sprite: tavern, label: "A tavern", "on": "∷"}
     "ղ": {kind: prop, sprite: longhut, label: "A house", "on": "∷"}
