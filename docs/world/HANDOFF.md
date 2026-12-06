@@ -57,6 +57,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Exeomo mine (5.1 row 4, built 2026-12-05)
+- [ ] User to play: caldera floor (bz_5_8), Counting-House, Cinder Caves, chimney, pens, gallery, Forge-Hall, Throat.
+- [ ] Not built: plan "Built" list (heat, eruption, quota bell, strike, Pyre, ferry, Pavur's release, endings).
+
 ## Lost temple (5.1 row 3, built 2026-12-05)
 - [ ] User to play: the court and the Eye (bz_6_5), sewers, maze, pyramid, palace, Keeper's stair, ritual, the Deep.
 - [ ] Interior maps kept, not redrawn to the bible's layouts and sizes; Statues one a group until breath is built.
