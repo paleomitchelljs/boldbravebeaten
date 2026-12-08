@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: fba2e5fc
+Last updated at commit: 09516066
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
@@ -13,11 +13,11 @@ magic wait unless the user says.
    generation or animation until the dungeons are built. PixelLab: tiles only, stop at balance 1791.
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,
    encounters and quests later. Rows 1-7 built (High Road pass, Karvar cellars, Lost temple, Exeomo mine, Chejeumu,
-   Drowned Ingouma 1-2, Ihizingo, Inggomi, smaller perils, Labyrinth 1-2), waiting on the user
+   Drowned Ingouma 1-2, Ihizingo, Inggomi, smaller perils, Labyrinth 1-2, Ritromgago), waiting on the user
    playing them.
-2. Row 11, Ritromgago (`docs/world/dungeons/ritromgago.md`): defaults (Slaying Hill and Tlumbemuzhe an overlay on
-   bz_2_7, the Drain stub, `rm_dig`; the tomb sealed or built at bible size). Then rows 12+
-   in DUNGEONS order. Pattern: overworld marks on the layout site, interiors relinked and repopulated per the bible,
+2. Row 12, Ngoumigami (`docs/world/dungeons/ngoumigami.md`): defaults (Dune Town an overlay on bz_7_1, moved off
+   Muulautlu's plan; `ng_strata`, `ng_house` doors; `plagueWailer` a Tier III spectre, data `spectre` kept for tests).
+   Then rows 13-14 (Shegambea, Ice fortress). Pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks in 2-thick walls), interiors relinked and repopulated per the bible,
    maps kept unless broken, NPCs for the court, giants-style docile groups where a fight is not the point, tiers
    checked, plan "Built" section and Rulings heading, DUNGEONS row, FINDINGS, world HANDOFF.
 3. After editing `assets/world/cities.yaml`: full `node tools/citygen.js` (not `--only`: names shift), then
@@ -30,7 +30,7 @@ magic wait unless the user says.
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: rows 1-10 built; row 11 Ritromgago. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: rows 1-11 built; row 12 Ngoumigami. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 
