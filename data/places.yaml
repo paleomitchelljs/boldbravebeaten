@@ -4515,3 +4515,103 @@ ng_house:
   wandering:
     - {w: 1, label: "Shelf-wights", foes: [{monster: shelfWight}, {monster: shelfWight}, {monster: shelfWight}], text: "The noise has carried. An aisle wakes."}
   secrets: []
+
+# Shegambea (docs/world/dungeons/shegambea.md). Bible: dungeons_dead.md "Shegambea". Areas 1-2 are the overlay on
+# bz_2_8; 3 the Green Hall (bible grid at 2x, doors into the Court added), 3f the Fever Gardens.
+sg_hall:
+  name: The Green Hall
+  kind: dungeon
+  blurb: "The governors' palace: green-veined marble under a roof of living vine, rain running down channels cut in the walls. Venril's court."
+  level: 8
+  look: {wall: "#5a7a62", floor: "#7a9480", ceiling: "#1a2a1e", fog: "#060a08", torch: 1, tileset: ember_masonry, light: 9}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "##................##........................................##................##"
+    - "##.a..............##..................T.....................##..........e.....##"
+    - "##................##........................................##................##"
+    - "##................##........................................##....j...........##"
+    - "##................##........................................##................##"
+    - "##................##........................................##................##"
+    - "##................##..................V.....................##................##"
+    - "##................##........................................##................##"
+    - "########..##########........................................##########..########"
+    - "########..##########........................................##########..########"
+    - "##................##............c...........c...............##................##"
+    - "##............h...##........................................##................##"
+    - "##......A...........................................................k.........##"
+    - "##............................................................................##"
+    - "##..........h.....##........................................##................##"
+    - "##................##........................................##..........m.....##"
+    - "########..##########........................................##########..########"
+    - "########..##########........................................##########..########"
+    - "##................##........................................##................##"
+    - "##................##........................................##................##"
+    - "##................##................................D.......##................##"
+    - "##................##..................U.....................##................##"
+    - "################################################################################"
+    - "################################################################################"
+  legend:
+    U: {kind: stairs, to: bz_2_8, at: ᛘ, up: true, sprite: none, label: "The hall gate, down to the First Wall"}
+    V: {kind: npc, npc: venril_npc, label: "The Court of Audience: Venril Sathir, beside the empty throne"}
+    T: {kind: note, label: "The Throne of the Long Peace", text: "Green marble, empty, and too large for anyone in the room. Venril stands beside it. \"It is for the dragon.\""}
+    c: {kind: monster, encounter: court, label: "The court's dead servants"}
+    A: {kind: npc, npc: asmshara, label: "The Hospice: Asmshara among the dying"}
+    h: {kind: npc, npc: sg_dying, label: "One of the forty, in a clean bed"}
+    k: {kind: monster, encounter: boneguard, label: "The Marshal's barracks: the bone guard"}
+    m: {kind: chest, loot: barrow_hoard, tn: 12, label: "A bone guard's coffer: Mujumbua-era goods"}
+    e: {kind: npc, npc: sg_herald, label: "The Envoys' Gallery: Quxamba's ghoul herald, from drowned Ingouma"}
+    j: {kind: note, label: "An envoy's empty chair", text: "A shovel leaned against it, and a hooded brass lantern. Jabiku reports here, when he reports."}
+    D: {kind: stairs, to: sg_gardens, at: U, sprite: none, label: "The stair down through ossuary rock, to the Fever Gardens"}
+    a: {kind: note, sets: [sg_archive_read], label: "The Archive of the Dead", text: "Venril's count of every sack, told to him by the dead of each. The Hegemony's sacks are here, and Emagrip's, and his own. He has not left his own out."}
+  encounters:
+    court: {foes: [{monster: cityDead}, {monster: cityDead}], docile: true, peaceFlags: [sg_guest], text: "The servants put down their trays."}
+    boneguard: {foes: [{monster: boneGuard}, {monster: boneGuard}, {monster: boneGuard}], docile: true, peaceFlags: [sg_guest], text: "The bone guard stands."}
+  wandering: []
+  secrets: []
+
+sg_gardens:
+  name: The Fever Gardens
+  kind: dungeon
+  blurb: "Under the Green Hall: beds of pale fungus grown on plague dead, and the plague's mother-culture in sealed jars."
+  level: 8
+  look: {wall: "#6a6a5a", floor: "#5a5a4a", ceiling: "#1a1a14", fog: "#080806", torch: 0, tileset: ember_masonry, light: 6}
+  map:
+    - "########################################"
+    - "########################################"
+    - "##U.......##..........;;;;;;;;........##"
+    - "##........##..........;;;;;;;;........##"
+    - "##..............f...f...f...f.........##"
+    - "##....................................##"
+    - "##........##..........;;;;;;;;....j...##"
+    - "##........##..........;;;;;;;;........##"
+    - "######..####..f...f...f...f...........##"
+    - "######..####..........................##"
+    - "##....g...............................##"
+    - "##....................................##"
+    - "##............f...f...f...f.....b.....##"
+    - "##....................................##"
+    - "####..##########..............##########"
+    - "####..##########..............##########"
+    - "##............##....;;;;;;....##......##"
+    - "##............##....;;;;;;....##......##"
+    - "##....d.............;;J.;;........x...##"
+    - "##..................;;..;;............##"
+    - "##............##....;;;;;;....##......##"
+    - "##............##....;;;;;;....##......##"
+    - "########################################"
+    - "########################################"
+  legend:
+    U: {kind: stairs, to: sg_hall, at: D, up: true, sprite: none, label: "The stair up to the Green Hall"}
+    x: {kind: stairs, to: bz_2_8, at: ᛕ, up: true, sprite: none, label: "The old drains, up to the Quarry Scar"}
+    f: {kind: prop, sprite: grave, label: "A fungus bed: pale caps on a plague-dead body"}
+    g: {kind: monster, encounter: gardeners, label: "The court's gardeners, tending the beds"}
+    b: {kind: monster, encounter: guard, label: "Bone guard at the jar-room"}
+    j: {kind: note, label: "The beds", text: "Hundreds of them. The caps are warm. A gardener's tally-board: which beds go to which road, and when."}
+    J: {kind: pickup, good: mother_culture, label: "The mother-culture, in sealed jars", text: "One jar, wax-sealed, the plague's mother. A weapon, or the start of a cure."}
+    d: {kind: note, sets: [sg_gardens_seen], label: "The drains", text: "Old drains under the Quarry Scar, dry now. The court uses them to carry the harvest out without passing the Petition Gate."}
+  encounters:
+    gardeners: {foes: [{monster: cityDead}, {monster: cityDead}], docile: true, text: "The gardeners straighten, trowels in hand."}
+    guard: {foes: [{monster: boneGuard}, {monster: boneGuard}], text: "The bone guard at the jars do not ask your business."}
+  wandering: []
+  secrets: []

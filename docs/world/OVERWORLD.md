@@ -99,7 +99,7 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | 5 | Labyrinth | -68.5, -1.0 | bz_4_9 [32,28] | gorge bz_7_7 | move (D7) |
 | 6 | Drowned Ingouma | -66.25, -4.5 | bz_5_10 [10,16] | — | add |
 | 7 | Ngoumigami | -108.25, -12.75 | overlay bz_7_1 (centre -109.3, -13.7) | — | built 2026-12-07 (D5: spectres as plague wailers) |
-| 8 | Shegambea | -73.75, 10.25 | bz_2_8 [30,18] | — | add |
+| 8 | Shegambea | -73.75, 10.25 | overlay bz_2_8 (centre -73.9, 9.85) | — | built 2026-12-07 |
 | 9 | Inggomi | -106.75, -4.75 | bz_5_2 [6,18] | — | add |
 | 10 | Ritromgago | -81.8, 9.8 | bz_2_7 [6,22] | — | add |
 | 11 | Ihizingo | -107.25, -2.25 | bz_4_2 [2,38] | — | add |
@@ -305,7 +305,7 @@ Opens on = first map; "new" = built in phase 5.
 | Drowned Ingouma | bz_5_10 [16,26] | trail from `ixiumu` | new (upper) | deep -> Tithe Road (bible) |
 | Chejeumu | bz_5_10 [16,61] | trail | `sarnak_fort` (recast, D4) | — |
 | Ngoumigami | bz_7_1 [54,3] | trail from `muulautlu` | new | — |
-| Shegambea | bz_2_8 [48,29] | `muzhelula` | new | — |
+| Shegambea | overlay bz_2_8: Clearance gate (road from `muzhelula`), River Gate (west) | `muzhelula` | built | — |
 | Inggomi | bz_5_2 [10,29] | trail from `insoma` | new | — |
 | Ritromgago | overlay bz_2_7/bz_2_6 (centre -81.8, 8.7) | `numbagagu` | built 2026-12-07 (hill, Drain, dig, tomb) | salt caves -> dig -> tomb |
 | Salt caves | bz_2_7 [2,30] | trail from `shezheua` | new | -> Ritromgago |

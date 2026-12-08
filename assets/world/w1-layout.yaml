@@ -1255,15 +1255,83 @@ sites:
 
   # 8. Shegambea: walls in the rain.
   - id: shegambea
-    at: [-73.75, 10.25]
+    at: [-73.9, 9.85]
     level: 6
-    stamp: ["r·r·r", "··G··", "c·r·c"]
+    parity: 0
+    stamp:
+      - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷]]]]]]]]]]]]]]]]"
+      - "∷∷∷∷∷∷∷∷ᚼ∷∷∷∷∷∷∷∷∷∷∷]]]]]]]]]]]]]]]]"
+      - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷]]"
+      - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷]]"
+      - "∷∷@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@]]"
+      - "∷∷@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@]]"
+      - "∷∷@@⊝⊝⊝⊝⊝;;⊝⊝⊝⊝⊝⊝⊝⊝;⊝⊝⊝⊝⁖⁖⁖⁖⁖⁖⁖⁖@@]]"
+      - "∷∷@@⊝⊝⊝⊝⊝⊝⊝⊝⊝;;⊝⊝⊝⊝⊝⊝⊝⊝⊝⁖⁖⁖ᛀ⁖⁖⁖⁖@@]]"
+      - "∷∷@@⊝⊝ᚿ⊝⊝⊝⊝⊝⊝;⊝⊝;⊝⊝;⊝⊝⊝;⁖⁖⁖⁖⁖⁖⁖⁖@@]]"
+      - "∷∷@@⊝;⊝;⊝⊝⊝;;⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⁖⁖⁖⁖⁖⁖⁖⁖@@]]"
+      - "∷∷@@⊝;⊝⊝;⊝⊝;⊝⊝⊝⊝⊝⊝;;⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝;⊝⊝⊝⊝⊝⊝⊝⊝⊝;⊝⊝⊝⊝⊝;⊝⊝⊝⊝⊝;⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@@@@@@@@@@@@@@@@@@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝;@@@@@@@@@@@@@@@@@@@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@ᛖ;;;;;;⊕⊕;ᛚ;;;;⊕@@⊝⊝;⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕⊕⊕⊕⊕⊕ᛗ⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝;⊝@@⊕⊕@@@@⊕⊕@@@@@@⊕⊕@@⊝;;;@@]]"
+      - "∷∷@@⊝;;⊝@@⊕;@@@@⊕⊕@@@@@@;⊕@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕;@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕@@⊝⊝⊝⊝@@]]"
+      - "++⊝⊝⊝⊝⊝⊝@@ᛓ;@@⊕⊕⊕ᛘ⊕⊕⊕⊕@@ᛔ⊕@@;⊝⊝⊝@@]]"
+      - "++⊝⊝⊝⊝;⊝@@⊕;@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝⊝⊝⊝@@]]"
+      - "ᚹ∷@@⊝⊝⊝;@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝;;⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝;@@⊕;@@@@@@@@@@@@;⊕;;⊝⊝;⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕;@@@@@@@@@@@@⊕⊕ᛛ;⊝;⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕⊕ᛙ⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕;⊕@@⊝⊝;⊝@@]]"
+      - "∷∷@@⊝ᛜ⊝;@@⊕;⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕ᛕ⊕@@;;;;@@]]"
+      - "∷∷@@;⊝⊝⊝@@⊕;;;⊕;;⊕⊕;⊕⊕;;;⊕@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@@@@@@@⊕⊕@@@@@@@@@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@;⊝⊝;@@@@@@@@⊕⊕@@@@@@@@@@;;⊝;@@]]"
+      - "∷∷@@;⊝⊝⊝;⊝⊝⊝⊝⊝⊝⊝ᛒ⊝⊝;⊝⊝⊝⊝⊝⊝@@@@@@@@]]"
+      - "∷∷@@⊝⊝⊝⊝⊝⊝⊝⊝⊝;⊝;⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝@@@@@@@@]]"
+      - "∷∷@@⊝⊝⊝;⊝⊝⊝⊝;⊝⊝⊝⊝⊝⊝⊝;⊝⊝;;⊝⊝⊝ᛐ⊝@@@@]]"
+      - "∷∷@@⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝;;⊝⊝ᛝ;⊝⊝⊝⊝⊝⊝ᛑ@@@@]]"
+      - "∷∷@@@@@@@@@@@@@@⊝⊝@@@@@@@@@@@@@@@@]]"
+      - "∷∷@@@@@@@@@@@@@@⊝⊝@@@@@@@@@@@@@@@@]]"
+      - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷++∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷]]"
+      - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷++∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷]]"
+      - "∷∷∷∷∷∷ᚺ∷∷∷∷∷∷∷∷∷++∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷]]"
+      - "∷∷∷∷∷∷∷∷∷ᚻ∷∷∷∷∷∷++∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷]]"
+      - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷ᚸ+∷∷]]]]]]]]]]]]]]]]"
+      - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷++∷∷]]]]]]]]]]]]]]]]"
     legend:
-      G: {kind: prop, sprite: rubble, label: "Shegambea's broken gate (phase 5)", on: "·"}
-      r: {kind: prop, sprite: ruinwall, label: "A wall, black with rain", on: "·"}
-      c: {kind: prop, sprite: column, label: "A fallen column", on: "·"}
-
-  # 9. Inggomi: the burned quarter, behind a Lantern Order line (§6).
+      ᚸ: {kind: note, label: "The Clearance Road", text: "The Quiet Road comes up from the south here: litters, singing, the living dying on their way to end in the Quiet Villages. Wolf-howl in the hills at dusk.", on: "+"}
+      ᚹ: {kind: note, label: "The river landing", text: "Below the River Gate. Mooring-rings worn bright, and one old enough to be Mujumbua's.", on: "∷"}
+      ᚺ: {kind: npc, npc: thiwe, label: "The nearest Quiet Village: a nurse among the litters", on: "∷"}
+      ᚻ: {kind: note, label: "A Quiet Village", text: "Huts, litters, a garden. The living dying, and some who died and stayed. Nobody here is afraid of you.", on: "∷"}
+      ᚼ: {kind: npc, npc: lantern_watcher, label: "The Lantern Order's watch camp, counting litters", on: "∷"}
+      ᚿ: {kind: monster, encounter: sg_runs, label: "Wolf runs through collapsed houses", on: "⊝"}
+      ᛀ: {kind: note, label: "The Burned Quarter", text: "Where the humans, elves and snake-folk lived. The clearers burned it too, because it hid lizards. A Sozhozengo surveyor's chalk marks on a wall: a measured line, a date.", on: "⁖"}
+      ᛐ: {kind: monster, encounter: sg_garrison, label: "The Garrison: Emagrip's fort, the pack's den", on: "⊝"}
+      ᛑ: {kind: note, sets: [sg_names_seen], label: "The Wall of Names", text: "The Garrison chapel. Four thousand one hundred and twelve household names scratched into plaster in one hand, over two hundred and seventy years. A shelf below: the River Gate log.", on: "⊝"}
+      ᛒ: {kind: note, sets: [sg_customs_known], label: "The Petition Gate", text: "Carved over the arch, in four scripts: ENTER HERE. BIND YOUR WEAPONS. GREET THE DEAD. TAKE NOTHING FROM THE BONES. LEAVE BY DUSK, OR BE THE GOVERNOR'S GUEST.", on: "⊝"}
+      ᛓ: {kind: npc, npc: sg_trader, label: "The Market of Nothing: a dead trader at an empty stall", on: "⊕"}
+      ᛔ: {kind: monster, encounter: sg_terraces, label: "The Ossuary Terraces: the dead visiting their bones", on: "⊕"}
+      ᛕ: {kind: stairs, to: sg_gardens, at: x, sprite: minemouth, label: "The Quarry Scar: a drain mouth under cut ossuary stone", on: "⊕"}
+      ᛖ: {kind: npc, npc: zhaneyumba, label: "The Governor's House: Zhaneyumba", on: "⊕"}
+      ᛗ: {kind: monster, encounter: sg_marshal, label: "The First Wall gate: Marshal Kazhoewu", on: "⊕"}
+      ᛘ: {kind: stairs, to: sg_hall, at: U, sprite: none, label: "The stair up to the Green Hall", on: "⊕"}
+      ᛙ: {kind: note, label: "Dead households keeping their day", text: "A family of dead lizardfolk sweeping rainwater from their court, setting a table with nothing on it. The eldest nods to you. You nod back, if you know the custom.", on: "⊕"}
+      ᛚ: {kind: monster, encounter: sg_street, label: "A street of the dead, going about their hours", on: "⊕"}
+      ᛛ: {kind: note, label: "The 9725 breach", text: "Where Emagrip's rams broke the Ninth Wall. Never repaired. Nobody watches it.", on: ";"}
+      ᛜ: {kind: note, label: "Hunters' bones", text: "Muzhelula bounty hunters, by their gear: silver-tipped spears, Emagad's bounty chit. They came inside the wall at night.", on: "⊝"}
+      ᛝ: {kind: monster, encounter: sg_pair, label: "Two of the pack, lying up in the rain", on: "⊝"}
+    encounters:
+      sg_runs: {foes: [{monster: werewolf}, {monster: werewolf}, {monster: werewolf}], text: "The pack comes through the houses, low and fast."}
+      sg_garrison: {foes: [{monster: werewolf, sprite: {scale: 1.25, tint: "#8a6a3a"}}, {monster: werewolf}, {monster: werewolf}], asleep: true, parley: ishamar, peaceFlags: [sg_moon_night], text: "The pack sleeps by day in the Garrison. A big one with a bronze sun at its throat lifts its head."}
+      sg_terraces: {foes: [{monster: cityDead}, {monster: cityDead}, {monster: cityDead}], docile: true, peaceFlags: [sg_customs_known], text: "The dead on the terraces turn, all together. You have broken a custom."}
+      sg_marshal: {foes: [{monster: boneGuard, sprite: {scale: 1.2, tint: "#5a7a5a"}}, {monster: boneGuard}], docile: true, parley: kazhoewu, peaceFlags: [sg_marshal_right], text: "\"One to one, at the First Wall, or go back down.\""}
+      sg_street: {foes: [{monster: cityDead}, {monster: cityDead}], docile: true, peaceFlags: [sg_customs_known], text: "The dead stop sweeping."}
+      sg_pair: {foes: [{monster: werewolf}, {monster: werewolf}], text: "They were asleep. Now they are not."}
   - id: inggomi
     at: [-105.9, -4.75]        # moved east from -106.75: bz_5_1 does not exist, the stamp must start in bz_5_2
     level: 4

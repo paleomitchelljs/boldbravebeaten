@@ -2398,3 +2398,52 @@ plagueWailer:
   natural: [claws]
   traits: {tireless: true, undead: true, resist: {P: 0.5, S: 0.5, B: 0.5}, aura: {name: wail, radius: 2, cond: frightened, resisted: true}, finishes: true}
   feats: {}
+
+# ---- Shegambea (docs/world/dungeons/shegambea.md): the pack, the city's dead, the bone guard.
+werewolf:
+  name: Werewolf
+  blurb: "One of Ishamar's clearers, cursed in 9730: a wolf the size of a man, Emagrip steel still on a cord round its neck. Silver hurts it; little else for long."
+  faction: wilds
+  xp: 120
+  tier: 3
+  level: 6
+  glyph: "🐺"
+  sprite: {art: werewolf, kind: orc_warrior}
+  attrs: {STR: 11, CON: 10, DEX: 7, SPD: 8, INT: 4, WIL: 6, WIS: 6, CHA: 2}
+  skills: {melee: 4, athletics: 4, perception: 4}
+  natural: [wolfBite, claws]
+  armor: fur
+  traits: {regrow: {mend: 1, stamina: 4}}
+  feats: {}
+cityDead:
+  name: City dead
+  blurb: "One of Shegambea's nine thousand dead, hide gone dark and soft in the rain. Courteous, slow, frail alone; a street of them is not."
+  faction: grave_cult
+  xp: 15
+  parts: {bone_dust: [1, 2]}
+  tier: 2
+  level: 6
+  glyph: "💀"
+  sprite: {art: lizardfolk-skeleton, kind: skeleton, tint: "#3a4a3a"}
+  attrs: {STR: 6, CON: 5, DEX: 4, SPD: 4, INT: 2, WIS: 2, CHA: 2}
+  skills: {melee: 1}
+  natural: [claws]
+  traits: {tireless: true, undead: true, resist: {P: 0, S: 0.5}, finishes: true}
+  feats: {}
+boneGuard:
+  name: Bone guard
+  blurb: "One of Marshal Kazhoewu's bone-knights: green-bronze scale over bones, a halberd, two hundred years at the inner gates."
+  faction: grave_cult
+  xp: 90
+  tier: 3
+  level: 7
+  glyph: "🛡"
+  sprite: {art: shadow-knight, kind: skeleton_warrior, tint: "#5a7a5a"}
+  attrs: {STR: 9, CON: 7, DEX: 5, SPD: 5, INT: 3, WIL: 8, WIS: 3, CHA: 2}
+  skills: {melee: 3, block: 1}
+  weapons: [warScythe]
+  armorItem: {type: mail, material: bronze, coverage: half}
+  craft: good
+  traits: {tireless: true, undead: true, resist: {P: 0, S: 0.5}, finishes: true}
+  feats: {}
+  keepUnarmed: true

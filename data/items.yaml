@@ -172,6 +172,10 @@ goods:
   shade_ash:
     {name: Shade ash, kind: part, value: 40, rarity: rare, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
+  mother_culture:
+    {name: A jar of the mother-culture, kind: key, value: 1, rarity: rare, sets: [sg_culture_taken], text: "Wax-sealed. The plague's mother, warm through the glass.", blurb: "A weapon, or the start of a cure (not built)."}
+  governor_seal:
+    {name: The Governor's seal, kind: key, value: 40, rarity: rare, text: "Green jade, Shegambea's nine rings cut round the rim. Hidden in a market drain the night before 9725.", blurb: "Zhaneyumba's; the key to a compact."}
   colony_journal:
     {name: A colony dig journal, kind: book, value: 1, rarity: uncommon, sets: [ng_fever_known], text: "9949: three newcomers from the Hegemony's school, quartered by the east cut. 9950, spring: fever in the east cut first. Then everywhere.", blurb: "Xalgoz's colony, in its own words."}
   last_register:

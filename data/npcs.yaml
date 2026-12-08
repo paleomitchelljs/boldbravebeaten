@@ -3205,3 +3205,193 @@ xalgoz_npc:
     - {id: pass, label: "Have we passed?", need: 1, kind: favor, requires: {flag: [ng_exam_ended, ng_exam_east, ng_exam_name]}, once: true, sets: [ng_examination_passed], standing: {far_house: 30}, text: "You are my readers. The stacks are yours, and the Concordance is yours to carry, when it is done. And the name is yours to ask for. Think before you ask."}
     - {id: name, label: "Give us the name.", need: 1, kind: favor, requires: {flag: ng_examination_passed}, once: true, sets: [first_slain_name, ng_name_given], text: "A name is a word until someone reads it aloud. That is the whole of my power and the whole of my fear. ... There. Now it is your fear too. What will you do with it?"}
     - {id: fever, label: "Venril sent the fever of 9950.", need: 4, kind: info, requires: {flag: ng_colony_laid}, text: "I know. I have known for fifty years. I would give him the name the day he wrote the 1,390 into the Concordance in his own hand. I have never asked. I am afraid he would simply do it."}
+
+# ---- Shegambea (docs/world/dungeons/shegambea.md). Bible: dungeons_dead.md "Shegambea".
+thiwe:
+  name: Thiwe
+  title: A nurse of the Quiet Villages
+  faction: lantern_order
+  sprite: {art: hooded-thief, kind: thief}
+  glyph: "🩹"
+  look: A slight hooded woman with a basin and clean cloths, kind hands, eyes that do not blink often enough.
+  attrs: {WIS: 8, WIL: 7, CHA: 7, INT: 7}
+  disposition: 2
+  willingness: 3
+  courage: 6
+  patience: 8
+  temperament: [gentle]
+  interests: [the dying, the Long Peace]
+  greeting: "Quietly, please. Most of them are sleeping, and some of them will not wake."
+  topics:
+    - {id: road, label: "Who are these people?", need: 1, kind: info, text: "The Patient. The living who came up the Quiet Road to end here, under the king who promises no one will grieve. And the dead who stayed with them."}
+    - {id: wolves, label: "The wolves?", need: 2, kind: info, text: "Inside the wall, after dark, everything is theirs. They cannot cross it. Sleep outside it and you sleep sound."}
+    - {id: token, label: "How does one walk the Quiet Road?", need: 4, kind: favor, once: true, sets: [sg_patient_token], text: "With this. A Patient token. No one on the road will stop you, and the dead at the Petition Gate will know you came in peace."}
+    - {id: court, label: "You are not afraid of the dead.", need: 7, kind: secret, once: true, sets: [sg_thiwe_known], text: "No. I serve a court too, and not this one. The Black Moon sends its regards to Venril, and its watchers to his gardens. Tell no one in the Order."}
+lantern_watcher:
+  name: Brother Isandu
+  title: Of the Lantern Order, counting litters
+  faction: lantern_order
+  sprite: {art: crusader, kind: knight}
+  glyph: "🏮"
+  look: A tired man in a waxed cloak, a hooded lantern and a tally-stick notched past counting.
+  attrs: {WIS: 7, WIL: 8, CHA: 5, INT: 7}
+  disposition: 1
+  willingness: 3
+  courage: 7
+  patience: 6
+  temperament: [stern]
+  interests: [the dead, the Order]
+  greeting: "Another forty this month. Up the road singing, and none of them come down."
+  topics:
+    - {id: count, label: "What are you counting?", need: 1, kind: info, text: "Litters. The Quiet Road brings the dying to Venril, and Venril sends the fever down the same road. We count both ways."}
+    - {id: moon, label: "When are the wolves men?", need: 3, kind: info, once: true, sets: [sg_moon_night], text: "One night a month, the full moon. Tonight, if the cloud breaks. They drink in the Garrison chapel and pray and weep, and their captain will answer anything. Go armed in silver all the same."}
+    - {id: gardens, label: "What would hurt the court?", need: 5, kind: favor, once: true, sets: [sg_gardens_known], standing: {lantern_order: 5}, text: "The Fever Gardens, under the Green Hall. The mother-culture is in sealed jars. Burn the beds and the harvest is set back a generation. The drains from the Quarry Scar run there."}
+ishamar:
+  name: Ishamar the Clearer
+  title: Captain of the pack
+  faction: wilds
+  sprite: {art: werewolf, kind: orc_warrior, scale: 1.25, tint: "#8a6a3a"}
+  glyph: "🐺"
+  look: "By the moon: a lean man of forty, shaved head grown out, a branded forearm, a bronze sun at his throat. Otherwise: the biggest wolf, a torn left ear."
+  attrs: {WIS: 7, WIL: 9, CHA: 6, INT: 7}
+  disposition: -1
+  willingness: 2
+  courage: 9
+  patience: 4
+  temperament: [grim]
+  interests: [the cleared, forgiveness]
+  greeting: "If the moon is up, sit. If it is not, you should not be here."
+  topics:
+    - {id: clearance, label: "What did you do here?", need: 1, kind: info, requires: {flag: sg_moon_night}, text: "Emptied it. 9725, on the Emperor's order, a holy war. Every lizard household out by the west road. I scratched their names on the chapel wall. I am still scratching."}
+    - {id: river, label: "The River Gate log.", need: 4, kind: secret, requires: {flag: sg_names_seen}, once: true, sets: [sg_mulongas_known], text: "The Mulongas. One family, by the river, with their ancestors' bones, unsearched. Against orders. It is the only thing in two hundred and seventy years I would do again."}
+    - {id: pardon, label: "Is there a pardon for you?", need: 6, kind: favor, requires: {flag: sg_moon_night}, once: true, sets: [sg_pardon_asked], standing: {wilds: 10}, text: "From the cleared, not the Emperor. One of their names, alive or dead, who will say it. Bring me that and I will lie down."}
+kazhoewu:
+  name: Marshal Kazhoewu
+  title: Of the First Wall
+  faction: grave_cult
+  sprite: {art: shadow-knight, kind: skeleton_warrior, scale: 1.2, tint: "#5a7a5a"}
+  glyph: "⚔"
+  look: A skeletal lizard knight in green-bronze scale, a halberd grounded, rain running off the blade.
+  attrs: {WIS: 6, WIL: 10, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 10
+  patience: 4
+  temperament: [proud]
+  interests: [the First Wall, a fair fight]
+  greeting: "The Green Hall is above. One to one, at the gate, or go back down."
+  topics:
+    - {id: duel, label: "Why a duel?", need: 1, kind: info, text: "Nine sacks came through these walls. None of them asked. You ask, and you fight me fairly, and the winner walks up."}
+    - {id: right, label: "I keep the customs. Let me up as a guest.", need: 5, kind: favor, requires: {flag: sg_customs_known}, once: true, sets: [sg_marshal_right, sg_guest], standing: {grave_cult: 5}, text: "You greeted the dead and took nothing. Good. My Right walks you up. No one in the Hall will raise a hand."}
+zhaneyumba:
+  name: Governor Zhaneyumba
+  title: Of the City of the Nine Sacks
+  faction: grave_cult
+  sprite: {art: sarnak-ghost, kind: spectre, tint: "#7aa08a"}
+  glyph: "👻"
+  look: A translucent lizardfolk governor in a green sash, a rope mark on her neck.
+  attrs: {WIS: 8, WIL: 8, CHA: 8, INT: 8}
+  disposition: 1
+  willingness: 3
+  courage: 7
+  patience: 8
+  temperament: [courteous]
+  interests: [the customs, the city's dead]
+  greeting: "Welcome to my city. You greeted my people at the gate? Good. Sit."
+  topics:
+    - {id: customs, label: "Teach me the customs.", need: 1, kind: info, sets: [sg_customs_known], text: "Enter by the Petition Gate. Bind your weapons. Greet the dead. Take nothing from the ossuaries. Leave by dusk, or be my guest. Break one and the street turns."}
+    - {id: quarry, label: "What do the dead want?", need: 3, kind: info, text: "Only one thing from the living: the Quarry Scar. The settlers of 9840 cut their walls from our ossuaries. My people climb to visit their bones and find them building-stone."}
+    - {id: guest, label: "May we stay the night?", need: 4, kind: favor, once: true, sets: [sg_guest], standing: {grave_cult: 5}, text: "As my guests. The dead will set a table. Do not eat."}
+    - {id: compact, label: "A compact with the living?", need: 7, kind: favor, requires: {item: governor_seal}, once: true, sets: [sg_compact], standing: {grave_cult: 15}, text: "Sealed. My city keeps to its walls and its customs; the living keep to theirs and leave our bones. Venril will not like it. He is not governor here."}
+sg_trader:
+  name: A dead trader
+  title: The Market of Nothing
+  faction: grave_cult
+  sprite: {art: lizardfolk-skeleton, kind: skeleton, tint: "#3a4a3a"}
+  glyph: "💀"
+  look: A dead lizardfolk at an empty stall, scale-pan polished, nothing on it.
+  attrs: {WIS: 5, WIL: 5, CHA: 6, INT: 5}
+  disposition: 1
+  willingness: 3
+  courage: 5
+  patience: 9
+  temperament: [courteous]
+  interests: [memories]
+  greeting: "Buying? I have only memories. They are very good memories."
+  topics:
+    - {id: memory, label: "Sell me a memory.", need: 2, kind: info, text: "The rain on the market roof the morning before the clearers came. My daughter's hand. The smell of fried river-fish. Take any of them. No charge."}
+    - {id: hoard, label: "Where did families hide things in 9725?", need: 5, kind: secret, requires: {flag: sg_customs_known}, once: true, sets: [sg_hoard_known], gives: {good: governor_seal}, text: "The Governor's seal went into my stall's drain the night before the sack, wrapped in my apron. It is still there. She will want it back. You were polite."}
+venril_npc:
+  name: Venril Sathir
+  title: King of the Long Peace
+  faction: ntaba
+  sprite: {art: venril, kind: lich}
+  glyph: "👑"
+  look: A tall lizardfolk lich, crest worn to bare spines, green-black vellum over bone; the seven-ring tattoo of Mujumbua's crown dark on his throat. Rain beads on him and does not wet him.
+  attrs: {WIS: 10, WIL: 10, CHA: 9, INT: 10}
+  disposition: 0
+  willingness: 3
+  courage: 10
+  patience: 9
+  temperament: [patient]
+  interests: [the Long Peace, his people]
+  greeting: "Sit. You have walked a long way to look at me. Look."
+  topics:
+    - {id: peace, label: "What is the Long Peace?", need: 1, kind: info, text: "No one grieves. Everyone is kept. The living die, and their dead stay with them, and no one comes for anyone ever again."}
+    - {id: fever, label: "You sent the fever.", need: 2, kind: info, text: "In 9940, to the settlers. Yes. They were quarrying my people's bones for walls. I do not lie to my guests."}
+    - {id: hegemony, label: "The Hegemony burned your body.", need: 4, kind: info, requires: {flag: knows_letters_8896}, text: "In 9513, on the steps of my last city. They broke away in 8896 because I was dead. I laid no siege in six hundred years. Ask them who laid sieges."}
+    - {id: heir, label: "Who poisoned you?", need: 6, kind: secret, requires: {flag: knows_ledger}, once: true, sets: [sg_heir_named], text: "My heir. At my own table, in 8889. I have never said his name. I rose that night in the census of my people, and I have counted them since."}
+    - {id: serve, label: "Is there work at your court?", need: 5, kind: favor, requires: {flag: sg_guest}, once: true, sets: [sg_serves_venril], standing: {ntaba: 15, lantern_order: -20, hegemony_court: -15}, text: "There is. Carry my word to the cities that still think I am a war. You will be paid, and you will be hated, and you will be right."}
+    - {id: register, label: "Your soul is in the Register.", need: 8, kind: secret, requires: {flag: ng_register_found}, once: true, sets: [sg_register_named], text: "Then you have been in the Far House, and you know where to end me. Burn it, if you can answer me first."}
+asmshara:
+  name: Asmshara
+  title: Of the Hospice
+  faction: ntaba
+  sprite: {art: warrior-woman, kind: thief}
+  glyph: "🩹"
+  look: A grey-robed human healer, burn-scarred hands, a quiet voice.
+  attrs: {WIS: 9, WIL: 8, CHA: 7, INT: 8}
+  disposition: 1
+  willingness: 3
+  courage: 7
+  patience: 9
+  temperament: [gentle]
+  interests: [the dying, the Long Peace]
+  greeting: "Forty here, and every one chose it. Speak low."
+  topics:
+    - {id: why, label: "Why do they come here?", need: 1, kind: info, text: "Because no one here will be left. They die, and they stay. Do you believe in the Long Peace? They will each ask you."}
+    - {id: gardens, label: "What is below?", need: 6, kind: secret, requires: {flag: sg_heir_named}, once: true, sets: [sg_gardens_known], text: "The Fever Gardens. The stair is behind the hall. I tell myself the fever is a mercy. I heard him name his heir just now, and he has never forgiven anyone. Go down, if you mean to."}
+sg_dying:
+  name: One of the forty
+  title: In a clean bed
+  faction: ntaba
+  sprite: {art: old-man, kind: thief}
+  glyph: "🛏"
+  look: An old human, thin, well cared for, watching the rain.
+  attrs: {WIS: 6, WIL: 4, CHA: 5, INT: 6}
+  disposition: 2
+  willingness: 3
+  courage: 4
+  patience: 9
+  temperament: [gentle]
+  interests: [the Long Peace]
+  greeting: "Do you believe in it? The Long Peace?"
+  topics:
+    - {id: believe, label: "I don't know.", need: 1, kind: info, text: "Nor do I. But my wife is here already, and she still sets my cup out in the mornings."}
+sg_herald:
+  name: The ghoul herald
+  title: Of Quxamba, from drowned Ingouma
+  faction: ntaba
+  sprite: {art: frogfolk-ghoul, kind: skeleton}
+  glyph: "📜"
+  look: A frogfolk ghoul in a herald's tabard gone green with water, a sealed letter in its webbed hand.
+  attrs: {WIS: 5, WIL: 6, CHA: 4, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 7
+  temperament: [formal]
+  interests: [Quxamba]
+  greeting: "Quxamba of Ingouma waits on the King's answer. So do I."
+  topics:
+    - {id: letter, label: "What does Quxamba want?", need: 3, kind: info, text: "Ingouma's drowned dead for the King's harvest roads. A share. The King has not answered in nine years. I wait."}

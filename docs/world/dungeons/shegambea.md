@@ -1,5 +1,5 @@
 # Shegambea
-Status: draft (2026-11-30). Bible: `dungeons_dead.md` "Shegambea" (areas 1-3, "Venril Sathir", "The Audience", "Serving Venril", "Ishamar the Clearer", "The curse", "Freeing the wolves", "The Compact", "Three ways through", "Ties", "Revisits", "Art"); `cities_north.md` Sozhozengo ("The Shegambea Inheritance"), Numbagagu (East Road). Dates: none used.
+Status: ruled 2026-12-05 (defaults); built 2026-12-07. Was: draft (2026-11-30). Bible: `dungeons_dead.md` "Shegambea" (areas 1-3, "Venril Sathir", "The Audience", "Serving Venril", "Ishamar the Clearer", "The curse", "Freeing the wolves", "The Compact", "Three ways through", "Ties", "Revisits", "Art"); `cities_north.md` Sozhozengo ("The Shegambea Inheritance"), Numbagagu (East Road). Dates: none used.
 
 Tier III-IV. Door: bz_2_8 [48,29], road `muzhelula` (OVERWORLD §4, §7; road ends at the door). Marches (OVERWORLD §3: ruin props Izhu, Esheumu). Open land L2, area 1 L6 (§6; gap +4, "a known horror"; hard counter kept). Tell at the door: the Quiet Road's litters and singing, a Lantern Order watch camp counting them, Muzhelula's bounty hunters' bones, wolf-howl from the hills at dusk, Venril's name on every lip.
 
@@ -96,9 +96,20 @@ node tools/pace.js sg_wards ; node tools/pace.js sg_city ; node tools/pace.js sg
 Target: a party of 3 at L6 can sneak 1 and 2, not storm them; at L8 clears the Garrison with silver and armor; Venril at L8-9 with 4 not swept. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, 2 doors) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-07)
+| Area | Place | What |
+|---|---|---|
+| 1-2 | layout site `shegambea` (bz_2_8), 36 × 44, centre [-73.9, 9.85] (bible -73.75, 10.25: bz_2_8 is the map's east edge and holds Ighumu) | Lantern camp (Isandu: Moon Night `sg_moon_night`, gardens); Quiet Villages (Thiwe: Patient token, Black Moon secret); outer wall (curse line), River Gate west (road), Clearance gate south (road from `muzhelula`); wolf runs; Burned Quarter; hunters' bones; Garrison (pack asleep, parley Ishamar, peace `sg_moon_night`), Wall of Names (`sg_names_seen`); Ninth Wall: Petition Gate (customs: `sg_customs_known`), Market of Nothing (trader: `governor_seal`), terraces and a street (docile; peace `sg_customs_known`), Quarry Scar drain to the Gardens, 9725 breach, Governor's House (Zhaneyumba: customs, guest, compact); First Wall: Marshal (docile, parley Kazhoewu: Right `sg_marshal_right`, `sg_guest`), stair to the Hall |
+| 3 | `sg_hall` 80 × 26 (bible grid 2x; wing doors added) | Court of Audience (Venril: peace, fever, Hegemony, heir, serve, Register); empty throne; Hospice (Asmshara, the dying); bone guard barracks and coffer; Envoys' Gallery (Quxamba's herald, Jabiku's chair); Archive of the Dead; stair down. Court and guard docile; peace `sg_guest` |
+| 3f | `sg_gardens` 40 × 24 | fungus beds, gardeners (docile), bone guard at the jars, mother-culture (`sg_culture_taken`), drains up to the Quarry Scar |
+
+New: monsters `werewolf` (tier 3), `cityDead` (2), `boneGuard` (3); goods `governor_seal`, `mother_culture`; 10 NPCs. Venril's court as `ntaba` (no `venril_court` group); Ishamar's pack as `wilds`; no `emagad` group (bounty not built).
+
+Departures: overlay 36 × 44, not 90 × 64 plus 80 × 72; seven middle walls one rubble ring. Not built: day/night (wolves hunt at night only), Moon Night as a calendar night, the Audience's regard and ranks, Pardon count and freeing the wolves, customs broken by acts (taking, arms, dusk), Marshal's duel as one-to-one, burning the gardens, Venril as a fight, Sozhozengo's quests.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Gap +4 at a start (OVERWORLD §6): the tell is the Quiet Road, the Lantern camp, bones on the road. Recommend accept; a L2 party gets no further than the Quiet Villages and the camp unless it sneaks.
 2. **Ruled: a calendar (PLAN 5.0) (the user, 2026-11-30).** Moon Night: the game has no calendar (check `src/game` before building). Recommend a scripted night: a flag set by resting at the Garrison chapel or a fixed night counter, until a calendar exists.
 3. **Retier waits (the user, 2026-11-30).** Venril as the final boss: data `venril` is tier 5, level 4, a placeholder from the old temple. Recommend re-tune at tier 5 / L8-9 and keep his re-forming a dialogue fact (unless the Register burns) with no respawn code.

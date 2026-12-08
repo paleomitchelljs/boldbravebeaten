@@ -2925,3 +2925,21 @@ Pace: rm_drain 34 steps, rm_dig 280, rm_tomb 359 (all ≤ 1 h to see). Crawl not
 
 Wailers and wights soft at their levels; the Hush's aisles (more wights per fight) not built. Pace: ng_strata 327
 steps, ng_house 264. Crawl not run.
+
+## Shegambea (2026-12-07, `tools/tiers.js --n 12`)
+| Monster | Level | M | Tier set |
+|---|---|---|---|
+| werewolf | 6 | 0.89 | 3 |
+| cityDead | 6 | 0.50 | 2 |
+| boneGuard | 7 | 0.82 (mail half; full 2.14, partial 0.77) | 3 |
+
+| Encounter | 2 heroes | 3 heroes |
+|---|---|---|
+| bz_2_8/sg_runs (3 wolves, land L2) | 17% | 8% |
+| bz_2_8/sg_garrison (3, land L2) | 17% | 8% |
+| bz_2_8/sg_pair (land L2) | 58% | 67% |
+| bz_2_8/sg_terraces (3 dead) | 58% | 100% |
+| sg_gardens/guard (2 guard, L8) | 25% | 92% |
+| sg_hall/boneguard (3 guard, L8) | 0% | 67% |
+
+Wolves at L2 kill: Ruling 1 (+4 gap, a known horror). Pace: sg_hall 240 steps, sg_gardens 107. Crawl not run.
