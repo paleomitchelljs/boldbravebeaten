@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 440137b9
+Last updated at commit: 27e7463d
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
@@ -13,7 +13,7 @@ magic wait unless the user says.
    merged to `main` 2026-12-08 (the user inspecting in game). Art and data only: renderer, corner logic, `vary`
    unchanged. State, pipeline, lessons: `docs/world/ART.md`
    "Phase 1 state". 18 sets wired from `art/worldtiles/w1/ov/`, old sheets re-grounded (`tools/reground.py`).
-   Comparison `assets/wip/artpass/overhaul-ov3.jpg`. 820 of the 1000 spent; 180 left (stop at balance 1981).
+   Comparison `assets/wip/artpass/overhaul-ov3.jpg`; summary `assets/wip/artpass/art-summary-2026-12-08.pdf`. 820 of the 1000 spent; 180 left (stop at balance 1981).
    Tiler `flip` (h) added 2026-12-08 (ART.md "Renderer (tiler) items"); next tiler item: third-ground sheet pick.
    Next: the user's verdict on the merged art; then wave 3 (cenote, mesa, floor/marsh, grass/river) with the 180.
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
