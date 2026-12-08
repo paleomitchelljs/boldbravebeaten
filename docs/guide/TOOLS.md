@@ -24,7 +24,7 @@
 - Python with Pillow: `~/.venvs/worldsim/bin/python` (Homebrew `python3` has none).
 - `tools/w1sheet.py raw.png out.png`: a PixelLab top-down sheet (with its `.meta.json`) in the `w1` look: chained
   grounds swapped to w1's toned tiles (`assets/world/w1-grounds.json`), the rest graded; writes the `-cut` sheet.
-- Art pass: `tools/artshots.sh <round> [views]` (the fixed views of `assets/wip/artpass/spots.txt`), `tools/artsheet.py out.png before r1 ...` (side by side), `tools/earthgrade.py` (the muted grade; `--undo`), `tools/repave.py` (paving setts), `tools/plainswap.py` (a re-rolled `plain/` sheet's grass back to plain).
+- Art pass: `tools/artshots.sh <round> [views]` (the fixed views of `assets/wip/artpass/spots.txt`), `tools/artsheet.py out.png before r1 ...` (side by side), `tools/earthgrade.py` (the muted grade; `--undo`), `tools/repave.py` (paving setts), `tools/plainswap.py` (a re-rolled `plain/` sheet's grass back to plain), `tools/ovsheet.py` and `tools/reground.py` (ground overhaul: ART.md).
 - Art helpers: `tools/wallsheet.py` (city wall sheets), `tools/cutsheet.py`, `plaingrounds.py`, `grade.py`, `reground.py`, `squarewalls.js`, `labyrinth.js`,
   `pixellab-pull.js`.
 

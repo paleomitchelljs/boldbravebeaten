@@ -1,0 +1,21 @@
+# Overhaul base tile ids (chain these). terrain id
+water c304e3b3-1404-4b7b-b4b5-16ff9e983830
+grass 7999edc0-fbfe-4e8e-9081-e6c5c3e56d26
+sea f93b1090-9b2a-4678-b578-8068059f7e0f
+sand 0a0b0d75-ffb2-441e-b55d-9854ec6c6f6c
+swampwater e87bd347-0c9d-4243-9db4-34428e7e7acd
+savanna a15e0bcc-726e-4832-bdd6-0c5e5c42dac1
+snow 9ee6d7b9-d276-4ab3-a2a2-b7d6106e8366
+heath 1b1918bf-ea42-4ff0-bcc0-d23d7deabbd0
+hill f9df28a7-d894-4b10-a025-da67201daf11
+floor 4d44bec4-928f-4059-b4ab-eac41c5682d2
+shallows 694cfe8f-af53-4cf9-98e0-10fde5b8ec01
+tallgrass 9bc27a95-c2f3-460a-8a95-a703ab2f2496
+badlands 51ff2b36-5668-41fd-9410-6cda9837e9b2
+moss 689a5abe-ffc6-48ce-9c2b-db00cedfba6e
+jhill 1b27569b-3e29-426e-a56e-26ec0c4eb51a
+salt 887308a1-4d59-4183-b1e6-2d1118451ba8
+dunes 4b171cf9-84c0-4055-8f3d-e6a746656a6b
+tundra 6e6092fe-a230-4e4b-be5b-2120bdddc339
+marsh e6a6fa60-ea58-4feb-adb6-0eed6117dd8f
+limestone 27169301-ea33-4f0a-bd4c-a508d9bff70f

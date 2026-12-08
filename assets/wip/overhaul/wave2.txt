@@ -1,0 +1,9 @@
+tallgrass-savanna #b0983a
+badlands-savanna #9a6a40
+moss-floor #4a6a2a
+jhill-floor #a06a3a
+salt-sand #ece8dc
+dunes-sand #d8b060
+tundra-snow #8a7a5a
+marsh-swampwater #3a3a26
+limestone-floor #d8d0b8

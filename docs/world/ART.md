@@ -150,3 +150,35 @@ same style image (`assets/wip/artpass/style-family.png`: figures, gcliff2, the n
 Views: the ten plus six many-ground views (`mix-*` in `spots.txt`), shot `now` before the overhaul.
 Order in phase 1: by chain (a set's bases must exist), then area. Old sheets stay until a whole chain is replaced
 (a half-replaced chain seams).
+
+### Phase 1 state (2026-12-08; branch `ground-overhaul`, not merged)
+| Set | Tries | Kept |
+|---|---|---|
+| root grass/water (B) | 2 | yes |
+| sea, sand, swampwater over water | 3 | all |
+| savanna, hill over grass | 2 | both |
+| snow, heath over grass | 4 | try 2 |
+| flowers over grass | 2 | no: draws a ditch, no flowers; old sheet stays |
+| grass over floor, shallows | 3 | floor try 1, shallows try 2 |
+| moss, jhill, limestone over floor | 4 | moss (weak: near grass), jhill, limestone try 2 |
+| salt, dunes over sand | 3 | salt, dunes try 2 |
+| tundra over snow, marsh over swampwater | 2 | both |
+| tallgrass, badlands over savanna | 4 | badlands try 2; tallgrass no (green both times) |
+
+820 of the 1000 spent (root and phase 1: 29 tries, 18 kept: yield 1.6). Remaining 180.
+
+Pipeline: `assets/wip/overhaul/style.py NAME OLD X Y COLOUR` (style image: `family.png` + a flat swatch) → PixelLab
+pro chained to `assets/wip/overhaul/bases.txt` → `fetch.sh` → `tools/ovsheet.py SHEET OUT [--tile=upper|lower]`
+(`art/worldtiles/w1/ov/`, PixelLab order, cut, fill tile) → `data/tilesets.yaml`.
+`tools/reground.py OLD_TILE NEW_TILE sheets…`: every old sheet's fill pixels swapped to the new fill (exact match;
+`--near=30` for glass, peat, dunes3). Run on all old sheets over grass, floor, marsh, sand, savanna, snow: removes the
+seams free. Don't re-run `earthgrade.py` on the branch: it restores from `orig/`.
+
+Lessons:
+- Swatch: flat colour. A textured swatch copies the old texture (snow diamonds, lumpy heath).
+- Features under ~12 px. Larger ones (crack plates, slabs, dune crests) snap to the 64 grid and repeat.
+- Near-same grounds (flowers, tallgrass on grass/savanna) come out as the base: make them decor, not sets.
+
+Open: cenote rim tops still old limestone (ring); reed band (grass over river), grass/sand dune, grass/bog, grass/moss,
+floor/marsh, floor/sand transitions old (fills match). Wave 3 with the 180: cenote, mesa (lift), floor/marsh,
+grass/river. Comparison: `assets/wip/artpass/overhaul-ov3.jpg` (before | now | ov3).
