@@ -128,7 +128,8 @@ side (`tools/artsheet.py out.png before r1 ...`). Pilot re-rolls in the views; r
 | Barjiy kits | house2 (granite ashlar, slate) and civic2 (pale ashlar, scalloped cobalt tile); `windows: none` | kept |
 
 Lessons: `style_image_url` (pro) sets the hue: the image must hold the target material. A new sheet: fetch
-(`assets/wip/w1/fetch.sh`), `tools/w1sheet.py raw out` (exact swap to w1's chained grounds, old grade, cut sheet), copy
+(`assets/wip/w1/fetch.sh`); a sheet replacing a `plain/` one: `tools/plainswap.py` from the old sheet, then `cutsheet.py`
+(w1sheet's `w1-grounds.json` grass is stale: square seams); any other: `tools/w1sheet.py raw out`. Copy
 out and its -cut into `orig/` under their flattened names, add both to `ground-sheets.txt`, run `earthgrade.py`.
 Yield: 4 of 5 re-rolls kept (95 credits). Before/now: `assets/wip/artpass/before-now.jpg`.
 
