@@ -127,3 +127,4 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-12-05: row 9 smaller perils: salt caves, salted fields, Omomi, Ibrati, Nombangom catacombs: marks and one door each.
   2026-12-05: row 10 Labyrinth: Outer Ring overlay (bible grid 2x), Horn-Halls door, three minotaur standings; 3-4 later.
   2026-12-07: row 11 Ritromgago: hill overlay (grid 1.5x, site 1.1° S), Drain, dig and tomb doors (grids 2x), 13 NPCs.
+  2026-12-07: row 12 Ngoumigami: Dune Town overlay (grid 1.5x, site 0.95° S), Strata and Far House doors, 8 NPCs; the Examination as topics.

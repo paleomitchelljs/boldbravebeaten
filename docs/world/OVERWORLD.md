@@ -98,7 +98,7 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | 4 | Lost temple | -92.5, -8.5 | bz_6_5 [0,8] | `temple_*` at bz_6_9 | move door |
 | 5 | Labyrinth | -68.5, -1.0 | bz_4_9 [32,28] | gorge bz_7_7 | move (D7) |
 | 6 | Drowned Ingouma | -66.25, -4.5 | bz_5_10 [10,16] | — | add |
-| 7 | Ngoumigami | -108.25, -12.75 | bz_7_1 [34,2] | — | add (D5) |
+| 7 | Ngoumigami | -108.25, -12.75 | overlay bz_7_1 (centre -109.3, -13.7) | — | built 2026-12-07 (D5: spectres as plague wailers) |
 | 8 | Shegambea | -73.75, 10.25 | bz_2_8 [30,18] | — | add |
 | 9 | Inggomi | -106.75, -4.75 | bz_5_2 [6,18] | — | add |
 | 10 | Ritromgago | -81.8, 9.8 | bz_2_7 [6,22] | — | add |

@@ -5320,7 +5320,7 @@ bz_6_1:
     "Š": {kind: stairs, to: bz_7_1, at: "N", edge: true, sprite: none, label: "South, to Muuzmaand", "on": "∿"}
     "Ṡ": {kind: stairs, to: bz_7_1, at: "Ṅ", edge: true, sprite: none, label: "South, to Muuzmaand", "on": "⌧"}
     "ρ": {kind: monster, encounter: stand1, label: Bandits, "on": ","}
-  pockets: [{at: [46, 67], level: 6, r: 12, fade: 24}]
+  pockets: [{at: [40, 79], level: 6, r: 12, fade: 24}]
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     stand1: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -5468,19 +5468,13 @@ bz_6_2:
     "Š": {kind: stairs, to: bz_7_2, at: "Ň", edge: true, sprite: none, label: "South, to Meitour", "on": "∿"}
     "Ṡ": {kind: stairs, to: bz_7_2, at: "Ṅ", edge: true, sprite: none, label: "South, to Meitour", "on": ","}
     "ν": {kind: monster, encounter: stand1, label: Raptors, "on": "∵"}
-  pockets: [{at: [-18, 67], level: 6, r: 12, fade: 24}]
   encounters:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
     - {w: 2, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
-    - {w: 1, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
-    - {w: 1, levels: [6, 9], foes: [{monster: orcCenturion}, {monster: orcLegionnaire, "n": 2}], text: "A centurion and his file halt, then advance in formation."}
-    - {w: 1, levels: [6, 9], foes: [{monster: sarnakKnight}, {monster: sarnak, "n": 2}], text: "A sarnak knight and two of its kin close in without a word."}
 
 bz_6_3:
   name: "Naarar"
@@ -6672,91 +6666,101 @@ bz_7_1:
   map:
     - "░NNNNNNNŇŇŇŇŇŇŇŇŇŇŇŇŇŇŇŇṄṄṄṄŇŇŇŇŇŇNŇṄṄṄṄŇŇŇNNNNNNŇŇŇŇŇŇṄṄṄŇŇŇŇŇ░"
     - "W∿∿∿∿∿∿∿∿∿∿░░░░░░░░░∿░░░⌧⌧⌧⌧░∿∿∿∿∿∿∿⌧⌧⌧⌧⌧░░░∿░░░░░░∿∿∿░⌧⌧⌧░░░░░E"
-    - "W∿⌧∿∿∿∿∿∿∿∿░░░░░░░░░∿∿░░⌧⌧⌧⌧░∿∿∿∿∿∿∿⌧⌧⌧⌧⌧░░░░░░░░░∿∿∿∿∿⌧⌧⌧⌧░░░░E"
-    - "W∿░∿∿∿∿∿∿∿∿░░░░ɨ░░░░░░░░⌧⌧⌧⌧░∿∿∿∿∿∿∿⌧⌧⌧⌧⌧░░░░░B░░░░∿∿∿∿∿∿⌧░░░░░E"
-    - "Ŵ░░░∿∿∿∿∿∿∿░░ƥ░░░░░░░░░░░⌧⌧░░░∿∿∿∿∿∿░⌧⌧⌧░░░░░░░░░░░░∿∿∿░ƥ░░░░░░E"
-    - "Ŵ░░░░∿∿∿∿∿∿░░░░░░░░ƥ░░░░░░░░░░∿∿∿∿∿∿░⌧⌧░░░░░░░░░░ƥƥƥ∿∿ǥ░░░ǿ∿∿ǥ∿Ē"
-    - "Ŵɨ░░░∿∿∿∿∿∿ǥ░░ʀƥ░░░░░ƥ░░∿∿∿∿∿∿∿∿∿ǿ∿∿░⌧⌧⌧░░░░░░░ƥ░ƥ░∿∿∿░░░░∿∿∿⌧⫶Ė"
-    - "Ŵ░░░░∿∿∿∿ǿ∿∿∿░∵∵∵░░░░░░░∿∿∿∿∿∿∿∿∿░ƥ░ƥ⌧⌧ƙ░ƥ░░░░░░░∿∿∿░⫶░░░░░⌧⌧⫶⫶Ė"
-    - "▧▧ϻ░░∿∿∿∿∿∿ǿ∿∿ƨ∵∵∵░░░░░░∿∿∿∿∿∿∿ǿ░░░░░⌧⌧⌧░░░░░░░░⌧∿∿∿⫶⫶⫶ç⫶⫶⫶⫶⫶⫶αĖ"
-    - "▧▧░ƥ░∿∿∿∿∿∿∿∿∵∵∵∵∵∵░ƥ░░░∿ǿ∿∿∿∿∿∿░░░░⫶⫶⫶∵β∵ƨ∵∵∵░░░∿∿⫶ç⫶⫶⫶⫶⫶⫶⫶⫶⫶αĖ"
-    - "▧▧░░░∿∿∿∿∿ǥ∿∵∵∵∵∵∵∵α░░░∿∿∿∿∿∵⫶∿∿∿∿⫶⫶⫶∵∵∵∵∵∵∵⫶⫶⫶░░░░∵∵⫶⫶⫶⫶⫶α⫶⫶⫶⫶Ė"
-    - "▧▧∿∿░░░░δ░░⫶⫶∵∵∵∵∵⫶⫶⫶⫶ƨ∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶ε∵∵∵∵∵α⫶⫶⫶⫶∵ζ∵ƨ∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶Ė"
-    - "Ŵ∿∿∿∿∿░░░░⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶ζα⫶⫶⫶⫶⫶α⫶ç⫶⫶ƨ∵ƨ∵∵∵∵⫶⫶α⫶⫶∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶Ė"
-    - "Ŵη∿∿∿∿⌧⌧⌧⌧⫶α⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵⫶α⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶Ė"
-    - "Ŵ░░∿ǥ∿⌧⌧⌧⫶⫶⫶α⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶Ė"
-    - "Ŵ░░░∿∿⌧⌧⌧∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵Ė"
-    - "▧▧▧▧ʀ░∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵ƨ∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "▧▧▧▧░∵∵∵∵ζ∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵β∵∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "Ŵ░▧▧▧▧∵∵∵∵∵ε⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵ƨƨ∵∵∵∵∵ζζ∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵✿✿∵∵∵∵Ę"
-    - "Ŵ∾▧▧▧▧∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵ζ∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵ζ∵∵∵⫶⫶✿✿✿∵∵∵Ę"
-    - "Ŵ∾▧▧▧▧∵∵∵ƨ∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵∵∵ƨ⫶⫶⫶✿✿⫶∵∵∵Ę"
-    - "Ŵ∾▧▧▧▧⌧∵∵ƨ∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ƨ∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵ζ∵⫶⫶⫶⫶⫶∵∵∵Ę"
-    - "░∾▧▧░░⌧∵∵ƨ∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵θ∵∵∵∵∵ζ∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵⫶⫶∵∵∵∵ζ∵Ę"
-    - "░∾▧▧⌧░░∵∵∵ƨ∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵ζζ∵∵∵ζ∵∵⫶⫶⫶⫶⫶⫶⫶∵ƨζ∵ζ∵∵∵∵∵∵ζζ∵Ę"
-    - "Ŵ∾▧▧░░░░∵∵∵∵∵∵ƨ⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵ƨ∵∵∵∵∵∵∵∵∵ζ∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "Ŵ∾▧▧∾░░░∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶∵∵∵∵ƨ∵∵∵ƨζ∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵⫶β∵∵∵∵∵∵∵∵∵Ę"
-    - "▧▧▧▧∾░░η⫶⫶∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵ζ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵ζ∵∵∵∵∵∵∵Ę"
-    - "▧▧▧▧∾░░░⫶⫶∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶ζ∵ŧ∵∵∵∵∵∵∵∵ζ∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵ν∵∵∵Ę"
-    - "▧▧∾∾∾░░░⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵ζ∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵ζ∵∵∵∵∵∵∵∵Ę"
-    - "▧▧∾∾∾░ƥ░░⫶∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵ζ∵∵⫶⫶⫶⫶⫶∵∵∵ζ∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "Ŵ░░∾∾░░░░⫶ζƨ∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵ζ∵∵∵ζ∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "Ŵ░░∾∾░░░░⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵ƨ∵∵∵∵∵Ę"
-    - "Ẁ░░∾∾░░░░α⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶∵∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "Ẃ░∾∾∾░░░ƥ⫶⫶∵∵∵∵∵∵∵∵ζ∵∵ƨ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵ζ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ζ∵∵∵∵Ę"
-    - "Ẃ∾∾∾∾░░░░░⫶∵∵∵∵∵∵∵ƨ∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵ƨ∵∵∵∵∵∵ζ∵∵∵∵∵⫶⫶Ę"
-    - "Ẃ∾∾∾∾░ɨη░ʀ∵∵∵∵∵ζ∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵⫶⫶∵∵∵∵∵∵∵∵∵ζ∵∵∵∵∵ƨ∵∵∵⫶⫶Ė"
-    - "⁜∾∾∾∾∾░░░∵∵∵∵∵∵∵ζ∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵ζ∵∵∵∵∵∵∵∵ζ∵∵∵∵Ę"
-    - "░∾ƥ░∾∾ϻƥ∵∵∵∵∵∵∵∵ζ∵∵∵ζ∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵⫶⫶⫶⫶⫶∵∵∵Ę"
-    - "Ŵ░▧▧▧▧░░∵∵∵∵∵∵∵∵ζ∵ζ∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵⫶⫶⫶⫶⫶⫶⫶∵∵∵∵ƨ∵∵∵⫶⫶⫶⫶∵∵∵⫶⫶⫶⫶⫶∵∵∵Ę"
-    - "Ŵ∾▧▧▧▧░░∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵ζζ,,,⫶∵∵∵⫶⫶⫶⫶∵∵∵∵Ę"
-    - "░∾░░▧▧▧▧∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵ζ⫶⫶⫶⫶⫶ζ∵∵∵∵∵,,,ι∵ζ∵⫶⫶⫶⫶⫶∵∵∵∵Ę"
-    - "░∾∾░▧▧▧▧∵∵ζ∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵,,,∵∵⫶⫶⫶⫶⫶⫶ζƨ∵∵Ę"
-    - "∾∾∾∾▧▧▧▧⫶⫶∵∵∵∵ζζ∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵Ę"
-    - "∾∾∾∾▧▧▧▧⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ζ∵∵ƨζ∵∵⫶⫶⫶⫶⫶⫶⫶∵∵Ę"
-    - "∾∾∾░▧▧▧▧⫶⫶α∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵ζζ∵∵ƨ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ζ∵⫶⫶⫶⫶⫶⫶⫶∵∵Ę"
-    - "∾∾░░▧▧▧▧⫶⫶⫶∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵ζ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵Ę"
-    - "∾∾∾░▧▧▧▧⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵θ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵θ∵∵⫶⫶⫶⫶⫶⫶⫶⫶Ė"
-    - "∾∾∾∾▧▧▧▧░⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵∵∵∵ζ∵∵∵∵∵∵∵ζ∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶Ė"
-    - "▧▧∾∾∾░▧▧░⫶⫶∵∵∵β∵∵∵∵∵∵∵∵⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵ζ∵∵∵∵∵∵∵β∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶Ė"
-    - "▧▧∾∾░░▧▧░⫶⫶⫶∵∵∵∵∵∵ζ∵∵∵∵⫶∵∵∵∵∵⫶∵∵∵∵∵⫶⫶⫶⫶⫶∵ƨ∵∵∵∵∵∵ƨ∵ζ∵∵∵∵∵∵∵∵∵∵∵∵Ė"
-    - "▧▧░∾░░░ƥ⫶⫶⫶⫶ζ∵∵∵∵∵∵∵∵∵∵⫶∵∵∵∵∵⫶✿,,∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ė"
-    - "▧▧░░ƥ░░⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵✿✿,,,∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵ζ∵ζ∵⫶∵∵∵∵∵∵∵∵Ė"
-    - "▧▧▧▧▧▧,,⫶α⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵ƨ∵∵∵∵∵✿κ,,,✿⫶⫶∵ζ∵∵∵ζ∵∵∵ζ∵∵ƨ∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵Ė"
-    - "▧▧▧▧▧▧,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵,,,,✿✿∵∵ƨ∵∵∵∵∵∵∵∵∵∵∵∵∵∵ζ⫶⫶⫶⫶⫶⫶⫶⫶⫶Ė"
-    - "Ẅ,λ,,,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵ζ∵∵∵∵∵∵∵,,ι∵ƨ∵∵∵∵∵∵∵∵ζ∵ζ∵∵∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵Ę"
-    - "Ẅ,,,,,,⫶⫶⫶⫶⫶⫶⫶∵∵∵∵ƨ∵ζζ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ƨ⫶∵∵∵∵∵∵Ę"
-    - "Ŵ⫶,,,,⫶⫶⫶⫶⫶⫶⫶ζ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ζ∵∵∵β∵∵ƨ∵∵∵∵ζ∵∵∵∵∵∵∵⫶∵ζ∵∵∵∵Ę"
-    - "≊⁜,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ζƨ∵∵∵∵∵∵∵∵ζ∵∵∵∵∵∵∵∵∵∵∵ƨ∵∵∵∵∵∵∵∵∵Ę"
-    - "≊⁜⫶,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ζ∵ζζ∵∵∵∵∵β∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "≊⁜⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵ζ∵∵ζ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵∵Ę"
-    - "≊⁜⫶⫶∵⫶⫶⫶⫶⫶⫶⫶⫶,,⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶,,∵∵⫶⫶∵∵∵ζ∵∵∵∵∵Ę"
-    - "≊⁜∵∵∵∵⫶⫶⫶⫶⫶⫶⫶κ,⫶⫶∵∵∵∵∵∵∵∵∵ζ∵∵∵∵⫶⫶∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶κ,μ,⫶⫶⫶∵∵∵∵∵∵∵ζ∵Ė"
-    - "≊⁜∵⁜⁜░∾⫶⫶⫶⫶⫶∾∾,⫶⫶∵∵∵ζ∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶λ,,,⫶⫶⫶∵∵ƨ∵∵∵∵∵⫶Ė"
+    - "W∿⌧∿∿∿∿∿∿∿∾∾∾∾∾∾░∾∾∾∾░∾░∾∾░░░∾∾░∾░∾░░∾░░∾∾░∾∾∾░∾∾∾∾░∾░░░░∾░∾░░∾Ē"
+    - "W∿░∿∿∿∿∿∿∿∾∾░∾∾∾░░░∾░∾∾∾░∾∾∾░∾∾∾░∾░░∾∾░∾∾░░░░░∾∾░░∾∾∾░∾∾∾∾░∾░∾∾E"
+    - "Ŵ░░░∿∿∿∿∿∿░∾@@@@@@@@∾░∾░∾∾∾∾@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@∾∾∾ᛁ░∾∾∾∾Ē"
+    - "Ŵ░░░░∿∿∿∿∿░∾@@@@@@@@∾∾∾∾∾∾░░@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@∾░∾░░ᛂ∾∾∾Ē"
+    - "Ŵɨ░░░∿∿∿∿∿∾∾@@⊗ᛄ⊗⊗@@∾∾∾∾░░∾∾@@⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@∾░∾∾░∾∾░∾E"
+    - "Ŵ░░░░∿∿∿∿ƥ∾∾@@⊗⊗⊗⊗@@∾∾∾∾∾∾∾∾@@⊗⊗ᛏ⊗⊗⊗⊗⊗@@⊗ᛃ⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@∾∾∾░░░∾∾∾E"
+    - "▧▧ǥ░░∿∿∿∿∿∾░@@@@⊗⊗@@∾░∾∾∾∾░∾⊗⊗⊗⊗⊗⊗⊗ᛅ⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗ᛎ⊗⊗⊗@@░∾░∾.░∾∾░E"
+    - "▧▧░ǿ░∿∿∿∿∿░░@@@@⊗⊗@@∾∾∾∾∾∾░░⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@∾∾∾∾.∾░∾░Ē"
+    - "▧▧░░░∿∿∿∿∿∾∾∾░∾░∾∾░░∾∾∾∾∾░░∾@@@@@@@@@@@@⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗@@░░░∾.∾∾░░Ē"
+    - "▧▧∿∿░░░░ʀ░░∾∾░░░░∾∾░░░░░∾∾░░@@@@@@@@@@@@⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗@@░∾░░.∾░░░Ē"
+    - "Ŵ∿∿∿∿∿░░░░░░∾∾∾░∾░∾∾∾∾░░∾∾∾∾@@⊗⊗⊗⊗ᛆ⊗⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗.....∾░░░Ē"
+    - "Ŵƙ∿∿∿∿⌧⌧⌧⌧∾∾∾░∾∾░∾░⊙░∾∾∾∾∾∾∾@@⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗∾∾░∾∾░∾∾∾E"
+    - "Ŵ░░∿ϻ∿⌧⌧⌧⫶∾░∾∾∾⊙⊙⊙⊙⊙⊙⊙⊙⊙∾░░∾@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@░∾∾∾░∾∾∾░E"
+    - "Ŵ░░░∿∿⌧⌧⌧∵∾∾∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙░∾@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@∾∾░∾░∾░░░Ē"
+    - "▧▧▧▧ƨ░∵∵∵∵∾░∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙∾∾∾░∾∾∾∾∾∾∾░░∾.∾∾∾∾∾∾∾░∾∾∾∾░∾░∾░∾░░∾░Ē"
+    - "▧▧▧▧░∵∵∵∵ç∾░⊙⊙⊙⊙⊙⊙⊙ᛈ⊙⊙⊙⊙⊙⊙⊙░∾∾∾∾∾∾░∾░∾∾░.∾░∾∾∾∾∾░∾ᛊ∾░░░∾∾∾∾∾∾∾∾Ē"
+    - "Ŵ░▧▧▧▧∵∵∵∵∾∾∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙∾░░∾∾░∾∾∾∾░░∾∾.░░░∾∾░░∾∾∾░∾░∾∾∾░∾░░∾░E"
+    - "Ŵ∾▧▧▧▧∵∵∵∵∾░∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙ᛉ⊙∾░∾∾...........∾∾∾∾∾∾∾░░░∾∾░∾∾∾░∾░░∾∾Ē"
+    - "Ŵ∾▧▧▧▧∵∵∵α∾░░░∾⊙⊙⊙⊙⊙⊙⊙⊙⊙░∾░░∾░░∾∾∾∾░∾░∾░.∾∾░∾∾∾░∾∾∾∾∾░∾∾░░∾∾∾∾∾∾"
+    - "Ŵ∾▧▧▧▧⌧∵∵α░░∾∾░∾░░░⊙∾∾░∾░∾░∾░∾░∾░∾∾∾∾∾░░.......................Ė"
+    - "░∾▧▧░░⌧∵∵α∾∾░░∾∾░∾∾∾∾░░░∾∾∾∾∾░∾∾∾∾∾∾░░∾░.░∾░∾∾∾∾∾░∾∾∾∾∾∾∾∾░∾∾░ᛌE"
+    - "░∾▧▧⌧░░∵∵∵░∾∾░∾∾∾░∾∾∾░∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾░░░.∾░∾∾∾░∾∾░░░░∾░░∾∾∾░∾░░E"
+    - "Ŵ∾▧▧░░░░∵∵░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ᛇ░░░░░░░░░░░░░░░░░░░░░░E"
+    - "Ŵ∾▧▧∾░░░∵∵░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ᛍ░░░░░░░░░░░░░░░░░░░░E"
+    - "▧▧▧▧∾░░ƙ⫶⫶≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊"
+    - "▧▧▧▧∾░░░⫶⫶≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊"
+    - "▧▧∾∾∾░░░⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵ç∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵ç∵∵∵∵∵∵∵∵Ę"
+    - "▧▧∾∾∾░ǿ░░⫶∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵ç∵∵⫶⫶⫶⫶⫶∵∵∵ç∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵Ę"
+    - "Ŵ░░∾∾░░░░⫶çα∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵ç∵∵∵ç∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵Ę"
+    - "Ŵ░░∾∾░░░░⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵α∵∵∵∵∵Ę"
+    - "Ẁ░░∾∾░░░░β⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶∵∵∵∵∵∵∵∵∵∵∵∵Ę"
+    - "Ẃ░∾∾∾░░░ǿ⫶⫶∵∵∵∵∵∵∵∵ç∵∵α⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵ç∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ç∵∵∵∵Ę"
+    - "Ẃ∾∾∾∾░░░░░⫶∵∵∵∵∵∵∵α∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵α∵∵∵∵∵∵ç∵∵∵∵∵⫶⫶Ę"
+    - "Ẃ∾∾∾∾░ɨƙ░ƨ∵∵∵∵∵ç∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵⫶⫶∵∵∵∵∵∵∵∵∵ç∵∵∵∵∵α∵∵∵⫶⫶Ě"
+    - "⁜∾∾∾∾∾░░░∵∵∵∵∵∵∵ç∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵ç∵∵∵∵∵∵∵∵ç∵∵∵∵Ę"
+    - "░∾ǿ░∾∾ǥǿ∵∵∵∵∵∵∵∵ç∵∵∵ç∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵⫶⫶⫶⫶⫶∵∵∵Ę"
+    - "Ŵ░▧▧▧▧░░∵∵∵∵∵∵∵∵ç∵ç∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵⫶⫶⫶⫶⫶⫶⫶∵∵∵∵α∵∵∵⫶⫶⫶⫶∵∵∵⫶⫶⫶⫶⫶∵∵∵Ę"
+    - "Ŵ∾▧▧▧▧░░∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵çç,,,⫶∵∵∵⫶⫶⫶⫶∵∵∵∵Ę"
+    - "░∾░░▧▧▧▧∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵ç⫶⫶⫶⫶⫶ç∵∵∵∵∵,,,δ∵ç∵⫶⫶⫶⫶⫶∵∵∵∵Ę"
+    - "░∾∾░▧▧▧▧∵∵ç∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵,,,∵∵⫶⫶⫶⫶⫶⫶çα∵∵Ę"
+    - "∾∾∾∾▧▧▧▧⫶⫶∵∵∵∵çç∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵Ę"
+    - "∾∾∾∾▧▧▧▧⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵κ∵∵⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ç∵∵αç∵∵⫶⫶⫶⫶⫶⫶⫶∵∵Ę"
+    - "∾∾∾░▧▧▧▧⫶⫶β∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵çç∵∵α∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ç∵⫶⫶⫶⫶⫶⫶⫶∵∵Ę"
+    - "∾∾░░▧▧▧▧⫶⫶⫶∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵ç∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵Ę"
+    - "∾∾∾░▧▧▧▧⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵ε∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ε∵∵⫶⫶⫶⫶⫶⫶⫶⫶Ě"
+    - "∾∾∾∾▧▧▧▧░⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵∵∵∵ç∵∵∵∵∵∵∵ç∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶Ě"
+    - "▧▧∾∾∾░▧▧░⫶⫶∵∵∵ζ∵∵∵∵∵∵∵∵⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵ç∵∵∵∵∵∵∵ζ∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶Ě"
+    - "▧▧∾∾░░▧▧░⫶⫶⫶∵∵∵∵∵∵ç∵∵∵∵⫶∵∵∵∵∵⫶∵∵∵∵∵⫶⫶⫶⫶⫶∵α∵∵∵∵∵∵α∵ç∵∵∵∵∵∵∵∵∵∵∵∵Ě"
+    - "▧▧░∾░░░ǿ⫶⫶⫶⫶ç∵∵∵∵ŧ∵∵∵∵∵⫶∵∵∵∵∵⫶✿,,∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ě"
+    - "▧▧░░ǿ░░⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵✿✿,,,∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵ç∵ç∵⫶∵∵∵∵∵∵∵∵Ě"
+    - "▧▧▧▧▧▧,,⫶β⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵α∵∵∵∵∵✿η,,,✿⫶⫶∵ç∵∵∵ç∵∵∵ç∵∵α∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵Ě"
+    - "▧▧▧▧▧▧,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵,,,,✿✿∵∵α∵∵∵∵∵∵∵∵∵∵∵∵∵∵ç⫶⫶⫶⫶⫶⫶⫶⫶⫶Ě"
+    - "Ẅ,θ,,,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵ç∵∵∵∵∵∵∵,,δ∵α∵∵∵∵∵∵∵∵ç∵ç∵∵∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵Ę"
+    - "Ẅ,,,,,,⫶⫶⫶⫶⫶⫶⫶∵∵∵∵α∵çç∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵α⫶∵∵∵∵∵∵Ę"
+    - "Ŵ⫶,,,,⫶⫶⫶⫶⫶⫶⫶ç∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ç∵∵∵ζ∵∵α∵∵∵∵ç∵∵∵∵∵∵∵⫶∵ç∵∵∵∵Ę"
+    - "≊⁜,,,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵çα∵∵∵∵∵∵∵∵ç∵∵∵∵∵∵∵∵∵∵∵α∵∵∵∵∵∵∵∵∵Ę"
+    - "≊⁜⫶,⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵ç∵çç∵∵∵∵∵ζ∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ę"
+    - "≊⁜⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵ç∵∵ç∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵∵Ę"
+    - "≊⁜⫶⫶∵⫶⫶⫶⫶⫶⫶⫶⫶,,⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶,,∵∵⫶⫶∵∵∵ç∵∵∵∵∵Ę"
+    - "≊⁜∵∵∵∵⫶⫶⫶⫶⫶⫶⫶η,⫶⫶∵∵∵∵∵∵∵∵∵ç∵∵∵∵⫶⫶∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶η,ι,⫶⫶⫶∵∵∵∵∵∵∵ç∵Ě"
+    - "≊⁜∵⁜⁜░∾⫶⫶⫶⫶⫶∾∾,⫶⫶∵∵∵ç∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶θ,,,⫶⫶⫶∵∵α∵∵∵∵∵⫶Ě"
     - "⁜⁜⁜⁜░∾∾░░∾∾∾∾∾SŠŠṠṠṠṠṠṠṠṠṠṠṠṠṠŠŠŠŠṠṠṠṠṠṠŠŠŠŠŠŠŠŠȘȘŠŠŠŠṠṠṠṠṠṠṠŠŠ⫶"
   legend:
-    "B": {kind: prop, sprite: entry_library, label: "Roofs in the sand, a way in under them (phase 5)", "on": "░"}
-    "ŧ": {kind: monster, encounter: herd1, label: "An Eolambia grazing", "on": "∵"}
+    "ᛁ": {kind: monster, encounter: ng_watch, label: "Muulau's Watch post: sarnak spears across the inland track", "on": "∾"}
+    "ᛂ": {kind: note, label: "The inland track", text: "Two days' walk to Muulautlu, Hot-Gate. Looters' bones by the track, picked clean and left as a sign.", "on": "∾"}
+    "ᛄ": {kind: monster, encounter: ng_nest, label: "A buried house: a smell of vinegar and something clicking", "on": "⊗"}
+    "ᛏ": {kind: note, label: "A street of the twelfth Keeping", text: "Roof-lines under your feet. Coins in the drift: twelve Keepings' worth, if you dig. The bell above you tolls when the wind gets up.", "on": "⊗"}
+    "ᛃ": {kind: npc, npc: ng_burynai, label: "The bell tower top: Burynai glass-diggers trading beads for water", "on": "⊗"}
+    "ᛅ": {kind: stairs, to: ng_strata, at: U, sprite: minemouth, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", "on": "⊗"}
+    "ᛎ": {kind: note, label: "The buried market", text: "Stall-frames under the sand, and tracks: many legs, coming and going from the house to the north-west.", "on": "⊗"}
+    "ᛆ": {kind: note, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate: 1,390 names, the last ones in a shaking hand.", "on": "⊗"}
+    "ᛈ": {kind: monster, encounter: ng_hourglass, label: "The Glass Field: the sand moves under it", "on": "⊙"}
+    "ᛊ": {kind: drop, to: ng_strata, at: S, damage: 2, text: "The dune gives way and pours you down into the dark.", label: "A dune with a hollow in its lee", "on": "∾"}
+    "ᛉ": {kind: note, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. Good footing; the dunes round it are not. Something thirty steps long sleeps under the field.", "on": "⊙"}
+    "ᛌ": {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", "on": "░"}
+    "ᛇ": {kind: note, label: "The tide steps", text: "Steps cut down to the beach. At low tide, a cave mouth opens in the bluff east of them.", "on": "░"}
+    "ᛍ": {kind: stairs, to: ng_strata, at: C, sprite: minemouth, label: "The Sea Cave, open at low tide", "on": "░"}
+    "ŧ": {kind: monster, encounter: herd1, label: "Eolambia grazing", "on": "∵"}
     "ɨ": {kind: prop, sprite: aloe, solid: false, label: Aloes, "on": "░"}
-    "ƥ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "░"}
-    "ǥ": {kind: prop, sprite: bush, label: "A dry thicket", "on": "∿"}
-    "ǿ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∿"}
-    "ʀ": {kind: prop, sprite: bush, label: "A dry thicket", "on": "░"}
-    "ƙ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "⌧"}
-    "ϻ": {kind: prop, sprite: thornbush, label: "A thornbush", "on": "░"}
-    "ƨ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∵"}
-    "ç": {kind: prop, sprite: thornbush, label: "A thornbush", "on": "⫶"}
-    "α": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "⫶"}
-    "β": {kind: prop, sprite: acacia, label: "A thorn tree", "on": "∵"}
-    "δ": {kind: prop, sprite: boulder, label: "A boulder", "on": "░"}
-    "ε": {kind: prop, sprite: thornbush, label: "A thornbush", "on": "∵"}
-    "ζ": {kind: prop, sprite: tallgrass_gold, solid: false, label: "Tall grass", "on": "∵"}
-    "η": {kind: prop, sprite: pebbles, solid: false, label: Stones, "on": "░"}
-    "θ": {kind: prop, sprite: boulder, label: "A boulder", "on": "∵"}
-    "ι": {kind: prop, sprite: oak, label: "An oak", "on": ","}
-    "κ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
-    "λ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
-    "μ": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
+    "ƥ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∿"}
+    "ǥ": {kind: prop, sprite: thornbush, label: "A thornbush", "on": "░"}
+    "ǿ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "░"}
+    "ʀ": {kind: prop, sprite: boulder, label: "A boulder", "on": "░"}
+    "ƙ": {kind: prop, sprite: pebbles, solid: false, label: Stones, "on": "░"}
+    "ϻ": {kind: prop, sprite: bush, label: "A dry thicket", "on": "∿"}
+    "ƨ": {kind: prop, sprite: bush, label: "A dry thicket", "on": "░"}
+    "ç": {kind: prop, sprite: tallgrass_gold, solid: false, label: "Tall grass", "on": "∵"}
+    "α": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∵"}
+    "β": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "⫶"}
+    "δ": {kind: prop, sprite: oak, label: "An oak", "on": ","}
+    "ε": {kind: prop, sprite: boulder, label: "A boulder", "on": "∵"}
+    "ζ": {kind: prop, sprite: acacia, label: "A thorn tree", "on": "∵"}
+    "η": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
+    "θ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
+    "ι": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
     "N": {kind: stairs, to: bz_6_1, at: S, edge: true, sprite: none, label: "North, to Muulangmuuel", "on": "∿"}
     "Ň": {kind: stairs, to: bz_6_1, at: S, edge: true, sprite: none, label: "North, to Muulangmuuel", "on": "░"}
     "Ṅ": {kind: stairs, to: bz_6_1, at: S, edge: true, sprite: none, label: "North, to Muulangmuuel", "on": "⌧"}
@@ -6766,17 +6770,22 @@ bz_7_1:
     "Ẃ": {kind: stairs, to: bz_7_0, at: "Ē", edge: true, sprite: none, label: "West, to Muusang", "on": "∵"}
     "Ẅ": {kind: stairs, to: bz_7_0, at: "Ē", edge: true, sprite: none, label: "West, to Muusang", "on": "⫶"}
     "E": {kind: stairs, to: bz_7_2, at: W, edge: true, sprite: none, label: "East, to Meitour", "on": "░"}
-    "Ē": {kind: stairs, to: bz_7_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Meitour", "on": "∿"}
-    "Ė": {kind: stairs, to: bz_7_2, at: "Ẁ", edge: true, sprite: none, label: "East, to Meitour", "on": "⫶"}
-    "Ę": {kind: stairs, to: bz_7_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Meitour", "on": "∵"}
+    "Ē": {kind: stairs, to: bz_7_2, at: W, edge: true, sprite: none, label: "East, to Meitour", "on": "∾"}
+    "Ė": {kind: stairs, to: bz_7_2, at: "Ẁ", edge: true, sprite: none, label: "East, to Meitour"}
+    "Ę": {kind: stairs, to: bz_7_2, at: "Ẃ", edge: true, sprite: none, label: "East, to Meitour", "on": "∵"}
+    "Ě": {kind: stairs, to: bz_7_2, at: "Ẃ", edge: true, sprite: none, label: "East, to Meitour", "on": "⫶"}
     "S": {kind: stairs, to: bz_8_1, at: "N", edge: true, sprite: none, label: "South, to Arimoanda", "on": "∾"}
     "Š": {kind: stairs, to: bz_8_1, at: "Ň", edge: true, sprite: none, label: "South, to Arimoanda", "on": "⫶"}
     "Ṡ": {kind: stairs, to: bz_8_1, at: "Ň", edge: true, sprite: none, label: "South, to Arimoanda", "on": "∵"}
     "Ș": {kind: stairs, to: bz_8_1, at: "Ň", edge: true, sprite: none, label: "South, to Arimoanda", "on": ","}
-    "ν": {kind: monster, encounter: stand1, label: Legionnaires, "on": "∵"}
-  pockets: [{at: [46, 3], level: 6, r: 12, fade: 24}]
+    "κ": {kind: monster, encounter: stand1, label: Legionnaires, "on": "∵"}
+  pockets: [{at: [40, 15], level: 6, r: 12, fade: 24}]
   encounters:
-    herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
+    ng_watch: {foes: [{monster: muulauSpear}, {monster: muulauSpear}], docile: true, parley: sambuuz, peaceFlags: [ng_watch_pass], text: "\"The seal of Silvenggaawu, or turn round.\""}
+    ng_nest: {foes: [{monster: skorpikis}, {monster: skorpikis}], text: "Skorpikis come up out of the buried house, tails high."}
+    ng_hourglass: {foes: [{monster: duneWyrm}], peaceFlags: [ng_hourglass_led], loot: hourglass_belly, text: "The Glass Field heaves. The Hourglass comes up, and through its glass belly you can see a book-cart."}
+    ng_looters: {foes: [{template: bandit}, {template: bandit}, {monster: looter}], docile: true, text: "\"Our dig. Assay chit says so.\""}
+    herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     stand1: {foes: [{monster: orcLegionnaire, "n": 1}], text: "Two legionnaires on patrol break step and level their spears."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -6799,67 +6808,67 @@ bz_7_2:
   map:
     - "░NNNNNŇŇŇŇNNNNṄṆṄṄṄṄṄṄṄṄṆṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄṄ,"
     - "W░░░∿∿ɨ∿ƥ,,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E"
-    - "W░ǥ∿ɨ∵∵ǿ∵ʀʀ,,,,蘀,,,蘀,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ա"
-    - "W░∵ǿ∵∵∵∵∵,,,,,,,,蘁,,,蘁,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ē"
-    - "W░∵∵∵∵∵∵∵ƙ,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E"
-    - "Ŵ∵∵∵∵∵∵∵ƙƙ,,,,蘂蘂蘂蘂蘂蘂,,,蘃⊗⊗⊗蘄蘄蘄,,蘄蘄蘄蘄,蘄蘄蘄蘄,,,,,蘄蘄蘄,蘄蘄蘄,蘄蘄蘄,,,,,,E"
-    - "Ẁ∵∵∵∵∵∵∵ǿ,,,,,蘂蘂蘂蘂蘂蘂,,,,⊗⊗⊗蘄蘄蘄,,蘄蘄蘄蘄,蘄蘄蘄蘄,蘅蘅蘅蘅蘄蘄蘄,蘄蘄蘄,蘄蘄蘄,,,,,,E"
-    - "Ẁ∵∵∵∵∵∵∵⫶,,,,,蘂蘂蘂蘂蘂蘂,,,,⊗⊗⊗蘄蘄蘄蘆,蘄蘄蘄蘄,蘄蘄蘄蘄,蘅蘅蘅蘅蘄蘄蘄,蘄蘄蘄,蘄蘄蘄,ϻ,,,,E"
-    - "Ẁ∵∵∵∵∵∵∵⫶ƙ,,,,蘇蘂蘈蘈蘂蘂,,,,⊗⊗⊗蘉蘄蘄,,蘊蘄蘄蘄,蘋蘄蘄蘄,蘌蘍蘍蘅蘉蘄蘄,蘎蘄蘄,蘉蘄蘄,,,∵,,E"
-    - "Ẁ∵∵∵∵∵∵∵⫶,,,,,,,,,蘏,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗,,,,,,,,,∵⫶,E"
-    - "Ŵ∵∵∵∵∵∵∵∵,,,,,,,,,,,⊗蘐⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘑⊗⊗⊗⊗⊗,,,,,,,,,∵∵⫶Ė"
-    - "Ŵ⫶∵∵∵∵∵∵∵,,,,,,,,,,,⊗⊗,,⊗⊗⊗蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒,,,,,⊗⊗,,,,,,,,,,,∵∵Ę"
-    - "Ŵ⫶⫶∵∵∵∵∵∵,,,,,,,,,,,⊗⊗,,⊗⊗⊗蘓蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘓,,,,,⊗⊗,,,,,,,,ƨ,,,∵Ę"
-    - "Ŵ⫶⫶∵∵∵ǿ∵ç,,,,,,,,,,,⊗⊗,,⊗⊗⊗蘔蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘔,,,,,⊗⊗,,,,,,,,,,,,,Ę"
-    - "Ŵ⫶⫶αç∵∵ç∵∵,,,,,,,,,,⊗⊗,,⊗⊗⊗蘔,,,,,,,,,,,,,,蘔,,,,,⊗⊗,,,,,,,,,ϻ∵,∵Ę"
-    - "Ŵ⫶⫶∵∵∵∵∵∵,,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,⊗⊗⊗蘔,蘖蘖蘖蘖,,,,蘗蘗蘗蘗,蘔,,,,,⊗⊗蘘蘘蘘蘘蘘蘘,,,,,∵∵Ę"
-    - "Ŵ⫶⫶⫶⫶⫶∵∵∵,,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,⊗⊗⊗蘔,蘖蘖蘖蘖,,,,蘗蘗蘗蘗,蘔,,,,,⊗⊗蘘蘘蘘蘘蘘蘘,,,,,∵ǿĘ"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶∵,ϻ,,蘄蘄蘄,蘄蘄蘄⊗⊗,,⊗⊗⊗蘔,蘖蘖蘖蘖,,,,蘗蘗蘗蘗,蘔,,,,,⊗⊗蘘蘘蘘蘘蘘蘘,,,,∵∵∵Ę"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶⫶β,,,蘎蘄蘄,蘉蘄蘄⊗⊗,,⊗⊗⊗蘔,蘙蘖蘖蘖,,,,蘚蘗蘗蘗,蘔,,,,,⊗⊗蘛蘘蘜蘜蘘蘘,,,,⫶⫶∵Ę"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶⫶,,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘔,,,,,,⊗⊗⊗,,,,,蘔⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗,,⫶⫶∵Ę"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶,,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘔,,,蘝,,⊗⊗⊗,,,,,蘔⊗⊗⊗⊗⊗⊗蘞⊗⊗蘟⊗⊗蘠⊗⊗,,⫶⫶∵Ę"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶⫶ƙ,,,,,,,,,,⊗⊗,,,,,蘔,,,,,,⊗⊗⊗,,,,,蘔,,,,,⊗⊗,,,,,,,,,,⫶⫶⫶Ę"
-    - "Ẁ∵∵⫶⫶⫶⫶⫶⫶,,,,,,,,,,,⊗⊗,,,,,蘔,,蘡,,,⊗⊗⊗,,蘡,,蘔,,,,,⊗⊗,,,,,,,,,,⫶⫶⫶E"
-    - "Ẁ∵∵∵∵∵⫶⫶⫶,,,,,,,,,,,⊗⊗,,,,,蘔,,,,蘡,⊗⊗⊗蘡,,,,蘔,,,,,⊗⊗,,,,,,,,,,,⫶,E"
-    - "Ẁ∵∵∵∵∵∵∵∵,,,,,,,,,,,⊗⊗,,,,,蘔,,,蘢,,⊗⊗蘣,,,,,蘔,,,,,⊗⊗,,,,蘟,,,,ƙ⫶⫶⫶E"
-    - "Ẁ∵∵∵∵∵∵∵∵⫶,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,,,,蘔,,,,,,⊗⊗⊗,,,,,蘔,,,,,⊗⊗蘄蘄蘄,蘄蘄蘄,,,⫶⫶⫶E"
-    - "Ẁç∵∵∵∵∵⫶⫶⫶,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,,,,蘔,,,蘤蘤,⊗⊗⊗蘤蘤,,,蘔,,,,,⊗⊗蘄蘄蘄,蘄蘄蘄,,,∵∵⫶E"
-    - "Ẁ∵∵∵∵∵∵⫶⫶∵,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,,,,蘒蘒蘒蘒蘤蘤,⊗⊗⊗蘤蘤蘒蘒蘒蘒,,,,,⊗⊗蘄蘄蘄,蘄蘄蘄,,,⫶⫶⫶E"
-    - "Ẁ∵ç∵ç∵∵δ∵∵,,,蘥蘄蘄,蘎蘄蘄⊗⊗,蘦,,,蘒蘒蘒蘒蘤蘤,⊗⊗⊗蘤蘤蘒蘒蘒蘒,,,蘦,⊗⊗蘥蘄蘄,蘎蘄蘄,,,,⫶⫶E"
-    - "Ẁ∵∵∵∵∵∵∵∵ǿ,,,,,,,,,蘧⊗⊗⊗⊗⊗⊗⊗蘨蘕蘕蘕蘩蘤⊗⊗⊗⊗蘩蘤蘕蘕蘕蘪⊗⊗⊗⊗⊗⊗⊗⊗,,,,,,,,,,⫶,E"
-    - "Ẁ∵∵∵∵∵∵∵∵∵,,,,,,,,,,⊗蘫⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘬⊗,,,,,,,,,ƙ⫶⫶E"
-    - "Ẁ∵∵∵∵∵∵∵∵,β,,,,,,,,,⊗⊗,,,,,,,蘭,,蘮,⊗⊗⊗,蘮,,,,,,,,,,,,,,,,,,,,,,,,E"
-    - "Ẁ∵∵∵∵∵∵∵∵,ϻ,,蘄蘄蘄,蘄蘄蘄⊗蘯蘯蘯蘯,蘄蘄蘄,蘄蘄蘄,⊗⊗⊗,蘰蘰蘰蘰蘰蘰蘱蘲蘲蘲蘲蘲蘲,蘄蘄蘄,,,,ƙ,,,E"
-    - "Ẁ∵∵∵∵∵∵∵∵ƙ,,,蘄蘄蘄,蘄蘄蘄⊗蘯蘯蘯蘯,蘄蘄蘄,蘄蘄蘄,⊗⊗⊗,蘰蘰蘰蘰蘰蘰,蘲蘲蘲蘲蘲蘲,蘄蘄蘄,,,,....Ē"
-    - "Ẁ∵∵∵∵∵∵∵ƙ,,,,蘄蘄蘄,蘄蘄蘄⊗蘯蘯蘯蘯,蘄蘄蘄,蘄蘄蘄,⊗⊗⊗,蘰蘰蘰蘰蘰蘰,蘲蘲蘲蘲蘲蘲,蘄蘄蘄,,,,.,,,E"
-    - "Ẁç∵∵∵δ∵∵,,,,,蘥蘄蘄,蘎蘄蘄⊗蘳蘯蘴蘯,蘎蘄蘄,蘉蘄蘄,⊗⊗⊗,蘵蘰蘰蘰蘰蘰,蘶蘲蘷蘷蘲蘲,蘥蘄蘄,,,..,⫶⫶E"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶⫶ƙ,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗.,,⫶⫶Ė"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶,,,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘦⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘦⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗,,⫶⫶⫶Ė"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶,,.,,,,,,,,,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,⫶⫶⫶Ė"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶,,.,,,,,,,,,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,⫶⫶⫶Ė"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶⫶,,.~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~,,,⫶⫶Ė"
-    - "Ẁ∵∵⫶⫶⫶⫶⫶⫶,,.~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~,,,⫶⫶Ė"
-    - "Ẁ∵∵∵∵∵∵⫶⫶,,.,,,,,,,,,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,ƙ⫶⫶⫶Ė"
-    - "Ẁ∵∵∵∵∵∵∵∵∵,,.,,,ƙ,,,,,,,,,,,,ƙ,,,,,,,,,,β,,,,,ϻ,,,ϻϻ,,,,,,,ƙ⫶⫶⫶Ė"
-    - "Ẁ∵ç∵∵∵∵ǿ∵∵∵∵..,,ƙ,,ϻ,ƙ,,,,,,,,,,,,,,,,β,,,,,,,,,,,,,,,,εβ,,,⫶⫶⫶Ė"
-    - "Ẁǿ∵∵∵∵∵∵∵ç∵∵⫶.,⫶⫶⫶,,⫶⫶⫶⫶⫶ç∵,,,,∵∵⫶,,,ƙ,⫶⫶⫶⫶⫶ǿ∵,∵∵∵∵⫶⫶⫶,,,,∵∵⫶⫶⫶Ė"
-    - "Ŵǿ∵∵∵∵∵∵∵⫶⫶⫶⫶.⫶⫶∵⫶⫶⫶⫶α∵⫶⫶⫶∵∵,,∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶∵∵∵∵∵ç∵∵∵⫶Ę"
-    - "Ŵ⫶∵∵ǿ∵∵∵⫶⫶⫶⫶⫶..∵∵∵∵∵∵∵∵δ⫶⫶⫶∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵⫶∵∵∵∵∵∵∵ç∵∵Ę"
-    - "Ŵ⫶⫶ç∵∵∵⫶⫶⫶⫶⫶⫶⫶..∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵αç∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵ç∵∵∵ç∵∵∵∵çĘ"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵ç∵∵∵∵∵∵∵⫶∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵çĘ"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵∵∵∵∵∵ǿ∵∵∵∵∵∵∵ç∵∵∵∵∵ǿ⫶∵∵ζ,,∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ę"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵,,,,,⫶⫶⫶⫶⫶∵ç∵∵∵∵∵∵∵∵∵ç∵∵Ę"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵.∵∵∵∵∵∵∵∵∵∵,,,,,∵∵∵⫶⫶∵ç,,β,,,,,⫶⫶⫶⫶ç∵∵∵∵∵∵ǿ∵∵∵⫶∵Ę"
-    - "Ŵ⫶⫶⫶⫶⫶⫶∵∵∵∵⫶⫶⫶∵.ǿ∵δ∵∵∵∵∵∵∵,,,,,,ƙ∵⫶⫶∵∵,,,✿✿✿,,,∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶Ę"
-    - "Ŵ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶...∵∵∵∵∵∵∵∵,,,,,,,∵∵∵∵,,✿✿✿✿✿✿ƙ∵∵∵∵ç∵∵∵∵∵∵∵∵∵∵⫶⫶Ė"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶..∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵✿✿✿∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶ç∵∵∵∵⫶⫶Ė"
-    - "Ẁ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.ç∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵∵✿∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵⫶⫶Ė"
-    - "Ẁç⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵∵∵ç∵∵∵∵çç∵∵∵∵∵ŧ∵∵∵∵∵∵∵∵∵∵∵∵∵α∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶Ė"
-    - "Ẁ∵∵⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵⫶⫶⫶.∵∵∵ç∵∵∵∵∵∵∵∵∵∵ç⫶⫶∵∵∵∵∵∵∵∵∵∵ǿ∵∵∵∵∵⫶⫶∵∵∵∵∵∵∵∵⫶Ė"
-    - "Ẁ∵∵∵∵∵⫶∵∵∵∵∵∵∵∵ǿ⫶..∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵Ė"
-    - "Ẁ∵⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵.∵∵∵∵δ∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵Ę"
-    - "Ŵ⫶⫶⫶⫶⫶∵∵∵∵∵∵ç∵∵∵∵.∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵ǿ∵∵∵Ę"
-    - "Ŵ⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵ǿ.∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵ǿ∵∵Ę"
+    - "W∾∾░∾░......,,,蘀,,,蘀,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ա"
+    - "Ŵ∾∾∾░∾∵∵∵,,,,,,,,蘁,,,蘁,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ē"
+    - "Ŵ∾∾∾∾∾∵∵∵ǥ,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E"
+    - "Ŵ∾∾░∾∾∵∵ǥǥ,,,,蘂蘂蘂蘂蘂蘂,,,蘃⊗⊗⊗蘄蘄蘄,,蘄蘄蘄蘄,蘄蘄蘄蘄,,,,,蘄蘄蘄,蘄蘄蘄,蘄蘄蘄,,,,,,E"
+    - "Ŵ░░∾∾∾∵∵ǿ,,,,,蘂蘂蘂蘂蘂蘂,,,,⊗⊗⊗蘄蘄蘄,,蘄蘄蘄蘄,蘄蘄蘄蘄,蘅蘅蘅蘅蘄蘄蘄,蘄蘄蘄,蘄蘄蘄,,,,,,E"
+    - "W∾░∾∾░∵∵⫶,,,,,蘂蘂蘂蘂蘂蘂,,,,⊗⊗⊗蘄蘄蘄蘆,蘄蘄蘄蘄,蘄蘄蘄蘄,蘅蘅蘅蘅蘄蘄蘄,蘄蘄蘄,蘄蘄蘄,ʀ,,,,E"
+    - "Ŵ∾∾░∾∾∵∵⫶ǥ,,,,蘇蘂蘈蘈蘂蘂,,,,⊗⊗⊗蘉蘄蘄,,蘊蘄蘄蘄,蘋蘄蘄蘄,蘌蘍蘍蘅蘉蘄蘄,蘎蘄蘄,蘉蘄蘄,,,∵,,E"
+    - "Ŵ░░░░░∵∵⫶,,,,,,,,,蘏,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗,,,,,,,,,∵⫶,E"
+    - "Ŵ∾∾∾∾∾∵∵∵,,,,,,,,,,,⊗蘐⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘑⊗⊗⊗⊗⊗,,,,,,,,,∵∵⫶Ė"
+    - "Ŵ∾∾░∾∾∵∵∵,,,,,,,,,,,⊗⊗,,⊗⊗⊗蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒,,,,,⊗⊗,,,,,,,,,,,∵∵Ę"
+    - "Ŵ░∾░∾∾∵∵∵,,,,,,,,,,,⊗⊗,,⊗⊗⊗蘓蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘒蘓,,,,,⊗⊗,,,,,,,,ƙ,,,∵Ę"
+    - "Ŵ░∾∾∾∾ǿ∵ϻ,,,,,,,,,,,⊗⊗,,⊗⊗⊗蘔蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘕蘔,,,,,⊗⊗,,,,,,,,,,,,,Ę"
+    - "W░░∾░∾∵ϻ∵∵,,,,,,,,,,⊗⊗,,⊗⊗⊗蘔,,,,,,,,,,,,,,蘔,,,,,⊗⊗,,,,,,,,,ʀ∵,∵Ę"
+    - "Ŵ∾∾∾░∾∵∵∵,,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,⊗⊗⊗蘔,蘖蘖蘖蘖,,,,蘗蘗蘗蘗,蘔,,,,,⊗⊗蘘蘘蘘蘘蘘蘘,,,,,∵∵Ę"
+    - "Ŵ∾░░∾∾∵∵∵,,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,⊗⊗⊗蘔,蘖蘖蘖蘖,,,,蘗蘗蘗蘗,蘔,,,,,⊗⊗蘘蘘蘘蘘蘘蘘,,,,,∵ǿĘ"
+    - "W░∾░∾∾⫶⫶∵,ʀ,,蘄蘄蘄,蘄蘄蘄⊗⊗,,⊗⊗⊗蘔,蘖蘖蘖蘖,,,,蘗蘗蘗蘗,蘔,,,,,⊗⊗蘘蘘蘘蘘蘘蘘,,,,∵∵∵Ę"
+    - "Ŵ∾∾∾░∾⫶⫶⫶ƨ,,,蘎蘄蘄,蘉蘄蘄⊗⊗,,⊗⊗⊗蘔,蘙蘖蘖蘖,,,,蘚蘗蘗蘗,蘔,,,,,⊗⊗蘛蘘蘜蘜蘘蘘,,,,⫶⫶∵Ę"
+    - "W∾∾∾∾░⫶⫶⫶,,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘔,,,,,,⊗⊗⊗,,,,,蘔⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗,,⫶⫶∵Ę"
+    - "ᛋ∾░∾∾∾⫶⫶⫶,,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘔,,,蘝,,⊗⊗⊗,,,,,蘔⊗⊗⊗⊗⊗⊗蘞⊗⊗蘟⊗⊗蘠⊗⊗,,⫶⫶∵Ę"
+    - "Ẁ.....⫶⫶⫶ǥ,,,,,,,,,,⊗⊗,,,,,蘔,,,,,,⊗⊗⊗,,,,,蘔,,,,,⊗⊗,,,,,,,,,,⫶⫶⫶Ę"
+    - "W∾░░░∾⫶⫶⫶,,,,,,,,,,,⊗⊗,,,,,蘔,,蘡,,,⊗⊗⊗,,蘡,,蘔,,,,,⊗⊗,,,,,,,,,,⫶⫶⫶E"
+    - "W∾∾∾∾∾⫶⫶⫶,,,,,,,,,,,⊗⊗,,,,,蘔,,,,蘡,⊗⊗⊗蘡,,,,蘔,,,,,⊗⊗,,,,,,,,,,,⫶,E"
+    - "W░░░░░∵∵∵,,,,,,,,,,,⊗⊗,,,,,蘔,,,蘢,,⊗⊗蘣,,,,,蘔,,,,,⊗⊗,,,,蘟,,,,ǥ⫶⫶⫶E"
+    - "W░░░░░∵∵∵⫶,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,,,,蘔,,,,,,⊗⊗⊗,,,,,蘔,,,,,⊗⊗蘄蘄蘄,蘄蘄蘄,,,⫶⫶⫶E"
+    - "≊≊≊≊≊≊∵⫶⫶⫶,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,,,,蘔,,,蘤蘤,⊗⊗⊗蘤蘤,,,蘔,,,,,⊗⊗蘄蘄蘄,蘄蘄蘄,,,∵∵⫶E"
+    - "≊≊≊≊≊≊∵⫶⫶∵,,,蘄蘄蘄,蘄蘄蘄⊗⊗,,,,,蘒蘒蘒蘒蘤蘤,⊗⊗⊗蘤蘤蘒蘒蘒蘒,,,,,⊗⊗蘄蘄蘄,蘄蘄蘄,,,⫶⫶⫶E"
+    - "Ẃ∵ϻ∵ϻ∵∵ç∵∵,,,蘥蘄蘄,蘎蘄蘄⊗⊗,蘦,,,蘒蘒蘒蘒蘤蘤,⊗⊗⊗蘤蘤蘒蘒蘒蘒,,,蘦,⊗⊗蘥蘄蘄,蘎蘄蘄,,,,⫶⫶E"
+    - "Ẃ∵∵∵∵∵∵∵∵ǿ,,,,,,,,,蘧⊗⊗⊗⊗⊗⊗⊗蘨蘕蘕蘕蘩蘤⊗⊗⊗⊗蘩蘤蘕蘕蘕蘪⊗⊗⊗⊗⊗⊗⊗⊗,,,,,,,,,,⫶,E"
+    - "Ẃ∵∵∵∵∵∵∵∵∵,,,,,,,,,,⊗蘫⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘬⊗,,,,,,,,,ǥ⫶⫶E"
+    - "Ẃ∵∵∵∵∵∵∵∵,ƨ,,,,,,,,,⊗⊗,,,,,,,蘭,,蘮,⊗⊗⊗,蘮,,,,,,,,,,,,,,,,,,,,,,,,E"
+    - "Ẃ∵∵∵∵∵∵∵∵,ʀ,,蘄蘄蘄,蘄蘄蘄⊗蘯蘯蘯蘯,蘄蘄蘄,蘄蘄蘄,⊗⊗⊗,蘰蘰蘰蘰蘰蘰蘱蘲蘲蘲蘲蘲蘲,蘄蘄蘄,,,,ǥ,,,E"
+    - "Ẃ∵∵∵∵∵∵∵∵ǥ,,,蘄蘄蘄,蘄蘄蘄⊗蘯蘯蘯蘯,蘄蘄蘄,蘄蘄蘄,⊗⊗⊗,蘰蘰蘰蘰蘰蘰,蘲蘲蘲蘲蘲蘲,蘄蘄蘄,,,,....Ē"
+    - "Ẃ∵∵∵∵∵∵∵ǥ,,,,蘄蘄蘄,蘄蘄蘄⊗蘯蘯蘯蘯,蘄蘄蘄,蘄蘄蘄,⊗⊗⊗,蘰蘰蘰蘰蘰蘰,蘲蘲蘲蘲蘲蘲,蘄蘄蘄,,,,.,,,E"
+    - "Ẃϻ∵∵∵ç∵∵,,,,,蘥蘄蘄,蘎蘄蘄⊗蘳蘯蘴蘯,蘎蘄蘄,蘉蘄蘄,⊗⊗⊗,蘵蘰蘰蘰蘰蘰,蘶蘲蘷蘷蘲蘲,蘥蘄蘄,,,..,⫶⫶E"
+    - "Ẃ⫶⫶⫶⫶⫶⫶⫶⫶ǥ,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗.,,⫶⫶Ė"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶,,,,⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘦⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗蘦⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗,,⫶⫶⫶Ė"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶⫶,,.,,,,,,,,,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,⫶⫶⫶Ė"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶⫶,,.,,,,,,,,,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,,⫶⫶⫶Ė"
+    - "Ẃ⫶⫶⫶⫶⫶⫶⫶⫶,,.~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~,,,⫶⫶Ė"
+    - "Ẃ∵∵⫶⫶⫶⫶⫶⫶,,.~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~,,,⫶⫶Ė"
+    - "Ẃ∵∵∵∵∵∵⫶⫶,,.,,,,,,,,,,,,,,,,,,,,,,⊗⊗⊗,,,,,,,,,,,,,,,,,,,,,,ǥ⫶⫶⫶Ė"
+    - "Ẃ∵∵∵∵∵∵∵∵∵,,.,,,ǥ,,,,,,,,,,,,ǥ,,,,,,,,,,ƨ,,,,,ʀ,,,ʀʀ,,,,,,,ǥ⫶⫶⫶Ė"
+    - "Ẃ∵ϻ∵∵∵∵ǿ∵∵∵∵..,,ǥ,,ʀ,ǥ,,,,,,,,,,,,,,,,ƨ,,,,,,,,,,,,,,,,αƨ,,,⫶⫶⫶Ė"
+    - "Ẃǿ∵∵∵∵∵∵∵ϻ∵∵⫶.,⫶⫶⫶,,⫶⫶⫶⫶⫶ϻ∵,,,,∵∵⫶,,,ǥ,⫶⫶⫶⫶⫶ǿ∵,∵∵∵∵⫶⫶⫶,,,,∵∵⫶⫶⫶Ė"
+    - "Ẅǿ∵∵∵∵∵∵∵⫶⫶⫶⫶.⫶⫶∵⫶⫶⫶⫶β∵⫶⫶⫶∵∵,,∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶∵∵∵∵∵ϻ∵∵∵⫶Ę"
+    - "Ẅ⫶∵∵ǿ∵∵∵⫶⫶⫶⫶⫶..∵∵∵∵∵∵∵∵ç⫶⫶⫶∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵⫶∵∵∵∵∵∵∵ϻ∵∵Ę"
+    - "Ẅ⫶⫶ϻ∵∵∵⫶⫶⫶⫶⫶⫶⫶..∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵βϻ∵⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵ϻ∵∵∵ϻ∵∵∵∵ϻĘ"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵ϻ∵∵∵∵∵∵∵⫶∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵ϻĘ"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵∵∵∵∵∵ǿ∵∵∵∵∵∵∵ϻ∵∵∵∵∵ǿ⫶∵∵δ,,∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵∵Ę"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵,,,,,⫶⫶⫶⫶⫶∵ϻ∵∵∵∵∵∵∵∵∵ϻ∵∵Ę"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶∵.∵∵∵∵∵∵∵∵∵∵,,,,,∵∵∵⫶⫶∵ϻ,,ƨ,,,,,⫶⫶⫶⫶ϻ∵∵∵∵∵∵ǿ∵∵∵⫶∵Ę"
+    - "Ẅ⫶⫶⫶⫶⫶⫶∵∵∵∵⫶⫶⫶∵.ǿ∵ç∵∵∵∵∵∵∵,,,,,,ǥ∵⫶⫶∵∵,,,✿✿✿,,,∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶Ę"
+    - "Ẅ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶...∵∵∵∵∵∵∵∵,,,,,,,∵∵∵∵,,✿✿✿✿✿✿ǥ∵∵∵∵ϻ∵∵∵∵∵∵∵∵∵∵⫶⫶Ė"
+    - "Ẃ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶..∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵✿✿✿∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶ϻ∵∵∵∵⫶⫶Ė"
+    - "Ẃ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.ϻ∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵∵∵✿∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶∵∵∵∵∵⫶⫶Ė"
+    - "Ẃϻ⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶⫶.∵∵∵ϻ∵∵∵∵ϻϻ∵∵∵∵∵ŧ∵∵∵∵∵∵∵∵∵∵∵∵∵β∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶Ė"
+    - "Ẃ∵∵⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵⫶⫶⫶.∵∵∵ϻ∵∵∵∵∵∵∵∵∵∵ϻ⫶⫶∵∵∵∵∵∵∵∵∵∵ǿ∵∵∵∵∵⫶⫶∵∵∵∵∵∵∵∵⫶Ė"
+    - "Ẃ∵∵∵∵∵⫶∵∵∵∵∵∵∵∵ǿ⫶..∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵Ė"
+    - "Ẃ∵⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵.∵∵∵∵ç∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶∵∵∵∵∵∵∵∵∵Ę"
+    - "Ẅ⫶⫶⫶⫶⫶∵∵∵∵∵∵ϻ∵∵∵∵.∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶∵∵∵∵∵ǿ∵∵∵Ę"
+    - "Ẅ⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵∵∵ǿ.∵∵∵∵∵∵∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶⫶⫶⫶⫶∵∵∵∵∵∵∵∵⫶⫶⫶⫶⫶∵∵∵∵∵∵ǿ∵∵Ę"
     - "⫶SSSSSŠŠŠŠŠŠŠŠŠŠŠṠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠSSSSSSSŠŠŠŠŠŠŠŠŠSSSSSŠŠŠŠŠŠŠŠŠ∵"
   legend:
     "蘀": {kind: prop, sprite: hu_trough, label: "A trough at the Horse Fair", "on": ","}
@@ -6919,28 +6928,29 @@ bz_7_2:
     "蘶": {kind: prop, sprite: ed_inn, label: "The Quorum", "on": ","}
     "蘷": {kind: enter, location: edhavab_inn, label: "The Quorum", "on": ",", town: edhavab, sprite: hu_inn_sign}
     "ա": {kind: prop, sprite: cottage, label: "A house", "on": ","}
+    "ᛋ": {kind: monster, encounter: ng_looters, label: "The looters' camp", "on": "∾"}
     "ŧ": {kind: monster, encounter: herd1, label: "Guar grazing", "on": "∵"}
     "ɨ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∿"}
     "ƥ": {kind: prop, sprite: thornbush, label: "A thornbush", "on": "∵"}
-    "ǥ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "░"}
+    "ǥ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
     "ǿ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": "∵"}
-    "ʀ": {kind: prop, sprite: drygrass, solid: false, label: "Dry grass", "on": ","}
-    "ƙ": {kind: prop, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
-    "ϻ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
-    "ƨ": {kind: prop, sprite: flowerbush, solid: false, label: "A flowering shrub", "on": ","}
-    "ç": {kind: prop, sprite: tallgrass_gold, solid: false, label: "Tall grass", "on": "∵"}
-    "α": {kind: prop, sprite: boulder, label: "A boulder", "on": "∵"}
-    "β": {kind: prop, sprite: wildflowers, solid: false, label: Wildflowers, "on": ","}
-    "δ": {kind: prop, sprite: acacia, label: "A thorn tree", "on": "∵"}
-    "ε": {kind: prop, sprite: oak, label: "An oak", "on": ","}
-    "ζ": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
+    "ʀ": {kind: prop, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
+    "ƙ": {kind: prop, sprite: flowerbush, solid: false, label: "A flowering shrub", "on": ","}
+    "ϻ": {kind: prop, sprite: tallgrass_gold, solid: false, label: "Tall grass", "on": "∵"}
+    "ƨ": {kind: prop, sprite: wildflowers, solid: false, label: Wildflowers, "on": ","}
+    "ç": {kind: prop, sprite: acacia, label: "A thorn tree", "on": "∵"}
+    "α": {kind: prop, sprite: oak, label: "An oak", "on": ","}
+    "β": {kind: prop, sprite: boulder, label: "A boulder", "on": "∵"}
+    "δ": {kind: prop, sprite: gbush, label: "A thicket", "on": ","}
     "N": {kind: stairs, to: bz_6_2, at: S, edge: true, sprite: none, label: "North, to Lake Birkelib", "on": "░"}
     "Ň": {kind: stairs, to: bz_6_2, at: "Š", edge: true, sprite: none, label: "North, to Lake Birkelib", "on": "∿"}
     "Ṅ": {kind: stairs, to: bz_6_2, at: S, edge: true, sprite: none, label: "North, to Lake Birkelib", "on": ","}
     "Ṇ": {kind: stairs, to: bz_6_2, at: S, edge: true, sprite: none, label: "North, to Lake Birkelib"}
     "W": {kind: stairs, to: bz_7_1, at: E, edge: true, sprite: none, label: "West, to Muuzmaand", "on": "░"}
-    "Ŵ": {kind: stairs, to: bz_7_1, at: "Ē", edge: true, sprite: none, label: "West, to Muuzmaand", "on": "⫶"}
-    "Ẁ": {kind: stairs, to: bz_7_1, at: "Ė", edge: true, sprite: none, label: "West, to Muuzmaand", "on": "∵"}
+    "Ŵ": {kind: stairs, to: bz_7_1, at: E, edge: true, sprite: none, label: "West, to Muuzmaand", "on": "∾"}
+    "Ẁ": {kind: stairs, to: bz_7_1, at: "Ė", edge: true, sprite: none, label: "West, to Muuzmaand"}
+    "Ẃ": {kind: stairs, to: bz_7_1, at: "Ę", edge: true, sprite: none, label: "West, to Muuzmaand", "on": "∵"}
+    "Ẅ": {kind: stairs, to: bz_7_1, at: "Ę", edge: true, sprite: none, label: "West, to Muuzmaand", "on": "⫶"}
     "E": {kind: stairs, to: bz_7_3, at: W, edge: true, sprite: none, label: "East, to Beqaat", "on": ","}
     "Ē": {kind: stairs, to: bz_7_3, at: "Ŵ", edge: true, sprite: none, label: "East, to Beqaat"}
     "Ė": {kind: stairs, to: bz_7_3, at: "Ẁ", edge: true, sprite: none, label: "East, to Beqaat", "on": "⫶"}
@@ -6948,18 +6958,16 @@ bz_7_2:
     "S": {kind: stairs, to: bz_8_2, at: "N", edge: true, sprite: none, label: "South, to Varmoanda", "on": "⫶"}
     "Š": {kind: stairs, to: bz_8_2, at: "Ň", edge: true, sprite: none, label: "South, to Varmoanda", "on": "∵"}
     "Ṡ": {kind: stairs, to: bz_8_2, at: "Ṅ", edge: true, sprite: none, label: "South, to Varmoanda"}
-  pockets: [{at: [-18, 3], level: 6, r: 12, fade: 24}]
   encounters:
+    ng_watch: {foes: [{monster: muulauSpear}, {monster: muulauSpear}], docile: true, parley: sambuuz, peaceFlags: [ng_watch_pass], text: "\"The seal of Silvenggaawu, or turn round.\""}
+    ng_nest: {foes: [{monster: skorpikis}, {monster: skorpikis}], text: "Skorpikis come up out of the buried house, tails high."}
+    ng_hourglass: {foes: [{monster: duneWyrm}], peaceFlags: [ng_hourglass_led], loot: hourglass_belly, text: "The Glass Field heaves. The Hourglass comes up, and through its glass belly you can see a book-cart."}
+    ng_looters: {foes: [{template: bandit}, {template: bandit}, {monster: looter}], docile: true, text: "\"Our dig. Assay chit says so.\""}
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
-    - {w: 3, levels: [4, 7], foes: [{template: bandit, "n": 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
     - {w: 2, levels: [1, 4], foes: [{monster: raptorPack}], text: "Raptors, low and quick, fan out through the growth toward you."}
-    - {w: 2, levels: [3, 6], foes: [{monster: orcLegionnaire, "n": 2}], text: "Two legionnaires on patrol break step and level their spears."}
-    - {w: 1, levels: [3, 6], foes: [{monster: sarnak, "n": 2}], text: "Two sarnak rise from the scrub, crests flared."}
-    - {w: 1, levels: [6, 9], foes: [{monster: orcCenturion}, {monster: orcLegionnaire, "n": 2}], text: "A centurion and his file halt, then advance in formation."}
-    - {w: 1, levels: [6, 9], foes: [{monster: sarnakKnight}, {monster: sarnak, "n": 2}], text: "A sarnak knight and two of its kin close in without a word."}
 
 bz_7_3:
   name: "Beqaat"

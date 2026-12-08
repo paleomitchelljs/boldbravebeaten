@@ -4379,3 +4379,139 @@ rm_tomb:
     wardens: {foes: [{monster: brineWarden}, {monster: brineWarden}], peaceFlags: [rm_nine_named], text: "The pillar of salt turns, and it has fists."}
   wandering: []
   secrets: []
+
+# Ngoumigami (docs/world/dungeons/ngoumigami.md). Bible: dungeons_dead.md "The Sunken Library of Ngoumigami". Area 1 is
+# the overlay on bz_7_1; 2 the Strata (a switchback, six legs), 3 the Far House (bible grid at 2x).
+ng_strata:
+  name: The Strata
+  kind: dungeon
+  blurb: "A switchback ramp down through eleven buried towns. Each leg a different Keeping; deeper is older."
+  level: 6
+  look: {wall: "#a89068", floor: "#8a7658", ceiling: "#2a2218", fog: "#0e0a06", torch: 1, tileset: ember_masonry, light: 8}
+  map:
+    - "############################################################"
+    - "############################################################"
+    - "##U.................j.......O.............................##"
+    - "##....##..o.....##......##......##..........##............##"
+    - "##....##........##......##......##..w.......##............##"
+    - "##........................................................##"
+    - "######################################################....##"
+    - "######################################################....##"
+    - "##................f.......................................##"
+    - "##..........p...........................S.................##"
+    - "##........................................................##"
+    - "##........................................................##"
+    - "##....######################################################"
+    - "##....######################################################"
+    - "##............................................n...........##"
+    - "##....##........##......##....G.##..........##............##"
+    - "##....##........##......##......##..........##............##"
+    - "##........................................................##"
+    - "######################################################....##"
+    - "######################################################....##"
+    - "##........................h...............................##"
+    - "##..............k.........................................##"
+    - "##........................................................##"
+    - "##........................................................##"
+    - "##....######################################################"
+    - "##....######################################################"
+    - "##............q...........................................##"
+    - "##....##........##......##......##..c.......##............##"
+    - "##....##........##......##......##..........##............##"
+    - "##........................................................##"
+    - "######################################################....##"
+    - "######################################################....##"
+    - "##..........................##..B.......__F_________......##"
+    - "##......................b...##..........____~~~~~~C_......##"
+    - "##.D....................................____~~~~~~__......##"
+    - "##......................................____________......##"
+    - "############################################################"
+    - "############################################################"
+  legend:
+    U: {kind: stairs, to: bz_7_1, at: ᛅ, up: true, sprite: none, label: "Up the ramp to the Colony Shaft"}
+    o: {kind: monster, encounter: colony, label: "The colony's dead, hauling baskets under their foreman"}
+    j: {kind: pickup, good: colony_journal, label: "A dig journal", text: "A ledger in a basket nobody will carry up."}
+    w: {kind: note, sets: [ng_cistern_found], label: "The Drought Layer: a cistern with water in it", text: "Keeping 11's last cistern, still sweet. Burynai footprints round the rim."}
+    O: {kind: drop, to: ng_strata, at: F, damage: 3, text: "The rope gives at the eleventh Keeping. You fall the rest, loudly.", label: "The central shaft: a rope down, the fast way"}
+    p: {kind: monster, encounter: plague, label: "The Plague Layer: ossuaries sealed with warnings in three scripts"}
+    f: {kind: note, sets: [ng_fever_dust], label: "Fever dust", text: "The seals are broken here. Grey dust over everything, and the smell of the sickroom. You breathe some. (The fever is not built.)"}
+    S: {kind: note, label: "Where the Sink comes in", text: "A cone of sand through the roof, still trickling."}
+    G: {kind: npc, npc: ghaaza, label: "The colony's chapter house: a ghost at the head of the table"}
+    n: {kind: npc, npc: ng_scholar, label: "A scholar's ghost reading the same page"}
+    k: {kind: monster, encounter: keepers, label: "Keeper streets of Keepings 6 and 5: dried keepers at their doors"}
+    h: {kind: note, label: "A house shrine", text: "A niche with a clay lamp and a tiny scroll-case. Every house had one: the Keeping's oath, to keep what was written."}
+    q: {kind: chest, loot: relic_cache, tn: 10, label: "A keeper's strongbox, older than the Hegemony"}
+    c: {kind: chest, loot: barrow_hoard, tn: 11, label: "Grave goods of Keeping 4"}
+    b: {kind: monster, encounter: siege, label: "The Siege Layer: the besiegers of 4950, still standing outside the wall, facing in"}
+    B: {kind: note, label: "The breach", text: "The besiegers' dead face a wall that is no longer there. They have not noticed."}
+    D: {kind: stairs, to: ng_house, at: U, sprite: none, label: "The stair down to the Far House roof"}
+    F: {kind: note, label: "The flooded foot", text: "The shaft's bottom, under sea water. A current pulls east toward the Sea Cave."}
+    C: {kind: stairs, to: bz_7_1, at: ᛍ, up: true, sprite: none, label: "The Sea Cave: wade out at low tide", on: "_"}
+  encounters:
+    colony: {foes: [{monster: colonyDead, sprite: {scale: 1.2}}, {monster: colonyDead}, {monster: colonyDead}], docile: true, peaceFlags: [ng_colony_laid], text: "Foreman Oruuth turns his skull toward you. \"Back to work.\" The baskets do not stop."}
+    plague: {foes: [{monster: plagueWailer}, {monster: plagueWailer}], text: "The air over the ossuaries thickens and wails."}
+    keepers: {foes: [{monster: driedKeeper}, {monster: driedKeeper}], asleep: true, text: "The dried keepers step out of their doorways, ink-stained claws first."}
+    siege: {foes: [{monster: colonyDead, sprite: {art: lizardfolk-skeleton}}, {monster: colonyDead, sprite: {art: lizardfolk-skeleton}}, {monster: driedKeeper}], docile: true, text: "The besiegers do not turn round. If you go through them, they will."}
+  wandering: []
+  secrets: []
+
+ng_house:
+  name: The Far House
+  kind: dungeon
+  blurb: "The first Keeping's archive: a long sandstone hall lit by colony lamps, shelves into the dark, and beyond a line cut in the floor, the Sealed Stack."
+  level: 7
+  look: {wall: "#b89a70", floor: "#9a8060", ceiling: "#2a2218", fog: "#0e0a06", torch: 1, tileset: ember_masonry, light: 9}
+  map:
+    - "##############################################################################"
+    - "##############################################################################"
+    - "##ssssss..ssssssss##............U...........##ss..ssssss....ssssssss..ssssss##"
+    - "##ssLsss..ssssssss##........................##ss..ssssss....ssssesss..ssssss##"
+    - "##................##..........H.............##..............................##"
+    - "##................##........................##..............................##"
+    - "##ssssss..ssssssss##......tttttttttttt......##ss..ssssss....ssssssss..ssssss##"
+    - "##ssssssw.ssssssss##........................##ss..ssssssv...ssssssss..ssssss##"
+    - "##........................tttttttttttt......................................##"
+    - "##................................................a.........................##"
+    - "##ssssss..ssssssss##........................##ss..ssssss....ssssssss..ssssss##"
+    - "##ssssss..ssssssss##........................##ss..ssssss....ssssssss..ssssss##"
+    - "########..##########........................############..####################"
+    - "########..##########........................############..####################"
+    - "##........g.......##........................##............r.................##"
+    - "##............A...##........................##..................R...........##"
+    - "##................##........................##..............................##"
+    - "##................##........................##..............................##"
+    - "########ff##########........K...............############..####################"
+    - "########ff##########........................############..####################"
+    - "##................##........................##..............................##"
+    - "##................##........................##..............................##"
+    - "##................##ssssss..............ssss##..............................##"
+    - "##......E.........##ssssssl...X...N.....ssss##..............................##"
+    - "##................##........................##..............................##"
+    - "##................##........................##..............................##"
+    - "##############################################################################"
+    - "##############################################################################"
+  legend:
+    U: {kind: stairs, to: ng_strata, at: D, up: true, sprite: none, label: "The stair up into the Strata"}
+    s: {kind: prop, sprite: crates, label: "Shelves of scroll-cases, five thousand years deep"}
+    t: {kind: prop, sprite: table, label: "A reading table, a lamp kept filled"}
+    H: {kind: note, label: "The Hush", text: "Lamps, long tables, and silence like a held breath. Anything above a whisper carries down the aisles, and something in the aisles is listening."}
+    L: {kind: note, sets: [knows_letters_8896], label: "The Letters of 8896", text: "The eastern cities to their king, refusing him: they will not be ruled by a king who has died and will not stop reigning. The Hegemony's own histories call it a partition."}
+    w: {kind: monster, encounter: wights, label: "The West Stacks: dead keepers bound to their shelves"}
+    v: {kind: monster, encounter: wights, label: "The East Stacks: dead keepers bound to their shelves"}
+    e: {kind: pickup, good: ward_primer, label: "A primer of the warding script", text: "Spells, wards and law; this one is for beginners."}
+    a: {kind: note, label: "Mujumbua's theory of the dead", text: "A shelf of it. The gist: the dead keep better records than the living, because they have nothing else to do."}
+    g: {kind: npc, npc: ng_copyist, label: "The Copying Room: ghosts at their desks, copying for the next Keeping"}
+    A: {kind: note, sets: [knows_slaying_order, rm_order_known], label: "A copy of the Slaying Account, half done", text: "The nine who killed the First Slain in 1535, by name, in the order they struck. And one line the copyist has underlined: the band learned the name from one of its own kind, who took the eastern hills as its price."}
+    r: {kind: note, sets: [knows_ledger], label: "The Ledger of Sathir", text: "Venril's reign. Living (8862-8889): eleven sieges, four cities sacked. Dead (8889-9513): no sieges, and six cities of seven lost, two taken and four simply emptied. The last city, to the Hegemony, in 9513."}
+    R: {kind: pickup, good: last_register, label: "A census ledger among thousands", text: "It is warm. None of the others are."}
+    K: {kind: note, label: "The Kingless Ward", text: "A line cut in the floor and filled with red stone. No crowned head may cross it. (Gated on carried regalia: not built.)"}
+    f: {kind: secret, tn: 12, label: "A false shelf"}
+    E: {kind: npc, npc: ewulonga, label: "Ewulonga's cell: a ghost in faded green, with a ledger"}
+    X: {kind: npc, npc: xalgoz_npc, label: "The Sealed Stack: Xalgoz at the Lectern"}
+    l: {kind: note, sets: [ng_lectern_seen], label: "The Lectern", text: "A red scale set into the reading slope: one of the First Slain's. Look through it and the dragon-script on the shelves becomes words."}
+    N: {kind: note, label: "The Concordance", text: "A vast open book on its own table: one history of Mujumbua's 5,638 years, every sack and every lie reconciled. The last page is blank."}
+  encounters:
+    wights: {foes: [{monster: shelfWight}, {monster: shelfWight}], asleep: true, text: "Dust slides off a shelf, and the shelf's keeper steps down from it."}
+  wandering:
+    - {w: 1, label: "Shelf-wights", foes: [{monster: shelfWight}, {monster: shelfWight}, {monster: shelfWight}], text: "The noise has carried. An aisle wakes."}
+  secrets: []

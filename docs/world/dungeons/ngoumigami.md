@@ -1,7 +1,7 @@
 # Ngoumigami
-Status: draft (2026-11-30). Bible: `dungeons_dead.md` "The Sunken Library of Ngoumigami" (areas 1-3, "Xalgoz", "Allies", "The Examination", "Three ways through", "What becomes of the name", "Ties", "Revisits", "Art"); `cities_west.md` Muulautlu (the base). Dates: none used.
+Status: ruled 2026-12-05 (defaults); built 2026-12-07. Was: draft (2026-11-30). Bible: `dungeons_dead.md` "The Sunken Library of Ngoumigami" (areas 1-3, "Xalgoz", "Allies", "The Examination", "Three ways through", "What becomes of the name", "Ties", "Revisits", "Art"); `cities_west.md` Muulautlu (the base). Dates: none used.
 
-Tier III throughout. Door: bz_7_1 [54,3], trail from `muulautlu` (OVERWORLD §7; the site was moved in 3.1 so Muulautlu's cell lies outside its west wall, §2). Open land L2, area 1 L6 (§6; gap +4, near Iitanii (2)). Hard counter, kept (OVERWORLD §6). Tell at the door: the Watch post turns back anyone without the Muulau seal, an old bell tolling in the wind, looters' bones on the coast track. The spectres of the dropped island (D5) live in the Plague Layer.
+Tier III throughout. Site: overlay on bz_7_1, centre moved to [-109.3, -13.7] (was -108.9, -12.75: the stamp would lie over Muulautlu's plan); road from `muulautlu` (OVERWORLD §7; the site was moved in 3.1 so Muulautlu's cell lies outside its west wall, §2). Open land L2, area 1 L6 (§6; gap +4, near Iitanii (2)). Hard counter, kept (OVERWORLD §6). Tell at the door: the Watch post turns back anyone without the Muulau seal, an old bell tolling in the wind, looters' bones on the coast track. The spectres of the dropped island (D5) live in the Plague Layer.
 
 Settlement rule (CLAUDE.md): the Dune Town is half-buried ruin walked on the slot (overlay on dune ground, no map); the Strata and Far House lie underground behind surface mouths (Colony Shaft, Sink, Sea Cave).
 
@@ -87,9 +87,22 @@ node tools/pace.js ng_dunes ; node tools/pace.js ng_strata ; node tools/pace.js 
 Target: a party of 3 at L6 crosses 1 with one rest and sneaks 2; 3 punishes a fighting party (more wights per fight); Xalgoz at L7 with 4 not swept. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, 2 doors) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-07)
+| Area | Place | What |
+|---|---|---|
+| 1 | layout site `ngoumigami` (bz_7_1): bible grid at 1.5x, 60 × 26, dunes, sand, glass, beach, sea | Watch post (2 spears, docile, parley Sambuuz, peace `ng_watch_pass`); buried town (`@` wall tops, paving): bell tower and the Burynai, Colony Shaft `ᛅ`, colony tools, buried market; Skorpikis nest (NW house); Glass Field and the Hourglass (peace `ng_hourglass_led`, loot `ward_book`); the Sink `ᛊ` (a drop); looters' camp and Jorab; tide steps; Sea Cave `ᛍ`; inland track north, coast track east |
+| 2 | `ng_strata` 60 × 38: six legs, K12-11 down to K2 | ramp head; colony dead under Oruuth (docile, peace `ng_colony_laid`); dig journal (`ng_fever_known`); Drought cistern (`ng_cistern_found`); central shaft (a drop to the foot); Plague Layer (2 plague wailers), fever dust (`ng_fever_dust`, no fever); Sink landing; chapter house (Ghaaza); a scholar's ghost; keeper streets (dried keepers, asleep), house shrine, two strongboxes; Siege Layer (besiegers, docile), breach; flooded foot, Sea Cave; stair down |
+| 3 | `ng_house` 78 × 28 (grid 2x; Reading Hall doors added) | Reading Hall (the Hush, tables); West Stacks (Letters of 8896: `knows_letters_8896`; wights asleep); East Stacks (wights, ward primer, theory of the dead); Copying Room (copyist, Slaying Account: `knows_slaying_order`, `rm_order_known`); Census Shelves (Ledger of Sathir: `knows_ledger`; the Register); Kingless Ward (note); Ewulonga's cell (false shelf, secret TN 12); Sealed Stack (Xalgoz, Lectern, Concordance) |
+
+The Examination: `xalgoz_npc` topics `ended`, `east`, `sold` (each needs its document flag), `pass` (all three: `ng_examination_passed`), `name` (`first_slain_name`: opens Ritromgago's door; `ng_name_given`). Colony: Sambuuz `promise` (`ng_watch_pass`, `ng_rite_known`) -> Ghaaza `rite` (`ng_colony_laid`) -> Sambuuz `home`. Ewulonga turned by `knows_ledger` (`ewulonga_turned`). Burynai: `ng_burynai_ways`, `ng_hourglass_led` (10 gold).
+
+New: monsters `muulauSpear`, `looter`, `skorpikis`, `duneWyrm`, `colonyDead`, `driedKeeper`, `shelfWight`, `plagueWailer` (Ruling 2: a Tier III spectre; data `spectre` kept, tests use it); factions `muulau_watch`, `far_house`; goods `colony_journal`, `last_register`, `ward_primer`, `ward_book`; 8 NPCs.
+
+Departures: area 1 at 1.5x, not 72 × 48; Strata 60 × 38, not 60 × 60; Far House grid at 2x. Not built: sandstorm and bell, the Sink collapsing on a fight, the Hush raising aisles (one wandering group stands in), fever, book-carrying waking the colony, ghosts' gifts beyond one, friend-of-the-Far-House pass, Kingless Ward gate, burning books, Xalgoz as a fight, the name's fates beyond giving.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Gap +4 at a start (OVERWORLD §6): the tell is the Watch post, the bell and the bones. Recommend accept; a party at L2 gets in only by Sambuuz, the Burynai or the Sea Cave.
 2. **Retune approved (the user, 2026-11-30); at build.** Spectres (D5) go to the Plague Layer, not the surface; data `spectre` is level 15, tier-5-like (scythe, wail) and out of place at III. Recommend re-tier by `tiers.js` and cap at two per encounter; scholars use a new non-hostile `scholarGhost`.
 3. Kingless Ward: item flag (`regalia`), not party membership. Recommend yes; no crowned-blood check.

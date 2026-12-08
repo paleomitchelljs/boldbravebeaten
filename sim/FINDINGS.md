@@ -2902,3 +2902,26 @@ subset(s, verdict == "FAIL")
 | rm_tomb/wardens (2, L8) | 56% | 100% (measured with 1; doubled after) |
 
 Pace: rm_drain 34 steps, rm_dig 280, rm_tomb 359 (all ≤ 1 h to see). Crawl not run.
+
+## Ngoumigami (2026-12-07, `tools/tiers.js --n 12-16`)
+| Monster | Level | M | Tier set |
+|---|---|---|---|
+| muulauSpear | 6 | 1.29 | 3 |
+| looter | 5 | 0.50 | 2 |
+| skorpikis | 6 | 1.21 | 3 |
+| duneWyrm | 7 | 1.50 (target 2) | 4 |
+| colonyDead | 6 | 0.67 | 2 |
+| driedKeeper | 6 | 1.00 (0.8) | 3 |
+| shelfWight | 7 | 0.50 (after +STR, CON, melee; was 0.41) | 2 |
+| plagueWailer | 7 | 0.63 (was > 6 while incorporeal: no hero could hurt it) | 2 |
+
+| Encounter | 2 heroes | 3 heroes |
+|---|---|---|
+| bz_7_1/ng_hourglass (place level 3) | 42% | 50% |
+| bz_7_1/ng_nest (2 skorpikis, place level 3) | 50% | 92% |
+| ng_strata/plague (2 wailers, L6) | 100% | 100% |
+| ng_strata/keepers (L6) | 83% | 100% |
+| ng_house/wights (L7) | 100% | 100% |
+
+Wailers and wights soft at their levels; the Hush's aisles (more wights per fight) not built. Pace: ng_strata 327
+steps, ng_house 264. Crawl not run.

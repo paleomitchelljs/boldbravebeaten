@@ -643,3 +643,21 @@ slayers_nine:
   enemies: [grave_cult]
   ranks: [[0, Intruder], [15, Named], [40, Spear-holder]]
   perks: [[15, Their hands stayed], [40, The Nine beside you]]
+muulau_watch:
+  name: Muulau's Watch
+  blurb: "Silvenggaawu's sarnak spears at the Dune Town: no one goes down without the seal, or a promise to bring the colony home."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Trusted], [40, Friend of Muulau]]
+  perks: [[15, The Colony Shaft], [40, Muulau's custody]]
+far_house:
+  name: The Far House
+  blurb: "The library's ghosts and its lich-scholar. Free seven ghosts and the shelf-wights let you pass in silence."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Intruder], [15, Reader], [40, Friend of the Far House]]
+  perks: [[15, The Copying Room's help], [40, The shelves let you by]]

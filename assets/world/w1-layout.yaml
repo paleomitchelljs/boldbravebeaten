@@ -568,7 +568,7 @@ sites:
   - id: muulautlu
     at: [-107.75, -11.0]      # moved 2.25 deg north: the 40x24 plan would lie over Edhavab's and Ngoumigami's door
     town: {plan: muulautlu}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
-    road: [migbo]
+    road: [migbo, ngoumigami]
   - id: ixiumu
     at: [-66.25, -11.75]
     town: {plan: ixiumu}      # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
@@ -1201,11 +1201,57 @@ sites:
 
   # 7. Ngoumigami: the library's roofs in the sand.
   - id: ngoumigami
-    at: [-108.9, -12.75]       # same bible cell as Muulautlu: outside its west wall
+    at: [-109.3, -13.7]
     level: 6
-    stamp: ["·····", "··B··", "·····"]
+    parity: 0
+    stamp:
+      - "∾∾∾∾∾∾░∾∾∾∾░∾░∾∾░░░∾∾░∾░∾░░∾░░∾∾░∾∾∾░∾∾∾∾░∾░░░░∾+∾░░∾∾░∾∾░∾░"
+      - "∾∾░∾∾∾░░░∾░∾∾∾░∾∾∾░∾∾∾░∾░░∾∾░∾∾░░░░░∾∾░░∾∾∾░∾∾∾∾+∾░∾∾░∾∾∾∾░∾"
+      - "░∾@@@@@@@@∾░∾░∾∾∾∾@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@∾∾∾ᛁ+∾∾∾∾∾∾∾∾∾∾∾"
+      - "░∾@@@@@@@@∾∾∾∾∾∾░░@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@∾░∾░+ᛂ∾∾∾∾∾∾∾░∾∾"
+      - "∾∾@@⊗ᛄ⊗⊗@@∾∾∾∾░░∾∾@@⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@∾░∾∾+∾∾░∾░∾░░∾∾∾"
+      - "∾∾@@⊗⊗⊗⊗@@∾∾∾∾∾∾∾∾@@⊗⊗ᛏ⊗⊗⊗⊗⊗@@⊗ᛃ⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@∾∾∾░+░∾∾∾░░∾░∾∾░"
+      - "∾░@@@@⊗⊗@@∾░∾∾∾∾░∾⊗⊗⊗⊗⊗⊗⊗ᛅ⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗ᛎ⊗⊗⊗@@░∾░∾+░∾∾░░∾∾∾░∾∾"
+      - "░░@@@@⊗⊗@@∾∾∾∾∾∾░░⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@∾∾∾∾+∾░∾░∾∾░░░░░"
+      - "∾∾∾░∾░∾∾░░∾∾∾∾∾░░∾@@@@@@@@@@@@⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗@@░░░∾+∾∾░░∾∾∾∾∾∾∾"
+      - "░∾∾░░░░∾∾░░░░░∾∾░░@@@@@@@@@@@@⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗@@░∾░░+∾░░░∾∾∾∾░∾∾"
+      - "░░∾∾∾░∾░∾∾∾∾░░∾∾∾∾@@⊗⊗⊗⊗ᛆ⊗⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗+++++∾░░░∾∾░∾░∾∾"
+      - "∾∾∾░∾∾░∾░⊙░∾∾∾∾∾∾∾@@⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗⊗@@⊗⊗⊗⊗⊗⊗⊗⊗∾∾░∾∾░∾∾∾░∾░∾∾∾∾"
+      - "∾░∾∾∾⊙⊙⊙⊙⊙⊙⊙⊙⊙∾░░∾@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@░∾∾∾░∾∾∾░░░░░∾░∾"
+      - "∾∾∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙░∾@@@@@@@@@@@@⊗⊗@@@@@@@@@@@@∾∾░∾░∾░░░∾∾∾∾∾░∾"
+      - "∾░∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙∾∾∾░∾∾∾∾∾∾∾░░∾+∾∾∾∾∾∾∾░∾∾∾∾░∾░∾░∾░░∾░∾∾∾░░∾∾"
+      - "∾░⊙⊙⊙⊙⊙⊙⊙ᛈ⊙⊙⊙⊙⊙⊙⊙░∾∾∾∾∾∾░∾░∾∾░+∾░∾∾∾∾∾░∾ᛊ∾░░░∾∾∾∾∾∾∾∾∾░░∾░∾∾"
+      - "∾∾∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙∾░░∾∾░∾∾∾∾░░∾∾+░░░∾∾░░∾∾∾░∾░∾∾∾░∾░░∾░░∾∾∾∾░∾"
+      - "∾░∾⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙⊙ᛉ⊙∾░∾∾+++++++++++∾∾∾∾∾∾∾░░░∾∾░∾∾∾░∾░░∾∾∾░∾∾∾∾░"
+      - "∾░░░∾⊙⊙⊙⊙⊙⊙⊙⊙⊙░∾░░∾░░∾∾∾∾░∾░∾░+∾∾░∾∾∾░∾∾∾∾∾░∾∾░░∾∾∾∾∾∾ᛋ∾░∾∾∾"
+      - "░░∾∾░∾░░░⊙∾∾░∾░∾░∾░∾░∾░∾∾∾∾∾░░++++++++++++++++++++++++++++++"
+      - "∾∾░░∾∾░∾∾∾∾░░░∾∾∾∾∾░∾∾∾∾∾∾░░∾░+░∾░∾∾∾∾∾░∾∾∾∾∾∾∾∾░∾∾░ᛌ░░∾░░░∾"
+      - "░∾∾░∾∾∾░∾∾∾░∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾░░░+∾░∾∾∾░∾∾░░░░∾░░∾∾∾░∾░░░░∾∾∾∾∾"
+      - "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ᛇ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░"
+      - "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ᛍ░░░░░░░░░░░░░░░░░░░░░░░░░░░"
+      - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊"
+      - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊"
     legend:
-      B: {kind: prop, sprite: entry_library, label: "Roofs in the sand, a way in under them (phase 5)", on: "·"}
+      ᛁ: {kind: monster, encounter: ng_watch, label: "Muulau's Watch post: sarnak spears across the inland track", on: "∾"}
+      ᛂ: {kind: note, label: "The inland track", text: "Two days' walk to Muulautlu, Hot-Gate. Looters' bones by the track, picked clean and left as a sign.", on: "∾"}
+      ᛃ: {kind: npc, npc: ng_burynai, label: "The bell tower top: Burynai glass-diggers trading beads for water", on: "⊗"}
+      ᛄ: {kind: monster, encounter: ng_nest, label: "A buried house: a smell of vinegar and something clicking", on: "⊗"}
+      ᛅ: {kind: stairs, to: ng_strata, at: U, sprite: minemouth, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", on: "⊗"}
+      ᛆ: {kind: note, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate: 1,390 names, the last ones in a shaking hand.", on: "⊗"}
+      ᛏ: {kind: note, label: "A street of the twelfth Keeping", text: "Roof-lines under your feet. Coins in the drift: twelve Keepings' worth, if you dig. The bell above you tolls when the wind gets up.", on: "⊗"}
+      ᛎ: {kind: note, label: "The buried market", text: "Stall-frames under the sand, and tracks: many legs, coming and going from the house to the north-west.", on: "⊗"}
+      ᛈ: {kind: monster, encounter: ng_hourglass, label: "The Glass Field: the sand moves under it", on: "⊙"}
+      ᛉ: {kind: note, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. Good footing; the dunes round it are not. Something thirty steps long sleeps under the field.", on: "⊙"}
+      ᛊ: {kind: drop, to: ng_strata, at: S, damage: 2, text: "The dune gives way and pours you down into the dark.", label: "A dune with a hollow in its lee", on: "∾"}
+      ᛋ: {kind: monster, encounter: ng_looters, label: "The looters' camp", on: "∾"}
+      ᛌ: {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", on: "░"}
+      ᛇ: {kind: note, label: "The tide steps", text: "Steps cut down to the beach. At low tide, a cave mouth opens in the bluff east of them.", on: "░"}
+      ᛍ: {kind: stairs, to: ng_strata, at: C, sprite: minemouth, label: "The Sea Cave, open at low tide", on: "░"}
+    encounters:
+      ng_watch: {foes: [{monster: muulauSpear}, {monster: muulauSpear}], docile: true, parley: sambuuz, peaceFlags: [ng_watch_pass], text: "\"The seal of Silvenggaawu, or turn round.\""}
+      ng_nest: {foes: [{monster: skorpikis}, {monster: skorpikis}], text: "Skorpikis come up out of the buried house, tails high."}
+      ng_hourglass: {foes: [{monster: duneWyrm}], peaceFlags: [ng_hourglass_led], loot: hourglass_belly, text: "The Glass Field heaves. The Hourglass comes up, and through its glass belly you can see a book-cart."}
+      ng_looters: {foes: [{template: bandit}, {template: bandit}, {monster: looter}], docile: true, text: "\"Our dig. Assay chit says so.\""}
 
   # 8. Shegambea: walls in the rain.
   - id: shegambea

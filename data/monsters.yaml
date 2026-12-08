@@ -2274,3 +2274,127 @@ ritePilgrim:
   natural: [tail]
   weapons: [club]
   craft: poor
+
+# ---- Ngoumigami (docs/world/dungeons/ngoumigami.md): the Dune Town, the Strata, the Far House.
+muulauSpear:
+  name: Muulau Watch spear
+  blurb: "A sarnak of Muulau's Watch in ochre-lacquered bronze, a long spear and good order. Turns back anyone without the seal."
+  faction: muulau_watch
+  xp: 60
+  tier: 3
+  level: 6
+  glyph: "🦎"
+  sprite: {art: sarnak-figure, kind: orc_warrior, tint: "#b8864a"}
+  loot: humanoid_purse
+  attrs: {STR: 9, CON: 9, DEX: 6, SPD: 6, INT: 5, WIL: 6, WIS: 5, CHA: 4}
+  skills: {melee: 3, block: 2, perception: 3}
+  natural: [claws, tail]
+  weapons: [spear]
+  armorItem: {type: plate, material: bronze, coverage: halfHead}
+  craft: average
+looter:
+  name: Looter
+  blurb: "One of Jorab's crew out of Edhavab: a spade, a crowbar, a knife, and an Assay chit in a pouch."
+  faction: cutthroats
+  xp: 25
+  tier: 2
+  level: 5
+  glyph: "🗡"
+  sprite: {art: thief, kind: rogue, tint: "#a08a6a"}
+  loot: humanoid_purse
+  attrs: {STR: 7, CON: 7, DEX: 6, SPD: 6, INT: 5, WIL: 5, WIS: 5, CHA: 4}
+  skills: {melee: 3, evasion: 2, stealth: 2}
+  weapons: [shortsword]
+  armorItem: {type: leather, coverage: half}
+  craft: average
+skorpikis:
+  name: Skorpikis
+  blurb: "A scorpion-bodied hunter of the buried houses, the size of a pony. Pincers hold; the tail does the rest."
+  faction: wilds
+  xp: 70
+  tier: 3
+  level: 6
+  glyph: "🦂"
+  sprite: {art: skorpikis, kind: orc}
+  attrs: {STR: 10, CON: 9, DEX: 6, SPD: 7, INT: 2, WIS: 4, CHA: 1}
+  skills: {melee: 3, perception: 3}
+  natural: [mandibles, tail]
+  armor: chitin
+  traits: {}
+  feats: {}
+duneWyrm:
+  name: The Hourglass
+  blurb: "A dune wyrm thirty steps long, its belly fused to glass. It hunts by the feel of footsteps. Fight it on the glass, not the sand."
+  faction: wilds
+  xp: 400
+  tier: 4
+  level: 7
+  glyph: "🐍"
+  sprite: {art: coatl, kind: orc_warrior, scale: 1.8, tint: "#d8b878"}
+  attrs: {STR: 14, CON: 13, DEX: 5, SPD: 6, INT: 2, WIS: 5, CHA: 1}
+  skills: {melee: 5, athletics: 4, perception: 4}
+  natural: [constrictorBite]
+  armor: drakeScales
+  traits: {size: 2}
+  feats: {}
+colonyDead:
+  name: Colony dead
+  blurb: "A sarnak of Xalgoz's colony in work harness, dead since the fever of 9950, still hauling. Ignores you, until it doesn't."
+  faction: grave_cult
+  xp: 25
+  parts: {bone_dust: [1, 2]}
+  tier: 2
+  level: 6
+  glyph: "💀"
+  sprite: {art: sarnak-skeleton, kind: skeleton}
+  attrs: {STR: 7, CON: 5, DEX: 5, SPD: 5, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 2}
+  natural: [claws]
+  weapons: [club]
+  craft: poor
+  traits: {tireless: true, undead: true, resist: {P: 0, S: 0.5}, finishes: true}
+  feats: {}
+  keepUnarmed: true
+driedKeeper:
+  name: Dried keeper
+  blurb: "A lizardfolk keeper of some old Keeping, dried hard by the desert in scribe's robes. Keeps to its own layer."
+  faction: grave_cult
+  xp: 45
+  tier: 3
+  level: 6
+  glyph: "🧟"
+  sprite: {art: lizardfolk-skeleton, kind: skeleton, tint: "#b8a070"}
+  attrs: {STR: 9, CON: 8, DEX: 4, SPD: 4, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 2, athletics: 2}
+  natural: [claws]
+  traits: {tireless: true, undead: true, resist: {P: 0.5, S: 0.5, fire: 1.5}, finishes: true}
+  feats: {}
+  policy: {grappler: true}
+shelfWight:
+  name: Shelf-wight
+  blurb: "A dead keeper bound to its shelf. Wakes at any sound above a whisper, and wakes the next shelf."
+  faction: grave_cult
+  xp: 50
+  tier: 2
+  level: 7
+  glyph: "📚"
+  sprite: {art: lizardfolk-wight, kind: skeleton, tint: "#c8b08a"}
+  attrs: {STR: 9, CON: 8, DEX: 6, SPD: 6, INT: 3, WIS: 3, CHA: 1}
+  skills: {melee: 4}
+  natural: [claws]
+  traits: {tireless: true, undead: true, resist: {P: 0.5, S: 0.75}, finishes: true}
+  feats: {}
+plagueWailer:
+  name: Plague wailer
+  blurb: "A spectre of the Plague Layer: what the fevers of Keepings 9 and 10 left. Blades and hammers half find it; its wail panics the living."
+  faction: grave_cult
+  xp: 120
+  tier: 2
+  level: 7
+  glyph: "👻"
+  sprite: {art: spectre, kind: skeleton_mage, tint: "#9aa88a"}
+  attrs: {STR: 6, CON: 6, DEX: 7, SPD: 7, INT: 6, WIL: 9, WIS: 6, CHA: 6}
+  skills: {melee: 4, evasion: 3, intimidation: 4}
+  natural: [claws]
+  traits: {tireless: true, undead: true, resist: {P: 0.5, S: 0.5, B: 0.5}, aura: {name: wail, radius: 2, cond: frightened, resisted: true}, finishes: true}
+  feats: {}

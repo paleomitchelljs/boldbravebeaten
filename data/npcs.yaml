@@ -3056,3 +3056,152 @@ old_fire:
     - {id: oath, label: "What is your oath?", need: 1, kind: info, text: "To keep it dead. The skull went to a throne, the heart to a temple, the scales to crowns. The bones stay. If it must be killed again, we will hold the spear."}
     - {id: names, label: "Speak the Nine's names, in order", need: 1, kind: favor, requires: {flag: rm_order_known}, once: true, sets: [rm_nine_named], standing: {slayers_nine: 20}, text: "The raking song. The rakers kept our names in a work song, eight thousand years, and never knew. ... Our hands are stayed. Keep the bones here, or end them, and we stand with you."}
     - {id: bones, label: "We came to take the bones.", need: 1, kind: info, text: "Then you came to die here, and come back at dawn with us, and hold a spear for the rest of the world's long night."}
+
+# ---- Ngoumigami (docs/world/dungeons/ngoumigami.md). Bible: dungeons_dead.md "The Sunken Library of Ngoumigami".
+sambuuz:
+  name: Warden Sambuuz
+  title: Of Muulau's Watch
+  faction: muulau_watch
+  sprite: {art: sarnak, kind: knight, tint: "#b8864a"}
+  glyph: "🛡"
+  look: A broad sarnak in ochre-lacquered bronze, a seal-cord at the belt with no seal on it.
+  attrs: {WIS: 6, WIL: 8, CHA: 5, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 6
+  temperament: [loyal]
+  interests: [the colony, Muulau]
+  greeting: "The seal of Silvenggaawu, or turn round. Nobody goes down without it."
+  topics:
+    - {id: why, label: "What's down there?", need: 1, kind: info, text: "Thirteen hundred and ninety of ours, dead in the fever of 9950, and still at work. And under them, a library, and under that, a scholar who was ours too."}
+    - {id: promise, label: "We'll bring the colony's bones up.", need: 4, kind: pass, tag: the colony, once: true, sets: [ng_watch_pass, ng_rite_known], standing: {muulau_watch: 5}, text: "Then go down. Take this: the burial words, as our priests say them. Say them where the dead can hear, and they may lie down for you. Ghaaza will know where."}
+    - {id: home, label: "The colony is laid to rest.", need: 1, kind: favor, requires: {flag: ng_colony_laid}, once: true, standing: {muulau_watch: 20}, text: "Then we carry them home. Muulau will remember who brought them up."}
+ng_burynai:
+  name: A Burynai digger
+  title: Of the glass-diggers
+  faction: ~
+  sprite: {art: burynai, kind: rogue}
+  glyph: "🔮"
+  look: A small burrowing creature in a leather hood, strings of fused-glass beads over both arms.
+  attrs: {WIS: 6, WIL: 5, CHA: 6, INT: 6}
+  disposition: 1
+  willingness: 3
+  courage: 3
+  patience: 6
+  temperament: [venal]
+  interests: [water, beads]
+  greeting: "Beads for water. Good beads. Glass from the field, before the Hourglass wakes."
+  topics:
+    - {id: ways, label: "Is there another way down?", need: 4, kind: info, tag: water, sets: [ng_burynai_ways], text: "The Sink, where the dune breathes in. And the Sea Cave, when the sea goes out. The Watch knows neither. You did not hear it from us."}
+    - {id: hourglass, label: "Lead the Hourglass off. (10 gold for a goat)", need: 3, kind: favor, requires: {gold: 10}, once: true, takes_gold: 10, sets: [ng_hourglass_led], text: "A goat, a drum. It follows the drum out across the dunes and forgets you. Do not stand on the field when it comes up."}
+jorab:
+  name: Jorab the Sifter
+  title: Looter, out of Edhavab
+  faction: cutthroats
+  sprite: {art: thief, kind: rogue, tint: "#a08a6a"}
+  glyph: "🪙"
+  look: A sun-blacked human with a sieve on his back and a chit in a sealed pouch.
+  attrs: {WIS: 5, WIL: 5, CHA: 6, INT: 6}
+  disposition: 0
+  willingness: 3
+  courage: 4
+  patience: 5
+  temperament: [venal]
+  interests: [coin]
+  greeting: "Our dig. Ask the Assay."
+  topics:
+    - {id: chit, label: "Who pays for what you bring up?", need: 4, kind: info, lie: true, sets: [ng_chit_seen], text: "See for yourself. Drawn on the Assay house in Edhavab: books by the weight, coins by the set, and double for anything with a red scale on it. Someone in Edhavab knows what's down there."}
+ghaaza:
+  name: Ghaaza
+  title: Xalgoz's first student, and his wife
+  faction: far_house
+  sprite: {art: sarnak-ghost, kind: priest}
+  glyph: "🕯"
+  look: The ghost of a slight sarnak woman in a scholar's sash, at the head of an empty table.
+  attrs: {WIS: 9, WIL: 8, CHA: 8, INT: 9}
+  disposition: 2
+  willingness: 4
+  courage: 6
+  patience: 9
+  temperament: [moral]
+  interests: [the colony, Xalgoz]
+  greeting: "You came down alive. That is rarer than you would think. Sit; nobody else uses the chairs."
+  topics:
+    - {id: him, label: "Who is Xalgoz?", need: 1, kind: info, text: "My husband. The greatest scholar of Muulau. A voice offered him time to finish, as the fever took him. I said no. He said yes. He is still at the Lectern."}
+    - {id: rite, label: "We have Muulau's burial words.", need: 2, kind: favor, requires: {flag: ng_rite_known}, once: true, sets: [ng_colony_laid], standing: {far_house: 15, muulau_watch: 5}, text: "Then come. I will take them to it. ... Oruuth put down his basket first. Then all of them. Thirteen hundred and ninety. Go up and tell Sambuuz to bring the carts."}
+    - {id: fever, label: "How did the fever come?", need: 6, kind: info, text: "Three newcomers, the year before, from the Hegemony's school, they said. Their quarters sickened first. The journals have it. My husband suspects whose school. He is right."}
+ng_scholar:
+  name: A scholar's ghost
+  title: Of the ninth Keeping
+  faction: far_house
+  sprite: {art: sarnak-ghost, kind: priest, tint: "#8a9a8a"}
+  glyph: "📜"
+  look: A lizardfolk ghost reading the same page of an unfinished book, again.
+  attrs: {WIS: 6, WIL: 5, CHA: 5, INT: 8}
+  disposition: 1
+  willingness: 3
+  courage: 2
+  patience: 9
+  temperament: [moral]
+  interests: [the book]
+  greeting: "The last page. Has anyone found the last page?"
+  topics:
+    - {id: page, label: "Read him the page aloud", need: 2, kind: favor, requires: {flag: ng_cistern_found}, once: true, sets: [ng_ghost_freed_1], standing: {far_house: 10}, text: "A survey of Keeping 11's cisterns. You tell him the last one still holds water. He smiles, writes one line, and is not there any more. On the desk: a map of the Strata, every leg."}
+ng_copyist:
+  name: A copyist's ghost
+  title: The Copying Room
+  faction: far_house
+  sprite: {art: sarnak-ghost, kind: priest, tint: "#9a8a7a"}
+  glyph: "✒"
+  look: A ghost at a desk, copying, for a next Keeping that will not come.
+  attrs: {WIS: 6, WIL: 6, CHA: 5, INT: 8}
+  disposition: 1
+  willingness: 3
+  courage: 2
+  patience: 9
+  temperament: [moral]
+  interests: [copies]
+  greeting: "Quiet. Quietly. The shelves listen."
+  topics:
+    - {id: hush, label: "What wakes the shelves?", need: 1, kind: info, text: "Noise. A voice above a whisper, a blade drawn. One shelf, then its neighbours, then the aisle. Free seven of us, and they will know you, and let you by."}
+ewulonga:
+  name: Archivist Ewulonga
+  title: Venril's archivist
+  faction: far_house
+  sprite: {art: sarnak-ghost, kind: priest, tint: "#5a8a5a"}
+  glyph: "📒"
+  look: The ghost of an old lizardfolk archivist in faded green robes, a ledger held to her chest.
+  attrs: {WIS: 8, WIL: 10, CHA: 6, INT: 9}
+  disposition: -1
+  willingness: 1
+  courage: 8
+  patience: 7
+  temperament: [loyal]
+  interests: [her king]
+  greeting: "You found the shelf. Well. The census is my king's, and so is the hand that keeps it."
+  topics:
+    - {id: king, label: "Who do you serve?", need: 1, kind: info, text: "Venril Sathir, King of Mujumbua. I walked here in 9513 with the last records. I am still walking them."}
+    - {id: ledger, label: "Read her the Ledger's last page", need: 3, kind: favor, requires: {flag: knows_ledger}, once: true, sets: [ewulonga_turned], text: "Four cities emptied. Not taken. Emptied, as the living walked away from him. ... I knew. I wrote it. I did not read it back. Take the census, if you must. I will not stop you."}
+xalgoz_npc:
+  name: Xalgoz
+  title: Lich-scholar of the Far House
+  faction: far_house
+  sprite: {art: xalgoz, kind: skeleton_mage}
+  glyph: "📖"
+  look: Cords and horn: two great horns sweep back from a skull wrapped in skin like an old drumhead. Muulau's ochre scholar's sash gone grey with dust; two pale lights in his sockets, which he reads by.
+  attrs: {WIS: 10, WIL: 10, CHA: 7, INT: 12}
+  disposition: 0
+  willingness: 2
+  courage: 9
+  patience: 8
+  temperament: [moral]
+  interests: [the Concordance, a good question]
+  greeting: "You came for the name. Everyone comes for the name. Sit. Tell me who ended Mujumbua, and if you say 'humans', leave."
+  topics:
+    - {id: ended, label: "The Hegemony ended Mujumbua, in 9513.", need: 1, kind: favor, requires: {flag: knows_ledger}, once: true, sets: [ng_exam_ended], text: "Taken, yes. Ended? The Ledger tells you it was ending for six hundred years. But yes. Next: why did the east leave?"}
+    - {id: east, label: "Its king had died and would not stop reigning.", need: 1, kind: favor, requires: {flag: knows_letters_8896}, once: true, sets: [ng_exam_east], text: "The Letters of 8896. Good. You have read what the Hegemony will not. Last: who sold the name?"}
+    - {id: sold, label: "One of its own kind, for the eastern hills.", need: 1, kind: favor, requires: {flag: knows_slaying_order}, once: true, sets: [ng_exam_name], text: "So you read the line. Now you know why the Ring would burn this place."}
+    - {id: pass, label: "Have we passed?", need: 1, kind: favor, requires: {flag: [ng_exam_ended, ng_exam_east, ng_exam_name]}, once: true, sets: [ng_examination_passed], standing: {far_house: 30}, text: "You are my readers. The stacks are yours, and the Concordance is yours to carry, when it is done. And the name is yours to ask for. Think before you ask."}
+    - {id: name, label: "Give us the name.", need: 1, kind: favor, requires: {flag: ng_examination_passed}, once: true, sets: [first_slain_name, ng_name_given], text: "A name is a word until someone reads it aloud. That is the whole of my power and the whole of my fear. ... There. Now it is your fear too. What will you do with it?"}
+    - {id: fever, label: "Venril sent the fever of 9950.", need: 4, kind: info, requires: {flag: ng_colony_laid}, text: "I know. I have known for fifty years. I would give him the name the day he wrote the 1,390 into the Concordance in his own hand. I have never asked. I am afraid he would simply do it."}
