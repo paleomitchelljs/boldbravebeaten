@@ -94,7 +94,7 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 |---|---|---|---|---|---|
 | 1 | High Road pass | -71..-69, -19..-14 | bz_8_9 [16,8] – bz_7_9 [20,16] | orc castle, slaver caves (bz_7_9 [15,17]) | D6; add warrens, Third Stone |
 | 2 | Exeomo mine | -76.25, -5.75 | bz_5_8 [10,26] | site, `ember_*` | keep; re-theme |
-| 3 | Ice fortress | -79, -17.5 | bz_8_7 [28,0] | — | add (D7) |
+| 3 | Ice fortress | -79, -17.5 | overlay bz_7_7 / bz_8_7 (centre -79.2, -17.5) | — | built 2026-12-07 |
 | 4 | Lost temple | -92.5, -8.5 | bz_6_5 [0,8] | `temple_*` at bz_6_9 | move door |
 | 5 | Labyrinth | -68.5, -1.0 | bz_4_9 [32,28] | gorge bz_7_7 | move (D7) |
 | 6 | Drowned Ingouma | -66.25, -4.5 | bz_5_10 [10,16] | — | add |
@@ -299,7 +299,7 @@ Opens on = first map; "new" = built in phase 5.
 | Orc valley / slaver caves | bz_7_9 [24,27] | pass route | `orc_castle`, `orc_mines` | — |
 | Karvar cellars | bz_8_8 [54,48] | in Karvar | `mill_cellars` | -> Deep Den (bible) |
 | Exeomo mine | bz_5_8 [16,42] | trail | `ember_hall` | `ember_duct` (side duct: open ruling) |
-| Ice fortress | bz_8_7 [45,0] | trail from `tsitnii` | new | — |
+| Ice fortress | overlay: track from `tsitnii` to the Giants' Stair | `tsitnii` | built | — |
 | Lost temple | bz_6_5 (court on the surface, 2026-12-05) | trail | `temple_maze`, `temple_court2` | `temple_sewer`, `temple_deep` |
 | Labyrinth | bz_4_9 [51,45] | trail | `labyrinth` (tools/labyrinth.js) | — |
 | Drowned Ingouma | bz_5_10 [16,26] | trail from `ixiumu` | new (upper) | deep -> Tithe Road (bible) |

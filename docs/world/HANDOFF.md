@@ -57,10 +57,16 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Ice fortress (5.1 row 14, built 2026-12-07)
+- [ ] User to play: site `ice_fortress` (bz_7_7 / bz_8_7), Warrens, Hold, Court.
+- [ ] Off tier: iceGoblin M 0.66 (set 2), iceGiantWarden 3.0 (set 5: the wall). Raid at land L2: 0-25%.
+- [ ] Cold rule (Ruling 1) not built: shared with melee (OVERWORLD §6). Also not built: whiteout, calving timing,
+  the White's fight and dusk, avalanche, frost-heart ends, cap state.
+
 ## Shegambea (5.1 row 13, built 2026-12-07)
 - [ ] User to play: site `shegambea` (bz_2_8), Green Hall, Fever Gardens.
 - [ ] Wolf fights at the land's L2: 2-3 heroes 8-17% (Ruling 1: a known horror). Hall bone guard (3) 0% for 2 heroes.
-- [ ] Not built: day/night, Moon Night by calendar, the Audience's regard and ranks, the Pardon, customs broken by
+- [ ] Not built: day/night hunting, the Audience's regard and ranks, the Pardon, customs broken by
   acts, the one-to-one duel, burning the gardens, Venril as a fight, Sozhozengo's quests.
 
 ## Ngoumigami (5.1 row 12, built 2026-12-07)

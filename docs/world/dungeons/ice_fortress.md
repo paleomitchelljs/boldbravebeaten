@@ -1,5 +1,5 @@
 # Ice fortress
-Status: draft (2026-11-30). Bible: `notes/bible/drafts/dungeons_highlands.md` "The Ice Fortress of the White" (The place, Whose water it is, History, Why the White broke, What it holds, The ruler and the court, Areas 1-3, What killing the White costs, The frost-heart, Talking the White down, The White's confession, Allies, Three ways through, Ties, Revisits, Art); `dungeon_ingouma.md` (the Judgement). Cited, not pasted.
+Status: ruled 2026-12-05 (defaults); built 2026-12-07. Was: draft (2026-11-30). Bible: `notes/bible/drafts/dungeons_highlands.md` "The Ice Fortress of the White" (The place, Whose water it is, History, Why the White broke, What it holds, The ruler and the court, Areas 1-3, What killing the White costs, The frost-heart, Talking the White down, The White's confession, Allies, Three ways through, Ties, Revisits, Art); `dungeon_ingouma.md` (the Judgement). Cited, not pasted.
 
 Tier III-IV. Door: bz_8_7 [45,0], trail from `tsitnii` (Tsitnii at bz_8_7 [26,34]; OVERWORLD §4, §7). Site bz_8_7 [28,0] (§2). Open land L2; area 1 L6 (§6, gap +4: summit climb, cold the warning). Above the Frost Line: snow and glacier ground exist (§6 terrain table). Walked on the overworld (CLAUDE.md): area 1 is the climb and the cap's snout, an overlay on the slot's snow band; the Hold and the Court are inside the glacier and the summit, behind the Giants' Stair and the Long Stair, and are doors.
 
@@ -95,9 +95,21 @@ node tools/pace.js ice_court
 Area 1 is an overlay; check by `--enc` and walking; sweep doors only (Ruling 7). Add a cold run: same sweep with and without gear (`--set` for the cold rate once Ruling 1 lands). Targets: 1 cleared at L6 with cold gear and one rest; 2 by rite at L6; the White an epic fight at L9+, a parley at L7+. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, 3 doors) - [x] data - [x] art (stand-ins; `ice-giant`, `the-white` in art) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-07)
+| Area | Place | What |
+|---|---|---|
+| 1 | layout site `ice_fortress` 48 × 36, centre [-79.2, -17.5] (across bz_7_7 / bz_8_7), road from `tsitnii` | ice cap (glacier) with the Giants' Stair cut and the Warrens' mouth; snowfield; Shield-River from the snout, snow-bridge; reeve's camp (Ari Naar: rivers, flood, line, gauge-books, Barjiy pact); goblin raid at the gauge-house; frozen mule-train; wolf wood and a den (frost beasts); Lodge's crevasse (`ice_lodge_found`); goblins with a sled (docile; peace `rime_champion`, `ice_white_word`); frost line of 9990 |
+| 1b | `ice_warrens` 40 × 24 | idol hall; Hohima (sled-race `rime_champion`, tunnel `ice_tunnel_known`); champion (docile, parley Hohima); clan (docile); spoils chest; spoons; secret seam (TN 12) to the tunnel up to the Court |
+| 2 | `ice_hold` 80 × 24 (bible grid 2x; Long Stair cut to the top) | guard-post (2 wardens, docile, parley Miiansra, peace `ice_guest_rite`); Great Hall (Miiansra: guest-rite, the heart); cold-forge (Hoskelu), commission rack; nursery (docile); song-hall (`ice_song_read`); calving face (snow elementals) |
+| 3 | `ice_court` 80 × 30 (bible grid 2x; Garden and Vault opened) | the Court (the White: news `ice_white_parley`, scale, word `ice_white_word`, confession `white_confession`, hold `ice_cap_held`); Garden of the Kept (Shefewule: thaw `kept_thawed`, letter `shefewule_letter`); roost (rime-drakes); Cold Vault (`ice_vault_seen`), Winter Scale pickup (`winter_scale_taken`); elementals' walk (docile, peace `ice_white_parley`); library (`ice_letters_read`); Breath-Well; eyrie; cornice (a drop to the Frost Line); warrens tunnel |
+
+New: monsters `frostBeast`, `iceGoblin`, `iceGoblinShaman`, `iceGoblinChampion`, `iceGiant`, `iceGiantWarden`, `rimeDrake`, `snowElemental`, `whiteDragon` (tier 6, unplaced); factions `ice_giants`, `rime_clan`; goods `winter_scale`, `gauge_spoons`; tables `rime_spoils`, `cold_forge`; 6 NPCs.
+
+Departures: area 1 48 × 36, not 80 × 60. Not built: the cold rule (Ruling 1), whiteout, snow-bridge two at a time, calving timing, the White as a fight and weak at dusk, avalanche, frost-heart ends, cap state, the Red's answer, low tunnels for the tall, the Kept beyond Shefewule.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Cold. No cold rule exists. Recommend: a `cold` stack per beat above the Frost Line, a flat rate, cut by cloth, furs, fire, warm food; metal plate adds a stack past a threshold; effect is recovery ticks, then stamina loss, never HP loss at first (PROVISIONAL, `CONFIG.provisional`). Shared with the melee track (OVERWORLD §6 `slip` question).
 2. Frost wolves. The bible's wolves break the mammals-on-Uvue ruling. Recommend: recast as a reptilian "frost beast" on `chokidai`/`guar` art, white tint; keep the name `frostBeast`, not wolf.
 3. The Blue Warrens. Recommend: a door map off area 1 (400 goblins is too many for an overlay), not sized now; stub the idol hall.

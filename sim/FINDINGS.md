@@ -2943,3 +2943,27 @@ steps, ng_house 264. Crawl not run.
 | sg_hall/boneguard (3 guard, L8) | 0% | 67% |
 
 Wolves at L2 kill: Ruling 1 (+4 gap, a known horror). Pace: sg_hall 240 steps, sg_gardens 107. Crawl not run.
+
+## Ice fortress (2026-12-07, `tools/tiers.js --n 12`)
+| Monster | Level | M | Tier set |
+|---|---|---|---|
+| frostBeast | 6 | 0.57 | 2 |
+| iceGoblin | 6 | 0.66 (melee 1; was 0.71) | 2 |
+| iceGoblinShaman | 6 | 0.61 | 2 |
+| iceGoblinChampion | 6 | 0.71 | 2 |
+| iceGiant | 7 | 2.55 (STR 18; was 3.30) | 4 |
+| iceGiantWarden | 7 | 3.00 (STR 20; was 4.00) | 5 |
+| rimeDrake | 8 | 0.91 | 3 |
+| snowElemental | 8 | 0.82 (hide; was 3.00 in golem body) | 3 |
+| whiteDragon | 9 | not run (unplaced; dragonLord's frame) | 6 |
+
+| Encounter | 2 heroes | 3 heroes |
+|---|---|---|
+| wolfwood (3 frost beasts, land L2) | 75% | 92% |
+| raid (4 ice goblins, land L2) | 0% | 25% |
+| ice_warrens/clan (4, L6) | 17% | 58% |
+| ice_hold/calving (2 elementals, L6) | 58% | 92% |
+| ice_court/roost (2 drakes, L8) | 75% | 92% |
+
+No cold rule: the dungeon's first enemy is missing, so these are warm-weather numbers. Pace: ice_warrens 136,
+ice_hold 277, ice_court 247. Crawl not run.

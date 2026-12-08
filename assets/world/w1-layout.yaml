@@ -983,11 +983,65 @@ sites:
 
   # 3. Ice fortress: its snout at the Frost Line.
   - id: ice_fortress
-    at: [-79.0, -17.5]
+    at: [-79.2, -17.5]
     level: 6
-    stamp: ["·····", "··I··", "·····"]
+    parity: 0
+    road: [tsitnii]
+    stamp:
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇.ᚠ◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇..◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇..◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇ᚡ❄◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "◇◇◇◇◇◇◇◇◇◇◇◇◇◇..◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇❄❄◇◇◇◇◇◇◇◇◇◇◇◇"
+      - "❄❄❄❄◇◇◇◇❄❄❄❄◇◇..❄❄❄❄❄❄◇◇◇◇◇◇❄❄❄❄◇◇❄❄◇◇❄❄❄❄❄❄◇◇◇◇"
+      - "❄❄❄❄◇◇◇◇❄❄❄❄◇◇..❄❄❄❄❄❄◇◇◇◇◇◇❄❄❄❄◇◇❄❄◇◇❄❄❄❄❄❄◇◇◇◇"
+      - "❄❄❄❄❄❄❄❄❄❄❄❄❄❄......❄❄∽∽❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄"
+      - "❄❄❄❄❄ᚦ❄❄❄❄❄❄❄❄......❄❄∽∽❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄"
+      - "❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄..❄❄∽∽❄❄❄❄❄❄ᚪ❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄"
+      - "❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄..❄❄∽∽❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄❄"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄ᚧ❄❄⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋❄❄❄❄❄❄❄❄❄❄❄❄❄❄..❄❄∽∽❄❄ᚫ❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋❄ᚥ❄❄❄❄❄❄❄❄❄❄❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄....==..........⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄....=ᚣ..........ᚤ⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋ᚢ❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄❄❄❄❄❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..ᚩ❄∽∽❄❄❄❄❄❄❄❄❄ᚨ❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋"
+      - "⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄"
+      - "⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄"
+      - "❄❄❄❄❄❄❄❄❄❄❄❄⍋⍋⍋⍋❄❄++❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄"
+      - "❄❄❄❄❄❄❄❄❄❄❄❄⍋⍋⍋⍋❄❄++❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄"
     legend:
-      I: {kind: prop, sprite: entry_ice_snout, label: "A tunnel into the glacier's snout, cold breathing out (phase 5)", on: "·"}
+      ᚠ: {kind: stairs, to: ice_hold, at: U, sprite: none, label: "The Giants' Stair, cut into the cap", on: "."}
+      ᚡ: {kind: stairs, to: ice_warrens, at: U, sprite: entry_ice_snout, label: "The Blue Warrens: a low mouth in the ice, goblin-sized", on: "❄"}
+      ᚢ: {kind: npc, npc: ari_naar, label: "The reeve's camp: a gauge-house, a river gauge, two surveyors", on: "❄"}
+      ᚣ: {kind: note, label: "The snow-bridge", text: "Over the gorge where the Shield-River leaves the cap. It holds two at a time. The reeve's surveyors cross one by one, roped.", on: "="}
+      ᚤ: {kind: note, label: "The frozen travellers", text: "A mule-train standing in ice beside the track, mules and drivers, where the winter caught them last year. One driver's hand is still raised, as if to wave.", on: "."}
+      ᚥ: {kind: monster, encounter: wolfwood, label: "The wolf wood: something pale moving in the rimed pines", on: "❄"}
+      ᚦ: {kind: note, sets: [ice_lodge_found], label: "The Lodge's crevasse", text: "A blue crack in the snow, and at its foot an Ibrati Lodge team, dead and whole: a sketch of the fortress in a frozen hand, a slaying-spear broken across the haft.", on: "❄"}
+      ᚧ: {kind: monster, encounter: den, label: "A den under the roots, warm breath rising", on: "⍋"}
+      ᚨ: {kind: note, label: "The frost line of 9990", text: "A ring of dead trees, bark split by frost. Below it the forest is alive. The reeve has painted a red band on every one: where the winter stood ten years ago.", on: "⍋"}
+      ᚩ: {kind: monster, encounter: raid, label: "Goblin tracks round the gauge-house", on: "❄"}
+      ᚪ: {kind: monster, encounter: rimers, label: "Ice goblins dragging a sled of lowland goods", on: "❄"}
+      ᚫ: {kind: note, label: "The Shield-River", text: "Grey meltwater out of the snout, loud under the ice. Every farm from here to Tsitnii and beyond drinks it.", on: "❄"}
+    encounters:
+      wolfwood: {foes: [{monster: frostBeast}, {monster: frostBeast}, {monster: frostBeast}], text: "Pale lizard-hounds come out of the rime, low and fast, white as the snow."}
+      den: {foes: [{monster: frostBeast}, {monster: frostBeast}], asleep: true, text: "The den wakes."}
+      raid: {foes: [{monster: iceGoblin}, {monster: iceGoblin}, {monster: iceGoblin}, {monster: iceGoblin}], text: "Ice goblins come over the snow at the gauge-house, giggling."}
+      rimers: {foes: [{monster: iceGoblin}, {monster: iceGoblin}, {monster: iceGoblinShaman}], docile: true, peaceFlags: [rime_champion, ice_white_word], text: "The goblins drop the sled's traces and lift their spears."}
 
   # 4. Lost temple: Ntaba, the court and the Mother's Eye on the surface (Lost temple T1; bible dungeons_road_wastes.md
   # "The lost temple"); the maze, pyramid, palace, sewers and the deep behind doors. Site moved from [-92.5, -8.5]

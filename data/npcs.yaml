@@ -3244,7 +3244,7 @@ lantern_watcher:
   greeting: "Another forty this month. Up the road singing, and none of them come down."
   topics:
     - {id: count, label: "What are you counting?", need: 1, kind: info, text: "Litters. The Quiet Road brings the dying to Venril, and Venril sends the fever down the same road. We count both ways."}
-    - {id: moon, label: "When are the wolves men?", need: 3, kind: info, once: true, sets: [sg_moon_night], text: "One night a month, the full moon. Tonight, if the cloud breaks. They drink in the Garrison chapel and pray and weep, and their captain will answer anything. Go armed in silver all the same."}
+    - {id: moon, label: "When are the wolves men?", need: 3, kind: info, text: "One night a month, the full moon. Rest till it rises. They drink in the Garrison chapel and pray and weep, and their captain will answer anything. Go armed in silver all the same."}
     - {id: gardens, label: "What would hurt the court?", need: 5, kind: favor, once: true, sets: [sg_gardens_known], standing: {lantern_order: 5}, text: "The Fever Gardens, under the Green Hall. The mother-culture is in sealed jars. Burn the beds and the harvest is set back a generation. The drains from the Quarry Scar run there."}
 ishamar:
   name: Ishamar the Clearer
@@ -3262,9 +3262,9 @@ ishamar:
   interests: [the cleared, forgiveness]
   greeting: "If the moon is up, sit. If it is not, you should not be here."
   topics:
-    - {id: clearance, label: "What did you do here?", need: 1, kind: info, requires: {flag: sg_moon_night}, text: "Emptied it. 9725, on the Emperor's order, a holy war. Every lizard household out by the west road. I scratched their names on the chapel wall. I am still scratching."}
+    - {id: clearance, label: "What did you do here?", need: 1, kind: info, requires: {moon: full, night: true}, sets: [sg_moon_night], text: "Emptied it. 9725, on the Emperor's order, a holy war. Every lizard household out by the west road. I scratched their names on the chapel wall. I am still scratching."}
     - {id: river, label: "The River Gate log.", need: 4, kind: secret, requires: {flag: sg_names_seen}, once: true, sets: [sg_mulongas_known], text: "The Mulongas. One family, by the river, with their ancestors' bones, unsearched. Against orders. It is the only thing in two hundred and seventy years I would do again."}
-    - {id: pardon, label: "Is there a pardon for you?", need: 6, kind: favor, requires: {flag: sg_moon_night}, once: true, sets: [sg_pardon_asked], standing: {wilds: 10}, text: "From the cleared, not the Emperor. One of their names, alive or dead, who will say it. Bring me that and I will lie down."}
+    - {id: pardon, label: "Is there a pardon for you?", need: 6, kind: favor, requires: {moon: full, night: true}, once: true, sets: [sg_pardon_asked], standing: {wilds: 10}, text: "From the cleared, not the Emperor. One of their names, alive or dead, who will say it. Bring me that and I will lie down."}
 kazhoewu:
   name: Marshal Kazhoewu
   title: Of the First Wall
@@ -3395,3 +3395,120 @@ sg_herald:
   greeting: "Quxamba of Ingouma waits on the King's answer. So do I."
   topics:
     - {id: letter, label: "What does Quxamba want?", need: 3, kind: info, text: "Ingouma's drowned dead for the King's harvest roads. A share. The King has not answered in nine years. I wait."}
+
+# ---- Ice fortress (docs/world/dungeons/ice_fortress.md). Bible: dungeons_highlands.md "The Ice Fortress of the White".
+ari_naar:
+  name: Ari Naar
+  title: Royal water-reeve of Barjiy
+  faction: wilds
+  sprite: {art: farmer, kind: thief}
+  glyph: "📏"
+  look: A sunburnt human in three coats, a satchel of gauge-books, ink frozen in the pen.
+  attrs: {WIS: 8, WIL: 7, CHA: 6, INT: 8}
+  disposition: 1
+  willingness: 3
+  courage: 6
+  patience: 7
+  temperament: [dry]
+  interests: [the rivers, Barjiy]
+  greeting: "Mind the gauge. If you've come to kill the dragon, sit down first and let me show you some numbers."
+  topics:
+    - {id: rivers, label: "What are you measuring?", need: 1, kind: info, sets: [ice_reeve_met], text: "The Shield-River, the Deer-River, the Ruin-River, the Dragon-River. All four come out of that ice. Barjiy's western farms drink them, and nobody in the capital thanks the dragon for it."}
+    - {id: kill, label: "What if the White dies?", need: 2, kind: info, text: "Kill it and I'll measure the flood for you. Tsitnii's ford goes under in a season. Then I'll measure the drought: the rivers down to a trickle in two years, like 9180. Then there's nobody left to measure for."}
+    - {id: line, label: "What do you want, then?", need: 3, kind: info, text: "The winter back where it stood in 9990. I painted the line on the trees. Not ended: held."}
+    - {id: books, label: "May I take a copy of your gauge-books?", need: 5, kind: favor, once: true, sets: [ice_gauge_books], text: "Take them to anyone who'll read them. Eleven years of every river, and the cap's edge every spring. Proof of what the rivers owe."}
+    - {id: pact, label: "Would the king make a pact with a dragon?", need: 7, kind: favor, requires: {flag: ice_white_parley}, once: true, sets: [ice_barjiy_pact], text: "For the rivers? King Enmoglo would promise no army climbs the range. I'll carry it. Bring the dragon's word back, and we'll see whose is worth more."}
+hohima:
+  name: Chieftess Hohima
+  title: Of the Rime clan
+  faction: rime_clan
+  sprite: {art: goblin-warlord, kind: orc_warrior, scale: 0.9, tint: "#b8d0e8"}
+  glyph: "👺"
+  look: An ice goblin in a white fur hood, blue lips, a necklace of lowland spoons.
+  attrs: {WIS: 5, WIL: 8, CHA: 7, INT: 6}
+  disposition: -1
+  willingness: 2
+  courage: 7
+  patience: 3
+  temperament: [zealous]
+  interests: [the Snow-Mother, spoons]
+  greeting: "The Snow-Mother is coming down the mountain. We are only walking ahead to set the table."
+  topics:
+    - {id: mother, label: "Who is the Snow-Mother?", need: 1, kind: info, text: "Her in the ice! She makes the farms cold, and the cold farms give us their spoons and their pots and their cows, frozen nice. Every winter she walks further. We walk ahead."}
+    - {id: race, label: "I'll race your champion down the sled-run.", need: 4, kind: favor, once: true, sets: [rime_champion], standing: {rime_clan: 20}, text: "Down the run and out onto the snow, and you are first by a sled's length. The clan screams. Hohima throws you a spoon. \"Rime-kin! Go where you like.\""}
+    - {id: tunnel, label: "Where do the tunnels go?", need: 6, kind: secret, requires: {any: [{flag: rime_champion}, {flag: ice_white_word}]}, once: true, sets: [ice_tunnel_known], text: "Up! Up under the white one's garden of frozen people. Small folk only. Behind the spoons, where the ice is rimed over."}
+miiansra:
+  name: Queen Miiansra
+  title: Of the ice giants
+  faction: ice_giants
+  sprite: {art: ice-giant, kind: orc_warrior, scale: 1.8, tint: "#a0b8d8"}
+  glyph: "👑"
+  look: An ice giant, blue-grey skin, white hair braided with icicles, a mason's maul across her knees.
+  attrs: {WIS: 8, WIL: 9, CHA: 8, INT: 7}
+  disposition: 0
+  willingness: 2
+  courage: 9
+  patience: 6
+  temperament: [dignified]
+  interests: [her people, the winter]
+  greeting: "We were a cold people in a warm world. The White gave us a country. Do not ask us to give it back."
+  topics:
+    - {id: people, label: "How many of you are there?", need: 1, kind: info, text: "Seventy. And three children, who are the rest of us. We built this fortress for the White, and it gave us winter in return."}
+    - {id: rite, label: "We ask the guest-rite.", need: 4, kind: favor, once: true, sets: [ice_guest_rite], standing: {ice_giants: 15}, text: "Cold mead, a true story, and the hall decides. You drink. You tell it. The hall is quiet a long time, and then it stamps, once, all together. \"Guests. The Long Stair is open to you.\""}
+    - {id: end, label: "What happens when the winter ends?", need: 6, kind: info, requires: {flag: ice_guest_rite}, text: "We die, or we wander. Unless the heart is kept. The song-hall shows it: a frozen heart in the Breath-Well, and our singing round it, and a small winter that lasts a lifetime. The White would have to be dead for that. Do not think I have not thought of it."}
+forge_master:
+  name: Hoskelu
+  title: Forge-master of the Hold
+  faction: ice_giants
+  sprite: {art: ice-giant, kind: orc_warrior, scale: 1.6, tint: "#8aa8c8"}
+  glyph: "⚒"
+  look: A broad ice giant with scorched braids and a leather apron, hammering steel on an anvil of blue ice.
+  attrs: {WIS: 6, WIL: 7, CHA: 5, INT: 7}
+  disposition: 1
+  willingness: 3
+  courage: 7
+  patience: 6
+  temperament: [gruff]
+  interests: [steel, red iron]
+  greeting: "Ice that never melts tempers steel like nothing else. Red iron I lack. God-Valley iron."
+  topics:
+    - {id: steel, label: "What is rime-tempered steel?", need: 1, kind: info, text: "Quenched in ice from the cap's heart. Holds an edge in the cold, doesn't shatter. Bring me red iron from the volcano valley and I'll make you one."}
+white_npc:
+  name: Mueluzhulu, the White
+  title: Keeper of the winter
+  faction: wilds
+  sprite: {art: the-white, kind: orc_shaman, scale: 3}
+  glyph: "🐉"
+  look: Vast, white shading to glacier-blue, a crown of pale gold horns, wings furled like sails. Eyes a hot, fevered red. When it breathes, the air rings.
+  attrs: {WIS: 12, WIL: 14, CHA: 10, INT: 14}
+  disposition: -1
+  willingness: 3
+  courage: 8
+  patience: 6
+  temperament: [paranoid]
+  interests: [news, the Ring, its sibling]
+  greeting: "You climbed a long way to be cold. Tell me who paid for your boots."
+  topics:
+    - {id: news, label: "We bring news from below.", need: 2, kind: info, sets: [ice_white_parley], standing: {ice_giants: 5}, text: "It listens to everything: prices in Tsitnii, a war on the High Road, the reeve's paint on the trees. It is starved for news, and hides it badly. \"Go on.\""}
+    - {id: scale, label: "What is the Winter Scale?", need: 4, kind: info, requires: {flag: ice_white_parley}, text: "\"One of the First Slain's scales. The Ring bought it from a tomb-robber and gave it to me to keep. The body cannot be whole without it. So I keep it.\""}
+    - {id: word, label: "Will you call off the Rime clan?", need: 5, kind: favor, requires: {flag: ice_white_parley}, once: true, sets: [ice_white_word], standing: {rime_clan: 10}, text: "\"Tell the goblins I said so. They will obey it before their chieftess. They are frightened of me. Most things are.\""}
+    - {id: confess, label: "Ingouma. Tell us what happened.", need: 6, kind: secret, requires: {flag: ice_white_parley, any: [{flag: knows_slaying_order}, {flag: ice_letters_read}]}, once: true, sets: [white_confession], text: "\"I was young, and the Eldest was my parent. I froze a lake in high summer because I was asked. The dykes split, and Ingouma drowned before dawn. I learned why eight thousand years late: they were the only ones who knew why Ixijuwa flew west. Tell the frog king it was not his fault. Tell him it was mine, and whose I was.\""}
+    - {id: hold, label: "Pull the winter back to the line of 9990.", need: 7, kind: favor, requires: {flag: ice_white_parley, any: [{flag: ice_barjiy_pact}, {flag: shefewule_letter}]}, once: true, sets: [ice_cap_held], standing: {ice_giants: 10, rime_clan: -10}, text: "\"If I am safe. Your king's word, or my sibling warned. Very well. The winter goes back to the reeve's red paint, and no further.\""}
+shefewule:
+  name: Shefewule
+  title: A Ring courier, frozen in the Garden
+  faction: wilds
+  sprite: {art: dragonborn-blue, kind: knight, tint: "#c0d8f0"}
+  glyph: "🧊"
+  look: A dragonborn in a courier's harness inside a block of clear ice, a sealed letter-case at his hip. His eyes move.
+  attrs: {WIS: 6, WIL: 8, CHA: 6, INT: 7}
+  disposition: -1
+  willingness: 2
+  courage: 7
+  patience: 2
+  temperament: [proud]
+  interests: [the Ring]
+  greeting: "(Through the ice, faintly:) Get me out."
+  topics:
+    - {id: thaw, label: "Chip him free, with care.", need: 3, kind: favor, once: true, sets: [kept_thawed], text: "An hour with knives and warm hands. He falls out of the ice and lies shaking. \"9995. I came for the scale. It said no. Then it said nothing, for a long time.\""}
+    - {id: letter, label: "What is in the letter-case?", need: 6, kind: secret, requires: {flag: kept_thawed}, once: true, sets: [shefewule_letter], text: "The Eldest's seal, unbroken; he gives it up rather than freeze again. Addressed to the Red, in God-Valley: \"Your sibling has broken faith and will talk. Silence it, as it once silenced Ingouma for me.\""}

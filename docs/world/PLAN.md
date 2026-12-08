@@ -128,4 +128,5 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-12-05: row 10 Labyrinth: Outer Ring overlay (bible grid 2x), Horn-Halls door, three minotaur standings; 3-4 later.
   2026-12-07: row 11 Ritromgago: hill overlay (grid 1.5x, site 1.1° S), Drain, dig and tomb doors (grids 2x), 13 NPCs.
   2026-12-07: row 12 Ngoumigami: Dune Town overlay (grid 1.5x, site 0.95° S), Strata and Far House doors, 8 NPCs; the Examination as topics.
-  2026-12-07: row 13 Shegambea: Wolf Wards and Nine Sacks one overlay (36 × 44, east edge), Green Hall and Fever Gardens doors, 10 NPCs; customs and Moon Night as flags.
+  2026-12-07: row 13 Shegambea: Wolf Wards and Nine Sacks one overlay (36 × 44, east edge), Green Hall and Fever Gardens doors, 10 NPCs; customs as flags, Moon Night on the calendar (`moon: full`).
+  2026-12-07: row 14 Ice fortress: Frost Line overlay (48 × 36, road from Tsitnii), Warrens, Hold and Court doors, 6 NPCs; the White as talk, no cold rule.

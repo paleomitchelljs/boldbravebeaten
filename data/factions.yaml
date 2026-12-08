@@ -661,3 +661,21 @@ far_house:
   enemies: []
   ranks: [[0, Intruder], [15, Reader], [40, Friend of the Far House]]
   perks: [[15, The Copying Room's help], [40, The shelves let you by]]
+ice_giants:
+  name: The ice giants
+  blurb: "Queen Miiansra's seventy, and three children: a cold people in a warm world, who built the White's fortress for a country."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Guest], [40, Friend of the Hold]]
+  perks: [[15, The Long Stair], [40, Rime-tempered steel]]
+rime_clan:
+  name: The Rime clan
+  blurb: "Chieftess Hohima's ice goblins of the Blue Warrens, walking ahead of the Snow-Mother to set the table."
+  start: -10
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Lowlander], [20, Rime-kin]]
+  perks: [[20, The warrens' tunnels]]

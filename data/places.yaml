@@ -4615,3 +4615,163 @@ sg_gardens:
     guard: {foes: [{monster: boneGuard}, {monster: boneGuard}], text: "The bone guard at the jars do not ask your business."}
   wandering: []
   secrets: []
+
+# Ice fortress (docs/world/dungeons/ice_fortress.md). Bible: dungeons_highlands.md "The Ice Fortress of the White". Area 1
+# is the overlay `ice_fortress`; the Warrens, the Hold (bible grid 2x) and the Court (bible grid 2x) are doors.
+ice_warrens:
+  name: The Blue Warrens
+  kind: dungeon
+  blurb: "Tunnels in the glacier, blue with daylight through the ice, too low for anyone tall. The Rime clan's home."
+  level: 6
+  look: {wall: "#8ab0d0", floor: "#c0d8e8", ceiling: "#4a6a8a", fog: "#1a2a3a", torch: 0, tileset: lakeland, light: 8}
+  map:
+    - "########################################"
+    - "########################################"
+    - "##U.....##............##..............##"
+    - "##......##............##..............##"
+    - "##......##....I.......##....H.........##"
+    - "##......##............##..............##"
+    - "##..............g.............h.......##"
+    - "##....................................##"
+    - "######..##............####............##"
+    - "######..##............####............##"
+    - "##..........######..######..############"
+    - "##..........######..######..############"
+    - "##....r.........##..##................##"
+    - "##..............##..##................##"
+    - "##..........g...##..##......s.....x...##"
+    - "##..............##..##................##"
+    - "########..########..########..##########"
+    - "########..########..########..##########"
+    - "##..............##............##....W.##"
+    - "##..............##............##......##"
+    - "##......c.............j.......ZZ......##"
+    - "##............................ZZ......##"
+    - "########################################"
+    - "########################################"
+  legend:
+    U: {kind: stairs, to: bz_7_7, at: ᚡ, up: true, sprite: none, label: "Out into the snow"}
+    I: {kind: note, label: "The Snow-Mother's idol", text: "A woman of ice twice a giant's height, carved by giants and dressed by goblins: lowland spoons on strings, a farm-wife's shawl, a child's shoe. The goblins bow as they pass."}
+    H: {kind: npc, npc: hohima, label: "Chieftess Hohima, on a throne of sled-runners"}
+    h: {kind: monster, encounter: champion, label: "Hohima's champion, picking its teeth"}
+    g: {kind: monster, encounter: clan, label: "The Rime clan, crowded in the tunnel"}
+    r: {kind: note, label: "The sled-run", text: "A chute of polished ice down through the warrens and out onto the snow. The clan races it for rank."}
+    s: {kind: chest, loot: rime_spoils, tn: 10, label: "A heap of lowland goods: spoons, pots, a farm's harness"}
+    x: {kind: note, label: "A child's drawing scratched in the ice", text: "Goblins, a big white shape with wings, and a line of little houses with snow on them. Under it, in trade-talk: SOON."}
+    c: {kind: monster, encounter: clan2, label: "Goblins sleeping in a heap"}
+    j: {kind: note, label: "Spoons", text: "Thousands of them, hung from the ceiling on strings, ringing when anyone passes. Every farm the winter takes gives the clan its spoons."}
+    Z: {kind: secret, tn: 12, label: "A seam in the ice, rimed over"}
+    W: {kind: stairs, to: ice_court, at: T, sprite: none, label: "The ice tunnel: up under the Garden of the Kept, small folk only"}
+  encounters:
+    champion: {foes: [{monster: iceGoblinChampion}], docile: true, parley: hohima, peaceFlags: [rime_champion, ice_white_word], text: "\"A race or a fight. Choose.\""}
+    clan: {foes: [{monster: iceGoblin}, {monster: iceGoblin}, {monster: iceGoblin}, {monster: iceGoblin}], docile: true, peaceFlags: [rime_champion, ice_white_word], text: "The tunnel fills with goblins, spears up."}
+    clan2: {foes: [{monster: iceGoblin}, {monster: iceGoblin}, {monster: iceGoblinShaman}], asleep: true, peaceFlags: [rime_champion, ice_white_word], text: "The heap unpiles itself."}
+  wandering: []
+  secrets: []
+
+ice_hold:
+  name: The Giants' Hold
+  kind: dungeon
+  blurb: "Halls carved inside the glacier, lit blue by daylight through the ice. Every wall is carved."
+  level: 6
+  look: {wall: "#7a9ab8", floor: "#a8c0d4", ceiling: "#3a5a7a", fog: "#14202c", torch: 1, tileset: lakeland, light: 9}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "##................##################D.########################................##"
+    - "##................##################..########################................##"
+    - "##......F.........##################..########################......s.........##"
+    - "##................##################..########################................##"
+    - "##..........a.................................................................##"
+    - "##............................................................................##"
+    - "##................##..........................................##..............##"
+    - "##................##..........................................##..............##"
+    - "############..######..........................................######..##########"
+    - "############..######..........................................######..##########"
+    - "##................##..........Q...............................##..............##"
+    - "##................##..........................................##..............##"
+    - "##......c.........................m...................................C.......##"
+    - "##............................................................................##"
+    - "##................##..........................................##..............##"
+    - "##................##..........................................##..............##"
+    - "##................######################..######################..............##"
+    - "##................######################..######################..............##"
+    - "##....................................w.......................................##"
+    - "##..............................................U.............................##"
+    - "################################################################################"
+    - "################################################################################"
+  legend:
+    U: {kind: stairs, to: bz_7_7, at: ᚠ, up: true, sprite: none, label: "Down the Giants' Stair to the Frost Line"}
+    w: {kind: monster, encounter: wardens, label: "The guard-post: four giant wardens"}
+    Q: {kind: npc, npc: miiansra, label: "The Great Hall: Queen Miiansra in a chair of blue ice"}
+    m: {kind: note, label: "The mead-table", text: "A stone table, a cask of cold mead, an empty seat for a guest. The guest-rite: drink, tell a true story, and the hall decides."}
+    F: {kind: npc, npc: forge_master, label: "The cold-forge: steel tempered in ice that never melts"}
+    a: {kind: chest, loot: cold_forge, tn: 13, label: "Racked blades, rime-tempered, under commission"}
+    c: {kind: monster, encounter: nursery, label: "The nursery: three giant children, and their keeper"}
+    s: {kind: note, sets: [ice_song_read], label: "The song-hall", text: "Carvings floor to ceiling: a cold people walking north in a warm world, a white dragon on a peak, a bargain struck with raised hands. One panel: a heart in a well of ice, and giants singing round it."}
+    C: {kind: monster, encounter: calving, label: "The calving face: a wall of glacier that falls"}
+    D: {kind: stairs, to: ice_court, at: U, sprite: none, label: "The Long Stair, up to the White's Court"}
+  encounters:
+    wardens: {foes: [{monster: iceGiantWarden}, {monster: iceGiantWarden}], docile: true, parley: miiansra, peaceFlags: [ice_guest_rite], text: "\"Guests pass. You are not yet a guest.\""}
+    nursery: {foes: [{monster: iceGiant}], docile: true, text: "The keeper stands between you and the children. Every giant in the Hold will hear this."}
+    calving: {foes: [{monster: snowElemental}, {monster: snowElemental}], text: "The face groans. Ice comes down, and something in the fall gets up."}
+  wandering: []
+  secrets: []
+
+ice_court:
+  name: The White's Court
+  kind: dungeon
+  blurb: "The fortress on the summit, walls of giant-cut ice blocks. Cold here is a weapon."
+  level: 8
+  look: {wall: "#c8dcec", floor: "#e0ecf4", ceiling: "#6a8aa8", fog: "#2a3a4a", torch: 0, tileset: lakeland, light: 10}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "##............................######Y.######................................####"
+    - "##............................######..######................................####"
+    - "##............................######..######................................####"
+    - "##............................######..######................................####"
+    - "##........####..####..........######..######..........##############........####"
+    - "##........####..####..........######..######..........##############........####"
+    - "##........##f.k...##........................................Z.v...##........####"
+    - "##........##......##..............................................##........####"
+    - "##........####..####..................................##############........####"
+    - "##........####..####..................................##############........####"
+    - "##..........................................................................####"
+    - "##..........................................................................####"
+    - "##..............e...............##############..............L...............####"
+    - "##..............................##############..............................####"
+    - "##..............................##..........##..............................####"
+    - "##..............................##..........##..............................####"
+    - "##..............................##....K.....##..............................####"
+    - "##..............................##..........##..............................####"
+    - "##..............................##..........##..............................####"
+    - "##..............................##..........##..............................####"
+    - "##..............................######..######..............................####"
+    - "##..............................######..######..............................####"
+    - "##....................r.....................................................####"
+    - "##..........................................................................####"
+    - "##....................c.......................................B.............####"
+    - "##....................o...............U.....................T...............####"
+    - "################################################################################"
+    - "################################################################################"
+  legend:
+    U: {kind: stairs, to: ice_hold, at: D, up: true, sprite: none, label: "Down the Long Stair to the Hold"}
+    T: {kind: stairs, to: ice_warrens, at: W, up: true, sprite: none, label: "The warrens' tunnel, down through the ice"}
+    K: {kind: npc, npc: white_npc, label: "The Court: Mueluzhulu, the White"}
+    k: {kind: npc, npc: shefewule, label: "The Garden of the Kept: a dragonborn courier frozen in a block of ice"}
+    f: {kind: note, label: "The Kept", text: "About thirty people frozen alive and standing: Ring agents, a Lodge slayer, a Patient courier from the Quiet Road. Each could be thawed, with care, and each has a story."}
+    r: {kind: monster, encounter: roost, label: "The rime-drakes' roost"}
+    Z: {kind: pickup, good: winter_scale, label: "The Winter Scale, in a pillar of clear ice", text: "A scale the size of a shield, gold under the ice, set in a Mujumbua governor's collar. You wrap your hand before you touch it."}
+    v: {kind: note, sets: [ice_vault_seen], label: "The Cold Vault", text: "Bones, skulls, horns and scales of dragons from both continents, kept whole in ice. The Ring told its agents these were burned at God-Valley."}
+    e: {kind: monster, encounter: walk, label: "The elementals' walk: shapes of snow"}
+    L: {kind: note, sets: [ice_letters_read], label: "The White's library", text: "Eight hundred years of letters from the Ring, in the White's careful copies, and its own replies. The last of them, 9994, unsent: \"I know now what Ingouma was for.\""}
+    B: {kind: note, label: "The Breath-Well", text: "A shaft into the cap's heart. At dusk the White breathes winter down it and comes up spent. Rime on the lip, thick as a hand."}
+    Y: {kind: note, label: "The eyrie", text: "On the summit peak, a hollow in the ice the size of a barn, smelling of cold and old meat. The White sleeps here."}
+    c: {kind: note, label: "The cornice", text: "A ledge of snow over the south face. Far below, the Frost Line, the gauge-house, the track to Tsitnii. A fight here would bring the slope down onto all of it."}
+    o: {kind: drop, to: bz_8_7, at: ᚨ, sprite: none, label: "Over the cornice (a long fall to the Frost Line)"}
+  encounters:
+    roost: {foes: [{monster: rimeDrake}, {monster: rimeDrake}], text: "Two rime-drakes unfold from the ice."}
+    walk: {foes: [{monster: snowElemental}, {monster: snowElemental}], docile: true, peaceFlags: [ice_white_parley], text: "The snow-shapes turn toward you."}
+  wandering: []
+  secrets: []

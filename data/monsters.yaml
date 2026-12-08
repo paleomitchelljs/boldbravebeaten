@@ -2447,3 +2447,166 @@ boneGuard:
   traits: {tireless: true, undead: true, resist: {P: 0, S: 0.5}, finishes: true}
   feats: {}
   keepUnarmed: true
+
+# ---- Ice fortress (docs/world/dungeons/ice_fortress.md): the Frost Line, the Rime clan, the giants, the White's court.
+frostBeast:
+  name: Frost beast
+  blurb: "A pale lizard-hound of the Frost Line, white as the snow it hunts in, breath smoking. The bible's frost wolves, recast (Ruling 2)."
+  faction: wilds
+  xp: 40
+  parts: {chokidai_hide: [0, 1]}
+  tier: 2
+  level: 6
+  glyph: "🦎"
+  sprite: {art: chokidai, kind: orc, scale: 0.8, tint: "#d8e8f0"}
+  loot: beast_leavings
+  attrs: {STR: 7, CON: 7, DEX: 7, SPD: 8, INT: 2, WIS: 6, CHA: 2}
+  skills: {melee: 3, evasion: 2, perception: 4, stealth: 3}
+  natural: [wolfBite]
+  armor: scaleHide
+  traits: {pack: 2, finishes: true}
+  feats: {}
+iceGoblin:
+  name: Ice goblin
+  blurb: "One of the Rime clan: a white fur hood, blue lips, a bone spear, a lowland spoon on a string."
+  faction: rime_clan
+  xp: 20
+  tier: 2
+  level: 6
+  glyph: "👺"
+  sprite: {art: goblin, kind: orc, scale: 0.85, tint: "#b8d0e8"}
+  loot: humanoid_purse
+  attrs: {STR: 5, CON: 5, DEX: 7, SPD: 7, INT: 4, WIS: 3, CHA: 3}
+  skills: {melee: 1, evasion: 1, stealth: 2}
+  natural: []
+  armorItem: {type: padded, coverage: halfHead}
+  origin: goblin
+  weapons: [spear]
+  craft: poor
+  traits: {dodge: 2}
+  feats: {}
+  keepUnarmed: true
+iceGoblinShaman:
+  name: Ice goblin shaman
+  blurb: "A Snow-Mother's priest of the Rime clan, frost on its fingers."
+  faction: rime_clan
+  xp: 60
+  tier: 2
+  level: 6
+  glyph: "👺"
+  sprite: {art: goblin-shaman, kind: orc_shaman, scale: 0.85, tint: "#b8d0e8"}
+  loot: humanoid_purse
+  attrs: {STR: 4, CON: 5, DEX: 6, SPD: 6, INT: 7, WIL: 7, WIS: 6, CHA: 5}
+  skills: {melee: 1, arcane: 3}
+  natural: []
+  weapons: [staff]
+  keepUnarmed: true
+  nouns: [frost]
+  traits: {goblin: true}
+  feats: {verb_strike: 1}
+iceGoblinChampion:
+  name: Rime champion
+  blurb: "Hohima's champion: the biggest goblin in the warrens, in a farm-wife's quilt over scavenged mail."
+  faction: rime_clan
+  xp: 90
+  tier: 2
+  level: 6
+  glyph: "👺"
+  sprite: {art: goblin-warlord, kind: orc_warrior, scale: 0.95, tint: "#b8d0e8"}
+  loot: humanoid_purse
+  attrs: {STR: 8, CON: 8, DEX: 7, SPD: 7, INT: 5, WIS: 4, CHA: 5}
+  skills: {melee: 4, evasion: 2, block: 2}
+  natural: []
+  armorItem: {type: mail, coverage: half}
+  origin: goblin
+  weapons: [spear]
+  craft: common
+  traits: {dodge: 1}
+  feats: {}
+  keepUnarmed: true
+iceGiant:
+  name: Ice giant
+  blurb: "Blue-grey skin, white braids with icicles, fur and carved-ice armour, a mason's maul. A cold people dying in a warm world."
+  faction: ice_giants
+  xp: 260
+  tier: 4
+  level: 7
+  glyph: "🗿"
+  sprite: {art: ice-giant, kind: orc_warrior, scale: 1.7}
+  loot: troll_hoard
+  attrs: {STR: 18, CON: 10, DEX: 4, SPD: 5, INT: 6, WIL: 7, WIS: 6, CHA: 5}
+  skills: {melee: 4, athletics: 5, intimidation: 3}
+  natural: [boulder]
+  armor: giantHide
+  weapons: [giantClub]
+  craft: common
+  keepUnarmed: true
+  traits: {grip: 5, size: 2.5}
+  feats: {power_swing: 1}
+iceGiantWarden:
+  name: Giant warden
+  blurb: "One of the Hold's four wardens at the guard-post. Lets guests pass, and no one else."
+  faction: ice_giants
+  xp: 300
+  tier: 5
+  level: 7
+  glyph: "🗿"
+  sprite: {art: ice-giant, kind: orc_warrior, scale: 1.8, tint: "#8aa0c0"}
+  loot: troll_hoard
+  attrs: {STR: 20, CON: 11, DEX: 4, SPD: 5, INT: 6, WIL: 8, WIS: 6, CHA: 5}
+  skills: {melee: 5, athletics: 5, block: 2, intimidation: 4}
+  natural: [boulder]
+  armor: giantHide
+  weapons: [giantClub]
+  craft: good
+  keepUnarmed: true
+  traits: {grip: 5, size: 2.5}
+  feats: {power_swing: 1, shield_breaker: 1, toughness: 1}
+rimeDrake:
+  name: Rime-drake
+  blurb: "The White's hunting beast: a horse-sized drake, white-blue, wings rimed, breath that frosts the air."
+  faction: wilds
+  xp: 120
+  tier: 3
+  level: 8
+  glyph: "🐉"
+  sprite: {art: fae-drake-pl, kind: orc, scale: 1.1, tint: "#c8e0f0"}
+  attrs: {STR: 10, CON: 9, DEX: 8, SPD: 9, INT: 4, WIS: 6, CHA: 3}
+  skills: {melee: 4, evasion: 3, perception: 4}
+  natural: [drakeBite, drakeClaws]
+  armor: scaleHide
+  traits: {size: 1.3, flying: true, resist: {frost: 0}}
+  feats: {}
+snowElemental:
+  name: Snow elemental
+  blurb: "A shape of packed snow with ice-shard claws, walking the court for the White."
+  faction: wilds
+  xp: 90
+  parts: {fire_essence: 0}
+  tier: 3
+  level: 8
+  glyph: "❄"
+  sprite: {art: fire-elemental, kind: orc_shaman, scale: 1.1, tint: "#e0f0ff"}
+  attrs: {STR: 9, CON: 10, DEX: 6, SPD: 6, INT: 3, WIL: 8, WIS: 4, CHA: 2}
+  skills: {melee: 3}
+  natural: [elementalTouch]
+  armor: scaleHide
+  traits: {size: 1.2, tireless: true, element: frost, outsider: true, noBleed: true, resist: {P: 0.5, S: 0.5, frost: 0, mind: 0}}
+  feats: {}
+whiteDragon:
+  name: Mueluzhulu, the White
+  blurb: "Vast and heavy-shouldered; white scales shading to glacier-blue; a crown of pale gold horns; eyes a hot, fevered red. When it breathes, the air rings."
+  faction: wilds
+  xp: 2000
+  parts: {dragon_scale: [2, 4]}
+  tier: 6
+  level: 9
+  glyph: "🐉"
+  sprite: {art: the-white, kind: orc_shaman, scale: 3}
+  attrs: {STR: 34, CON: 10, DEX: 9, SPD: 9, INT: 14, WIL: 16, WIS: 14, CHA: 12}
+  skills: {melee: 10, arcane: 9, anticipation: 7, perception: 8, intimidation: 10}
+  natural: [drakeBite, drakeClaws, wingBuffet, tail]
+  armor: drakeScales
+  nouns: [frost]
+  traits: {tempo: 1.8, size: 4, flying: true, dragon: true, grip: 6, resist: {frost: 0, mind: 0.5}}
+  feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, mod_far: 1, toughness: 4}
