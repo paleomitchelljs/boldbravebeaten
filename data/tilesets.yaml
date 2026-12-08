@@ -2201,7 +2201,7 @@ w1:
         - {density: 3, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 155, 16, 14], [plain/decor.png, 18, 155, 13, 16], [plain/decor.png, 33, 155, 7, 8], [plain/decor.png, 42, 155, 9, 6], [plain/decor.png, 53, 155, 8, 6], [plain/decor.png, 63, 155, 5, 8], [plain/decor.png, 70, 155, 6, 6], [plain/decor.png, 78, 155, 6, 6]]}
         - {density: 0.45, clump: 4, flip: true, spread: 10, edge: true, pieces: [[../jungle/decor.png, 494, 0, 58, 60], [../jungle/decor.png, 65, 0, 39, 60], [../jungle/decor.png, 686, 0, 62, 53], [../jungle/decor.png, 686, 0, 62, 53]]}
     bog: {color: "#4a5a3a"}
-    sand: {color: "#e0c890", wang: ov/sand-water.png, cut: ov/sand-water-cut.png, over: water, also: [{over: swampwater, wang: plain/jbeach.png, cut: plain/jbeach-cut.png}], decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 27, 368, 68, 51], [plain/decor.png, 97, 368, 74, 69], [plain/decor.png, 173, 368, 68, 54]]}, {density: 0.6, clump: 4, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 368, 6, 6], [plain/decor.png, 8, 368, 6, 4], [plain/decor.png, 16, 368, 4, 3], [plain/decor.png, 22, 368, 3, 2]]}]}
+    sand: {color: "#e0c890", wang: ov/sand-water.png, cut: ov/sand-water-cut.png, over: water, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, also: [{over: swampwater, wang: plain/jbeach.png, cut: plain/jbeach-cut.png}], decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 27, 368, 68, 51], [plain/decor.png, 97, 368, 74, 69], [plain/decor.png, 173, 368, 68, 54]]}, {density: 0.6, clump: 4, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 368, 6, 6], [plain/decor.png, 8, 368, 6, 4], [plain/decor.png, 16, 368, 4, 3], [plain/decor.png, 22, 368, 3, 2]]}]}
     floor:
       flip: h
       color: "#4a3a28"
@@ -2225,7 +2225,9 @@ w1:
       wang: ov/grass-water.png
       over: water
       cut: ov/grass-water-cut.png
-      vary: 0
+      # Plain variants (ART-IMPROVEMENT.md S2, tools/plainvar.py): the fifth row, all-upper.
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.35
       also:
         - {over: river, wang: plain/reeds.png, cut: plain/reeds-cut.png}
         - {over: sand, wang: plain/dune.png, cut: plain/dune-cut.png}
@@ -2237,11 +2239,11 @@ w1:
         - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 186, 0, 70, 57], [plain/decor.png, 258, 0, 82, 74], [plain/decor.png, 342, 0, 76, 49]]}
         - {density: 2.5, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}
         - {density: 1.5, clump: 1.5, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 86, 0, 4, 6], [plain/decor.png, 92, 0, 5, 5], [plain/decor.png, 99, 0, 7, 6], [plain/decor.png, 108, 0, 3, 2], [plain/decor.png, 113, 0, 4, 4], [plain/decor.png, 119, 0, 6, 6], [plain/decor.png, 127, 0, 4, 3], [plain/decor.png, 133, 0, 7, 6], [plain/decor.png, 142, 0, 4, 5], [plain/decor.png, 148, 0, 6, 6], [plain/decor.png, 156, 0, 2, 3], [plain/decor.png, 160, 0, 6, 6], [plain/decor.png, 168, 0, 4, 5], [plain/decor.png, 174, 0, 10, 11]]}
-    savanna: {flip: h, color: "#b8a848", wang: ov/savanna-grass.png, cut: ov/savanna-grass-cut.png, over: grass, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 80, 291, 73, 62], [plain/decor.png, 155, 291, 76, 75], [plain/decor.png, 233, 291, 81, 50]]}, {density: 2.5, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 291, 8, 4], [plain/decor.png, 10, 291, 8, 4], [plain/decor.png, 20, 291, 8, 4], [plain/decor.png, 30, 291, 8, 4], [plain/decor.png, 40, 291, 8, 3], [plain/decor.png, 50, 291, 8, 3], [plain/decor.png, 60, 291, 8, 3], [plain/decor.png, 70, 291, 8, 3]]}]}
+    savanna: {flip: h, color: "#b8a848", wang: ov/savanna-grass.png, cut: ov/savanna-grass-cut.png, over: grass, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 80, 291, 73, 62], [plain/decor.png, 155, 291, 76, 75], [plain/decor.png, 233, 291, 81, 50]]}, {density: 2.5, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 291, 8, 4], [plain/decor.png, 10, 291, 8, 4], [plain/decor.png, 20, 291, 8, 4], [plain/decor.png, 30, 291, 8, 4], [plain/decor.png, 40, 291, 8, 3], [plain/decor.png, 50, 291, 8, 3], [plain/decor.png, 60, 291, 8, 3], [plain/decor.png, 70, 291, 8, 3]]}]}
     # World phase 2 (2026-11-29; assets/wip/w1/README.md): thornscrub over the dry grass (Barjiy, the High Road), snow
     # over the grass and a glacier's ice wall over the snow (the Southern Range above the Frost Line). Not laid until 3.2.
     thorn: {color: "#8a7a48", wang: thorn.png, cut: thorn-cut.png, over: savanna}
-    snow: {color: "#e8eef2", wang: ov/snow-grass.png, cut: ov/snow-grass-cut.png, over: grass}
+    snow: {color: "#e8eef2", wang: ov/snow-grass.png, cut: ov/snow-grass-cut.png, over: grass, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35}
     glacier: {color: "#a8c8e0", wang: snowcliff.png, cut: snowcliff-cut.png, over: snow}
     # B and C (2026-11-29): fused green glass (Ibrati tomb stamp), lake ice (the Frost Line), dune ridges (coasts).
     glass: {color: "#2f7a4a", wang: glass.png, cut: glass-cut.png, over: grass}
@@ -2263,7 +2265,7 @@ w1:
     # Exeomo's flanks (3.10c): volcanic ash over the grass (scorched: PixelLab's lower is the ash, so the corners are
     # read the other way up, as sea), cooled lava crust and obsidian over the ash; tundra over the snow; shore rocks over
     # the sand; deep swamp water over the swamp water.
-    ash: {color: "#6a625a", wang: ash.png, cut: ash-cut.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL]}
+    ash: {color: "#6a625a", wang: ash.png, cut: ash-cut.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU], vary: 0.2}
     crust: {color: "#2a2420", wang: crust.png, cut: crust-cut.png, over: ash}
     obsidian: {color: "#1a1820", wang: obsidian.png, cut: obsidian-cut.png, over: ash}
     tundra: {flip: h, color: "#8a7a5a", wang: ov/tundra-snow.png, cut: ov/tundra-snow-cut.png, over: snow}
@@ -2293,7 +2295,7 @@ w1:
     cenote: {like: forest, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
     # A cenote's limestone top round its rim (3.10e; pass-2 cenotetop): flat, ranked above the rim so the rim counts it as
     # its own top (no cliff, no water edge outward); joins the jungle floor; cut over other ground.
-    limestone: {color: "#d8d0b8", wang: ov/limestone-floor.png, cut: ov/limestone-floor-cut.png, over: floor, tops: [cenote]}
+    limestone: {color: "#d8d0b8", wang: ov/limestone-floor.png, cut: ov/limestone-floor-cut.png, over: floor, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, tops: [cenote]}
     path: {color: "#9a6a44", wang: plain/west-road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-road-cut.png}
     soil: {color: "#c8a878", wang: plain/west-soil.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-soil-cut.png}
     hill: {flip: h, color: "#7ac052", wang: ov/hill-grass.png, over: grass, cut: ov/hill-grass-cut.png, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 70, 512, 64, 61], [plain/decor.png, 136, 512, 74, 66], [plain/decor.png, 212, 512, 64, 53]]}, {density: 2, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 512, 7, 6], [plain/decor.png, 9, 512, 7, 6], [plain/decor.png, 18, 512, 7, 6], [plain/decor.png, 27, 512, 7, 6], [plain/decor.png, 36, 512, 7, 6], [plain/decor.png, 45, 512, 7, 6], [plain/decor.png, 54, 512, 6, 6], [plain/decor.png, 62, 512, 6, 5]]}]}

@@ -49,19 +49,19 @@ State: open, doing, done, dropped (reason in Log).
 | # | Item | State |
 |---|---|---|
 | S1 | Style images: `style-shore` (= `family.png`), `style-flat` (savanna-over-grass border, no outline, + flat swatch), `style-cliff` (mesa strata + swatch). `assets/wip/overhaul/style.py --ref shore|flat|cliff` | done |
-| S2 | `tools/plainvar.py`: plain variants for a ground. `create_tiles_pro` style mode (style image = the ground's plain tile, 16 cells, 10-15 gen) → pick 3 → keep the base tile's outer 8 px ring, feather 4 px into the new interior (seamless with the plain tile and every edge tile) → append to the sheet as extra all-upper tiles (`variants`, `vary`: existing tiler support) | open |
+| S2 | `tools/plainvar.py`: plain variants for a ground. `create_tiles_pro` style mode (style image = the ground's plain tile, 16 cells, 15 gen) → pick 3-4 → palette-match to the base tile → keep the base tile's outer 8 px ring, dither 4 px into the new interior (seamless with the plain tile and every edge tile) → append to the sheet as extra all-upper tiles (`variants`, `vary`: existing tiler support) | done |
 | S3 | `tools/testshore.py SHEET`: the sheet as a 12x12 blob map on its lower ground, plus beside one dark and one light third ground | done |
 | S4 | `artshots.sh`: an hour argument; fog on for the hour rounds | done |
 
 ### A: core ground (cap 650)
 | # | Item | State |
 |---|---|---|
-| A1 | Re-roll with `style-flat`: salt/sand, badlands/savanna (dark green rim: confirmed), limestone/floor (mild) | open |
+| A1 | Re-roll with `style-flat`: salt/sand, badlands/savanna (dark green rim: confirmed), limestone/floor (mild) | doing |
 | A2 | Cenote rim: limestone over grass, limestone over mesa (white ring at rims) | open |
 | A3 | Old borders: floor/marsh, grass/sand, grass/bog, grass/moss, floor/sand (`style-flat`; grass/sand `style-shore` if it is a beach) | open |
 | A4 | Moss/floor: deep emerald-olive cushions, damp sheen; must not read as grass | open |
 | A5 | Swamp water/lake: peat-brown olive, duckweed, lily clusters. Check the views first: kept in phase 1 | open |
-| A6 | Plain variants (S2), 3 each: grass, floor, savanna, sand, limestone, snow, ash | open |
+| A6 | Plain variants (S2), 3 each: grass, floor, savanna, sand, limestone, snow, ash | doing |
 | A7 | Wire, re-shoot, QA; merge | open |
 
 ### B: cliffs and water edges (cap 800)
@@ -90,10 +90,10 @@ State: open, doing, done, dropped (reason in Log).
 |---|---|---|
 | R1 | Triple corners: when a corner has three grounds A < B < C by rank, draw B's cut sheet over A, then C's cut over B, instead of one pair from `pickSheet`. Needs cut sheets on every set (R3) and no dark rims (A1) | open |
 | R2 | Plain variants: pick by `hash(x, y, seed)` among the all-upper tiles (existing `variants`); `flip` kept only where it passed (grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill) | open |
-| R3 | `cutsheet.py --all`: a cut sheet for every wang sheet in the w1 tileset that lacks one | open |
+| R3 | `cutsheet.py --all`: a cut sheet for every wang sheet in the w1 tileset that lacks one | done |
 | R4 | Foam pass for B3: corners where a cliff square has an orthogonal water neighbour | open |
-| R5 | Night and dusk: after the hour multiply, a slate lift (`screen`, about `rgba(28,36,48,0.08)`, tune by shots) at dusk and night so dark water and basalt keep detail. Night tint toward slate-indigo | open |
-| R6 | Contact shadows: figures and tall props have them; add to boulders and cliff bases (soft dark band) | open |
+| R5 | Night and dusk: after the hour multiply, a slate lift (`screen`, about `rgba(28,36,48,0.08)`, tune by shots) at dusk and night so dark water and basalt keep detail. Night tint toward slate-indigo | done |
+| R6 | Contact shadows: figures and tall props have them; add to boulders and cliff bases (soft dark band) | done |
 | R7 | Retire `tools/reground.py` once every re-grounded chain is replaced | open |
 
 ### G: worldgen (free; with the bible)
@@ -130,6 +130,13 @@ State: open, doing, done, dropped (reason in Log).
 | Date | Item | Spend | Result / issue |
 |---|---|---|---|
 | 2026-12-08 | plan | 0 | Written from the brief; balance 2161 |
-| 2026-12-08 | S1 | 0 | `style.py --ref shore|flat|cliff`; refs `assets/wip/overhaul/ref-*.png` (flat: savanna-grass top-left 256; cliff: four 128 crops of `mesa.png`, some scrub trees in) |
+| 2026-12-08 | S1 | 0 | `style.py --ref` shore, flat, cliff; refs `assets/wip/overhaul/ref-*.png` (flat: savanna-grass top-left 256; cliff: four 128 crops of `mesa.png`, some scrub trees in) |
 | 2026-12-08 | S3 | 0 | `tools/testshore.py`; third grounds swampwater (dark), snow (light). Salt-sand: dark green rim and 64 plate repeat plain (A1 confirmed) |
 | 2026-12-08 | S4 | 0 | `artshots.sh ROUND --hour=HH:MM`: sets the hour, fog on. Night tint weak in the lake view (R5) |
+| 2026-12-08 | S2 | 15 | `tools/plainvar.py`. Pilot: grass, style mode, 16 cells. Style mode ignores the palette (all brighter, saturated; cells 0-3 a dark bottom line). Fix: candidates matched to the base tile (luminance rank, then nearest base colour); ring 8, Bayer dither 4. Kept 0, 4, 9 (tuft cluster), 2 (pebbles); candidates `assets/wip/artpass/plainvar/grass/` |
+| 2026-12-08 | R3 | 0 | Nothing to do: all 84 w1 wang sheets have a cut sheet on disk |
+| 2026-12-08 | R5 | 0 | `lift` per part in `data/calendar.yaml` (dusk 0.08, night 0.12, slate), screen after the multiply in `mapview.js`; night tint to `[92, 104, 172]`. Effect small; the night reads light, not crushed: no further lift needed. Outdoors the light radius runs past the view, so fog doesn't show |
+| 2026-12-08 | A6 | 60 | Variants (4 each, `vary` 0.35) on savanna, sand, snow, limestone; grass from S2. Style mode copies the base texture and adds one centre feature (pebbles, stone, tufts, twig); snow's are faint. Floor waits for A3 (its plain is `plain/jungle-marsh.png`). `tools/fetchtiles.sh` fetches a job; `plainvar.py --dry` previews all 16 |
+| 2026-12-08 | A6 | 15 | Ash (old sheet, `--upper=6`): rock, twig, stalk, grit; twigs repeat, `vary` 0.2 |
+| 2026-12-08 | A1 | 100 | `style-flat` (uploaded via `get_upload_url`; flat-tile prompt text in `upper_description`: `transition_description` is ignored at size 0). Salt/sand: off-white crust, no rim, kept. Badlands/savanna: rim gone, plainer texture, kept (bases.txt updated). Limestone/floor: try 1 reads as laid cobbles, try 2 ochre with a green rim: both rejected, old sheet stays; retry with A2 |
+| 2026-12-08 | R6 | 0 | `mapview.js`: `baseShadows` (a 0.24-square gradient below each raised cliff face) and a tight contact pool under short free props (boulders, crates) |

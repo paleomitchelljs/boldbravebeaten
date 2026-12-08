@@ -94,3 +94,9 @@ ov2-tallgrass-savanna 983ea178-c1e2-4adb-9155-56e1ebf690a8
 ov2-badlands-savanna c9d4dc4c-f440-4e50-9aae-f987b00c1c64
 ov2-dunes-sand 488b057d-624d-4c6e-82cc-24d1172ff5f9
 ov2-limestone-floor 22315aaa-a327-483f-abe9-73d82f8e6037
+a1-salt-sand 45cda94c-b21e-4d9f-ae28-7270cdb544e7
+a1-badlands-savanna 88ba652f-a09d-4829-ad2c-cbad8490b585
+a1-limestone-floor eadeaa39-6bb4-46e2-8801-1dd2f7e44698
+a1b-limestone-floor 1cd7b534-09a6-41fb-abfd-43f978095599
+a2-limestone-grass b31269cb-7f8c-4cdf-9905-a4f9255c9a6b
+a2-limestone-savanna 505ece6d-dff0-4ad9-bcf5-db6601bf9276

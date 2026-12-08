@@ -47,13 +47,15 @@
     return p.id;
   }
   const isNight = (world) => partOf(world) === 'night';
-  // The open world's light now: [r, g, b, strength], the part's `tint` eased from the part before over its first hour.
+  // The open world's light now: [r, g, b, strength, lr, lg, lb, lift], the part's `tint` and `lift` eased from the part
+  // before over its first hour.
   function tint(world) {
     const ps = cal().parts || [], m = mod(world.minutes, 1440);
     if (!ps.length || !ps.some((p) => p.tint)) return null;
     let i = ps.length - 1;
     ps.forEach((p, j) => { if (p.from * 60 <= m) i = j; });
-    const cur = ps[i].tint || [255, 255, 255, 0], prev = ps[(i + ps.length - 1) % ps.length].tint || [255, 255, 255, 0];
+    const at = (p) => (p.tint || [255, 255, 255, 0]).concat(p.lift || [0, 0, 0, 0]);
+    const cur = at(ps[i]), prev = at(ps[(i + ps.length - 1) % ps.length]);
     const k = Math.min(1, mod(m - ps[i].from * 60, 1440) / 60);
     return cur.map((v, j) => prev[j] + (v - prev[j]) * k);
   }

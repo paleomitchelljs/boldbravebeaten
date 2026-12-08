@@ -34,11 +34,12 @@ moon:
 # Parts of the day, each from its hour to the next part's; the last runs through midnight to the first part's hour.
 # tint: the light over the open world in that part, laid over the whole map by multiplying (src/ui/game/mapview.js):
 # [r, g, b, strength 0-1]; it eases from the part before over the part's first hour. Under a roof or ground: none.
+# lift: [r, g, b, alpha], a faint screen after the multiply so dark water and rock keep detail (ART-IMPROVEMENT.md R5).
 parts:
   - { id: dawn,  from: 5,  tint: [232, 196, 190, 0.22] }
   - { id: day,   from: 7,  tint: [255, 246, 226, 0.08] }
-  - { id: dusk,  from: 19, tint: [214, 170, 200, 0.26] }
-  - { id: night, from: 21, tint: [96, 118, 170, 0.5] }
+  - { id: dusk,  from: 19, tint: [214, 170, 200, 0.26], lift: [28, 36, 48, 0.08] }
+  - { id: night, from: 21, tint: [92, 104, 172, 0.5], lift: [28, 36, 48, 0.12] }
 # Counters: a cycle is 1..n, 1 on game day 1, stepping each day (Ihizingo's eleven nights).
 cycles:
   ihizingo_night: 11

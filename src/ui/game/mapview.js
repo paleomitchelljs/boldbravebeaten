@@ -128,6 +128,22 @@
       ctx.drawImage(liftScratch, 0, L, size, half, X, Y + L, size, half);
     }
   }
+  // Contact shadow at a cliff's foot (ART-IMPROVEMENT.md R6): a soft dark band on the ground just below each face, which
+  // ends half a square into the square in front of the wall's last row. Slopes (corner sets, lift: false) have none.
+  function baseShadows(ctx, sc, ts, x0, y0, ox, oy, size) {
+    if (!ctx.canvas) return;
+    const solid = (x, y) => { const c = sc.cell(x, y); return !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall)); };
+    const cliff = (x, y) => { const t = ts.terrains[Tilemap.terrainAt(sc, ts, x, y)]; return !!(t && t.cliffTiles && t.lift !== false); };
+    const h = Math.round(size * 0.24), half = Math.round(size / 2);
+    for (let y = y0 - 1; y <= y0 + 1 + Math.ceil(ctx.canvas.height / size); y++) for (let x = x0 - 1; x <= x0 + 1 + Math.ceil(ctx.canvas.width / size); x++) {
+      if (!solid(x, y) || solid(x, y + 1) || !cliff(x, y)) continue;
+      const X = ox + x * size, Y = oy + (y + 1) * size + half;
+      if (X + size < 0 || Y + h < 0 || X > ctx.canvas.width || Y > ctx.canvas.height) continue;
+      const g = ctx.createLinearGradient(0, Y, 0, Y + h);
+      g.addColorStop(0, 'rgba(10,12,20,0.30)'); g.addColorStop(1, 'rgba(10,12,20,0)');
+      ctx.fillStyle = g; ctx.fillRect(X, Y, size, h);
+    }
+  }
 
   const hash = (x, y, k) => { let n = (x * 374761393 + y * 668265263 + (k || 0) * 2147483647) | 0; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0); };
 
@@ -173,7 +189,7 @@
     const sx = p[8] > 1 ? p[1] + (Math.floor(clockNow() * (p[9] || 8) / 1000 + (opts.phase || 0)) % p[8]) * p[3] : p[1];
     // Ground shadows, one sun from the north-east (the user's critique, 2026-12-07): a building or wall piece (an offset
     // prop over a square tall) casts a band south-west of its front wall, darkest at the base; a tall free prop (a tree,
-    // a lamppost) a soft pool at its foot, set to the west.
+    // a lamppost) a soft pool at its foot, set to the west; a short one (a boulder) a tight pool under it.
     const sq = T * S, hpx = p[4] * S * k;
     if (!opts.noShadow && opts.alpha == null && !opts.flipY) {
       if (p[6] != null && hpx > sq * 1.2) {
@@ -186,6 +202,10 @@
       } else if (p[6] == null && hpx > sq * 1.25) {
         ctx.fillStyle = 'rgba(12,16,26,0.24)';
         ctx.beginPath(); ctx.ellipse(x - sq * 0.22, y - sq * 0.04, Math.max(sq * 0.3, w * 0.42), sq * 0.17, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (p[6] == null && hpx > sq * 0.35) {
+        // A short free prop (a boulder, a crate): a tight contact pool under its foot (R6).
+        ctx.fillStyle = 'rgba(12,16,26,0.22)';
+        ctx.beginPath(); ctx.ellipse(x - sq * 0.06, y - sq * 0.02, Math.max(sq * 0.2, w * 0.46), sq * 0.1, 0, 0, Math.PI * 2); ctx.fill();
       }
     }
     // A tileset prop with an offset [.., dx, dy] is laid at that many art pixels from its square's top-left corner (a
@@ -537,7 +557,7 @@
       const look = (n) => { const o = img(n); if (!o.ok && !o.failed) loading = true; return o; };
       const env2 = Object.assign({}, env, { ox: ox2, oy: oy2, img: look, imgAt: look });
       const tp = Tilemap.planTiles(sc, ts, X0 - 1, Y0 - 1, X0 + CHUNK + 2, Y0 + CHUNK + 2);
-      paintPlan(c2, tp, ts, env2, () => { if (ts.raw.tallFaces !== false) liftFaces(c2, sc, ts, X0, Y0, ox2, oy2, size); });
+      paintPlan(c2, tp, ts, env2, () => { if (ts.raw.tallFaces !== false) liftFaces(c2, sc, ts, X0, Y0, ox2, oy2, size); baseShadows(c2, sc, ts, X0, Y0, ox2, oy2, size); });
       return { canvas: cv, loading };
     }
     function groundChunks(ctx, sc, ts, env, x0, y0, ox, oy, size) {
@@ -640,7 +660,7 @@
         if (HAS_IMG) groundChunks(ctx, sc, ts, env, x0, y0, ox, oy, size);
         else {
           const tp = Tilemap.planTiles(sc, ts, x0 - 1, y0 - 1, x0 + cols, y0 + rows);
-          paintPlan(ctx, tp, ts, env, () => { if (ts.raw.tallFaces !== false) liftFaces(ctx, sc, ts, x0, y0, ox, oy, size); });
+          paintPlan(ctx, tp, ts, env, () => { if (ts.raw.tallFaces !== false) liftFaces(ctx, sc, ts, x0, y0, ox, oy, size); baseShadows(ctx, sc, ts, x0, y0, ox, oy, size); });
         }
         plan.shown = {};
         for (let y = y0 - 1; y <= y0 + rows; y++) for (let x = x0 - 1; x <= x0 + cols; x++) {
@@ -695,12 +715,19 @@
       // light, so the falloff has no square steps (it was filled square by square: bands a square wide). UI.noFog
       // (tools/shot.sh) leaves the map fully lit.
       // The hour's light (the art pass, 2026-12-07): one multiply over everything drawn so far, ground, props and
-      // figures alike, so they stay one picture. sc.ambient = [r, g, b, strength].
+      // figures alike, so they stay one picture. sc.ambient = [r, g, b, strength, lift r, g, b, a] (Calendar.tint).
       const amb = sc.ambient;
       if (amb && amb[3] > 0) {
         const mix = (v) => Math.round(255 + (v - 255) * amb[3]);
         ctx.save(); ctx.globalCompositeOperation = 'multiply';
         ctx.fillStyle = `rgb(${mix(amb[0])},${mix(amb[1])},${mix(amb[2])})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+      // The lift (dusk, night): a faint screen after the multiply, so dark water and rock keep their detail.
+      if (amb && amb[7] > 0) {
+        ctx.save(); ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = `rgba(${amb[4] | 0},${amb[5] | 0},${amb[6] | 0},${amb[7]})`;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.restore();
       }
