@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 1533ca5b (branch ground-overhaul)
+Last updated at commit: 243a13c3
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
@@ -10,10 +10,11 @@ Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world fini
 magic wait unless the user says.
 
 0. **Ground overhaul (the user, 2026-12-07: "the current world tiling needs an overhaul"; root B picked 2026-12-08):**
-   on branch `ground-overhaul` (not merged; `main` keeps the old tiles). State, pipeline, lessons: `docs/world/ART.md`
+   merged to `main` 2026-12-08 (the user inspecting in game). Art and data only: renderer, corner logic, `vary`
+   unchanged. State, pipeline, lessons: `docs/world/ART.md`
    "Phase 1 state". 18 sets wired from `art/worldtiles/w1/ov/`, old sheets re-grounded (`tools/reground.py`).
    Comparison `assets/wip/artpass/overhaul-ov3.jpg`. 820 of the 1000 spent; 180 left (stop at balance 1981).
-   Next: show the user ov3; on a yes, merge to main. Then wave 3 (cenote, mesa, floor/marsh, grass/river) with the 180.
+   Next: the user's verdict on the merged art; then wave 3 (cenote, mesa, floor/marsh, grass/river) with the 180.
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only, stop at balance 1791.
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,
