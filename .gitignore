@@ -38,3 +38,7 @@ docs/reference-adventures/
 
 # The reference world (GIS raster, story bible, sims): 446 MB, local only; tools/w1cells.py extracts what the game reads.
 /docs/reference_world/
+
+# The art pass: round shots and the grade's originals (the originals are in git at c2b9695d)
+assets/wip/artpass/shots/
+assets/wip/artpass/orig/

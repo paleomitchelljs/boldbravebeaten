@@ -319,6 +319,8 @@
       // In the open world the camera keeps the party in the middle up to the edge: the next place shows past it.
       margin: p.world ? { l: 9, r: 9, t: 9, b: 9 } : Explore.exits(w.place).reduce((m, e) => { if (e.dx < 0) m.l = 3; if (e.dx > 0) m.r = 3; if (e.dy < 0) m.t = 3; if (e.dy > 0) m.b = 3; return m; }, {}),
       light: { x: ex.x, y: ex.y, r: Explore.lightRadius(w) },
+      // The hour's light over the open world (calendar parts' `tint`); none under a roof or ground.
+      ambient: G.Content.world.places[w.place] && G.Content.world.places[w.place].open && G.Calendar.tint ? G.Calendar.tint(w) : null,
       cam: { x: ex.x, y: ex.y },
       // No hover outline on the party's own square (it framed the lead like a selection).
       self: { x: ex.x, y: ex.y },

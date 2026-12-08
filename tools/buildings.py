@@ -10,7 +10,7 @@
 # building w squares wide and d deep is its wall pieces round the footprint and its roof pieces over it, lifted the
 # wall's height: the picture covers d+2 rows, the roof above and the front wall below, as the map's squares do.
 # Doors: `single` (one square, the halves of the kit's two doorway pieces), `double` (both), `none`. Windows are
-# painted on the front wall by the kit's style (`slit`, `arch`). City walls: `wall_h_l|m|r` (a run's west end, middle,
+# painted on the front wall by the kit's style (`slit`, `arch`, `none`: the kit's own). City walls: `wall_h_l|m|r` (a run's west end, middle,
 # east end: the walk over a two-square face) and `wall_v_n|m` (a north-south run's north end and middle: the walk).
 import json, os, re, sys
 from PIL import Image, ImageDraw
@@ -63,6 +63,7 @@ def shade(img):
     return px[len(px) // 12][:3], px[-len(px) // 8][:3]
 
 def window(dr, img, cx, top, style):
+    if style == 'none': return      # the kit's wall carries its own windows
     dark, light = shade(img.crop((cx - 30, top, cx + 30, top + 60)))
     if style == 'arch':
         x0, x1, y0, y1 = cx - 9, cx + 9, top, top + 30

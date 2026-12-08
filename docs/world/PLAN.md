@@ -135,7 +135,9 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 
 ## Phase 6. Town art (critique of 2026-12-07; `ART.md` "Town art pass")
 - [x] 6.1 Isdi free fixes: paving, shadows, tree scale, one sign per door, party spread, street props, hero art off NPCs.
-- [ ] 6.2 Walls (staggered ashlar) and roofs (flat shingles, eaves, drop shadow) in `tools/buildings.py`; Isdi first.
+- [x] 6.2 Walls and roofs: re-rolled Barjiy house and civic kits (staggered ashlar, rowed slate/tile); `windows: none`.
 - [ ] 6.3 Road verges (decor along paving seams); Isdi lawns to layered grass.
 - [ ] 6.4 Same pass for each kit town; `repave.py` per paving set.
 - [ ] 6.5 Sprites in `docs/guide/SPRITES.md`: needs a user budget (none set).
+- [x] 6.6 Art pass pilot (`ART.md` "Art pass"): earth grade, hour tint, slate fog, band patch minimum, gcliff2, dunes3.
+- [ ] 6.7 Art pass roll-out: re-roll the sets the pilot shows worst, per yield; ≤ 1000 credits in all.

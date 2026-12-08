@@ -113,3 +113,23 @@ Still open, in order (each: try free first, then PixelLab within a user budget; 
 6. **Scale.** Figures 1.3 squares vs walls 2: right for a top-down kit. Not changing figure scale.
 7. **Other towns.** Run 1-3 for each kit town (Iitanii, Edhavab, Moelra, Zhomelonga, Ixiumu); `repave.py` for
    each paving set; check signs and props per town with `tools/shot.sh`.
+
+## Art pass (2026-12-07; the user: draft and start the clearly right parts; ≤ 1000 credits on re-rolls)
+Method: ten fixed views (`assets/wip/artpass/spots.txt`), shot per round (`tools/artshots.sh <round>`), compared side by
+side (`tools/artsheet.py out.png before r1 ...`). Pilot re-rolls in the views; roll out after the yield is known.
+
+| Step | What | State |
+|---|---|---|
+| Grade | `tools/earthgrade.py`: one colour function over every w1 ground sheet and the vegetation prop sheets; greens to darker olive, yellows to ochre, saturated colours down. Originals in `assets/wip/artpass/orig/`; `--undo` | r2 kept |
+| Light | calendar parts' `tint` (dawn, day, dusk, night) as one multiply over the whole map; slate fog; warm torch glow when dim | done |
+| Patches | worldgen: a band patch under `terrain.minPatch` (8) squares goes back (not beside a cliff block) | done, 3765 squares |
+| gcliff | re-roll (gcliff2), style image of the graded game: brown-grey slabs, broad strata. Wired for crag, cledge, csummit, wall | kept |
+| dunes | re-roll 1 (dirt-and-tree style image): umber mud, rejected. Re-roll 2 (dunes3, desert style image): muted ochre, soft ripples | kept |
+| Barjiy kits | house2 (granite ashlar, slate) and civic2 (pale ashlar, scalloped cobalt tile); `windows: none` | kept |
+
+Lessons: `style_image_url` (pro) sets the hue: the image must hold the target material. A new sheet: fetch
+(`assets/wip/w1/fetch.sh`), `tools/w1sheet.py raw out` (exact swap to w1's chained grounds, old grade, cut sheet), copy
+out and its -cut into `orig/` under their flattened names, add both to `ground-sheets.txt`, run `earthgrade.py`.
+Yield: 4 of 5 re-rolls kept (95 credits). Before/now: `assets/wip/artpass/before-now.jpg`.
+
+Next (roll-out): the other kit towns' walls if they read as grates; lake reed band; cenote limestone; a re-shoot at dusk and night for the tint.

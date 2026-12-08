@@ -1,0 +1,11 @@
+# The art pass's fixed views (docs/world/ART.md "Art pass 2026-12-07"): name place x y. Day 1, 08:00, fog off.
+isdi bz_8_8 33 34
+lake bz_5_10 9 28
+marsh bz_3_8 8 36
+coast bz_7_10 54 30
+desert bz_7_1 8 6
+savanna bz_7_3 54 50
+snow bz_7_7 22 57
+cliffs bz_7_9 52 50
+cenote bz_5_5 18 55
+volcanic bz_5_8 29 32

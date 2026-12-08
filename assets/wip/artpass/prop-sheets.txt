@@ -1,0 +1,5 @@
+art/worldtiles/w1/props.png
+art/worldtiles/tarn/props.png
+art/worldtiles/west/props.png
+art/worldtiles/desert/props.png
+art/worldtiles/jungle/props.png

@@ -47,6 +47,16 @@
     return p.id;
   }
   const isNight = (world) => partOf(world) === 'night';
+  // The open world's light now: [r, g, b, strength], the part's `tint` eased from the part before over its first hour.
+  function tint(world) {
+    const ps = cal().parts || [], m = mod(world.minutes, 1440);
+    if (!ps.length || !ps.some((p) => p.tint)) return null;
+    let i = ps.length - 1;
+    ps.forEach((p, j) => { if (p.from * 60 <= m) i = j; });
+    const cur = ps[i].tint || [255, 255, 255, 0], prev = ps[(i + ps.length - 1) % ps.length].tint || [255, 255, 255, 0];
+    const k = Math.min(1, mod(m - ps[i].from * 60, 1440) / 60);
+    return cur.map((v, j) => prev[j] + (v - prev[j]) * k);
+  }
   // The night runs past midnight: its date is the evening's.
   const nightIndex = (world) => (hourOf(world) < cal().parts[0].from ? dayIndex(world) - 1 : dayIndex(world));
 
@@ -107,5 +117,5 @@
     }
   }
 
-  G.Calendar = { dateOf, dateOfIndex, moonOf, partOf, isNight, cycleOf, event, nextEvent, eventsNow, dateText, describe, test, ruleHolds };
+  G.Calendar = { dateOf, dateOfIndex, moonOf, partOf, isNight, tint, cycleOf, event, nextEvent, eventsNow, dateText, describe, test, ruleHolds };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

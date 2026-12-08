@@ -2242,7 +2242,7 @@ w1:
     # B and C (2026-11-29): fused green glass (Ibrati tomb stamp), lake ice (the Frost Line), dune ridges (coasts).
     glass: {color: "#2f7a4a", wang: glass.png, cut: glass-cut.png, over: grass}
     ice: {color: "#cfe0ee", wang: ice.png, cut: ice-cut.png, over: water}
-    dunes: {color: "#d8b060", wang: dunes.png, cut: dunes-cut.png, over: sand}
+    dunes: {color: "#d8b060", wang: dunes3.png, cut: dunes3-cut.png, over: sand}
     # 3.2 (2026-11-30; assets/wip/w1/README.md): deep sea over lake water (sea.png: PixelLab's lower is the sea, so the
     # corners are read the other way up, as swamplake; its deep water hue-shifted toward the lake's, the shallows untouched)
     # and salt crust over sand (a recolour of dunes' upper).
@@ -2300,10 +2300,10 @@ w1:
     # a canyon's walls (crag) keep the low slope, so a pass's and a gorge's floors keep their own shapes.
     # A canyon's wall: the tall granite cliff three times over, each tier stacked on the one below (its sheet's grass
     # cut away where it stands on rock), so the wall rises a face a tier.
-    crag: {like: forest, color: "#808078", wang: plain/gcliff.png, cut: plain/gcliff-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
-    cledge: {like: forest, color: "#838c96", wang: plain/gcliff.png, cut: plain/gcliff-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    csummit: {like: forest, color: "#9a9a92", wang: plain/gcliff.png, cut: plain/gcliff-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    wall: {like: forest, color: "#808078", wang: plain/gcliff.png, cut: plain/gcliff-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
+    crag: {like: forest, color: "#808078", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
+    cledge: {like: forest, color: "#838c96", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    csummit: {like: forest, color: "#9a9a92", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    wall: {like: forest, color: "#808078", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
     ledge: {color: "#838c96", wang: gledge.png, over: wall, cut: gledge-cut.png}
     summit: {color: "#dfe0df", wang: gsummit.png, over: ledge, cut: gsummit-cut.png}
     jslope: {like: forest, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}

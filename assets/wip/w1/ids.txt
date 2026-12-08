@@ -62,3 +62,6 @@ wall_insoma 3a008e6a-cd11-4027-bc28-ec883d2ed77f
 wall_muulautlu e395bdc7-6a21-4497-892d-f38ac4fee19e
 wall_ixiumu b6561559-9f80-4d3a-bc02-5f09cdfdee37
 wall_moelra dbcb31a9-28cd-4146-add4-77f72aa6b116
+gcliff2 28848880-3591-4c2d-a6b5-08a5483ae03f
+dunes2 110d75ac-43ba-42e9-88f6-287d64cbf0b2
+dunes3 b8f1176b-861f-47d8-984c-da0a1eb8843d

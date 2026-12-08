@@ -694,14 +694,33 @@
       // Fog: unlit squares fade; what has been seen but is out of the light is dim. One radial gradient round the
       // light, so the falloff has no square steps (it was filled square by square: bands a square wide). UI.noFog
       // (tools/shot.sh) leaves the map fully lit.
+      // The hour's light (the art pass, 2026-12-07): one multiply over everything drawn so far, ground, props and
+      // figures alike, so they stay one picture. sc.ambient = [r, g, b, strength].
+      const amb = sc.ambient;
+      if (amb && amb[3] > 0) {
+        const mix = (v) => Math.round(255 + (v - 255) * amb[3]);
+        ctx.save(); ctx.globalCompositeOperation = 'multiply';
+        ctx.fillStyle = `rgb(${mix(amb[0])},${mix(amb[1])},${mix(amb[2])})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
       if (sc.light && !UI.noFog) {
         const L = sc.light, cx = ox + (L.x + 0.5) * size, cy = oy + (L.y + 0.5) * size;
         const r0 = L.r * 0.45 * size, r1 = (L.r * 0.45 + 0.72 * L.r * 1.1) * size;
+        // Slate, not black, so the edge reads as distance and haze, not a hole.
         const g = ctx.createRadialGradient(cx, cy, r0, cx, cy, r1);
-        g.addColorStop(0, 'rgba(4,8,14,0)');
-        g.addColorStop(1, 'rgba(4,8,14,0.72)');
+        g.addColorStop(0, 'rgba(14,22,28,0)');
+        g.addColorStop(1, 'rgba(14,22,28,0.72)');
         ctx.fillStyle = g;
         ctx.fillRect(ox + (x0 - 1) * size, oy + (y0 - 1) * size, (cols + 3) * size, (rows + 3) * size);
+        // A torch's warm glow round the party where the hour's light is dim (night, dusk, under ground).
+        if (!amb || amb[3] >= 0.2) {
+          const t = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * 1.4 + size);
+          t.addColorStop(0, 'rgba(255,190,110,0.10)'); t.addColorStop(1, 'rgba(255,190,110,0)');
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = t;
+          ctx.fillRect(cx - r0 * 1.4 - size, cy - r0 * 1.4 - size, 2 * (r0 * 1.4 + size), 2 * (r0 * 1.4 + size));
+          ctx.restore();
+        }
       }
       // Icons over heads, bolts in flight and rising numbers sit above everything on the map.
       drawOver(ctx, sc, ox, oy, clock());

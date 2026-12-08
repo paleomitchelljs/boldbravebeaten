@@ -14,8 +14,8 @@ kits:
   saurian_house: {dir: assets/wip/cities/saurian/house/z, windows: slit}    # grey-green stone, jade band, reed thatch
   saurian_civic: {dir: assets/wip/cities/saurian/civic/z, windows: slit}    # dressed stone, serpent frieze, green tiles
   elven: {dir: assets/wip/cities/saurian/elven/z, windows: arch}            # lime plaster on timber, mossy shingles
-  barjiy_house: {dir: assets/wip/cities/barjiy/house/z, windows: slit}      # cold grey granite, black-lacquered beams, blue-grey slate
-  barjiy_civic: {dir: assets/wip/cities/barjiy/civic/z, windows: slit}      # pale dressed granite, wave frieze, cobalt porcelain tile
+  barjiy_house: {dir: assets/wip/cities/barjiy/house2/z, windows: none}     # rough granite ashlar, staggered courses, slate shingles (art pass 2026-12-07; house/ was the first, beams and rails)
+  barjiy_civic: {dir: assets/wip/cities/barjiy/civic2/z, windows: none}    # pale granite ashlar, scalloped cobalt tile (art pass 2026-12-07; civic/ was the first)
   iitanii_house: {dir: assets/wip/cities/iitanii/house2/z, windows: slit}   # red brick below, cream limestone above (2026-11-30 retry; first try `house` read all red)
   iitanii_civic: {dir: assets/wip/cities/iitanii/civic/z, windows: slit}    # pale limestone over red brick, red clay tiles
   emagrip_house: {dir: assets/wip/cities/emagrip/house/z, windows: arch}    # whitewashed plaster, arcades, white terrace

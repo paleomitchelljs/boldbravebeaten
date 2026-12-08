@@ -1139,7 +1139,8 @@ const bandSquares = (b, bi) => {
 const bandFree = (i) => !FIX[i] && !SEAL[i] && !RIM[i] && !PLAIN[i];
 const SNOWABLE = new Set(['ground', 'dry', 'woods', 'forest', 'hill', 'swamp']);
 const pitsAt = [];
-const BLOCKPREV = new Map();                             // squares a `block` rule set: what they were, and the set
+const BLOCKPREV = new Map();
+const BANDPREV = new Map();                              // squares a plain `set` rule changed: what they were                             // squares a `block` rule set: what they were, and the set
 const bandLog = [];
 const BANDID = new Int8Array(GW * GH).fill(-1);          // the smallest band (by box) over each square: its wander list and standing foes
 const bandArea = (b) => (b.box[1] - b.box[0]) * (b.box[3] - b.box[2]);
@@ -1188,6 +1189,7 @@ BANDS.forEach((b, bi) => {
         }
       } else for (const i of sq) {
         if (!fits(i) || !patch(i % GW, Math.floor(i / GW))) continue;
+        if (!BANDPREV.has(i)) BANDPREV.set(i, [CLS[i], CH[i]]);
         CLS[i] = r.set; CH[i] = chOf(i, r.set); bump(r.set);
       }
     } else if (r.frost) {
@@ -1238,6 +1240,22 @@ BANDS.forEach((b, bi) => {
   });
   bandLog.push(`${b.id}: ${sq.length} squares; ` + (Object.entries(count).map(([k, v]) => `${v} ${k}`).join(', ') || 'nothing'));
 });
+// Band patches too small to read as ground (the art pass, 2026-12-07): a corner-tile ground in a patch of fewer than
+// `terrain.minPatch` squares (default 8) draws as a rounded pillow; such a patch goes back to what it was.
+{
+  const MIN = TER.minPatch ?? 8, seen = new Uint8Array(GW * GH);
+  let n = 0;
+  for (const s0 of BANDPREV.keys()) {
+    if (seen[s0] || !BANDPREV.has(s0)) continue;
+    const k = CLS[s0], comp = [s0], q = [s0]; seen[s0] = 1;
+    while (q.length) { const i = q.pop(), x = i % GW; for (const d of [1, -1, GW, -GW]) { const j = i + d; if (j < 0 || j >= GW * GH || seen[j] || CLS[j] !== k || !BANDPREV.has(j) || Math.abs((j % GW) - x) > 1) continue; seen[j] = 1; comp.push(j); q.push(j); } }
+    if (comp.length >= MIN) continue;
+    // Not beside a cliff block: a cliff corner's tile needs one ground below it, and putting a patch back can make two.
+    if (comp.some((i) => { const x = i % GW, y = Math.floor(i / GW); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const j = I(x + dx, y + dy); if (x + dx >= 0 && y + dy >= 0 && x + dx < GW && y + dy < GH && BLOCKPREV.has(j)) return true; } return false; })) continue;
+    for (const i of comp) { const [c, h] = BANDPREV.get(i); CLS[i] = c; CH[i] = h; n++; }
+  }
+  console.log(`${n} squares of small band patches put back`);
+}
 for (const l of bandLog) console.log('band ' + l);
 
 // ---- Falls: where a river or a stream drops `terrain.falls.drop` km or more from one cell to the next, flowing south (the

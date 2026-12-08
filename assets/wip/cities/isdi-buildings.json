@@ -5,12 +5,12 @@
  "propdir": "../../towns/isdi/",
  "kits": {
   "barjiy_civic": {
-   "dir": "assets/wip/cities/barjiy/civic/z",
-   "windows": "slit"
+   "dir": "assets/wip/cities/barjiy/civic2/z",
+   "windows": "none"
   },
   "barjiy_house": {
-   "dir": "assets/wip/cities/barjiy/house/z",
-   "windows": "slit"
+   "dir": "assets/wip/cities/barjiy/house2/z",
+   "windows": "none"
   }
  },
  "sprites": {

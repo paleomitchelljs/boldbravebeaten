@@ -37,6 +37,7 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-11-30 | tile pass 2 batch 7: 20 sets (cliffs, ruin walls, interiors, farmland, forests, joins) | 500 | 3962 |
 | 2026-11-30 | step 2, 4: animations (ledger "Cycle of 2026-11-30"; the White) | 221 | 3741 |
 | 2026-11-30 | tile pass 2 batch 8: 28 sets (joins, liquid wall feet, lava deck, oasis, ground variants) + 2 re-rolls | 750 | **2991** (7009 used: check-in) |
+| 2026-12-07 | art pass pilot: gcliff2, dunes2 (rejected), dunes3, Barjiy house kit 2 | 85 | 2981 before |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
@@ -48,3 +49,5 @@ cycle (balance ≤ 3000); check in then. Order: `docs/world/ART.md` 18 (tile pas
 
 **World finish (the user, 2026-11-30):** tiles only, cap 1200 (stop at balance 1791). No sprites or animation until the
 world and dungeons are built (stand-ins fine). Spend only on sets the map work shows missing.
+
+**Art pass (the user, 2026-12-07):** up to 1000 of the ~2981 left, on re-rolls for the art pass (`docs/world/ART.md` "Art pass"): pilot in the ten views first, then roll out once the per-set yield is known. Stop at balance 1981.
