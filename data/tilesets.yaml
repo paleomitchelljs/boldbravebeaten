@@ -2209,6 +2209,8 @@ w1:
       wang: plain/jungle-marsh.png
       cut: plain/jungle-marsh-cut.png
       over: marsh
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.35
       also: [{over: sand, wang: plain/jdune.png, cut: plain/jdune-cut.png}, {over: shallows, wang: plain/streamfloor.png, cut: plain/streamfloor-cut.png}]
       decor:
         - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 112, 76, 83, 61], [plain/decor.png, 197, 76, 77, 77], [plain/decor.png, 276, 76, 73, 50]]}
