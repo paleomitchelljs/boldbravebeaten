@@ -2143,3 +2143,134 @@ minotaurRaider:
   natural: [gore]
   weapons: [greatAxe]
   traits: {size: 1.2}
+
+# ---- Ritromgago (docs/world/dungeons/ritromgago.md): the hill, the dig, the tomb.
+shrineGuard:
+  name: Shrine Guard
+  blurb: "A lizardfolk spearman of the Hegemon's Shrine Guard: lacquered scale, a long shield, salt to the knees."
+  faction: hegemony_court
+  xp: 40
+  parts: {}
+  tier: 3
+  level: 4
+  glyph: "🦎"
+  sprite: {art: lizardfolk-warrior, kind: orc_warrior, tint: "#9a6a4a"}
+  loot: humanoid_purse
+  attrs: {STR: 8, CON: 8, DEX: 5, SPD: 5, INT: 5, WIL: 6, WIS: 5, CHA: 4}
+  skills: {melee: 2, block: 1, perception: 2}
+  natural: [tail]
+  weapons: [spear]
+  armorItem: {type: leather, coverage: half}
+  craft: average
+mujugaziRider:
+  name: Mujugazi rider
+  blurb: "A horde raider off the flats, on foot among the pans: short bow, long knife, a salt-crusted scarf. Hits the stragglers."
+  faction: cutthroats
+  xp: 35
+  parts: {}
+  tier: 1
+  level: 4
+  glyph: "🏹"
+  sprite: {art: thief, kind: rogue, tint: "#b89a6a"}
+  loot: humanoid_purse
+  attrs: {STR: 6, CON: 8, DEX: 7, SPD: 7, INT: 5, WIL: 5, WIS: 6, CHA: 4}
+  skills: {melee: 3, ranged: 4, evasion: 2, stealth: 2}
+  weapons: [shortbow, dagger]
+  armorItem: {type: leather, coverage: half}
+  craft: average
+saltCrab:
+  name: Salt crab
+  blurb: "A crab the size of a shield, white as the pans. Lies in the brine pools; pincers that crack a shin."
+  faction: wilds
+  xp: 30
+  parts: {beetle_chitin: [0, 1]}
+  tier: 2
+  level: 4
+  glyph: "🦀"
+  sprite: {art: lava-beetle, kind: orc, scale: 0.9, tint: "#ece8dc"}
+  attrs: {STR: 6, CON: 6, DEX: 4, SPD: 5, INT: 1, WIS: 3, CHA: 1}
+  skills: {melee: 2}
+  natural: [mandibles]
+  armor: chitin
+  traits: {}
+  feats: {}
+deadDigger:
+  name: Dead digger
+  blurb: "A salt worker's dead, hired from the family: a pick, an apron, a shift-tag on the wrist. Works until told, fights until broken."
+  faction: grave_cult
+  xp: 25
+  parts: {bone_dust: [1, 2]}
+  tier: 2
+  level: 5
+  glyph: "💀"
+  sprite: {art: lizardfolk-skeleton, kind: skeleton}
+  attrs: {STR: 6, CON: 5, DEX: 5, SPD: 5, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 2}
+  natural: [tail]
+  weapons: [warhammer]
+  craft: poor
+  traits: {tireless: true, undead: true, resist: {P: 0, S: 0.5}, finishes: true}
+  feats: {}
+  keepUnarmed: true
+saltMummy:
+  name: Kin salt-mummy
+  blurb: "A slayer's descendant, buried in salt eight thousand years and crusted white. Hits like a ram and breaks like glass: hammers, not blades."
+  faction: grave_cult
+  xp: 70
+  tier: 3
+  level: 6
+  glyph: "🧟"
+  sprite: {art: froglok-zombie, kind: skeleton, tint: "#ece8dc"}
+  attrs: {STR: 12, CON: 9, DEX: 4, SPD: 4, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 3, athletics: 3}
+  natural: [claws]
+  traits: {tireless: true, undead: true, resist: {P: 0.5, S: 0.5, B: 1.5}, finishes: true}
+  feats: {}
+  policy: {grappler: true}
+slayerNine:
+  name: One of the Nine
+  blurb: "A slayer of the First Slain, salt-mummified in a niche beside the bones. A stone spear that once killed a dragon. Back at dawn."
+  faction: slayers_nine
+  xp: 200
+  tier: 4
+  level: 8
+  glyph: "🗡"
+  sprite: {art: mummy-lord, kind: skeleton_warrior, tint: "#e0dccf"}
+  attrs: {STR: 13, CON: 11, DEX: 6, SPD: 6, INT: 6, WIL: 9, WIS: 6, CHA: 4}
+  skills: {melee: 6, athletics: 3, perception: 3}
+  natural: [tail]
+  weapons: [heavySpear]
+  traits: {tireless: true, undead: true, resist: {P: 0.5, S: 0.5, fire: 1.5}, finishes: true}
+  feats: {}
+brineWarden:
+  name: Brine warden
+  blurb: "A salt golem the Mujumbua priests set on the tomb floor: rock salt and old iron. Blades and fire do nothing; a hammer splits it."
+  faction: slayers_nine
+  xp: 140
+  parts: {golem_stone: [1, 2]}
+  tier: 3
+  level: 8
+  glyph: "🗿"
+  sprite: {art: stone-golem, kind: skeleton_warrior, scale: 1.5, tint: "#ece8dc"}
+  attrs: {STR: 13, CON: 12, DEX: 3, SPD: 3, INT: 1, WIS: 1, CHA: 1}
+  skills: {melee: 7}
+  natural: [golemFists]
+  armor: golemBody
+  traits: {size: 1.3, tireless: true, golem: true, resist: {S: 0, B: 1.5, fire: 0, mind: 0, life: 0}}
+  feats: {}
+ritePilgrim:
+  name: Pilgrim of the Rite
+  blurb: "A lizardfolk pilgrim with a spear-shaft to plant and a cudgel for Mourners. Loud, devout, fond of the riot."
+  faction: hegemony_court
+  xp: 12
+  parts: {}
+  tier: 2
+  level: 2
+  glyph: "🦎"
+  sprite: {art: lizardfolk-alt, kind: rogue}
+  loot: humanoid_purse
+  attrs: {STR: 6, CON: 6, DEX: 5, SPD: 5, INT: 4, WIL: 5, WIS: 4, CHA: 5}
+  skills: {melee: 1}
+  natural: [tail]
+  weapons: [club]
+  craft: poor

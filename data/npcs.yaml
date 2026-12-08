@@ -2813,3 +2813,246 @@ lab_mourner:
       kind: info
       sets: [mourner_grandson]
       text: "Taken last spring, on the shore. They say the taken keep their first life for a year. The year is nearly up. If you go in, find him. Ask him his name before he forgets it."
+
+# ---- Ritromgago (docs/world/dungeons/ritromgago.md). Bible: dungeons_dead.md "Ritromgago".
+luwofesho:
+  name: Keeper Luwofesho
+  title: Priest of the Slayers' Rite
+  faction: hegemony_court
+  sprite: {art: lizardfolk-varanus, kind: priest, tint: "#c8a060"}
+  glyph: "🗡"
+  look: A heavy old varanus in a priest's sash sewn with nine spear-heads, a reliquary box under one arm.
+  attrs: {WIS: 6, WIL: 6, CHA: 7, INT: 6}
+  disposition: 1
+  willingness: 3
+  courage: 4
+  patience: 6
+  temperament: [venal]
+  interests: [the Rite, coin]
+  greeting: "Nine struck, and the beast fell! Plant a spear, pilgrim. Shafts are two coppers at the stall."
+  topics:
+    - {id: rite, label: "What is the Rite?", need: 1, kind: info, text: "Nine of our people killed the First Slain on this hill. The gods' first child, the Mourners call it. We call it the beast that fell. Every year, the Feast of the Spear: a thousand shafts and a riot, if the Mourners come."}
+    - {id: chips, label: "Do you sell anything real?", need: 5, kind: info, tag: coin, lie: true, sets: [rm_chips_known], text: "The salt at the stalls is salt. But for a friend of the Rite, a chip of true bone. Forty silver, and you did not buy it here."}
+    - {id: source, label: "We found where the chips come from.", need: 2, kind: favor, requires: {flag: rm_chips_source}, once: true, sets: [rm_keeper_owes], standing: {hegemony_court: -5}, text: "Keep your voice down. The kin do not miss a finger. The Captain would. Here: the Drain is mine, and so is your silence. Name what you want, later."}
+thawazhome:
+  name: Captain Thawazhome
+  title: Of the Shrine Guard
+  faction: hegemony_court
+  sprite: {art: lizardfolk-knight, kind: knight}
+  glyph: "🛡"
+  look: A tall green lizardfolk in lacquered scale, a duty roll in one claw and a spear in the other.
+  attrs: {WIS: 6, WIL: 8, CHA: 5, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 8
+  patience: 5
+  temperament: [loyal]
+  interests: [order, the Hegemon]
+  greeting: "Forty of us, one hill, a hundred thousand pilgrims. State your business short."
+  topics:
+    - {id: hill, label: "Who guards what here?", need: 1, kind: info, text: "The shrine is the Hegemon's by old right. The ground round it, Dawiwewo, the Mujugazi and Ejuwo all claim. The riders take stragglers on the pans. Keep to the road."}
+    - {id: dig, label: "Someone is digging under the hill.", need: 3, kind: favor, requires: {any: [{item: jabiku_ledger}, {flag: rm_ledger_taken}]}, once: true, sets: [rm_guard_told], standing: {hegemony_court: 15}, text: "A ledger of the dead, paid in Venril's silver, under my shrine. Sergeant Ngoro had the Old Workings. He will answer for that. When you go down again, the Guard goes with you."}
+    - {id: wage, label: "The salt workers are striking for a wage.", need: 5, kind: favor, tag: order, once: true, sets: [rm_wage_promised], standing: {hegemony_court: 5, salt_workers: 10}, text: "A strike on the Hegemon's pans is a riot I have to put down. A wage is cheaper. Tell Tenga the Court will pay a living rate, and I will see it paid."}
+odo_farzil:
+  name: Odo Farzil
+  title: The Assay's moneychanger
+  faction: assay
+  sprite: {art: ambassador, kind: merchant}
+  glyph: "⚖"
+  look: A small human from Barjiy in a grey coat, scales on the table, a receipt book chained to his wrist.
+  attrs: {WIS: 6, WIL: 6, CHA: 7, INT: 8}
+  disposition: 1
+  willingness: 4
+  courage: 3
+  patience: 8
+  temperament: [venal]
+  interests: [commission]
+  greeting: "Silver, gold, Hegemony scrip, Barjiy crowns. Every coin weighed, every weight fair."
+  topics:
+    - {id: stone, label: "We heard the Assay holds a key.", need: 4, kind: info, tag: commission, sets: [rm_lockstone_known], text: "The lockstone. A widow sold it us with a map, to pay her children's debts. There will be an auction: a necromancer has bid, and a quiet lady from the east. Kesvar Daap's terms: the highest purse, cash."}
+    - {id: buy, label: "Outbid them. (300 gold)", need: 4, kind: trade, requires: {flag: rm_lockstone_known, gold: 300}, once: true, takes_gold: 300, gives: {good: lockstone}, sets: [rm_lockstone_bought], standing: {assay: 10}, text: "Sold, to the party with the purse. I did not ask what it opens. I would rather not know."}
+enyo:
+  name: Brother Enyo
+  title: Of the Patient, keeper of the Quiet House
+  faction: patient
+  sprite: {art: old-man, kind: priest, tint: "#8a8a7a"}
+  glyph: "🕯"
+  look: A soft-voiced human in undyed wool. Every bed in the Quiet House is full, and every one is clean.
+  attrs: {WIS: 8, WIL: 7, CHA: 6, INT: 7}
+  disposition: 1
+  willingness: 3
+  courage: 4
+  patience: 9
+  temperament: [moral]
+  interests: [the Long Peace, the dying]
+  greeting: "Sit. Most who come here are dying. You are not, yet. That is a kindness too."
+  topics:
+    - {id: house, label: "Who stays here?", need: 1, kind: info, text: "Pilgrims who walked too far to walk home. We nurse them. When they are ready, we send them to rest."}
+    - {id: rest, label: "Where do you send them?", need: 6, kind: info, tag: the dying, sets: [enyo_ledger_known], text: "Down. They dig, after. They asked to. A death that does nothing is a waste the Long Peace cannot afford. I keep a ledger; every name is willing."}
+    - {id: peace, label: "Argue the Long Peace with him", need: 8, kind: favor, requires: {flag: enyo_ledger_known}, once: true, sets: [enyo_doubts], standing: {patient: -5}, text: "You think the dead should rest because they are tired. I think they should rest because they are finished. Perhaps these were not. I will send no more down until I know."}
+yozha:
+  name: Mother Yozha
+  title: Of the Mourners
+  faction: hegemony_temple
+  sprite: {art: dragonborn-blue, kind: priest, tint: "#a04040"}
+  glyph: "🎐"
+  look: A grey-scaled dragonborn singer with red cords braided into her crest.
+  attrs: {WIS: 8, WIL: 7, CHA: 8, INT: 6}
+  disposition: 2
+  willingness: 4
+  courage: 6
+  patience: 8
+  temperament: [moral]
+  interests: [the First Slain, grief]
+  greeting: "They come to sing the killing. We come to grieve it. Both of us are right to come."
+  topics:
+    - {id: grief, label: "Why grieve a dragon?", need: 1, kind: info, text: "The gods' first child. Nine people killed it for its name, and the cities wore it for eight thousand years: skull, heart, scales, claws. We tie red cords on their spears so the hill remembers who it was."}
+    - {id: shelter, label: "Can we stay at your camp?", need: 4, kind: pass, once: true, sets: [yozha_shelter], standing: {hegemony_temple: 5}, text: "Our fire is yours. Leave your spears outside the ring."}
+lumbe:
+  name: Lumbe
+  title: A Mourner novice
+  faction: ~
+  sprite: {art: dragonfolk-short, kind: priest, tint: "#8a6a50"}
+  glyph: "🧶"
+  look: A young dragonborn with red cords over one arm, who watches everyone who comes up the north road.
+  attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 7}
+  disposition: 1
+  willingness: 2
+  courage: 5
+  patience: 6
+  temperament: [loyal]
+  interests: [the kin, the bones]
+  greeting: "Are you pilgrims? You do not walk like pilgrims."
+  topics:
+    - {id: cords, label: "Why the cords?", need: 1, kind: info, text: "So it knows we remember. One day it should go home to its kin. That is what Mother says. Mostly."}
+    - {id: ring, label: "Who do you really write to?", need: 7, kind: info, lie: true, sets: [lumbe_ring_known], text: "To people who think the First Slain should be returned. East. I tell them who comes to the hill. I have told them about you already."}
+tenga:
+  name: Tenga
+  title: Foreman of the salt workers
+  faction: salt_workers
+  sprite: {art: lizardfolk-alt, kind: rogue, tint: "#c8c0a8"}
+  glyph: "🧂"
+  look: A broad lizardfolk raker, salt to the shoulders, a wide straw hat and a tally-stick on a cord.
+  attrs: {WIS: 5, WIL: 7, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 2
+  courage: 6
+  patience: 4
+  temperament: [venal]
+  interests: [a wage, the pans]
+  greeting: "The Hegemony pays us in salt and scrip. The man under the hill pays coin. Guess who we work for."
+  topics:
+    - {id: strike, label: "Why the strike?", need: 1, kind: info, text: "A raker's day buys half a raker's dinner. We put the rakes down. Meanwhile our dead dig for a necromancer, and their families eat. My own mother is down there, captain of them."}
+    - {id: wage, label: "The Court will pay a living wage.", need: 2, kind: favor, requires: {flag: rm_wage_promised}, once: true, sets: [rm_strike_won], standing: {salt_workers: 20}, text: "From the Captain's own mouth? Then we rake for the living. And no more of ours go down. I will go and fetch my mother home myself."}
+    - {id: mother, label: "Come down and release your mother.", need: 3, kind: favor, requires: {flag: rm_strike_won}, once: true, sets: [rm_ama_released], standing: {salt_workers: 10}, text: "I went down. She knew me. She put down her tally-stick and lay down in the cut, and the others with her. They were paid for, she said, and now they are not. (Ama and her diggers will not fight you.)"}
+azhela:
+  name: Azhela
+  title: Nzhola's widow
+  faction: salt_workers
+  sprite: {art: lizardfolk-alt-purple, kind: rogue, tint: "#a8a090"}
+  glyph: "🪢"
+  look: A thin lizardfolk woman mending a rake-head, two children asleep against her.
+  attrs: {WIS: 6, WIL: 6, CHA: 5, INT: 6}
+  disposition: 0
+  willingness: 2
+  courage: 4
+  patience: 5
+  temperament: [moral]
+  interests: [her husband, her children]
+  greeting: "If you are buying, I have sold everything already."
+  topics:
+    - {id: nzhola, label: "Your husband?", need: 2, kind: info, text: "Nzhola the Saltrat. He found a door under the pans and came out with gold older than cities. He went back. I sold his stone and his map to the Assay to pay his debts. Bring him up, if you go down. I want him buried in the sun."}
+    - {id: body, label: "We found Nzhola.", need: 1, kind: favor, requires: {flag: nzhola_found}, once: true, sets: [rm_order_known], standing: {salt_workers: 15}, text: "Then he can rest. He used to say the song was the door. Here, listen: nine verses, nine names, nine strokes of the rake. Every raker on the pans sings it, and none of us knew. The order of the names is the order of the turns."}
+ngoro:
+  name: Sergeant Ngoro
+  title: Of the Shrine Guard
+  faction: hegemony_court
+  sprite: {art: lizardfolk-warrior, kind: warrior, tint: "#7a5a3a"}
+  glyph: "🪙"
+  look: A tired Shrine Guard sergeant leaning on his spear at the Old Workings, his purse very new.
+  attrs: {WIS: 5, WIL: 4, CHA: 5, INT: 5}
+  disposition: 0
+  willingness: 3
+  courage: 3
+  patience: 4
+  temperament: [venal, fearful]
+  interests: [his debts]
+  greeting: "Workings are closed. Salt falls. Very dangerous. Very closed."
+  topics:
+    - {id: bribe, label: "We'll make it worth looking away. (20 gold)", need: 2, kind: pass, tag: his debts, requires: {gold: 20}, once: true, takes_gold: 20, sets: [ngoro_paid], text: "What workings? I see pans. I see sky. Mind the third step, it's gone."}
+    - {id: captain, label: "Does the Captain know who pays you?", need: 4, kind: info, lie: true, sets: [ngoro_turned], text: "No. And she won't, will she? The man under the hill pays my dice debts. That's all. I don't go down there. I just don't look."}
+jabiku_dig:
+  name: Jabiku
+  title: At the Counting House
+  faction: grave_cult
+  sprite: {art: jabiku, kind: priest}
+  glyph: "⛏"
+  look: Lean and smallish, salt to the elbows, a notched crest. A digger's apron over a necromancer's grey, finger-bone charms each labelled, a hooded brass lantern, a very good shovel.
+  attrs: {WIS: 6, WIL: 8, CHA: 7, INT: 8}
+  disposition: 2
+  willingness: 3
+  courage: 5
+  patience: 6
+  temperament: [moral]
+  interests: [the First Slain, bones]
+  greeting: "Mind your feet, that's somebody's grandmother. Come in, come in. Are you here about the door?"
+  topics:
+    - {id: dig, label: "What are you digging for?", need: 1, kind: info, text: "The First Slain. The Temple sings to it. I'd rather it could hear. Every bone wants to be found; it's the one thing they all agree on."}
+    - {id: pay, label: "You pay the dead?", need: 2, kind: info, text: "I pay their families. Better than the Hegemony pays the living. Ask Tenga. Ask his mother: she's my captain."}
+    - {id: venril, label: "What does Venril want with it?", need: 6, kind: info, text: "I've never asked. ... No. I'll tell you why: because I don't want to hear the answer."}
+    - {id: gallery, label: "Open the long gallery to the salt caves", need: 4, kind: favor, once: true, sets: [salt_long_open], text: "The old west gallery? My diggers are half through the fall already. I'll put a shift on it. Go and come as you like."}
+    - {id: answer, label: "We asked Venril. Here is his answer.", need: 3, kind: favor, requires: {flag: venril_answer_known}, once: true, sets: [ritromgago_done], text: "That's not a god coming home. That's a weapon. ... I'll stop. I'll pay off the dead and stop. If you'll have me, I'll come with you; I'm good with the hurt and the dying."}
+    - {id: temple, label: "The High Priestess will take you back.", need: 3, kind: favor, requires: {flag: zhulu_takes_jabiku}, once: true, sets: [ritromgago_done], text: "She said that? After what I said to her? ... Then I'll go home and sing to it, like the rest. But not yet. You'll want a healer first."}
+rm_brother:
+  name: A Patient brother
+  title: At the Counting House
+  faction: patient
+  sprite: {art: old-man, kind: priest, tint: "#6a6a5a"}
+  glyph: "🪙"
+  look: A quiet human in undyed wool counting coin into boxes, one box per family.
+  attrs: {WIS: 6, WIL: 6, CHA: 5, INT: 6}
+  disposition: 1
+  willingness: 3
+  courage: 3
+  patience: 9
+  temperament: [moral]
+  interests: [the Long Peace]
+  greeting: "Every box goes up the stair on the last day of the month. Not one coin short."
+  topics:
+    - {id: boxes, label: "Who pays?", need: 3, kind: info, text: "The master's master, in the east. Venril. The coin is good. The work is useful. Brother Enyo sends us the willing."}
+ama:
+  name: Ama
+  title: Captain of the dead diggers
+  faction: grave_cult
+  sprite: {art: lizardfolk-skeleton, kind: skeleton, scale: 1.2, tint: "#c8b890"}
+  glyph: "🦴"
+  look: A dead lizardfolk raker, salt-white, a tally-stick in her hand and her son's hat on her skull.
+  attrs: {WIS: 5, WIL: 8, CHA: 3, INT: 4}
+  disposition: -1
+  willingness: 1
+  courage: 9
+  patience: 3
+  temperament: [loyal]
+  interests: [the work, her son]
+  greeting: "Paid for, and not finished. Out of the cut."
+  topics:
+    - {id: son, label: "Tenga is your son?", need: 1, kind: info, text: "Tenga. He sold me to the work. It was a good price. The children eat. Tell him the hat still fits."}
+old_fire:
+  name: Old Fire
+  title: Muuzemulelo, first of the Nine
+  faction: slayers_nine
+  sprite: {art: mummy-lord, kind: skeleton_warrior, scale: 1.25, tint: "#f0e0c0"}
+  glyph: "🔥"
+  look: A salt-mummy in the shape of a lizardfolk warrior, a cracked stone spear across its knees, eyes like coals in salt.
+  attrs: {WIS: 9, WIL: 10, CHA: 6, INT: 7}
+  disposition: -2
+  willingness: 1
+  courage: 10
+  patience: 2
+  temperament: [loyal]
+  interests: [the oath, the bones]
+  greeting: "We killed it once. Who comes for the bones?"
+  topics:
+    - {id: oath, label: "What is your oath?", need: 1, kind: info, text: "To keep it dead. The skull went to a throne, the heart to a temple, the scales to crowns. The bones stay. If it must be killed again, we will hold the spear."}
+    - {id: names, label: "Speak the Nine's names, in order", need: 1, kind: favor, requires: {flag: rm_order_known}, once: true, sets: [rm_nine_named], standing: {slayers_nine: 20}, text: "The raking song. The rakers kept our names in a work song, eight thousand years, and never knew. ... Our hands are stayed. Keep the bones here, or end them, and we stand with you."}
+    - {id: bones, label: "We came to take the bones.", need: 1, kind: info, text: "Then you came to die here, and come back at dawn with us, and hold a spear for the rest of the world's long night."}

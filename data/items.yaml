@@ -172,6 +172,12 @@ goods:
   shade_ash:
     {name: Shade ash, kind: part, value: 40, rarity: rare, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
+  lockstone:
+    {name: The lockstone, kind: key, value: 1, rarity: rare, blurb: "A carved stone key from a kin grave, warm to the hand. Nzhola's. Turns the Nine-Lock Door, if you know the order."}
+  jabiku_ledger:
+    {name: Jabiku's ledger, kind: book, value: 1, rarity: rare, sets: [rm_ledger_taken], text: "Every dead digger by name: family, shift, coin paid. Tenga's mother Ama on the first page. Paid in Venril's silver.", blurb: "Proof of the dig, for the Hegemony or anyone."}
+  nzhola_notes:
+    {name: Nzhola's notes, kind: book, value: 1, rarity: rare, sets: [rm_order_known], text: "A salt worker's scrawl: the nine verses of the raking song, and beside each a slayer's name and a mark like a key's turn. \"Song is the door. Door is the song.\"", blurb: "The raking song, written down by the man who found the door."}
   cellar_key:
     {name: Cellar key, kind: key, value: 1, rarity: common, blurb: "Brass, new. The smuggler captain's key to the bricked arch under the mill."}
   pen_key:
@@ -188,6 +194,17 @@ goods:
     {name: Dragon scale, kind: part, value: 400, rarity: very rare, blurb: "A scale like a black-red shield, warm to the touch."}
 
 tables:
+  # Ritromgago
+  nzhola_camp:
+    - {w: 1, good: nzhola_notes}
+  first_gold:
+    - {w: 1, gold: [20, 50]}
+  jabiku_desk:
+    - {w: 1, good: jabiku_ledger}
+  slayer_hoard:
+    - {w: 4, gold: [80, 200]}
+    - {w: 2, table: relic_cache}
+    - {w: 1, weapon: heavySpear, craft: master}
   # The High Road pass
   company_plate:
     - {w: 1, armor: plate, material: iron, coverage: half, craft: master}

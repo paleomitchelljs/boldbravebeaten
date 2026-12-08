@@ -1,7 +1,7 @@
 # Ritromgago
-Status: draft (2026-11-30). Bible: `dungeons_dead.md` "Ritromgago" (areas 1-3, "The lock", "The Nine", "Jabiku", "Turning Jabiku", "Allies", "Three ways through", "Ties", "Revisits", "Art"); `dungeons_road_wastes.md` "Smaller perils" (salt caves); `cities_north.md` Numbagagu (Tier II escort lead). Dates: none used (the bible gives the slaying two years: `ibrati_tomb.md` Ruling 6).
+Status: ruled 2026-12-05 (defaults); built 2026-12-07. Was: draft (2026-11-30). Bible: `dungeons_dead.md` "Ritromgago" (areas 1-3, "The lock", "The Nine", "Jabiku", "Turning Jabiku", "Allies", "Three ways through", "Ties", "Revisits", "Art"); `dungeons_road_wastes.md` "Smaller perils" (salt caves); `cities_north.md` Numbagagu (Tier II escort lead). Dates: none used (the bible gives the slaying two years: `ibrati_tomb.md` Ruling 6).
 
-Tier II-IV. Door: bz_2_7 [10,35], road `numbagagu` (OVERWORLD §4, §7; upper shrine). Second way in: the salt caves' long gallery (`salt_caves.md` area 3, flag `salt_long_open`). Open land L2, area 1 L4 (gap +2: pilgrims and the Guard are the tell; a pilgrim road, not a wall). Jabiku joins after (§8, D8; `start.yaml` `jabiku`, `place: bz_2_7 [9,35]`, `join: {flag: ritromgago_done}`).
+Tier II-IV. Site: overlay on bz_2_7/bz_2_6, centre moved to [-81.8, 8.7] (was 9.8: the stamp would lie over the salt caves and Shezheua); road `numbagagu` (OVERWORLD §4, §7; upper shrine). Second way in: the salt caves' long gallery (`salt_caves.md` area 3, flag `salt_long_open`). Open land L2, area 1 L4 (gap +2: pilgrims and the Guard are the tell; a pilgrim road, not a wall). Jabiku joins after (§8, D8; `start.yaml` `jabiku`, `place: bz_2_7 [6,58]` (by the Old Workings head), `join: {flag: ritromgago_done}`).
 
 Settlement rule (CLAUDE.md): the shrine and Tlumbemuzhe are an open-world cluster walked on the slot (overlay, no map); the dig and tomb lie underground behind surface mouths (Old Workings head, Drain mouth). No picture stands for the hill.
 
@@ -20,7 +20,7 @@ Levels: §6 (II 4-5, III 6-7, IV 8-10). Footprints are the bible's (Ruling 5).
 ## Entrances and links
 | From | To | How |
 |---|---|---|
-| `numbagagu` road | 1 | bz_2_7 [10,35]; the hill rises where jungle meets salt |
+| `numbagagu` road | 1 | E road into Tlumbemuzhe; the hill rises where jungle meets salt |
 | `shezheua` road (north), `mozhimonyo` road (west) | 1 | the hill's other road ends (bible map W/E/N) |
 | 1 Old Workings head | 2 | stair down at the pans' edge; Sergeant Ngoro looks away for a price |
 | 1 Drain mouth (hidden in the north face) | 1d -> 2 (kin graves end) | crawl; skips the Guard and the Counting House |
@@ -55,7 +55,7 @@ He joins after the dig is resolved, not the tomb. Dialogue sets `ritromgago_done
 | 5 kill | no recruit | no |
 | 6 leave him to dig | no recruit | no |
 
-On set: his recruit square moves from the door [9,35] to the Old Workings head (a `place`/`at` edit; `pitch` unchanged). Nothing sets the flag yet (HANDOFF world 3.6). His recruit level 1 vs the dig's L6-7: the gap every follower has; not planned here.
+His recruit square: bz_2_7 [6,58], by the Old Workings head (done at build). Setters: `jabiku_dig` topics `answer` (`venril_answer_known`) and `temple` (`zhulu_takes_jabiku`); nothing sets those two yet. His recruit level 1 vs the dig's L6-7: the gap every follower has; not planned here.
 
 ## Reused
 Nothing built. Art: `jabiku`, `lizardfolk-warrior` (Guard), `lizardfolk-alt`/`-alt2` (pilgrims, salt workers), `lizardfolk-skeleton` (dead diggers), `mummy-lord` (the Nine), `stone-golem` tinted white (brine wardens), `Nagafen` skeleton art (the Remnant's dream), `froglok-zombie` tint (salt-mummy stand-in). Monsters: `mummy` (kin salt-mummy), `skeleton`, `stoneGolem`, `rustBeetle` (stand-in `brineCrawler`, shared with `salt_caves.md`), `militia` base (Guard), `bandit` base (riders). Tilesets: `temple/` (Spear House), `cinder/` recoloured grey-white (dig; same as salt caves), salt class (OVERWORLD §5) for the pans. Claw daggers sold to the Lodge: `ibrati_tomb.md`.
@@ -95,9 +95,23 @@ node tools/pace.js rm_hill ; node tools/pace.js rm_dig ; node tools/pace.js rm_t
 Target: party of 3 at L4 clears 1 with one rest; 2 at L6 with the dead and kin fighting each other; 3 at L8, not swept (the Nine return at dawn). Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [ ] maps - [ ] data - [ ] art - [ ] tiers - [ ] crawl - [ ] pace - [ ] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, 3 doors) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Rulings wanted
+## Built (2026-12-07)
+| Area | Place | What |
+|---|---|---|
+| 1 | layout site `ritromgago` (bz_2_7/bz_2_6): bible grid at 1.5x, 60 × 28, salt crust, hill, jungle | Spear House (`@`, note) and offerings; Field of Spears (`stakes` props, solid, lanes kept); Keeper Luwofesho; north-road Guard (docile); barracks (Guard + Captain Thawazhome, docile, parley); Tlumbemuzhe streets (inn, relic stalls, Odo Farzil, Quiet House/Enyo); Mourners' camp (Yozha, Lumbe, hymn note); salt workers' camp (Tenga, Azhela); rakers (`raking_song_heard`); Rite pilgrims (docile); Mujugazi riders; brine pools (salt crabs); jungle-edge note; Drain mouth `ᚣ`; Old Workings head `ᚬ` and Sergeant Ngoro |
+| 1d | `rm_drain` 30 × 14 | hacked niche (`rm_chips_source`), salt-mummy (asleep), crabs, wet-salt note; on to the dig's kin graves |
+| 2 | `rm_dig` 80 × 29 (grid 2x) | Pillar Halls, west stair to `salt_long`; diggers on shift (docile, peace `rm_dig_flooded`); Brine Sump sluice (`rm_dig_flooded`); Counting House (Jabiku `jabiku_dig`, Patient brother, shift-board, writing-box: `jabiku_ledger`); the cut (shift; Ama, docile, parley; both peace `rm_ama_released`); Kin Graves (2 mummy rows asleep, grave goods); Nzhola's camp (`nzhola_found`, `nzhola_notes`, 1535 gold); Drain's end; carvings; Nine-Lock Door; stair down |
+| 3 | `rm_tomb` 80 × 32 (grid 2x) | skeleton (ribs walkable props, spine and wings rubble), neck, open chest, tail; Wing Lake and Hoard Floor (`slayer_hoard` x2); 8 niches (one slayer each) and Old Fire's (two), docile, parley `old_fire`, peace `rm_nine_named`; Oath tablet (`rm_oath_read`); Dreaming Ledge (`rm_dream_seen`); 2 brine wardens |
+
+Ways: Nine-Lock Door alts: lockstone (Odo, 300 gold after `rm_lockstone_known`) + `rm_order_known` (Azhela after `nzhola_found`, or reading `nzhola_notes`); `first_slain_name` (no setter); break it at party level 8 (sets `rm_dig_flooded`, `rm_nine_woken`). `salt_long` fall: force TN 13 or `salt_long_open` (Jabiku's `gallery` topic) (Ruling 1). Talk chain: Thawazhome `wage` -> Tenga `wage` (`rm_strike_won`) -> `mother` (`rm_ama_released`). Thawazhome `dig` needs the ledger (`rm_guard_told`). Old Fire `names` needs `rm_order_known`.
+
+New: monsters `shrineGuard`, `mujugaziRider`, `saltCrab`, `deadDigger`, `saltMummy`, `slayerNine`, `brineWarden`, `ritePilgrim`; factions `salt_workers`, `slayers_nine`; goods `lockstone`, `jabiku_ledger`, `nzhola_notes`; tables `nzhola_camp`, `first_gold`, `jabiku_desk`, `slayer_hoard`; 13 NPCs. Riders under `cutthroats` (no Mujugazi faction). Mourners under `hegemony_temple`.
+
+Departures: area 1 at 1.5x, not 84 × 60 (slot room); dig and tomb grids at 2x, not 70 × 60 / 60 × 84 (as the labyrinth). Site moved 1.1° south. Not built: Feast riot (calendar), the strike as an event, Guard storm, Nine at dawn (Ruling 4), Remnant, Dream stages, bones' fate (Ruling 7), Ngoro's bribe has no gate (the Old Workings are open), auction rivals.
+
+## Rulings (the user, 2026-12-05: all defaults)
 1. Who opens the salt-caves link? Recommend either end: Jabiku's diggers break it from the dig side (event at the Counting House), or the party digs it from the salt caves; both set `salt_long_open`.
 2. **Ruled yes (the user, 2026-11-30).** `ritromgago_done` setter: dig resolved, Jabiku alive and stopped (roads 1, 4, and 2 if stopped). Recommend yes; roads 3, 5, 6 lose the recruit. Dialogue sets it; no code.
 3. Tier II door, III dig behind a II stub (gap +2): no wall, a tell (shift-bell, bones on the path). Recommend accept.

@@ -28,7 +28,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
 
 - [ ] Starts (3.5): start blurbs are draft one-liners.
-- [ ] Followers (3.6): flags nothing sets yet: `ritromgago_done`, `ibrati_lodge_standing` (no Lodge faction).
+- [ ] Followers (3.6): flags nothing sets yet: `ritromgago_done` (Jabiku topics wait on Venril/Numbagagu flags), `ibrati_lodge_standing` (no Lodge faction).
   Kalavar: cage at the mud pits, bz_7_9 [11, 29] (High Road, 2026-12-05). New Game offers every preset:
   ruled (the user, 2026-11-30): Beren, Cyrus, Lorc always pickable, not the only ones. Flags: `DUNGEONS.md` list.
 
@@ -56,6 +56,13 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Ngoumigami), Edhavab 0.5° E, Udhavab 1.8° E, Eimouch 1° E. Gaps < 3 squares left: Insoma-Inggomi 1.9,
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
+
+## Ritromgago (5.1 row 11, built 2026-12-07)
+- [ ] User to play: site `ritromgago` (bz_2_7/bz_2_6), Drain, dig, tomb; salt caves long gallery to the dig.
+- [ ] Not built: Feast riot, strike event, Guard storm, Nine at dawn, Remnant, Dream stages, bones' fate, auction rivals.
+- [ ] Off tier: `shrineGuard` M 1.0 (target 0.6), `brineWarden` M 1.0 (2; two per encounter), `mujugaziRider` 0.28
+  (0.6; three per encounter). Tier fields set to measured.
+- [ ] Jabiku's join setters (`venril_answer_known`, `zhulu_takes_jabiku`) and `first_slain_name` have no setter.
 
 ## Labyrinth (5.1 row 10, areas 1-2 built 2026-12-05)
 - [ ] User to play: site `labyrinth` (bz_4_9/bz_4_10), the Horn-Halls.
@@ -133,7 +140,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   citizens in any menu record. Shezheua moved 1° south (its stamp lay over Zhomelonga's
   gate). Migbo side 10 -> 14 (six doors).
 - [ ] Doors marked "(phase 5)" are props leading nowhere: ice fortress, labyrinth, Ingouma, Ngoumigami, Shegambea,
-  Inggomi, Ritromgago, Ihizingo, salted fields, Ibrati, salt caves, Omomi, Namba, Nombangom catacombs, gnoll burrows.
+  Inggomi, Ihizingo, salted fields, Ibrati, salt caves, Omomi, Namba, Nombangom catacombs, gnoll burrows.
 - [ ] Off the overworld since 3.1: the minotaur gorge (labyrinth phase 5), the spectres (D5: to Ngoumigami). Nsouga
   camp-town and Eirenoumbe not laid (moving-site rule; a mark only).
 - [ ] Sharjavar: a widening in the pass with toll houses, not a walled city (stockade wall: ART.md 17, C).

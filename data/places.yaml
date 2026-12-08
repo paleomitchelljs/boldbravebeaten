@@ -4015,19 +4015,20 @@ salt_works:
 salt_long:
   name: The Long Gallery
   kind: dungeon
-  blurb: "The oldest gallery, running north-east toward Ritromgago. A fall blocks it, half dug open from the far side."
+  blurb: "The oldest gallery, running north-east toward Ritromgago. A fall blocks it, half dug open from the far side. A Tier III dig lies beyond."
   level: 3
   look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: ember_basalt, light: 6}
   map:
     - "######################"
     - "######################"
-    - "##..D.........X.....##"
-    - "##..................##"
+    - "##..D.........X...R.##"
+    - "##............#.....##"
     - "######################"
     - "######################"
   legend:
     D: {kind: stairs, to: salt_works, at: L, up: true, sprite: none, label: "Back to the old galleries"}
-    X: {kind: note, label: "The fall", text: "Rock and salt to the roof. Pick-marks on this side, old. On the far side, faintly, new ones. (Ritromgago: not built.)"}
+    X: {kind: locked, tn: 99, forceTn: 13, sets: [salt_long_open], label: "The fall", text: "Rock and salt to the roof. Pick-marks on this side, old. On the far side, faintly, new ones.", alt: [{label: "Climb through where the diggers broke it", requires: {flag: salt_long_open}, opens: true, text: "Jabiku's dead have cut a crawl through the fall. It is just wide enough."}]}
+    R: {kind: stairs, to: rm_dig, at: L, sprite: none, label: "On east, into the Pillar Halls under Ritromgago"}
   encounters: {}
   wandering: []
   secrets: []
@@ -4213,5 +4214,168 @@ lab_halls:
     herd: {foes: [{monster: minotaurLord, sprite: {tint: "#2a2020"}}, {monster: minotaur}, {monster: minotaurRaider}], docile: true, parley: masha_dzenga, text: "\"You call us dragons. We call you the reason.\""}
     westpatrol: {foes: [{monster: minotaurRaider}, {monster: minotaurSentinel}], peaceFlags: [thread_named], text: "The wall swings, and a patrol is suddenly on your side of it."}
     eastpatrol: {foes: [{monster: minotaurRaider}, {monster: minotaurRaider}], peaceFlags: [thread_named], text: "Herd raiders between breaths, and no time to argue."}
+  wandering: []
+  secrets: []
+
+# Ritromgago (docs/world/dungeons/ritromgago.md). Bible: dungeons_dead.md "Ritromgago". Area 1 is the overlay on
+# bz_2_7; 1d the Drain (a stub), 2 the dig and 3 the tomb (bible grids at 2x).
+rm_drain:
+  name: The Drain
+  kind: dungeon
+  blurb: "A brine crawl under the Spear House, down to the kin graves. Wet salt carries every sound."
+  level: 5
+  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: ember_basalt, light: 6}
+  map:
+    - "##############################"
+    - "##############################"
+    - "##U.....########......c.....##"
+    - "##......########............##"
+    - "####..____....m...______######"
+    - "####..____........______######"
+    - "######__####......##__k___####"
+    - "######__####......##______####"
+    - "##........x...........##....##"
+    - "##....................##....##"
+    - "##b...D.......####....m.....##"
+    - "##............####..........##"
+    - "##############################"
+    - "##############################"
+  legend:
+    U: {kind: stairs, to: bz_2_7, at: ᚣ, up: true, sprite: none, label: "Up to the crack in the hill's north face"}
+    D: {kind: stairs, to: rm_dig, at: D, sprite: none, label: "The crawl goes on down, toward the kin graves"}
+    c: {kind: note, sets: [rm_chips_source], label: "A hacked-open niche", text: "A salt niche broken into with a chisel, the mummy inside short a finger, two toes and most of a hand. Fresh chips on the floor. A priest's candle-stub, the Spear House kind."}
+    m: {kind: monster, encounter: mummies, label: "A white shape curled in a niche"}
+    k: {kind: monster, encounter: crabs, label: "Something moving in the brine"}
+    x: {kind: note, label: "Wet salt", text: "Every footstep comes back twice off the crust. Go slow, or the niches hear you."}
+    b: {kind: prop, sprite: bones, label: "Bones of someone who crawled in and did not crawl out"}
+  encounters:
+    mummies: {foes: [{monster: saltMummy}], asleep: true, text: "The salt cracks off it as it stands. It is very old, and it is angry."}
+    crabs: {foes: [{monster: saltCrab}, {monster: saltCrab}], text: "Crabs in the brine, pincers up."}
+  wandering: []
+  secrets: []
+
+rm_dig:
+  name: The Salt Caves and the Dig
+  kind: dungeon
+  blurb: "Grey-white galleries six thousand years old, pillars left by the first miners, brine in the low places. Jabiku's cut runs east through the kin graves to a sealed door."
+  level: 6
+  look: {wall: "#d0ccc4", floor: "#aeaaa2", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: ember_basalt, light: 8}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "##................U.................##____________##..........................##"
+    - "##..................................##_~~~~~~~~~~_##..........................##"
+    - "##L...##......##......##......##....##_~~~~~~~~~~_##......y...................##"
+    - "##....##......##......##......##....##_~~~~~~~~~~_##..........................##"
+    - "##..............p...................##_~~~~~~~~~~_##..........z...x...........##"
+    - "##..................................##______S_____##..........................##"
+    - "##....##......##......##......##....####..##########..........................##"
+    - "##....##......##......##......##....####..##########..........................##"
+    - "##........m.........................##........##############..##################"
+    - "##..................................##.l....c.##############..##################"
+    - "############..########################..J.....##..............................##"
+    - "############..########################.....b..##..n...n...n...n...n...n...n...##"
+    - "##........................................................k...................##"
+    - "##............................................................................##"
+    - "##......d;;;;;;;;;;;;;;;;;a;;;;;;;;;;;;;;;;;;;....n...n...n...n...n...n...n...##"
+    - "##......;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;................................##"
+    - "##..................................##........##......................k.......##"
+    - "##..................................##........##..n...q...n...n...n...n...n...##"
+    - "######################################........##..............D...............##"
+    - "######################################........##..............................##"
+    - "                                    ##........##################NN##############"
+    - "                                    ##........##################NN##############"
+    - "                                    ############              ##.r##            "
+    - "                                    ############              ##..##            "
+    - "                                                              ##T.##            "
+    - "                                                              ##..##            "
+    - "################################################################################"
+  legend:
+    U: {kind: stairs, to: bz_2_7, at: ᚬ, up: true, sprite: none, label: "Up the Old Workings to the pans"}
+    L: {kind: stairs, to: salt_long, at: R, sprite: none, label: "The long gallery west, toward the Muzhunmunyo salt caves"}
+    p: {kind: monster, encounter: shiftgoing, label: "Dead diggers walking to their shift, picks on their shoulders"}
+    m: {kind: note, label: "The Pillar Halls", text: "Pillars of rock salt left by miners six thousand years ago, tool-marks still sharp. On one pillar, cut fresh: a shift-bell on a bracket, and a slate. MIND YOUR FEET."}
+    S: {kind: locked, tn: 99, label: "The Brine Sump sluice", text: "An old wooden sluice-gate, the brine behind it held back by one bar.", alt: [{label: "Pull the bar (floods the dig)", sets: [rm_dig_flooded], text: "The bar comes out. Brine goes down the cut in a grey wall. Somewhere east, the shift-bell rings and stops."}]}
+    J: {kind: npc, npc: jabiku_dig, label: "The Counting House: Jabiku, humming, at his ledger"}
+    b: {kind: npc, npc: rm_brother, label: "A Patient brother with the coin-boxes"}
+    l: {kind: chest, loot: jabiku_desk, tn: 9, label: "Jabiku's writing-box"}
+    c: {kind: note, label: "The shift-board", text: "Pegs for every dead digger, by name and family. A column of coin owed. The newest names are pilgrims from the Quiet House."}
+    d: {kind: monster, encounter: shift, label: "The west end of the cut: the dead going on and off shift"}
+    a: {kind: monster, encounter: ama, label: "Ama, captain of the dead diggers, with her tally-stick"}
+    n: {kind: prop, sprite: bones, label: "Salt niches, floor to roof, each with its sleeper"}
+    k: {kind: monster, encounter: kin, label: "A kin grave row: white shapes in the niches"}
+    q: {kind: chest, loot: barrow_hoard, tn: 10, label: "Kin grave goods: obsidian, salt-glass beads, a claw blade"}
+    D: {kind: stairs, to: rm_drain, at: D, up: true, sprite: none, label: "The Drain's end: a crawl up toward the Spear House"}
+    z: {kind: note, sets: [nzhola_found], label: "Nzhola's Last Camp", text: "A salt worker's body, curled by a dead lamp, a rake-handle under his hand. Nzhola the Saltrat. On the wall, scratched nine times: a name, a turn."}
+    x: {kind: pickup, good: nzhola_notes, label: "Nzhola's notes", text: "A fold of oilcloth under the body."}
+    y: {kind: chest, loot: first_gold, label: "A spilled pouch: gold struck before there were cities"}
+    r: {kind: note, label: "The door's carvings", text: "Nine figures with spears, each striking in turn, and a great beast falling. Every figure has a name cut beside it, worn to nothing. Someone who knew the names could read the order off the stone."}
+    N: {kind: locked, tn: 99, opensWhen: {flag: rm_door_open}, label: "The Nine-Lock Door", text: "Nine stone locks round one keyhole. The robber's body was found here; Jabiku has been at it two years.", alt: [{label: "Turn the lockstone nine times, in the song's order", requires: {item: lockstone, flag: rm_order_known}, opens: true, sets: [rm_door_open], text: "Nine turns, each a verse of the raking song. The last lock drops. Cold air comes up out of the dark, smelling of brine and very old dust."}, {label: "Speak the First Slain's name", requires: {flag: first_slain_name}, opens: true, sets: [rm_door_open], text: "The locks turn by themselves, all nine, and the door swings in. Below, something very large leans toward you."}, {label: "Break it (floods the dig, wakes all nine)", requires: {level: 8}, opens: true, sets: [rm_door_open, rm_dig_flooded, rm_nine_woken], text: "The door goes, and the brine goes with it, down the cut behind you. Below, nine voices, at once."}]}
+    T: {kind: stairs, to: rm_tomb, at: U, sprite: none, label: "The Slayers' Stair, down"}
+  encounters:
+    shiftgoing: {foes: [{monster: deadDigger}, {monster: deadDigger}], docile: true, peaceFlags: [rm_dig_flooded], text: "They tip their heads to you and walk on. One says, in a dry voice, \"Mind your feet.\""}
+    shift: {foes: [{monster: deadDigger}, {monster: deadDigger}, {monster: deadDigger}], peaceFlags: [rm_ama_released], text: "The shift-bell rings. The dead put down their picks and pick up their hammers."}
+    ama: {foes: [{monster: deadDigger, sprite: {scale: 1.2, tint: "#c8b890"}}, {monster: deadDigger}, {monster: deadDigger}], docile: true, parley: ama, peaceFlags: [rm_ama_released], text: "\"Paid for, and not finished,\" says the old dead woman. \"Out of the cut.\""}
+    kin: {foes: [{monster: saltMummy}, {monster: saltMummy}], asleep: true, text: "The kin wake. They do not like diggers, and they cannot tell you from one."}
+  wandering:
+    - {w: 2, label: "Brine crawlers", foes: [{monster: blindCrawler}, {monster: blindCrawler}, {monster: blindCrawler}], text: "White crawlers come up out of the brine."}
+  secrets: []
+
+rm_tomb:
+  name: The Sealed Tomb
+  kind: dungeon
+  blurb: "The cavern where the First Slain fell. Its skeleton lies across the floor, skull gone, chest open, salt grown through the ribs like frost. Nine niches round the walls."
+  level: 8
+  look: {wall: "#e0dcd2", floor: "#c8c4bc", ceiling: "#2a2826", fog: "#121210", torch: 0, tileset: ember_basalt, light: 8}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "##..............................Ur..........................................####"
+    - "##.n............................rr.....................................n....####"
+    - "##..............................rr..........................................####"
+    - "##..............................rr..........................................####"
+    - "##......................;;;;;;;;s.;;;;;;;;........g.........................####"
+    - "##.n....................;;;;;;;;..;;;;;;;;.............................n....####"
+    - "##....................;;....rrrrrrrrrr..;;..................................####"
+    - "##....................;;....rrrrrrrrrr..;;..................................####"
+    - "##..................;;....rrrrrrh.rrrrrr....;;..............................####"
+    - "##..................;;....rrrrrr..rrrrrr....;;..............................####"
+    - "##~~~~~~~~~~____;;........rrrrrrrrrrrrrr........;;..........................####"
+    - "##~~~~~~~~~~____;;........rrrrrrrrrrrrrr........;;..........................####"
+    - "##~~~~..~~~~__;;..........rrrrrrrrrrrrrr..........;;........................####"
+    - "##____..w_____;;..........rrrrrrrrrrrrrr..........;;...................n....####"
+    - "##______..____;;..........rrrrrrrrrrrrrr..........;;........................####"
+    - "##______H.____;;..........rrrrrrrrrrrrrr..........;;........................####"
+    - "##~~~~~~~~~~____;;........;;;;;;;;;;;;;;........;;..........................####"
+    - "##~~~~~~~~~~____;;........;;;;;;;;;;;;;;........;;..........................####"
+    - "##................;;......;;;;;;;;;;;;;;......;;............................####"
+    - "##.n..............;;......;;;;;;;;;;;;;;......;;.......................n....####"
+    - "##..................;;....;;;;;;;;;;;;;;....;;....L.....g...................####"
+    - "##..................;;....;;;;;;;;;;;;;;....;;..............................####"
+    - "##....................;;;;;;;;;;;;;;;;;;;;;;................................####"
+    - "##....................;;;;;;;;;;;;;;;;;;;;;;................................####"
+    - "##........................;;;;;;..;;;;;;....................................####"
+    - "##.n......................;;;;;;t.;;;;;;.......................O.o..........####"
+    - "##............................;;;;..........................................####"
+    - "##............................;;;;..........................................####"
+    - "################################################################################"
+    - "################################################################################"
+  legend:
+    U: {kind: stairs, to: rm_dig, at: T, up: true, sprite: none, label: "The Slayers' Stair, up to the Nine-Lock Door"}
+    r: {kind: prop, sprite: bones, solid: false, label: "Ribs as tall as trees, crusted with salt crystals"}
+    s: {kind: note, label: "The neck", text: "Vertebrae the size of cart-wheels, and then nothing: the skull was cut away with bronze saws. It lies under the Hegemon's throne in Zhomelonga."}
+    h: {kind: note, label: "The open chest", text: "The breastbone sawn through where the heart-stone was cut out. It went to Numbagagu. The salt here grows in a ring, as if something still beat."}
+    t: {kind: note, label: "The tail", text: "The tail's end curls round a cracked stone spear-head, the first that struck."}
+    w: {kind: note, label: "Wing Lake", text: "Brine under the folded left wing, still and warm. Below the surface, a floor that glitters."}
+    H: {kind: chest, loot: slayer_hoard, rolls: 2, label: "The Hoard Floor: gold from before cities, cemented in salt"}
+    L: {kind: note, sets: [rm_dream_seen], label: "The Dreaming Ledge", text: "You sleep, and you are flying: a green land, nine small figures with spears, a shadow on the eastern hills that watches and does not help. You wake with salt in your mouth."}
+    n: {kind: monster, encounter: niche, label: "A niche: one of the Nine, standing"}
+    O: {kind: monster, encounter: oldfire, label: "Old Fire's niche"}
+    o: {kind: note, sets: [rm_oath_read], label: "The Oath tablet", text: "Nine names, and under them: WE KILLED IT ONCE. IF IT MUST BE KILLED AGAIN, WE WILL HOLD THE SPEAR. THE BONES STAY."}
+    g: {kind: monster, encounter: wardens, label: "A brine warden, standing on the floor like a pillar"}
+  encounters:
+    niche: {foes: [{monster: slayerNine}], docile: true, parley: old_fire, peaceFlags: [rm_nine_named], text: "The slayer steps out of the niche and levels a stone spear."}
+    oldfire: {foes: [{monster: slayerNine, sprite: {scale: 1.25, tint: "#f0e0c0"}}, {monster: slayerNine}], docile: true, parley: old_fire, peaceFlags: [rm_nine_named], text: "\"Who comes for the bones?\" Old Fire does not wait to be answered."}
+    wardens: {foes: [{monster: brineWarden}, {monster: brineWarden}], peaceFlags: [rm_nine_named], text: "The pillar of salt turns, and it has fists."}
   wandering: []
   secrets: []

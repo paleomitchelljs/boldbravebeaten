@@ -2877,3 +2877,28 @@ subset(s, verdict == "FAIL")
 | bz_4_9/scavengers | 81% | 100% |
 | lab_halls/westpatrol (raider + sentinel) | 63% | 94% |
 | lab_halls/eastpatrol (2 raiders) | 100% | 100% (unexplained; open item) |
+
+## Ritromgago (2026-12-07, `tools/tiers.js --n 16`)
+| Monster | Level | M | Tier set |
+|---|---|---|---|
+| shrineGuard | 4 | 1.00 (target 0.6) | 3 |
+| mujugaziRider | 4 | 0.28 (0.6) | 1 |
+| saltCrab | 4 | 0.50 | 2 |
+| deadDigger | 5 | 0.68 | 2 |
+| saltMummy | 6 | 1.00 | 3 |
+| slayerNine | 8 | 1.47 (1.5) | 4 |
+| brineWarden | 8 | 1.00 (2) | 3 |
+| ritePilgrim | 2 | 0.50 | 2 |
+
+| Encounter | 2 heroes | 3 heroes |
+|---|---|---|
+| bz_2_7/rm_riders (3 riders; place level 2) | 94% | 100% |
+| bz_2_7/rm_crabs | 94% | 100% |
+| rm_drain/mummies (L5) | 100% | 100% |
+| rm_dig/kin (2 mummies, L6) | 75% | 100% |
+| rm_dig/shift, ama (3 diggers, L6) | 56% | 81% |
+| rm_tomb/niche (1 slayer, L8) | 81% | 100% |
+| rm_tomb/oldfire (2 slayers, L8) | 13% | 56% |
+| rm_tomb/wardens (2, L8) | 56% | 100% (measured with 1; doubled after) |
+
+Pace: rm_drain 34 steps, rm_dig 280, rm_tomb 359 (all ≤ 1 h to see). Crawl not run.

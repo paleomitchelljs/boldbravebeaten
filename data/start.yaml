@@ -83,7 +83,7 @@ presets:
     name: Jabiku
     blurb: "Life mage. Drains what won't die, mends what shouldn't."
     place: bz_2_7
-    at: [9, 35]
+    at: [6, 58]
     join: {flag: ritromgago_done}
     pitch: "I've held three people together who should have been dead. Two of them stayed that way. Your odds are better with me than without."
     kit: staff

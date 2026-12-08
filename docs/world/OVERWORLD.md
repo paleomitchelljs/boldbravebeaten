@@ -307,7 +307,7 @@ Opens on = first map; "new" = built in phase 5.
 | Ngoumigami | bz_7_1 [54,3] | trail from `muulautlu` | new | — |
 | Shegambea | bz_2_8 [48,29] | `muzhelula` | new | — |
 | Inggomi | bz_5_2 [10,29] | trail from `insoma` | new | — |
-| Ritromgago | bz_2_7 [10,35] | `numbagagu` | new (upper shrine) | salt caves -> lower tomb |
+| Ritromgago | overlay bz_2_7/bz_2_6 (centre -81.8, 8.7) | `numbagagu` | built 2026-12-07 (hill, Drain, dig, tomb) | salt caves -> dig -> tomb |
 | Salt caves | bz_2_7 [2,30] | trail from `shezheua` | new | -> Ritromgago |
 | Ihizingo | bz_4_2 [3,61] | trail | new | — |
 | Omomi | bz_5_1 [48,10] | `oumorigo` | new | — |

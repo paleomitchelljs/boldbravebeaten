@@ -625,3 +625,21 @@ migbo_spies:
   enemies: [migbo_harbor, migbo_merchants, barjiy_crown]
   ranks: [[-15, Watched], [10, Useful], [30, Informant], [60, Case officer]]
   perks: [[10, Foreign intelligence], [30, Forged papers], [60, Overseas contacts]]
+salt_workers:
+  name: The salt workers
+  blurb: "The rakers of the Muzhunmunyo pans under foreman Tenga: paid badly by the Hegemony, better by Jabiku for their dead."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: []
+  ranks: [[0, Stranger], [15, Known at the pans], [40, One of the rakers]]
+  perks: [[15, The raking song sung for you], [40, The Old Workings at shift change]]
+slayers_nine:
+  name: The Nine
+  blurb: "The slayers of the First Slain, salt-dead in their niches. They back anyone who keeps the bones here or ends them."
+  start: 0
+  kos: -40
+  allies: []
+  enemies: [grave_cult]
+  ranks: [[0, Intruder], [15, Named], [40, Spear-holder]]
+  perks: [[15, Their hands stayed], [40, The Nine beside you]]

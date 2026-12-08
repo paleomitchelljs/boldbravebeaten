@@ -1250,13 +1250,72 @@ sites:
       market: {foes: [{monster: zombie, n: 3}], docile: true, text: "The stall-keepers turn their heads, all together."}
       ashghosts: {foes: [{monster: ghost, sprite: {art: spectre, tint: "#6a6a6a"}}, {monster: ghost, sprite: {art: spectre, tint: "#6a6a6a"}}], docile: true, text: "The ash-ghosts turn toward your torch."}
 
-  # 10. Ritromgago: the hill shrine.
+  # 10. Ritromgago: the Slaying Hill and Tlumbemuzhe (bible area 1, 40 x 18 grid at 1.5x). Moved 1.1 deg south of the
+  # bible's point: the stamp would lie over the salt caves and Shezheua. The dig and tomb lie under it, behind doors.
   - id: ritromgago
-    at: [-81.8, 9.8]
+    at: [-81.8, 8.7]
     level: 4
-    stamp: ["·····", "··R··", "·····"]
+    parity: 0
+    stamp:
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘+⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘{{{ᚣ{{{+ᚵᚢ{{{ᚢᚢ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚢ{{ᚢ{{@@@@@@@@{{ᚢᚢ{ᚢᚢ⁘⁘⁘⁘⁘⁘⁘ᚲ⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚢᚢ{{{{{{@@@@@@@@{{ᚢ{{{{ᚢᚢ⁘⁘⁘ᚲ⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚮ⁘⁘⁘⁘ᚢᚢ{{{{{{⊕@@@@@@@@⊕⊕ᚢᚢ{{{{ᚢ{⁘⁘⁘⁘⁘⁘ᚲ⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘{ᚢᚢ{{{ᚢᚢᚢ⊕@@@@@@@@⊕⊕ᚢ{ᚢ{{ᚢ{ᚢ{⁘ᚶ⁘⁘ᚨ⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚢ{ᚢᚢ{{ᚢ{ᚢ⊕⊕ᚴ⊕⊕ᚠ⊕⊕⊕⊕⊕{{{ᚢ{ᚢᚢ{{⁘⁘ᚲ⁘⁘⁘ᚩ⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚢᚢᚢ{ᚢ{{{{⊕⊕⊕⊕⊕⊕⊕⊕ᚡ⊕⊕{{{ᚢᚢ{{ᚢᚢ⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘@@@@@@⁘⁘⁘⁘⁘⁘{{ᚢ{{{{ᚢᚢ{ᚢ⊕⊕⊕⊕⊕⊕⊕{ᚢ{{ᚢᚢ{ᚢᚢ{{⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘@@@@@@⁘⁘⁘⁘⁘⁘⁘{ᚢ{ᚢᚢᚢ{ᚢᚢ{{ᚢ{⊕{{{{{{{ᚢᚢᚢ{{{⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘ᚤ⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚢ{{{ᚢ{ᚢ{{{{{⊕{{{{{{{{{{{{⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⁘⁘⁘{{{{ᚯ{{{{{⊕{{{{{{ᚢ{ᚢ{⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘_____⁘⁘⁘⊕⊕⊕⊕⊕⊕⊕⁘⁘⁘⁘⁘⁘{ᚢ{{{{{⊕{ᚢᚢᚢ{ᚢᚢ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘_______⁘⁘⁘⁘⁘⁘⁘⁘⊕⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘_____⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⊕@@@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@@@⊕⊕@@@@⊕⊕⊕⊕⁘⁘⁘ᚽ⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⊕@@@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@@@⊕⊕@@@@⊕⊕⊕⊕⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "++++++++++++++++⊕⊕⊕⊕⊕⊕ᚱ⊕⊕⊕⊕ᚦ⊕⊕⊕⊕⊕ᚰ⊕⊕⊕⊕ᚧ⊕⊕⊕⊕⊕⊕⊕⊕⊕++++++++++++"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⊕@@@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@@@@@@@⊕⊕⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘ᚲ⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⊕@@@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕⊕@@@@@@@@⊕⊕⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘ᚲ⁘⁘⁘⁘ᚲ⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⁘⁘⁘⁘⁘⁘⁘_____~~~_____⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘ᚪ⁘⁘⁘⁘_____⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⁘⁘⁘⁘⁘⁘⁘ᚭ__~~~~~~~___⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚫ⁘_______⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⁘⁘⁘⁘⁘ᚾ⁘___~~~~~~~___⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘ᚲ⁘⁘⁘⁘⁘⁘_____⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⊕⁘⁘⁘⁘⁘⁘⁘_____~~~_____⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘ᚬ⁘ᚥ⁘⁘⁘⁘⁘⁘⁘⁘_______⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘]]]]]]"
+      - "]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+      - "]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
     legend:
-      R: {kind: prop, sprite: entry_ritromgago, label: "A shrine on the hill, a stair under it (phase 5)", on: "·"}
+      ᚠ: {kind: note, sprite: pyramid, label: "The Spear House", text: "A stepped shrine on the crest, over the place the dragon fell. Pilgrim offerings on every step: spear-heads, salt, coins. A bronze plate: THE NINE STRUCK, AND THE FIRST SLAIN FELL.", on: "⊕"}
+      ᚡ: {kind: npc, npc: luwofesho, label: "Keeper Luwofesho at the Spear House steps", on: "⊕"}
+      ᚢ: {kind: prop, sprite: stakes, label: "Spear-shafts, salt-whitened and leaning; some tied with red cords", on: "{"}
+      ᚣ: {kind: stairs, to: rm_drain, at: U, sprite: minemouth, label: "A crack in the hill's north face, wet with brine", on: "{"}
+      ᚵ: {kind: monster, encounter: rm_patrol, label: "Shrine Guard on the north road", on: "{"}
+      ᚤ: {kind: monster, encounter: rm_barracks, label: "The Shrine Guard's barracks: Captain Thawazhome", on: "⁘"}
+      ᚦ: {kind: npc, npc: odo_farzil, label: "Odo Farzil's counting table: the Assay's moneychanger", on: "⊕"}
+      ᚰ: {kind: note, label: "Relic stalls", text: "Relic salt from the dragon's own grave, a copper a pinch. It is salt from the pans. One stallholder sells it with a wink; the rest believe it.", on: "⊕"}
+      ᚱ: {kind: prop, sprite: inn, label: "A pilgrims' inn", on: "⊕"}
+      ᚧ: {kind: npc, npc: enyo, label: "The Quiet House: Brother Enyo of the Patient", on: "⊕"}
+      ᚨ: {kind: npc, npc: yozha, label: "The Mourners' camp: Mother Yozha", on: "⁘"}
+      ᚩ: {kind: npc, npc: lumbe, label: "A Mourner novice tying red cords", on: "⁘"}
+      ᚶ: {kind: note, label: "The Mourners' hymn", text: "At dusk the Mourners sing for the First Slain, the gods' first child, from the camp to the crest. The Shrine Guard on the road look the other way and pretend not to hear.", on: "⁘"}
+      ᚲ: {kind: prop, sprite: tent, label: "A tent", on: "⁘"}
+      ᚪ: {kind: npc, npc: tenga, label: "The salt workers' camp: foreman Tenga", on: "⁘"}
+      ᚫ: {kind: npc, npc: azhela, label: "The widow Azhela, mending a rake", on: "⁘"}
+      ᚬ: {kind: stairs, to: rm_dig, at: U, sprite: minemouth, label: "The Old Workings head: a stair down into grey-white salt", on: "⁘"}
+      ᚥ: {kind: npc, npc: ngoro, label: "Sergeant Ngoro, at the Old Workings head", on: "⁘"}
+      ᚭ: {kind: monster, encounter: rm_crabs, label: "Something white in the brine pool", on: "_"}
+      ᚮ: {kind: monster, encounter: rm_riders, label: "Mujugazi riders on the open pans", on: "⁘"}
+      ᚯ: {kind: monster, encounter: rm_pilgrims, label: "Pilgrims of the Rite, planting spears and singing the killing", on: "{"}
+      ᚴ: {kind: pickup, good: salve, text: "An offering bowl at the shrine's side: a salve-pot among the coins.", label: "Offerings", on: "⊕"}
+      ᚽ: {kind: note, label: "The jungle edge", text: "The Guard keep a post here facing the trees, not the pans. The record counts a great-beast lair within a hundred leagues. Something big has broken the canopy, not long ago.", on: "⁘"}
+      ᚾ: {kind: note, sets: [raking_song_heard], label: "Rakers on the pans", text: "Salt workers raking in a line, singing. Nine verses, each a name and a stroke of the rake, then round again. Nobody can tell you what the names are; they are just the song.", on: "⁘"}
+    encounters:
+      rm_patrol: {foes: [{monster: shrineGuard}, {monster: shrineGuard}], docile: true, text: "\"Pilgrims keep to the road.\" The Guard does not lower its spears."}
+      rm_barracks: {foes: [{monster: shrineGuard, sprite: {art: lizardfolk-knight}}, {monster: shrineGuard}, {monster: shrineGuard}], docile: true, parley: thawazhome, text: "Captain Thawazhome looks up from the duty roll."}
+      rm_crabs: {foes: [{monster: saltCrab}, {monster: saltCrab}], text: "Two crabs the size of shields come sideways out of the brine."}
+      rm_riders: {foes: [{monster: mujugaziRider}, {monster: mujugaziRider}, {monster: mujugaziRider}], text: "Riders of the Mujugazi, on foot among the pans, bows already strung."}
+      rm_pilgrims: {foes: [{monster: ritePilgrim}, {monster: ritePilgrim}, {monster: ritePilgrim, sprite: {art: lizardfolk-alt-purple}}], docile: true, text: "\"Nine struck! The beast fell!\" They want you to sing it with them."}
 
   # 11. Ihizingo: trench rings.
   - id: ihizingo

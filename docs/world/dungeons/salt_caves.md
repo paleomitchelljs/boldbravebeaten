@@ -72,7 +72,7 @@ Target: party of 3 at L2 clears 1 with one rest, 2 at L3; 3 is not swept. Result
 |---|---|
 | layout site `salt_caves` (bz_2_7) | cave mouth `T` -> `salt_works`; guards (docile); salt-ruined fields note |
 | `salt_works` 30 × 17, new (areas 1 and 2 joined) | salt-warden (bribe 10 gold, `salt_warden_paid`), convicts (`convict_chart`), guards (docile), the warden's other ledger (`salt_ledger_read`), salt-dead props, brine crawlers, Jabiku's buyers |
-| `salt_long` 22 × 6, new (area 3 stub) | the fall, half dug from the far side; no link (Ruling 1) |
+| `salt_long` 22 × 6, new (area 3 stub) | the fall (force TN 13, or `salt_long_open` from Jabiku), then on to `rm_dig` (2026-12-07) |
 
 Departures: areas 1 and 2 one map (Ruling 3 asked three). Not built: selling the salt-dead (Ruling 4), the link.
 
