@@ -151,7 +151,7 @@ Views: the ten plus six many-ground views (`mix-*` in `spots.txt`), shot `now` b
 Order in phase 1: by chain (a set's bases must exist), then area. Old sheets stay until a whole chain is replaced
 (a half-replaced chain seams).
 
-### Phase 1 state (2026-12-08; branch `ground-overhaul`, not merged)
+### Phase 1 state (2026-12-08; merged to main 243a13c3)
 | Set | Tries | Kept |
 |---|---|---|
 | root grass/water (B) | 2 | yes |
@@ -182,3 +182,17 @@ Lessons:
 Open: cenote rim tops still old limestone (ring); reed band (grass over river), grass/sand dune, grass/bog, grass/moss,
 floor/marsh, floor/sand transitions old (fills match). Wave 3 with the 180: cenote, mesa (lift), floor/marsh,
 grass/river. Comparison: `assets/wip/artpass/overhaul-ov3.jpg` (before | now | ov3).
+
+## Renderer (tiler) items
+From the Gemini plan (2026-12-07, critiqued in session; its text not kept) and the overhaul.
+
+| Item | State |
+|---|---|
+| Hour tint: one multiply over the whole map; slate fog; warm torch glow | done (art pass) |
+| Band patch minimum (`terrain.minPatch`) | done (art pass) |
+| Brush and clover as `decor` scatter, not wang terrain | open (flowers, tallgrass; the overhaul could not make them sets) |
+| Alpha extraction for cut sheets | exists: `tools/cutsheet.py` |
+| `flip` (h, hv): plain inside corners mirrored by position, only beside plain corners on that axis (no seam against edge tiles); also plain non-wang squares clear of other ground | done 2026-12-08: h on grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill. Not snow, sand, dunes, sea, salt, limestone: grained textures mirror to chevrons. hv makes X marks where tufts meet. Gain small; `shots/flip`, `overhaul-flip.jpg` |
+| Third ground at a corner: which sheet wins (`pickSheet`) | open: check busy views for corners drawing the wrong pair |
+| Wet cliff base, foam where cliffs meet water | open: needs an overlay strip (art) |
+| Cliff elevation pass (east/west embankments) | not planned: re-roll weak cliff sets first |

@@ -418,7 +418,16 @@
       // A wang terrain's square is covered by its corners; under them lies what it is drawn over. A moving terrain
       // (water with a blend sheet over other water) is its own ground: it moves under its edges' cut corners.
       while (t.wang && !t.anim && t.over && ts.terrains[t.over]) t = ts.terrains[t.over];
-      out.base.push({ x, y, t: t.name });
+      const bp = { x, y, t: t.name };
+      // `flip` on a plain ground: mirrored by position where its eight neighbours are the same ground (no corner then
+      // lies on it to show a seam).
+      if (t.flip && !t.wang) {
+        let clear = true;
+        for (let dy = -1; dy <= 1 && clear; dy++) for (let dx = -1; dx <= 1; dx++) if (T_(x + dx, y + dy).t !== t.name || T_(x + dx, y + dy).over) { clear = false; break; }
+        const f = clear ? (hash(x, y, 17) % 2) | (t.flip === 'hv' && hash(x, y, 19) % 2 ? 2 : 0) : 0;
+        if (f) bp.f = f;
+      }
+      out.base.push(bp);
       const o = T_(x, y).over;
       if (o) {
         // Water to the east or west: the bridge runs north-south. `start`, `end`: the run's first and last squares
@@ -526,6 +535,14 @@
         // lower ground there, so the corner comes from the cut sheet and what lies there shows. Without one it is
         // named (`foreign`) for tools/joins.js. A terrain with sheets over several grounds (`also`) takes the one for
         // the ground there first.
+        // `flip` (h or hv): a corner inside the terrain is mirrored by position, so its plain tile doesn't read as a
+        // grid. Only where the corners beside it on that axis are inside too: two plain tiles join seamlessly or as a
+        // mirror, but a mirrored one beside an edge tile would show a seam.
+        if (m === 15 && w.flip) {
+          const all = (xa, xb, ya, yb) => { for (let yy = ya; yy <= yb; yy++) for (let xx = xa; xx <= xb; xx++) if (!up(xx, yy)) return false; return true; };
+          const f = (hash(x, y, 17) % 2 && all(x - 2, x + 1, y - 1, y) ? 1 : 0) | (w.flip === 'hv' && hash(x, y, 19) % 2 && all(x - 1, x, y - 2, y + 1) ? 2 : 0);
+          if (f) c.f = f;
+        }
         if (m !== 15 && w.over && !w.apart) {
           const low = lowOf(up, x, y, w), k = pickSheet(w, low), s = w.sheets[k];
           if (k) c.s = k;
@@ -621,6 +638,11 @@
       // A moving terrain (lava): the view draws it every frame under the cached ground, so its square is left clear.
       if (t.anim && env.animGround) return;
       const im = t.tile ? env.imgAt(ts.dir + (Array.isArray(t.tile) ? t.tile[hash(p.x, p.y) % t.tile.length] : t.tile)) : null;
+      if (im && im.ok && p.f) {
+        ctx.save(); ctx.translate(X + (p.f & 1 ? size : 0), Y + (p.f & 2 ? size : 0)); ctx.scale(p.f & 1 ? -1 : 1, p.f & 2 ? -1 : 1);
+        ctx.drawImage(im.el, 0, 0, cell, cell, 0, 0, size, size);
+        ctx.restore(); return;
+      }
       if (im && im.ok) { ctx.drawImage(im.el, 0, 0, cell, cell, X, Y, size, size); return; }
       // Plain ground under a wang set: its all-lower tile.
       const w = Object.values(ts.terrains).flatMap((q) => q.sheets || []).find((q) => q.wang && q.over === p.t && q.index && q.index[0]);
@@ -639,6 +661,11 @@
       // A variant at a share `vary` (default 0.25) of the corners that have one, picked by position.
       const vary = sh.vary != null ? sh.vary : t.vary != null ? t.vary : 0.25;
       const at = p.at || (vs && hash(p.x, p.y, 11) % 100 < vary * 100 ? vs[hash(p.x, p.y, 12) % vs.length] : sh.index[p.m]);
+      if (im.ok && at && p.f) {
+        ctx.save(); ctx.translate(X + (p.f & 1 ? size : 0), Y + (p.f & 2 ? size : 0)); ctx.scale(p.f & 1 ? -1 : 1, p.f & 2 ? -1 : 1);
+        ctx.drawImage(im.el, at[0] * cell, at[1] * cell, cell, cell, 0, 0, size, size);
+        ctx.restore(); return;
+      }
       if (im.ok && at) { ctx.drawImage(im.el, at[0] * cell, at[1] * cell, cell, cell, X, Y, size, size); return; }
       // No art yet: the upper quarters in the terrain's colour.
       ctx.fillStyle = t.color || '#888';
