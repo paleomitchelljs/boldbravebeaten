@@ -2157,6 +2157,9 @@ w1:
   dir: art/worldtiles/w1/
   floor: path
   strict: true
+  # `foam` (ART-IMPROVEMENT.md B3, R4: a wet band and a broken foam line where a cliff meets water; src/ui/game/mapview.js
+  # baseShadows) is off: a straight line beside the sheets' ragged lips read as drawn. To try again:
+  # foam: {on: [water, river, swampwater, sea, shallows], color: [214, 230, 228], wet: 0.3, out: 0.27}
   # Trees drawn larger than their sheet (the critique of 2026-12-07: trees no taller than a person); each still stands
   # on its one square, its crown spreading over the next.
   propScale: {pine: 1.45, fir: 1.35, oak: 1.45, birch: 1.45, dead_tree: 1.35, deadtree: 1.35, kapok: 1.45, mangrove: 1.35, palm: 1.4, palms: 1.4, cypress: 1.4, mossoak: 1.45, broadleaf: 1.5, acacia: 1.45, frost_tree: 1.4, youngpalm: 1.25}

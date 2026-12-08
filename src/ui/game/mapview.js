@@ -130,15 +130,41 @@
   }
   // Contact shadow at a cliff's foot (ART-IMPROVEMENT.md R6): a soft dark band on the ground just below each face, which
   // ends half a square into the square in front of the wall's last row. Slopes (corner sets, lift: false) have none.
+  // Over water, foam instead (B3, R4).
   function baseShadows(ctx, sc, ts, x0, y0, ox, oy, size) {
     if (!ctx.canvas) return;
     const solid = (x, y) => { const c = sc.cell(x, y); return !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall)); };
     const cliff = (x, y) => { const t = ts.terrains[Tilemap.terrainAt(sc, ts, x, y)]; return !!(t && t.cliffTiles && t.lift !== false); };
     const h = Math.round(size * 0.24), half = Math.round(size / 2);
+    // Water at a cliff's edge (the tileset's `foam`): a wet dark band at the foot of a face over water and a broken foam
+    // line along every side of the cliff that water touches, in place of the dry shadow.
+    const fm = ts.raw.foam, wet = (x, y) => !!fm && !solid(x, y) && fm.on.includes(Tilemap.terrainAt(sc, ts, x, y));
+    const fw = Math.max(1, Math.round(size / 32)), seg = Math.max(2, Math.round(size / 16));
+    const foam = (X, Y, len, vertical, k) => {
+      ctx.fillStyle = `rgba(${fm.color[0]},${fm.color[1]},${fm.color[2]},0.75)`;
+      for (let i = 0; i < len; i += seg) {
+        if (hash(k, i, 23) % 5 === 0) continue;   // gaps, so it reads as foam, not a drawn line
+        const n = Math.min(seg, len - i), j = (hash(k, i, 29) % 3) - 1;   // a pixel in or out
+        if (vertical) ctx.fillRect(X - fw / 2 + j * fw, Y + i, fw, n); else ctx.fillRect(X + i, Y - fw / 2 + j * fw, n, fw);
+      }
+    };
     for (let y = y0 - 1; y <= y0 + 1 + Math.ceil(ctx.canvas.height / size); y++) for (let x = x0 - 1; x <= x0 + 1 + Math.ceil(ctx.canvas.width / size); x++) {
-      if (!solid(x, y) || solid(x, y + 1) || !cliff(x, y)) continue;
-      const X = ox + x * size, Y = oy + (y + 1) * size + half;
-      if (X + size < 0 || Y + h < 0 || X > ctx.canvas.width || Y > ctx.canvas.height) continue;
+      if (!solid(x, y) || !cliff(x, y)) continue;
+      const X = ox + x * size, Y0 = oy + y * size, Y = oy + (y + 1) * size + half, k = x * 7919 + y;
+      if (X + size < 0 || Y0 + 2 * size < 0 || X > ctx.canvas.width || Y0 - size > ctx.canvas.height) continue;
+      if (fm) {
+        const o = Math.round((fm.out || 0) * size);   // the drawn edge lies outside the square's (the sheet's lip)
+        if (wet(x - 1, y)) foam(X - o, Y0, size, true, k);
+        if (wet(x + 1, y)) foam(X + size + o, Y0, size, true, k + 1);
+        if (wet(x, y - 1)) foam(X, Y0 - o, size, false, k + 2);
+      }
+      if (solid(x, y + 1)) continue;
+      if (fm && wet(x, y + 1)) {
+        const b = Math.round(size * 0.08);
+        ctx.fillStyle = `rgba(10,14,18,${fm.wet})`; ctx.fillRect(X, Y - b, size, b);
+        foam(X, Y + fw, size, false, k + 3);
+        continue;
+      }
       const g = ctx.createLinearGradient(0, Y, 0, Y + h);
       g.addColorStop(0, 'rgba(10,12,20,0.30)'); g.addColorStop(1, 'rgba(10,12,20,0)');
       ctx.fillStyle = g; ctx.fillRect(X, Y, size, h);

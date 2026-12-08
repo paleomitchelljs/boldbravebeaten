@@ -91,7 +91,7 @@ State: open, doing, done, dropped (reason in Log).
 | R1 | Triple corners: when a corner has three grounds A < B < C by rank, draw B's cut sheet over A, then C's cut over B, instead of one pair from `pickSheet`. Needs cut sheets on every set (R3) and no dark rims (A1) | open |
 | R2 | Plain variants: pick by `hash(x, y, seed)` among the all-upper tiles (existing `variants`); `flip` kept only where it passed (grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill) | open |
 | R3 | `cutsheet.py --all`: a cut sheet for every wang sheet in the w1 tileset that lacks one | done |
-| R4 | Foam pass for B3: corners where a cliff square has an orthogonal water neighbour | open |
+| R4 | Foam pass for B3: corners where a cliff square has an orthogonal water neighbour | done |
 | R5 | Night and dusk: after the hour multiply, a slate lift (`screen`, about `rgba(28,36,48,0.08)`, tune by shots) at dusk and night so dark water and basalt keep detail. Night tint toward slate-indigo | done |
 | R6 | Contact shadows: figures and tall props have them; add to boulders and cliff bases (soft dark band) | done |
 | R7 | Retire `tools/reground.py` once every re-grounded chain is replaced | open |
@@ -101,7 +101,7 @@ State: open, doing, done, dropped (reason in Log).
 |---|---|---|
 | G1 | Sea to land: a shallows ring where the coast is not cliff, marsh, mangrove or harbour (per-coast class in data) | open |
 | G2 | Beach between shallows and grass only where the bible's coast is beach; elsewhere grass/shallows (set exists) | open |
-| G3 | Needles: a tool to list 1-square-wide cliffs and peninsulas; widen to 2 or remove. Rivers and roads: list, don't force | open |
+| G3 | Needles: a tool to list 1-square-wide cliffs and peninsulas; widen to 2 or remove. Rivers and roads: list, don't force | doing |
 | G4 | Decor scatter: Poisson-disc for C5 sprites; clear 1 square along roads and at doors | open |
 | G5 | Dry buffers: limestone, salt, badlands get a 1-square buffer (mesa, savanna, hill) where the bible allows, to cut harsh triple corners | open |
 | G6 | Shoreline reach: shallows are walkable already. Check in the lake view whether the half-square dual-grid offset keeps the party off the drawn shore; fix in the tiler (draw) not the rules if so | open |
@@ -143,5 +143,7 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-08 | A3 | 100 | Both fills chained, flat style: floor/marsh, floor/sand, grass/sand pass the test shore but in the views draw a bright pale-green or yellow halo round every patch; the old sheets (fills already matched by `reground.py`) read crisper. All three reverted (sheets in `assets/wip/artpass/rejected/`). Grass/moss: yellow ditch and moss reads as grass: rejected (A4 first). Grass/bog: bog has no base tile (colour only): skipped. Lesson: a test shore pass is not enough; judge borders in the views |
 | 2026-12-08 | A4 | 25 | Moss over floor, flat style (`#36502a` swatch): darker emerald-olive, reads apart from grass; thin pale edge. `plain/grassmoss` regrounded to the new moss (its own all-lower tile as the old fill: 46%). bases.txt moss `e7cb0c96` |
 | 2026-12-08 | A6 | 15 | Floor (on `plain/jungle-marsh.png`, floor's main sheet): leaves, pebbles, mushroom, stone. A6 done: grass, floor, savanna, sand, limestone, snow, ash. Tallgrass, heath, others: not in the brief |
+| 2026-12-08 | R4, B3 free | 0 | `baseShadows` draws a wet band and a broken foam line where a cliff meets water (tileset `foam`). Weak in the cliffs view: the cliff sheets' drawn edge lies ~0.27 square outside the square with a grass lip; a straight dashed line beside it reads as drawn. `foam` left off in data (the line is in a comment). B3 goes paid (map-object or overlay) |
+| 2026-12-08 | G3 | 0 | `tools/needles.js`: one-wide runs. w1: 284 `wall` (cliff), land between waters 155 sand, 113 grass, 35 floor, 34 heath, 33 marsh, 19 dunes, 18 rocks, 17 pave-basalt. Fixing (widen or remove in worldgen) open; check which `wall` needles are built walls before touching them |
 | 2026-12-08 | A5 | 0 | Swamp pools in the marsh and mangrove views read dark teal-olive, not crushed: kept, no re-roll |
 | 2026-12-08 | R6 | 0 | `mapview.js`: `baseShadows` (a 0.24-square gradient below each raised cliff face) and a tight contact pool under short free props (boulders, crates) |
