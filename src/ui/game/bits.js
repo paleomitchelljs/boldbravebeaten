@@ -20,7 +20,10 @@
     return h('header', { class: 'gamebar' },
       h('div', { class: 'gamebar-title' },
         h('h2', null, opts.title || (p && p.name) || ''),
-        h('span', { class: 'label', title: G.Calendar.describe(w) }, `${G.World.clockText(w)} · ${G.Calendar.dateText(w)}`)),
+        h('span', { class: 'label', title: G.Calendar.describe(w) }, `${G.World.clockText(w)} · ${G.Calendar.dateText(w)}`),
+        // The lead hero's square (the user, 2026-12-07: for screenshots in testing): place id and x,y as the map's rows
+        // count them, so a shot names the exact square.
+        w.explore && w.place ? h('span', { class: 'label tilecode num', title: 'Where the lead stands: place, x, y' }, `${w.place} ${w.explore.x},${w.explore.y}`) : null),
       h('div', { class: 'row gamebar-actions' },
         opts.extra || null,
         opts.mapToggle ? ib('layers', UI.cleanMap ? 'Show the map\'s overlays (V)' : 'Hide the map\'s overlays: portraits, buttons, bars (V)', () => toggleCleanMap(game), { on: UI.cleanMap }) : null,

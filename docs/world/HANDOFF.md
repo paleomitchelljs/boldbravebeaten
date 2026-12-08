@@ -57,6 +57,14 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Town art (6.1 done 2026-12-07)
+- Isdi: paving redrawn (`tools/repave.py`), ground shadows (`mapview.js` `prop()`), w1 `propScale` trees, one sign
+  per double door, followers on own squares, gate props. Shots: before/after at the gate; walls and roofs unchanged.
+- Hero art: `art.yaml` `hero:`; validate fails on reuse. Guards, elves, Host knights, dragonborn NPCs, duelist moved
+  to generic kinds/species. List: `docs/guide/SPRITES.md`. Ask the user: are `warrior-woman`, `hooded-knight`,
+  `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` hero art?
+- Next: 6.2 walls and roofs (ART.md "Town art pass" 1-2).
+
 ## Labyrinth 3-4 (built 2026-12-07)
 - [ ] User to play: `lab_centre`, `lab_road_n`, `lab_road_s` (Horn-Halls C, Ingouma's Last Door and Gnaw).
 - [ ] patientNecromancer M 0.20 (set 1): casters weak in the sim. motherOfHorns epic (6 heroes 42%).

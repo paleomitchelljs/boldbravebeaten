@@ -340,10 +340,19 @@
       }
       return [dx, dy];
     };
-    members.forEach((m, i) => {
-      // Before the party has walked far enough to string out, followers cluster around the leader.
+    // Before the party has walked far enough to string out, each follower takes its own open square behind or beside
+    // the leader (figures stacked on one square clip: the critique of 2026-12-07); a tight cluster only when none is open.
+    const taken = new Set([ex.x + ',' + ex.y]);
+    for (let j = 0; j < members.length - 1; j++) if (tr[j]) taken.add(Math.round(tr[j].x) + ',' + Math.round(tr[j].y));
+    const open = (x, y) => { if (taken.has(x + ',' + y) || solid(x, y)) return false; const c = Explore.peek(w, x, y); return !c.solid && c.kind !== 'water' && c.kind !== 'stairs' && c.kind !== 'npc' && c.kind !== 'monster'; };
+    const NEAR = [[0, 1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, 2], [-1, 2], [1, 2], [0, -1]];
+    const spot = (i) => {
+      for (const [dx, dy] of NEAR) if (open(ex.x + dx, ex.y + dy)) { taken.add((ex.x + dx) + ',' + (ex.y + dy)); return { x: ex.x + dx, y: ex.y + dy }; }
       const off = squeeze(SPREAD[2][(i - 1) % 3] || [0, 0]);
-      const at = i === 0 ? { x: ex.x, y: ex.y } : (tr[i - 1] || { x: ex.x + off[0], y: ex.y + off[1] + 0.12 });
+      return { x: ex.x + off[0], y: ex.y + off[1] + 0.12 };
+    };
+    members.forEach((m, i) => {
+      const at = i === 0 ? { x: ex.x, y: ex.y } : (tr[i - 1] || spot(i));
       const L = Sprites.look(m);
       sc.actors.push({ id: m.id, x: at.x, y: at.y, kind: L.kind, tint: L.tint, size: L.size, art: L.art, artTint: L.artTint, artScale: L.artScale, artSize: L.artSize, tag: 'party', speed: GLIDE, phase: i, ring: i === 0 && ex.sneak ? 'rgba(150,200,255,0.8)' : null, alpha: ex.sneak ? 0.8 : 1, who: m.id });
     });

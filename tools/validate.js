@@ -25,5 +25,28 @@ for (const [id, a] of Object.entries(B.Content.world.art || {})) {
   if (missing.length) problems.push(`art.${id}: ${missing.length} file(s) missing, e.g. ${missing[0]}`);
 }
 
+// Hero art (art.yaml `hero: <name>`) is that one hero's: no NPC, citizen, foe or monster wears it unless it is that
+// hero (same name), and no two heroes (presets, recruits, trials) share it (the user, 2026-12-07).
+{
+  const art = B.Content.world.art || {};
+  const heroOf = (k) => art[k] && art[k].hero;
+  const readY = (f) => B.Yaml.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')) || {};
+  const artOf = (spr) => !spr ? null : typeof spr === 'string' ? (spr.startsWith('art:') ? spr.slice(4) : null) : spr.art || null;
+  for (const f of ['monsters.yaml', 'foes.yaml', 'npcs.yaml', 'citizens.yaml']) {
+    for (const [id, r] of Object.entries(readY(f))) {
+      const a = r && artOf(r.sprite); const h = a && heroOf(a);
+      if (h && r.name !== h && !(r.name || '').startsWith(h)) problems.push(`${f.replace('.yaml', '')}.${id}: wears ${h}'s hero art "${a}" (use a generic placeholder; list it in docs/guide/SPRITES.md)`);
+    }
+  }
+  const st = B.Content.world.start || {}, seen = {};
+  const heroes = [].concat(st.presets || [], st.recruits || [], ...(st.trials || []).map((t) => t.party || []));
+  for (const h of heroes) {
+    const a = artOf(h.look && h.look.sprite); if (!a) continue;
+    const who = h.id || h.name;
+    if (seen[a] && seen[a] !== who) problems.push(`start: ${who} and ${seen[a]} share art "${a}"`);
+    seen[a] = who;
+  }
+}
+
 if (problems.length) { console.error(problems.join('\n')); console.error(`\n${problems.length} problem(s).`); process.exit(1); }
 console.log('data/ is consistent.');

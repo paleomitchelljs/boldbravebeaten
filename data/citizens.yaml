@@ -388,7 +388,7 @@ zhomelonga_23_ningavi:
 zhomelonga_24_themi:
   name: "Themi"
   title: "Elf"
-  sprite: {art: "aela", kind: "knight"}
+  sprite: {kind: "rogue"}
   placeholder: true
   look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -404,7 +404,7 @@ zhomelonga_24_themi:
 zhomelonga_25_ningaka:
   name: "Ningaka"
   title: "Elf"
-  sprite: {art: "aela", kind: "knight"}
+  sprite: {kind: "rogue"}
   placeholder: true
   look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -420,7 +420,7 @@ zhomelonga_25_ningaka:
 zhomelonga_26_wininga:
   name: "Wininga"
   title: "Elf"
-  sprite: {art: "aela", kind: "knight"}
+  sprite: {kind: "rogue"}
   placeholder: true
   look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -436,7 +436,7 @@ zhomelonga_26_wininga:
 zhomelonga_27_miyshen:
   name: "Miyshen"
   title: "Elf"
-  sprite: {art: "aela", kind: "knight"}
+  sprite: {kind: "rogue"}
   placeholder: true
   look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -557,7 +557,7 @@ isdi_07_aratm:
   name: "Aratm"
   title: "Watchman"
   faction: "barjiy_crown"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Watchman of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -574,7 +574,7 @@ isdi_08_shelelo:
   name: "Shelelo"
   title: "Watchman"
   faction: "barjiy_crown"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Watchman of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -591,7 +591,7 @@ isdi_09_kasm:
   name: "Kasm"
   title: "Man-at-arms"
   faction: "barjiy_crown"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Man-at-arms of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -608,7 +608,7 @@ isdi_10_enmogra:
   name: "Enmogra"
   title: "Man-at-arms"
   faction: "barjiy_crown"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Man-at-arms of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -890,7 +890,7 @@ iitanii_06_enmog:
   name: "Enmog"
   title: "Militia guard"
   faction: "iitanii_militia"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -907,7 +907,7 @@ iitanii_07_naashjare:
   name: "Naashjare"
   title: "Militia guard"
   faction: "iitanii_militia"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -924,7 +924,7 @@ iitanii_08_jora:
   name: "Jora"
   title: "Militia guard"
   faction: "iitanii_militia"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -941,7 +941,7 @@ iitanii_09_arom:
   name: "Arom"
   title: "Knight of the Crown Ring"
   faction: "iitanii_militia"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Knight of the Crown Ring of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -958,7 +958,7 @@ iitanii_10_ishatri:
   name: "Ishatri"
   title: "Knight of the Crown Ring"
   faction: "iitanii_militia"
-  sprite: {art: "crusader", kind: "knight"}
+  sprite: {kind: "knight"}
   placeholder: true
   look: "Knight of the Crown Ring of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2251,7 +2251,7 @@ ixiumu_06_lezhulu:
   name: "Lezhulu"
   title: "Host knight"
   faction: "ixiu_throne"
-  sprite: {art: "krump", kind: "knight"}
+  sprite: {art: "froglok", kind: "knight"}
   placeholder: true
   look: "Host knight of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2268,7 +2268,7 @@ ixiumu_07_zhohe:
   name: "Zhohe"
   title: "Host knight"
   faction: "ixiu_throne"
-  sprite: {art: "krump", kind: "knight"}
+  sprite: {art: "froglok", kind: "knight"}
   placeholder: true
   look: "Host knight of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}

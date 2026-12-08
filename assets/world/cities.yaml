@@ -153,7 +153,7 @@ towns:
       - {title: Townsfolk, n: 5, rect: [1, 30, 45, 43], sprite: lizardfolk, temper: provincial}
       - {title: Foreign merchant, n: 1, rect: [36, 3, 45, 3], sprite: old-man, people: western, faction: hegemony_traders, temper: venal}
       - {title: Elder of the elves, n: 1, rect: [51, 23, 59, 24], sprite: ambassador, people: elvish, temper: fearful}
-      - {title: Elf, n: 4, rect: [51, 3, 59, 40], sprite: aela, people: elvish, temper: fearful}
+      - {title: Elf, n: 4, rect: [51, 3, 59, 40], sprite: rogue, people: elvish, temper: fearful}
     # What the townsfolk say (placeholders, from the story bible's statecard): a greeting per title, and rumours shared
     # out among them.
     greetings:
@@ -269,12 +269,21 @@ towns:
       - {sprite: hu_barrels, at: [[54, 5]], label: "Barrels"}
       - {sprite: hu_bench, at: [[5, 4], [12, 4]], label: "A bench on the Duelling Steps"}
       - {sprite: pine, at: [[3, 3], [8, 3], [14, 3], [16, 5], [44, 3], [48, 3], [55, 3]]}
+      # The street inside the gate and the road out (the critique of 2026-12-07: a sterile street): carters' stuff along
+      # the wall, a trough, a milestone.
+      - {sprite: hu_barrels, at: [[24, 43], [46, 43]], label: "Barrels by the wall"}
+      - {sprite: hu_crates, at: [[35, 43], [14, 43]], label: "Crates waiting for the toll"}
+      - {sprite: hu_hand_cart, at: [[37, 43]], label: "A hand-cart"}
+      - {sprite: hu_trough, at: [[22, 43]], label: "A horse trough"}
+      - {sprite: hu_firewood, at: [[11, 43], [50, 43]], label: "Firewood under the wall"}
+      - {sprite: hu_hay_bale, at: [[40, 43]], label: "Hay"}
+      - {sprite: hu_milestone, at: [[33, 47]], label: "A milestone: Beshwes, Karvar"}
     roles:
       - {title: Innkeeper, home: iron_crown, sprite: farmer, faction: barjiy_guild, temper: venal}
       - {title: Stall-keeper, n: 3, rect: [4, 32, 55, 32], sprite: old-man, faction: barjiy_guild, temper: venal, serves: bazaar}
       - {title: Priest of the Rite, n: 2, rect: [3, 23, 16, 24], sprite: ambassador, faction: barjiy_cathedral, temper: moral}
-      - {title: Watchman, n: 2, rect: [26, 43, 33, 43], sprite: crusader, faction: barjiy_crown, temper: loyal}
-      - {title: Man-at-arms, n: 2, rect: [22, 4, 37, 11], sprite: crusader, faction: barjiy_crown, temper: loyal}
+      - {title: Watchman, n: 2, rect: [26, 43, 33, 43], sprite: knight, faction: barjiy_crown, temper: loyal}
+      - {title: Man-at-arms, n: 2, rect: [22, 4, 37, 11], sprite: knight, faction: barjiy_crown, temper: loyal}
       - {title: Smith, n: 2, rect: [42, 23, 56, 24], sprite: farmer, faction: barjiy_guild, temper: provincial}
       - {title: Caravan hand, n: 2, rect: [42, 5, 56, 6], sprite: farmer, temper: provincial}
       - {title: Townsfolk, n: 5, rect: [1, 36, 56, 43], sprite: farmer, temper: provincial}
@@ -382,8 +391,8 @@ towns:
       - {title: Innkeeper, home: broken_yoke, sprite: farmer, faction: iitanii_traders, temper: venal}
       - {title: Stall-keeper, n: 3, rect: [3, 29, 37, 29], sprite: old-man, faction: iitanii_traders, temper: venal, serves: border_market}
       - {title: Chaplain of the Watch, n: 1, rect: [28, 22, 36, 28], sprite: ambassador, faction: iitanii_chapel, temper: moral}
-      - {title: Militia guard, n: 3, rect: [15, 47, 24, 47], sprite: crusader, faction: iitanii_militia, temper: loyal}
-      - {title: Knight of the Crown Ring, n: 2, rect: [14, 10, 25, 11], sprite: crusader, faction: iitanii_militia, temper: loyal}
+      - {title: Militia guard, n: 3, rect: [15, 47, 24, 47], sprite: knight, faction: iitanii_militia, temper: loyal}
+      - {title: Knight of the Crown Ring, n: 2, rect: [14, 10, 25, 11], sprite: knight, faction: iitanii_militia, temper: loyal}
       - {title: Duellist, n: 2, rect: [2, 16, 15, 18], sprite: warrior-woman, faction: iitanii_militia, temper: loyal}
       - {title: Smith, n: 1, rect: [1, 38, 10, 39], sprite: farmer, temper: provincial}
       - {title: Dyer, n: 2, rect: [2, 44, 18, 45], sprite: farmer, temper: provincial}
@@ -869,7 +878,7 @@ towns:
       - {title: Innkeeper, home: ixiumu_inn, sprite: froglok, temper: venal}
       - {title: Salt trader, n: 2, rect: [28, 17, 30, 17], sprite: lizardfolk, temper: venal, serves: ixiumu_market}
       - {title: Mourner, n: 2, rect: [13, 12, 22, 13], sprite: froglok, faction: ixiu_throne, temper: moral}
-      - {title: Host knight, n: 2, rect: [4, 12, 8, 15], sprite: krump, faction: ixiu_throne, temper: loyal}
+      - {title: Host knight, n: 2, rect: [4, 12, 8, 15], sprite: froglok, faction: ixiu_throne, temper: loyal}
       - {title: Thunder crew, n: 1, rect: [27, 12, 30, 13], sprite: froglok, faction: ixiu_throne, temper: provincial}
       - {title: Townsfolk, n: 4, rect: [9, 30, 30, 30], sprite: froglok, temper: provincial}
     greetings:

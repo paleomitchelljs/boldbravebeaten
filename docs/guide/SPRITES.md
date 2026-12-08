@@ -1,0 +1,59 @@
+# Sprites to generate
+
+Character sprites wanted, and what stands in now. PixelLab rules and budget: `PIXELLAB.md`. Never
+`create_character` without the user; animate per `ANIMATION-LEDGER.md`.
+
+## Rule (the user, 2026-12-07)
+- Hero art is one hero's own. No NPC, citizen, foe or monster wears it; no two heroes share it.
+- Hero art: `data/art.yaml` entries with `hero: <name>` (tevax, beren, cyrus, lorc, krump, spawnee, gowra, jabiku,
+  arvir, crusader, dragonborn-blue, orc-warrior, aela, kaladin, dovahkiin, kregon, sorkvild, vivec-alt, thysgnon).
+  `tools/validate.js` fails on a breach.
+- The exceptions are the heroes themselves as NPCs (`arvir_npc`, `jabiku_dig`: same name).
+- A placeholder is a generic base: species art (`lizardfolk`, `froglok`, `sarnak`, `goblin`, `minotaur`, …) or a
+  Pixel Crawler kind (`knight`, `rogue`, `wizard`), tinted.
+- Unsure (ask): `warrior-woman` (11 NPC uses), `hooded-knight`, `hooded-thief`, `thief`, `spellblade`,
+  `wolfpack-bandit` are `party: true` but unnamed. Not marked hero.
+
+## Moved off hero art (2026-12-07): to generate
+| Who | Where | Was | Placeholder | Want |
+|---|---|---|---|---|
+| Watchman, Man-at-arms | Isdi (`cities.yaml` people) | `crusader` | `knight` kind | Barjiy town guard: steel cap, blue-grey tabard with the prince's banner, spear |
+| Militia guard, Knight of the Crown Ring | Iitanii | `crusader` | `knight` kind | Iitanii militia: padded coat, kettle helm, halberd; knight in ring-marked surcoat |
+| Elf | Zhomelonga | `aela` | `rogue` kind | Elf of the Hegemony quarter: long coat, hood down, pale |
+| Host knight | Ixiumu | `krump` | `froglok` | Froglok knight of the Host: lily-pad plate, reed lance |
+| Factor Bulale | npc `factor_bulale` | `dragonborn-blue` | `lizardfolk` grey | Dragonborn factor: merchant's coat, ledger |
+| Ring cell agent | npc `ring_cell` | `dragonborn-blue` | `lizardfolk` slate | Dragonborn agent, plain hooded cloak |
+| Yozha | npc `yozha` (Ritromgago) | `dragonborn-blue` | `lizardfolk` red | Dragonborn rite-priest, red vestments |
+| Shefewule | npc `shefewule` (Ice fortress) | `dragonborn-blue` | `lizardfolk` ice tint | Dragonborn courier in harness, frozen in clear ice (a prop pose) |
+| Brother Isandu | npc `lantern_watcher` (Shegambea) | `crusader` | `knight` kind | Lantern Order brother: waxed cloak, hooded lantern, tally-stick |
+| Duelist | foe `duelist` | `cyrus` | `rogue` kind | Hired duelist: rapier, slashed doublet |
+
+## Dungeon needs (from the plans' Monsters and NPCs tables; all have stand-ins)
+Order: town people first (seen most), then each dungeon's selling figure.
+
+| Plan | Who | Want | Stand-in |
+|---|---|---|---|
+| shegambea | City dead | rain-soaked dead lizardfolk, dark soft hide over bone, faded robes | `lizardfolk-skeleton` |
+| shegambea | Marshal Kazhoewu | skeletal lizard knight, green-bronze scale, halberd | `shadow-knight` |
+| shegambea | Governor Zhaneyumba | translucent lizardfolk governor, green sash, rope mark | `sarnak-ghost` |
+| shegambea | Ishamar (wolf / man) | werewolf captain, bronze sun gorget, torn ear; lean human of forty, branded forearm | `werewolf`; `knight` |
+| shegambea | Asmshara | grey-robed human healer, burn-scarred hands | `warrior-woman` |
+| drowned_ingouma | Ghoul | gaunt grey froglok, long claws, milk eyes | `frogfolk-ghoul` |
+| drowned_ingouma | Unslept, Ombuxe | floating drowned froglok, lake-weed hair | `froglok-zombie` |
+| drowned_ingouma | Quxamba | ancient froglok king, swollen throat-sac, reed-gold crown | `frogfolk-ghoul-lord` |
+| drowned_ingouma | Edembe, Quiwo | ghoul raid-captain with hook hand; tall ghoul herald, green reed | `frogfolk-ghoul-*` |
+| ngoumigami | Dune wyrm (the Hourglass) | dune wyrm with a glass belly, scrolls inside | `coatl` |
+| ngoumigami | Dried keeper | desert-dried lizardfolk mummy in scribe's robes | `lizardfolk-skeleton` |
+| ngoumigami | Ewulonga | ghost of an old lizardfolk archivist, green robes, ledger | `sarnak-ghost` |
+| ritromgago | Salt crab; kin salt-mummy | giant salt crab; lizardfolk mummy in white crystal | `rustBeetle`; `froglok-zombie` |
+| ice_fortress | Frost beast | pale cold-adapted lizard-hound | `chokidai` |
+| ice_fortress | Ice goblin | white fur hood, blue lips, bone spear | `goblin` |
+| ice_fortress | Snow elemental | packed snow, ice-shard claws | `fire-elemental` |
+| inggomi | Lantern warden; Mother Ibexu; Ime; Oumbe | scorched coat and lantern; vast froglok priestess; burned ghoul; dead chorister | `knight`; `froglok-plain`; `froglok-zombie` |
+| ihizingo | Marshal Dexenga; Ketta | froglok marshal, bronze scale; muddy woman, spade | `bone-wraith`; `rogue` |
+| labyrinth | Umuze; Masha-Dzenga; Mira, Ijucha | colossal horned mother; black scarred bull; blind grey matriarch, young bull | `minotaur-large`; `minotaur-axe`; `minotaur` |
+| high_road_pass | Mouzriira; Old Tally; Hilth | huge old gnoll; tiny ancient gnoll; old orc in spectacles | `gnoll-white`; `gnoll`; `ambassador` |
+| chejeumu, drowned_ingouma | Giant eel | giant black lake eel | `alligator` |
+
+Generic art used many times (not hero, but thin): `farmer` 42 uses, `old-man` 15, `ambassador` 12. Town people
+variants (2-3 per kit) would cut the repetition.

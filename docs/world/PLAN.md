@@ -132,3 +132,10 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-12-07: row 14 Ice fortress: Frost Line overlay (48 × 36, road from Tsitnii), Warrens, Hold and Court doors, 6 NPCs; the White as talk, no cold rule.
   2026-12-07: Drowned Ingouma 3-4: Silt Halls and Deep Throne doors (bible grids 2x), Down Stair linked, 3 NPCs; the Judgement as a topic.
   2026-12-07: Labyrinth 3-4: Centre and Tithe Road ends (bible grids 2x), the Last Door and the Gnaw joined to Ingouma; the Mother as talk and an epic fight.
+
+## Phase 6. Town art (critique of 2026-12-07; `ART.md` "Town art pass")
+- [x] 6.1 Isdi free fixes: paving, shadows, tree scale, one sign per door, party spread, street props, hero art off NPCs.
+- [ ] 6.2 Walls (staggered ashlar) and roofs (flat shingles, eaves, drop shadow) in `tools/buildings.py`; Isdi first.
+- [ ] 6.3 Road verges (decor along paving seams); Isdi lawns to layered grass.
+- [ ] 6.4 Same pass for each kit town; `repave.py` per paving set.
+- [ ] 6.5 Sprites in `docs/guide/SPRITES.md`: needs a user budget (none set).

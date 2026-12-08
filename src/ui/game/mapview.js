@@ -145,7 +145,7 @@
   // above, then any tileset's (art drawn at its own cell size, so a 64-px tileset's well is as wide as a square).
   let placeTs = null;
   function propDef(key) {
-    const fromTs = (id) => { const ts = Tilemap.tileset(id), p = ts && ts.props[key]; return p ? [ts.dir + p[0], p[1], p[2], p[3], p[4], T / ts.cell, p[5], p[6], p[7], p[8]] : null; };
+    const fromTs = (id) => { const ts = Tilemap.tileset(id), p = ts && ts.props[key]; const k = ((G.Content.world.tilesets[id] || {}).propScale || {})[key] || 1; return p ? [ts.dir + p[0], p[1], p[2], p[3], p[4], k * T / ts.cell, p[5], p[6], p[7], p[8]] : null; };
     const own = placeTs && fromTs(placeTs);
     if (own) return own;
     if (PROPS[key]) return PROPS[key];
@@ -171,6 +171,23 @@
     // An animated prop [.., dx, dy, frames, fps] (a waterfall, grass in the wind): its frames side by side from x, each
     // `w` wide, played at fps; `phase` staggers props of one kind so they don't move in step.
     const sx = p[8] > 1 ? p[1] + (Math.floor(clockNow() * (p[9] || 8) / 1000 + (opts.phase || 0)) % p[8]) * p[3] : p[1];
+    // Ground shadows, one sun from the north-east (the user's critique, 2026-12-07): a building or wall piece (an offset
+    // prop over a square tall) casts a band south-west of its front wall, darkest at the base; a tall free prop (a tree,
+    // a lamppost) a soft pool at its foot, set to the west.
+    const sq = T * S, hpx = p[4] * S * k;
+    if (!opts.noShadow && opts.alpha == null && !opts.flipY) {
+      if (p[6] != null && hpx > sq * 1.2) {
+        const L = Math.round(x - sq / 2 + p[6] * S * k), B = Math.round(y - sq + (p[7] + p[4]) * S * k), R = L + w;
+        const dx = sq * 0.3, dy = sq * 0.42;
+        ctx.fillStyle = 'rgba(12,16,26,0.26)';
+        ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(R, B); ctx.lineTo(R - dx, B + dy); ctx.lineTo(L - dx, B + dy); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(8,10,18,0.22)';
+        ctx.fillRect(L - 1, B, w + 2, Math.max(2, Math.round(sq * 0.1)));
+      } else if (p[6] == null && hpx > sq * 1.25) {
+        ctx.fillStyle = 'rgba(12,16,26,0.24)';
+        ctx.beginPath(); ctx.ellipse(x - sq * 0.22, y - sq * 0.04, Math.max(sq * 0.3, w * 0.42), sq * 0.17, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     // A tileset prop with an offset [.., dx, dy] is laid at that many art pixels from its square's top-left corner (a
     // doorway cut to fit the wall around it) instead of standing on the square's bottom.
     if (p[6] != null) blit(ctx, p[0], sx, p[2], p[3], p[4], Math.round(x - (T * S) / 2 + p[6] * S * k), Math.round(y - T * S + p[7] * S * k), w, p[4] * S * k);
@@ -664,7 +681,12 @@
       for (const a of sc.actors || []) { const v = view.vis[a.id]; list.push({ y: v.y + 1, fig: { a, v } }); }
       list.sort((p, q) => p.y - q.y);
       for (const it of list) {
-        if (it.prop) { const i = it.prop; drawObject(ctx, i.c, ox + i.x * size, oy + i.y * size, S, i.x, i.y); continue; }
+        if (it.prop) {
+          const i = it.prop;
+          // A double door is two squares of one location: one sign, on the west square (the critique of 2026-12-07).
+          if (i.c.kind === 'enter' && i.c.def && i.c.def.location) { const wc = sc.cell(i.x - 1, i.y); if (wc && wc.kind === 'enter' && wc.def && wc.def.location === i.c.def.location) continue; }
+          drawObject(ctx, i.c, ox + i.x * size, oy + i.y * size, S, i.x, i.y); continue;
+        }
         const [dx, dy] = offsetOf(it.fig.a.id, clock());
         drawActor(ctx, it.fig.a, dx || dy ? { x: it.fig.v.x + dx, y: it.fig.v.y + dy, run: it.fig.v.run, travel: it.fig.v.travel, flip: it.fig.v.flip, dir: it.fig.v.dir } : it.fig.v, ox, oy, S, view.tick);
       }

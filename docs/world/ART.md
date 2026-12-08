@@ -84,3 +84,32 @@ Done 2026-11-29: 2, 3, 4, 5 (A, B ground); 12 (wall); 13 human (3 kits), froglok
 15 human, lizard, froglok. Then: 6 (cenote retry, good), 13-15 sarnak, 16 (nine cities: wasted, dropped), every door (+ Namba).
 Done 2026-11-30: jetty (`fr_barge`); kits for Iitanii, Moelra, Edhavab (`cities/README.md`). 17 walls: 7 bought (see above).
 Log: `assets/wip/w1/README.md`. Balance 6892. Not bought: 11 joins (175; recheck after 3.1).
+
+## Town art pass (critique of 2026-12-07, Isdi)
+Done free (code and pixel edits, no spend):
+| Fault | Fix | Where |
+|---|---|---|
+| Floor: hard bevel, grid, one tile | running-bond setts, soft bevel, tone per stone, cracks | `tools/repave.py` on `pave-granite` |
+| No shadows, no AO | one sun (NE): building/wall pieces cast a SW band plus a dark base line; tall free props a foot pool | `mapview.js` `prop()` |
+| Trees person-sized | `propScale` per tileset (trees ×1.25-1.5) | `tilesets.yaml` w1 |
+| Two signs on a double door | one sign, on the west square | `mapview.js` layer 5 |
+| Party stacked, clipping | followers take open squares behind/beside the leader | `explore.js` `scene()` |
+| Sterile street | barrels, crates, cart, trough, firewood, hay, milestone at the gate | `cities.yaml` isdi props |
+| Hero art on guards | generic kinds; `hero:` rule in validate | `docs/guide/SPRITES.md` |
+
+Still open, in order (each: try free first, then PixelLab within a user budget; the world-finish cap is spent to 1791):
+1. **Walls read as grates.** The Barjiy kit's face is a repeated slit-window motif. Free: `buildings.py` paints
+   staggered ashlar over the kit's wall face (stone per course, offset half a stone each row), windows by style only
+   at 2 per 3 squares. Paid: re-roll the kit (`create_building_kit`, "rough granite ashlar, staggered courses, small
+   deep windows"), ≈ 20.
+2. **Roofs shaded as cylinders; no eaves.** Free: in `buildings.py`, flat shingle rows with a light ridge and a
+   dark eave line one course past the wall (overhang), a 2-4 px drop shadow onto the wall face. Paid: roof pieces of
+   a new kit.
+3. **Hard 90° grass-road edges.** The wang sets cut square. Free: scatter tufts and stones along the seam (a
+   `decor` layer on `pave-granite`, as the grasses have). Paid: re-roll `pave-granite` with a curb/verge transition, ≈ 25.
+4. **Grass flat.** w1 grass has shade patches and tufts; Isdi's lawns are `,` paint. Use the layered grass there.
+5. **Ground variants.** `repave.py` gives each stone its own tone but one tile per corner case; 3-4 variants per
+   wang case need the sheet's `variants` (as `pave-*` in tilesets): add when a set is re-rolled.
+6. **Scale.** Figures 1.3 squares vs walls 2: right for a top-down kit. Not changing figure scale.
+7. **Other towns.** Run 1-3 for each kit town (Iitanii, Edhavab, Moelra, Zhomelonga, Ixiumu); `repave.py` for
+   each paving set; check signs and props per town with `tools/shot.sh`.

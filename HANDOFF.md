@@ -9,7 +9,11 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world finish, 2026-11-30); 4.1 done. Melee and
 magic wait unless the user says.
 
-0. **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
+0. **Town art (the user, 2026-12-07):** the Isdi critique. 6.1 free fixes done; next 6.2: walls (staggered ashlar)
+   and roofs (flat shingles, eaves, drop shadow) in `tools/buildings.py`, Isdi first, check with `tools/shot.sh`;
+   then 6.3-6.4 (`docs/world/ART.md` "Town art pass"). Hero art never on NPCs or reused (`docs/guide/SPRITES.md`;
+   validate checks). Then back to item 2.
+   **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only, stop at balance 1791.
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,
    encounters and quests later. Rows 1-7 built (High Road pass, Karvar cellars, Lost temple, Exeomo mine, Chejeumu,
@@ -32,7 +36,7 @@ magic wait unless the user says.
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: all rows built (incl. Ingouma 3-4, Labyrinth 3-4); user to play; cold rule next. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.2 walls and roofs. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 

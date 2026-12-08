@@ -12,6 +12,7 @@ Every doc, by category. Add new docs here.
 | `docs/guide/TOOLS.md` | Commands. |
 | `docs/guide/PIXELLAB.md` | Access, rules, budget. |
 | `docs/guide/ANIMATION-LEDGER.md` | Allowed figure work, in order; figure spend. |
+| `docs/guide/SPRITES.md` | Hero-art rule; character sprites to generate, with stand-ins. |
 | `docs/guide/DATA.md` | `data/*.yaml` schema. |
 | `art/README.md`, `art/characters/pixellab/README.md`, `art/items/README.md` | Game art: sources, licences. |
 | `assets/README.md`, `assets/ideas/README.md` | Art scratch pad; `assets/ideas/refs/` images. |

@@ -2155,6 +2155,9 @@ w1:
   dir: art/worldtiles/w1/
   floor: path
   strict: true
+  # Trees drawn larger than their sheet (the critique of 2026-12-07: trees no taller than a person); each still stands
+  # on its one square, its crown spreading over the next.
+  propScale: {pine: 1.45, fir: 1.35, oak: 1.45, birch: 1.45, dead_tree: 1.35, deadtree: 1.35, kapok: 1.45, mangrove: 1.35, palm: 1.4, palms: 1.4, cypress: 1.4, mossoak: 1.45, broadleaf: 1.5, acacia: 1.45, frost_tree: 1.4, youngpalm: 1.25}
   terrains:
     water: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
     river: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
