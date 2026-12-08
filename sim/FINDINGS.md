@@ -2967,3 +2967,13 @@ Wolves at L2 kill: Ruling 1 (+4 gap, a known horror). Pace: sg_hall 240 steps, s
 
 No cold rule: the dungeon's first enemy is missing, so these are warm-weather numbers. Pace: ice_warrens 136,
 ice_hold 277, ice_court 247. Crawl not run.
+
+## Drowned Ingouma 3-4 (2026-12-07, `tools/tiers.js --n 12`)
+| Monster / encounter | Level | Result |
+|---|---|---|
+| quxambaKing | 9 | M 1.12, then 1.15 after STR 15, CON 13, melee 8, toughness 3: set tier 3 (target 5). Unarmored; heroes at L9 cut him down |
+| ingouma_silt/raiders (leader + 3 ghouls) | 6 | 2 heroes 25%, 3 heroes 25% |
+| ingouma_throne/king (king + 2 leaders) | 8 | 2 heroes 25%, 3 heroes 67% |
+| ingouma_throne/crews (3 ghouls) | 8 | 2 heroes 58%, 3 heroes 100% |
+
+Pace: ingouma_silt 254 steps, ingouma_throne 176. Crawl not run.

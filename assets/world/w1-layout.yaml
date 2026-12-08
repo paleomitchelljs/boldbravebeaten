@@ -1233,7 +1233,7 @@ sites:
       ζ: {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. No warm lake does that. Somebody's summer froze here.", on: "⊕"}
       η: {kind: note, sprite: ruinwall, label: "Iyenja's last stand", text: "A drowned house. On the lintel, a blood-mark in the shape of a hand. The sea master fell here; her body went below.", on: ";"}
       θ: {kind: monster, encounter: eels, label: "The eel-pens: fish-pens gone wild", on: "_"}
-      ι: {kind: note, sprite: rubble, label: "The Down Stair", text: "A great well-stair going down under eight metres of water. A dive of twenty breaths, or a walk with breathing-reeds. (The lower city is not built yet.)", on: "_"}
+      ι: {kind: stairs, to: ingouma_silt, at: U, sprite: rubble, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", on: "_"}
       κ: {kind: monster, encounter: sluice, label: "The drowned sluice: an old culvert under the wall", on: "⫼"}
       λ: {kind: npc, npc: umiwia, label: "The Drowned Gate: Settler-captain Umiwia's post", on: "·"}
       μ: {kind: npc, npc: quiwo, label: "A tall ghoul with a green reed, waiting politely outside the settlers' rows", on: "·"}

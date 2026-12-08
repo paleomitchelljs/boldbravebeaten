@@ -2610,3 +2610,19 @@ whiteDragon:
   nouns: [frost]
   traits: {tempo: 1.8, size: 4, flying: true, dragon: true, grip: 6, resist: {frost: 0, mind: 0.5}}
   feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, mod_far: 1, toughness: 4}
+
+# ---- Drowned Ingouma areas 3-4: the king.
+quxambaKing:
+  name: Quxamba, the drowned king
+  blurb: "The seventh king of Ingouma, gnawed thin by eight thousand years of hunger, a reed crown over a ghoul's skull. Courteous until the hunger rises."
+  faction: ingouma_drowned
+  xp: 600
+  tier: 3
+  level: 9
+  glyph: "👑"
+  sprite: {art: frogfolk-ghoul-lord, kind: skeleton, scale: 1.3}
+  attrs: {STR: 15, CON: 13, DEX: 9, SPD: 9, INT: 8, WIL: 12, WIS: 7, CHA: 8}
+  skills: {melee: 8, athletics: 4, anticipation: 4, intimidation: 5}
+  natural: [claws, zombieBite]
+  traits: {tireless: true, undead: true, resist: {P: 0.75}, size: 1.3}
+  feats: {toughness: 3}

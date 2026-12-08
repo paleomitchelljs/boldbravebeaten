@@ -1,5 +1,5 @@
 # Drowned Ingouma
-Status: ruled 2026-12-05 (defaults); areas 1-2 built 2026-12-05 (branch `drowned-ingouma`). Was: draft (2026-11-30). Bible: `notes/bible/drafts/dungeon_ingouma.md` ("The place", "History", "What Quxamba wants now", "The two claims", "The people of Ingouma", Areas 1-4, "The King's Memory", "The Judgement", "Allies among the denizens", "A truce", "Three ways through", "Ties", "Endings", "Revisits", "Art"); `part_ixiumu.md` Exits. Cited, not pasted.
+Status: ruled 2026-12-05 (defaults); areas 1-2 built 2026-12-05 (branch `drowned-ingouma`); 3-4 built 2026-12-07. Was: draft (2026-11-30). Bible: `notes/bible/drafts/dungeon_ingouma.md` ("The place", "History", "What Quxamba wants now", "The two claims", "The people of Ingouma", Areas 1-4, "The King's Memory", "The Judgement", "Allies among the denizens", "A truce", "Three ways through", "Ties", "Endings", "Revisits", "Art"); `part_ixiumu.md` Exits. Cited, not pasted.
 
 Tier I-IV. Door: bz_5_10 [16,26], trail from `ixiumu` (OVERWORLD §7; AUDIT row). Open land L3; area 1 L2 (§6, gap -1). Upper Tier I-II, lower III-IV. Walked on the overworld (CLAUDE.md): areas 1 and 2 stand in the shallows, so they are overlays on the slot with water-depth terrain; 3 and 4 lie underground behind the Down Stair and are doors.
 
@@ -92,20 +92,21 @@ node tools/pace.js ingouma_throne
 Areas 1-2 are overlays: check by `--enc` and walking; sweep doors only (Ruling 7). Targets: 1 cleared by a party of 3 at L2-3 with one rest; 2 at L4-5 without plate; 3 at L6; 4 at L8+, by audience at L6+ if the topics are known. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [x] maps (1-2 overlay) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [ ] pace - [x] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (1-2 overlay, 3-4 doors) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace (3-4) - [x] tests, validate - [ ] screenshots - [ ] user played
 
 ## Built (2026-12-05)
 | Area | Place | What |
 |---|---|---|
 | 1, 2 | layout site `ingouma` (bz_5_10): one 40 × 28 stamp, the bible's two grids (area 2 north of the Reed Wall) | every bible key as a mark: House of the Sun, salvage houses (ghouls), Market of Shells (Unslept, docile), Bell-House, scouts' house (nest), Ice-Split, Iyenja's last stand, eel-pens, Down Stair (stub note); Drowned Gate (Umiwia), sluice (ghouls, peace `quiwo_truce`), reed-temple (Qumbe), Kings' Stair, Host's hall, dive-stage (Iwomba), Still Pond, causeway (the Tax, docile), Assay tent, Enggomo landing (Wenmar); Quiwo at the rows |
-| 3, 4 | not built | after the labyrinth (Ruling 1) |
+| 3 | `ingouma_silt` 80 × 26 (bible grid 2x; niche and Rest opened), door: the Down Stair `ι` (bz_5_10) | Wall of Names (`ig_wall_names`); Choir (Ombuxe: song `ig_choir_song`, copy `ig_wall_copied`; Unslept docile); gnawed barracks (Edembe; raiders, peace `quiwo_truce` or `ig_edembe_bested`); Hall of the Forgetful (docile, parley Iwomba, peace `iwomba_letter`); Slayer's Niche (`slayer_hilt`); Iyenja's Rest (`ig_iyenja_found`); Patient's cellar (`ig_wenmar_orders`), barrel chest; the Digging (docile); Herald's Post (docile, parley Quiwo, peace `quiwo_truce`); Throne Stair |
+| 4 | `ingouma_throne` 80 × 30 (bible grid 2x; pool, barracks door and Gnaw joined) | feast-floor (court docile, peace `quiwo_truce`), the crown (`ig_crown_taken`); Seats; Ombeya's pool (note); throne (Quxamba: kings, Sun, ice `ig_white_shape`, knots `ig_knots_read` (needs `iitanii_knots_rubbed`, no setter), Judgement `ig_judgement` (needs `white_confession`), rest `ig_king_rests`); bargain-tablet (`ig_tablet_read`); king's guard (Quxamba and 2 leaders, docile, parley); larder (`ig_scouts_found`); undercroft crews; Last Door and Gnaw as notes (labyrinth area 4 not built) |
 
 New: factions `froglok_return`, `ingouma_drowned` (`assay` reused); monsters `ghoul`, `ghoulPackLeader`, `unslept`;
-NPCs `umiwia`, `qumbe`, `quiwo`, `wenmar`, `iwomba`, `assay_foreman`, `host_knights`. `giantEel` raised (both eel
+NPCs `umiwia`, `qumbe`, `quiwo`, `wenmar`, `iwomba`, `assay_foreman`, `host_knights`; 3-4: `ombuxe`, `edembe`, `quxamba`, monster `quxambaKing` (set tier 3: M 1.15 alone), goods `slayer_hilt`, `ingouma_crown`. `giantEel` raised (both eel
 groups were 100%). Flags: `reed_wall_asked`, `quiwo_truce`, `iwomba_letter`, `house_of_sun_seen`, `ice_split_seen`.
 Departures: footprints are the bible grids at one square per cell (40 × 14 and 40 × 14), not 80 × 60 and 70 × 70;
 the Reed Wall is reeds (walkable), not a wall; water depths stand-in (Ruling 3: knee and chest -> shallows,
-over-head -> deep). Not built: depth terrain, drowning, ghoul bite, raiding night, night tide, sale-night clock.
+over-head -> deep). Not built: depth terrain, drowning, ghoul bite, raiding night, night tide, sale-night clock; 3-4: the Choir at dusk, Quxamba's hunger clock, Ombeya's pool turning a parley, the Last Door and the Gnaw (wait for labyrinth area 4), Iyenja carried up, the Judgement's three ends beyond rest.
 
 ## Rulings (the user, 2026-12-05: all defaults)
 1. Scope now. Build areas 1-2 (Tier I-II, Isdi ring) first; 3-4 (III-IV) after the labyrinth. Default: yes, plan all four, build 1-2, stub the Down Stair as a sealed hatch.

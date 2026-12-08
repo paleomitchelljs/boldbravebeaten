@@ -4884,7 +4884,7 @@ bz_5_10:
     - "~~~~SSŠ~~~~~~ṠjṠ~~~~~~~~~Ș~~~~~~~~~~~~~~~S~~ŠŚŚṢṢṢṢŚŚŚŚŚŚŚ░░░░░░"
   legend:
     "α": {kind: note, sprite: shrine, sets: [house_of_sun_seen], label: "The House of the Sun", text: "A domed shrine whose roof still clears the water, a sun-mosaic on its floor. A sealed niche in the wall, the plaster newer than the rest.", "on": "⊕"}
-    "ι": {kind: note, sprite: rubble, label: "The Down Stair", text: "A great well-stair going down under eight metres of water. A dive of twenty breaths, or a walk with breathing-reeds. (The lower city is not built yet.)", "on": _}
+    "ι": {kind: stairs, to: ingouma_silt, at: U, sprite: rubble, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", "on": _}
     "ζ": {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. No warm lake does that. Somebody's summer froze here.", "on": "⊕"}
     "β": {kind: monster, encounter: salvagers, label: "Salvagers stripping a drowned noble house", "on": ";"}
     "ε": {kind: monster, encounter: nest, label: "The scouts' house: a smell of old meat", "on": ";"}

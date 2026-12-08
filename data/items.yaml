@@ -172,6 +172,10 @@ goods:
   shade_ash:
     {name: Shade ash, kind: part, value: 40, rarity: rare, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
+  slayer_hilt:
+    {name: "Tumbexa's hilt", kind: trinket, value: 80, rarity: rare, text: "A dragon-head hilt, the blade long gone. Eireirewa work.", blurb: "The slayer's hilt from the Silt Halls; the Lodge would know it."}
+  ingouma_crown:
+    {name: "The crown of Ingouma's kings", kind: key, value: 1, rarity: rare, sets: [ig_crown_taken], text: "Green copper and river pearls.", blurb: "Seven kings wore it. The court will notice."}
   winter_scale:
     {name: The Winter Scale, kind: key, value: 1, rarity: rare, sets: [winter_scale_taken], text: "A scale of the First Slain the size of a shield, gold, set in a Mujumbua governor's collar. Cold to the bone through three layers of cloth.", blurb: "The White's only lever. The body cannot be whole without it."}
   mother_culture:

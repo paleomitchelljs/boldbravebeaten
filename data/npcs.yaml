@@ -3512,3 +3512,65 @@ shefewule:
   topics:
     - {id: thaw, label: "Chip him free, with care.", need: 3, kind: favor, once: true, sets: [kept_thawed], text: "An hour with knives and warm hands. He falls out of the ice and lies shaking. \"9995. I came for the scale. It said no. Then it said nothing, for a long time.\""}
     - {id: letter, label: "What is in the letter-case?", need: 6, kind: secret, requires: {flag: kept_thawed}, once: true, sets: [shefewule_letter], text: "The Eldest's seal, unbroken; he gives it up rather than freeze again. Addressed to the Red, in God-Valley: \"Your sibling has broken faith and will talk. Silence it, as it once silenced Ingouma for me.\""}
+
+# ---- Drowned Ingouma areas 3-4 (docs/world/dungeons/drowned_ingouma.md).
+ombuxe:
+  name: Ombuxe
+  title: Keeper of the Wall of Names
+  faction: ingouma_drowned
+  sprite: {art: froglok-zombie, kind: skeleton, tint: "#7a9aa0"}
+  glyph: "🎶"
+  look: An old drowned froglok in a choir-master's collar, weed in her throat-sac, a knotted cord of names in her hands.
+  attrs: {WIS: 8, WIL: 7, CHA: 7, INT: 7}
+  disposition: 1
+  willingness: 3
+  courage: 6
+  patience: 9
+  temperament: [solemn]
+  interests: [the names, the songs]
+  greeting: "Be still. At dusk we sing. Before dusk we remember."
+  topics:
+    - {id: songs, label: "What do you sing?", need: 1, kind: info, text: "The true songs. The frozen summer. The seven kings. The Sun going west in peace, and the ice that came after. The living sing them wrong now."}
+    - {id: trade, label: "Trade a living song for a drowned one.", need: 3, kind: favor, once: true, sets: [ig_choir_song], standing: {ingouma_drowned: 10}, text: "You sing badly, and true. The Choir answers with the Forgetful verse, the one Ixiumu lost. \"Now the deep streets know you. Walk them.\""}
+    - {id: copy, label: "May we copy the Wall?", need: 5, kind: favor, requires: {flag: ig_choir_song}, once: true, sets: [ig_wall_copied], text: "\"You asked. That is all the dead want, mostly. Copy it. Take it up. Tell them the space under the seventh king is for him, when he rests.\""}
+edembe:
+  name: Edembe
+  title: Raid-captain of the Drowned
+  faction: ingouma_drowned
+  sprite: {art: frogfolk-ghoul-frenzied, kind: skeleton, scale: 1.1}
+  glyph: "🪝"
+  look: A big ghoul with a salvage hook for a hand, a captain's collar of knight's tags.
+  attrs: {WIS: 5, WIL: 8, CHA: 5, INT: 6}
+  disposition: -1
+  willingness: 2
+  courage: 9
+  patience: 3
+  temperament: [proud]
+  interests: [the raids, his captain]
+  greeting: "Living. Down here. You brought your own supper."
+  topics:
+    - {id: raids, label: "Why raid the wall?", need: 2, kind: info, text: "The king is hungry. The settlers have food and copper and dive the old houses for our things. The ledger says who owes what."}
+    - {id: captain, label: "Who do you answer to?", need: 4, kind: info, text: "Iyenxa was my captain, when we were the Host. She is up there now, on the wall, alive. I hold to whichever side she stands on. Bring her down here and see."}
+    - {id: bested, label: "Fight me one to one, and stand your raiders down.", need: 6, kind: favor, once: true, sets: [ig_edembe_bested], standing: {ingouma_drowned: 5}, text: "He lays the hook down first. When it is done he laughs, wet and short. \"Good. The barracks are quiet for you.\""}
+quxamba:
+  name: Quxamba
+  title: The seventh king of Ingouma
+  faction: ingouma_drowned
+  sprite: {art: frogfolk-ghoul-lord, kind: skeleton, scale: 1.3}
+  glyph: "👑"
+  look: A gaunt ghoul king in a reed crown, among six empty stone seats. His throat-sac moves when he is not speaking, as if he were swallowing.
+  attrs: {WIS: 8, WIL: 10, CHA: 8, INT: 8}
+  disposition: 0
+  willingness: 2
+  courage: 9
+  patience: 4
+  temperament: [courteous, hungry]
+  interests: [the kings, the songs, the Sun]
+  greeting: "Guests. Sit. Eat nothing I do not eat first."
+  topics:
+    - {id: kings, label: "Tell us of the seven kings.", need: 1, kind: info, requires: {flag: quiwo_truce}, text: "Umoqa, who made the bargain. Then five who kept it. Then me, who refused it. A tithe of children for a wall of horns. I said no, and the summer froze."}
+    - {id: sun, label: "The Sun that went west.", need: 3, kind: info, requires: {flag: quiwo_truce}, text: "Ixijuwa. A dragon flying west in peace, to ask for its parent's rites. It ate at our fire. We knew why it went. We were the only ones who knew."}
+    - {id: ice, label: "The white shape on the ice.", need: 4, kind: info, requires: {flag: quiwo_truce}, sets: [ig_white_shape], text: "In high summer, a white shape over the lake, and the shallows froze, and the dykes split. I thought it was Umuze, for my refusal. I have thought so for eight thousand years."}
+    - {id: knots, label: "Read us these knots, from Iitanii.", need: 5, kind: info, requires: {flag: [quiwo_truce, iitanii_knots_rubbed]}, once: true, sets: [ig_knots_read], text: "He reads them aloud, slowly. \"We come to eat at your fire.\" His own knots. \"He knew. Ixijuwa went west in peace. Now you know it too.\""}
+    - {id: judgement, label: "The White confessed. The Eldest sent the ice.", need: 6, kind: secret, requires: {flag: white_confession}, once: true, sets: [ig_judgement], text: "He is quiet a long time. \"Not Umuze. Not my no. The Eldest, because we knew about the Sun.\" The court has stopped eating. \"Then my guilt has nowhere to go but out.\""}
+    - {id: rest, label: "Will you rest now?", need: 8, kind: favor, requires: {flag: ig_judgement}, once: true, sets: [ig_king_rests], standing: {ingouma_drowned: 20}, text: "\"Put my name under the seventh on the Wall. Tell Ombuxe. Tell the living I said no, once, and it was right.\" He sits back into the seat, and is still."}

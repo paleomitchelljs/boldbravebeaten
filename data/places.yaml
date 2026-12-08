@@ -4775,3 +4775,119 @@ ice_court:
     walk: {foes: [{monster: snowElemental}, {monster: snowElemental}], docile: true, peaceFlags: [ice_white_parley], text: "The snow-shapes turn toward you."}
   wandering: []
   secrets: []
+
+# Drowned Ingouma areas 3-4 (docs/world/dungeons/drowned_ingouma.md). Bible: dungeon_ingouma.md, grids at 2x.
+ingouma_silt:
+  name: The Silt Halls
+  kind: dungeon
+  blurb: "The lowest city, under the lake bed, dug out of the silt by the dead. Seep-water knee-deep; glowing lake-weed in the domes."
+  level: 6
+  look: {wall: "#4a5a4a", floor: "#3a4a3a", ceiling: "#1a2a1e", fog: "#081008", torch: 0, tileset: temple_sewer, light: 6}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "##########......w.........##################..........O.............############"
+    - "##########................##################........................############"
+    - "########..................................................c.........############"
+    - "########............................................................############"
+    - "########........############..............##########......................######"
+    - "########........############..............##########......................######"
+    - "######..........##........##..............##......##........r.............######"
+    - "######..........##........##..............##......##......................######"
+    - "####....f.......##..h.....##..............##..y...##..E...................######"
+    - "####............##........##..............##......##......................######"
+    - "####......I.....##........##..............##......##############..##############"
+    - "####............##........##..............##......##############..##############"
+    - "######..........####..######..............####..####......................######"
+    - "######..........####..######..............####..####......................######"
+    - "########..............................................................q...######"
+    - "########..................................................................######"
+    - "##########........p.............................d.........................######"
+    - "##########................................................................######"
+    - "############........b...................................................########"
+    - "############............................................................########"
+    - "##############..................U...............................X.....##########"
+    - "##############........................................................##########"
+    - "################################################################################"
+    - "################################################################################"
+  legend:
+    U: {kind: stairs, to: bz_5_10, at: ι, up: true, sprite: none, label: "Up the Down Stair, through the water, to the Wading Streets"}
+    w: {kind: note, sets: [ig_wall_names], label: "The Wall of Names", text: "Every drowned name, cut into hardened silt: more than Ixiumu's Roll remembers. Seven kings at the top. A space under the seventh, smoothed and left empty."}
+    O: {kind: npc, npc: ombuxe, label: "The Choir: Ombuxe, keeper of the Wall"}
+    c: {kind: monster, encounter: choir, label: "Forty Unslept, waiting to sing"}
+    r: {kind: monster, encounter: raiders, label: "The gnawed barracks: Edembe's raiders over the salvage ledger"}
+    E: {kind: npc, npc: edembe, label: "Edembe, the raid-captain, at a table of stolen tags"}
+    f: {kind: monster, encounter: forgetful, label: "The Hall of the Forgetful: frogloks who fell below and turned"}
+    I: {kind: note, label: "A knight's name, scratched on a collar", text: "Some of the Forgetful still wear their Host collars. One looks up at a living knight's crest, and does not lift its claws."}
+    h: {kind: pickup, good: slayer_hilt, label: "The Slayer's Niche: Tumbexa's bones and a dragon-head hilt", text: "Tumbexa of Eireirewa fought the dragon that ended his town, and came north wounded. The Drowned keep his bones swept."}
+    y: {kind: note, sets: [ig_iyenja_found], label: "Iyenja's Rest", text: "The sea master laid out with honour, as a guest, in a dry niche. The dead will let her go up to the reed-temple for a price: a living song, a name returned, or a fight with Edembe."}
+    q: {kind: monster, encounter: herald, label: "The Herald's Post, at the Throne Stair"}
+    p: {kind: note, sets: [ig_wenmar_orders], label: "The Patient's cellar", text: "Brother Wenmar's barrels from the south, letters both ways, digging tools. Orders to clear the Tithe Road, signed by Envoy Tlumbe-Mueze."}
+    b: {kind: chest, loot: barrow_hoard, tn: 11, label: "A barrel of the Patient's stores"}
+    d: {kind: monster, encounter: digging, label: "The Digging: the dead clearing a street of silt"}
+    X: {kind: stairs, to: ingouma_throne, at: X, sprite: none, label: "The Throne Stair, down to the Deep Throne"}
+  encounters:
+    choir: {foes: [{monster: unslept}, {monster: unslept}, {monster: unslept}], docile: true, parley: ombuxe, peaceFlags: [ig_choir_song], text: "The Choir stops singing. That is worse."}
+    raiders: {foes: [{monster: ghoulPackLeader}, {monster: ghoul}, {monster: ghoul}, {monster: ghoul}], parley: edembe, peaceFlags: [quiwo_truce, ig_edembe_bested], text: "Edembe's raiders put down the ledger and pick up their hooks."}
+    forgetful: {foes: [{monster: ghoul}, {monster: ghoul}], docile: true, parley: iwomba, peaceFlags: [iwomba_letter], text: "The Forgetful turn, slowly, hungry."}
+    herald: {foes: [{monster: ghoulPackLeader}, {monster: ghoulPackLeader}], docile: true, parley: quiwo, peaceFlags: [quiwo_truce], text: "\"No one passes without the court's leave.\""}
+    digging: {foes: [{monster: unslept}, {monster: ghoul}, {monster: unslept}, {monster: ghoul}], docile: true, text: "They go on digging. They never strike back."}
+  wandering: []
+  secrets: []
+
+ingouma_throne:
+  name: The Deep Throne
+  kind: dungeon
+  blurb: "The old palace's lowest hall, under a dome that has held its air since 1665. Quxamba among his forebears' empty seats."
+  level: 8
+  look: {wall: "#3a4a42", floor: "#2a3a32", ceiling: "#101a14", fog: "#040806", torch: 1, tileset: temple_court, light: 7}
+  map:
+    - "################################################################################"
+    - "################################################################################"
+    - "####################..........D...........######################################"
+    - "####################......................######################################"
+    - "##################..........................####################################"
+    - "##################..........................####################################"
+    - "################......F.C.............s.......##################################"
+    - "################..............................##################################"
+    - "##############..................................########..........##############"
+    - "##############..................................########..........##############"
+    - "############......................................####......l.......############"
+    - "############......................................####..............############"
+    - "##########........##########..........................................##########"
+    - "##########........##########..........................................##########"
+    - "##########........##..o...##......................####..............############"
+    - "##########........##......##......................####..............############"
+    - "##########........######..##..............t.......########........##############"
+    - "##########........######..##......................########........##############"
+    - "############..................K...................##############..##############"
+    - "############......................................##############..##############"
+    - "##############................Q.................################..##############"
+    - "##############..................................################..##############"
+    - "################..............................##################u.##############"
+    - "################..............................##################..##############"
+    - "####################......................######################..##############"
+    - "####################......................######################..##############"
+    - "########################......X.......##########################..G.############"
+    - "########################..............##########################....############"
+    - "################################################################################"
+    - "################################################################################"
+  legend:
+    X: {kind: stairs, to: ingouma_silt, at: X, up: true, sprite: none, label: "Up the Throne Stair to the Silt Halls"}
+    F: {kind: monster, encounter: court, label: "The feast-floor: the court at table"}
+    C: {kind: pickup, good: ingouma_crown, label: "The crown of Ingouma's kings, on a stone beside the feast", text: "Green copper and river pearls, too heavy to wear long. The court is looking at its food."}
+    s: {kind: note, label: "The Seats of the Kings", text: "Six stone seats. Umoqa's is cracked across; nobody sits in it, and nobody has mended it."}
+    o: {kind: note, label: "Ombeya's pool", text: "Still black water inside a stone rim. At the bottom a froglok girl in a reed crown, uncorrupted, asleep. Every ghoul in the hall is watching your hands."}
+    t: {kind: note, sets: [ig_tablet_read], label: "Under the throne: the bargain-tablet", text: "Umoqa's pact with Umuze, cut in the oldest Batrachian: a tithe of children, and a wall of horns."}
+    K: {kind: npc, npc: quxamba, label: "The throne: Quxamba, the drowned king"}
+    Q: {kind: monster, encounter: king, label: "The king's guard, at the foot of the throne"}
+    l: {kind: note, sets: [ig_scouts_found], label: "The larder", text: "What the raids bring down. Iyenxa's two missing scouts, alive, kept cold, roped to a post. One opens his eyes."}
+    u: {kind: monster, encounter: crews, label: "The undercroft: the ghoul crews' rest"}
+    D: {kind: note, label: "The Last Door", text: "Stone and iron, sealed with the Compact's mark. The cursed cannot pass the door of the one who cursed them. A living hand could open it from this side. (The Tithe Road beyond is not built yet.)"}
+    G: {kind: note, label: "The Gnaw", text: "A narrow ghoul-tunnel round the Last Door, too small for anyone tall. It goes north under the maze. (Not built yet.)"}
+  encounters:
+    court: {foes: [{monster: ghoul}, {monster: ghoul}, {monster: unslept}, {monster: unslept}], docile: true, parley: quiwo, peaceFlags: [quiwo_truce], text: "The court puts down its food."}
+    king: {foes: [{monster: quxambaKing}, {monster: ghoulPackLeader}, {monster: ghoulPackLeader}], docile: true, parley: quxamba, peaceFlags: [quiwo_truce], text: "Quxamba rises from the throne. He is very hungry."}
+    crews: {foes: [{monster: ghoul}, {monster: ghoul}, {monster: ghoul}], asleep: true, text: "The crews wake in a heap."}
+  wandering: []
+  secrets: []
