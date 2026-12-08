@@ -58,9 +58,9 @@ State: open, doing, done, dropped (reason in Log).
 |---|---|---|
 | A1 | Re-roll with `style-flat`: salt/sand, badlands/savanna (dark green rim: confirmed), limestone/floor (mild) | doing |
 | A2 | Cenote rim: limestone over grass, limestone over mesa (white ring at rims) | done |
-| A3 | Old borders: floor/marsh, grass/sand, grass/bog, grass/moss, floor/sand (`style-flat`; grass/sand `style-shore` if it is a beach) | open |
+| A3 | Old borders: floor/marsh, grass/sand, grass/bog, grass/moss, floor/sand (`style-flat`; grass/sand `style-shore` if it is a beach) | dropped |
 | A4 | Moss/floor: deep emerald-olive cushions, damp sheen; must not read as grass | open |
-| A5 | Swamp water/lake: peat-brown olive, duckweed, lily clusters. Check the views first: kept in phase 1 | open |
+| A5 | Swamp water/lake: peat-brown olive, duckweed, lily clusters. Check the views first: kept in phase 1 | dropped |
 | A6 | Plain variants (S2), 3 each: grass, floor, savanna, sand, limestone, snow, ash | doing |
 | A7 | Wire, re-shoot, QA; merge | open |
 
@@ -140,4 +140,6 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-08 | A6 | 15 | Ash (old sheet, `--upper=6`): rock, twig, stalk, grit; twigs repeat, `vary` 0.2 |
 | 2026-12-08 | A1 | 100 | `style-flat` (uploaded via `get_upload_url`; flat-tile prompt text in `upper_description`: `transition_description` is ignored at size 0). Salt/sand: off-white crust, no rim, kept. Badlands/savanna: rim gone, plainer texture, kept (bases.txt updated). Limestone/floor: try 1 reads as laid cobbles, try 2 ochre with a green rim: both rejected, old sheet stays; retry with A2 |
 | 2026-12-08 | A2 | 100 | Chained to the limestone base (`upper_base_tile_id` 27169301: fill pasted, only the edge new), flat style. Over grass: soft pale edge, kept. Over savanna: try 1 green rim, try 2 ("no green edge", seed 1) clean, kept. Both `also` sheets on limestone. Cenote rings now blend; the dark line inside is the `cenote` cliff sheet (B). Limestone/floor try 3 (same chaining): green and yellow rim, rejected; floor's old sheet stays. Limestone's 64 slab grid shows; variants soften it |
+| 2026-12-08 | A3 | 100 | Both fills chained, flat style: floor/marsh, floor/sand, grass/sand pass the test shore but in the views draw a bright pale-green or yellow halo round every patch; the old sheets (fills already matched by `reground.py`) read crisper. All three reverted (sheets in `assets/wip/artpass/rejected/`). Grass/moss: yellow ditch and moss reads as grass: rejected (A4 first). Grass/bog: bog has no base tile (colour only): skipped. Lesson: a test shore pass is not enough; judge borders in the views |
+| 2026-12-08 | A5 | 0 | Swamp pools in the marsh and mangrove views read dark teal-olive, not crushed: kept, no re-roll |
 | 2026-12-08 | R6 | 0 | `mapview.js`: `baseShadows` (a 0.24-square gradient below each raised cliff face) and a tight contact pool under short free props (boulders, crates) |
