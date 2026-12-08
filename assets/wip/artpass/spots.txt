@@ -9,3 +9,10 @@ snow bz_7_7 22 57
 cliffs bz_7_9 52 50
 cenote bz_5_5 18 55
 volcanic bz_5_8 29 32
+# Many grounds in one view (added 2026-12-07: the user, "areas with large numbers of different ground sets")
+mix-cenote bz_2_4 19 44
+mix-mangrove bz_5_1 45 14
+mix-chalk bz_1_5 17 42
+mix-saltfort bz_2_7 31 56
+mix-mesa bz_4_5 43 32
+mix-ash bz_5_8 9 20

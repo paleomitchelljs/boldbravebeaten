@@ -9,11 +9,11 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world finish, 2026-11-30); 4.1 done. Melee and
 magic wait unless the user says.
 
-0. **Art pass (the user, 2026-12-07):** draft and start the clearly right fixes; ≤ 1000 PixelLab credits on re-rolls
-   (stop at balance 1981), piloted in ten fixed views, then rolled out. Plan, state, lessons: `docs/world/ART.md` "Art
-   pass". Shots: `tools/artshots.sh <round>`, compare `tools/artsheet.py`. Next: finish the pilot (Barjiy civic kit,
-   Isdi, coast), show the user before/after, then roll out per the yield. Hero art never on NPCs
-   (`docs/guide/SPRITES.md`; validate checks).
+0. **Ground overhaul (the user, 2026-12-07: "the current world tiling needs an overhaul"):** plan and phases in
+   `docs/world/ART.md` "Ground overhaul". Phase 0 root candidates A, B (`assets/wip/artpass/root-candidates.jpg`; ids
+   in `assets/wip/w1/ids.txt` root-a, root-b): waiting on the user's pick. Then phase 1 (~875 credits, chained from the
+   picked root's bases, same style image and parameters), cap 1000 in all for this pass (stop at balance 1981; 145
+   spent). Pilot state, tools, lessons: ART.md "Art pass". Hero art never on NPCs (`docs/guide/SPRITES.md`).
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only, stop at balance 1791.
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,

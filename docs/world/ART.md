@@ -134,3 +134,19 @@ out and its -cut into `orig/` under their flattened names, add both to `ground-s
 Yield: 4 of 5 re-rolls kept (95 credits). Before/now: `assets/wip/artpass/before-now.jpg`.
 
 Next (roll-out): the other kit towns' walls if they read as grates; lake reed band; cenote limestone; a re-shoot at dusk and night for the tint.
+
+## Ground overhaul (the user, 2026-12-07: "the current world tiling needs an overhaul")
+The pilot patched sets; the fault is the family: each set has its own texture scale, outline weight, edge style and
+palette, and borders step in staircases. The overhaul re-makes the w1 ground chain as one family: every set from the
+same style image (`assets/wip/artpass/style-family.png`: figures, gcliff2, the new Barjiy kit), the same parameters
+(pro, 64, high top-down, `boundary_amplitude` 0.15, `raggedness` 0.3, `roundness` 1), chained from new bases.
+
+| Phase | Sets | Credits (×1.25 yield) |
+|---|---|---|
+| 0 Root: lake water → grass, two style variants; the user picks | 2 | 50 |
+| 1 Core: the 25 terrains on ~97% of squares (grass, sea, floor, savanna, tallgrass, water, marsh, hill, heath, jungle, sand, flowers, badlands, moss, jhill, mesa, fort, ledge, snow, salt, cenote, limestone, dunes, swampwater, tundra) | ~30 sheets | ~875 (with phase 0, the 1000) |
+| 2 Tail (after the 2026-12-24 refill): the rest of the 71 sheets, paving, city walls | ~45 | ~1400 |
+
+Views: the ten plus six many-ground views (`mix-*` in `spots.txt`), shot `now` before the overhaul.
+Order in phase 1: by chain (a set's bases must exist), then area. Old sheets stay until a whole chain is replaced
+(a half-replaced chain seams).

@@ -37,7 +37,8 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-11-30 | tile pass 2 batch 7: 20 sets (cliffs, ruin walls, interiors, farmland, forests, joins) | 500 | 3962 |
 | 2026-11-30 | step 2, 4: animations (ledger "Cycle of 2026-11-30"; the White) | 221 | 3741 |
 | 2026-11-30 | tile pass 2 batch 8: 28 sets (joins, liquid wall feet, lava deck, oasis, ground variants) + 2 re-rolls | 750 | **2991** (7009 used: check-in) |
-| 2026-12-07 | art pass pilot: gcliff2, dunes2 (rejected), dunes3, Barjiy house kit 2 | 85 | 2981 before |
+| 2026-12-07 | art pass pilot: gcliff2, dunes2 (rejected), dunes3, Barjiy house and civic kits | 95 | 2886 |
+| 2026-12-07 | overhaul phase 0: root (lake water → grass) A and B | 50 | 2836 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
