@@ -48,10 +48,10 @@ State: open, doing, done, dropped (reason in Log).
 ### S: setup (free)
 | # | Item | State |
 |---|---|---|
-| S1 | Style images: `style-shore` (= `family.png`), `style-flat` (savanna-over-grass border, no outline, + flat swatch), `style-cliff` (mesa strata + swatch). `assets/wip/overhaul/style.py --ref shore|flat|cliff` | open |
+| S1 | Style images: `style-shore` (= `family.png`), `style-flat` (savanna-over-grass border, no outline, + flat swatch), `style-cliff` (mesa strata + swatch). `assets/wip/overhaul/style.py --ref shore|flat|cliff` | done |
 | S2 | `tools/plainvar.py`: plain variants for a ground. `create_tiles_pro` style mode (style image = the ground's plain tile, 16 cells, 10-15 gen) → pick 3 → keep the base tile's outer 8 px ring, feather 4 px into the new interior (seamless with the plain tile and every edge tile) → append to the sheet as extra all-upper tiles (`variants`, `vary`: existing tiler support) | open |
-| S3 | `tools/testshore.py SHEET`: the sheet as a 12x12 blob map on its lower ground, plus beside one dark and one light third ground | open |
-| S4 | `artshots.sh`: an hour argument; fog on for the hour rounds | open |
+| S3 | `tools/testshore.py SHEET`: the sheet as a 12x12 blob map on its lower ground, plus beside one dark and one light third ground | done |
+| S4 | `artshots.sh`: an hour argument; fog on for the hour rounds | done |
 
 ### A: core ground (cap 650)
 | # | Item | State |
@@ -130,3 +130,6 @@ State: open, doing, done, dropped (reason in Log).
 | Date | Item | Spend | Result / issue |
 |---|---|---|---|
 | 2026-12-08 | plan | 0 | Written from the brief; balance 2161 |
+| 2026-12-08 | S1 | 0 | `style.py --ref shore|flat|cliff`; refs `assets/wip/overhaul/ref-*.png` (flat: savanna-grass top-left 256; cliff: four 128 crops of `mesa.png`, some scrub trees in) |
+| 2026-12-08 | S3 | 0 | `tools/testshore.py`; third grounds swampwater (dark), snow (light). Salt-sand: dark green rim and 64 plate repeat plain (A1 confirmed) |
+| 2026-12-08 | S4 | 0 | `artshots.sh ROUND --hour=HH:MM`: sets the hour, fog on. Night tint weak in the lake view (R5) |
