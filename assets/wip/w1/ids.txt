@@ -100,3 +100,5 @@ a1-limestone-floor eadeaa39-6bb4-46e2-8801-1dd2f7e44698
 a1b-limestone-floor 1cd7b534-09a6-41fb-abfd-43f978095599
 a2-limestone-grass b31269cb-7f8c-4cdf-9905-a4f9255c9a6b
 a2-limestone-savanna 505ece6d-dff0-4ad9-bcf5-db6601bf9276
+a2b-limestone-savanna 490c2181-88ba-44d4-bea6-0cdee67a3aba
+a1c-limestone-floor 89f7f25d-921e-440b-be4c-9ca9e20d2c44
