@@ -136,6 +136,8 @@ Yield: 4 of 5 re-rolls kept (95 credits). Before/now: `assets/wip/artpass/before
 Next (roll-out): the other kit towns' walls if they read as grates; lake reed band; cenote limestone; a re-shoot at dusk and night for the tint.
 
 ## Ground overhaul (the user, 2026-12-07: "the current world tiling needs an overhaul")
+Continued in `ART-IMPROVEMENT.md` (2026-12-08): it replaces wave 3, the phase 2 tail and town items 1-5, 7.
+
 The pilot patched sets; the fault is the family: each set has its own texture scale, outline weight, edge style and
 palette, and borders step in staircases. The overhaul re-makes the w1 ground chain as one family: every set from the
 same style image (`assets/wip/artpass/style-family.png`: figures, gcliff2, the new Barjiy kit), the same parameters

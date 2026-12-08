@@ -1,0 +1,132 @@
+# Art improvement (world ground, cliffs, towns, renderer)
+
+From the user's art-direction brief (2026-12-08, "Comprehensive World Art & Rendering Overhaul Plan"). Supersedes the
+overhaul's wave 3 and phase 2 tail (`ART.md` "Ground overhaul") and the town art pass's open items 1-5, 7 (`ART.md`
+"Town art pass"). Earlier state, pipeline and lessons: `ART.md` "Phase 1 state", "Renderer (tiler) items".
+
+**Session use:** take the first open item in "Order"; do it; set its State; add a Log line (date, item, spend, result,
+issue). One phase merged at a time, after QA. Rejections and changes to the brief: "Decisions" (don't re-open).
+
+**Aim:** grounded, muted earthy mid-tones, chunky hand-painted clusters, clear elevation; figures read over the
+ground. Anchors: the 8-direction figures, map-object trees and props, the Jiynaash kit.
+
+## Budget
+Balance 2161 generations (2026-12-08); refill 2026-12-24. The brief's budget (~2000 now plus the refill) replaces
+the overhaul's floor (1981).
+
+| Phase | Cap | Stop at balance |
+|---|---|---|
+| A ground | 650 | 1511 |
+| B cliffs, water edges | 800 | 711 |
+| C towns, decor | 700 | 50 this cycle; rest after the refill |
+
+Check `get_balance` before each batch. Never `create_character`. Map objects and kits are allowed (`PIXELLAB.md`).
+
+## Standards (every new ground, cliff or edge request)
+| Rule | Detail |
+|---|---|
+| Base | Chain from `assets/wip/overhaul/bases.txt` (root B grass `7999edc0`, lake `c304e3b3`); pro, 64, high top-down; `boundary_amplitude` 0.15, `raggedness` 0.3, `roundness` 1 |
+| Style image | One of three (S1). Never `family.png` (a shore) for dry/dry joins |
+| Swatch | Flat colour, never a textured tile |
+| Scale | "chunky 2x2 and 3x3 hand-painted pixel clusters, all features under 12 pixels, no single-pixel noise, no grid-aligned slabs" |
+| Palette | "muted earthy mid-tones, low-frequency ground texture"; `max_colors` 32 |
+| Flat edge | `transition_description`: "soft organic feathered blend, no dark outline, no ditch, no bank" |
+| Cliff edge | "crisp dark top lip, layered horizontal rock strata, soft shadow at the base" |
+| Near-same grounds | Flowers, tallgrass, clover: decor (C5), not sets |
+| Replace whole chains | A half-replaced chain seams; old sheets stay until their chain is done |
+
+## QA (before merging a phase)
+1. Test shore: each new sheet on `tools/testshore.py` (S3) beside a dark and a light neighbour. Reject a dry set with a
+   dark outline or a visible 64 repeat.
+2. 16 views (`assets/wip/artpass/spots.txt`): `tools/artshots.sh <round>`, contact sheet against the last round.
+3. Hours: the 16 at 08:00, 18:30, 00:00 (torch), fog on (S4).
+4. `node --test`, `node tools/validate.js`. Send the contact sheets to the user.
+
+## Order
+State: open, doing, done, dropped (reason in Log).
+
+### S: setup (free)
+| # | Item | State |
+|---|---|---|
+| S1 | Style images: `style-shore` (= `family.png`), `style-flat` (savanna-over-grass border, no outline, + flat swatch), `style-cliff` (mesa strata + swatch). `assets/wip/overhaul/style.py --ref shore|flat|cliff` | open |
+| S2 | `tools/plainvar.py`: plain variants for a ground. `create_tiles_pro` style mode (style image = the ground's plain tile, 16 cells, 10-15 gen) → pick 3 → keep the base tile's outer 8 px ring, feather 4 px into the new interior (seamless with the plain tile and every edge tile) → append to the sheet as extra all-upper tiles (`variants`, `vary`: existing tiler support) | open |
+| S3 | `tools/testshore.py SHEET`: the sheet as a 12x12 blob map on its lower ground, plus beside one dark and one light third ground | open |
+| S4 | `artshots.sh`: an hour argument; fog on for the hour rounds | open |
+
+### A: core ground (cap 650)
+| # | Item | State |
+|---|---|---|
+| A1 | Re-roll with `style-flat`: salt/sand, badlands/savanna (dark green rim: confirmed), limestone/floor (mild) | open |
+| A2 | Cenote rim: limestone over grass, limestone over mesa (white ring at rims) | open |
+| A3 | Old borders: floor/marsh, grass/sand, grass/bog, grass/moss, floor/sand (`style-flat`; grass/sand `style-shore` if it is a beach) | open |
+| A4 | Moss/floor: deep emerald-olive cushions, damp sheen; must not read as grass | open |
+| A5 | Swamp water/lake: peat-brown olive, duckweed, lily clusters. Check the views first: kept in phase 1 | open |
+| A6 | Plain variants (S2), 3 each: grass, floor, savanna, sand, limestone, snow, ash | open |
+| A7 | Wire, re-shoot, QA; merge | open |
+
+### B: cliffs and water edges (cap 800)
+| # | Item | State |
+|---|---|---|
+| B1 | `mesa` (the benchmark): check it in the views; re-roll with `style-cliff` only if it fails the test shore | open |
+| B2 | Cliff family, all from `style-cliff`, 25-tile `create_topdown_tileset` cliff format (what the tiler reads): slate crag (replaces gcliff2 crag, cledge, csummit), chalk (pale cream-taupe strata; replaces `chalk` brick), basalt (charcoal strata, warm veins; replaces `basalt`), earthen terrace (umber soil, roots; hills, town terraces) | open |
+| B3 | Wet base and foam where a cliff corner meets water, sea or shallows. Free first: a procedural strip in the tiler (darkened rock band + 2 px foam line from the shore set's foam colours). Paid only if weak | open |
+| B4 | Coastal boulders: `create_map_object` clusters with their own shallow-water and foam ring; replace boulders on sand squares | open |
+| B5 | Reeds: river-edge reed band (`reeds`, `reedbed`) to map-object edge sprites + a clean grass/river set | open |
+| B6 | Retire old crag, chalk, basalt sheets from the w1 tileset; wire, QA; merge | open |
+
+### C: towns and decor (cap 700)
+| # | Item | State |
+|---|---|---|
+| C1 | Isdi kit re-roll (`create_building_kit`): rough granite ashlar, staggered courses, small deep windows; flat shingle roofs with eaves. Replaces the slit-window walls and cylinder roofs (`ART.md` town items 1, 2) | open |
+| C2 | Town ground sets chained to root grass and floor: worn cobble road (low contrast, dirt in the joints), packed dirt and gravel lane, low curb/plaza trim. Replace `pave-granite` where it reads hard | open |
+| C3 | Facade height by storeys (C-decision): 1 storey ≈2 squares, 2 storeys 3, civic and towers 4. `tools/buildings.py` | open |
+| C4 | Street props (`create_map_object`): stalls, benches, lamps, hitching posts, hanging tavern sign; placed per town in `cities.yaml` | open |
+| C5 | Decor sprites 16-48 px: wildflower clusters, savanna tufts, clover, pebbles, ferns, cattails. Replace the flowers and tallgrass wang patches with `decor` scatter (G4) | open |
+| C6 | Other kit towns (Iitanii, Edhavab, Moelra, Zhomelonga, Ixiumu, Jiynaash check): C1-C4 per town | open |
+| C7 | Wire, QA; merge | open |
+
+### R: renderer and pipeline (free; interleave)
+| # | Item | State |
+|---|---|---|
+| R1 | Triple corners: when a corner has three grounds A < B < C by rank, draw B's cut sheet over A, then C's cut over B, instead of one pair from `pickSheet`. Needs cut sheets on every set (R3) and no dark rims (A1) | open |
+| R2 | Plain variants: pick by `hash(x, y, seed)` among the all-upper tiles (existing `variants`); `flip` kept only where it passed (grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill) | open |
+| R3 | `cutsheet.py --all`: a cut sheet for every wang sheet in the w1 tileset that lacks one | open |
+| R4 | Foam pass for B3: corners where a cliff square has an orthogonal water neighbour | open |
+| R5 | Night and dusk: after the hour multiply, a slate lift (`screen`, about `rgba(28,36,48,0.08)`, tune by shots) at dusk and night so dark water and basalt keep detail. Night tint toward slate-indigo | open |
+| R6 | Contact shadows: figures and tall props have them; add to boulders and cliff bases (soft dark band) | open |
+| R7 | Retire `tools/reground.py` once every re-grounded chain is replaced | open |
+
+### G: worldgen (free; with the bible)
+| # | Item | State |
+|---|---|---|
+| G1 | Sea to land: a shallows ring where the coast is not cliff, marsh, mangrove or harbour (per-coast class in data) | open |
+| G2 | Beach between shallows and grass only where the bible's coast is beach; elsewhere grass/shallows (set exists) | open |
+| G3 | Needles: a tool to list 1-square-wide cliffs and peninsulas; widen to 2 or remove. Rivers and roads: list, don't force | open |
+| G4 | Decor scatter: Poisson-disc for C5 sprites; clear 1 square along roads and at doors | open |
+| G5 | Dry buffers: limestone, salt, badlands get a 1-square buffer (mesa, savanna, hill) where the bible allows, to cut harsh triple corners | open |
+| G6 | Shoreline reach: shallows are walkable already. Check in the lake view whether the half-square dual-grid offset keeps the party off the drawn shore; fix in the tiler (draw) not the rules if so | open |
+| G7 | Town layouts (`citygen.js`): dirt and cobble streets (C2), 1-square setbacks (2 on the main street), prop clusters at walls and crossings; `tools/sitegaps.js` stays clean | open |
+
+## Decisions (on the brief, 2026-12-08)
+| Brief item | Call | Why |
+|---|---|---|
+| Shore style image taught dark rims | Kept | `style.py` used the root-B shore for every set. Salt and badlands have a dark green rim; limestone a mild one; tundra none (checked 2026-12-08) |
+| "Morrowind / EverQuest palette" in prompts | Changed: material and tone words only | Game names don't steer a pixel model to a texture; phase 1 showed the material words and the style image set the look |
+| Plain variants via `create_tiles_pro` anchored to edge pixels | Changed: the API can't anchor edges; S2 keeps the base tile's border ring and blends the new interior locally. One 16-cell call per ground (10-15 gen), not 3 calls | Seamless and cheaper |
+| Variant hash code in the brief | Changed: the tiler's `hash(x, y, seed)` and `variants` | Already exists |
+| Wet base as an alpha-masked wang overlay (PixelLab) | Changed: procedural first (B3) | Tiles tools paint a checkerboard for transparency; a strip drawn by the tiler follows any cliff |
+| Cut sheets "vs Tile 0, RGB distance < 8" | Changed: `cutsheet.py`'s method (the all-lower tile by mask, flood from lower corners) | Index 0 is not the all-lower tile in PixelLab order; a bare colour test cuts upper pixels that match the lower |
+| Shallows buffer, sand buffer on every coast | Changed: by coast class (G1, G2) | The bible's land wins (CLAUDE.md); cliff, marsh and mangrove coasts have no beach |
+| 2-square minimum for rivers and roads | Changed: list first (G3) | Streets, paths and streams are 1 wide by design; needles of cliff and land are the fault |
+| Shallows walkable with a cost | Changed: G6 | Shallows (`_`) are walkable already; the issue, if any, is the drawn edge |
+| 3-4 square facades | Changed: by storeys (C3) | Figures are 1.3 squares (ruled scale); a 1-storey house with a 3-square face dwarfs the door |
+| 2-square street setbacks | Changed: 1, 2 on the main street (G7) | Towns are compact walled clusters; 2 everywhere spreads them past their sites |
+| Lift after or before the tint | Changed: lift after the multiply | Lifted first, the multiply crushes the lift again |
+| Follower spacing | Done already | `explore.js` `scene()` (town art pass) |
+| Contact shadows | Partly done | Figures (`shadow`) and tall props (foot pool) have them; boulders and cliff bases don't (R6) |
+| Lighting "in the chunk baker" | Changed: the frame's hour pass in `mapview.js` | There is no chunk baker; one multiply over the drawn frame |
+
+## Log
+| Date | Item | Spend | Result / issue |
+|---|---|---|---|
+| 2026-12-08 | plan | 0 | Written from the brief; balance 2161 |

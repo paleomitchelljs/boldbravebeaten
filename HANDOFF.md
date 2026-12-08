@@ -9,15 +9,12 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world finish, 2026-11-30); 4.1 done. Melee and
 magic wait unless the user says.
 
-0. **Ground overhaul (the user, 2026-12-07: "the current world tiling needs an overhaul"; root B picked 2026-12-08):**
-   merged to `main` 2026-12-08 (the user inspecting in game). Art and data only: renderer, corner logic, `vary`
-   unchanged. State, pipeline, lessons: `docs/world/ART.md`
-   "Phase 1 state". 18 sets wired from `art/worldtiles/w1/ov/`, old sheets re-grounded (`tools/reground.py`).
-   Comparison `assets/wip/artpass/overhaul-ov3.jpg`; summary `assets/wip/artpass/art-summary-2026-12-08.pdf`. 820 of the 1000 spent; 180 left (stop at balance 1981).
-   Tiler `flip` (h) added 2026-12-08 (ART.md "Renderer (tiler) items"); next tiler item: third-ground sheet pick.
-   Next: the user's verdict on the merged art; then wave 3 (cenote, mesa, floor/marsh, grass/river) with the 180.
+0. **Art improvement (the user's brief, 2026-12-08):** work `docs/world/ART-IMPROVEMENT.md` in its Order (S setup,
+   then A ground, B cliffs/water, C towns; R and G free items interleaved), logging each item there. Budget there
+   (replaces the 1981 floor). Phase 1 overhaul merged to `main` 243a13c3; state and lessons `docs/world/ART.md`;
+   summary `assets/wip/artpass/art-summary-2026-12-08.pdf`. Next: S1.
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
-   generation or animation until the dungeons are built. PixelLab: tiles only, stop at balance 1791.
+   generation or animation until the dungeons are built. PixelLab: tiles only (superseded for art by ART-IMPROVEMENT.md: kits and map objects allowed).
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,
    encounters and quests later. Rows 1-7 built (High Road pass, Karvar cellars, Lost temple, Exeomo mine, Chejeumu,
    Drowned Ingouma 1-2, Ihizingo, Inggomi, smaller perils, Labyrinth 1-2, Ritromgago, Ngoumigami, Shegambea, Ice fortress), waiting on the user
