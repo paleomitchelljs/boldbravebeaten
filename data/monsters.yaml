@@ -2626,3 +2626,39 @@ quxambaKing:
   natural: [claws, zombieBite]
   traits: {tireless: true, undead: true, resist: {P: 0.75}, size: 1.3}
   feats: {toughness: 3}
+
+# ---- Labyrinth areas 3-4: the Mother, the Patient's diggers.
+motherOfHorns:
+  name: Umuze, the Mother of Horns
+  blurb: "Older than Ingouma: a vast horned shape, warm, smelling of milk and blood, filling half the Centre. She cannot cross the iron ring."
+  faction: lab_herd
+  xp: 2000
+  tier: 6
+  level: 9
+  glyph: "🐂"
+  sprite: {art: minotaur-large, kind: orc_warrior, scale: 2.6, tint: "#d8c8b0"}
+  attrs: {STR: 30, CON: 12, DEX: 6, SPD: 7, INT: 12, WIL: 16, WIS: 12, CHA: 12}
+  skills: {melee: 9, athletics: 6, intimidation: 10}
+  natural: [gore]
+  armor: giantHide
+  nouns: [life]
+  traits: {size: 3.5, grip: 6, resist: {mind: 0.5}}
+  feats: {power_swing: 1, toughness: 4}
+patientNecromancer:
+  name: Patient necromancer
+  blurb: "One of Venril's living servants, in grey, digging the Tithe Road toward the Mother's art. Speaks softly; raises what it kills."
+  faction: grave_cult
+  xp: 120
+  tier: 1
+  level: 8
+  glyph: "🕯"
+  sprite: {art: dread-shaman, kind: orc_shaman, tint: "#8a8a8a"}
+  loot: humanoid_purse
+  attrs: {STR: 5, CON: 6, DEX: 6, SPD: 6, INT: 9, WIL: 9, WIS: 7, CHA: 6}
+  skills: {melee: 1, arcane: 4}
+  natural: []
+  weapons: [staff]
+  keepUnarmed: true
+  nouns: [death]
+  traits: {}
+  feats: {verb_strike: 1}

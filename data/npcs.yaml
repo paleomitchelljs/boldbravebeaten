@@ -2768,6 +2768,7 @@ masha_dzenga:
       need: 3
       kind: info
       text: "We are the wall. Something comes up out of the drowned city every century, and we stand in its road. The children are the price of the wall. Bring me a better law, or a stronger arm in the yard."
+    - {id: asking, label: "I make the Asking, before the Compact stone.", need: 6, kind: favor, requires: {flag: compact_read}, once: true, sets: [herd_asking_won], standing: {lab_herd: 15}, text: "The Herd stamps and argues for an hour. Masha-Dzenga hears you out, horns low. \"A guest has asked. The stone moves for you. Go down to the Mother, and come back up, if she lets you.\""}
 ijucha:
   name: Ijucha
   title: Of the Calf-Hall
@@ -3574,3 +3575,42 @@ quxamba:
     - {id: knots, label: "Read us these knots, from Iitanii.", need: 5, kind: info, requires: {flag: [quiwo_truce, iitanii_knots_rubbed]}, once: true, sets: [ig_knots_read], text: "He reads them aloud, slowly. \"We come to eat at your fire.\" His own knots. \"He knew. Ixijuwa went west in peace. Now you know it too.\""}
     - {id: judgement, label: "The White confessed. The Eldest sent the ice.", need: 6, kind: secret, requires: {flag: white_confession}, once: true, sets: [ig_judgement], text: "He is quiet a long time. \"Not Umuze. Not my no. The Eldest, because we knew about the Sun.\" The court has stopped eating. \"Then my guilt has nowhere to go but out.\""}
     - {id: rest, label: "Will you rest now?", need: 8, kind: favor, requires: {flag: ig_judgement}, once: true, sets: [ig_king_rests], standing: {ingouma_drowned: 20}, text: "\"Put my name under the seventh on the Wall. Tell Ombuxe. Tell the living I said no, once, and it was right.\" He sits back into the seat, and is still."}
+
+# ---- Labyrinth areas 3-4 (docs/world/dungeons/labyrinth.md).
+umuze:
+  name: Umuze
+  title: The Mother of Horns
+  faction: lab_herd
+  sprite: {art: minotaur-large, kind: orc_warrior, scale: 2.6, tint: "#d8c8b0"}
+  glyph: "🐂"
+  look: A vast horned shape filling the north of the chamber, hide pale as milk, eyes kind and enormous. She talks first, always.
+  attrs: {WIS: 12, WIL: 14, CHA: 12, INT: 12}
+  disposition: 1
+  willingness: 3
+  courage: 9
+  patience: 8
+  temperament: [maternal]
+  interests: [her children, bargains]
+  greeting: "Come in, small one. Mind the ring. I cannot cross it, and I have so wanted to see you close."
+  topics:
+    - {id: making, label: "What is the Making?", need: 1, kind: info, text: "The taken go under the white water, and come up mine. Strong, long-lived, horned. The first of them were Ingouma's children. I knew the First Slain, you know. I am the only maker of bodies anyone remembers."}
+    - {id: curse, label: "Quxamba's hunger.", need: 3, kind: info, text: "Mine. He refused the tithe, and the ice came, and I cursed him to hunger for what he would not give. He thinks the Eldest sent the ice. He is right. I cursed him anyway."}
+    - {id: willing, label: "Take only the willing.", need: 6, kind: favor, requires: {flag: herd_asking_won}, once: true, sets: [willing_tithe], standing: {lab_herd: 10}, text: "\"Gladly. It is what I wanted all along. The dying, the sick, the old and alone. The Making burns sickness out. Send me the willing, and no child need come down the road again.\""}
+    - {id: boon, label: "Remake one thing, for a price.", need: 5, kind: favor, once: true, sets: [mother_boon_asked], text: "\"Something you love, given willingly. A memory, a year, a name. Then I remake one thing. Ijucha could go home to Karvar as a man. You could be one of mine.\" (The boon itself is not built.)"}
+tithe_ghost:
+  name: A tithe child
+  title: The waiting-room
+  faction: lab_calves
+  sprite: {art: spectre, kind: spectre, scale: 0.6, tint: "#a0b8a0"}
+  glyph: "👻"
+  look: A small froglok ghost in a reed crown, going from sleeper to sleeper, waking the others who are not there.
+  attrs: {WIS: 4, WIL: 5, CHA: 6, INT: 4}
+  disposition: 2
+  willingness: 3
+  courage: 3
+  patience: 5
+  temperament: [restless]
+  interests: [home]
+  greeting: "Is it morning? They said we go in the morning."
+  topics:
+    - {id: morning, label: "Where are you going?", need: 1, kind: info, sets: [tithe_ghost_met], text: "Down the road, to the Mother. Then we will be strong and live a long time, they said. Ombeya is the bravest. She went first."}

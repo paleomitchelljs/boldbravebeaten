@@ -1,5 +1,5 @@
 # Labyrinth
-Status: ruled 2026-12-05 (defaults); areas 1-2 built 2026-12-05 (branch `labyrinth`). Was: draft (2026-11-30). Bible: `notes/bible/drafts/dungeons_highlands.md` "The Labyrinth" (The place, History, The minotaurs, The Mother, The court, Areas 1-4, The choice at the Centre, Allies, Three ways through, Ties, Revisits, Art); `dungeon_ingouma.md` "Ties". Cited, not pasted.
+Status: ruled 2026-12-05 (defaults); areas 1-2 built 2026-12-05 (branch `labyrinth`); 3-4 built 2026-12-07. Was: draft (2026-11-30). Bible: `notes/bible/drafts/dungeons_highlands.md` "The Labyrinth" (The place, History, The minotaurs, The Mother, The court, Areas 1-4, The choice at the Centre, Allies, Three ways through, Ties, Revisits, Art); `dungeon_ingouma.md` "Ties". Cited, not pasted.
 
 Tier II-IV. Door: bz_4_9 [51,45] by trail; site [32,28] (OVERWORLD §2, §7, D7). Open land L3; area 1 L4 (§6, gap +1). Distinct from "The Maze" (`temple_maze`, lost temple T3; AUDIT D9): different people, place, tier. Walked on the overworld (CLAUDE.md): area 1 stands on the shore and massif foot, so it is an overlay on the slot; 2-4 lie in and under the granite behind the Horn Gate and are doors.
 
@@ -99,14 +99,17 @@ node tools/pace.js lab_road
 Area 1 is an overlay: check by `--enc` and walking; sweep doors only (Ruling 7). Targets: 1 cleared at L4-5 with a rest; 2 reached by Thread or walls without a fight at L6; the Duel fair at L6-7 in plate; 3-4 at L8+, by bargain from L6. Sweep plate vs hide in 3-wide passages at `--party 3`. Results to `sim/FINDINGS.md`.
 
 ## Checklist
-- [x] maps (overlay, halls) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
+- [x] maps (overlay, halls, centre, road ends) - [x] data - [x] art (stand-ins) - [x] tiers - [ ] crawl - [x] pace - [x] tests, validate - [ ] screenshots - [ ] user played
 
-## Built (2026-12-05)
+## Built (2026-12-05; 3-4 2026-12-07)
+Not built (3-4): the Making of captives, killing the Mother's effects (Quxamba's curse, the Herd), the boon itself, the Willing Tithe's Lantern/Patient fight, the travel screen, depth in the flooded stretch, the ghost waking sleepers.
+
 | Area | Place | What |
 |---|---|---|
 | 1 | layout site `labyrinth` (bz_4_9/bz_4_10): bible grid at 2x, 78 × 36 (`@` walls) | mourners' shrine (old mourner, `mourner_grandson`), Tithe Stair, Horn Gate (2 sentinels, docile, peace `thread_named`), sentinels behind it, howl-stones (`howl_stones_learned`), broken wall (goblin scavengers), griffon roost (docile), twelfth foundation (`twelfth_foundation_seen`), shore landing, inner passage `Ի` -> halls |
 | 2 | `lab_halls` 78 × 32, new (bible grid at 2x) | Calf-Hall (Ijucha, `lessa_named`), Hall of First Things, Herd's yard (Masha-Dzenga with minotaurLord, docile, parley), Mira at the well (`thread_named`), Compact stone (`compact_read`), west and east patrols (peace `thread_named`), ossuary, calf-ways, the Centre stair sealed |
-| 3, 4 | not built | after Ingouma 3-4 (Ruling 2) |
+| 3 | `lab_centre` 54 × 34 (bible grid 2x), door: `lab_halls` C (now a stair) | Herd at the stair foot (docile, parley Masha-Dzenga, peace `herd_asking_won` or `thread_named`; Masha's new `asking` topic needs `compact_read`); the Mother (Umuze: making, curse, willing tithe `willing_tithe`, boon `mother_boon_asked`); her horns (`motherOfHorns`, tier 6, docile, parley); Compact ring; Making-pool (`making_seen`); tithe pens (`tithe_pens_seen`); under-stair |
+| 4 | `lab_road_n` 70 × 12, `lab_road_s` 68 × 12 (bible ends at 2x; the two days are one stair) | children's marks (`tithe_marks_read`); flooded stretch (eels); ghoul-tunnel mouth; diggers' camp (2 Patient necromancers, 2 ghouls), orders (`tithe_orders_seen`); bone-shrine (`bone_shrine_seen`); waiting-room ghost (`tithe_ghost_met`); the Last Door and the Gnaw, linked both ways with `ingouma_throne` |
 
 New: factions `lab_herd`, `lab_thread`, `lab_calves` (Ruling 9); monsters `minotaurSentinel`, `minotaurRaider`
 (Ruling 3); NPCs `mira`, `masha_dzenga`, `ijucha`, `lab_mourner`.

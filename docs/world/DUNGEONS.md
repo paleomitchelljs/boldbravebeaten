@@ -12,11 +12,11 @@ Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves;
 | 3 | Lost temple | `dungeons_road_wastes.md` | I-III | `temple_*` (7) | [ruled 2026-12-05](dungeons/lost_temple.md) | built (interiors kept); user to play |
 | 4 | Exeomo mine | `dungeons_highlands.md` | II-IV | `ember_*` (12) | [ruled 2026-12-05](dungeons/exeomo_mine.md) | built (interiors kept); user to play |
 | 5 | Chejeumu (D4) | — | I-II | `sarnak_fort` | [ruled 2026-12-05](dungeons/chejeumu.md) | built (C2 map kept); user to play |
-| 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [ruled 2026-12-05](dungeons/drowned_ingouma.md) | built (overlay + 2 doors); Last Door waits for labyrinth 4; user to play |
+| 6 | Drowned Ingouma | `dungeon_ingouma.md` | I-IV | — | [ruled 2026-12-05](dungeons/drowned_ingouma.md) | built (overlay + 2 doors); built (overlay + 2 doors; Last Door to the Tithe Road); user to play |
 | 7 | Ihizingo | `dungeons_road_wastes.md` | I-II | — | [ruled 2026-12-05](dungeons/ihizingo.md) | built (overlay + 2 doors); user to play |
 | 8 | Inggomi | `dungeons_road_wastes.md` | II-III | — | [ruled 2026-12-05](dungeons/inggomi.md) | built (overlay + 2 doors); user to play |
 | 9 | Smaller perils | `dungeons_road_wastes.md` | I-III | — | ruled 2026-12-05: [salt caves](dungeons/salt_caves.md), [salted fields](dungeons/salted_fields.md), [Omomi](dungeons/omomi.md), [Ibrati](dungeons/ibrati_tomb.md), [catacombs](dungeons/nombangom_catacombs.md) | built (marks + 1 door each); user to play |
-| 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [ruled 2026-12-05](dungeons/labyrinth.md) | areas 1-2 built; 3-4 later; user to play |
+| 10 | Labyrinth | `dungeons_highlands.md` | II-IV | gorge (to move) | [ruled 2026-12-05](dungeons/labyrinth.md) | built (overlay + 4 doors); user to play |
 | 11 | Ritromgago | `dungeons_dead.md` | II-IV | — | [ruled 2026-12-05](dungeons/ritromgago.md) | built (overlay + 3 doors); user to play |
 | 12 | Ngoumigami | `dungeons_dead.md` | III | — | [ruled 2026-12-05](dungeons/ngoumigami.md) | built (overlay + 2 doors); user to play |
 | 13 | Shegambea | `dungeons_dead.md` | III-IV | — | [ruled 2026-12-05](dungeons/shegambea.md) | built (overlay + 2 doors); user to play |
@@ -61,6 +61,7 @@ Add each new flag at build. Set by / read by.
 | `ice_reeve_met`, `ice_gauge_books`, `ice_barjiy_pact`, `ice_lodge_found`, `rime_champion`, `ice_tunnel_known`, `ice_guest_rite`, `ice_song_read`, `ice_white_parley`, `ice_white_word`, `white_confession`, `ice_cap_held`, `kept_thawed`, `shefewule_letter`, `ice_vault_seen`, `ice_letters_read`, `winter_scale_taken` | Ice fortress | Drowned Ingouma (the Judgement), Exeomo (the Red), later quests |
 | `ig_wall_names`, `ig_choir_song`, `ig_wall_copied`, `ig_edembe_bested`, `ig_iyenja_found`, `ig_wenmar_orders`, `ig_crown_taken`, `ig_white_shape`, `ig_knots_read`, `ig_judgement`, `ig_king_rests`, `ig_tablet_read`, `ig_scouts_found` | Drowned Ingouma 3-4 | later quests |
 | `iitanii_knots_rubbed` | nothing yet (Iitanii citadel) | Quxamba `knots` |
+| `herd_asking_won`, `willing_tithe`, `mother_boon_asked`, `making_seen`, `tithe_pens_seen`, `tithe_marks_read`, `tithe_orders_seen`, `bone_shrine_seen`, `tithe_ghost_met` | Labyrinth 3-4 | later quests |
 | `first_slain_name` | Ngoumigami: Xalgoz `name` | Ritromgago's Nine-Lock Door |
 | `venril_answer_known`, `zhulu_takes_jabiku` | nothing yet (Venril, Numbagagu) | Jabiku `ritromgago_done`; the Nine-Lock Door |
 | `salt_long_open` | salt caves fall (force) or Jabiku's `gallery` topic | both maps |

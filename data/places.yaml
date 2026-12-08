@@ -4209,7 +4209,7 @@ lab_halls:
     p: {kind: monster, encounter: eastpatrol, label: "The east Breathing maze: a Herd patrol crossing"}
     v: {kind: note, label: "The ossuary", text: "Minotaur bones stacked by hall. At the back, a fresh tunnel in the floor, and claw-marks: something is digging up from below."}
     o: {kind: note, label: "The calf-ways", text: "Low passages the young use. Small folk only. They run toward the Centre."}
-    C: {kind: note, label: "The way down to the Centre", text: "A stair down into warm dark that smells of milk and blood, sealed with a stone the Herd will not move without the Mother's word. (The Centre is not built.)"}
+    C: {kind: stairs, to: lab_centre, at: U, sprite: none, label: "The way down to the Centre: a stair into warm dark that smells of milk and blood"}
   encounters:
     herd: {foes: [{monster: minotaurLord, sprite: {tint: "#2a2020"}}, {monster: minotaur}, {monster: minotaurRaider}], docile: true, parley: masha_dzenga, text: "\"You call us dragons. We call you the reason.\""}
     westpatrol: {foes: [{monster: minotaurRaider}, {monster: minotaurSentinel}], peaceFlags: [thread_named], text: "The wall swings, and a patrol is suddenly on your side of it."}
@@ -4883,11 +4883,132 @@ ingouma_throne:
     Q: {kind: monster, encounter: king, label: "The king's guard, at the foot of the throne"}
     l: {kind: note, sets: [ig_scouts_found], label: "The larder", text: "What the raids bring down. Iyenxa's two missing scouts, alive, kept cold, roped to a post. One opens his eyes."}
     u: {kind: monster, encounter: crews, label: "The undercroft: the ghoul crews' rest"}
-    D: {kind: note, label: "The Last Door", text: "Stone and iron, sealed with the Compact's mark. The cursed cannot pass the door of the one who cursed them. A living hand could open it from this side. (The Tithe Road beyond is not built yet.)"}
-    G: {kind: note, label: "The Gnaw", text: "A narrow ghoul-tunnel round the Last Door, too small for anyone tall. It goes north under the maze. (Not built yet.)"}
+    D: {kind: stairs, to: lab_road_s, at: D, sprite: none, label: "The Last Door: stone and iron, the Compact's mark. The cursed cannot open it; a living hand can."}
+    G: {kind: stairs, to: lab_road_s, at: G, sprite: none, label: "The Gnaw: a ghoul-tunnel round the Last Door, small folk only"}
   encounters:
     court: {foes: [{monster: ghoul}, {monster: ghoul}, {monster: unslept}, {monster: unslept}], docile: true, parley: quiwo, peaceFlags: [quiwo_truce], text: "The court puts down its food."}
     king: {foes: [{monster: quxambaKing}, {monster: ghoulPackLeader}, {monster: ghoulPackLeader}], docile: true, parley: quxamba, peaceFlags: [quiwo_truce], text: "Quxamba rises from the throne. He is very hungry."}
     crews: {foes: [{monster: ghoul}, {monster: ghoul}, {monster: ghoul}], asleep: true, text: "The crews wake in a heap."}
+  wandering: []
+  secrets: []
+
+# Labyrinth areas 3-4 (docs/world/dungeons/labyrinth.md). Bible: dungeons_highlands.md "The Labyrinth", grids at 2x;
+# the Tithe Road's two days are one stair between its north and south ends.
+lab_centre:
+  name: The Centre
+  kind: dungeon
+  blurb: "A round chamber cut deep in the granite, warm, smelling of milk and blood. The Mother fills its north half."
+  level: 8
+  look: {wall: "#6a5a4a", floor: "#8a7a62", ceiling: "#2a2018", fog: "#100a06", torch: 1, tileset: temple_maze, light: 7}
+  map:
+    - "######################################################"
+    - "######################################################"
+    - "##############..................................######"
+    - "##############..................................######"
+    - "##########........####################..............##"
+    - "##########........####################..............##"
+    - "########........########################............##"
+    - "########........########################............##"
+    - "######..........########################............##"
+    - "######..........########################............##"
+    - "####..............####################..............##"
+    - "####..............####################..............##"
+    - "####........................M.....m.................##"
+    - "####......r.........................................##"
+    - "####................................................##"
+    - "####......................p.........................##"
+    - "####....................######......................##"
+    - "####....................######......................##"
+    - "####....................######..................t...##"
+    - "####....................######......................##"
+    - "####....................######......................##"
+    - "####....................######......................##"
+    - "####................................................##"
+    - "####................................................##"
+    - "####................................................##"
+    - "####................................................##"
+    - "######....................D.........................##"
+    - "######..............................................##"
+    - "##########..................g...................######"
+    - "##########......................................######"
+    - "############################U.########################"
+    - "############################..########################"
+    - "######################################################"
+    - "######################################################"
+  legend:
+    U: {kind: stairs, to: lab_halls, at: C, up: true, sprite: none, label: "Up the stair to the Horn-Halls"}
+    g: {kind: monster, encounter: stone, label: "Two of the Herd at the foot of the stair"}
+    M: {kind: npc, npc: umuze, label: "The Mother of Horns, filling the north of the chamber"}
+    m: {kind: monster, encounter: mother, label: "The Mother's horns, over the iron ring"}
+    r: {kind: note, label: "The Compact ring", text: "A ring of iron set in the floor all round the pool. She cannot pass it. Her voice and her horns can."}
+    p: {kind: note, sets: [making_seen], label: "The Making-pool", text: "Warm, white, deep. Anyone put under comes up a minotaur."}
+    t: {kind: note, sets: [tithe_pens_seen], label: "The tithe pens", text: "Empty, this time. Straw, a child's sandal, scratches low on the bars. Freeing anyone here breaks the Compact."}
+    D: {kind: stairs, to: lab_road_n, at: U, sprite: none, label: "The under-stair, behind the pool, down to the Tithe Road"}
+  encounters:
+    stone: {foes: [{monster: minotaur}, {monster: minotaurSentinel}], docile: true, parley: masha_dzenga, peaceFlags: [herd_asking_won, thread_named], text: "\"Not without the Mother's word, or the Herd's.\""}
+    mother: {foes: [{monster: motherOfHorns}], docile: true, parley: umuze, text: "She leans over the ring, and her horns come with her."}
+  wandering: []
+  secrets: []
+
+lab_road_n:
+  name: The Tithe Road (north)
+  kind: dungeon
+  blurb: "The old road Ingouma's children were led down, south under the lake bed. Names scratched low on the walls."
+  level: 8
+  look: {wall: "#4a4a42", floor: "#5a5a50", ceiling: "#1a1a16", fog: "#060604", torch: 0, tileset: temple_sewer, light: 5}
+  map:
+    - "######################################################################"
+    - "######################################################################"
+    - "##..........k...............##______e_________##....................##"
+    - "##..........................##________________##....................##"
+    - "##U.........................................................h.......##"
+    - "##......................................w...........................##"
+    - "##..........................##________________##....................##"
+    - "##..........................##________________##....................##"
+    - "##############################________________##########......########"
+    - "##############################________________##########......########"
+    - "############################################################S.########"
+    - "######################################################################"
+  legend:
+    U: {kind: stairs, to: lab_centre, at: D, up: true, sprite: none, label: "Up the under-stair to the Centre"}
+    k: {kind: note, sets: [tithe_marks_read], label: "The children's marks", text: "Names scratched low on the wall, at a child's height, in the oldest Batrachian in the world."}
+    e: {kind: monster, encounter: eels, label: "The flooded stretch: something long moving under the water"}
+    w: {kind: note, label: "The flooded stretch", text: "Waist-deep, then neck-deep. Air for the patient."}
+    h: {kind: note, label: "The ghoul-tunnel's mouth", text: "Where Quxamba's diggers broke up into the minotaurs' ossuary above. Fresh claw-marks, going both ways."}
+    S: {kind: stairs, to: lab_road_s, at: N, sprite: none, label: "South: two days in the dark under the lake bed"}
+  encounters:
+    eels: {foes: [{monster: giantEel}, {monster: giantEel}], text: "The water moves."}
+  wandering: []
+  secrets: []
+
+lab_road_s:
+  name: The Tithe Road (south)
+  kind: dungeon
+  blurb: "The road's south end, two days under the lake: the diggers' camp, the bone-shrine, the waiting-room, the Last Door."
+  level: 8
+  look: {wall: "#3a4a42", floor: "#4a5a50", ceiling: "#101a16", fog: "#040806", torch: 0, tileset: temple_sewer, light: 5}
+  map:
+    - "####################################################################"
+    - "####################################################################"
+    - "##..................c...n...............##....N...................##"
+    - "##......................................##........................##"
+    - "##......................................................b.........##"
+    - "##................................................................##"
+    - "##..........................##########################............##"
+    - "##..........................##########################............##"
+    - "##....q...G.................##..........D.........................##"
+    - "##..........................##....................................##"
+    - "####################################################################"
+    - "####################################################################"
+  legend:
+    N: {kind: stairs, to: lab_road_n, at: S, up: true, sprite: none, label: "North: two days back to the Centre"}
+    c: {kind: monster, encounter: diggers, label: "The diggers' camp: ghouls and two Patient necromancers"}
+    n: {kind: note, sets: [tithe_orders_seen], label: "The diggers' orders", text: "Clear the road to the Mother. Signed: Envoy Tlumbe-Mueze, for the King of the Long Peace."}
+    b: {kind: note, sets: [bone_shrine_seen], label: "The bone-shrine", text: "The bones of the Herd that drowned in Ingouma in 1665, laid out long ago, with care, horn to horn."}
+    q: {kind: npc, npc: tithe_ghost, label: "The waiting-room: a small ghost waking the others"}
+    G: {kind: stairs, to: ingouma_throne, at: G, sprite: none, label: "The Gnaw: down under the floor, small folk only, to Ingouma's undercroft"}
+    D: {kind: stairs, to: ingouma_throne, at: D, sprite: none, label: "The Last Door: stone and iron, the Compact's mark. A living hand can open it."}
+  encounters:
+    diggers: {foes: [{monster: patientNecromancer}, {monster: patientNecromancer}, {monster: ghoul}, {monster: ghoul}], text: "The diggers put down their tools. The necromancers do not need tools."}
   wandering: []
   secrets: []

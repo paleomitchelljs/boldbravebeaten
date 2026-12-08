@@ -57,10 +57,15 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Labyrinth 3-4 (built 2026-12-07)
+- [ ] User to play: `lab_centre`, `lab_road_n`, `lab_road_s` (Horn-Halls C, Ingouma's Last Door and Gnaw).
+- [ ] patientNecromancer M 0.20 (set 1): casters weak in the sim. motherOfHorns epic (6 heroes 42%).
+- [ ] Not built: the Making, the Mother's death effects, the boon, the Willing Tithe's politics, the travel screen.
+
 ## Drowned Ingouma 3-4 (built 2026-12-07)
 - [ ] User to play: `ingouma_silt`, `ingouma_throne` (Down Stair on bz_5_10).
 - [ ] quxambaKing M 1.15 (target 3.5, set 3). Raiders (4 ghouls) at L6: 25% for 2-3 heroes.
-- [ ] Not built: Choir at dusk, hunger clock, Ombeya's pool, Last Door and Gnaw (labyrinth 4), Iyenja carried up.
+- [ ] Not built: Choir at dusk, hunger clock, Ombeya's pool, Iyenja carried up.
 
 ## Ice fortress (5.1 row 14, built 2026-12-07)
 - [ ] User to play: site `ice_fortress` (bz_7_7 / bz_8_7), Warrens, Hold, Court.

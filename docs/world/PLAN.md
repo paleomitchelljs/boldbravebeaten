@@ -131,3 +131,4 @@ Saves: none kept; no migrations (ruled 2026-11-29).
   2026-12-07: row 13 Shegambea: Wolf Wards and Nine Sacks one overlay (36 × 44, east edge), Green Hall and Fever Gardens doors, 10 NPCs; customs as flags, Moon Night on the calendar (`moon: full`).
   2026-12-07: row 14 Ice fortress: Frost Line overlay (48 × 36, road from Tsitnii), Warrens, Hold and Court doors, 6 NPCs; the White as talk, no cold rule.
   2026-12-07: Drowned Ingouma 3-4: Silt Halls and Deep Throne doors (bible grids 2x), Down Stair linked, 3 NPCs; the Judgement as a topic.
+  2026-12-07: Labyrinth 3-4: Centre and Tithe Road ends (bible grids 2x), the Last Door and the Gnaw joined to Ingouma; the Mother as talk and an epic fight.

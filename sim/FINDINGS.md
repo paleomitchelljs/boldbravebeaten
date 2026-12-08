@@ -2977,3 +2977,14 @@ ice_hold 277, ice_court 247. Crawl not run.
 | ingouma_throne/crews (3 ghouls) | 8 | 2 heroes 58%, 3 heroes 100% |
 
 Pace: ingouma_silt 254 steps, ingouma_throne 176. Crawl not run.
+
+## Labyrinth 3-4 (2026-12-07, `tools/tiers.js --n 12`)
+| Monster / encounter | Level | Result |
+|---|---|---|
+| motherOfHorns | 9 | M > 6 (6 heroes 42%): tier 6, epic as planned |
+| patientNecromancer | 8 | M 0.20: set tier 1 (target 3). Casters do little in the sim |
+| lab_road_s/diggers (2 necromancers, 2 ghouls) | 8 | 2 heroes 67%, 3 heroes 100% |
+| lab_road_n/eels | 8 | 2 heroes 83%, 3 heroes 100% |
+| lab_centre/stone (minotaur, sentinel) | 8 | 2 heroes 58%, 3 heroes 92% |
+
+Pace: lab_centre 187, lab_road_n 70, lab_road_s 133. Crawl not run.
