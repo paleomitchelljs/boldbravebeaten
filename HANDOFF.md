@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: c91469e6
+Last updated at commit: 38d0ce16
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
@@ -15,9 +15,10 @@ magic wait unless the user says.
    encounters and quests later. Rows 1-7 built (High Road pass, Karvar cellars, Lost temple, Exeomo mine, Chejeumu,
    Drowned Ingouma 1-2, Ihizingo, Inggomi, smaller perils, Labyrinth 1-2, Ritromgago, Ngoumigami, Shegambea, Ice fortress), waiting on the user
    playing them.
-2. All 14 DUNGEONS rows built. Next: the deferred halves. Drowned Ingouma areas 3-4
-   (`docs/world/dungeons/drowned_ingouma.md`; door maps under the overlay), then Labyrinth areas 3-4
-   (`docs/world/dungeons/labyrinth.md`). Then the Ice fortress cold rule (Ruling 1) with the melee track.
+2. All 14 DUNGEONS rows built, Ingouma 3-4 and Labyrinth 3-4 included (2026-12-07). Next, in order: the user plays
+   the new dungeons (world HANDOFF lists each); the cold rule for the Ice fortress (Ruling 1; with the melee track);
+   then the flags tidy (`docs/world/DUNGEONS.md` loose flags) and quests on the built places (encounters and quests
+   after the world, per the user 2026-12-05).
    Pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks in 2-thick walls), interiors relinked and repopulated per the bible,
    maps kept unless broken, NPCs for the court, giants-style docile groups where a fight is not the point, tiers
    checked, plan "Built" section and Rulings heading, DUNGEONS row, FINDINGS, world HANDOFF.
@@ -31,7 +32,7 @@ magic wait unless the user says.
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: rows 1-14 built; Ingouma 3-4, Labyrinth 3-4 next. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 5: all rows built (incl. Ingouma 3-4, Labyrinth 3-4); user to play; cold rule next. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Step 1 audit. |
 
