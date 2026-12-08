@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 38d0ce16
+Last updated at commit: b6f1754b
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
