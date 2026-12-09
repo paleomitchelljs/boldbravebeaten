@@ -64,6 +64,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   to generic kinds/species. List: `docs/guide/SPRITES.md`. Ask the user: are `warrior-woman`, `hooded-knight`,
   `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` hero art?
 - Next: 6.2 walls and roofs (ART.md "Town art pass" 1-2).
+- ART-IMPROVEMENT.md phase C done 2026-12-09 (towns: Barjiy kits, paving, storeys, Emagrip grade). Leftovers: kit doors bare
+  black, Emagrip flat grey roofs, Iitanii lavender town wall.
 
 ## Labyrinth 3-4 (built 2026-12-07)
 - [ ] User to play: `lab_centre`, `lab_road_n`, `lab_road_s` (Horn-Halls C, Ingouma's Last Door and Gnaw).

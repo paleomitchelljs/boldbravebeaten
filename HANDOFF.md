@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 411c3810
+Last updated at commit: edcb4f4d
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
@@ -10,12 +10,13 @@ Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world fini
 magic wait unless the user says.
 
 0. **Art improvement (the user's brief, 2026-12-08):** work `docs/world/ART-IMPROVEMENT.md` in its Order, logging each
-   item there (State column + Log). Done: S1-S4, phase A, phase B (merged 2026-12-08: slate/chalk cliffs, slate-over-sea
-   sheet with foam and the tiler's `alwaysCut`, sea rocks as `coast` scatter, reed shallows, old sheets in
-   `assets/wip/artpass/retired/`), R2-R6. Open from earlier: A1 limestone/floor (old sheet kept), G3 fixes. Next:
-   phase C from C1 (Isdi kit re-roll; check world PLAN 6.2 first: Barjiy kits were re-rolled 2026-12-07, so C1 may be
-   a check, not a spend), C2-C7; then R1, R7, G1-G7 (G: also the straight one-square `reedbed` rows). Balance 1528;
-   phase C stop 50 this cycle (refill 2026-12-24). Contact sheets `assets/wip/artpass/shots/bqa{,-dusk,-night}-sheet.png`.
+   item there (State column + Log). Done: S1-S4, phases A, B, C (C merged 2026-12-09: Barjiy kits house3/civic3,
+   cobble and paving re-rolls flat over grass, `storeys`, hitching rail, meadow/tall grass as scatter via the tiler's
+   `as`, Emagrip grade; QA `assets/wip/artpass/shots/cqa-sheet.png`), R2-R6. Open from earlier: A1 limestone/floor,
+   G3. Next: R1 (triple corners, tiler), R7 (retire `tools/reground.py`), then G1-G7 in order (G4 can reuse C5's
+   `edge` decor; G7 lays the unwired `lane` terrain; also the straight one-square `reedbed` rows). C leftovers for a
+   later pass: kit doors bare black, Emagrip flat grey roofs, Iitanii lavender town wall. Balance ~1382; stop 50 this
+   cycle (refill 2026-12-24).
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only (superseded for art by ART-IMPROVEMENT.md: kits and map objects allowed).
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,
