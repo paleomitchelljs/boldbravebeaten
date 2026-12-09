@@ -37,6 +37,9 @@ terrain:
                                           # a head out on open land rises from a spring pond about `spring` squares across
   falls: {drop: 0.4, char: "≀", label: "A waterfall, loud over the rim"}   # a waterfall where a river drops this much (km)
                                           # from one cell to the next, flowing south
+  buffers:                                # dry buffers (G5): `from` squares beside `of` become `set`, its sheet's ground
+    - {of: badlands, set: dry, from: [ground, woods]}
+    - {of: salt, set: sand, from: [ground, woods, dry]}
   beach: {relief: 0.5, arid: 0.25}        # coast sand only where the land is low (relief, km) or dry (G2)
   shoal: {char: "⋍", not: [swamp, mangrove]}   # a ring of wadeable sea off the coast, not beside these, a cliff or a town (G1)
   frost: {elev: 1.25, glacier: 1.6}      # the Frost Line (km), in a band with a frost rule: above `elev` snow for walkable ground,

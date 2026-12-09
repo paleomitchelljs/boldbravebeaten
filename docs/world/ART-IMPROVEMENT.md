@@ -103,7 +103,7 @@ State: open, doing, done, dropped (reason in Log).
 | G2 | Beach between shallows and grass only where the bible's coast is beach; elsewhere grass/shallows (set exists) | done |
 | G3 | Needles: a tool to list 1-square-wide cliffs and peninsulas; widen to 2 or remove. Rivers and roads: list, don't force | doing |
 | G4 | Decor scatter: Poisson-disc for C5 sprites; clear 1 square along roads and at doors | done |
-| G5 | Dry buffers: limestone, salt, badlands get a 1-square buffer (mesa, savanna, hill) where the bible allows, to cut harsh triple corners | open |
+| G5 | Dry buffers: limestone, salt, badlands get a 1-square buffer (mesa, savanna, hill) where the bible allows, to cut harsh triple corners | done |
 | G6 | Shoreline reach: shallows are walkable already. Check in the lake view whether the half-square dual-grid offset keeps the party off the drawn shore; fix in the tiler (draw) not the rules if so | done |
 | G7 | Town layouts (`citygen.js`): dirt and cobble streets (C2), 1-square setbacks (2 on the main street), prop clusters at walls and crossings; `tools/sitegaps.js` stays clean | open |
 
@@ -171,3 +171,4 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-09 | G2 | 0 | `terrain.beach: {relief: 0.5, arid: 0.25}`: the coast sand pass only where the land's relief (cells, km) is under 0.5 or it is drier than 0.25. The bible names no beaches; its GIS coast is limestone platform (relief ~0.27) or orogen quartzite, schist, marble (0.4-0.9), so relief stands in. Coast sand 5712 to 4819 squares; high coasts meet the shoal with the grass's water bank |
 | 2026-12-09 | G4 | 0 | Decor `gap` (tiler `scatter`): a piece is dropped within `gap` art px of one an earlier square (W, NW, N, NE) or this one placed; pure (neighbours recomputed). Set on flowers 32, tall grass 40, reed beds 36, jungle ferns 40. Fewer stacked clumps (`shots/g4/*-ab.png`). Road and door clearance already held: decor needs all eight neighbours its own ground, roads rank above |
 | 2026-12-09 | G6 | 0 | Checked (`shots/g6`): the dual grid's drawn boundaries lie on square edges, so a shallows square is drawn across itself; a figure in the band stands in it, feet on the deep water's edge. No fix |
+| 2026-12-09 | G5 | 0 | `terrain.buffers` (worldgen, before the shoals): `{of: badlands, set: dry, from: [ground, woods]}` 901 squares, `{of: salt, set: sand, from: [ground, woods, dry]}` 345: each ground's sheet now meets its own lower ground. Limestone none: it has sheets over grass, savanna and floor (A2). Shots `shots/g5/*-ab.png`. Tests 409/409 |
