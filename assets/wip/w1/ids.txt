@@ -113,3 +113,5 @@ b2-chalk de48036a-2d91-4aed-9eb9-e8a19840bad6
 b2-basalt 4ffa6330-2ced-460a-9ccd-36f2a73b5544
 b2-terrace c8b5a56b-0e46-40a6-a6a8-8958a74e5c7f
 b2-chalk2 9a838033-7570-4d0a-bb70-dd0c01cafcf4
+b3-slatesea 7b57b72a-4154-4c21-ae1c-0d184bd4b343
+b3-slatelake 2d8c084f-a2d7-417e-b2f1-fbf837ff7183

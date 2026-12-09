@@ -508,10 +508,11 @@
         // cut away, so what lies there shows, rather than a square of the sheet's own grass.
         // `paints` (a cliff stacked on another, with a sheet drawn over grass): the ground its sheet lays in its lower
         // quarters; anything else there, the cliff below included, takes the cut sheet.
+        // `alwaysCut` (a cliff in water): the cut sheet everywhere, so the water drawn there (moving, or the sea's own) shows.
         const pick = (x, y) => {
           const low = lowOf(up, x, y), k = pickSheet(w, low), s = w.sheets[k];
           const under = s.paints ? [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]].filter(([a, b]) => !up(a, b)).map(([a, b]) => T_(a, b).t) : low;
-          return { s: k, cut: !!((wallCut && wallCut(x, y)) || (s.cut && under.some((t) => t !== (s.paints || s.over)))) };
+          return { s: k, cut: !!((wallCut && wallCut(x, y)) || (s.cut && (s.alwaysCut || under.some((t) => t !== (s.paints || s.over))))) };
         };
         // A flat ground that is this cliff's top (`tops`) is its upper ground but never its face row: no face at its edge.
         const top = (xx, yy) => { const d = tdef(ts, T_(xx, yy).t); return !!(d.tops && d.tops.includes(w.name)); };

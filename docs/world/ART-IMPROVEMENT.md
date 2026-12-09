@@ -68,10 +68,10 @@ State: open, doing, done, dropped (reason in Log).
 | # | Item | State |
 |---|---|---|
 | B1 | `mesa` (the benchmark): check it in the views; re-roll with `style-cliff` only if it fails the test shore | done |
-| B2 | Cliff family, all from `style-cliff`, 25-tile `create_topdown_tileset` cliff format (what the tiler reads): slate crag (replaces gcliff2 crag, cledge, csummit), chalk (pale cream-taupe strata; replaces `chalk` brick), basalt (charcoal strata, warm veins; replaces `basalt`), earthen terrace (umber soil, roots; hills, town terraces) | doing |
-| B3 | Wet base and foam where a cliff corner meets water, sea or shallows. Free first: a procedural strip in the tiler (darkened rock band + 2 px foam line from the shore set's foam colours). Paid only if weak | doing |
-| B4 | Coastal boulders: `create_map_object` clusters with their own shallow-water and foam ring; replace boulders on sand squares | open |
-| B5 | Reeds: river-edge reed band (`reeds`, `reedbed`) to map-object edge sprites + a clean grass/river set | open |
+| B2 | Cliff family, all from `style-cliff`, 25-tile `create_topdown_tileset` cliff format (what the tiler reads): slate crag (replaces gcliff2 crag, cledge, csummit), chalk (pale cream-taupe strata; replaces `chalk` brick), basalt (charcoal strata, warm veins; replaces `basalt`), earthen terrace (umber soil, roots; hills, town terraces) | done |
+| B3 | Wet base and foam where a cliff corner meets water, sea or shallows. Free first: a procedural strip in the tiler (darkened rock band + 2 px foam line from the shore set's foam colours). Paid only if weak | done |
+| B4 | Coastal boulders: `create_map_object` clusters with their own shallow-water and foam ring; replace boulders on sand squares | done |
+| B5 | Reeds: river-edge reed band (`reeds`, `reedbed`) to map-object edge sprites + a clean grass/river set | done |
 | B6 | Retire old crag, chalk, basalt sheets from the w1 tileset; wire, QA; merge | open |
 
 ### C: towns and decor (cap 700)
@@ -152,3 +152,9 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-08 | B2 chalk | 25 | Style image = the slate sheet + chalk swatch (`style/b2-chalk2.png`), seed 2, "cream not brown": pale grey-cream strata, olive top (the old chalk had a grass top too). Kept as `plain/chalk2.png` (cut `--cliff`), wired for chalk. Lesson: style from a kept cliff sheet, not `ref-cliff` |
 | 2026-12-08 | A5 | 0 | Swamp pools in the marsh and mangrove views read dark teal-olive, not crushed: kept, no re-roll |
 | 2026-12-08 | R6 | 0 | `mapview.js`: `baseShadows` (a 0.24-square gradient below each raised cliff face) and a tight contact pool under short free props (boulders, crates) |
+| 2026-12-08 | B2 | 0 | Closed: slate and chalk wired; basalt not needed (w1 basalt is flat ground); terrace kept unwired until a terrain wants it |
+| 2026-12-08 | B3 paid | 50 | Slate over the sea base (`f93b1090`, slate top `372a16a7` chained, style image = `plain/slate.png`), "dark wet base, thin broken white surf foam, no beach, no grass": clean foam, no rim. Kept as `plain/slatesea.png` (cut `--cliff`), an `also` sheet of crag and wall over sea, water, river. Lake base try: green grass rim, rejected (`rejected/b3-slatelake.png`). New tiler key `alwaysCut` (a cliff sheet always cut, so the moving water or the sea shows, not the sheet's own). View `seacliff` (bz_5_11): yellow grass lip on the sea gone |
+| 2026-12-08 | B4 | 3 | `create_map_object` style-matched into lake water (128, oval 0.6): a boulder cluster, a sea stack, stones awash. Raw: indigo rock, neon cyan rings; muted in post (rock saturation x0.25, ring x0.35 and alpha 0.55-0.8; `assets/wip/artpass/b4/`). Props `searocks`, `seastack`, `seastones`; worldgen `coast` scatter (ocean or lake square beside land, G and H; H's shore boulders moved off the beach into it): 86 squares. Views `searocks`, `searocks2`. Short-prop contact pool shows faintly on the water |
+| 2026-12-08 | B5 | 0 | Free. Grass over river: the `plain/reeds` bank sheet (dark ditch) dropped; the grass's water sheet, cut, draws the bank. `reedbed` redrawn as the stream's shallows set over the lake with reed clumps scattered (`decor`, `edge`; the west and desert reed map objects); was `reedbed.png`, a flat yellow slab. View `river` (bz_6_3) added. Issue: reed bands are straight one-square rows (worldgen `reedbed` rule): a G item |
+| 2026-12-08 | B6 | 0 | Unreferenced sheets moved to `assets/wip/artpass/retired/`: gcliff, gcliff2, chalk, reeds, reedbed, root basalt (flat basalt keeps `plain/basalt.png`) |
+| 2026-12-08 | B QA | 0 | 20 views (new: `seacliff`, `searocks`, `searocks2`, `river`) at 08:00, 18:30, 00:00: `assets/wip/artpass/shots/bqa{,-dusk,-night}-sheet.png` (a7 beside). `node --test` 409 pass, validate clean. Phase B merged: 203 of 800 spent, balance 1528 |

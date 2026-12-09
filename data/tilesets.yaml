@@ -2234,7 +2234,6 @@ w1:
       corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU]
       vary: 0.35
       also:
-        - {over: river, wang: plain/reeds.png, cut: plain/reeds-cut.png}
         - {over: sand, wang: plain/dune.png, cut: plain/dune-cut.png}
         - {over: floor, wang: ov/grass-floor.png, cut: ov/grass-floor-cut.png}
         - {over: bog, wang: plain/marsh.png, cut: plain/marsh-cut.png}
@@ -2287,8 +2286,15 @@ w1:
     # Wastes and the high road), chalk cliffs over the sand (the highland coast).
     mesa: {like: forest, color: "#a04a2a", wang: mesa.png, cut: mesa-cut.png, over: savanna, also: [], lift: true}
     chalk: {like: forest, color: "#c8c0a8", wang: plain/chalk2.png, cut: plain/chalk2-cut.png, over: sand, also: [], lift: true}
-    # Reed beds along the lake margins (3.10c).
-    reedbed: {color: "#8a8a3a", wang: reedbed.png, cut: reedbed-cut.png, over: water}
+    # Reed beds along the lake margins (3.10c): shallow water (the stream's set over the lake) and reed clumps scattered
+    # on it (ART-IMPROVEMENT.md B5; was a flat reed sheet, reedbed.png, that read as a slab).
+    reedbed:
+      color: "#8a8a3a"
+      wang: plain/streamlake.png
+      cut: plain/streamlake-cut.png
+      over: water
+      decor:
+        - {density: 1.6, clump: 4, spread: 14, edge: true, margin: 6, flip: true, pieces: [[../west/props.png, 399, 120, 55, 53], ["../desert/props.png", 2081, 168, 55, 61]]}
     # Town streets per culture (3.10d; a town's `stamp.street` letter): paving over the road (sandstone over the sand).
     pave-saurian: {color: "#5a8a6a", wang: pave-saurian.png, cut: pave-saurian-cut.png, over: path}
     pave-granite: {color: "#7a8a9a", wang: pave-granite.png, cut: pave-granite-cut.png, over: path}
@@ -2311,10 +2317,11 @@ w1:
     # a canyon's walls (crag) keep the low slope, so a pass's and a gorge's floors keep their own shapes.
     # A canyon's wall: the tall granite cliff three times over, each tier stacked on the one below (its sheet's grass
     # cut away where it stands on rock), so the wall rises a face a tier.
-    crag: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
+    # Where the slate stands in water (ART-IMPROVEMENT.md B3): its sea sheet, a wet base and broken foam.
+    crag: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
     cledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
     csummit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    wall: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
+    wall: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
     ledge: {color: "#838c96", wang: gledge.png, over: wall, cut: gledge-cut.png}
     summit: {color: "#dfe0df", wang: gsummit.png, over: ledge, cut: gsummit-cut.png}
     jslope: {like: forest, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
@@ -2717,6 +2724,10 @@ w1:
     flowerbush: [props.png, 596, 0, 44, 40]
     wildflowers: [props.png, 644, 0, 41, 36]
     frost_tree: [props.png, 693, 0, 52, 116]
+    # Rocks in the sea or a lake off the coast, their own surf ring (ART-IMPROVEMENT.md B4; assets/wip/artpass/b4, muted).
+    searocks: [props.png, 749, 0, 74, 72]
+    seastack: [props.png, 827, 0, 56, 72]
+    seastones: [props.png, 887, 0, 71, 62]
     # Human (Barjiy) villages and menu towns (assets/wip/w1/objects/human, 2026-11-29; ART.md 14, 15).
     hu_well: [human.png, 0, 0, 52, 57]
     hu_inn_sign: [human.png, 56, 0, 48, 62]

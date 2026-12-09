@@ -1672,6 +1672,27 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
   const z = zoneAt(gx, gy), i = I(gx, gy); if (!z || FIX[i]) continue;
   const ex = gx % N, ey = gy % N; if (ex < 1 || ey < 1 || ex > N - 2 || ey > N - 2) continue;
   const c = CH[i], cl = CLS[i], reg = REG[i], sc = RG[reg].scatter || {};
+  // `coast`: rocks in the sea or a lake one square off the land (ART-IMPROVEMENT.md B4), nothing stamped round them.
+  if ((cl === 'ocean' || cl === 'lake') && sc.coast && !FROST[i]) {
+    const land = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => walkCh(CH[I(gx + dx, gy + dy)]) && !['stream', 'ford', 'bridge'].includes(CLS[I(gx + dx, gy + dy)]));
+    let clear = true;
+    for (let dy = -1; dy <= 1 && clear; dy++) for (let dx = -1; dx <= 1; dx++) if (FIX[I(gx + dx, gy + dy)] || isLegend(gx + dx, gy + dy)) { clear = false; break; }
+    if (!land || !clear) continue;
+    const r = hash(gx, gy, 91);
+    let acc = 0;
+    for (const [p, w] of Object.entries(sc.coast)) {
+      acc += w; if (r >= acc) continue;
+      const def = L.props[p]; if (!def) throw new Error(`scatter: no prop ${p}`);
+      const lg = (legendOf[z.key] = legendOf[z.key] || {}), used = (propsUsed[z.key] = propsUsed[z.key] || {}), key = p + '|' + c;
+      if (!used[key]) {
+        const ch = POOL.find((x) => !lg[x]); if (!ch) { console.warn(`${z.id}: out of prop letters`); break; }
+        used[key] = ch; lg[ch] = Object.assign({ kind: 'prop' }, def, { on: c });
+      }
+      CH[i] = used[key]; FIX[i] = 2;
+      break;
+    }
+    continue;
+  }
   if (['road', 'bridge', 'ford'].includes(cl) || !walkCh(c)) continue;
   const tables = [];
   if (sc[cl]) tables.push(sc[cl]);

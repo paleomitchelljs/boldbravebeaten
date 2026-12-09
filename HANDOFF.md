@@ -10,13 +10,12 @@ Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world fini
 magic wait unless the user says.
 
 0. **Art improvement (the user's brief, 2026-12-08):** work `docs/world/ART-IMPROVEMENT.md` in its Order, logging each
-   item there (State column + Log). Done: S1-S4, phase A (merged, 430 of 650; A3 dropped), R2-R6, B1. Doing: B2
-   (slate wired for crag/cledge/csummit/wall; terrace made, not wired; chalk and basalt rejected), G3 (lister
-   `tools/needles.js`, fixes open). Chalk re-rolled and wired (`plain/chalk2.png`). Next: for any new cliff, style from a kept cliff
-   sheet + swatch (25-tile raw sheet to `plain/`, then `tools/cutsheet.py --cliff`); wire terrace
-   if a terrain wants it; B3 paid (foam map objects; the free `foam` in `data/tilesets.yaml` w1 is off), B4, B5, B6
-   (check `cliffs`, `coast`, `mix-chalk` views), then C. Balance ~1581 after B2; phase B stop 711. Contact sheets
-   `assets/wip/artpass/shots/a7{,-dusk,-night}-sheet.png`.
+   item there (State column + Log). Done: S1-S4, phase A, phase B (merged 2026-12-08: slate/chalk cliffs, slate-over-sea
+   sheet with foam and the tiler's `alwaysCut`, sea rocks as `coast` scatter, reed shallows, old sheets in
+   `assets/wip/artpass/retired/`), R2-R6. Open from earlier: A1 limestone/floor (old sheet kept), G3 fixes. Next:
+   phase C from C1 (Isdi kit re-roll; check world PLAN 6.2 first: Barjiy kits were re-rolled 2026-12-07, so C1 may be
+   a check, not a spend), C2-C7; then R1, R7, G1-G7 (G: also the straight one-square `reedbed` rows). Balance 1528;
+   phase C stop 50 this cycle (refill 2026-12-24). Contact sheets `assets/wip/artpass/shots/bqa{,-dusk,-night}-sheet.png`.
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only (superseded for art by ART-IMPROVEMENT.md: kits and map objects allowed).
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,

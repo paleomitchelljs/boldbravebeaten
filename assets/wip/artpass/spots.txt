@@ -16,3 +16,8 @@ mix-chalk bz_1_5 17 42
 mix-saltfort bz_2_7 31 56
 mix-mesa bz_4_5 43 32
 mix-ash bz_5_8 9 20
+# Slate cliffs in the sea (B3, 2026-12-08)
+seacliff bz_5_11 27 23
+searocks bz_5_9 56 16
+searocks2 bz_9_5 28 26
+river bz_6_3 16 18

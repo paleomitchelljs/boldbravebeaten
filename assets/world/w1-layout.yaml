@@ -72,6 +72,7 @@ regions:
       sand: {pebbles: 0.01, drygrass: 0.01}
       gorge: {grass_tuft: 0.05, boulder: 0.02, rocks: 0.012, gbush: 0.008, dead_tree: 0.004}   # a ravine's floor (a gorge, a pass)
       shore: {reeds: 0.2}
+      coast: {searocks: 0.012, seastack: 0.006, seastones: 0.012}   # sea or lake one square off the land (B4)
       edge: {J: {kapok: 0.025, gbush: 0.04, ferns: 0.04}, D: {drygrass: 0.05, thornbush: 0.01}}
     # Grazing herds on the open grass (tools/worldgen.js "Herds"): docile, they fight only if attacked.
     herds:
@@ -128,7 +129,8 @@ regions:
       snow: {frost_tree: 0.03, boulder: 0.008, rocks: 0.006}
       sand: {pebbles: 0.01}
       gorge: {grass_tuft: 0.05, boulder: 0.02, rocks: 0.012, gbush: 0.008, dead_tree: 0.004}
-      shore: {rocks: 0.05, boulder: 0.03, reeds: 0.04}                  # stony shores: a highland lake has no marsh
+      shore: {rocks: 0.05, reeds: 0.04}                                 # stony shores: a highland lake has no marsh
+      coast: {searocks: 0.02, seastack: 0.01, seastones: 0.02}          # boulders in the water, not on the beach (B4)
       edge: {J: {mossoak: 0.03, ferns: 0.04}, G: {oak: 0.01, grass_tuft: 0.03}}
   D:
     look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28}
@@ -354,6 +356,9 @@ props:
   mangrove: {sprite: mangrove, label: "A mangrove"}
   cypress: {sprite: cypress, label: "A swamp cypress"}
   rocks: {sprite: rocks, label: "Fallen rock"}
+  searocks: {sprite: searocks, label: "Rocks in the surf"}
+  seastack: {sprite: seastack, label: "A sea stack"}
+  seastones: {sprite: seastones, label: "Stones awash"}
   dead_tree: {sprite: dead_tree, label: "A dead tree, split by frost"}
   frost_tree: {sprite: frost_tree, label: "A frost-killed pine"}
 
