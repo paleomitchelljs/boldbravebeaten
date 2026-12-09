@@ -2311,10 +2311,10 @@ w1:
     # a canyon's walls (crag) keep the low slope, so a pass's and a gorge's floors keep their own shapes.
     # A canyon's wall: the tall granite cliff three times over, each tier stacked on the one below (its sheet's grass
     # cut away where it stands on rock), so the wall rises a face a tier.
-    crag: {like: forest, color: "#808078", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
-    cledge: {like: forest, color: "#838c96", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    csummit: {like: forest, color: "#9a9a92", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    wall: {like: forest, color: "#808078", wang: plain/gcliff2.png, cut: plain/gcliff2-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
+    crag: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
+    cledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    csummit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    wall: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
     ledge: {color: "#838c96", wang: gledge.png, over: wall, cut: gledge-cut.png}
     summit: {color: "#dfe0df", wang: gsummit.png, over: ledge, cut: gsummit-cut.png}
     jslope: {like: forest, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}

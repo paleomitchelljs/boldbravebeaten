@@ -62,14 +62,14 @@ State: open, doing, done, dropped (reason in Log).
 | A4 | Moss/floor: deep emerald-olive cushions, damp sheen; must not read as grass | done |
 | A5 | Swamp water/lake: peat-brown olive, duckweed, lily clusters. Check the views first: kept in phase 1 | dropped |
 | A6 | Plain variants (S2), 3 each: grass, floor, savanna, sand, limestone, snow, ash | done |
-| A7 | Wire, re-shoot, QA; merge | open |
+| A7 | Wire, re-shoot, QA; merge | done |
 
 ### B: cliffs and water edges (cap 800)
 | # | Item | State |
 |---|---|---|
-| B1 | `mesa` (the benchmark): check it in the views; re-roll with `style-cliff` only if it fails the test shore | open |
-| B2 | Cliff family, all from `style-cliff`, 25-tile `create_topdown_tileset` cliff format (what the tiler reads): slate crag (replaces gcliff2 crag, cledge, csummit), chalk (pale cream-taupe strata; replaces `chalk` brick), basalt (charcoal strata, warm veins; replaces `basalt`), earthen terrace (umber soil, roots; hills, town terraces) | open |
-| B3 | Wet base and foam where a cliff corner meets water, sea or shallows. Free first: a procedural strip in the tiler (darkened rock band + 2 px foam line from the shore set's foam colours). Paid only if weak | open |
+| B1 | `mesa` (the benchmark): check it in the views; re-roll with `style-cliff` only if it fails the test shore | done |
+| B2 | Cliff family, all from `style-cliff`, 25-tile `create_topdown_tileset` cliff format (what the tiler reads): slate crag (replaces gcliff2 crag, cledge, csummit), chalk (pale cream-taupe strata; replaces `chalk` brick), basalt (charcoal strata, warm veins; replaces `basalt`), earthen terrace (umber soil, roots; hills, town terraces) | doing |
+| B3 | Wet base and foam where a cliff corner meets water, sea or shallows. Free first: a procedural strip in the tiler (darkened rock band + 2 px foam line from the shore set's foam colours). Paid only if weak | doing |
 | B4 | Coastal boulders: `create_map_object` clusters with their own shallow-water and foam ring; replace boulders on sand squares | open |
 | B5 | Reeds: river-edge reed band (`reeds`, `reedbed`) to map-object edge sprites + a clean grass/river set | open |
 | B6 | Retire old crag, chalk, basalt sheets from the w1 tileset; wire, QA; merge | open |
@@ -89,7 +89,7 @@ State: open, doing, done, dropped (reason in Log).
 | # | Item | State |
 |---|---|---|
 | R1 | Triple corners: when a corner has three grounds A < B < C by rank, draw B's cut sheet over A, then C's cut over B, instead of one pair from `pickSheet`. Needs cut sheets on every set (R3) and no dark rims (A1) | open |
-| R2 | Plain variants: pick by `hash(x, y, seed)` among the all-upper tiles (existing `variants`); `flip` kept only where it passed (grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill) | open |
+| R2 | Plain variants: pick by `hash(x, y, seed)` among the all-upper tiles (existing `variants`); `flip` kept only where it passed (grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill) | done |
 | R3 | `cutsheet.py --all`: a cut sheet for every wang sheet in the w1 tileset that lacks one | done |
 | R4 | Foam pass for B3: corners where a cliff square has an orthogonal water neighbour | done |
 | R5 | Night and dusk: after the hour multiply, a slate lift (`screen`, about `rgba(28,36,48,0.08)`, tune by shots) at dusk and night so dark water and basalt keep detail. Night tint toward slate-indigo | done |
@@ -145,5 +145,9 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-08 | A6 | 15 | Floor (on `plain/jungle-marsh.png`, floor's main sheet): leaves, pebbles, mushroom, stone. A6 done: grass, floor, savanna, sand, limestone, snow, ash. Tallgrass, heath, others: not in the brief |
 | 2026-12-08 | R4, B3 free | 0 | `baseShadows` draws a wet band and a broken foam line where a cliff meets water (tileset `foam`). Weak in the cliffs view: the cliff sheets' drawn edge lies ~0.27 square outside the square with a grass lip; a straight dashed line beside it reads as drawn. `foam` left off in data (the line is in a comment). B3 goes paid (map-object or overlay) |
 | 2026-12-08 | G3 | 0 | `tools/needles.js`: one-wide runs. w1: 284 `wall` (cliff), land between waters 155 sand, 113 grass, 35 floor, 34 heath, 33 marsh, 19 dunes, 18 rocks, 17 pave-basalt. Fixing (widen or remove in worldgen) open; check which `wall` needles are built walls before touching them |
+| 2026-12-08 | R2 | 0 | The tiler's `variants` (position hash at `vary`) carries the A6 rows; `flip` unchanged |
+| 2026-12-08 | B1 | 0 | Mesa in the mesa and cenote views: strata clear, no rim; kept, no re-roll |
+| 2026-12-08 | A7 | 0 | 16 views at 08:00, 18:30, 00:00: `assets/wip/artpass/shots/a7{,-dusk,-night}-sheet.png`. Phase A merged: 430 of 650 spent |
+| 2026-12-08 | B2 | 125 | Cliff style (`style/b2-*.png`), grass or sand base, transition 1.0. Crag pilot: slate top but yellow lip, brown face: rejected. Re-roll (seed 1, "dark grey lip, no yellow or pale rim, cool grey not brown"): kept as `plain/slate.png`, wired for crag, cledge, csummit, wall (gcliff2 retired from w1). Cut it with `cutsheet.py --cliff` (without: square grass blocks at water). Chalk: yellow grass top, brown face: rejected. Basalt: dark top, brown face, yellow lip: rejected (w1 basalt is flat anyway). Terrace (umber, roots): kept as `plain/terrace.png`, not wired (no terrain yet). Rejects in `assets/wip/artpass/rejected/`. Lesson: the cliff style image pulls faces brown; name the face colour and "no yellow rim" |
 | 2026-12-08 | A5 | 0 | Swamp pools in the marsh and mangrove views read dark teal-olive, not crushed: kept, no re-roll |
 | 2026-12-08 | R6 | 0 | `mapview.js`: `baseShadows` (a 0.24-square gradient below each raised cliff face) and a tight contact pool under short free props (boulders, crates) |

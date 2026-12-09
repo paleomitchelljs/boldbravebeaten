@@ -9,10 +9,14 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world finish, 2026-11-30); 4.1 done. Melee and
 magic wait unless the user says.
 
-0. **Art improvement (the user's brief, 2026-12-08):** work `docs/world/ART-IMPROVEMENT.md` in its Order (S setup,
-   then A ground, B cliffs/water, C towns; R and G free items interleaved), logging each item there. Budget there
-   (replaces the 1981 floor). Phase 1 overhaul merged to `main` 243a13c3; state and lessons `docs/world/ART.md`;
-   summary `assets/wip/artpass/art-summary-2026-12-08.pdf`. Next: S1.
+0. **Art improvement (the user's brief, 2026-12-08):** work `docs/world/ART-IMPROVEMENT.md` in its Order, logging each
+   item there (State column + Log). Done: S1-S4, phase A (merged, 430 of 650; A3 dropped), R2-R6, B1. Doing: B2
+   (slate wired for crag/cledge/csummit/wall; terrace made, not wired; chalk and basalt rejected), G3 (lister
+   `tools/needles.js`, fixes open). Next: B2 chalk re-roll (sand base `0a0b0d75`, style `style/b2-chalk.png`; name the
+   face colour, "no yellow rim", seed 1; 25-tile raw sheet to `plain/`, then `tools/cutsheet.py --cliff`); wire terrace
+   if a terrain wants it; B3 paid (foam map objects; the free `foam` in `data/tilesets.yaml` w1 is off), B4, B5, B6
+   (check `cliffs`, `coast`, `mix-chalk` views), then C. Balance ~1606 after B2; phase B stop 711. Contact sheets
+   `assets/wip/artpass/shots/a7{,-dusk,-night}-sheet.png`.
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only (superseded for art by ART-IMPROVEMENT.md: kits and map objects allowed).
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,
