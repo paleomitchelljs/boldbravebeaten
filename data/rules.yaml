@@ -307,6 +307,7 @@ game:
     "⫼": {name: Reeds, tile: reedbed, fight: shallows, color: "#8a8a3a"}
     "⊡": {name: Jade paving, tile: pave-saurian, color: "#5a8a6a"}           # town streets (3.10d)
     "⊟": {name: Granite setts, tile: pave-granite, color: "#7a8a9a"}
+    "⊶": {name: Dirt lane, tile: lane, color: "#7a6248"}      # a town's back lane (ART-IMPROVEMENT.md G7)
     "⊠": {name: Brick paving, tile: pave-brick, color: "#9a3a2a"}
     "⊕": {name: Limestone flags, tile: pave-limestone, color: "#d8d4c8"}
     "⊗": {name: Sandstone flags, tile: pave-sandstone, color: "#c89a4a"}

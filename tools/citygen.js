@@ -108,7 +108,9 @@ function build(id, T) {
     }
   };
   for (const rv of T.rivers || []) line(rv.path, rv.width || 3, (x, y) => set(x, y, '~'));
-  for (const st of T.streets || []) line(st.path, st.width || 2, (x, y) => { if (!inside(x, y)) return; if (grid[y][x] !== '~') streetSq.add(x + ',' + y); set(x, y, grid[y][x] === '~' ? '=' : (T.ground || '.')); });
+  // A street with `ground` (a ground letter: `⊶` a dirt lane, ART-IMPROVEMENT.md G7) is laid in it, not the paving,
+  // except where it crosses a paved street.
+  for (const st of T.streets || []) line(st.path, st.width || 2, (x, y) => { if (!inside(x, y) || (st.ground && streetSq.has(x + ',' + y))) return; if (grid[y][x] !== '~' && !st.ground) streetSq.add(x + ',' + y); set(x, y, grid[y][x] === '~' ? '=' : (st.ground || T.ground || '.')); });
   for (const [x, y0, y1] of T.piers || []) for (let y = y0; y <= y1; y++) if (inside(x, y) && grid[y][x] === '~') set(x, y, '=');
 
   // The pyramid: risers (^) round terraces two squares wide, each a tier higher, the top a platform; a stair up the

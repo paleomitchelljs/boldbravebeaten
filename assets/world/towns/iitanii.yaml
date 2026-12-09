@@ -45,8 +45,8 @@ rows:
   - "舅··舺舺舺舺舺舔舔舔舔······++++··舔舔舔·舔舔舔舔舔··舔舔舔·舅"
   - "舅··舺舺舺舺舺舔舔舔舔舻····舘++++舘·舔舔舔·舔舔舔舔舔··舔舔舔舻舅"
   - "舅··舼舽舽舺舺舾舔舔舔······++++··舿舔舔·艀舔舔舔舔··舩舔舔·舅"
-  - "舅++++++++++++++++++++++++++++++++++++++舅"
-  - "舅++++++艁+++++++++++++++++++++++++++++++舅"
+  - "舅⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶舅"
+  - "舅⊶⊶⊶⊶⊶⊶艁⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶舅"
   - "舅··艂艂艂艂艂艂·艂艂艂艂艂艂··++++··艃艃艃艃艃艃舔舔舔舔·舔舔舔舔舅"
   - "舅··艂艂艂艂艂艂·艂艂艂艂艂艂艄·++++··艃艃艃艃艃艃舔舔舔舔·舔舔舔舔舅"
   - "舅··艂艂艂艂艂艂·艂艂艂艂艂艂·舘++++舘·艃艃艃艃艃艃舔舔舔舔·舔舔舔舔舅"
@@ -125,7 +125,7 @@ legend:
   "舾": {kind: "prop", sprite: "ii_house_m_1", label: "A house", "on": "·"}
   "舿": {kind: "prop", sprite: "ii_house_s_2", label: "A house", "on": "·"}
   "艀": {kind: "prop", sprite: "ii_house_l", label: "A house", "on": "·"}
-  "艁": {kind: "npc", npc: "iitanii_13_mirhat", label: "Mirhat, smith", "on": "·"}
+  "艁": {kind: "npc", npc: "iitanii_13_mirhat", label: "Mirhat, smith", "on": "⊶"}
   "艂": {kind: "prop", sprite: "none", label: "A dye-works", "on": "·"}
   "艃": {kind: "prop", sprite: "none", label: "The Frontier Post", "on": "·"}
   "艄": {kind: "prop", sprite: "hu_crates", label: "Dye-works freight", "on": "·"}

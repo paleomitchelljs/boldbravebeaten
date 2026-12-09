@@ -5,7 +5,7 @@
 # Squares are [x, y] from the map's top-left; rects are [x0, y0, x1, y1], inclusive. The map is drawn as the party
 # sees it: a building is the squares its picture covers, its roof above and its front wall (two squares high) below,
 # its door in the bottom row (`storeys`, at most d: a face one square taller per storey past the first and a roof that much shallower, ART-IMPROVEMENT.md C3); doors face south, onto the street below. Everything a building covers is solid but its
-# door.
+# door. A street's `ground` (a ground letter, `⊶` a dirt lane: ART-IMPROVEMENT.md G7) lays it in place of the paving.
 #
 # Building kits (PixelLab create_building_kit: square_topdown, 64 px, tile_view_angle 90 so the ground is square,
 # wall_tiles 3 at wall_angle 48.19 so a wall stands exactly two squares, materials layout): one per material, the
@@ -75,7 +75,7 @@ towns:
       - {path: [[20, 49], [20, 22]], width: 4}      # the avenue, from the great gate to the pyramid's stair
       - {path: [[1, 23], [49, 23]], width: 2}       # the cross street, over the river to the elves' gate
       - {path: [[1, 42], [45, 42]], width: 2}       # the road inside the south wall
-      - {path: [[1, 36], [45, 36]], width: 2}       # a lane between the rows of houses
+      - {path: [[1, 36], [45, 36]], width: 2, ground: "⊶"}       # a lane between the rows of houses
       - {path: [[1, 29], [45, 29]], width: 3}       # the market
       - {path: [[34, 3], [34, 22]], width: 1}       # the path down the lawn's east side
     walls:
@@ -201,7 +201,7 @@ towns:
     streets:
       - {path: [[28, 49], [28, 13]], width: 4}      # the avenue, from the gate to the Spearhouse
       - {path: [[1, 42], [56, 42]], width: 2}       # the road inside the south wall
-      - {path: [[1, 36], [56, 36]], width: 2}       # a lane between the rows of houses
+      - {path: [[1, 36], [56, 36]], width: 2, ground: "⊶"}       # a lane between the rows of houses
       - {path: [[1, 29], [56, 29]], width: 3}       # the market street
       - {path: [[1, 23], [56, 23]], width: 2}       # the cross street, to the Duelling Steps
       - {path: [[1, 17], [56, 17]], width: 2}       # the upper street, under the Spearhouse wall
@@ -330,7 +330,7 @@ towns:
     streets:
       - {path: [[18, 51], [18, 10]], width: 4}      # the way up, gate to keep
       - {path: [[1, 44], [38, 44]], width: 2}       # inside the south wall
-      - {path: [[1, 38], [38, 38]], width: 2}       # a lane of the Lower Ring
+      - {path: [[1, 38], [38, 38]], width: 2, ground: "⊶"}       # a lane of the Lower Ring
       - {path: [[1, 32], [38, 32]], width: 2}       # under the Middle Ring wall
       - {path: [[1, 26], [38, 26]], width: 3}       # the market street
       - {path: [[1, 20], [38, 20]], width: 2}       # the Middle Ring's upper street

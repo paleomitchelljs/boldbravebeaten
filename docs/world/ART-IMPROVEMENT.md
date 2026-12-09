@@ -105,7 +105,7 @@ State: open, doing, done, dropped (reason in Log).
 | G4 | Decor scatter: Poisson-disc for C5 sprites; clear 1 square along roads and at doors | done |
 | G5 | Dry buffers: limestone, salt, badlands get a 1-square buffer (mesa, savanna, hill) where the bible allows, to cut harsh triple corners | done |
 | G6 | Shoreline reach: shallows are walkable already. Check in the lake view whether the half-square dual-grid offset keeps the party off the drawn shore; fix in the tiler (draw) not the rules if so | done |
-| G7 | Town layouts (`citygen.js`): dirt and cobble streets (C2), 1-square setbacks (2 on the main street), prop clusters at walls and crossings; `tools/sitegaps.js` stays clean | open |
+| G7 | Town layouts (`citygen.js`): dirt and cobble streets (C2), 1-square setbacks (2 on the main street), prop clusters at walls and crossings; `tools/sitegaps.js` stays clean | done |
 
 ## Decisions (on the brief, 2026-12-08)
 | Brief item | Call | Why |
@@ -172,3 +172,4 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-09 | G4 | 0 | Decor `gap` (tiler `scatter`): a piece is dropped within `gap` art px of one an earlier square (W, NW, N, NE) or this one placed; pure (neighbours recomputed). Set on flowers 32, tall grass 40, reed beds 36, jungle ferns 40. Fewer stacked clumps (`shots/g4/*-ab.png`). Road and door clearance already held: decor needs all eight neighbours its own ground, roads rank above |
 | 2026-12-09 | G6 | 0 | Checked (`shots/g6`): the dual grid's drawn boundaries lie on square edges, so a shallows square is drawn across itself; a figure in the band stands in it, feet on the deep water's edge. No fix |
 | 2026-12-09 | G5 | 0 | `terrain.buffers` (worldgen, before the shoals): `{of: badlands, set: dry, from: [ground, woods]}` 901 squares, `{of: salt, set: sand, from: [ground, woods, dry]}` 345: each ground's sheet now meets its own lower ground. Limestone none: it has sheets over grass, savanna and floor (A2). Shots `shots/g5/*-ab.png`. Tests 409/409 |
+| 2026-12-09 | G7 | 0 | Dirt lanes: a street's `ground` in `cities.yaml` (citygen; not over a paved street it crosses); `⊶` Dirt lane (rules.yaml, tile `lane`, C2's sheet). Laid on the back lanes of Isdi (36), Zhomelonga (36), Iitanii's Lower Ring (38). Shots `shots/g7`. Not done: 1-square setbacks (C3 found no room between Isdi's rows; doors open on the street by design) and automatic prop clusters at crossings (towns' own `props` already set them, C4) |

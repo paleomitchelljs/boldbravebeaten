@@ -16,7 +16,7 @@ for (const id of ids) {
   G.Explore.enter(w, id, Object.keys(pl.legend || {}).find((k) => ['stairs', 'drop', 'note'].includes(pl.legend[k].kind)) || '<');
   const g = G.Explore.here(w);
   const sc = { w: g.w, h: g.h, cell: (x, y) => G.Explore.peek(w, x, y) };
-  const ts = Tm.tileset(pl.look.tileset), wet = (ts.raw.foam && ts.raw.foam.on) || [];
+  const ts = Tm.tileset(pl.look.tileset), wet = ['water', 'river', 'swampwater', 'sea', 'shallows'];
   const T = (x, y) => (x < 0 || y < 0 || x >= g.w || y >= g.h ? null : Tm.terrainAt(sc, ts, x, y));
   const kind = (t) => { const d = ts.terrains[t] || {}; return d.cliffTiles ? 'cliff' : wet.includes(t) ? 'water' : 'land'; };
   const hits = [];
