@@ -616,9 +616,25 @@
   // `clump` (squares) scales the density by a smooth noise of that size, none where it is low, so pieces gather in
   // drifts with bare ground between; `spread` (art pixels) lets a piece hang that far over its square's edge.
   // `salt` sets a layer apart (its pieces fall elsewhere than the layer under it).
+  // `gap` (art pixels, G4): a piece is left out where its centre lies within that of a piece an earlier square (west,
+  // north-west, north, north-east) or this one placed first, so clusters don't pile on each other (a Poisson-disc
+  // spacing by rejection; the earlier squares' pieces are recomputed, not stored, so it stays pure).
   function scatter(out, d, x, y, where, cell, salt = 0) {
+    const own = candidates(d, x, y, where, cell, salt);
+    if (!d.gap || where === 'face') { out.push(...own); return; }
+    const g2 = d.gap * d.gap, mid = (p, ox, oy) => [ox * cell + p.dx + p.piece[3] / 2, oy * cell + p.dy + p.piece[4] / 2];
+    const prior = [];
+    for (const [ox, oy] of [[-1, 0], [-1, -1], [0, -1], [1, -1]]) for (const p of candidates(d, x + ox, y + oy, where, cell, salt)) prior.push(mid(p, ox, oy));
+    for (const p of own) {
+      const [cx, cy] = mid(p, 0, 0);
+      if (prior.some(([px, py]) => (px - cx) * (px - cx) + (py - cy) * (py - cy) < g2)) continue;
+      prior.push([cx, cy]); out.push(p);
+    }
+  }
+  function candidates(d, x, y, where, cell, salt) {
+    const out = [];
     const pieces = d.pieces || [], tries = Math.max(1, Math.ceil(d.density == null ? 0.4 : d.density));
-    if (!pieces.length) return;
+    if (!pieces.length) return out;
     const dens = (d.density == null ? 0.4 : d.density) * (d.clump ? 3 * Math.max(0, noise(x / d.clump + salt * 0.37, y / d.clump) - 0.35) : 1);
     for (let i = salt; i < salt + tries; i++) {
       if (hash(x, y, 31 + i) % 1000 >= (dens / tries) * 1000) continue;
@@ -636,6 +652,7 @@
       // pieces mirror left to right.
       out.push({ x, y, piece: pc, dx, dy: dy + (where === 'face' && d.drop ? hash(x, y, 81 + i) % (d.drop + 1) : 0), flip: !!d.flip && hash(x, y, 91 + i) % 2 === 1, face: where === 'face' });
     }
+    return out;
   }
 
   // env: as paint(), plus imgAt(path) -> {ok, el}.

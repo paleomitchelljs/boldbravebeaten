@@ -62,7 +62,8 @@
 #               spread, margin, edge}. density: pieces per square (above 1, more than one try); clump: squares per
 #               swell of a noise that gathers them in drifts; spread: art pixels a piece may hang over its square;
 #               edge: also on squares bordering a terrain drawn under this one (default: only where all eight
-#               neighbours are the same); flip: pieces may mirror left to right. A square never takes the piece its
+#               neighbours are the same); flip: pieces may mirror left to right; gap: art pixels kept between pieces'
+#               centres (earlier squares' pieces win). A square never takes the piece its
 #               west and north neighbours would take first, so identical sprites don't stand side by side. A list of
 #               these is layers, each laid over the one before everywhere (w1: soft patches of shade, then tufts cut
 #               from the ground's own tile, then flowers or ferns); tools/plaingrounds.py makes the plain grounds and
@@ -2202,7 +2203,7 @@ w1:
       decor:
         - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 86, 155, 75, 65], [plain/decor.png, 163, 155, 77, 60], [plain/decor.png, 242, 155, 61, 56]]}
         - {density: 3, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 155, 16, 14], [plain/decor.png, 18, 155, 13, 16], [plain/decor.png, 33, 155, 7, 8], [plain/decor.png, 42, 155, 9, 6], [plain/decor.png, 53, 155, 8, 6], [plain/decor.png, 63, 155, 5, 8], [plain/decor.png, 70, 155, 6, 6], [plain/decor.png, 78, 155, 6, 6]]}
-        - {density: 0.45, clump: 4, flip: true, spread: 10, edge: true, pieces: [[../jungle/decor.png, 494, 0, 58, 60], [../jungle/decor.png, 65, 0, 39, 60], [../jungle/decor.png, 686, 0, 62, 53], [../jungle/decor.png, 686, 0, 62, 53]]}
+        - {gap: 40, density: 0.45, clump: 4, flip: true, spread: 10, edge: true, pieces: [[../jungle/decor.png, 494, 0, 58, 60], [../jungle/decor.png, 65, 0, 39, 60], [../jungle/decor.png, 686, 0, 62, 53], [../jungle/decor.png, 686, 0, 62, 53]]}
     bog: {color: "#4a5a3a"}
     sand: {color: "#e0c890", wang: ov/sand-water.png, cut: ov/sand-water-cut.png, over: water, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, also: [{over: swampwater, wang: plain/jbeach.png, cut: plain/jbeach-cut.png}], decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 27, 368, 68, 51], [plain/decor.png, 97, 368, 74, 69], [plain/decor.png, 173, 368, 68, 54]]}, {density: 0.6, clump: 4, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 368, 6, 6], [plain/decor.png, 8, 368, 6, 4], [plain/decor.png, 16, 368, 4, 3], [plain/decor.png, 22, 368, 3, 2]]}]}
     floor:
@@ -2218,7 +2219,7 @@ w1:
       decor:
         - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 112, 76, 83, 61], [plain/decor.png, 197, 76, 77, 77], [plain/decor.png, 276, 76, 73, 50]]}
         - {density: 4, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 76, 28, 16], [plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}
-        - {density: 0.3, clump: 5, flip: true, spread: 10, pieces: [[../jungle/decor.png, 108, 0, 62, 60], [../jungle/decor.png, 174, 0, 29, 30], [../jungle/decor.png, 0, 0, 61, 60], [../jungle/decor.png, 752, 0, 49, 51], [../jungle/decor.png, 433, 0, 57, 53], [../jungle/decor.png, 368, 0, 61, 43], [../jungle/decor.png, 556, 0, 61, 53], [../jungle/decor.png, 870, 0, 51, 44], [../jungle/decor.png, 621, 0, 61, 60], [../jungle/decor.png, 254, 0, 60, 36], [../jungle/decor.png, 805, 0, 61, 49], [../jungle/decor.png, 207, 0, 43, 45]]}
+        - {gap: 40, density: 0.3, clump: 5, flip: true, spread: 10, pieces: [[../jungle/decor.png, 108, 0, 62, 60], [../jungle/decor.png, 174, 0, 29, 30], [../jungle/decor.png, 0, 0, 61, 60], [../jungle/decor.png, 752, 0, 49, 51], [../jungle/decor.png, 433, 0, 57, 53], [../jungle/decor.png, 368, 0, 61, 43], [../jungle/decor.png, 556, 0, 61, 53], [../jungle/decor.png, 870, 0, 51, 44], [../jungle/decor.png, 621, 0, 61, 60], [../jungle/decor.png, 254, 0, 60, 36], [../jungle/decor.png, 805, 0, 61, 49], [../jungle/decor.png, 207, 0, 43, 45]]}
     trail: {color: "#5a4030", tile: plain/jungle-trail-tile.png, wang: plain/jungle-jungle-trail.png, cut: plain/jungle-jungle-trail-cut.png, over: floor, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL], decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 60, 439, 62, 58], [plain/decor.png, 124, 439, 77, 71], [plain/decor.png, 203, 439, 59, 53]]}, {density: 1, clump: 4, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 439, 7, 6], [plain/decor.png, 9, 439, 6, 6], [plain/decor.png, 17, 439, 6, 5], [plain/decor.png, 25, 439, 6, 4], [plain/decor.png, 33, 439, 6, 4], [plain/decor.png, 41, 439, 4, 6], [plain/decor.png, 47, 439, 5, 4], [plain/decor.png, 54, 439, 4, 4]]}]}
     # Between the jungle floor and the grassland: shady mossy grass (over the floor; the meadow grass over it).
     moss: {flip: h, color: "#4a6a2a", wang: ov/moss-floor.png, cut: ov/moss-floor-cut.png, over: floor, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 87, 222, 73, 59], [plain/decor.png, 162, 222, 76, 67], [plain/decor.png, 240, 222, 76, 52]]}, {density: 3, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 222, 14, 7], [plain/decor.png, 16, 222, 10, 8], [plain/decor.png, 28, 222, 9, 8], [plain/decor.png, 39, 222, 8, 8], [plain/decor.png, 49, 222, 8, 7], [plain/decor.png, 59, 222, 9, 6], [plain/decor.png, 70, 222, 6, 8], [plain/decor.png, 78, 222, 7, 6]]}]}
@@ -2268,13 +2269,13 @@ w1:
       color: "#6aa04a"
       as: grass
       decor:
-        - {density: 1.2, clump: 4, spread: 18, edge: true, margin: 6, flip: true, pieces: [[props.png, 644, 0, 41, 36], [props.png, 644, 0, 41, 36], [props.png, 234, 0, 41, 38]]}
+        - {gap: 32, density: 1.2, clump: 4, spread: 18, edge: true, margin: 6, flip: true, pieces: [[props.png, 644, 0, 41, 36], [props.png, 644, 0, 41, 36], [props.png, 234, 0, 41, 38]]}
         - {density: 5, clump: 3, edge: true, margin: 4, flip: true, pieces: [[plain/decor.png, 86, 0, 4, 6], [plain/decor.png, 92, 0, 5, 5], [plain/decor.png, 99, 0, 7, 6], [plain/decor.png, 113, 0, 4, 4], [plain/decor.png, 119, 0, 6, 6], [plain/decor.png, 133, 0, 7, 6], [plain/decor.png, 142, 0, 4, 5], [plain/decor.png, 148, 0, 6, 6], [plain/decor.png, 160, 0, 6, 6], [plain/decor.png, 168, 0, 4, 5], [plain/decor.png, 174, 0, 10, 11]]}
     tallgrass:
       color: "#b0983a"
       as: savanna
       decor:
-        - {density: 0.8, clump: 5, spread: 16, edge: true, margin: 4, flip: true, pieces: [[../tarn/props.png, 3513, 0, 61, 61], [../tarn/props.png, 4005, 0, 58, 60], [../tarn/props.png, 4473, 0, 59, 60], ["../desert/props.png", 308, 181, 49, 48]]}
+        - {gap: 40, density: 0.8, clump: 5, spread: 16, edge: true, margin: 4, flip: true, pieces: [[../tarn/props.png, 3513, 0, 61, 61], [../tarn/props.png, 4005, 0, 58, 60], [../tarn/props.png, 4473, 0, 59, 60], ["../desert/props.png", 308, 181, 49, 48]]}
     mud: {color: "#8a6a48", wang: mud.png, cut: mud-cut.png, over: sand}
     erg: {color: "#d8a850", wang: erg.png, cut: erg-cut.png, over: sand}
     mangrove: {color: "#3a4a30", wang: mangrove.png, cut: mangrove-cut.png, over: swampwater}
@@ -2306,7 +2307,7 @@ w1:
       cut: plain/streamlake-cut.png
       over: water
       decor:
-        - {density: 1.6, clump: 4, spread: 14, edge: true, margin: 6, flip: true, pieces: [[../west/props.png, 399, 120, 55, 53], ["../desert/props.png", 2081, 168, 55, 61]]}
+        - {gap: 36, density: 1.6, clump: 4, spread: 14, edge: true, margin: 6, flip: true, pieces: [[../west/props.png, 399, 120, 55, 53], ["../desert/props.png", 2081, 168, 55, 61]]}
     # Town streets per culture (3.10d; a town's `stamp.street` letter): paving over the road (sandstone over the sand).
     pave-saurian: {color: "#5a8a6a", wang: plain/pave-saurian.png, cut: plain/pave-saurian-cut.png, over: grass}
     # Isdi's streets: worn cobble over the grass (ART-IMPROVEMENT.md C2; was pave-granite.png, hard blue-grey brick).

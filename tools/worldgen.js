@@ -318,9 +318,13 @@ for (const s of sites) if (s.ring) {
     else if (CLS[i] === 'forest') CLS[i] = 'woods';
   }
 }
-// Coasts: sand along the sea, a square or two deep.
+// Coasts: sand along the sea, a square or two deep. With `terrain.beach: {relief, arid}` (ART-IMPROVEMENT.md G2) only
+// where the land's relief (km, the cells') is under `relief` or it is drier than `arid`: a low or dry coast is beach,
+// a high one (the orogen's quartzite and schist) meets the sea with its own ground.
+const BEACH = TER.beach || null;
 for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
   const i = I(gx, gy); if (!zoneAt(gx, gy) || !SOFT.has(CLS[i]) && CLS[i] !== 'forest') continue;
+  if (BEACH) { const lon = lonOf(gx), lat = latOf(gy); if (landField(lon, lat, 'relief') >= BEACH.relief && landField(lon, lat, 'arid') >= (BEACH.arid ?? 0)) continue; }
   const deep = fbm(gx / 4, gy / 4, 61) > 0.5 ? 2 : 1;
   let sea = false;
   for (let dy = -deep; dy <= deep && !sea; dy++) for (let dx = -deep; dx <= deep; dx++) { if (Math.abs(dx) + Math.abs(dy) > deep) continue; const x = gx + dx, y = gy + dy; if (zoneAt(x, y) && CLS[I(x, y)] === 'ocean') { sea = true; break; } }
@@ -1382,6 +1386,41 @@ for (const f of L.ferries || []) {
     CH[e.i] = e.ch; FIX[e.i] = 1;
     console.log(`ferry: ${e.s.id} landing ${e.z.id} [${e.x % N},${e.y % N}]`);
   });
+}
+
+// ---- Dry buffers (ART-IMPROVEMENT.md G5) -------------------------------------------------------------------------------
+// `terrain.buffers: [{of, set, from}]`: a square of a `from` class beside (eight-way) an `of` square becomes `set` (the
+// ground `of`'s sheet is drawn over), so the badlands don't meet the grass at a three-ground corner. Stamped squares,
+// town margins and canyon walls stay.
+for (const b of TER.buffers || []) {
+  const from = new Set(b.from), got = [];
+  for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+    const i = I(gx, gy);
+    if (!zoneAt(gx, gy) || !from.has(CLS[i]) || FIX[i] || PLAIN[i] || SEAL[i]) continue;
+    if (NEAR8.some(([dx, dy]) => zoneAt(gx + dx, gy + dy) && CLS[I(gx + dx, gy + dy)] === b.of)) got.push(i);
+  }
+  for (const i of got) { CLS[i] = b.set; CH[i] = chOf(i, b.set); }
+  console.log(`buffers: ${got.length} squares ${b.set} round ${b.of}`);
+}
+
+// ---- Shoals: a ring of shallows off the land (ART-IMPROVEMENT.md G1) ---------------------------------------------------
+// `terrain.shoal: {char, not: [classes]}`: each sea square beside land (four-way) becomes `char` (wadeable, drawn as
+// lake water: the sea's and the sand's sheets are both made over it), unless a square round it (eight-way) is a cliff, a class in `not` (a marsh or mangrove
+// coast), stamped, or a town's margin (a harbour), or the sea is frozen.
+if (TER.shoal) {
+  const not = new Set(TER.shoal.not || []), got = [], by = {};
+  const land = (j) => walkCh(CH[j]) && !SEA.has(CLS[j]) && !['river', 'stream', 'ford', 'bridge'].includes(CLS[j]);
+  for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+    const i = I(gx, gy);
+    if (!zoneAt(gx, gy) || CLS[i] !== 'ocean' || FIX[i] || FROST[i]) continue;
+    if (!NEAR4.some(([dx, dy]) => zoneAt(gx + dx, gy + dy) && land(I(gx + dx, gy + dy)))) continue;
+    let ok = true;
+    for (const [dx, dy] of NEAR8) { const j = I(gx + dx, gy + dy); if (!zoneAt(gx + dx, gy + dy)) continue;
+      if (isCliff(j) || not.has(CLS[j]) || FIX[j] || PLAIN[j]) { ok = false; by[CLS[j]] = (by[CLS[j]] || 0) + 1; break; } }
+    if (ok) got.push(i);
+  }
+  for (const i of got) { CLS[i] = 'shoal'; CH[i] = TER.shoal.char || RG[REG[i]].chars.stream; }
+  console.log(`shoals: ${got.length} squares; coast kept deep beside ${Object.entries(by).map(([k, v]) => k + ' ' + v).join(', ')}`);
 }
 
 // ---- One world: each place one piece of walkable ground, and every place reached from home's --------------------------

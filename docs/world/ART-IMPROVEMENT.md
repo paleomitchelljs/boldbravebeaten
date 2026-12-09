@@ -99,12 +99,12 @@ State: open, doing, done, dropped (reason in Log).
 ### G: worldgen (free; with the bible)
 | # | Item | State |
 |---|---|---|
-| G1 | Sea to land: a shallows ring where the coast is not cliff, marsh, mangrove or harbour (per-coast class in data) | open |
-| G2 | Beach between shallows and grass only where the bible's coast is beach; elsewhere grass/shallows (set exists) | open |
+| G1 | Sea to land: a shallows ring where the coast is not cliff, marsh, mangrove or harbour (per-coast class in data) | done |
+| G2 | Beach between shallows and grass only where the bible's coast is beach; elsewhere grass/shallows (set exists) | done |
 | G3 | Needles: a tool to list 1-square-wide cliffs and peninsulas; widen to 2 or remove. Rivers and roads: list, don't force | doing |
-| G4 | Decor scatter: Poisson-disc for C5 sprites; clear 1 square along roads and at doors | open |
+| G4 | Decor scatter: Poisson-disc for C5 sprites; clear 1 square along roads and at doors | done |
 | G5 | Dry buffers: limestone, salt, badlands get a 1-square buffer (mesa, savanna, hill) where the bible allows, to cut harsh triple corners | open |
-| G6 | Shoreline reach: shallows are walkable already. Check in the lake view whether the half-square dual-grid offset keeps the party off the drawn shore; fix in the tiler (draw) not the rules if so | open |
+| G6 | Shoreline reach: shallows are walkable already. Check in the lake view whether the half-square dual-grid offset keeps the party off the drawn shore; fix in the tiler (draw) not the rules if so | done |
 | G7 | Town layouts (`citygen.js`): dirt and cobble streets (C2), 1-square setbacks (2 on the main street), prop clusters at walls and crossings; `tools/sitegaps.js` stays clean | open |
 
 ## Decisions (on the brief, 2026-12-08)
@@ -167,3 +167,7 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-09 | C7 | 0 | All towns rebuilt (citygen, buildings, worldgen, bundle). QA `shots/cqa-sheet.png` (day, dusk, night x 8 views): holds. Tests 409/409, validate clean. Phase C 146 gen |
 | 2026-12-09 | R1 | 0 | Dropped. The tiler already layers it: B's corner is drawn (B over A), then C's sheet, cut wherever a third ground is below, over it. R1 only changes which of C's sheets: "always over B" changes 303 of 525,364 w1 corners, "majority, B on ties" 92. Shots (`shots/r1tc/*-z*.png`): limestone/savanna/grass, floor/marsh/sand, floor shore no visible gain; grass over sand and moss worse (grass-over-moss's pale rim laid across the sand). Code reverted |
 | 2026-12-09 | R7 | 0 | Dropped: A3 kept the old re-grounded sheets (floor/marsh, floor/sand, grass/sand), so the chains are not all replaced; `reground.py` stays to keep them in step if a base fill changes |
+| 2026-12-09 | G1 | 0 | `terrain.shoal` (worldgen, after the ferries): a sea square beside land becomes `⋍` Shoal (rules.yaml: wadeable, fight `shallows`, drawn as the lake's `water`), unless beside a cliff, swamp, mangrove, a stamp or a town margin, or frozen: 2369 squares. First tried the stream's `shallows` set: a flat bright cyan band, rejected; the lake water is native to both the sea and the sand sheets. Sea rocks now sit one off the shoal. Shots `shots/g1b`, `g2` |
+| 2026-12-09 | G2 | 0 | `terrain.beach: {relief: 0.5, arid: 0.25}`: the coast sand pass only where the land's relief (cells, km) is under 0.5 or it is drier than 0.25. The bible names no beaches; its GIS coast is limestone platform (relief ~0.27) or orogen quartzite, schist, marble (0.4-0.9), so relief stands in. Coast sand 5712 to 4819 squares; high coasts meet the shoal with the grass's water bank |
+| 2026-12-09 | G4 | 0 | Decor `gap` (tiler `scatter`): a piece is dropped within `gap` art px of one an earlier square (W, NW, N, NE) or this one placed; pure (neighbours recomputed). Set on flowers 32, tall grass 40, reed beds 36, jungle ferns 40. Fewer stacked clumps (`shots/g4/*-ab.png`). Road and door clearance already held: decor needs all eight neighbours its own ground, roads rank above |
+| 2026-12-09 | G6 | 0 | Checked (`shots/g6`): the dual grid's drawn boundaries lie on square edges, so a shallows square is drawn across itself; a figure in the band stands in it, feet on the deep water's edge. No fix |

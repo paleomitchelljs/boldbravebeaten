@@ -13,8 +13,9 @@ magic wait unless the user says.
    item there (State column + Log). Done: S1-S4, phases A, B, C (C merged 2026-12-09: Barjiy kits house3/civic3,
    cobble and paving re-rolls flat over grass, `storeys`, hitching rail, meadow/tall grass as scatter via the tiler's
    `as`, Emagrip grade; QA `assets/wip/artpass/shots/cqa-sheet.png`), R2-R6. Open from earlier: A1 limestone/floor,
-   G3. R1, R7 dropped (2026-12-09, Log). Next: G1-G7 in order (G4 can reuse C5's
-   `edge` decor; G7 lays the unwired `lane` terrain; also the straight one-square `reedbed` rows). C leftovers for a
+   G3. R1, R7 dropped; G1 shoals, G2 beach by relief, G4 decor `gap`, G6 checked (2026-12-09, Log). Next: G5 (dry
+   buffers, code in worldgen; config in the Log), G7 (lays the unwired `lane` terrain), G3 fixes; also the straight
+   one-square `reedbed` rows. C leftovers for a
    later pass: kit doors bare black, Emagrip flat grey roofs, Iitanii lavender town wall. Balance ~1382; stop 50 this
    cycle (refill 2026-12-24).
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite

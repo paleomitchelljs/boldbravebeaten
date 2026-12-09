@@ -312,6 +312,7 @@ game:
     "⊗": {name: Sandstone flags, tile: pave-sandstone, color: "#c89a4a"}
     "⊘": {name: Basalt setts, tile: pave-basalt, color: "#2a2a2a"}
     "≊": {name: Sea, walk: false, fight: deepWater, tile: sea, color: "#1f3a5a"}   # the open sea, told from lakes (3.2)
+    "⋍": {name: Shoal, fight: shallows, tile: water, color: "#2a7a8a"}   # wadeable sea off the coast (worldgen terrain.shoal)
     "∩": {name: Rise, tile: jhill, color: "#a06a3a"}
     "▵": {name: Mossy crags, wall: true, tile: jslope, color: "#5a6a4a"}
     "◫": {name: Canyon crags, wall: true, tile: cledge, color: "#838c96"}
