@@ -2286,7 +2286,7 @@ w1:
     # Cliffs (3.10c; 25-tile, the forest's layout): scrub-topped red mesas over the savanna (dry hills of the Goblin
     # Wastes and the high road), chalk cliffs over the sand (the highland coast).
     mesa: {like: forest, color: "#a04a2a", wang: mesa.png, cut: mesa-cut.png, over: savanna, also: [], lift: true}
-    chalk: {like: forest, color: "#c8c0a8", wang: chalk.png, cut: chalk-cut.png, over: sand, also: [], lift: true}
+    chalk: {like: forest, color: "#c8c0a8", wang: plain/chalk2.png, cut: plain/chalk2-cut.png, over: sand, also: [], lift: true}
     # Reed beds along the lake margins (3.10c).
     reedbed: {color: "#8a8a3a", wang: reedbed.png, cut: reedbed-cut.png, over: water}
     # Town streets per culture (3.10d; a town's `stamp.street` letter): paving over the road (sandstone over the sand).
