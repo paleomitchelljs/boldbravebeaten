@@ -13,7 +13,7 @@ magic wait unless the user says.
    item there (State column + Log). Done: S1-S4, phases A, B, C (C merged 2026-12-09: Barjiy kits house3/civic3,
    cobble and paving re-rolls flat over grass, `storeys`, hitching rail, meadow/tall grass as scatter via the tiler's
    `as`, Emagrip grade; QA `assets/wip/artpass/shots/cqa-sheet.png`), R2-R6. Open from earlier: A1 limestone/floor,
-   G3. Next: R1 (triple corners, tiler), R7 (retire `tools/reground.py`), then G1-G7 in order (G4 can reuse C5's
+   G3. R1, R7 dropped (2026-12-09, Log). Next: G1-G7 in order (G4 can reuse C5's
    `edge` decor; G7 lays the unwired `lane` terrain; also the straight one-square `reedbed` rows). C leftovers for a
    later pass: kit doors bare black, Emagrip flat grey roofs, Iitanii lavender town wall. Balance ~1382; stop 50 this
    cycle (refill 2026-12-24).

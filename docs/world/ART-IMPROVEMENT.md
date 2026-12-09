@@ -88,13 +88,13 @@ State: open, doing, done, dropped (reason in Log).
 ### R: renderer and pipeline (free; interleave)
 | # | Item | State |
 |---|---|---|
-| R1 | Triple corners: when a corner has three grounds A < B < C by rank, draw B's cut sheet over A, then C's cut over B, instead of one pair from `pickSheet`. Needs cut sheets on every set (R3) and no dark rims (A1) | open |
+| R1 | Triple corners: when a corner has three grounds A < B < C by rank, draw B's cut sheet over A, then C's cut over B, instead of one pair from `pickSheet`. Needs cut sheets on every set (R3) and no dark rims (A1) | dropped |
 | R2 | Plain variants: pick by `hash(x, y, seed)` among the all-upper tiles (existing `variants`); `flip` kept only where it passed (grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill) | done |
 | R3 | `cutsheet.py --all`: a cut sheet for every wang sheet in the w1 tileset that lacks one | done |
 | R4 | Foam pass for B3: corners where a cliff square has an orthogonal water neighbour | done |
 | R5 | Night and dusk: after the hour multiply, a slate lift (`screen`, about `rgba(28,36,48,0.08)`, tune by shots) at dusk and night so dark water and basalt keep detail. Night tint toward slate-indigo | done |
 | R6 | Contact shadows: figures and tall props have them; add to boulders and cliff bases (soft dark band) | done |
-| R7 | Retire `tools/reground.py` once every re-grounded chain is replaced | open |
+| R7 | Retire `tools/reground.py` once every re-grounded chain is replaced | dropped |
 
 ### G: worldgen (free; with the bible)
 | # | Item | State |
@@ -165,3 +165,5 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-09 | C5 | 0 | Free. New tiler key `as` (a terrain drawn as another; its own `decor` only): `flowers` as grass with wildflower clusters and single flowers, `tallgrass` as savanna with tall-grass clumps (tarn, desert map objects); were wang slabs. A plain `tile` left square steps and a savanna `wang` drew its grass rim inside the savanna: both tried, dropped. Views `meadow`, `tallgrass` |
 | 2026-12-09 | C6 | 75 | Shot 8 kit towns (views `town-*`). Paving re-rolled flat over grass (`plain/pave-{brick,limestone,saurian}.png`): Iitanii brick, Moelra limestone (was glaring white), Zhomelonga and Sozhozengo sage flagstones. Sandstone, basalt kept. Emagrip kits graded (`emagrip/{house,civic}-g`: whites pulled down, warmed; free). `buildings.py` paints windows on two squares in three. Left: Emagrip flat grey roofs, Iitanii lavender-white town wall, kit doors bare black |
 | 2026-12-09 | C7 | 0 | All towns rebuilt (citygen, buildings, worldgen, bundle). QA `shots/cqa-sheet.png` (day, dusk, night x 8 views): holds. Tests 409/409, validate clean. Phase C 146 gen |
+| 2026-12-09 | R1 | 0 | Dropped. The tiler already layers it: B's corner is drawn (B over A), then C's sheet, cut wherever a third ground is below, over it. R1 only changes which of C's sheets: "always over B" changes 303 of 525,364 w1 corners, "majority, B on ties" 92. Shots (`shots/r1tc/*-z*.png`): limestone/savanna/grass, floor/marsh/sand, floor shore no visible gain; grass over sand and moss worse (grass-over-moss's pale rim laid across the sand). Code reverted |
+| 2026-12-09 | R7 | 0 | Dropped: A3 kept the old re-grounded sheets (floor/marsh, floor/sand, grass/sand), so the chains are not all replaced; `reground.py` stays to keep them in step if a base fill changes |
