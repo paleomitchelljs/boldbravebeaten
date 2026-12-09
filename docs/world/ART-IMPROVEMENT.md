@@ -56,7 +56,7 @@ State: open, doing, done, dropped (reason in Log).
 ### A: core ground (cap 650)
 | # | Item | State |
 |---|---|---|
-| A1 | Re-roll with `style-flat`: salt/sand, badlands/savanna (dark green rim: confirmed), limestone/floor (mild) | doing |
+| A1 | Re-roll with `style-flat`: salt/sand, badlands/savanna (dark green rim: confirmed), limestone/floor (mild) | done |
 | A2 | Cenote rim: limestone over grass, limestone over mesa (white ring at rims) | done |
 | A3 | Old borders: floor/marsh, grass/sand, grass/bog, grass/moss, floor/sand (`style-flat`; grass/sand `style-shore` if it is a beach) | dropped |
 | A4 | Moss/floor: deep emerald-olive cushions, damp sheen; must not read as grass | done |
@@ -72,7 +72,7 @@ State: open, doing, done, dropped (reason in Log).
 | B3 | Wet base and foam where a cliff corner meets water, sea or shallows. Free first: a procedural strip in the tiler (darkened rock band + 2 px foam line from the shore set's foam colours). Paid only if weak | done |
 | B4 | Coastal boulders: `create_map_object` clusters with their own shallow-water and foam ring; replace boulders on sand squares | done |
 | B5 | Reeds: river-edge reed band (`reeds`, `reedbed`) to map-object edge sprites + a clean grass/river set | done |
-| B6 | Retire old crag, chalk, basalt sheets from the w1 tileset; wire, QA; merge | open |
+| B6 | Retire old crag, chalk, basalt sheets from the w1 tileset; wire, QA; merge | done |
 
 ### C: towns and decor (cap 700)
 | # | Item | State |
@@ -101,7 +101,7 @@ State: open, doing, done, dropped (reason in Log).
 |---|---|---|
 | G1 | Sea to land: a shallows ring where the coast is not cliff, marsh, mangrove or harbour (per-coast class in data) | done |
 | G2 | Beach between shallows and grass only where the bible's coast is beach; elsewhere grass/shallows (set exists) | done |
-| G3 | Needles: a tool to list 1-square-wide cliffs and peninsulas; widen to 2 or remove. Rivers and roads: list, don't force | doing |
+| G3 | Needles: a tool to list 1-square-wide cliffs and peninsulas; widen to 2 or remove. Rivers and roads: list, don't force | done |
 | G4 | Decor scatter: Poisson-disc for C5 sprites; clear 1 square along roads and at doors | done |
 | G5 | Dry buffers: limestone, salt, badlands get a 1-square buffer (mesa, savanna, hill) where the bible allows, to cut harsh triple corners | done |
 | G6 | Shoreline reach: shallows are walkable already. Check in the lake view whether the half-square dual-grid offset keeps the party off the drawn shore; fix in the tiler (draw) not the rules if so | done |
@@ -173,3 +173,5 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-09 | G6 | 0 | Checked (`shots/g6`): the dual grid's drawn boundaries lie on square edges, so a shallows square is drawn across itself; a figure in the band stands in it, feet on the deep water's edge. No fix |
 | 2026-12-09 | G5 | 0 | `terrain.buffers` (worldgen, before the shoals): `{of: badlands, set: dry, from: [ground, woods]}` 901 squares, `{of: salt, set: sand, from: [ground, woods, dry]}` 345: each ground's sheet now meets its own lower ground. Limestone none: it has sheets over grass, savanna and floor (A2). Shots `shots/g5/*-ab.png`. Tests 409/409 |
 | 2026-12-09 | G7 | 0 | Dirt lanes: a street's `ground` in `cities.yaml` (citygen; not over a paved street it crosses); `⊶` Dirt lane (rules.yaml, tile `lane`, C2's sheet). Laid on the back lanes of Isdi (36), Zhomelonga (36), Iitanii's Lower Ring (38). Shots `shots/g7`. Not done: 1-square setbacks (C3 found no room between Isdi's rows; doors open on the street by design) and automatic prop clusters at crossings (towns' own `props` already set them, C4) |
+| 2026-12-09 | G3 | 0 | `terrain.spits` (worldgen, after the shoals): land one wide between two waters on an axis becomes wadeable water (shoal by the sea, stream shallows elsewhere), twice: 513 squares. `needles.js` read the wet grounds from `foam.on` (off since B3) and counted no land faults; now a fixed list. Land needles 480 to 125 (left: stamps, roads, marsh between swamp pools). Cliff needles (275 `wall`) are mountain rock one wide round ledge tiers: drawn as plateau rims, no artefacts (`shots/g3`): kept. The straight one-square reed rows are Eyenome's Reed Wall stamp (bz_5_10, the bible), not the band rule: kept. Tests 409/409 |
+| 2026-12-09 | A1, B6 | 0 | Closed. A1 limestone/floor: three tries rejected (A1, A2 log), the old sheet (mild rim) stays; no more spend. B6 was done 2026-12-08 (Log), State not set |

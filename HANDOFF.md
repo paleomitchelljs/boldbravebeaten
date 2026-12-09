@@ -9,15 +9,11 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 Active track: **World** (`docs/world/PLAN.md`). Phases 1-3 done (3.10 world finish, 2026-11-30); 4.1 done. Melee and
 magic wait unless the user says.
 
-0. **Art improvement (the user's brief, 2026-12-08):** work `docs/world/ART-IMPROVEMENT.md` in its Order, logging each
-   item there (State column + Log). Done: S1-S4, phases A, B, C (C merged 2026-12-09: Barjiy kits house3/civic3,
-   cobble and paving re-rolls flat over grass, `storeys`, hitching rail, meadow/tall grass as scatter via the tiler's
-   `as`, Emagrip grade; QA `assets/wip/artpass/shots/cqa-sheet.png`), R2-R6. Open from earlier: A1 limestone/floor,
-   G3. R1, R7 dropped; G1 shoals, G2 beach by relief, G4 decor `gap`, G6 checked (2026-12-09, Log). G5 dry buffers, G7 dirt lanes (2026-12-09). Next:
-   G3 fixes (spits to wadeable water); also the straight
-   one-square `reedbed` rows. C leftovers for a
-   later pass: kit doors bare black, Emagrip flat grey roofs, Iitanii lavender town wall. Balance ~1382; stop 50 this
-   cycle (refill 2026-12-24).
+0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
+   S, A, B, C, R (R1, R7 dropped), G (G1 shoals, G2 beach by relief, G3 spits, G4 decor `gap`, G5 dry buffers, G6
+   checked, G7 dirt lanes). G QA: `assets/wip/artpass/shots/gqa-sheet.png`. Left for a later pass (paid): kit doors
+   bare black, Emagrip flat grey roofs, Iitanii lavender town wall. Balance ~1382 (refill 2026-12-24). Next: item 2
+   below (the user plays the dungeons and the coasts; then the flags tidy).
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only (superseded for art by ART-IMPROVEMENT.md: kits and map objects allowed).
 1. **Rulings (the user, 2026-12-05):** take each plan's defaults, no asking; world built and populated first,

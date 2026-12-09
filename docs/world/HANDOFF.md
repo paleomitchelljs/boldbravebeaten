@@ -67,7 +67,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - ART-IMPROVEMENT.md phase C done 2026-12-09 (towns: Barjiy kits, paving, storeys, Emagrip grade). Leftovers: kit doors bare
   black, Emagrip flat grey roofs, Iitanii lavender town wall.
 - ART-IMPROVEMENT.md G (2026-12-09): sea coasts now have a wadeable shoal ring (`⋍`, walkable: new ways along coasts);
-  coast sand only on low or dry land. User to walk a coast and say if the shoals play right.
+  coast sand only on low or dry land; one-wide spits between waters now wadeable water. User to walk a coast and say
+  if the shoals play right.
 
 ## Labyrinth 3-4 (built 2026-12-07)
 - [ ] User to play: `lab_centre`, `lab_road_n`, `lab_road_s` (Horn-Halls C, Ingouma's Last Door and Gnaw).

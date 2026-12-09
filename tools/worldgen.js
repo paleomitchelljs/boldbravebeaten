@@ -1423,6 +1423,29 @@ if (TER.shoal) {
   console.log(`shoals: ${got.length} squares; coast kept deep beside ${Object.entries(by).map(([k, v]) => k + ' ' + v).join(', ')}`);
 }
 
+// ---- Spits (ART-IMPROVEMENT.md G3): land one square wide between two waters on an axis becomes wadeable water, shoal
+// by the sea, shallows (a stream) elsewhere, so the way across stays and no sliver is drawn. `terrain.spits: true`.
+// Stamped squares, roads, bridges and fords, and town margins stay. Twice: a spit cleared can leave another.
+if (TER.spits) {
+  const WET = new Set(['ocean', 'shoal', 'lake', 'river', 'stream']), KEEP = new Set(['road', 'bridge', 'ford']);
+  const wetAt = (x, y) => zoneAt(x, y) && WET.has(CLS[I(x, y)]);
+  let n = 0;
+  for (let pass = 0; pass < 2; pass++) {
+    const got = [];
+    for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+      const i = I(gx, gy);
+      if (!zoneAt(gx, gy) || WET.has(CLS[i]) || KEEP.has(CLS[i]) || FIX[i] || PLAIN[i] || SEAL[i] || isCliff(i) || !walkCh(CH[i])) continue;
+      if ((wetAt(gx - 1, gy) && wetAt(gx + 1, gy)) || (wetAt(gx, gy - 1) && wetAt(gx, gy + 1))) got.push(i);
+    }
+    for (const i of got) {
+      const x = i % GW, y = Math.floor(i / GW), sea = NEAR4.some(([dx, dy]) => zoneAt(x + dx, y + dy) && ['ocean', 'shoal'].includes(CLS[I(x + dx, y + dy)]));
+      if (sea && TER.shoal) { CLS[i] = 'shoal'; CH[i] = TER.shoal.char || chOf(i, 'stream'); } else { CLS[i] = 'stream'; CH[i] = chOf(i, 'stream'); }
+    }
+    n += got.length;
+  }
+  console.log(`spits: ${n} squares to wadeable water`);
+}
+
 // ---- One world: each place one piece of walkable ground, and every place reached from home's --------------------------
 const wet = (i) => wetCh(CH[i]);
 const sameZone = (x0, y0, x1, y1) => Math.floor(x0 / N) === Math.floor(x1 / N) && Math.floor(y0 / N) === Math.floor(y1 / N);
