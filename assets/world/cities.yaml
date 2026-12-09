@@ -4,7 +4,7 @@
 #
 # Squares are [x, y] from the map's top-left; rects are [x0, y0, x1, y1], inclusive. The map is drawn as the party
 # sees it: a building is the squares its picture covers, its roof above and its front wall (two squares high) below,
-# its door in the bottom row; doors face south, onto the street below. Everything a building covers is solid but its
+# its door in the bottom row (`storeys`, at most d: a face one square taller per storey past the first and a roof that much shallower, ART-IMPROVEMENT.md C3); doors face south, onto the street below. Everything a building covers is solid but its
 # door.
 #
 # Building kits (PixelLab create_building_kit: square_topdown, 64 px, tile_view_angle 90 so the ground is square,
@@ -14,12 +14,12 @@ kits:
   saurian_house: {dir: assets/wip/cities/saurian/house/z, windows: slit}    # grey-green stone, jade band, reed thatch
   saurian_civic: {dir: assets/wip/cities/saurian/civic/z, windows: slit}    # dressed stone, serpent frieze, green tiles
   elven: {dir: assets/wip/cities/saurian/elven/z, windows: arch}            # lime plaster on timber, mossy shingles
-  barjiy_house: {dir: assets/wip/cities/barjiy/house2/z, windows: none}     # rough granite ashlar, staggered courses, slate shingles (art pass 2026-12-07; house/ was the first, beams and rails)
-  barjiy_civic: {dir: assets/wip/cities/barjiy/civic2/z, windows: none}    # pale granite ashlar, scalloped cobalt tile (art pass 2026-12-07; civic/ was the first)
+  barjiy_house: {dir: assets/wip/cities/barjiy/house3/z, windows: none}     # rough granite ashlar, plain face, grey slate shingles (ART-IMPROVEMENT.md C1, 2026-12-09; house2 had slit pairs in its pieces)
+  barjiy_civic: {dir: assets/wip/cities/barjiy/civic3/z, windows: none}    # pale granite ashlar, wave bands, muted slate-blue tile (C1, 2026-12-09; civic2 cobalt)
   iitanii_house: {dir: assets/wip/cities/iitanii/house2/z, windows: slit}   # red brick below, cream limestone above (2026-11-30 retry; first try `house` read all red)
   iitanii_civic: {dir: assets/wip/cities/iitanii/civic/z, windows: slit}    # pale limestone over red brick, red clay tiles
-  emagrip_house: {dir: assets/wip/cities/emagrip/house/z, windows: arch}    # whitewashed plaster, arcades, white terrace
-  emagrip_civic: {dir: assets/wip/cities/emagrip/civic/z, windows: slit}    # white dressed stone, colonnade piers, slate
+  emagrip_house: {dir: assets/wip/cities/emagrip/house-g/z, windows: arch}    # whitewashed plaster, arcades, white terrace; `-g`: whites pulled down and warmed (ART-IMPROVEMENT.md C6)
+  emagrip_civic: {dir: assets/wip/cities/emagrip/civic-g/z, windows: slit}    # white dressed stone, colonnade piers, slate
   sozhozengo_arcade: {dir: assets/wip/cities/sozhozengo/arcade/z, windows: arch}  # cream lime stucco over round arcades, ochre and teal bands, terracotta
   froglok_reed: {dir: assets/wip/cities/froglok/reed/z, windows: slit}        # bundled golden reed ribs on stilts, reed thatch
   froglok_civic: {dir: assets/wip/cities/froglok/civic/z, windows: slit}      # bundled reed on timber stilts, copper bands, verdigris dome
@@ -221,17 +221,17 @@ towns:
     types:
       house_s: {kit: barjiy_house, w: 3, d: 2, variants: 3, label: "A house"}
       house_m: {kit: barjiy_house, w: 4, d: 2, variants: 3, label: "A house"}
-      house_l: {kit: barjiy_house, w: 5, d: 2, variants: 3, label: "A house"}
+      house_l: {kit: barjiy_house, w: 5, d: 2, variants: 3, storeys: 2, label: "A house"}
       shed: {kit: barjiy_house, w: 4, d: 1, variants: 3, label: "A storehouse"}
       shed_l: {kit: barjiy_house, w: 6, d: 1, label: "A warehouse"}
       smithy: {kit: barjiy_house, w: 5, d: 2, door: double, label: "A smithy"}
-      inn: {kit: barjiy_house, w: 6, d: 2, door: double}
-      hall: {kit: barjiy_civic, w: 6, d: 2, door: double}
-      cathedral: {kit: barjiy_civic, w: 8, d: 2, door: double}
-      keep: {kit: barjiy_civic, w: 7, d: 3, door: double}
-      office: {kit: barjiy_civic, w: 4, d: 2, label: "An office of the Crown"}
+      inn: {kit: barjiy_house, w: 6, d: 2, door: double, storeys: 2}
+      hall: {kit: barjiy_civic, w: 6, d: 2, door: double, storeys: 2}
+      cathedral: {kit: barjiy_civic, w: 8, d: 2, door: double, storeys: 2}
+      keep: {kit: barjiy_civic, w: 7, d: 3, door: double, storeys: 3}
+      office: {kit: barjiy_civic, w: 4, d: 2, storeys: 2, label: "An office of the Crown"}
       shrine: {kit: barjiy_civic, w: 4, d: 1, door: double, label: "A river shrine"}
-      tower: {kit: barjiy_civic, w: 2, d: 2, door: none, label: "A gate tower"}
+      tower: {kit: barjiy_civic, w: 2, d: 2, door: none, storeys: 2, label: "A gate tower"}
     buildings:
       - {type: inn, at: [21, 41], location: iron_crown}
       - {type: hall, at: [33, 41], location: barracks, label: "The Barracks"}
@@ -275,6 +275,7 @@ towns:
       - {sprite: hu_crates, at: [[35, 43], [14, 43]], label: "Crates waiting for the toll"}
       - {sprite: hu_hand_cart, at: [[37, 43]], label: "A hand-cart"}
       - {sprite: hu_trough, at: [[22, 43]], label: "A horse trough"}
+      - {sprite: hitching_post, at: [[19, 43], [54, 4]], label: "A hitching rail"}
       - {sprite: hu_firewood, at: [[11, 43], [50, 43]], label: "Firewood under the wall"}
       - {sprite: hu_hay_bale, at: [[40, 43]], label: "Hay"}
       - {sprite: hu_milestone, at: [[33, 47]], label: "A milestone: Beshwes, Karvar"}

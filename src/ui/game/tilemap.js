@@ -373,7 +373,13 @@
   }
 
   // The terrain name a square is drawn as, and the ground drawn over it (a bridge), if any.
+  // `as` (a terrain drawn as another, ART-IMPROVEMENT.md C5: a meadow is the grass with flowers scattered on it): the
+  // square is that terrain to every sheet and edge; `d` keeps its own name for its decor.
   function terrainOf(sc, ts, x, y) {
+    const r = terrainOf0(sc, ts, x, y), d = ts.terrains[r.t];
+    return d && d.as ? Object.assign({}, r, { t: d.as, d: r.t }) : r;
+  }
+  function terrainOf0(sc, ts, x, y) {
     // Off the map is the tileset's wall, except where the scene says the ground runs on (`outside`: a road leading out).
     let c = x >= 0 && y >= 0 && x < sc.w && y < sc.h ? sc.cell(x, y) : sc.outside ? sc.outside(x, y) : null;
     // Past a wall at the map's edge, that wall runs on (a mountain's upper rings don't drop back to its foot there).
@@ -442,12 +448,13 @@
     // the face it shows the square south of it, where the wall runs straight on both sides.
     const layers = [];
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-      const me = T_(x, y).t, t = tdef(ts, me);
+      const here = T_(x, y), me = here.d || here.t, t = tdef(ts, me), rk = tdef(ts, here.t).rank;
       // `decor` may be a list of layers, each laid over the one before everywhere (soft patches, then tufts, then ferns).
-      if (t.decor && !T_(x, y).over) [].concat(t.decor).forEach((d, li) => {
+      if (t.decor && !here.over) [].concat(t.decor).forEach((d, li) => {
         let clear = true;
-        // With `edge`, the pieces may also lie where it meets anything drawn under it (ferns spilling onto grass).
-        const ok = (q) => !q.over && (q.t === me || (d.edge && tdef(ts, q.t).rank < t.rank));
+        // With `edge`, the pieces may also lie where it meets anything drawn under it (ferns spilling onto grass), or,
+        // for a terrain drawn `as` another, that other.
+        const ok = (q) => !q.over && ((q.d || q.t) === me || (d.edge && (tdef(ts, q.t).rank < rk || (here.d && q.t === here.t))));
         for (let dy = -1; dy <= 1 && clear; dy++) for (let dx = -1; dx <= 1; dx++) if (!ok(T_(x + dx, y + dy))) { clear = false; break; }
         if (clear) scatter(layers[li] = layers[li] || [], d, x, y, 'square', ts.cell, li * 100);
       });

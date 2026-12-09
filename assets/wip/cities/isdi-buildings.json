@@ -5,11 +5,11 @@
  "propdir": "../../towns/isdi/",
  "kits": {
   "barjiy_civic": {
-   "dir": "assets/wip/cities/barjiy/civic2/z",
+   "dir": "assets/wip/cities/barjiy/civic3/z",
    "windows": "none"
   },
   "barjiy_house": {
-   "dir": "assets/wip/cities/barjiy/house2/z",
+   "dir": "assets/wip/cities/barjiy/house3/z",
    "windows": "none"
   }
  },
@@ -31,7 +31,8 @@
    "w": 2,
    "d": 2,
    "door": "none",
-   "variant": 0
+   "variant": 0,
+   "storeys": 2
   },
   "is_wall_v_n": {
    "kit": "barjiy_civic",
@@ -46,21 +47,24 @@
    "w": 6,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "storeys": 2
   },
   "is_hall": {
    "kit": "barjiy_civic",
    "w": 6,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "storeys": 2
   },
   "is_cathedral": {
    "kit": "barjiy_civic",
    "w": 8,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "storeys": 2
   },
   "is_smithy": {
    "kit": "barjiy_house",
@@ -74,14 +78,16 @@
    "w": 7,
    "d": 3,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "storeys": 3
   },
   "is_office": {
    "kit": "barjiy_civic",
    "w": 4,
    "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "storeys": 2
   },
   "is_house_m_1": {
    "kit": "barjiy_house",
@@ -123,7 +129,8 @@
    "w": 5,
    "d": 2,
    "door": "single",
-   "variant": 1
+   "variant": 1,
+   "storeys": 2
   },
   "is_house_m": {
    "kit": "barjiy_house",
@@ -144,7 +151,8 @@
    "w": 5,
    "d": 2,
    "door": "single",
-   "variant": 2
+   "variant": 2,
+   "storeys": 2
   },
   "is_shed_1": {
    "kit": "barjiy_house",

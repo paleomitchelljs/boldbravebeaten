@@ -115,3 +115,7 @@ b2-terrace c8b5a56b-0e46-40a6-a6a8-8958a74e5c7f
 b2-chalk2 9a838033-7570-4d0a-bb70-dd0c01cafcf4
 b3-slatesea 7b57b72a-4154-4c21-ae1c-0d184bd4b343
 b3-slatelake 2d8c084f-a2d7-417e-b2f1-fbf837ff7183
+c2-cobble 10861e32-5e6e-4336-8a87-c6a9cf2723a8
+c2-lane 9bea673b-d667-4734-b715-7b1bc43dbbb7
+c1-house3 b4e342d2-175e-4a1c-95a5-3d71e27efc84
+c1-civic3 505b7b36-8742-4901-aaa5-c980145bc6cf

@@ -149,6 +149,7 @@ function build(id, T) {
       doorsOf.push({ x: c, y: bottom + 1 });
     }
     want[spr] = { kit: t.kit, w: t.w, d: t.d, door, variant: v };
+    if (t.storeys > 1) want[spr].storeys = t.storeys;   // ART-IMPROVEMENT.md C3: a taller front wall
     placed.push({ type, x, bottom, w: t.w, h, location: loc || null });
     return true;
   }

@@ -53,3 +53,6 @@ City art budget (the user, 2026-11-24): about 700 generations. Balance before: 7
 | World 2.4: Barjiy three, froglok two | 50 | (in the w1 log, 7217) |
 | World 2.4: sarnak | 10 | (w1 log, 6952) |
 | World art step 1: Iitanii, Emagrip, Free Cities (5 kits) | 50 | 6892 (with the jetty, below) |
+
+ART-IMPROVEMENT.md C1, C6 (2026-12-09): `barjiy/house3` (b4e342d2-…), `barjiy/civic3` (505b7b36-…) replace house2/civic2
+in Isdi (no slit pieces). `emagrip/{house,civic}-g`: free grade of the Emagrip kits (lighter values pulled down, warmed).

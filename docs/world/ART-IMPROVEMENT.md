@@ -77,13 +77,13 @@ State: open, doing, done, dropped (reason in Log).
 ### C: towns and decor (cap 700)
 | # | Item | State |
 |---|---|---|
-| C1 | Isdi kit re-roll (`create_building_kit`): rough granite ashlar, staggered courses, small deep windows; flat shingle roofs with eaves. Replaces the slit-window walls and cylinder roofs (`ART.md` town items 1, 2) | open |
-| C2 | Town ground sets chained to root grass and floor: worn cobble road (low contrast, dirt in the joints), packed dirt and gravel lane, low curb/plaza trim. Replace `pave-granite` where it reads hard | open |
-| C3 | Facade height by storeys (C-decision): 1 storey ≈2 squares, 2 storeys 3, civic and towers 4. `tools/buildings.py` | open |
-| C4 | Street props (`create_map_object`): stalls, benches, lamps, hitching posts, hanging tavern sign; placed per town in `cities.yaml` | open |
-| C5 | Decor sprites 16-48 px: wildflower clusters, savanna tufts, clover, pebbles, ferns, cattails. Replace the flowers and tallgrass wang patches with `decor` scatter (G4) | open |
-| C6 | Other kit towns (Iitanii, Edhavab, Moelra, Zhomelonga, Ixiumu, Jiynaash check): C1-C4 per town | open |
-| C7 | Wire, QA; merge | open |
+| C1 | Isdi kit re-roll (`create_building_kit`): rough granite ashlar, staggered courses, small deep windows; flat shingle roofs with eaves. Replaces the slit-window walls and cylinder roofs (`ART.md` town items 1, 2) | done |
+| C2 | Town ground sets chained to root grass and floor: worn cobble road (low contrast, dirt in the joints), packed dirt and gravel lane, low curb/plaza trim. Replace `pave-granite` where it reads hard | done |
+| C3 | Facade height by storeys (C-decision): 1 storey ≈2 squares, 2 storeys 3, civic and towers 4. `tools/buildings.py` | done |
+| C4 | Street props (`create_map_object`): stalls, benches, lamps, hitching posts, hanging tavern sign; placed per town in `cities.yaml` | done |
+| C5 | Decor sprites 16-48 px: wildflower clusters, savanna tufts, clover, pebbles, ferns, cattails. Replace the flowers and tallgrass wang patches with `decor` scatter (G4) | done |
+| C6 | Other kit towns (Iitanii, Edhavab, Moelra, Zhomelonga, Ixiumu, Jiynaash check): C1-C4 per town | done |
+| C7 | Wire, QA; merge | done |
 
 ### R: renderer and pipeline (free; interleave)
 | # | Item | State |
@@ -158,3 +158,10 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-08 | B5 | 0 | Free. Grass over river: the `plain/reeds` bank sheet (dark ditch) dropped; the grass's water sheet, cut, draws the bank. `reedbed` redrawn as the stream's shallows set over the lake with reed clumps scattered (`decor`, `edge`; the west and desert reed map objects); was `reedbed.png`, a flat yellow slab. View `river` (bz_6_3) added. Issue: reed bands are straight one-square rows (worldgen `reedbed` rule): a G item |
 | 2026-12-08 | B6 | 0 | Unreferenced sheets moved to `assets/wip/artpass/retired/`: gcliff, gcliff2, chalk, reeds, reedbed, root basalt (flat basalt keeps `plain/basalt.png`) |
 | 2026-12-08 | B QA | 0 | 20 views (new: `seacliff`, `searocks`, `searocks2`, `river`) at 08:00, 18:30, 00:00: `assets/wip/artpass/shots/bqa{,-dusk,-night}-sheet.png` (a7 beside). `node --test` 409 pass, validate clean. Phase B merged: 203 of 800 spent, balance 1528 |
+| 2026-12-09 | C1 | 20 | Isdi: house2's own pieces carried the slit pairs. Re-rolled both Barjiy kits (README settings, seed 7, "solid plain wall face, no windows, no slits"): `barjiy/house3` (rough granite ashlar, grey slate shingles), `barjiy/civic3` (pale ashlar, wave bands, muted slate-blue tile, was cobalt). Grates gone. Doors still bare black openings (kit doorway pieces) |
+| 2026-12-09 | C2 | 50 | Chained to root grass, flat style (`style/c2-*.png`): `plain/cobble.png` (rounded setts, earth joints, soft edge) wired as `pave-granite` (Isdi only; now over grass); `plain/lane.png` (packed dirt and gravel) as terrain `lane`, not laid (G7). No curb set: the cobble's soft edge stands in |
+| 2026-12-09 | C3 | 0 | `storeys` per building type (`cities.yaml`, `citygen.js` passes it, `buildings.py` lets in a plain-face band above the door and squashes the roof to d - storeys + 1 rows): picture and footprint stay d + 2 rows, layouts unchanged. Changed from the decision (civic 4 squares): storeys <= d, so d 2 civic is 3 squares (2 storeys); keep (d 3) 4. Isdi: large house, inn, office, hall, cathedral, tower 2; keep 3. Footprint growth tried first: no room between Isdi's streets |
+| 2026-12-09 | C4 | 1 | Isdi already had stalls, lanterns, benches, trough, carts, sign (6.1). Added `hitching_post` (map object, w1 `props.png`) by the inn and in the caravan yard |
+| 2026-12-09 | C5 | 0 | Free. New tiler key `as` (a terrain drawn as another; its own `decor` only): `flowers` as grass with wildflower clusters and single flowers, `tallgrass` as savanna with tall-grass clumps (tarn, desert map objects); were wang slabs. A plain `tile` left square steps and a savanna `wang` drew its grass rim inside the savanna: both tried, dropped. Views `meadow`, `tallgrass` |
+| 2026-12-09 | C6 | 75 | Shot 8 kit towns (views `town-*`). Paving re-rolled flat over grass (`plain/pave-{brick,limestone,saurian}.png`): Iitanii brick, Moelra limestone (was glaring white), Zhomelonga and Sozhozengo sage flagstones. Sandstone, basalt kept. Emagrip kits graded (`emagrip/{house,civic}-g`: whites pulled down, warmed; free). `buildings.py` paints windows on two squares in three. Left: Emagrip flat grey roofs, Iitanii lavender-white town wall, kit doors bare black |
+| 2026-12-09 | C7 | 0 | All towns rebuilt (citygen, buildings, worldgen, bundle). QA `shots/cqa-sheet.png` (day, dusk, night x 8 views): holds. Tests 409/409, validate clean. Phase C 146 gen |

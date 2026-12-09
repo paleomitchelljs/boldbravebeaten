@@ -21,3 +21,16 @@ seacliff bz_5_11 27 23
 searocks bz_5_9 56 16
 searocks2 bz_9_5 28 26
 river bz_6_3 16 18
+isdi-in bz_8_8 33 25
+isdi-in2 bz_8_8 45 20
+meadow bz_8_4 23 14
+tallgrass bz_7_3 23 17
+isdi-inn bz_8_8 26 32
+town-zh bz_1_6 60 50
+town-ii bz_5_2 44 14
+town-sz bz_1_6 46 38
+town-ed bz_7_2 13 29
+town-in bz_5_1 58 58
+town-mu bz_6_1 45 53
+town-ix bz_6_9 59 59
+town-mo bz_9_5 58 25

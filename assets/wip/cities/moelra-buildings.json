@@ -5,11 +5,11 @@
  "propdir": "../../towns/moelra/",
  "kits": {
   "emagrip_civic": {
-   "dir": "assets/wip/cities/emagrip/civic/z",
+   "dir": "assets/wip/cities/emagrip/civic-g/z",
    "windows": "slit"
   },
   "emagrip_house": {
-   "dir": "assets/wip/cities/emagrip/house/z",
+   "dir": "assets/wip/cities/emagrip/house-g/z",
    "windows": "arch"
   },
   "freecities_earth": {

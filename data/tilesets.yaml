@@ -2261,8 +2261,20 @@ w1:
     # 3.10c (2026-11-30; tile pass 2, tools/w1sheet.py): heather moor (highland), wildflower meadow, tall dry grass,
     # cracked mud and high dunes (desert inland), mangrove (jungle coast).
     heath: {flip: h, color: "#7a5a7a", wang: ov/heath-grass.png, cut: ov/heath-grass-cut.png, over: grass}
-    flowers: {color: "#6aa04a", wang: flowers.png, cut: flowers-cut.png, over: grass}
-    tallgrass: {color: "#b0983a", wang: tallgrass.png, cut: tallgrass-cut.png, over: savanna}
+    # Wildflower meadow and tall dry grass (ART-IMPROVEMENT.md C5): drawn `as` the grass and the savanna, with flowers
+    # and grass clumps scattered over them, spilling onto the ground round (`edge`); were wang sheets (flowers.png,
+    # tallgrass.png) that read as slabs.
+    flowers:
+      color: "#6aa04a"
+      as: grass
+      decor:
+        - {density: 1.2, clump: 4, spread: 18, edge: true, margin: 6, flip: true, pieces: [[props.png, 644, 0, 41, 36], [props.png, 644, 0, 41, 36], [props.png, 234, 0, 41, 38]]}
+        - {density: 5, clump: 3, edge: true, margin: 4, flip: true, pieces: [[plain/decor.png, 86, 0, 4, 6], [plain/decor.png, 92, 0, 5, 5], [plain/decor.png, 99, 0, 7, 6], [plain/decor.png, 113, 0, 4, 4], [plain/decor.png, 119, 0, 6, 6], [plain/decor.png, 133, 0, 7, 6], [plain/decor.png, 142, 0, 4, 5], [plain/decor.png, 148, 0, 6, 6], [plain/decor.png, 160, 0, 6, 6], [plain/decor.png, 168, 0, 4, 5], [plain/decor.png, 174, 0, 10, 11]]}
+    tallgrass:
+      color: "#b0983a"
+      as: savanna
+      decor:
+        - {density: 0.8, clump: 5, spread: 16, edge: true, margin: 4, flip: true, pieces: [[../tarn/props.png, 3513, 0, 61, 61], [../tarn/props.png, 4005, 0, 58, 60], [../tarn/props.png, 4473, 0, 59, 60], ["../desert/props.png", 308, 181, 49, 48]]}
     mud: {color: "#8a6a48", wang: mud.png, cut: mud-cut.png, over: sand}
     erg: {color: "#d8a850", wang: erg.png, cut: erg-cut.png, over: sand}
     mangrove: {color: "#3a4a30", wang: mangrove.png, cut: mangrove-cut.png, over: swampwater}
@@ -2296,10 +2308,14 @@ w1:
       decor:
         - {density: 1.6, clump: 4, spread: 14, edge: true, margin: 6, flip: true, pieces: [[../west/props.png, 399, 120, 55, 53], ["../desert/props.png", 2081, 168, 55, 61]]}
     # Town streets per culture (3.10d; a town's `stamp.street` letter): paving over the road (sandstone over the sand).
-    pave-saurian: {color: "#5a8a6a", wang: pave-saurian.png, cut: pave-saurian-cut.png, over: path}
-    pave-granite: {color: "#7a8a9a", wang: pave-granite.png, cut: pave-granite-cut.png, over: path}
-    pave-brick: {color: "#9a3a2a", wang: pave-brick.png, cut: pave-brick-cut.png, over: path}
-    pave-limestone: {color: "#d8d4c8", wang: pave-limestone.png, cut: pave-limestone-cut.png, over: path}
+    pave-saurian: {color: "#5a8a6a", wang: plain/pave-saurian.png, cut: plain/pave-saurian-cut.png, over: grass}
+    # Isdi's streets: worn cobble over the grass (ART-IMPROVEMENT.md C2; was pave-granite.png, hard blue-grey brick).
+    pave-granite: {color: "#6c6862", wang: plain/cobble.png, cut: plain/cobble-cut.png, over: grass}
+    # Packed dirt and gravel lane (C2): not laid yet (G7, a town's narrow streets).
+    lane: {color: "#7a6248", wang: plain/lane.png, cut: plain/lane-cut.png, over: grass}
+    # C6 (2026-12-09): brick, limestone and saurian re-rolled flat over grass (`plain/pave-*.png`).
+    pave-brick: {color: "#9a3a2a", wang: plain/pave-brick.png, cut: plain/pave-brick-cut.png, over: grass}
+    pave-limestone: {color: "#d8d4c8", wang: plain/pave-limestone.png, cut: plain/pave-limestone-cut.png, over: grass}
     pave-sandstone: {color: "#c89a4a", wang: pave-sandstone.png, cut: pave-sandstone-cut.png, over: sand}
     pave-basalt: {color: "#2a2a2a", wang: pave-basalt.png, cut: pave-basalt-cut.png, over: path}
     # Cenote rim (2.3 retry, 2026-11-29): white limestone over lake water, a sheer wall (tall). Its top needs a join to the jungle floor.
@@ -2728,6 +2744,8 @@ w1:
     searocks: [props.png, 749, 0, 74, 72]
     seastack: [props.png, 827, 0, 56, 72]
     seastones: [props.png, 887, 0, 71, 62]
+    # A hitching rail (C4, 2026-12-09).
+    hitching_post: [props.png, 966, 0, 58, 56]
     # Human (Barjiy) villages and menu towns (assets/wip/w1/objects/human, 2026-11-29; ART.md 14, 15).
     hu_well: [human.png, 0, 0, 52, 57]
     hu_inn_sign: [human.png, 56, 0, 48, 62]
@@ -2852,23 +2870,23 @@ w1:
     ropepost: [../tarn/props.png, 1415, 0, 27, 61]
     # Isdi and Iitanii laid into the land (tools/buildings.py writes between the marks).
     # >>> tools/buildings.py isdi
-    is_cathedral: [../../towns/isdi/is_cathedral.png, 0, 0, 512, 290, 0, -215]
-    is_hall: [../../towns/isdi/is_hall.png, 0, 0, 384, 290, 0, -215]
-    is_house_l_1: [../../towns/isdi/is_house_l_1.png, 0, 0, 320, 280, 0, -205]
-    is_house_l_2: [../../towns/isdi/is_house_l_2.png, 0, 0, 320, 280, 0, -205]
+    is_cathedral: [../../towns/isdi/is_cathedral.png, 0, 0, 512, 271, 0, -196]
+    is_hall: [../../towns/isdi/is_hall.png, 0, 0, 384, 271, 0, -196]
+    is_house_l_1: [../../towns/isdi/is_house_l_1.png, 0, 0, 320, 271, 0, -196]
+    is_house_l_2: [../../towns/isdi/is_house_l_2.png, 0, 0, 320, 271, 0, -196]
     is_house_m: [../../towns/isdi/is_house_m.png, 0, 0, 256, 280, 0, -205]
     is_house_m_1: [../../towns/isdi/is_house_m_1.png, 0, 0, 256, 280, 0, -205]
     is_house_m_2: [../../towns/isdi/is_house_m_2.png, 0, 0, 256, 280, 0, -205]
     is_house_s: [../../towns/isdi/is_house_s.png, 0, 0, 192, 280, 0, -205]
     is_house_s_1: [../../towns/isdi/is_house_s_1.png, 0, 0, 192, 280, 0, -205]
     is_house_s_2: [../../towns/isdi/is_house_s_2.png, 0, 0, 192, 280, 0, -205]
-    is_inn: [../../towns/isdi/is_inn.png, 0, 0, 384, 280, 0, -205]
-    is_keep: [../../towns/isdi/is_keep.png, 0, 0, 448, 354, 0, -279]
-    is_office: [../../towns/isdi/is_office.png, 0, 0, 256, 290, 0, -215]
+    is_inn: [../../towns/isdi/is_inn.png, 0, 0, 384, 271, 0, -196]
+    is_keep: [../../towns/isdi/is_keep.png, 0, 0, 448, 333, 0, -258]
+    is_office: [../../towns/isdi/is_office.png, 0, 0, 256, 271, 0, -196]
     is_shed_1: [../../towns/isdi/is_shed_1.png, 0, 0, 294, 216, -19, -141]
     is_shed_l: [../../towns/isdi/is_shed_l.png, 0, 0, 422, 216, -19, -141]
     is_smithy: [../../towns/isdi/is_smithy.png, 0, 0, 320, 280, 0, -205]
-    is_tower: [../../towns/isdi/is_tower.png, 0, 0, 128, 290, 0, -215]
+    is_tower: [../../towns/isdi/is_tower.png, 0, 0, 128, 271, 0, -196]
     is_wall_h_l: [../../towns/isdi/is_wall_h_l.png, 0, 0, 64, 192, 0, -124]
     is_wall_h_m: [../../towns/isdi/is_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     is_wall_h_r: [../../towns/isdi/is_wall_h_r.png, 0, 0, 64, 192, 0, -124]

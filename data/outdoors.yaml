@@ -7733,13 +7733,13 @@ bz_7_8:
     - "◇◇κ,,耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀Ė"
     - "◇◇,,,老耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂考Ė"
     - "Ẁ❄,ν,耄,,者,,,,者,,,,,者,,,,,耆,,,,,,,,,,,,,,,,,,耆,,,,者,,,者,,,,,,者,耄Ė"
-    - "Ẁ❄,,,耇,,,,耈,,,,,,耈,,,,,,,耉⊟⊟⊟⊟⊟⊟耊⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耉,,,,,,耋,,,耋,,,,,,耇Ė"
-    - "Ẁ❄,,,耇,,,,,,,,,,,,,,,者,,,耉⊟⊟⊟而⊟⊟耍⊟⊟⊟⊟耍⊟⊟而⊟⊟⊟耉,,,,耎,,,耎,,耏耎,耐,,耇Ė"
-    - "Ẁ❄❄,,耇,,,,,,,,,,,,,,,,,,,耉⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耉,,,,,耑,,,,,,,,,,,耇Ė"
-    - "⍋⍋,,δ耇耒耒耒耒,耒耒耒,耒耒耒耒,耒耒耒⊟⊟耉耓耓耓耓耓耓耓⊟⊟⊟⊟耔耔耔耔耔耔耔耉⊟⊟,,,,,,,,,,,,,,,耇Ė"
-    - "⍋⍋,,,耇耒耒耒耒,耒耒耒,耒耒耒耒,耒耒耒⊟⊟耉耓耓耓耓耓耓耓⊟⊟⊟⊟耔耔耔耔耔耔耔耉⊟⊟耕耕耕耕耕耕,,耖耖耖耖,,,耇Ė"
-    - "⍋⍋,,,耇耒耒耒耒,耒耒耒,耒耒耒耒,耒耒耒⊟⊟耉耓耓耓耓耓耓耓⊟⊟⊟⊟耔耔耔耔耔耔耔耉⊟⊟耕耕耕耕耕耕,,耖耖耖耖,,,耇Ė"
-    - "⍋⍋◇SS耇耗耒耒耒S耘耒耒S耙耒耒耒S耚耒耒ŠŠ耉耓耓耓耓耓耓耓ŠŠŠ耛耔耔耔耔耔耔耔耉ŠŠ耜耕耕耕耕耕SS耝耖耖耖SSS耇,"
+    - "Ẁ❄,,,耇,,,,耈,,,,,,耈,,,,,,,耉⊟⊟⊟⊟⊟⊟耊⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耉,,,,,,耋,,,耋,,,而,,耇Ė"
+    - "Ẁ❄,,,耇,,,,,,,,,,,,,,,者,,,耉⊟⊟⊟耍⊟⊟耎⊟⊟⊟⊟耎⊟⊟耍⊟⊟⊟耉,,,,耏,,,耏,,耐耏,耑,,耇Ė"
+    - "Ẁ❄❄,,耇,,,,,,,,,,,,,,,,,,,耉⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耉,,,,,耒,,,,,,,,,,,耇Ė"
+    - "⍋⍋,,δ耇耓耓耓耓,耓耓耓,耓耓耓耓,耓耓耓⊟⊟耉耔耔耔耔耔耔耔⊟⊟⊟⊟耕耕耕耕耕耕耕耉⊟⊟,,,,,,,,,,,,,,,耇Ė"
+    - "⍋⍋,,,耇耓耓耓耓,耓耓耓,耓耓耓耓,耓耓耓⊟⊟耉耔耔耔耔耔耔耔⊟⊟⊟⊟耕耕耕耕耕耕耕耉⊟⊟耖耖耖耖耖耖,,耗耗耗耗,,,耇Ė"
+    - "⍋⍋,,,耇耓耓耓耓,耓耓耓,耓耓耓耓,耓耓耓⊟⊟耉耔耔耔耔耔耔耔⊟⊟⊟⊟耕耕耕耕耕耕耕耉⊟⊟耖耖耖耖耖耖,,耗耗耗耗,,,耇Ė"
+    - "⍋⍋◇SS耇耘耓耓耓S耙耓耓S耚耓耓耓S耛耓耓ŠŠ耉耔耔耔耔耔耔耔ŠŠŠ耜耕耕耕耕耕耕耕耉ŠŠ耝耖耖耖耖耖SS耞耗耗耗SSS耇,"
   legend:
     "耀": {kind: prop, sprite: none, label: "The city wall", "on": ","}
     "老": {kind: prop, sprite: is_wall_h_l, label: "The city wall", "on": ","}
@@ -7753,24 +7753,25 @@ bz_7_8:
     "耉": {kind: prop, sprite: is_wall_v_m, label: "The Spearhouse wall", "on": ","}
     "耊": {kind: npc, npc: isdi_09_kasm, label: "Kasm, man-at-arms", "on": ","}
     "耋": {kind: prop, sprite: hu_hand_cart, label: "A caravan hand-cart", "on": ","}
-    "而": {kind: prop, sprite: statue, label: "A king of Barjiy", "on": ","}
-    "耍": {kind: prop, sprite: hu_lantern_post, label: "A glass lantern", "on": ","}
-    "耎": {kind: prop, sprite: hu_crates, label: "Caravan freight", "on": ","}
-    "耏": {kind: npc, npc: isdi_14_aram, label: "Aram, caravan hand", "on": ","}
-    "耐": {kind: prop, sprite: hu_barrels, label: Barrels, "on": ","}
-    "耑": {kind: npc, npc: isdi_13_mark, label: "Mark, caravan hand", "on": ","}
-    "耒": {kind: prop, sprite: none, label: "A house", "on": ","}
-    "耓": {kind: prop, sprite: none, label: "The Prince's Yard", "on": ","}
-    "耔": {kind: prop, sprite: none, label: "The Spearhouse", "on": ","}
-    "耕": {kind: prop, sprite: none, label: "A warehouse", "on": ","}
-    "耖": {kind: prop, sprite: none, label: "A storehouse", "on": ","}
-    "耗": {kind: prop, sprite: is_house_m_1, label: "A house", "on": ","}
-    "耘": {kind: prop, sprite: is_house_s, label: "A house", "on": ","}
-    "耙": {kind: prop, sprite: is_house_m_2, label: "A house", "on": ","}
-    "耚": {kind: prop, sprite: is_house_s_1, label: "A house", "on": ","}
-    "耛": {kind: npc, npc: isdi_10_enmogra, label: "Enmogra, man-at-arms", "on": ","}
-    "耜": {kind: prop, sprite: is_shed_l, label: "A warehouse", "on": ","}
-    "耝": {kind: prop, sprite: is_shed_1, label: "A storehouse", "on": ","}
+    "而": {kind: prop, sprite: hitching_post, label: "A hitching rail", "on": ","}
+    "耍": {kind: prop, sprite: statue, label: "A king of Barjiy", "on": ","}
+    "耎": {kind: prop, sprite: hu_lantern_post, label: "A glass lantern", "on": ","}
+    "耏": {kind: prop, sprite: hu_crates, label: "Caravan freight", "on": ","}
+    "耐": {kind: npc, npc: isdi_14_aram, label: "Aram, caravan hand", "on": ","}
+    "耑": {kind: prop, sprite: hu_barrels, label: Barrels, "on": ","}
+    "耒": {kind: npc, npc: isdi_13_mark, label: "Mark, caravan hand", "on": ","}
+    "耓": {kind: prop, sprite: none, label: "A house", "on": ","}
+    "耔": {kind: prop, sprite: none, label: "The Prince's Yard", "on": ","}
+    "耕": {kind: prop, sprite: none, label: "The Spearhouse", "on": ","}
+    "耖": {kind: prop, sprite: none, label: "A warehouse", "on": ","}
+    "耗": {kind: prop, sprite: none, label: "A storehouse", "on": ","}
+    "耘": {kind: prop, sprite: is_house_m_1, label: "A house", "on": ","}
+    "耙": {kind: prop, sprite: is_house_s, label: "A house", "on": ","}
+    "耚": {kind: prop, sprite: is_house_m_2, label: "A house", "on": ","}
+    "耛": {kind: prop, sprite: is_house_s_1, label: "A house", "on": ","}
+    "耜": {kind: npc, npc: isdi_10_enmogra, label: "Enmogra, man-at-arms", "on": ","}
+    "耝": {kind: prop, sprite: is_shed_l, label: "A warehouse", "on": ","}
+    "耞": {kind: prop, sprite: is_shed_1, label: "A storehouse", "on": ","}
     "ŧ": {kind: prop, sprite: ferns, solid: false, label: Ferns, "on": "∷"}
     "ɨ": {kind: prop, sprite: mossleaning, label: "A leaning tree, hung with moss", "on": "∷"}
     "ƥ": {kind: prop, sprite: kapok, label: "A kapok tree", "on": "∷"}
@@ -9100,43 +9101,43 @@ bz_8_8:
   level: 1
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
-    - "⍋⍋◇NN耇⊟⊟⊟⊟Ň⊟⊟⊟Ň⊟⊟⊟⊟Ň⊟⊟⊟ŇŇ耉耞耓耟耟耓耓耓ŇŇŇ⊟耠耔耔耔耔耔耔耉ŇŇ⊟⊟⊟⊟⊟⊟ŇŇ⊟⊟⊟⊟ŇŇŇ耇,"
+    - "⍋⍋◇NN耇⊟⊟⊟⊟Ň⊟⊟⊟Ň⊟⊟⊟⊟Ň⊟⊟⊟ŇŇ耉耟耔耠耠耔耔耔ŇŇŇ⊟耡耕耕耕耕耕耕耉ŇŇ⊟⊟⊟⊟⊟⊟ŇŇ⊟⊟⊟⊟ŇŇŇ耇,"
     - "⍋⍋◇,,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耉⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耉⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "⍋⍋◇,,耇耒耒耒耒耒,耒耒耒耒,耒耒耒耒,,⊟⊟耉,,,,,耡耡⊟⊟⊟⊟耡耡,,,,,耉⊟⊟耒耒耒,,耒耒耒耒耒,耒耒耒耒耇E"
-    - "⍋⍋,,,耇耒耒耒耒耒,耒耒耒耒,耒耒耒耒,,⊟⊟耢耢耢耢耢耢耡耡⊟⊟⊟⊟耡耡耢耢耢耢耢耢⊟⊟耒耒耒,,耒耒耒耒耒,耒耒耒耒耇E"
-    - "⍋⍋,,,耇耒耒耒耒耒,耒耒耒耒,耒耒耒耒,,⊟⊟耢耢耢耢耢耢耡耡⊟⊟⊟⊟耡耡耢耢耢耢耢耢⊟⊟耒耒耒耣,耒耒耒耒耒,耒耒耒耒耇E"
-    - "⍋⍋,,,耇耤耒耒耒耒,耙耒耒耒,耥耒耒耒,,⊟⊟耦耧耧耧耧耧耨耡⊟⊟⊟⊟耨耡耧耧耧耧耧耩⊟⊟耪耒耒,,耫耒耒耒耒,耙耒耒耒耇E"
+    - "⍋⍋◇,,耇耓耓耓耓耓,耓耓耓耓,耓耓耓耓,,⊟⊟耉,,,,,耢耢⊟⊟⊟⊟耢耢,,,,,耉⊟⊟耓耓耓,,耓耓耓耓耓,耓耓耓耓耇E"
+    - "⍋⍋,,,耇耓耓耓耓耓,耓耓耓耓,耓耓耓耓,,⊟⊟耣耣耣耣耣耣耢耢⊟⊟⊟⊟耢耢耣耣耣耣耣耣⊟⊟耓耓耓,,耓耓耓耓耓,耓耓耓耓耇E"
+    - "⍋⍋,,,耇耓耓耓耓耓,耓耓耓耓,耓耓耓耓,,⊟⊟耣耣耣耣耣耣耢耢⊟⊟⊟⊟耢耢耣耣耣耣耣耣⊟⊟耓耓耓耤,耓耓耓耓耓,耓耓耓耓耇E"
+    - "⍋⍋,,,耇耥耓耓耓耓,耚耓耓耓,耦耓耓耓,,⊟⊟耧耨耨耨耨耨耩耢⊟⊟⊟⊟耩耢耨耨耨耨耨耪⊟⊟耫耓耓,,耬耓耓耓耓,耚耓耓耓耇E"
     - "⍋⍋,,,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "⍋⍋,,,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耬⊟⊟⊟⊟耬⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耭⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "⍋⍋,,,耇耒耒耒耒耒耮耮耮耮耮耮耮耮耒耒耒耒⊟⊟耒耒耒耒,耒耒耒⊟⊟⊟⊟耒耒耒,耒耒耒耒⊟⊟,,耯耯耯耯耯,,,,,,,,耇E"
-    - "⍋⍋,,,耇耒耒耒耒耒耮耮耮耮耮耮耮耮耒耒耒耒⊟⊟耒耒耒耒,耒耒耒⊟⊟⊟⊟耒耒耒,耒耒耒耒⊟⊟,,耯耯耯耯耯耕耕耕耕耕耕,,耇E"
-    - "⍋⍋,,,耇耒耒耒耒耒耮耮耮耮耮耮耮耮耒耒耒耒⊟⊟耒耒耒耒,耒耒耒⊟⊟⊟⊟耒耒耒,耒耒耒耒⊟⊟,,耯耯耯耯耯耕耕耕耕耕耕,,耇E"
-    - "⍋⍋,,,耇耫耒耒耒耒耰耮耮耱耱耮耮耮耗耒耒耒⊟⊟耥耒耒耒,耪耒耒⊟⊟⊟⊟耘耒耒,耗耒耒耒⊟⊟,,耲耳耳耯耯耜耕耕耕耕耕,,耇Ē"
-    - "⍋⍋,,,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耴耇Ē"
-    - "⍋⍋,,,耇⊟⊟⊟⊟耵⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耶⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耬⊟⊟⊟⊟耬⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耷⊟⊟耇Ē"
-    - "W❄,,,耇耒耒耒耒,耒耒耒耒耸耸耸耸耸耸耒耒耒耒耒,耒耒耒耒,,⊟⊟⊟⊟,,,,,,,,,,耹耹耹耹耒耒耒耒耒,,耒耒耒耒耇Ē"
-    - "W❄{,,耇耒耒耒耒,耒耒耒耒耸耸耸耸耸耸耒耒耒耒耒,耒耒耒耒,,⊟⊟⊟⊟耕耕耕耕耕耕,,,,耹耹耹耹耒耒耒耒耒,,耒耒耒耒耇Ē"
-    - "W❄,,,耇耒耒耒耒,耒耒耒耒耸耸耸耸耸耸耒耒耒耒耒,耒耒耒耒,,⊟⊟⊟⊟耕耕耕耕耕耕,,,,耹耹耹耹耒耒耒耒耒耺,耒耒耒耒耇E"
-    - "W❄,,,耇耗耒耒耒,耗耒耒耒耻耸耼耼耸耸耫耒耒耒耒,耥耒耒耒,,⊟⊟⊟⊟耜耕耕耕耕耕,,,,耽耹耹耹耫耒耒耒耒,,耙耒耒耒耇E"
+    - "⍋⍋,,,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耭⊟⊟⊟⊟耭⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耮⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
+    - "⍋⍋,,,耇耓耓耓耓耓耯耯耯耯耯耯耯耯耓耓耓耓⊟⊟耓耓耓耓,耓耓耓⊟⊟⊟⊟耓耓耓,耓耓耓耓⊟⊟,,耰耰耰耰耰,,,,,,,,耇E"
+    - "⍋⍋,,,耇耓耓耓耓耓耯耯耯耯耯耯耯耯耓耓耓耓⊟⊟耓耓耓耓,耓耓耓⊟⊟⊟⊟耓耓耓,耓耓耓耓⊟⊟,,耰耰耰耰耰耖耖耖耖耖耖,,耇E"
+    - "⍋⍋,,,耇耓耓耓耓耓耯耯耯耯耯耯耯耯耓耓耓耓⊟⊟耓耓耓耓,耓耓耓⊟⊟⊟⊟耓耓耓,耓耓耓耓⊟⊟,,耰耰耰耰耰耖耖耖耖耖耖,,耇E"
+    - "⍋⍋,,,耇耬耓耓耓耓耱耯耯耲耲耯耯耯耘耓耓耓⊟⊟耦耓耓耓,耫耓耓⊟⊟⊟⊟耙耓耓,耘耓耓耓⊟⊟,,耳耴耴耰耰耝耖耖耖耖耖,,耇Ē"
+    - "⍋⍋,,,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耵耇Ē"
+    - "⍋⍋,,,耇⊟⊟⊟⊟耶⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耷⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耭⊟⊟⊟⊟耭⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耸⊟⊟耇Ē"
+    - "W❄,,,耇耓耓耓耓,耓耓耓耓耹耹耹耹耹耹耓耓耓耓耓,耓耓耓耓,,⊟⊟⊟⊟,,,,,,,,,,耺耺耺耺耓耓耓耓耓,,耓耓耓耓耇Ē"
+    - "W❄{,,耇耓耓耓耓,耓耓耓耓耹耹耹耹耹耹耓耓耓耓耓,耓耓耓耓,,⊟⊟⊟⊟耖耖耖耖耖耖,,,,耺耺耺耺耓耓耓耓耓,,耓耓耓耓耇Ē"
+    - "W❄,,,耇耓耓耓耓,耓耓耓耓耹耹耹耹耹耹耓耓耓耓耓,耓耓耓耓,,⊟⊟⊟⊟耖耖耖耖耖耖,,,,耺耺耺耺耓耓耓耓耓耻,耓耓耓耓耇E"
+    - "W❄,,,耇耘耓耓耓,耘耓耓耓耼耹耽耽耹耹耬耓耓耓耓,耦耓耓耓,,⊟⊟⊟⊟耝耖耖耖耖耖,,,,耾耺耺耺耬耓耓耓耓,,耚耓耓耓耇E"
     - "Ŵ..,ŧ耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "Ẁ,..ɨ耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耍⊟⊟⊟⊟耍⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "##♧.,耇⊟⊟⊟⊟耾⊟⊟耿⊟⊟⊟耾⊟⊟⊟耿⊟⊟⊟耾⊟⊟⊟耿⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耾⊟⊟耿⊟⊟⊟耾⊟⊟⊟耿⊟⊟⊟耾⊟⊟⊟耿⊟⊟耇E"
-    - "##♧.ɨ耇耒耒耒,耒耒耒,耒耒耒耒聀,耒耒耒耒耒,,耒耒耒耒耒,⊟⊟⊟⊟耒耒耒耒聁聂耒耒耒,耒耒耒耒,耒耒耒耒,耒耒耒耒,耇E"
-    - "(#♧.,耇耒耒耒,耒耒耒,耒耒耒耒,,耒耒耒耒耒,,耒耒耒耒耒∷⊟⊟⊟⊟耒耒耒耒∷∷耒耒耒,耒耒耒耒,耒耒耒耒,耒耒耒耒,耇E"
-    - "(#♧.,耇耒耒耒,耒耒耒,耒耒耒耒,,耒耒耒耒耒耣,耒耒耒耒耒∷⊟⊟⊟⊟耒耒耒耒∷∷耒耒耒,耒耒耒耒,耒耒耒耒,耒耒耒耒,耇E"
-    - "(#♧.,耇耪耒耒,耪耒耒,耙耒耒耒,,耫耒耒耒耒,,耫耒耒耒耒∷⊟⊟⊟⊟耙耒耒耒∷∷耚耒耒,耗耒耒耒,耗耒耒耒,耗耒耒耒,耇E"
-    - "##♧.,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟聃⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟聄⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "##♧.,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耍⊟⊟⊟⊟耍⊟⊟⊟⊟聅⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "##♧.,耇耒耒耒耒,,,聆聆聆聆耒耒耒,耒耒耒耒,聇聇聇聇聇聇,⊟⊟⊟⊟∷聈聈聈聈聈聈耒耒耒,耒耒耒耒,,耒耒耒耒,耒耒耒耇E"
-    - "##,.,耇耒耒耒耒,,,聆聆聆聆耒耒耒,耒耒耒耒,聇聇聇聇聇聇,⊟⊟⊟⊟,聈聈聈聈聈聈耒耒耒,耒耒耒耒,,耒耒耒耒,耒耒耒耇E"
-    - "##,.,耇耒耒耒耒,,,聆聆聆聆耒耒耒,耒耒耒耒,聇聇聇聇聇聇,⊟⊟⊟⊟,聈聈聈聈聈聈耒耒耒,耒耒耒耒,,耒耒耒耒,耒耒耒耇E"
-    - "##,.,耇耗耒耒耒,,,聉聆聆聆耚耒耒,耙耒耒耒,聊聇聋聋聇聇,⊟⊟⊟⊟,职聈聍聍聈聈耘耒耒,耗耒耒耒,,耗耒耒耒,耘耒耒耇E"
-    - "##,.,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟聎⊟⊟⊟⊟⊟⊟⊟⊟⊟聏⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
-    - "##,.ɨ耇⊟⊟⊟⊟聐⊟聑⊟⊟⊟聒⊟⊟聓⊟⊟⊟⊟⊟⊟⊟联⊟聕⊟耡耡⊟聖⊟聗耡耡⊟聓⊟聘⊟⊟聙⊟⊟⊟⊟⊟聕⊟⊟⊟聒⊟⊟⊟⊟⊟⊟耇E"
-    - "##,.,耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耡耡⊟⊟⊟⊟耡耡耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀E"
-    - "##∷.,耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耡耡⊟⊟⊟⊟耡耡耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀E"
-    - "##∷≡,老耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耨耡⊟⊟⊟⊟耨耡耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂考E"
-    - "Ẃ∩∩≡∷∷∷∷∷,,,,,∷∷∷∷∷∷∷∷∷∷∷,,,,,,,,⊟⊟⊟⊟∷聚∷∷,,,,,,,,,,,,,,,,,,,,,,Ė"
+    - "Ẁ,..ɨ耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耎⊟⊟⊟⊟耎⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
+    - "##♧.,耇⊟⊟⊟⊟耿⊟⊟聀⊟⊟⊟耿⊟⊟⊟聀⊟⊟⊟耿⊟⊟⊟聀⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耿⊟⊟聀⊟⊟⊟耿⊟⊟⊟聀⊟⊟⊟耿⊟⊟⊟聀⊟⊟耇E"
+    - "##♧.ɨ耇耓耓耓,耓耓耓,耓耓耓耓聁,耓耓耓耓耓,,耓耓耓耓耓,⊟⊟⊟⊟耓耓耓耓聂聃耓耓耓,耓耓耓耓,耓耓耓耓,耓耓耓耓,耇E"
+    - "(#♧.,耇耓耓耓,耓耓耓,耓耓耓耓,,耓耓耓耓耓,,耓耓耓耓耓∷⊟⊟⊟⊟耓耓耓耓∷∷耓耓耓,耓耓耓耓,耓耓耓耓,耓耓耓耓,耇E"
+    - "(#♧.,耇耓耓耓,耓耓耓,耓耓耓耓,,耓耓耓耓耓耤,耓耓耓耓耓∷⊟⊟⊟⊟耓耓耓耓∷∷耓耓耓,耓耓耓耓,耓耓耓耓,耓耓耓耓,耇E"
+    - "(#♧.,耇耫耓耓,耫耓耓,耚耓耓耓,,耬耓耓耓耓,,耬耓耓耓耓∷⊟⊟⊟⊟耚耓耓耓∷∷耛耓耓,耘耓耓耓,耘耓耓耓,耘耓耓耓,耇E"
+    - "##♧.,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟聄⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟聅⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
+    - "##♧.,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耎⊟⊟⊟⊟耎⊟⊟⊟⊟聆⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
+    - "##♧.,耇耓耓耓耓,,,聇聇聇聇耓耓耓,耓耓耓耓,聈聈聈聈聈聈,⊟⊟⊟⊟∷聉聉聉聉聉聉耓耓耓,耓耓耓耓,,耓耓耓耓,耓耓耓耇E"
+    - "##,.,耇耓耓耓耓,,,聇聇聇聇耓耓耓,耓耓耓耓,聈聈聈聈聈聈,⊟⊟⊟⊟,聉聉聉聉聉聉耓耓耓,耓耓耓耓,,耓耓耓耓,耓耓耓耇E"
+    - "##,.,耇耓耓耓耓,,,聇聇聇聇耓耓耓,耓耓耓耓,聈聈聈聈聈聈,⊟⊟⊟⊟,聉聉聉聉聉聉耓耓耓,耓耓耓耓,,耓耓耓耓,耓耓耓耇E"
+    - "##,.,耇耘耓耓耓,,,聊聇聇聇耛耓耓,耚耓耓耓,聋聈职职聈聈,⊟⊟⊟⊟,聍聉聎聎聉聉耙耓耓,耘耓耓耓,,耘耓耓耓,耙耓耓耇E"
+    - "##,.,耇⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟聏⊟⊟⊟⊟⊟⊟⊟⊟⊟聐⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟⊟耇E"
+    - "##,.ɨ耇⊟⊟⊟聑⊟聒⊟⊟⊟⊟聓⊟⊟联⊟⊟⊟⊟聕⊟⊟聖⊟聗⊟耢耢⊟聘⊟聙耢耢⊟联⊟聚⊟⊟聛⊟⊟⊟⊟⊟聗⊟⊟⊟聓⊟⊟⊟⊟⊟⊟耇E"
+    - "##,.,耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耢耢⊟⊟⊟⊟耢耢耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀E"
+    - "##∷.,耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耢耢⊟⊟⊟⊟耢耢耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀耀E"
+    - "##∷≡,老耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耩耢⊟⊟⊟⊟耩耢耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂耂考E"
+    - "Ẃ∩∩≡∷∷∷∷∷,,,,,∷∷∷∷∷∷∷∷∷∷∷,,,,,,,,⊟⊟⊟⊟∷聜∷∷,,,,,,,,,,,,,,,,,,,,,,Ė"
     - "Ẃ∩∩≡∷∷∷,,,,,,∷∷∷∷∷∷∷∷∷∷∷∷∷∷,,,,,,⊟⊟⊟⊟∷∷,,,,,,,,,,,,,,,,,,,,,,,,E"
     - "∩∩∩≡∷∷∷∷,,∷,,∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷⊟⊟⊟⊟∷,,,,,,,,,,,,,,,,,,,,,,,,,E"
     - ",ƥ∩≡∷∷∷∷∷,,,∷∷∷∷∷≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡∷∷≡∷,,,,,ɨ,,,,,,,,,ɨ,ɨ,,,,,,.E"
@@ -9167,81 +9168,82 @@ bz_8_8:
   legend:
     "耇": {kind: prop, sprite: is_wall_v_m, label: "The city wall", "on": ","}
     "耉": {kind: prop, sprite: is_wall_v_m, label: "The Spearhouse wall", "on": ","}
-    "耞": {kind: prop, sprite: is_keep, label: "The Prince's Yard", "on": ","}
-    "耓": {kind: prop, sprite: none, label: "The Prince's Yard", "on": ","}
-    "耟": {kind: enter, location: princes_yard, label: "The Prince's Yard", "on": ",", town: isdi, sprite: hu_hay_bale}
-    "耠": {kind: prop, sprite: is_keep, label: "The Spearhouse", "on": ","}
-    "耔": {kind: prop, sprite: none, label: "The Spearhouse", "on": ","}
-    "耒": {kind: prop, sprite: none, label: "A house", "on": ","}
-    "耡": {kind: prop, sprite: none, label: "A gate tower", "on": ","}
-    "耢": {kind: prop, sprite: none, label: "The Spearhouse wall", "on": ","}
-    "耣": {kind: prop, sprite: hu_lantern_post, "on": ","}
-    "耤": {kind: prop, sprite: is_house_l_2, label: "A house", "on": ","}
-    "耙": {kind: prop, sprite: is_house_m_2, label: "A house", "on": ","}
-    "耥": {kind: prop, sprite: is_house_m, label: "A house", "on": ","}
-    "耦": {kind: prop, sprite: is_wall_h_l, label: "The Spearhouse wall", "on": ","}
-    "耧": {kind: prop, sprite: is_wall_h_m, label: "The Spearhouse wall", "on": ","}
-    "耨": {kind: prop, sprite: is_tower, label: "A gate tower", "on": ","}
-    "耩": {kind: prop, sprite: is_wall_h_r, label: "The Spearhouse wall", "on": ","}
-    "耪": {kind: prop, sprite: is_house_s_2, label: "A house", "on": ","}
-    "耫": {kind: prop, sprite: is_house_l_1, label: "A house", "on": ","}
-    "耬": {kind: prop, sprite: hu_spout, label: "A spout over a running channel", "on": ","}
-    "耭": {kind: prop, sprite: hu_well, label: "A cistern, kept running", "on": ","}
-    "耮": {kind: prop, sprite: none, label: "Cathedral of Light", "on": ","}
-    "耯": {kind: prop, sprite: none, label: "The Ironworks", "on": ","}
-    "耕": {kind: prop, sprite: none, label: "A warehouse", "on": ","}
-    "耰": {kind: prop, sprite: is_cathedral, label: "Cathedral of Light", "on": ","}
-    "耱": {kind: enter, location: cathedral, label: "Cathedral of Light", "on": ",", town: isdi, sprite: hu_shrine}
-    "耗": {kind: prop, sprite: is_house_m_1, label: "A house", "on": ","}
-    "耘": {kind: prop, sprite: is_house_s, label: "A house", "on": ","}
-    "耲": {kind: prop, sprite: is_smithy, label: "The Ironworks", "on": ","}
-    "耳": {kind: enter, location: ironworks, label: "The Ironworks", "on": ",", town: isdi, sprite: hu_stall_red}
-    "耜": {kind: prop, sprite: is_shed_l, label: "A warehouse", "on": ","}
-    "耴": {kind: npc, npc: isdi_11_jamrat, label: "Jamrat, smith", "on": ","}
-    "耵": {kind: npc, npc: isdi_06_majah, label: "Majah, priest of the rite", "on": ","}
-    "耶": {kind: npc, npc: isdi_05_jatir, label: "Jatir, priest of the rite", "on": ","}
-    "耷": {kind: npc, npc: isdi_12_farvar, label: "Farvar, smith", "on": ","}
-    "耸": {kind: prop, sprite: none, label: "The Bazaar", "on": ","}
-    "耹": {kind: prop, sprite: none, label: "The Assay", "on": ","}
-    "耺": {kind: prop, sprite: hu_crates, "on": ","}
-    "耻": {kind: prop, sprite: is_hall, label: "The Bazaar", "on": ","}
-    "耼": {kind: enter, location: bazaar, label: "The Bazaar", "on": ",", town: isdi, sprite: hu_stall_red}
-    "耽": {kind: prop, sprite: is_office, label: "The Assay", "on": ","}
-    "耍": {kind: prop, sprite: hu_lantern_post, label: "A glass lantern", "on": ","}
-    "耾": {kind: prop, sprite: hu_stall_blue, label: "A market stall under a dyed awning", "on": ","}
-    "耿": {kind: prop, sprite: hu_stall_red, label: "A market stall under a dyed awning", "on": ","}
-    "聀": {kind: npc, npc: isdi_04_jomezil, label: "Jomezil, stall-keeper", services: {place: isdi, location: bazaar}, "on": ","}
-    "聁": {kind: npc, npc: isdi_02_taratva, label: "Taratva, stall-keeper", services: {place: isdi, location: bazaar}, "on": "∷"}
-    "聂": {kind: npc, npc: isdi_03_majatir, label: "Majatir, stall-keeper", services: {place: isdi, location: bazaar}, "on": "∷"}
-    "耚": {kind: prop, sprite: is_house_s_1, label: "A house", "on": "∷"}
-    "聃": {kind: npc, npc: isdi_19_kaslo, label: "Kaslo, townsfolk", "on": "∷"}
-    "聄": {kind: npc, npc: isdi_16_moelom, label: "Moelom, townsfolk", "on": ","}
-    "聅": {kind: npc, npc: isdi_15_moelozil, label: "Moelozil, townsfolk", "on": "∷"}
-    "聆": {kind: prop, sprite: none, label: "The Counting House", "on": ","}
-    "聇": {kind: prop, sprite: none, label: "The Iron Crown", "on": ","}
-    "聈": {kind: prop, sprite: none, label: "The Barracks", "on": "∷"}
-    "聉": {kind: prop, sprite: is_office, label: "The Counting House", "on": ","}
-    "聊": {kind: prop, sprite: is_inn, label: "The Iron Crown", "on": ","}
-    "聋": {kind: enter, location: iron_crown, label: "The Iron Crown", "on": ",", town: isdi, sprite: hu_inn_sign}
-    "职": {kind: prop, sprite: is_hall, label: "The Barracks", "on": ","}
-    "聍": {kind: enter, location: barracks, label: "The Barracks", "on": ",", town: isdi, sprite: hu_milestone}
-    "聎": {kind: npc, npc: isdi_18_naarme, label: "Naarme, townsfolk", "on": ","}
-    "聏": {kind: npc, npc: isdi_17_mirzil, label: "Mirzil, townsfolk", "on": ","}
-    "聐": {kind: npc, npc: isdi_21_erzihuwa, label: "Erzihuwa, tributary", "on": ","}
-    "聑": {kind: npc, npc: isdi_20_mueluhe, label: "Mueluhe, tributary", "on": ","}
-    "聒": {kind: prop, sprite: hu_firewood, label: "Firewood under the wall", "on": ","}
-    "聓": {kind: prop, sprite: hu_crates, label: "Crates waiting for the toll", "on": "∷"}
-    "联": {kind: prop, sprite: hu_trough, label: "A horse trough", "on": "∷"}
-    "聕": {kind: prop, sprite: hu_barrels, label: "Barrels by the wall", "on": ","}
-    "聖": {kind: npc, npc: isdi_08_shelelo, label: "Shelelo, watchman", "on": ","}
-    "聗": {kind: npc, npc: isdi_07_aratm, label: "Aratm, watchman", "on": ","}
-    "聘": {kind: prop, sprite: hu_hand_cart, label: "A hand-cart", "on": ","}
-    "聙": {kind: prop, sprite: hu_hay_bale, label: Hay, "on": ","}
+    "耟": {kind: prop, sprite: is_keep, label: "The Prince's Yard", "on": ","}
+    "耔": {kind: prop, sprite: none, label: "The Prince's Yard", "on": ","}
+    "耠": {kind: enter, location: princes_yard, label: "The Prince's Yard", "on": ",", town: isdi, sprite: hu_hay_bale}
+    "耡": {kind: prop, sprite: is_keep, label: "The Spearhouse", "on": ","}
+    "耕": {kind: prop, sprite: none, label: "The Spearhouse", "on": ","}
+    "耓": {kind: prop, sprite: none, label: "A house", "on": ","}
+    "耢": {kind: prop, sprite: none, label: "A gate tower", "on": ","}
+    "耣": {kind: prop, sprite: none, label: "The Spearhouse wall", "on": ","}
+    "耤": {kind: prop, sprite: hu_lantern_post, "on": ","}
+    "耥": {kind: prop, sprite: is_house_l_2, label: "A house", "on": ","}
+    "耚": {kind: prop, sprite: is_house_m_2, label: "A house", "on": ","}
+    "耦": {kind: prop, sprite: is_house_m, label: "A house", "on": ","}
+    "耧": {kind: prop, sprite: is_wall_h_l, label: "The Spearhouse wall", "on": ","}
+    "耨": {kind: prop, sprite: is_wall_h_m, label: "The Spearhouse wall", "on": ","}
+    "耩": {kind: prop, sprite: is_tower, label: "A gate tower", "on": ","}
+    "耪": {kind: prop, sprite: is_wall_h_r, label: "The Spearhouse wall", "on": ","}
+    "耫": {kind: prop, sprite: is_house_s_2, label: "A house", "on": ","}
+    "耬": {kind: prop, sprite: is_house_l_1, label: "A house", "on": ","}
+    "耭": {kind: prop, sprite: hu_spout, label: "A spout over a running channel", "on": ","}
+    "耮": {kind: prop, sprite: hu_well, label: "A cistern, kept running", "on": ","}
+    "耯": {kind: prop, sprite: none, label: "Cathedral of Light", "on": ","}
+    "耰": {kind: prop, sprite: none, label: "The Ironworks", "on": ","}
+    "耖": {kind: prop, sprite: none, label: "A warehouse", "on": ","}
+    "耱": {kind: prop, sprite: is_cathedral, label: "Cathedral of Light", "on": ","}
+    "耲": {kind: enter, location: cathedral, label: "Cathedral of Light", "on": ",", town: isdi, sprite: hu_shrine}
+    "耘": {kind: prop, sprite: is_house_m_1, label: "A house", "on": ","}
+    "耙": {kind: prop, sprite: is_house_s, label: "A house", "on": ","}
+    "耳": {kind: prop, sprite: is_smithy, label: "The Ironworks", "on": ","}
+    "耴": {kind: enter, location: ironworks, label: "The Ironworks", "on": ",", town: isdi, sprite: hu_stall_red}
+    "耝": {kind: prop, sprite: is_shed_l, label: "A warehouse", "on": ","}
+    "耵": {kind: npc, npc: isdi_11_jamrat, label: "Jamrat, smith", "on": ","}
+    "耶": {kind: npc, npc: isdi_06_majah, label: "Majah, priest of the rite", "on": ","}
+    "耷": {kind: npc, npc: isdi_05_jatir, label: "Jatir, priest of the rite", "on": ","}
+    "耸": {kind: npc, npc: isdi_12_farvar, label: "Farvar, smith", "on": ","}
+    "耹": {kind: prop, sprite: none, label: "The Bazaar", "on": ","}
+    "耺": {kind: prop, sprite: none, label: "The Assay", "on": ","}
+    "耻": {kind: prop, sprite: hu_crates, "on": ","}
+    "耼": {kind: prop, sprite: is_hall, label: "The Bazaar", "on": ","}
+    "耽": {kind: enter, location: bazaar, label: "The Bazaar", "on": ",", town: isdi, sprite: hu_stall_red}
+    "耾": {kind: prop, sprite: is_office, label: "The Assay", "on": ","}
+    "耎": {kind: prop, sprite: hu_lantern_post, label: "A glass lantern", "on": ","}
+    "耿": {kind: prop, sprite: hu_stall_blue, label: "A market stall under a dyed awning", "on": ","}
+    "聀": {kind: prop, sprite: hu_stall_red, label: "A market stall under a dyed awning", "on": ","}
+    "聁": {kind: npc, npc: isdi_04_jomezil, label: "Jomezil, stall-keeper", services: {place: isdi, location: bazaar}, "on": ","}
+    "聂": {kind: npc, npc: isdi_02_taratva, label: "Taratva, stall-keeper", services: {place: isdi, location: bazaar}, "on": "∷"}
+    "聃": {kind: npc, npc: isdi_03_majatir, label: "Majatir, stall-keeper", services: {place: isdi, location: bazaar}, "on": "∷"}
+    "耛": {kind: prop, sprite: is_house_s_1, label: "A house", "on": "∷"}
+    "聄": {kind: npc, npc: isdi_19_kaslo, label: "Kaslo, townsfolk", "on": "∷"}
+    "聅": {kind: npc, npc: isdi_16_moelom, label: "Moelom, townsfolk", "on": ","}
+    "聆": {kind: npc, npc: isdi_15_moelozil, label: "Moelozil, townsfolk", "on": "∷"}
+    "聇": {kind: prop, sprite: none, label: "The Counting House", "on": ","}
+    "聈": {kind: prop, sprite: none, label: "The Iron Crown", "on": ","}
+    "聉": {kind: prop, sprite: none, label: "The Barracks", "on": "∷"}
+    "聊": {kind: prop, sprite: is_office, label: "The Counting House", "on": ","}
+    "聋": {kind: prop, sprite: is_inn, label: "The Iron Crown", "on": ","}
+    "职": {kind: enter, location: iron_crown, label: "The Iron Crown", "on": ",", town: isdi, sprite: hu_inn_sign}
+    "聍": {kind: prop, sprite: is_hall, label: "The Barracks", "on": ","}
+    "聎": {kind: enter, location: barracks, label: "The Barracks", "on": ",", town: isdi, sprite: hu_milestone}
+    "聏": {kind: npc, npc: isdi_18_naarme, label: "Naarme, townsfolk", "on": ","}
+    "聐": {kind: npc, npc: isdi_17_mirzil, label: "Mirzil, townsfolk", "on": ","}
+    "聑": {kind: npc, npc: isdi_21_erzihuwa, label: "Erzihuwa, tributary", "on": ","}
+    "聒": {kind: npc, npc: isdi_20_mueluhe, label: "Mueluhe, tributary", "on": ","}
+    "聓": {kind: prop, sprite: hu_firewood, label: "Firewood under the wall", "on": ","}
+    "联": {kind: prop, sprite: hu_crates, label: "Crates waiting for the toll", "on": "∷"}
+    "聕": {kind: prop, sprite: hitching_post, label: "A hitching rail", "on": ","}
+    "聖": {kind: prop, sprite: hu_trough, label: "A horse trough", "on": "∷"}
+    "聗": {kind: prop, sprite: hu_barrels, label: "Barrels by the wall", "on": ","}
+    "聘": {kind: npc, npc: isdi_08_shelelo, label: "Shelelo, watchman", "on": ","}
+    "聙": {kind: npc, npc: isdi_07_aratm, label: "Aratm, watchman", "on": ","}
+    "聚": {kind: prop, sprite: hu_hand_cart, label: "A hand-cart", "on": ","}
+    "聛": {kind: prop, sprite: hu_hay_bale, label: Hay, "on": ","}
     "耀": {kind: prop, sprite: none, label: "The city wall", "on": ","}
     "老": {kind: prop, sprite: is_wall_h_l, label: "The city wall", "on": ","}
     "耂": {kind: prop, sprite: is_wall_h_m, label: "The city wall", "on": ","}
     "考": {kind: prop, sprite: is_wall_h_r, label: "The city wall", "on": ","}
-    "聚": {kind: prop, sprite: hu_milestone, label: "A milestone: Beshwes, Karvar", "on": "∷"}
+    "聜": {kind: prop, sprite: hu_milestone, label: "A milestone: Beshwes, Karvar", "on": "∷"}
     "X": {kind: prop, sprite: none, "on": ","}
     "I": {kind: prop, sprite: hu_inn, label: "The Tilted Cask (the inn)", "on": ","}
     "K": {kind: prop, sprite: smithy, label: "The smithy", "on": ","}

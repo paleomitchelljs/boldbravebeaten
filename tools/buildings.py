@@ -88,11 +88,7 @@ def tone(img, k, warm):
     f = lambda ch, add: ch.point(lambda v: max(0, min(255, int(v * k + add))))
     return Image.merge('RGBA', (f(r, warm), f(g, 0), f(b, -warm), a))
 
-def building(kit, w, d, door, variant=0):
-    W, H = w * CELL + 2 * MX, d * CELL + MY + 8
-    out = Image.new('RGBA', (W, H))
-    at = lambda x, y, lift=0: (MX + x * CELL - FX, MY + y * CELL - FY - lift)
-    cols = [] if door == 'none' else [w // 2 - 1, w // 2] if door == 'double' else [w // 2]
+def walls(kit, w, d, cols, door, out, at):
     for y in range(d):
         for x in range(w):
             m = mask(x, y, w, d)
@@ -102,6 +98,24 @@ def building(kit, w, d, door, variant=0):
                 p = door_single(kit) if door == 'single' else piece(kit, DOOR_A if x == cols[0] else DOOR_B)
             else: p = piece(kit, WALL[m])
             out.alpha_composite(p, at(x, y))
+
+def taller(out, plain, fb, extra):
+    """The front wall `extra` px taller (ART-IMPROVEMENT.md C3): a band of plain face (no door) let in just above the
+    doorway, so the door keeps its height and everything above rises."""
+    cut = fb - 96
+    new = Image.new('RGBA', (out.width, out.height + extra))
+    new.paste(out.crop((0, 0, out.width, cut)), (0, 0))
+    band = plain.crop((0, fb - 96, out.width, fb - 32))
+    for y in range(0, extra, band.height): new.paste(band.crop((0, 0, out.width, min(band.height, extra - y))), (0, cut + y))
+    new.paste(out.crop((0, cut, out.width, out.height)), (0, cut + extra))
+    return new
+
+def building(kit, w, d, door, variant=0, storeys=1):
+    W, H = w * CELL + 2 * MX, d * CELL + MY + 8
+    out = Image.new('RGBA', (W, H))
+    at = lambda x, y, lift=0: (MX + x * CELL - FX, MY + y * CELL - FY - lift)
+    cols = [] if door == 'none' else [w // 2 - 1, w // 2] if door == 'double' else [w // 2]
+    walls(kit, w, d, cols, door, out, at)
     # The doorway: dark inside, a little light on the floor.
     fb = MY + d * CELL
     for x in cols:
@@ -112,16 +126,35 @@ def building(kit, w, d, door, variant=0):
                     t = (yy - (fb - 96)) / 96
                     c = (int(20 + 26 * t * t), int(16 + 18 * t * t), int(12 + 12 * t * t))
                     out.putpixel((xx, yy), c + (255,))
+    # Storeys (C3): one storey is the kit's wall, two squares; each more adds a square of face.
+    extra = (storeys - 1) * CELL
+    if extra:
+        plain = Image.new('RGBA', (W, H)); walls(kit, w, d, [], 'none', plain, at)
+        out = taller(out, plain, fb, extra); fb += extra
     style = kit.get('windows', 'slit')
     dr = ImageDraw.Draw(out)
     for x in range(w):
         if x in cols or (w >= 4 and x in (0, w - 1) and door == 'none'): continue
         if any(abs(x - c) == 0 for c in cols): continue
+        # Two windows in three squares (ART-IMPROVEMENT.md C6: one a square read as a grate).
+        if x % 3 == 2: continue
         window(dr, out, MX + x * CELL + CELL // 2, fb - CELL * 2 + 30, style)
     roof = Image.new('RGBA', out.size)
     for y in range(d):
         for x in range(w):
             roof.alpha_composite(piece(kit, roof_piece(x, y, w, d)), at(x, y, LIFT))
+    # Storeys (C3): the roof squashed to d - storeys + 1 rows on the face's top, so the picture keeps its d + 2 rows;
+    # the back walls above it cleared.
+    if extra:
+        rd = d - (storeys - 1)
+        if rd < 1: sys.exit(f'storeys {storeys} > depth {d}: no room for a roof')
+        bb = roof.getbbox(); base = MY + d * CELL - LIFT          # the roof's eave line on the face's top
+        r = roof.crop((0, bb[1], roof.width, base + (bb[3] - base if bb[3] > base else 0)))
+        h0 = base - bb[1]; h1 = max(1, round(h0 * rd / d))
+        top = r.crop((0, 0, r.width, h0)).resize((r.width, h1), Image.NEAREST)
+        roof = Image.new('RGBA', out.size); roof.alpha_composite(top, (0, base - h1))
+        if r.height > h0: roof.alpha_composite(r.crop((0, h0, r.width, r.height)), (0, base))
+        out.paste(Image.new('RGBA', (out.width, base - h1)), (0, 0))
     if variant: roof = tone(roof, *TONES[variant % len(TONES)])
     out.alpha_composite(roof)
     # Its shadow on the street at its foot.
@@ -167,7 +200,7 @@ def main(spec_path):
             img, left, bottom = wall(kit, sp['wall'])
             box = (0, 0, img.width, img.height)
         else:
-            img, left, bottom = building(kit, sp['w'], sp['d'], sp.get('door', 'single'), sp.get('variant', 0))
+            img, left, bottom = building(kit, sp['w'], sp['d'], sp.get('door', 'single'), sp.get('variant', 0), sp.get('storeys', 1))
             box = img.getbbox()
         img = img.crop(box)
         img.save(os.path.join(art, name + '.png'))
