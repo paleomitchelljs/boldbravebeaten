@@ -28,15 +28,16 @@ Defaults taken below are marked **D**; the user may overrule any.
 |---|---|
 | Spell | `spells.yaml` entry: name, school, tier I-IV, shape and its own numbers (no verb, noun or modifier), components, prep minutes |
 | Standard | Tier I spells any caster may learn (Arcane 1+), a few per school |
-| Schools | Six (the user, 2026-12-10): Necromancy (death and, **D**, healing: life and death), Abjuration (wards, dispel, banish), Enchantment (charms: calm, fear, enthrall), Summoning, Elemental, Mysticism (unlocking, foresight, boons such as haste). Three signatures each, learnable only with the school's feat |
+| Schools | Six (the user, 2026-12-10): Necromancy (death and healing: the user, 2026-12-10, for now), Abjuration (wards, dispel, banish), Enchantment (charms: calm, fear, enthrall), Summoning, Elemental, Mysticism (unlocking, foresight, boons such as haste). Three signatures each, learnable only with the school's feat |
 | Known | Learned from a spell book (copy: 60 min, ink and paper) or a town teacher (gold); a list per character. Start: two standard spells per Arcane rank **D** |
 | Prep | Out of a fight. Time and components rise with tier (the user, 2026-12-10): I 10 min, II 20, III 40, IV 60 **D**; I commons, II adds a moderate, III a gem, IV a potent **D**; counts rise too. School feats cut both. Makes one prep |
-| Preps | No slots, no pool (the user, 2026-12-10). A prep is a good in the pack (a made-up component pouch for one casting); any number, limited by time and components. Casting one in a fight uses it up; only a caster who knows the spell can **D**. No prep, no cast **D**. SP, `spWeary`, `restSP`, Overchannel retire. Backlash stays: d10 + Control against the tier x 2 **D** |
+| Preps | No slots, no pool (the user, 2026-12-10). A prep is a good in the pack (a made-up component pouch for one casting); any number, limited by time and components. Casting one in a fight uses it up; only its maker can cast it, and only a caster who knows the spell can prep it (the user, 2026-12-10). No prep, no cast **D**. SP, `spWeary`, `restSP`, Overchannel retire. Backlash stays: d10 + Control against the tier x 2 **D** |
 | Components | Goods with `component: {kind, grade, boost}`. Grades: common, moderate, gem, potent. A spell asks for kinds (`blood: 1`, `gem: ruby`); any good of that kind at or above the grade serves |
 | Stand-in | A higher grade of the asked kind serves and adds its `boost`: + magnitude (bolts, heals), x duration (boons, banes, wards) **D**. Dragon blood: blood, boost 2 |
 | School feats | Each school: Quick Prep (prep time halved per rank, floor 1 min) and Thrift (per rank, one common component waived; rank 2 a moderate) **D** |
-| Charge item | Feat (Warding/Ritual tree **D**): prep a spell onto a worn or held item, N charges (3 at rank 1, 5 at rank 2 **D**) at N x components and prep. Anyone uses it: an item action with lead and ticks (old plan 5.1) |
-| Environment | Any caster: prep a ground, area or ward spell onto a square: a rune (springs on a foe entering) or a ward zone. Lasts a day or till sprung |
+| General preps | Feat per form (the user, 2026-12-10): potion (drunk: boons, heals, cures), scroll (read: any spell), talisman (held: wards, boons). Anyone may use one; item action with lead and ticks (old plan 5.1). Prep cost x2 **D** |
+| Charge item | Feat (the user, 2026-12-10: enchantments behind feats): prep a spell onto a worn or held item, N charges (3 at rank 1, 5 at rank 2 **D**) at N x components and prep. Weapon: the spell fires on a hit; else an item action. Anyone wielding it uses it |
+| Environment | Feat (the user, 2026-12-10: world spells behind feats): binding circle, summoning circle, trap rune; prep a ground, area or ward spell onto a square: a rune (springs on a foe entering) or a ward zone. Lasts a day or till sprung |
 | Bind item | Feat (needs Charge item): permanent. Cost x10 components and a gem of the spell's tier. Boons and wards are constant while worn; others recharge 1 charge a long rest **D** |
 | Enemy casters | `monsters.yaml` `spells:` (prepped), loot `pouch` (components by the zone's grades) and `book` (a spell book: its spells copyable) |
 | Sources | Common: most zone loot, shops, beasts (bone, hide as scales, hair). Moderate: region tables (`items.yaml` tables by zone). Gems: hoards, mines, Iitanii and Isdi shops. Potent: bosses' own drops |
@@ -51,14 +52,13 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 | M3 | Known and prepped: character state, prep (time passes, components spent, stand-in boosts), preps as goods, cast from a prep; SP retired; spell book screen | open |
 | M4 | Schools: feats remapped (signatures, Quick Prep, Thrift) | open |
 | M5 | Enemy casters: prepped lists, pouches, books; AI casts (old plan 2.1) | open |
-| M6 | Charge item; item use in a fight (old plan 5.1) | open |
-| M7 | Environment: runes and wards laid out of a fight (`ritual.js` `prepare` folds in) | open |
+| M6 | General preps (potion, scroll, talisman feats) and charge item (weapon on-hit, item action); item use in a fight (old plan 5.1) | open |
+| M7 | Environment feats: binding and summoning circles, trap runes, ward zones (`ritual.js` `prepare` folds in) | open |
 | M8 | Bind item | open |
 | M9 | Sims: caster tiers (old 2.3); component supply per zone over a crawl | open |
 
 ## Unsure (say if wrong)
-- Healing inside Necromancy, or its own school.
-- Who can cast a prep: only a caster who knows the spell (default), or anyone with Arcane.
+- General preps cost x2 a personal prep.
 
 ## Log
 | Date | Step | Result |
@@ -67,3 +67,4 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 | 2026-12-10 | M2 | The user: drop the words entirely (B). Words' only gain was keeping dependents, and M2-M6 rewrite those anyway |
 | 2026-12-10 | Design | The user: prep time and components rise with tier, feats cut them; no slots: preps are goods, components the limit; schools Necromancy, Abjuration, Enchantment, Summoning, Elemental, Mysticism (healing maybe Necromancy's) |
 | 2026-12-10 | M2 | `spells.yaml`: `schools`, `shapes`, `elements` (the old nouns' damage and after-effects), 75 `spells` (Elemental 19, Necromancy 13, Abjuration 14, Enchantment 7, Summoning 8, Mysticism 14; 3 signatures each; components by tier: I commons, II + a moderate, III + a gem, IV a potent and a fine gem). Magic: words tree, verb/noun/mod grammar, `c.nouns` gone: casters know `c.spells`; monsters list `spells`; powers `{spell}`; books `teaches: {spells}`; tradition feats match `{spell, school, shape, aim, elem}`; rituals take elements of known spells. Spell points kept for now: `CONFIG.magic.tierCost` (3/4/6/8, PROVISIONAL) till M3. Battle menu: school, then spell. Lost: free modifiers, area wither, Summon + Bind (magic HANDOFF) |
+| 2026-12-10 | Design | The user: healing stays in Necromancy for now; a prep is cast only by its maker, and prepping needs the spell known; general preps (potions, scrolls, talismans), world spells (binding and summoning circles, trap runes) and enchantments (charges on an item, permanent etching) each behind feats |
