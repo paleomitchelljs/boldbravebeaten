@@ -27,11 +27,11 @@ Defaults taken below are marked **D**; the user may overrule any.
 | Part | Rule |
 |---|---|
 | Spell | `spells.yaml` entry: name, school, tier I-IV, shape and its own numbers (no verb, noun or modifier), components, prep minutes |
-| Standard | ~14 spells any caster may learn (Arcane 1+): bolts (fire, frost, storm, force), heal, haste, slow, ward, light, see, blink, calm, darkness, minor rune |
-| Schools **D** | Six, from the tradition feats: Elemental (affinity), Necromancy, Devotion, Summoning, Mind (Mind, Fear, Shadow nouns), Warding (ritual, runes, counters). Three signatures each, learnable only with the school's feat |
+| Standard | Tier I spells any caster may learn (Arcane 1+), a few per school |
+| Schools | Six (the user, 2026-12-10): Necromancy (death and, **D**, healing: life and death), Abjuration (wards, dispel, banish), Enchantment (charms: calm, fear, enthrall), Summoning, Elemental, Mysticism (unlocking, foresight, boons such as haste). Three signatures each, learnable only with the school's feat |
 | Known | Learned from a spell book (copy: 60 min, ink and paper) or a town teacher (gold); a list per character. Start: two standard spells per Arcane rank **D** |
-| Prep | Out of a fight: 10 min a spell at every tier (as written) **D**; spends its components; the spell is held until cast. A fight can't prep |
-| Held | Prepped spells take their tier in slots; slots = INT + `spPerRank` x Arcane (the old pool's number) **D**. Cast: the slot frees. SP, `spWeary`, `restSP` retire. Overchannel: one spell past the slots, paid as a strain wound **D** |
+| Prep | Out of a fight. Time and components rise with tier (the user, 2026-12-10): I 10 min, II 20, III 40, IV 60 **D**; I commons, II adds a moderate, III a gem, IV a potent **D**; counts rise too. School feats cut both. Makes one prep |
+| Preps | No slots, no pool (the user, 2026-12-10). A prep is a good in the pack (a made-up component pouch for one casting); any number, limited by time and components. Casting one in a fight uses it up; only a caster who knows the spell can **D**. No prep, no cast **D**. SP, `spWeary`, `restSP`, Overchannel retire. Backlash stays: d10 + Control against the tier x 2 **D** |
 | Components | Goods with `component: {kind, grade, boost}`. Grades: common, moderate, gem, potent. A spell asks for kinds (`blood: 1`, `gem: ruby`); any good of that kind at or above the grade serves |
 | Stand-in | A higher grade of the asked kind serves and adds its `boost`: + magnitude (bolts, heals), x duration (boons, banes, wards) **D**. Dragon blood: blood, boost 2 |
 | School feats | Each school: Quick Prep (prep time halved per rank, floor 1 min) and Thrift (per rank, one common component waived; rank 2 a moderate) **D** |
@@ -48,7 +48,7 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 |---|---|---|
 | M1 | Components: goods with `component`, the grades, the user's lists; loot tables by zone and grade; shop stock; beast and boss drops | done |
 | M2 | Spell list: `spells.yaml` rewritten as named spells (standard and signatures) on the shape handlers; grammar, word feats, noun finds removed; monster `nouns`/`powers`, trinket `power`, tradition `match` moved to spell ids; tests rewritten | open |
-| M3 | Known and prepped: character state, prep (time passes, components spent, stand-in boosts), slots, cast from a prep; spell book screen | open |
+| M3 | Known and prepped: character state, prep (time passes, components spent, stand-in boosts), preps as goods, cast from a prep; SP retired; spell book screen | open |
 | M4 | Schools: feats remapped (signatures, Quick Prep, Thrift) | open |
 | M5 | Enemy casters: prepped lists, pouches, books; AI casts (old plan 2.1) | open |
 | M6 | Charge item; item use in a fight (old plan 5.1) | open |
@@ -57,12 +57,12 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 | M9 | Sims: caster tiers (old 2.3); component supply per zone over a crawl | open |
 
 ## Unsure (say if wrong)
-- Prep time flat 10 min at every tier, or longer for higher tiers.
-- Slots from the old pool's formula; whether casting without a prep is ever allowed.
-- Six schools as listed; the bible names ward, death and elemental magic only.
+- Healing inside Necromancy, or its own school.
+- Who can cast a prep: only a caster who knows the spell (default), or anyone with Arcane.
 
 ## Log
 | Date | Step | Result |
 |---|---|---|
 | 2026-12-09 | M1 | `items.yaml` `components` (17 kinds; grades 1 common, 2 moderate, 3 potent: gems span all three, not a fourth grade). 56 goods carry `component`: 35 old components, parts and the rough garnet graded, 21 new (the user's nine commons less salt, quartz; spider venom, troll blood, obsidian, moonpetal, blackroot, amber, jade; ruby, sapphire, diamond; dragon blood, griffon feather). Drops: spiders venom, trolls troll blood, griffons feathers, Dragon Lord blood, wolves pelts, ghosts ectoplasm. Loot: `pouch_common` in every humanoid purse; `purse_fire` (obsidian, amber), `purse_swamp` (moonpetal, jade), `purse_jungle` (blackroot, jade); gems in troll and barrow hoards. Shops selling herbs stock the commons and quartz; four markets their region's moderates. `Items.componentServes` (stand-in boost = grades over the asked one). `tests/components.test.js` |
 | 2026-12-10 | M2 | The user: drop the words entirely (B). Words' only gain was keeping dependents, and M2-M6 rewrite those anyway |
+| 2026-12-10 | Design | The user: prep time and components rise with tier, feats cut them; no slots: preps are goods, components the limit; schools Necromancy, Abjuration, Enchantment, Summoning, Elemental, Mysticism (healing maybe Necromancy's) |
