@@ -1,0 +1,46 @@
+% Quest booklets: one picture and a third of a page of text per page (docs/world/questbooks/README.md).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{questbook}
+\RequirePackage[paperwidth=160mm,paperheight=210mm,top=14mm,bottom=16mm,left=14mm,right=14mm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{tgschola}
+\RequirePackage{microtype}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{lettrine}
+\definecolor{ink}{HTML}{2a2420}
+\definecolor{rule}{HTML}{8a6a3a}
+\pagestyle{plain}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\color{ink}
+\graphicspath{{img/}}
+
+% \bookcover{title}{subtitle}{image}{who's in it}
+\newcommand{\bookcover}[4]{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{4mm}
+    {\fontsize{26}{30}\selectfont\bfseries #1\par}
+    \vspace{3mm}
+    {\large\itshape #2\par}
+    \vspace{6mm}
+    \fcolorbox{rule}{white}{\includegraphics[width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax]{#3}}\par
+    \vspace{8mm}
+    {\small #4\par}
+  \end{center}
+  \clearpage}
+
+% \storypage{image}{text}: the picture up top, the words beneath.
+\newcommand{\storypage}[2]{%
+  \noindent\fcolorbox{rule}{white}{\includegraphics[width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax]{#1}}\par
+  \vspace{6mm}%
+  {\large #2\par}%
+  \vfill\clearpage}
+
+% \theend{text}
+\newcommand{\theend}[1]{%
+  \thispagestyle{empty}\vspace*{\fill}
+  \begin{center}{\large #1\par}\vspace{8mm}{\Large\itshape The End}\end{center}
+  \vspace*{\fill}\clearpage}

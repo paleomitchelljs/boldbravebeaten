@@ -32,6 +32,7 @@ Every doc, by category. Add new docs here.
 | `assets/wip/pass2/README.md` | Tile pass 2 (ART.md 18): ids, log, what is wired. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |
 | `docs/world/dungeons/*.md` | Per-dungeon plans (phase 4). |
+| `docs/world/questbooks/` | Quest booklets (trial): picture-book walkthroughs, LaTeX to PDF; `README.md`, `tools/questbook.sh`. |
 | `docs/world/CALENDAR.md` | 5.0: calendar model, data keys, conds, events by plan. |
 | `docs/world/METHOD.md` | How worldgen works. |
 | `archive/docs/world/ART-WANTED-OLD.md` | Old art wish list. |

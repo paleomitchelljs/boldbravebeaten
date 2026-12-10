@@ -35,6 +35,8 @@ school's feat, Quick Prep, Thrift; old `cost` feats remapped), then M5-M9 in ord
 4. Python with Pillow: `~/.venvs/worldsim/bin/python`. Don't run `plaingrounds.py`/`grade.py` over the whole w1
    set. Full `node --test` ≈15 min: background. `tools/shot.sh` for in-game shots (set `Game.world.explore.x/y`).
 
+Quest booklets (trial, 2026-12-10): `docs/world/questbooks/` (3 PDFs; `tools/questbook.sh`), waiting on the user's review.
+
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|

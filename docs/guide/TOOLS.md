@@ -11,6 +11,7 @@
 - Serve (`python3 -m http.server`): `index.html` game, `gm.html` GM table, `art.html`, `bench.html`.
 - `node tools/bundle.js`: `data/bundle.js` for opening from disk.
 - `tools/shot.sh out.png "<js>"`: headless Chrome. Cloud: `node tools/shot-pw.js out.png "<js>"` (`SIZE=w,h`).
+- `tools/questbook.sh [pdf | shots names...]`: quest booklets (`docs/world/questbooks/`): shots, crop (`tools/questcrop.py`), `latexmk`. TeX in `/Library/TeX/texbin`.
 
 ## World
 - `node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json]` -> `data/outdoors.yaml`,
