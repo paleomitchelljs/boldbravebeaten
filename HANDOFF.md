@@ -1,14 +1,14 @@
 # Handoff
 
-Last updated at commit: bda748b1
+Last updated at commit: 232d4584
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1 components and M2 named spells
-done; next M3 (known and prepped: preps as goods made from components, time by tier, cast from a prep, spell points
-retired), then M4-M9 in order; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in
+Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1 components, M2 named spells,
+M3 preps done (spell points gone; `Town.prep`, `c.preps`, Spells tab); next M4 (school feats: signatures need the
+school's feat, Quick Prep, Thrift; old `cost` feats remapped), then M5-M9 in order; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in
 `docs/world/HANDOFF.md` ("Light and vision", "Notes") after; the user plays dungeons and coasts.
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
@@ -40,7 +40,7 @@ retired), then M4-M9 in order; defaults marked D, "Unsure" list for the user. Wo
 |---|---|---|---|
 | World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.2 walls and roofs. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
-| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | `OVERHAUL.md` M3 preps. |
+| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | `OVERHAUL.md` M4 school feats. |
 
 Links: world phase 5 = melee 10.2 re-tune = magic 5.2 loot. Melee step 5 (morale, XP, objectives) serves sneaking
 and talking.
