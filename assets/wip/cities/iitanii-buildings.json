@@ -5,7 +5,7 @@
  "propdir": "../../towns/iitanii/",
  "kits": {
   "iitanii_civic": {
-   "dir": "assets/wip/cities/iitanii/civic/z",
+   "dir": "assets/wip/cities/iitanii/civic2/z",
    "windows": "slit"
   },
   "iitanii_house": {

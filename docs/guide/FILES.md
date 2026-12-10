@@ -57,6 +57,7 @@ Every doc, by category. Add new docs here.
 | File | What |
 |---|---|
 | `docs/magic/PLAN.md` | Steps. |
+| `docs/magic/OVERHAUL.md` | Prepared spells and components (the user, 2026-12-09): design, steps M1-M9. |
 | `docs/magic/HANDOFF.md` | Open items. |
 | `docs/magic/gear-trial.md` | Weapon layer test. |
 | `archive/docs/magic/equipment-art.md` | Gear-on-figure idea. |

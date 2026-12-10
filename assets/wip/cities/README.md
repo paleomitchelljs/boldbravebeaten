@@ -56,3 +56,4 @@ City art budget (the user, 2026-11-24): about 700 generations. Balance before: 7
 
 ART-IMPROVEMENT.md C1, C6 (2026-12-09): `barjiy/house3` (b4e342d2-…), `barjiy/civic3` (505b7b36-…) replace house2/civic2
 in Isdi (no slit pieces). `emagrip/{house,civic}-g`: free grade of the Emagrip kits (lighter values pulled down, warmed).
+C8 (2026-12-09): `emagrip/house3` (ec6cac17-…, rejected), `emagrip/civic3` (0e82709c-…, roof pieces only: Emagrip's `roof:`), `iitanii/civic2` (629319ae-…, replaces civic). `doors/`: closed door art (map objects 10a22349-…, 09aa67fc-…), fitted to doorways by `tools/buildings.py`.

@@ -57,6 +57,19 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Numbagagu-Ighumu 2.2, Nambawia-Namba 2.7, Shezheua-salt caves 1.8. Insoma and Moelra plans cross a place edge.
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
+## Light and vision (the user, 2026-12-09)
+- [ ] Outdoors: no vision circle (the hour's tint stays).
+- [ ] Indoors: the circle stays; its size is the light carried (torch, lantern, spell).
+- [ ] Map lights: lava, torches, braziers, glowing features each light a radius; far lit rooms and features show,
+  the ground between radii murky or dark. Visibility = in sight and inside some light.
+
+## Notes (the user, 2026-12-09; "potentially old")
+- [ ] Sozhoma Scribe of the Hegemony and other town NPCs use Venril's sprite.
+- [ ] Lizard guards use human sprites.
+- [ ] Houses look made from tiles.
+- [ ] Houses pop into view.
+- [ ] Cell transitions are abrupt (note cut off: ask the rest).
+
 ## Town art (6.1 done 2026-12-07)
 - Isdi: paving redrawn (`tools/repave.py`), ground shadows (`mapview.js` `prop()`), w1 `propScale` trees, one sign
   per double door, followers on own squares, gate props. Shots: before/after at the gate; walls and roofs unchanged.
@@ -64,8 +77,8 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   to generic kinds/species. List: `docs/guide/SPRITES.md`. Ask the user: are `warrior-woman`, `hooded-knight`,
   `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` hero art?
 - Next: 6.2 walls and roofs (ART.md "Town art pass" 1-2).
-- ART-IMPROVEMENT.md phase C done 2026-12-09 (towns: Barjiy kits, paving, storeys, Emagrip grade). Leftovers: kit doors bare
-  black, Emagrip flat grey roofs, Iitanii lavender town wall.
+- ART-IMPROVEMENT.md phase C done 2026-12-09 (towns: Barjiy kits, paving, storeys, Emagrip grade). Leftovers done (C8,
+  2026-12-09): kit doors, Emagrip terracotta roofs, Iitanii warm wall.
 - ART-IMPROVEMENT.md G (2026-12-09): sea coasts now have a wadeable shoal ring (`⋍`, walkable: new ways along coasts);
   coast sand only on low or dry land; one-wide spits between waters now wadeable water. User to walk a coast and say
   if the shoals play right.

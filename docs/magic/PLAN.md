@@ -6,6 +6,8 @@ Begun 2026-11-29. Open items: `HANDOFF.md`. Sources: spell words (`archive/docs/
 `effects.js`, `items.js`; `src/game/equip.js`, `loot.js`. Data: `spells`, `enchantments`, `items`, `materials`,
 `crafts`.
 
+**Overhaul (the user, 2026-12-09): `OVERHAUL.md` M1-M9 first.** It replaces the spell words and the point pool; steps 2.1, 2.3, 4.1 (runes), 5.1 fold into it.
+
 Each step: one branch, one report, PROVISIONAL numbers with evidence, tests and validate pass. Items change what a
 bearer can do, never their pool.
 

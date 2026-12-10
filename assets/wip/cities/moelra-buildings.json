@@ -6,10 +6,12 @@
  "kits": {
   "emagrip_civic": {
    "dir": "assets/wip/cities/emagrip/civic-g/z",
+   "roof": "assets/wip/cities/emagrip/civic3/z",
    "windows": "slit"
   },
   "emagrip_house": {
    "dir": "assets/wip/cities/emagrip/house-g/z",
+   "roof": "assets/wip/cities/emagrip/civic3/z",
    "windows": "arch"
   },
   "freecities_earth": {

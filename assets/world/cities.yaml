@@ -17,9 +17,9 @@ kits:
   barjiy_house: {dir: assets/wip/cities/barjiy/house3/z, windows: none}     # rough granite ashlar, plain face, grey slate shingles (ART-IMPROVEMENT.md C1, 2026-12-09; house2 had slit pairs in its pieces)
   barjiy_civic: {dir: assets/wip/cities/barjiy/civic3/z, windows: none}    # pale granite ashlar, wave bands, muted slate-blue tile (C1, 2026-12-09; civic2 cobalt)
   iitanii_house: {dir: assets/wip/cities/iitanii/house2/z, windows: slit}   # red brick below, cream limestone above (2026-11-30 retry; first try `house` read all red)
-  iitanii_civic: {dir: assets/wip/cities/iitanii/civic/z, windows: slit}    # pale limestone over red brick, red clay tiles
-  emagrip_house: {dir: assets/wip/cities/emagrip/house-g/z, windows: arch}    # whitewashed plaster, arcades, white terrace; `-g`: whites pulled down and warmed (ART-IMPROVEMENT.md C6)
-  emagrip_civic: {dir: assets/wip/cities/emagrip/civic-g/z, windows: slit}    # white dressed stone, colonnade piers, slate
+  iitanii_civic: {dir: assets/wip/cities/iitanii/civic2/z, windows: slit}    # warm honey limestone over red brick, red clay tiles (civic2, C7 2026-12-09; civic read lavender)
+  emagrip_house: {dir: assets/wip/cities/emagrip/house-g/z, roof: assets/wip/cities/emagrip/civic3/z, windows: arch}    # whitewashed plaster, arcades, white terrace; `-g`: whites pulled down and warmed (ART-IMPROVEMENT.md C6)
+  emagrip_civic: {dir: assets/wip/cities/emagrip/civic-g/z, roof: assets/wip/cities/emagrip/civic3/z, windows: slit}    # white dressed stone, colonnade piers; `roof`: the roof pieces' kit, civic3's terracotta (C7, 2026-12-09; was flat grey slate)
   sozhozengo_arcade: {dir: assets/wip/cities/sozhozengo/arcade/z, windows: arch}  # cream lime stucco over round arcades, ochre and teal bands, terracotta
   froglok_reed: {dir: assets/wip/cities/froglok/reed/z, windows: slit}        # bundled golden reed ribs on stilts, reed thatch
   froglok_civic: {dir: assets/wip/cities/froglok/civic/z, windows: slit}      # bundled reed on timber stilts, copper bands, verdigris dome

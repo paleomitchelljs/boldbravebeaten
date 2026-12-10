@@ -9,7 +9,7 @@
 # pieces on a 102x246 canvas; a square's floor is (19, 163)-(83, 227), and a wall stands 128 px (two squares). A
 # building w squares wide and d deep is its wall pieces round the footprint and its roof pieces over it, lifted the
 # wall's height: the picture covers d+2 rows, the roof above and the front wall below, as the map's squares do.
-# Doors: `single` (one square, the halves of the kit's two doorway pieces), `double` (both), `none`. Windows are
+# Doors: `single` (one square, the halves of the kit's two doorway pieces), `double` (both), `none`; a closed door from DOORS fills the opening. A kit's `roof` (a kit folder) takes the roof pieces from another kit. Windows are
 # painted on the front wall by the kit's style (`slit`, `arch`, `none`: the kit's own). City walls: `wall_h_l|m|r` (a run's west end, middle,
 # east end: the walk over a two-square face) and `wall_v_n|m` (a north-south run's north end and middle: the walk).
 import json, os, re, sys
@@ -24,6 +24,7 @@ DOOR_A, DOOR_B, FLOOR, FLAT = 36, 37, 0, 44
 ROOF = {'interior': 79, 'N': 60, 'E': 61, 'S': 62, 'W': 63, 'NE': 64, 'SE': 65, 'SW': 66, 'NW': 67,
         'ridgeEW': 72, 'ridgeNS': 73, 'endE': 74, 'endW': 75, 'endN': 76, 'endS': 77, 'peak': 78}
 MX, MY = 24, 200                                 # margins round a footprint while drawing
+DOORS = "assets/wip/cities/doors"             # closed door art (create_map_object, 2026-12-09)
 
 _cache = {}
 def piece(kit, i):
@@ -116,16 +117,27 @@ def building(kit, w, d, door, variant=0, storeys=1):
     at = lambda x, y, lift=0: (MX + x * CELL - FX, MY + y * CELL - FY - lift)
     cols = [] if door == 'none' else [w // 2 - 1, w // 2] if door == 'double' else [w // 2]
     walls(kit, w, d, cols, door, out, at)
-    # The doorway: dark inside, a little light on the floor.
+    # The doorway: a closed door (DOORS, ART-IMPROVEMENT.md C7) fitted to the opening; else dark inside.
     fb = MY + d * CELL
-    for x in cols:
+    if cols:
+        x0, x1 = MX + cols[0] * CELL, MX + (cols[-1] + 1) * CELL
+        hole = Image.new('L', out.size)
         for yy in range(fb - 96, fb):
-            for xx in range(MX + x * CELL, MX + (x + 1) * CELL):
-                a = out.getpixel((xx, yy))
-                if a[3] < 255:
-                    t = (yy - (fb - 96)) / 96
-                    c = (int(20 + 26 * t * t), int(16 + 18 * t * t), int(12 + 12 * t * t))
-                    out.putpixel((xx, yy), c + (255,))
+            for xx in range(x0, x1):
+                if out.getpixel((xx, yy))[3] < 255: hole.putpixel((xx, yy), 255)
+        bb = hole.getbbox()
+        art = os.path.join(DOORS, 'double.png' if len(cols) == 2 else 'single.png')
+        if bb and os.path.exists(art):
+            dimg = Image.open(art).convert('RGBA'); dimg = dimg.crop(dimg.getbbox())
+            dimg = dimg.resize((bb[2] - bb[0], bb[3] - bb[1]), Image.NEAREST)
+            back = Image.new('RGBA', out.size, (20, 16, 12, 255)); back.alpha_composite(dimg, bb[:2])
+            out.paste(back, (0, 0), hole)
+        else:
+            for yy in range(fb - 96, fb):
+                for xx in range(x0, x1):
+                    if hole.getpixel((xx, yy)):
+                        t = (yy - (fb - 96)) / 96
+                        out.putpixel((xx, yy), (int(20 + 26 * t * t), int(16 + 18 * t * t), int(12 + 12 * t * t), 255))
     # Storeys (C3): one storey is the kit's wall, two squares; each more adds a square of face.
     extra = (storeys - 1) * CELL
     if extra:
@@ -142,7 +154,7 @@ def building(kit, w, d, door, variant=0, storeys=1):
     roof = Image.new('RGBA', out.size)
     for y in range(d):
         for x in range(w):
-            roof.alpha_composite(piece(kit, roof_piece(x, y, w, d)), at(x, y, LIFT))
+            roof.alpha_composite(piece(dict(kit, dir=kit.get("roof", kit["dir"])), roof_piece(x, y, w, d)), at(x, y, LIFT))
     # Storeys (C3): the roof squashed to d - storeys + 1 rows on the face's top, so the picture keeps its d + 2 rows;
     # the back walls above it cleared.
     if extra:

@@ -84,6 +84,7 @@ State: open, doing, done, dropped (reason in Log).
 | C5 | Decor sprites 16-48 px: wildflower clusters, savanna tufts, clover, pebbles, ferns, cattails. Replace the flowers and tallgrass wang patches with `decor` scatter (G4) | done |
 | C6 | Other kit towns (Iitanii, Edhavab, Moelra, Zhomelonga, Ixiumu, Jiynaash check): C1-C4 per town | done |
 | C7 | Wire, QA; merge | done |
+| C8 | Leftovers (the user, 2026-12-09): kit doors, Emagrip roofs, Iitanii wall | done |
 
 ### R: renderer and pipeline (free; interleave)
 | # | Item | State |
@@ -175,3 +176,4 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-09 | G7 | 0 | Dirt lanes: a street's `ground` in `cities.yaml` (citygen; not over a paved street it crosses); `⊶` Dirt lane (rules.yaml, tile `lane`, C2's sheet). Laid on the back lanes of Isdi (36), Zhomelonga (36), Iitanii's Lower Ring (38). Shots `shots/g7`. Not done: 1-square setbacks (C3 found no room between Isdi's rows; doors open on the street by design) and automatic prop clusters at crossings (towns' own `props` already set them, C4) |
 | 2026-12-09 | G3 | 0 | `terrain.spits` (worldgen, after the shoals): land one wide between two waters on an axis becomes wadeable water (shoal by the sea, stream shallows elsewhere), twice: 513 squares. `needles.js` read the wet grounds from `foam.on` (off since B3) and counted no land faults; now a fixed list. Land needles 480 to 125 (left: stamps, roads, marsh between swamp pools). Cliff needles (275 `wall`) are mountain rock one wide round ledge tiers: drawn as plateau rims, no artefacts (`shots/g3`): kept. The straight one-square reed rows are Eyenome's Reed Wall stamp (bz_5_10, the bible), not the band rule: kept. Tests 409/409 |
 | 2026-12-09 | A1, B6 | 0 | Closed. A1 limestone/floor: three tries rejected (A1, A2 log), the old sheet (mild rim) stays; no more spend. B6 was done 2026-12-08 (Log), State not set |
+| 2026-12-09 | C8 | 32 | Doors: `create_map_object` closed plank door (64x96) and double door (128x96), `assets/wip/cities/doors/`; `buildings.py` fits one to each doorway's opening (all kit towns). Emagrip: re-rolls `emagrip/house3` (olive walls, orange check roof) and `civic3` (tan brick walls) both missed white; kept white `-g` walls, roofs from civic3's terracotta (kit `roof:` key, `cities.yaml`). Iitanii: `iitanii/civic2` warm honey stone and red brick, red tile; the town wall and civic buildings lose the lavender. Shots `shots/c7` |
