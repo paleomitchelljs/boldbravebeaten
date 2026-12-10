@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated at commit: 32c9ef38
+Last updated at commit: 907463d5
 
 After every push: tick the track PLAN, update its HANDOFF, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09): M1 done; M2 (named spell list) next once the
+Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09): M1 done; M2 (named spell list, words dropped: option B) next once the
 user answers OVERHAUL.md "Unsure", then M3-M9 in order; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in `docs/world/HANDOFF.md`
 ("Light and vision", "Notes") after; the user plays dungeons and coasts.
 
