@@ -252,7 +252,7 @@ function aiWatch(A, enc, chars) {
           const any = (h.pts || 0) + (C.tireless(t) ? 0 : (h.winding || 0) + (h.stamina || 0));
           // A kick or a bash is also thrown for the fall it may cause: only one at a body immune to it counts.
           if (immune(c, t, d.option)) A.immune++;
-          else if (!(any > 0) && !(d.option.spell && d.option.spell.noun) && d.option.unarmed !== 'kick' && d.option.unarmed !== 'shieldBash') A.worthless++;
+          else if (!(any > 0) && !(d.option.spell && d.option.spell.elem) && d.option.unarmed !== 'kick' && d.option.unarmed !== 'shieldBash') A.worthless++;
         }
       }
       for (const c of Object.values(chars)) { wield[c.id] = c.wield; if (enc.pos[c.id]) was[c.id] = { x: enc.pos[c.id].x, y: enc.pos[c.id].y }; }

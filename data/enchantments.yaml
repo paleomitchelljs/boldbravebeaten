@@ -49,9 +49,9 @@ enduring:
 #             item's effects (Character.gearSources): attrs, ticks, costMult, regen, stamina, sp, mag, init, hit,
 #             move, resist, aura, retaliate, standing, standingWith, heal, slay
 #   strike    weapons, on each blow that lands (Combat.strikeEffects): onHit {cond, rounds, chance}, element
-#             {noun, mag}, sap {place, n, stamina}, armorWear, riled, slay [{trait, damage}], parrySpells
+#             {elem, mag}, sap {place, n, stamina}, armorWear, riled, slay [{trait, damage}], parrySpells
 #   ticksLess weapons: ticks off every action made with it (its strikes and parries)
-#   power     a spell the item casts without spell points or a free hand: {verb, noun, mod, charges (a day;
+#   power     a spell the item casts without spell points or a free hand: {spell, charges (a day;
 #             omit for at will), name}
 #   blockSpells   shields: can block a spell bolt (an ordinary shield can't: CONFIG.defense.blockSpells)
 #   mitBonus  armor: added to mitigation after material and origin {P, S, B}; resistBonus: added to the
@@ -94,17 +94,17 @@ stunning:
 dreadgaze:
   name: the Dread Eye
   kinds: [weapon]
-  power: {verb: give, noun: fear, name: Dread gaze, charges: 3}
+  power: {spell: fear, name: Dread gaze, charges: 3}
   rarity: very rare
   value: 10
-  blurb: "Three times a day: Give + Fear on a foe within 6: it can't come closer to you and must back away (WIL resists)."
+  blurb: "Three times a day: Fear on a foe within 6: it can't come closer to you and must back away (WIL resists)."
 unmaking:
   name: Unmaking
   kinds: [weapon]
-  power: {verb: take, noun: might, name: Unmaking, charges: 3}
+  power: {spell: enfeeble, name: Unmaking, charges: 3}
   rarity: very rare
   value: 10
-  blurb: "Three times a day: Take + Might, −2 STR for 3 rounds (CON resists)."
+  blurb: "Three times a day: Enfeeble, −2 STR for 3 rounds (CON resists)."
 goading:
   name: Goading
   kinds: [weapon]
@@ -142,7 +142,7 @@ spellcatching:
 burning:
   name: Burning
   kinds: [weapon]
-  strike: {element: {noun: fire, mag: 3}}
+  strike: {element: {elem: fire, mag: 3}}
   rarity: very rare
   value: 12
   blurb: "Each blow also burns: Fire of magnitude 3 (and may set the target alight)."

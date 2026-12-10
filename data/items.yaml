@@ -6,11 +6,11 @@
 #   supply: engine: bandages | arrows | bodkins -> pooled in the party's supplies.
 #   oil: worked into the weapon in hand (Use), it lasts `coat.hits` landed blows: coat.slay [{trait, damage}] adds
 #     damage against foes with that trait, as a bane blade does.
-#   book: teaches: {noun: fire} (a magic noun) or reveals: [secret ids] (Lore), used up when read; or text: what it
+#   book: teaches: {spells: [ids]} (spells.yaml; copied into the reader's known spells) or reveals: [secret ids] (Lore), used up when read; or text: what it
 #     says, read as often as you like (sets: [flags] the first time).
 #   trinket: something worn: slot = a worn slot (rules.yaml game.wornSlots: head, neck, shoulders, cape, arms, hands,
 #     legs, feet) or ring (either ring slot); attrs {SPD: 1}; ap: extra AP; effects: what it does (see
-#     enchantments.yaml for the keys); power: a spell it casts ({verb, noun, mod, charges, name}).
+#     enchantments.yaml for the keys); power: a spell it casts ({spell, charges, name}).
 #     Weapons, armor and shields with magic are gear in tables and stock: a type + tags + enchantments + name.
 # component: {kind, grade} on a component or part: what a spell's prep can spend it as (docs/magic/OVERHAUL.md M1).
 #   kind: a `components.kinds` key; grade 1 common, 2 moderate, 3 potent (gems span the three). A good serves a spell
@@ -80,13 +80,13 @@ goods:
   maze_journal:
     {name: Water-stained journal, kind: book, value: 1, rarity: common, text: "Most pages have run. One line is still clear: \"This oil should help if we lose control of the golem.\"", blurb: "A few pages in a cramped hand."}
   tome_ember:
-    {name: "Charred primer: Fire", kind: book, value: 150, rarity: rare, teaches: {noun: fire}, blurb: "Teaches the noun Fire to one reader."}
+    {name: "Charred primer: Fire", kind: book, value: 150, rarity: rare, teaches: {spells: [fire_bolt, kindle]}, blurb: "Teaches Fire Bolt and Kindle to one reader."}
   tome_roots:
-    {name: "Hedge-witch's notes: Mind", kind: book, value: 150, rarity: rare, teaches: {noun: mind}, blurb: "Teaches the noun Mind to one reader."}
+    {name: "Hedge-witch's notes: Mind", kind: book, value: 150, rarity: rare, teaches: {spells: [calm, goad]}, blurb: "Teaches Calm and Goad to one reader."}
   tome_stone:
-    {name: "Mason's rhymes: Earth", kind: book, value: 150, rarity: rare, teaches: {noun: earth}, blurb: "Teaches the noun Earth to one reader."}
+    {name: "Mason's rhymes: Earth", kind: book, value: 150, rarity: rare, teaches: {spells: [stone_shot, pit]}, blurb: "Teaches Stone Shot and Pit to one reader."}
   tome_still:
-    {name: "A hush of words: Force", kind: book, value: 200, rarity: rare, teaches: {noun: force}, blurb: "Teaches the noun Force to one reader."}
+    {name: "A hush of words: Force", kind: book, value: 200, rarity: rare, teaches: {spells: [force_bolt, shield]}, blurb: "Teaches Force Bolt and Shield to one reader."}
   sash_quick:
     {name: Courier's sash, kind: trinket, slot: waist, attrs: {SPD: 1}, value: 220, rarity: rare, blurb: "+1 SPD."}
   ring_iron:
@@ -97,9 +97,9 @@ goods:
   silk_sash:
     {name: Flowing Black Silk Sash, kind: trinket, slot: waist, effects: {costMult: 0.8}, value: 4000, rarity: unique, blurb: "Every action takes a fifth fewer ticks."}
   circlet_of_shadow:
-    {name: Circlet of Shadow, kind: trinket, slot: head, power: {verb: give, noun: shadow, aim: ally, name: Veil}, value: 3000, rarity: unique, blurb: "At will: Give + Shadow — unseen beyond arm's reach for 3 rounds; striking gives you away."}
+    {name: Circlet of Shadow, kind: trinket, slot: head, power: {spell: veil, name: Veil}, value: 3000, rarity: unique, blurb: "At will: Veil — unseen beyond arm's reach for 3 rounds; striking gives you away."}
   crown_of_rile:
-    {name: Crown of Rile, kind: trinket, slot: head, effects: {hit: 1}, power: {verb: take, noun: mind, name: Goad, charges: 2}, value: 1500, rarity: very rare, blurb: "+1 to beat a defence. Twice a day: Take + Mind on a foe, a frenzy at whoever is nearest (WIL resists)."}
+    {name: Crown of Rile, kind: trinket, slot: head, effects: {hit: 1}, power: {spell: goad, name: Goad, charges: 2}, value: 1500, rarity: very rare, blurb: "+1 to beat a defence. Twice a day: Goad on a foe, a frenzy at whoever is nearest (WIL resists)."}
   froglok_crown:
     {name: Crown of Froglok Kings, kind: trinket, slot: head, attrs: {CHA: 1}, effects: {standingWith: {wilds: 2}}, value: 900, rarity: very rare, blurb: "+1 CHA; +2 disposition with the folk of the wilds."}
   necromancer_amulet:
@@ -111,11 +111,11 @@ goods:
   velium_pendant:
     {name: Ornate Velium Pendant, kind: trinket, slot: neck, effects: {standing: 1}, value: 1200, rarity: very rare, blurb: "+1 disposition with everyone you talk to."}
   ring_of_dain:
-    {name: Ring of the Dain, kind: trinket, slot: ring, effects: {regen: 3, hit: 1, retaliate: {noun: frost, mag: 2, name: Frost of the Dain}}, value: 2500, rarity: unique, blurb: "+3 stamina regeneration, +1 to beat a defence; whoever lands a blade on you takes Frost 2."}
+    {name: Ring of the Dain, kind: trinket, slot: ring, effects: {regen: 3, hit: 1, retaliate: {elem: frost, mag: 2, name: Frost of the Dain}}, value: 2500, rarity: unique, blurb: "+3 stamina regeneration, +1 to beat a defence; whoever lands a blade on you takes Frost 2."}
   orc_fang_earring:
     {name: Orc Fang Earring, kind: trinket, slot: ear, attrs: {STR: 1}, effects: {stamina: 4}, value: 500, rarity: rare, blurb: "+1 STR, +4 stamina."}
   ivandyr_hoop:
-    {name: Ivandyr's Hoop, kind: trinket, slot: ear, power: {verb: take, noun: death, aim: foe, name: Leech, charges: 3}, value: 900, rarity: very rare, blurb: "Three times a day: Take + Death — chills the living (stamina), sears the undead."}
+    {name: Ivandyr's Hoop, kind: trinket, slot: ear, power: {spell: grave_chill, name: Leech, charges: 3}, value: 900, rarity: very rare, blurb: "Three times a day: Grave Chill — chills the living (stamina), sears the undead."}
 
   # ---- Spell components (docs/magic/OVERHAUL.md M1, the user 2026-12-09). Common: most zones' loot, shops.
   clay:

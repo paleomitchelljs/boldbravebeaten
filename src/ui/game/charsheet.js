@@ -141,7 +141,7 @@
             return h('button', { class: 'primary', disabled: left <= 0, onclick: () => { const r = G.Town.train(game.world, c, f.id); if (!r.ok) toast(r.reason); game.render(); } }, 'Train');
           } : null,
         })) : null,
-      (c.nouns || []).length ? h('div', { class: 'small' }, h('b', null, 'Words known: '), c.nouns.join(', ')) : null);
+      (c.spells || []).length ? h('div', { class: 'small' }, h('b', null, 'Spells known: '), c.spells.map((x) => (G.CONFIG.magic.book.spells[x] || { name: x }).name).join(', ')) : null);
   }
 
   // The skills (skills.yaml), 0–10, each with − and + when o.edit: o.rank(id) the points in it, o.extra(id) what gear and

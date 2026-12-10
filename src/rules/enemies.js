@@ -153,7 +153,7 @@
   // A summoned creature (Magic: Summon). 'elemental': a spirit of the noun whose blows carry it, tireless, stronger
   // with the spell's magnitude, an outsider. {monster, name}: a monster from monsters.yaml (a ghost, or a kind of
   // outsider called by name).
-  function makeConjured(kind, noun, mag) {
+  function makeConjured(kind, elem, mag) {
     if (kind && typeof kind === 'object' && kind.monster && MONSTERS[kind.monster]) {
       const [b] = makeMonster(kind.monster);
       if (kind.name) b.name = kind.name;
@@ -162,14 +162,14 @@
       return b;
     }
     if (kind !== 'elemental') return null;
-    const name = (G.CONFIG.magic.words[noun] || {}).name || noun;
+    const name = ((G.CONFIG.magic.book.elements || {})[elem] || {}).name || elem;
     const c = C.newCharacter({ name: `${name} elemental`, side: 'enemy', starterGear: false,
       base: { STR: 4 + mag, CON: 4 + Math.floor(mag / 2), DEX: 6, SPD: 6, INT: 1, WIL: 5, WIS: 3, CHA: 1 } });
     c.level = 1;
     c.monster = 'elemental';
     c.natural = ['elementalTouch'];
     c.noUnarmed = true;
-    c.traits = { tireless: true, element: noun, outsider: true };
+    c.traits = { tireless: true, element: elem, outsider: true };
     c.feats = {};
     c.stamina = C.maxStamina(c);
     return c;
@@ -177,7 +177,7 @@
 
   // The dead raised (Magic.raise; CONFIG.magic.raise). 'skeleton' and 'zombie' are monster templates; 'revenant'
   // copies the body: its physical attributes (unhurt), its gear, its fighting feats and natural weapons, as a
-  // tireless undead with no mind of its own (no spells, no nouns).
+  // tireless undead with no mind of its own (no spells).
   function makeRaised(tier, body) {
     const R = G.CONFIG.magic.raise || {};
     let c;
@@ -188,7 +188,7 @@
       c.wounds = [];
       Object.assign(c.base, { INT: 1, WIS: 3, CHA: 1, WIL: Math.max(5, c.base.WIL || 5) });
       for (const f of Object.keys(c.feats || {})) if (G.DATA.FEATS[f] && /^magic/.test(G.DATA.FEATS[f].tree)) delete c.feats[f];
-      c.nouns = [];
+      c.spells = [];
       c.spSpent = 0;
       c.traits = Object.assign({}, c.traits || {}, { tireless: true, undead: true });
       c.status = C.freshStatus();
@@ -232,7 +232,7 @@
     c.skills = Object.assign({}, M.skills || {});
     c.feats = Object.assign({}, M.feats || {});
     if (M.featPrefs) chooseFeats(c, M.featPrefs, makeRng(c.level * 7919 + 1));
-    if (M.nouns) c.nouns = M.nouns.slice();
+    if (M.spells) c.spells = M.spells.slice();
     if (M.trinkets) c.trinkets = JSON.parse(JSON.stringify(M.trinkets));
     // Powers of its own (a ghost's chill touch): spells it casts with no spell points (Magic.powerSources).
     if (M.powers) c.powers = JSON.parse(JSON.stringify(M.powers));

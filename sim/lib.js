@@ -76,7 +76,7 @@ const ARCHETYPES = {
 };
 
 // opts: { level, quality (a craft; old quality names work), feats (explicit {id: rank}), attrs (overrides),
-//   armor [type, coverage, tags]/shield/weapon/offhand/sidearm overrides, name }. An archetype may also carry nouns.
+//   armor [type, coverage, tags]/shield/weapon/offhand/sidearm overrides, name }. An archetype may also carry spells.
 function build(arch, opts) {
   opts = opts || {};
   const A = typeof arch === 'string' ? ARCHETYPES[arch] : arch;
@@ -110,7 +110,7 @@ function build(arch, opts) {
     c.sidearm = s.id;
   }
   c.inventory.bandages = 1;
-  if (A.nouns) c.nouns = A.nouns.slice();
+  if (A.spells) c.spells = A.spells.slice();
   if (A.arrows) c.inventory.arrows = A.arrows;
   if (opts.feats) {
     // Explicit feats ({id: rank}) are held as given; skills are opts.skills, else the archetype's plan for the level

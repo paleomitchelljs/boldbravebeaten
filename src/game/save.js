@@ -36,13 +36,6 @@
     if (it && it.kind === 'armor' && Array.isArray(it.covers)) it.covers = [...new Set(it.covers.map((l) => FOLD[l] || l))];
   }
 
-  // A worn thing's power in the spell words of 2026-11-08 (the goods that had one).
-  const POWERS = { 'bless+veil': { verb: 'give', noun: 'shadow', aim: 'ally' }, 'beguile+rage': { verb: 'take', noun: 'mind' }, 'strike+spirit': { verb: 'take', noun: 'death', aim: 'foe' }, 'beguile+fear': { verb: 'give', noun: 'fear' }, 'hex+might': { verb: 'take', noun: 'might' } };
-  function resayPower(t) {
-    const p = t && t.power;
-    if (p && POWERS[`${p.verb}+${p.noun}`]) Object.assign(p, POWERS[`${p.verb}+${p.noun}`]);
-  }
-
   // An encounter saved with rounds and AP (before version 9: archive/docs/melee/OVERHAUL.md step F) goes onto the clock where everyone
   // stands: the old round's state dropped, phase 'setup' so the clock starts afresh (the game starts it by itself).
   function toClock(enc) {
@@ -93,17 +86,8 @@
       for (const it of [c.armor].concat(c.pieces || [], (c.inventory && c.inventory.items) || [])) foldCovers(it);
       if (c.companion) CHAR_STEPS[6](c.companion);
     },
-    // The spell words (the user, 2026-11-08): retired verbs and modifiers become the word that took their place
-    // (verb_build, the older verb_bind, is now Raise; Beguile became Bind), retired nouns theirs, and worn powers are
-    // said in the new words.
-    5: (c) => {
-      const WORDS = { verb_hex: 'verb_take', verb_bless: 'verb_give', verb_restore: 'verb_give', verb_cover: 'verb_give', verb_increase: 'verb_give', verb_decrease: 'verb_take', verb_transfer: 'verb_move', verb_launch: 'mod_far', verb_build: 'verb_raise', verb_open: 'verb_take', verb_inscribe: 'mod_hidden', verb_blink: 'verb_move', verb_burst: 'mod_wide', verb_beguile: 'verb_bind', verb_conjure: 'verb_summon', mod_launch: 'mod_far', mod_burst: 'mod_wide', mod_lingering: 'mod_long', mod_name: 'verb_bind', word_doubling: 'mod_strong' };
-      const F = c.feats || {};
-      for (const [from, to] of Object.entries(WORDS)) if (F[from]) { F[to] = Math.max(F[to] || 0, F[from]); delete F[from]; }
-      const NOUNS = { lightning: 'storm', venom: 'decay', acid: 'decay', plague: 'decay', bone: 'death', spirit: 'death', veil: 'shadow', light: 'life', wind: 'force', vine: 'earth', swiftness: 'speed', calm: 'mind', dream: 'mind', rage: 'mind', will: 'mind', charm: 'mind', stillness: 'mind' };
-      if (Array.isArray(c.nouns)) c.nouns = [...new Set(c.nouns.map((n) => NOUNS[n] || n))];
-      for (const t of c.trinkets || []) resayPower(t);
-    },
+    // The spell words (2026-11-08): retired with the words (docs/magic/OVERHAUL.md M2; no save compatibility).
+    5: () => {},
     // Skills (the user, 2026-11-07): feats that were only a number became skills (rules.yaml skills.retired); each rank
     // held becomes perRank ranks of its skill (to the top), the feat goes, and Feint is one rank now. Points left over
     // wait to be spent.
@@ -141,10 +125,6 @@
       if (c.wield != null && Array.isArray(st.dropped) && st.dropped.includes(c.wield)) c.wield = null;
       // WIL was split from WIS: older characters keep their WIS value for it.
       if (c.base && c.base.WIL == null && c.base.WIS != null) c.base.WIL = c.base.WIS;
-      // The magic overhaul renamed the verbs.
-      const RENAMED = { verb_attack: 'verb_strike', verb_mend: 'verb_bless', verb_ward: 'verb_bless', verb_calm: 'verb_hex', verb_hold: 'verb_hex', verb_bind: 'verb_build', verb_reveal: 'verb_inscribe', verb_explode: 'verb_burst' };
-      const F = c.feats || {};
-      for (const [from, to] of Object.entries(RENAMED)) if (F[from]) { F[to] = Math.max(F[to] || 0, F[from]); delete F[from]; }
       for (const it of [c.armor, c.shield].concat(c.pieces || [], c.weapons || [], (c.inventory && c.inventory.items) || [])) upgradeItem(it);
       // Worn things: the charm slot is the neck; gear's apMult (× each action's cost) is costMult.
       for (const t of c.trinkets || []) {
@@ -167,7 +147,7 @@
   const WORLD_STEPS = {
     8: (w) => { if (w.battle) toClock(w.battle.enc); },
     6: (w) => { for (const it of (w.pack && w.pack.gear) || []) foldCovers(it); },
-    5: (w) => { for (const it of (w.pack && w.pack.gear) || []) resayPower(it); },
+    5: () => {},
     2: (w) => {
       for (const it of (w.pack && w.pack.gear) || []) upgradeItem(it);
       // Supplies dealt out for a fight used to stay in the pool too; now they leave it. A save made mid-fight holds

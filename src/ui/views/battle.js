@@ -664,34 +664,27 @@
     return { model, entry };
   }
 
-  // Magic: verb (or Summon + Bind), then noun (and what it is aimed at, where a verb does two things with it), then
-  // modifier, each filtered to what combines.
+  // Magic: school, then spell (spells.yaml schools; a power under its spell's school).
   function pickMagic(list, cmd) {
-    const verbs = [...new Set(list.map((e) => e.option.spell.verbKey))];
+    const school = (e) => e.option.spell.school || '';
     const firstGood = (xs) => xs.find((e) => e.affordable) || xs[0];
-    if (!verbs.includes(cmd.mVerb)) cmd.mVerb = (firstGood(list) || {}).option.spell.verbKey;
-    const byVerb = list.filter((e) => e.option.spell.verbKey === cmd.mVerb);
-    const nounKey = (e) => e.option.spell.nounKey;
-    if (!byVerb.some((e) => nounKey(e) === cmd.mNoun)) cmd.mNoun = nounKey(firstGood(byVerb.filter((e) => !e.option.spell.mod)) || firstGood(byVerb));
-    const byNoun = byVerb.filter((e) => nounKey(e) === cmd.mNoun);
-    if (!byNoun.some((e) => (e.option.spell.mod || '') === cmd.mMod)) cmd.mMod = (byNoun.find((e) => !e.option.spell.mod) || byNoun[0]).option.spell.mod || '';
-    const entry = byNoun.find((e) => (e.option.spell.mod || '') === cmd.mMod);
+    if (!list.some((e) => school(e) === cmd.mSchool)) cmd.mSchool = school(firstGood(list));
+    const inSchool = list.filter((e) => school(e) === cmd.mSchool);
+    if (!inSchool.some((e) => e.key === cmd.mSpell)) cmd.mSpell = firstGood(inSchool).key;
+    const entry = inSchool.find((e) => e.key === cmd.mSpell);
     cmd.act = entry.key;
     return entry;
   }
 
   function magicPicker(app, model, cmd) {
-    const W = G.CONFIG.magic.words;
+    const names = G.CONFIG.magic.book.schools || {};
     const set = (k) => (v) => { cmd[k] = v; app.render(); };
-    const verbs = [...new Map(model.magic.map((e) => [e.option.spell.verbKey, e.option.spell.verbLabel])).entries()];
-    const byVerb = model.magic.filter((e) => e.option.spell.verbKey === cmd.mVerb);
-    const nouns = [...new Map(byVerb.map((e) => [e.option.spell.nounKey, e.option.spell])).entries()];
-    const byNoun = byVerb.filter((e) => e.option.spell.nounKey === cmd.mNoun);
+    const schools = [...new Set(model.magic.map((e) => e.option.spell.school || ''))].map((k) => [k, names[k] || 'Other']);
+    const inSchool = model.magic.filter((e) => (e.option.spell.school || '') === cmd.mSchool);
     const field = (label, el) => h('label', { class: 'pick' }, h('span', { class: 'label' }, label), el);
     return h('div', { class: 'spell-pick' },
-      field('Verb', UI.select('cmd-verb', cmd.mVerb, verbs, set('mVerb'))),
-      field('Noun', UI.select('cmd-noun', cmd.mNoun, nouns.map(([k, s]) => [k, s.nounLabel]), set('mNoun'))),
-      field('Modifier', UI.select('cmd-mod', cmd.mMod, byNoun.map((e) => [e.option.spell.mod || '', e.option.spell.mod ? e.option.spell.mod.split('+').map((k) => W[k].name).join(' + ') : '—']), set('mMod'))));
+      field('School', UI.select('cmd-school', cmd.mSchool, schools, set('mSchool'))),
+      field('Spell', UI.select('cmd-spell', cmd.mSpell, inSchool.map((e) => [e.key, e.option.label]), set('mSpell'))));
   }
 
   function entryInfo(app, enc, c, e) {

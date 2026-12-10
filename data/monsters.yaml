@@ -366,7 +366,7 @@ ghost:
   skills: {evasion: 3, arcane: 3}
   natural: []
   traits: {tireless: true, undead: true, incorporeal: true, flying: true, finishes: true}
-  powers: [{verb: take, noun: death, aim: foe, name: Chill touch}]
+  powers: [{spell: grave_chill, name: Chill touch}]
   feats: {}
   parts: {ectoplasm: [0, 1]}
 # PROVISIONAL (the user, 2026-11-08): the best of the raised (Raise + Death with Raise the Wrapped Dead).
@@ -445,9 +445,9 @@ drake:
   skills: {melee: 4, evasion: 2, arcane: 4, perception: 3}
   natural: [drakeBite, drakeClaws, wingBuffet]
   armor: drakeScales
-  nouns: [fire]
+  spells: [fire_bolt, fireball]
   traits: {flying: true, moveMult: 1.5, slippery: 2, dragon: true}
-  feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, toughness: 1}
+  feats: {toughness: 1}
 wyvern:
   name: Wyvern
   blurb: "A bigger winged beast with heavy scales: a powerful bite, a venomous stinger and wing beats that knock you flat."
@@ -661,8 +661,8 @@ dreadShaman:
   weapons: [staff]
   armor: bogSkin
   keepUnarmed: true
-  nouns: [decay, fear]
-  feats: {verb_strike: 1, mod_far: 1, verb_give: 1}
+  spells: [rot, poison, miasma, fear]
+  feats: {}
 venril:
   name: Venril
   blurb: "The master of the palace, floating above its throne. The dead rise at its word."
@@ -681,8 +681,8 @@ venril:
   weapons: [staff]
   armor: bogSkin
   keepUnarmed: true
-  nouns: [death, shadow, fear]
-  feats: {mod_strong: 1, verb_raise: 1, verb_take: 1, verb_give: 1, toughness: 1}
+  spells: [grave_chill, wither, raise_dead, darkness, veil, fear, ward_death, ward_fear]
+  feats: {toughness: 1}
 revenantKnight:
   name: Revenant knight
   blurb: "Dwarven steel plate, an adamant shield, a blade that drinks life. The dead rise for him."
@@ -696,7 +696,6 @@ revenantKnight:
   skills: {melee: 9, block: 8, armor: 9, arcane: 6, anticipation: 6, intimidation: 7}
   natural: []
   keepUnarmed: true
-  nouns: [life, death, shadow, fire]
   craft: master
   armorItem: {type: plate, material: steel, origin: dwarven}
   weaponItems:
@@ -707,14 +706,9 @@ revenantKnight:
   shieldItem: {size: heater, material: adamant}
   trinkets: [{name: Flowing black silk sash, attrs: {SPD: 1}, ticks: -2}]
   traits: {aura: {name: aura of dread, radius: 2, stamina: 3, cond: dread}, finishes: true}
+  spells: [blight_touch, grave_chill, wither, raise_dead, fire_bolt, fireball, kindle, darkness, veil]
   featPrefs:
-    - verb_take
-    - mod_wide
-    - verb_strike
-    - verb_give
     - battle_casting
-    - verb_raise
-    - mod_strong
     - raise_zombie
     - plate_mobility
     - plate_mobility
@@ -964,9 +958,9 @@ goblinShaman:
   natural: []
   weapons: [staff]
   keepUnarmed: true
-  nouns: [fire]
+  spells: [fire_bolt]
   traits: {goblin: true, resist: {fire: 0.25}}
-  feats: {verb_strike: 1}
+  feats: {}
 goblinChampion:
   name: Goblin champion
   blurb: "Bigger than any goblin has a right to be. Good mail, a heavy sword, a skull shield."
@@ -1028,9 +1022,9 @@ goblinHighShaman:
   natural: []
   weapons: [staff]
   keepUnarmed: true
-  nouns: [fire, fear]
+  spells: [fire_bolt, fireball, kindle, burning_ground, fear]
   traits: {tempo: 2.2, goblin: true, resist: {fire: 0}}
-  feats: {verb_strike: 1, mod_wide: 1, verb_give: 1, mod_strong: 1}
+  feats: {}
 redDrake:
   name: Red drake
   blurb: "A young red dragon that hunts the tunnels for goblins and anything else. The goblins learned to keep a fire in the gate."
@@ -1045,9 +1039,9 @@ redDrake:
   skills: {melee: 5, evasion: 2, arcane: 4, perception: 3}
   natural: [drakeBite, drakeClaws, wingBuffet]
   armor: drakeScales
-  nouns: [fire]
+  spells: [fire_bolt, fireball]
   traits: {flying: true, moveMult: 1.5, slippery: 2, dragon: true, resist: {fire: 0}}
-  feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, toughness: 1}
+  feats: {toughness: 1}
 fireElemental:
   name: Fire elemental
   blurb: "Living flame. Blades pass half through it."
@@ -1077,7 +1071,6 @@ imp:
   attrs: {STR: 4, CON: 5, DEX: 8, SPD: 8, INT: 5, WIL: 6, WIS: 5, CHA: 4}
   skills: {melee: 2, evasion: 3, perception: 2}
   natural: [impClaws]
-  nouns: [fire]
   traits: {fireborn: true, flying: true, dodge: 2, element: fire, outsider: true, resist: {fire: 0}}
   feats: {}
 lavaBeetle:
@@ -1110,9 +1103,9 @@ efreetLord:
   skills: {melee: 6, arcane: 6, intimidation: 4}
   natural: [avatarArms]
   armor: avatarHide
-  nouns: [fire]
+  spells: [fire_bolt, fireball]
   traits: {fireborn: true, size: 1.6, flying: true, element: fire, outsider: true, resist: {fire: 0, mind: 0.5}}
-  feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, toughness: 1}
+  feats: {toughness: 1}
 gnomeWarrior:
   name: Gnome warrior
   blurb: "Boiled leather, a hammer. Eleven years fighting for every yard of rock."
@@ -1261,9 +1254,9 @@ fireGiantWizard:
   armor: giantHide
   weapons: [staff]
   keepUnarmed: true
-  nouns: [fire]
+  spells: [fire_bolt, fireball]
   traits: {tempo: 1.6, giant: true, size: 2.4, resist: {fire: 0}}
-  feats: {verb_strike: 1, mod_wide: 1, toughness: 1}
+  feats: {toughness: 1}
 fireGiantMagus:
   name: The giants' magus
   blurb: "The oldest wizard, in a house of crystal light. Remembers when their fire daunted the hosts of other worlds."
@@ -1281,9 +1274,9 @@ fireGiantMagus:
   armor: giantHide
   weapons: [staff]
   keepUnarmed: true
-  nouns: [fire, force]
+  spells: [fire_bolt, fireball, force_bolt]
   traits: {giant: true, size: 2.5, resist: {fire: 0, mind: 0.5}}
-  feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, mod_far: 1, toughness: 2}
+  feats: {toughness: 2}
 fireGiantKing:
   name: The giant king
   blurb: "Black and gold plate, a ruby crown, a golden maul. He has kept the dragon's peace for two centuries and waits on a promise that will never come."
@@ -1334,9 +1327,9 @@ dragonLord:
   skills: {melee: 10, arcane: 9, anticipation: 7, perception: 8, intimidation: 10}
   natural: [drakeBite, drakeClaws, wingBuffet, tail]
   armor: drakeScales
-  nouns: [fire]
+  spells: [fire_bolt, fireball]
   traits: {tempo: 1.8, size: 4, flying: true, dragon: true, grip: 6, resist: {fire: 0, mind: 0.5}}
-  feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, mod_far: 1, toughness: 4}
+  feats: {toughness: 4}
 # The orc valley (archive/docs/world/orc-valley-build-notes.md): the legion, its officers and its court. First guesses: encounter tuning
 # is deferred.
 orcLegionnaire:
@@ -1590,9 +1583,9 @@ koboldShaman:
   armor: scaleHide
   weapons: [staff]
   keepUnarmed: true
-  nouns: [frost, decay, life]
+  spells: [frost_bolt, rot, rime, poison, ice_sheet, miasma, heal]
   traits: {kobold: true, resist: {fire: 0.75}}
-  feats: {verb_strike: 1, verb_give: 1}
+  feats: {}
 koboldElder:
   name: Kobold elder
   blurb: "Grey at the snout. Steels the warriors with strength not their own."
@@ -1610,9 +1603,9 @@ koboldElder:
   armor: scaleHide
   weapons: [staff]
   keepUnarmed: true
-  nouns: [frost, decay, life, might]
+  spells: [frost_bolt, rot, rime, poison, ice_sheet, miasma, heal, mending_circle, strength]
   traits: {kobold: true, resist: {fire: 0.75}}
-  feats: {verb_strike: 1, verb_give: 1, mod_wide: 1}
+  feats: {}
 koboldHighShaman:
   name: The high shaman of the kobolds
   blurb: "The dragon's voice. Waits for a king worthy of the throne. Frost, plague, and a flock that would die for it."
@@ -1632,9 +1625,9 @@ koboldHighShaman:
   weapons: [staff]
   craft: master
   keepUnarmed: true
-  nouns: [frost, decay, life, might, fear]
+  spells: [frost_bolt, rot, rime, poison, ice_sheet, miasma, heal, mending_circle, strength, fear, thunderbolt]
   traits: {tempo: 1.2, kobold: true, resist: {fire: 0.5}}
-  feats: {verb_strike: 1, verb_give: 1, mod_wide: 1, mod_strong: 1}
+  feats: {}
 koboldKing:
   name: The kobold king
   blurb: "Old, spiked bronze, a crown of black spines. By his throne the fire does not touch him."
@@ -2509,9 +2502,9 @@ iceGoblinShaman:
   natural: []
   weapons: [staff]
   keepUnarmed: true
-  nouns: [frost]
+  spells: [frost_bolt]
   traits: {goblin: true}
-  feats: {verb_strike: 1}
+  feats: {}
 iceGoblinChampion:
   name: Rime champion
   blurb: "Hohima's champion: the biggest goblin in the warrens, in a farm-wife's quilt over scavenged mail."
@@ -2615,9 +2608,9 @@ whiteDragon:
   skills: {melee: 10, arcane: 9, anticipation: 7, perception: 8, intimidation: 10}
   natural: [drakeBite, drakeClaws, wingBuffet, tail]
   armor: drakeScales
-  nouns: [frost]
+  spells: [frost_bolt, hailburst]
   traits: {tempo: 1.8, size: 4, flying: true, dragon: true, grip: 6, resist: {frost: 0, mind: 0.5}}
-  feats: {verb_strike: 1, mod_wide: 1, mod_strong: 1, mod_far: 1, toughness: 4}
+  feats: {toughness: 4}
 
 # ---- Drowned Ingouma areas 3-4: the king.
 quxambaKing:
@@ -2649,7 +2642,6 @@ motherOfHorns:
   skills: {melee: 9, athletics: 6, intimidation: 10}
   natural: [gore]
   armor: giantHide
-  nouns: [life]
   traits: {size: 3.5, grip: 6, resist: {mind: 0.5}}
   feats: {power_swing: 1, toughness: 4}
 patientNecromancer:
@@ -2667,6 +2659,6 @@ patientNecromancer:
   natural: []
   weapons: [staff]
   keepUnarmed: true
-  nouns: [death]
+  spells: [grave_chill]
   traits: {}
-  feats: {verb_strike: 1}
+  feats: {}

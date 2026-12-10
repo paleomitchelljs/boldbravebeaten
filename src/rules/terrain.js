@@ -2,7 +2,7 @@
  * Terrain (PROVISIONAL): features on the grid — walls, pits, hazards, runes — and the rules
  * for moving through them square by square and seeing or shooting past them.
  *
- * enc.tiles maps "x,y" to a list of features { id, kind, beats, mag, noun, owner, side,
+ * enc.tiles maps "x,y" to a list of features { id, kind, beats, mag, elem, owner, side,
  * hidden }. What a kind does lives in CONFIG.terrain. Features with `beats` count down at
  * each beat; null lasts the fight.
  */
@@ -31,7 +31,7 @@
   function add(enc, x, y, kind, opts) {
     if (!inGrid(enc, x, y) || !T()[kind]) return null;
     opts = opts || {};
-    const f = { id: 't' + nextId++, kind, beats: opts.beats == null ? null : opts.beats, mag: opts.mag || 0, noun: opts.noun || null, owner: opts.owner || null, side: opts.side || null, hidden: !!(opts.hidden != null ? opts.hidden : T()[kind].hidden) };
+    const f = { id: 't' + nextId++, kind, beats: opts.beats == null ? null : opts.beats, mag: opts.mag || 0, elem: opts.elem || null, owner: opts.owner || null, side: opts.side || null, hidden: !!(opts.hidden != null ? opts.hidden : T()[kind].hidden) };
     const list = tiles(enc)[key(x, y)] || (tiles(enc)[key(x, y)] = []);
     // One ground or wall of a kind per square: a fresh one replaces the old.
     const i = list.findIndex((g) => g.kind === kind);
@@ -278,7 +278,7 @@
       const d = def(f);
       if (d.rune && f.side !== c.side) {
         remove(enc, x, y, (g) => g.id === f.id);
-        log(`${c.name} steps on a hidden rune of ${f.noun}!`);
+        log(`${c.name} steps on a hidden rune of ${f.elem || 'magic'}!`);
         if (G.Magic && G.Magic.springRune) await G.Magic.springRune(enc, chars, f, x, y, roller);
       }
       if (d.trap && !f.sprung && G.Traps) await G.Traps.springInFight(enc, chars, c, f, x, y, roller, how);
@@ -298,8 +298,8 @@
         }
       }
       if (d.onEnter && !(free && !d.burns)) {
-        for (const [noun, mag] of Object.entries(d.onEnter)) {
-          if (G.Magic && G.Magic.elementBlow) await G.Magic.elementBlow(enc, chars, chars[f.owner] || c, c, noun, mag + (f.mag || 0), roller, d.name);
+        for (const [el, mag] of Object.entries(d.onEnter)) {
+          if (G.Magic && G.Magic.elementBlow) await G.Magic.elementBlow(enc, chars, chars[f.owner] || c, c, el, mag + (f.mag || 0), roller, d.name);
         }
       }
     }
@@ -316,8 +316,8 @@
       for (const f of at(enc, p.x, p.y)) {
         const d = def(f);
         if (!d.perBeat) continue;
-        for (const [noun, mag] of Object.entries(d.perBeat)) {
-          if (G.Magic && G.Magic.elementBlow) await G.Magic.elementBlow(enc, chars, chars[f.owner] || c, c, noun, mag + (f.mag || 0), roller, d.name);
+        for (const [el, mag] of Object.entries(d.perBeat)) {
+          if (G.Magic && G.Magic.elementBlow) await G.Magic.elementBlow(enc, chars, chars[f.owner] || c, c, el, mag + (f.mag || 0), roller, d.name);
         }
       }
     }
@@ -331,8 +331,8 @@
       for (const t of near) {
         if (seen[t.f.kind] || G.Combat.dist(t, p) !== 1) continue;
         seen[t.f.kind] = 1;
-        for (const [noun, mag] of Object.entries(t.def.near)) {
-          if (G.Magic && G.Magic.elementBlow) await G.Magic.elementBlow(enc, chars, chars[t.f.owner] || c, c, noun, mag + (t.f.mag || 0), roller, t.def.name);
+        for (const [el, mag] of Object.entries(t.def.near)) {
+          if (G.Magic && G.Magic.elementBlow) await G.Magic.elementBlow(enc, chars, chars[t.f.owner] || c, c, el, mag + (t.f.mag || 0), roller, t.def.name);
         }
       }
     }

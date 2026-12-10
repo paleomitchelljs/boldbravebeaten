@@ -12,7 +12,8 @@
   const Sprites = UI.Sprites;
 
   const ATTR_BLURB = { STR: 'Force: damage, grappling, carrying heavy gear', CON: 'Toughness: shock, bleeding, poison; regeneration with WIL', DEX: 'Aim, parry, locks, traps', SPD: 'Initiative, AP, movement, stealth', INT: 'Magic, lore, deception', WIL: 'Resolve: acting through wounds, coming round, regeneration, resisting magic', WIS: 'Perception, reading people', CHA: 'Charm, appeal, bargaining' };
-  const NOUNS = ['fire', 'frost', 'storm', 'earth', 'force', 'life', 'death', 'mind'];
+  // Standard spells (tier I, no school feat needed) a new caster may start with.
+  const STANDARD = () => Object.entries(G.CONFIG.magic.book.spells).filter(([, d]) => d.tier === 1 && !d.signature).map(([id]) => id);
   const SIZE = () => G.CONFIG.game.party.size;
   const keyOf = (hero) => hero.id || hero.name;
   // The start cities (start.yaml starts); the draft holds the one picked, Isdi (`start`) until the player says otherwise.
@@ -103,7 +104,7 @@
     if (!m.name.trim()) p.push('needs a name');
     if (spent(m) !== pool) p.push(`spend all ${pool} attribute points (${spent(m)} spent)`);
     for (const s of skipped) p.push(`${(G.DATA.FEATS[s.f] || {}).name || s.f}: ${s.why.toLowerCase()}`);
-    if (m.feats.some((f) => /^verb_/.test(f)) && !(m.nouns || []).length) p.push('a caster needs a word');
+    if (((m.skills || {}).arcane || 0) > 0 && !(m.spells || []).length) p.push('a caster needs a spell');
     void c;
     return p;
   }
@@ -171,7 +172,7 @@
       const bad = skipped.find((s) => s.f === id);
       return h('span', { class: 'chip feat-chip' + (bad ? ' warn' : ''), title: bad ? bad.why : (G.DATA.FEATS[id] || {}).effect || '' },
         name(id),
-        h('button', { class: 'chip-x', 'aria-label': `Remove ${name(id)}`, onclick: () => { m.feats.splice(i, 1); if (!m.feats.some((f) => /^verb_/.test(f))) m.nouns = []; set(); } }, icon('close', 9)));
+        h('button', { class: 'chip-x', 'aria-label': `Remove ${name(id)}`, onclick: () => { m.feats.splice(i, 1); set(); } }, icon('close', 9)));
     });
     const ui = game.ui.createTree || (game.ui.createTree = {});
     return h('section', { class: 'stack tight' },
@@ -217,8 +218,9 @@
         h('button', { class: 'step', disabled: m.attrs[a] <= P.attrMin, 'aria-label': `Lower ${a}`, onclick: () => { m.attrs[a]--; set(); } }, icon('minus', 10)),
         h('span', { class: 'num val' }, m.attrs[a]),
         h('button', { class: 'step', disabled: m.attrs[a] >= P.attrMax || left <= 0, 'aria-label': `Raise ${a}`, onclick: () => { m.attrs[a]++; set(); } }, icon('plus', 10))));
-    const casts = m.feats.some((f) => /^verb_/.test(f));
-    const nouns = NOUNS.concat((m.nouns || []).filter((n) => !NOUNS.includes(n)));
+    const casts = ((m.skills || {}).arcane || 0) > 0;
+    const book = G.CONFIG.magic.book.spells;
+    const spells = STANDARD().concat((m.spells || []).filter((n) => !STANDARD().includes(n)));
     return h('div', { class: 'create-grid' },
       h('div', { class: 'create-doll' },
         h('div', { class: 'alcove big' }, Sprites.figure(c, 7)),
@@ -231,8 +233,8 @@
         skillEditor(game, m, c),
         featEditor(game, m, c, skipped),
         casts ? h('section', { class: 'stack tight' },
-          h('div', { class: 'row spread' }, h('span', { class: 'label' }, 'Words known'), tip('Nouns are found in the world, in books and from teachers. A caster begins knowing at least one.', 'Words')),
-          h('div', { class: 'row wrap' }, nouns.map((n) => { const on = (m.nouns || []).includes(n); return h('button', { class: 'chip' + (on ? ' ok' : ''), 'aria-pressed': String(on), onclick: () => { m.nouns = on ? m.nouns.filter((x) => x !== n) : (m.nouns || []).concat(n); set(); } }, n); }))) : null,
+          h('div', { class: 'row spread' }, h('span', { class: 'label' }, 'Spells known'), tip('Standard spells any caster may know. More come from spell books and teachers. A caster begins knowing at least one.', 'Spells')),
+          h('div', { class: 'row wrap' }, spells.map((n) => { const on = (m.spells || []).includes(n); return h('button', { class: 'chip' + (on ? ' ok' : ''), 'aria-pressed': String(on), onclick: () => { m.spells = on ? m.spells.filter((x) => x !== n) : (m.spells || []).concat(n); set(); } }, book[n].name); }))) : null,
         gearEditor(game, m, c)));
   }
 

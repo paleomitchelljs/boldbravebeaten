@@ -75,13 +75,11 @@ test('spell points: a rest brings them back, each spent point wears spWeary off 
   assert.equal(Magic.maxSP(mage), full);
 });
 
-test('a caster with Raise and Fire has a wall of fire to cast', () => {
-  // Jabiku had a wall until 2026-11-01 (now Life with Move); taught here instead.
+test('a caster taught Wall of Fire has it to cast', () => {
   const w = fresh(7);
   const j = World.party(w).find((c) => c.name === 'Jabiku');
-  j.feats.verb_raise = 1;
-  j.nouns = j.nouns.concat(['fire']);
-  const o = Magic.spellOptions(j).find((x) => x.spellKey === 'raise+fire');
+  j.spells = j.spells.concat(['fire_wall']);
+  const o = Magic.spellOptions(j).find((x) => x.spellKey === 'fire_wall');
   assert.ok(o && o.spell.shape === 'wall' && o.spell.wall === 'fireWall');
 });
 

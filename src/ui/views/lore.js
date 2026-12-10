@@ -8,7 +8,7 @@
   const R = G.Ritual;
 
   function lui(app) {
-    return app.ui.lore || (app.ui.lore = { caster: null, kind: 'seek', noun: '', subject: '', tier: 'moderate', patient: '', spell: '', target: '', trueName: '', busy: false });
+    return app.ui.lore || (app.ui.lore = { caster: null, kind: 'seek', elem: '', subject: '', tier: 'moderate', patient: '', spell: '', target: '', trueName: '', busy: false });
   }
 
   function lore(app) {
@@ -31,13 +31,13 @@
     if (!ui.caster || !s.characters[ui.caster]) ui.caster = (casters.find((c) => Object.keys(CONFIG.ritual.kinds).some((k) => R.knows(c, k))) || casters[0]).id;
     const c = s.characters[ui.caster];
     const K = CONFIG.ritual.kinds[ui.kind];
-    const nouns = R.nounsFor(c, ui.kind);
-    if (K.nouns && !nouns.includes(ui.noun)) ui.noun = nouns[0] || '';
+    const elems = R.elemsFor(c, ui.kind);
+    if (K.elems && !elems.includes(ui.elem)) ui.elem = elems[0] || '';
     const spells = ui.kind === 'prepare' ? R.preparable(c) : [];
     if (ui.kind === 'prepare' && !spells.some((o) => o.spellKey === ui.spell)) ui.spell = spells[0] ? spells[0].spellKey : '';
     const spell = spells.find((o) => o.spellKey === ui.spell) || null;
     const spec = () => ({
-      kind: ui.kind, noun: K.nouns ? ui.noun : null, subject: ui.subject, tier: ui.tier,
+      kind: ui.kind, elem: K.elems ? ui.elem : null, subject: ui.subject, tier: ui.tier,
       patient: ui.kind === 'mend' ? s.characters[ui.patient || c.id] : null,
       spell, target: ui.kind === 'prepare' ? s.characters[ui.target || c.id] : null, trueName: ui.trueName || null,
     });
@@ -52,7 +52,7 @@
       h('div', { class: 'grid-2' },
         field('Caster', 'r-caster', select('r-caster', ui.caster, casters.map((x) => [x.id, x.name]), set('caster'))),
         field('Ritual', 'r-kind', select('r-kind', ui.kind, Object.entries(CONFIG.ritual.kinds).map(([id, x]) => [id, `${x.name}${R.knows(c, id) ? '' : ` (needs ${x.needs})`}`]), set('kind'))),
-        K.nouns ? field('Noun', 'r-noun', nouns.length ? select('r-noun', ui.noun, nouns.map((n) => [n, CONFIG.magic.words[n].name]), set('noun')) : h('span', { class: 'muted small' }, 'None known that fits')) : null,
+        K.elems ? field('Element', 'r-elem', elems.length ? select('r-elem', ui.elem, elems.map((n) => [n, CONFIG.magic.book.elements[n].name]), set('elem')) : h('span', { class: 'muted small' }, 'None known that fits')) : null,
         K.reveals ? field('Subject', 'r-subject', h('input', { id: 'r-subject', list: 'r-subjects', value: ui.subject, placeholder: K.subject, oninput: (e) => { ui.subject = e.target.value; } })) : null,
         K.reveals ? h('datalist', { id: 'r-subjects' }, subjects.map((x) => h('option', { value: x }))) : null,
         ui.kind === 'mend' ? field('Patient', 'r-patient', select('r-patient', ui.patient || c.id, party(app).map((x) => [x.id, `${x.name}${C.woundLoad(x) ? ` (wounds ${C.woundLoad(x)})` : ''}`]), set('patient'))) : null,
@@ -95,7 +95,7 @@
         h('p', { class: 'small muted' }, `${s.secrets.length} written, ${s.secrets.filter((x) => !x.revealed).length} still hidden.`),
         h('button', { class: 'small', onclick: () => { ui.showSecrets = true; app.render(); } }, 'Show the GM\'s secrets'));
     }
-    const kinds = ['read', 'seek', 'divine', 'speak'].concat(Object.keys(CONFIG.magic.words).filter((n) => CONFIG.magic.words[n].kind === 'noun').map((n) => 'seek:' + n));
+    const kinds = ['read', 'seek', 'divine', 'speak'].concat(Object.keys(CONFIG.magic.book.elements).map((n) => 'seek:' + n));
     const row = (x) => h('tr', null,
       h('td', null, h('input', { value: x.subject, 'aria-label': 'Subject', onchange: (e) => { x.subject = e.target.value; app.save(); app.render(); } })),
       h('td', null, h('input', { value: (x.reveals || []).join(', '), 'aria-label': 'Revealed by', title: 'read, seek, seek:force, divine, speak…', onchange: (e) => { x.reveals = e.target.value.split(',').map((t) => t.trim()).filter(Boolean); app.save(); } })),

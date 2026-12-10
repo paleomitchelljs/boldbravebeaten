@@ -93,9 +93,9 @@
     // computeHit's expectation is over the contest's margins (a blow nobody defends) and the places it lands.
     let v = (h.sev || 0) * WOUND_V + (h.bleed || 0) * BLEED_V + (h.winding || 0) + (h.stamina || 0);
     if (option.venom && h.pts > 0 && !h.noBleed) v += Math.min(option.venom.con, 2) * option.venom.beats * 3;
-    // A spell's after-effects (Magic: noun onHit), if anything got through.
-    if (option.spell && option.spell.noun && harms(h)) {
-      const H = (G.CONFIG.magic.words[option.spell.noun] || {}).onHit || {};
+    // A spell's after-effects (its element's onHit), if anything got through.
+    if (option.spell && option.spell.elem && harms(h)) {
+      const H = (G.CONFIG.magic.book.elements[option.spell.elem] || {}).onHit || {};
       const conds = G.Conditions ? G.Conditions : null;
       if (H.cond && conds && !conds.has(target, H.cond)) v += conditionWorth(H.cond) * 0.36; // an after-effect: a third of a cast one's worth
       if (H.corrode && target.armor && target.armor.durability > 0) v += option.spell.magnitude * 0.8;
@@ -543,16 +543,16 @@
     return v;
   }
 
-  // What a heal (Give + Life) or a cleansing ward (Take + an element on an ally) is worth on a creature: mending
+  // What a heal or a cleansing ward (an element's ward on an ally) is worth on a creature: mending
   // plus the conditions it would lift.
   function restoreValue(a, s, share, enc) {
     if (!a || a.status.dead) return 0;
     let v = 0;
-    for (const n of s.nouns || [s.noun]) {
+    for (const n of s.elem ? [s.elem] : []) {
       if (s.heals) v += mendValue(a, s, share);
       const lifts = (s.heals ? [] : G.Magic.curesOf(n)).concat(s.cures || []);
       for (const k of lifts) if (G.Conditions.has(a, k)) v += conditionWorth(k) * Math.max(1, (G.Conditions.get(a, k) || {}).mag || 1);
-      if (!s.heals && (G.CONFIG.magic.words[n] || {}).curesPoison && G.Conditions.has(a, 'poisoned')) v += conditionWorth('poisoned');
+      if (!s.heals && (G.CONFIG.magic.book.elements[n] || {}).curesPoison && G.Conditions.has(a, 'poisoned')) v += conditionWorth('poisoned');
     }
     return v;
   }
@@ -560,7 +560,7 @@
   // Spell points to hold back: a caster who can raise the dead keeps enough for it until a body
   // lies within reach (then the raise itself may spend them).
   function spReserve(enc, chars, id, la) {
-    const raise = (la.spells || []).find((o) => o.spell.shape === 'raise' && !o.spell.mod && !o.power);
+    const raise = (la.spells || []).find((o) => o.spell.shape === 'raise' && !o.power);
     if (!raise) return 0;
     const body = enc.ids.some((o2) => chars[o2] && chars[o2].status.dead && !chars[o2].vanished && !chars[o2].raised);
     return body ? 0 : raise.spCost;
@@ -649,7 +649,7 @@
         // back: a blow's worth if I have wounds for it to mend, half if I am worn down, a quarter otherwise. With
         // Burst, everyone round the square: friends count against it.
         const back = C.woundLoad(c) > 0 ? 1 : c.stamina < C.maxStamina(c) * 0.6 ? 0.5 : 0.25;
-        const blow = (f, d) => (C.tireless(chars[f]) ? 0 : hitValue(c, chars[f], { kind: 'strike', motion: 'spell', label: o.label, spell: { element: s.element, noun: s.noun, magnitude: s.magnitude }, damage: [0, 0, 0] }, Math.max(1, d)));
+        const blow = (f, d) => (C.tireless(chars[f]) ? 0 : hitValue(c, chars[f], { kind: 'strike', motion: 'spell', label: o.label, spell: { element: s.element, elem: s.elem, magnitude: s.magnitude }, damage: [0, 0, 0] }, Math.max(1, d)));
         if (s.radius) {
           for (const p of o.maxRange === 0 ? [me] : foes.map(posOf)) {
             const d = Combat.dist(me, p);
@@ -666,7 +666,7 @@
         const key = s.cond;
         for (const t of o.targets) {
           if (!t.inReach) continue;
-          // Give + Death on a hurt undead friend mends it.
+          // Wither on a hurt undead friend mends it.
           if (s.undeadMend && !foes.includes(t.id) && G.Magic.undead(chars[t.id]) && C.woundLoad(chars[t.id]) > 0) { consider(Math.min(3, C.woundLoad(chars[t.id])) * 8, cast({ target: t.id }), o); continue; }
           if (!foes.includes(t.id)) continue;
           const foe = chars[t.id];
@@ -728,7 +728,7 @@
           consider(v, cast({ target: t.id }), o);
         }
       } else if (s.shape === 'revive') {
-        // Raise + Life: one of mine who died in this fight and can still be called back.
+        // Call Back: one of mine who died in this fight and can still be called back.
         for (const t of o.targets) if (t.inReach && chars[t.id].status.dead && G.Magic.revivable(enc, chars[t.id])) consider(60, cast({ target: t.id }), o);
       } else if (s.shape === 'boon') {
         const key = s.cond;

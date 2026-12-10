@@ -28,7 +28,7 @@
     { file: 'enchantments.yaml', install: (d) => replaceObject(G.DATA.ENCHANTMENTS, d) },
     { file: 'weapons.yaml', install: (d) => replaceObject(G.DATA.WEAPONS, d) },
     { file: 'feats.yaml', install: installFeats },
-    { file: 'spells.yaml', install: (d) => replaceObject(G.CONFIG.magic.words, d) },
+    { file: 'spells.yaml', install: (d) => replaceObject(G.CONFIG.magic.book, d) },
     { file: 'monsters.yaml', install: (d) => replaceObject(G.Enemies.MONSTERS, d) },
     { file: 'foes.yaml', install: (d) => replaceObject(G.Enemies.TEMPLATES, d) },
     // Game content (kept in Content.world.<key>).
@@ -161,46 +161,48 @@
         else if (!(D.ENCHANTMENTS[x].kinds || []).includes(kind)) err(`${where}: enchantment "${x}" can't be laid on a ${kind}`);
       }
     };
-    // An item's power names spell words that make a spell together.
+    const book = G.CONFIG.magic.book;
+    const spellIds = book.spells || {};
+    const spellOk = (where, id) => { if (!has(spellIds, id)) err(`${where}: spell "${id}" is not in spells.yaml`); };
+    // An item's or a monster's power names a spell.
     const powerOk = (where, p) => {
-      const words = G.CONFIG.magic.words;
       if (!p.name) err(`${where}: power needs a name`);
-      if (!words[p.verb] || words[p.verb].kind !== 'verb') err(`${where}: power verb "${p.verb}" is not in spells.yaml`);
-      else if (p.noun != null && (!words[p.noun] || words[p.noun].kind !== 'noun')) err(`${where}: power noun "${p.noun}" is not in spells.yaml`);
-      else if (G.Magic && !G.Magic.effectsOf(p.verb, p.noun || null).some((e) => (!p.aim || e.aim === p.aim) && (!p.mod || G.Magic.combines(p.verb, p.noun || null, p.mod)))) err(`${where}: ${p.verb}${p.noun ? ' + ' + p.noun : ''}${p.mod ? ' + ' + p.mod : ''}${p.aim ? ` (${p.aim})` : ''} makes no spell`);
+      spellOk(where, p.spell);
     };
-    // The spell words (spells.yaml): what each verb does with each noun names a shape, and the things it leaves exist.
+    // The spells (spells.yaml): school, tier, shape, element, and the things they leave, exist.
     {
-      const words = G.CONFIG.magic.words;
-      const shapes = words.shapes || {};
-      const effOk = (where, e) => {
+      const shapes = book.shapes || {}, els = book.elements || {}, schools = book.schools || {};
+      const kinds = ((W.items && W.items.components) || {}).kinds;
+      for (const [id, e] of Object.entries(spellIds)) {
+        const where = `spells.${id}`;
+        if (!e.name) err(`${where}: needs a name`);
+        if (!has(schools, e.school)) err(`${where}: school "${e.school}" is not in spells.yaml schools`);
+        if (![1, 2, 3, 4].includes(e.tier)) err(`${where}: tier is 1-4`);
         if (!e.shape || !shapes[e.shape]) err(`${where}: shape "${e.shape}" is not in spells.yaml shapes`);
+        if (e.elem && !els[e.elem]) err(`${where}: elem "${e.elem}" is not in spells.yaml elements`);
         if (e.aim && !['foe', 'ally', 'any', 'ground'].includes(e.aim)) err(`${where}: aim "${e.aim}" unknown`);
         for (const k of [e.cond].concat(e.cures || [])) if (k && !G.CONFIG.conditions[k]) err(`${where}: condition "${k}" unknown`);
         for (const k of [e.ground, e.wall, e.terrain]) if (k && !G.CONFIG.terrain[k]) err(`${where}: terrain "${k}" unknown`);
-        if (e.ward && e.ward !== 'magic' && !(words[e.ward] && words[e.ward].kind === 'noun')) err(`${where}: ward "${e.ward}" is no noun`);
-        for (const r of [e.raise].concat((e.better || []).map((b) => b.raise))) if (r && !(G.CONFIG.magic.raise || {})[r]) err(`${where}: raise "${r}" is not in CONFIG.magic.raise`);
-        for (const b of e.better || []) if (!has(D.FEATS, b.feat)) err(`${where}: feat "${b.feat}" unknown`);
+        if (e.ward && e.ward !== 'magic' && !els[e.ward]) err(`${where}: ward "${e.ward}" is no element`);
+        for (const r of [e.raise].concat((e.better || []).map((x) => x.raise))) if (r && !(G.CONFIG.magic.raise || {})[r]) err(`${where}: raise "${r}" is not in CONFIG.magic.raise`);
+        for (const x of e.better || []) if (!has(D.FEATS, x.feat)) err(`${where}: feat "${x.feat}" unknown`);
         if (e.monster && e.monster !== 'elemental' && !has(G.Enemies.MONSTERS, e.monster)) err(`${where}: monster "${e.monster}" unknown`);
         if (e.only && !['undead', 'living', 'outsider'].includes(e.only)) err(`${where}: only "${e.only}" unknown`);
-      };
-      for (const [k, w] of Object.entries(words)) {
-        if (k === 'shapes') continue;
-        if (!['verb', 'noun', 'mod'].includes(w.kind)) { err(`spells.${k}: kind "${w.kind}" unknown`); continue; }
-        if (w.feat && !has(D.FEATS, w.feat)) err(`spells.${k}: feat "${w.feat}" is not in feats.yaml`);
-        if (w.alone) effOk(`spells.${k}.alone`, w.alone);
-        for (const p of w.pairs || []) if (!words[p] || words[p].kind !== 'verb') err(`spells.${k}: pair "${p}" is no verb`);
-        for (const [v, list] of Object.entries(w.does || {})) {
-          if (!words[v] || words[v].kind !== 'verb') err(`spells.${k}.does: "${v}" is no verb`);
-          [].concat(list).forEach((e, i) => effOk(`spells.${k}.does.${v}[${i}]`, e));
+        if (!Array.isArray(e.components) || !e.components.length) err(`${where}: needs components`);
+        for (const c of e.components || []) {
+          const [kind, grade] = String(c).split('/');
+          if (kinds && !has(kinds, kind)) err(`${where}: component kind "${kind}" is not in items.yaml components.kinds`);
+          if (grade && ![1, 2, 3].includes(+grade)) err(`${where}: component "${c}": grade is 1-3`);
+          if (!Object.values(goods).some((g) => g.component && g.component.kind === kind && g.component.grade >= (+grade || 1))) err(`${where}: no good serves "${c}"`);
         }
-        for (const s2 of w.shapes || []) if (!shapes[s2]) err(`spells.${k}: shape "${s2}" unknown`);
       }
-      // Tradition feats name words that exist.
+      // School feats name spells, schools, shapes and elements that exist.
       for (const f of Object.values(D.FEATS)) for (const r of (f.spell && [].concat(f.spell.match || [])) || []) {
-        if (r.verb && !(words[r.verb] && words[r.verb].kind === 'verb')) err(`feats.${f.id}.spell: verb "${r.verb}" unknown`);
-        for (const n of [].concat(r.noun || [])) if (!(words[n] && words[n].kind === 'noun')) err(`feats.${f.id}.spell: noun "${n}" unknown`);
-        if (r.mod && !(words[r.mod] && words[r.mod].kind === 'mod')) err(`feats.${f.id}.spell: modifier "${r.mod}" unknown`);
+        for (const x of [].concat(r.spell || [])) spellOk(`feats.${f.id}.spell`, x);
+        for (const x of [].concat(r.school || [])) if (!has(schools, x)) err(`feats.${f.id}.spell: school "${x}" unknown`);
+        for (const x of [].concat(r.shape || [])) if (!shapes[x]) err(`feats.${f.id}.spell: shape "${x}" unknown`);
+        for (const x of [].concat(r.elem || [])) if (!els[x]) err(`feats.${f.id}.spell: elem "${x}" unknown`);
+        for (const k of Object.keys(r)) if (!['spell', 'school', 'shape', 'aim', 'elem'].includes(k)) err(`feats.${f.id}.spell: match key "${k}" unknown`);
       }
     }
     // Effect keys (src/rules/effects.js): a key no rule reads is a typo or a retired mechanic.
@@ -281,7 +283,8 @@
       for (const w of m.weapons || []) if (!has(D.WEAPONS, w)) err(`monsters.${id}: weapon "${w}" is not in weapons.yaml`);
       for (const f of Object.keys(m.feats || {})) if (!has(D.FEATS, f)) err(`monsters.${id}: feat "${f}" is not in feats.yaml`);
       for (const f of m.featPrefs || []) if (!has(D.FEATS, f)) err(`monsters.${id}: featPrefs "${f}" is not in feats.yaml`);
-      for (const n of m.nouns || []) if (!(G.CONFIG.magic.words[n] && G.CONFIG.magic.words[n].kind === 'noun')) err(`monsters.${id}: noun "${n}" is not in spells.yaml`);
+      for (const x of m.spells || []) spellOk(`monsters.${id}`, x);
+      if (m.nouns) err(`monsters.${id}: nouns retired; list spells`);
       (m.powers || []).forEach((p, i) => powerOk(`monsters.${id}.powers[${i}]`, p));
       if (m.faction && !has(factions, m.faction)) err(`monsters.${id}: faction "${m.faction}" is not in factions.yaml`);
       if (m.loot && !has(tables, m.loot)) err(`monsters.${id}: loot table "${m.loot}" is not in items.yaml`);
@@ -342,6 +345,7 @@
         const slots = ((G.CONFIG.game || {}).wornSlots || []);
         if (slots.length && !slots.some((w) => w.id === g.slot || w.takes === g.slot)) err(`items.goods.${id}: trinket slot "${g.slot}" is not in rules.yaml game.wornSlots`);
         if (g.power) powerOk(`items.goods.${id}`, g.power);
+        if (g.teaches) for (const x of [].concat(g.teaches.spells || [])) spellOk(`items.goods.${id}.teaches`, x);
       }
     }
     for (const [id, t] of Object.entries(tables)) t.forEach((e, i) => gearSpecOk(`items.tables.${id}[${i}]`, e));
@@ -387,8 +391,7 @@
         if (b.wound && !['P', 'S', 'B'].includes(b.wound.kind)) err(`${at}: blow.wound.kind is P, S or B`);
       }
       if (E.element) {
-        const w = G.CONFIG.magic.words[E.element.noun];
-        if (!w || w.kind !== 'noun') err(`${at}: element noun "${E.element.noun}" is not in spells.yaml`);
+        if (!(G.CONFIG.magic.book.elements || {})[E.element.elem]) err(`${at}: element "${E.element.elem}" is not in spells.yaml elements`);
         if (!num(E.element.mag)) err(`${at}: element.mag must be a number`);
       }
       if (E.terrain && !(G.CONFIG.terrain || {})[E.terrain]) err(`${at}: terrain "${E.terrain}" is not in CONFIG.terrain`);
@@ -509,7 +512,7 @@
     }
     for (const p of [].concat(S.presets || [], S.recruits || [], ...(S.trials || []).map((t) => t.party || []))) {
       for (const f of p.feats || []) if (!has(D.FEATS, f)) err(`start: ${p.name}'s feat "${f}" unknown`);
-      for (const n of p.nouns || []) if (!(G.CONFIG.magic.words[n] && G.CONFIG.magic.words[n].kind === 'noun')) err(`start: ${p.name}'s noun "${n}" is not in spells.yaml`);
+      for (const x of p.spells || []) spellOk(`start: ${p.name}`, x);
       skillsOk(`start: ${p.name}'s skills`, p.skills);
     }
     // A caster whose first weapon takes both hands cannot cast (a spell needs a free hand) without Battle Casting,
@@ -517,13 +520,13 @@
     for (const p of [].concat(S.presets || [], ...(S.trials || []).map((t) => t.party || []))) {
       const kit = (S.kits || []).find((k) => k.id === p.kit) || {};
       const first = p.weaponItems ? p.weaponItems[0] && p.weaponItems[0].weapon : kit.wield;
-      if ((p.feats || []).some((f) => /^verb_/.test(f)) && first && (D.WEAPONS[first] || {}).hands === 2 && !(D.WEAPONS[first] || {}).focus && !(p.feats || []).includes('battle_casting')) err(`start: ${p.name} knows spells but wields a two-handed ${first}, so cannot cast (take battle_casting or a one-handed weapon)`);
+      if ((p.spells || []).length && first && (D.WEAPONS[first] || {}).hands === 2 && !(D.WEAPONS[first] || {}).focus && !(p.feats || []).includes('battle_casting')) err(`start: ${p.name} knows spells but wields a two-handed ${first}, so cannot cast (take battle_casting or a one-handed weapon)`);
     }
     for (const t of S.trials || []) {
       if (t.go && !has(places, t.go.to)) err(`start.trials.${t.id}: go to unknown place "${t.go.to}"`);
       for (const p of t.party || []) {
         for (const f of p.feats || []) if (!has(D.FEATS, f)) err(`start.trials.${t.id}.${p.name}: feat "${f}" unknown`);
-        for (const n of p.nouns || []) if (!(G.CONFIG.magic.words[n] && G.CONFIG.magic.words[n].kind === 'noun')) err(`start: ${p.name}'s noun "${n}" is not in spells.yaml`);
+        for (const x of p.spells || []) spellOk(`start.trials.${t.id}.${p.name}`, x);
         if (p.kit && !(S.kits || []).some((k) => k.id === p.kit)) err(`start.trials.${t.id}.${p.name}: kit "${p.kit}" unknown`);
         const sp = p.look && p.look.sprite;
         if (typeof sp === 'string' && sp.startsWith('art:') && !has(W.art || {}, sp.slice(4))) err(`start.trials.${t.id}.${p.name}: art "${sp.slice(4)}" unknown`);

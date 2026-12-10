@@ -6,8 +6,8 @@ bolt: {size: 48, frames: 8, ms: 83}
 impact: {size: 64, frames: 5}
 burst: {file: burst-fire.png, size: 96, frames: 12}
 flame: {file: flame.png, w: 64, h: 76, frames: 8, ms: 100}
-# The colour (bolt-<colour>.png, impact-<colour>.png) each spell noun takes. A noun not listed is arcane.
-nouns:
+# The colour (bolt-<colour>.png, impact-<colour>.png) each spell element (spells.yaml elements) takes; unlisted: arcane.
+elems:
   fire: fire
   frost: frost
   storm: lightning

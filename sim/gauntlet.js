@@ -225,8 +225,8 @@ const TILE = {
   ':': (enc, x, y) => T.add(enc, x, y, 'rough'),
   D: (enc, x, y) => T.add(enc, x, y, 'darkness'),
   '^': (enc, x, y) => T.add(enc, x, y, 'hot'),
-  F: (enc, x, y) => { const f = T.add(enc, x, y, 'rune', { noun: 'fire', mag: 3, side: 'enemy', hidden: true }); f.radius = 0; },
-  P: (enc, x, y) => { const f = T.add(enc, x, y, 'rune', { noun: 'earth', mag: 2, side: 'enemy', hidden: true }); f.radius = 0; },
+  F: (enc, x, y) => { const f = T.add(enc, x, y, 'rune', { elem: 'fire', mag: 3, side: 'enemy', hidden: true }); f.radius = 0; },
+  P: (enc, x, y) => { const f = T.add(enc, x, y, 'rune', { elem: 'earth', mag: 2, side: 'enemy', hidden: true }); f.radius = 0; },
 };
 
 function cells(room, ch) {

@@ -385,7 +385,7 @@
       // An area spell: a burst over the square it was aimed at.
       if (d.done && !prev.done.has(d) && d.type === 'cast' && d.at && !d.target && d.option && mv.burst) {
         const ox = game.ui.bs.arena ? game.ui.bs.arena.ox : 0, oy = game.ui.bs.arena ? game.ui.bs.arena.oy : 0;
-        mv.burst(d.at.x + ox, d.at.y + oy, d.option.noun || (d.option.spell && d.option.spell.noun) || 'force', i++ * 260);
+        mv.burst(d.at.x + ox, d.at.y + oy, (d.option.spell && d.option.spell.elem) || 'force', i++ * 260);
         continue;
       }
       if (!d.done || prev.done.has(d) || !d.target || !enc.pos[d.actor] || !enc.pos[d.target] || !AIMED.includes(d.type)) continue;
@@ -398,7 +398,7 @@
       const lc = (o.spell || o.ranged) && dist >= 2 && G.Terrain && enc.tiles ? G.Terrain.lineCheck(enc, a, b, 'missile') : null;
       const stop = lc && lc.blocked ? { x: lc.at.x + ox, y: lc.at.y + oy } : null;
       let land = t0 + 140;
-      if (o.spell) { mv.bolt(d.actor, d.target, '#d7b4ff', t0, o.spell.noun || o.noun || o.spell.element || 'force', { stop }); land = t0 + 200; }
+      if (o.spell) { mv.bolt(d.actor, d.target, '#d7b4ff', t0, o.spell.elem || o.spell.element || 'force', { stop }); land = t0 + 200; }
       else if (o.ranged) {
         const dur = Math.max(160, (stop ? Combat.dist(a, lc.at) : dist) * 45);
         mv.lunge(d.actor, b.x + ox, b.y + oy, t0, true);

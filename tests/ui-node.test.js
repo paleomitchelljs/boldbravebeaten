@@ -55,7 +55,7 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   for (let i = 0; i < 4; i++) { d.slot = i; show('create', 'edit slot ' + i); }
   assert.match(text(), /Gear/);
   d.slot = 2; show('create', 'spawnee');
-  assert.match(text(), /Words known/, 'a caster chooses words');
+  assert.match(text(), /Spells known/, 'a caster chooses spells');
   d.slot = 0;
   d.members[0].feats.pop();
   d.members[0].weaponItems = [{ weapon: 'warhammer', material: 'iron' }, { weapon: 'dagger' }];

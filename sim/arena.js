@@ -47,7 +47,7 @@ const ARMOR = {
 const ARMOR_FEATS = new Set(['light_armor_training', 'mail_mobility', 'mail_endurance', 'plate_mobility', 'plate_endurance']);
 
 // The fighting strategies (rebuilt 2026-11-14, archive/docs/melee/OVERHAUL.md step D): each is one of sim/lib.js's archetypes, or a
-// start.yaml hero's plan (attributes, weapons, skills, feats, nouns), so it names only feats and skills that exist (the
+// start.yaml hero's plan (attributes, weapons, skills, feats, spells), so it names only feats and skills that exist (the
 // old lists named retired ones and fought without them). The mind mage (Enchanter) is gone: no hero or archetype
 // plans one.
 const STRATEGY = {
@@ -68,7 +68,7 @@ function heroPlan(id) {
   const kit = ((B.Content.world.start || {}).kits || []).find((k) => k.id === h.kit) || {};
   const wi = h.weaponItems || [];
   return {
-    attrs: h.attrs, skills: h.skills, feats: h.feats, nouns: h.nouns, arrows: h.arrows || kit.arrows || 0,
+    attrs: h.attrs, skills: h.skills, feats: h.feats, spells: h.spells, arrows: h.arrows || kit.arrows || 0,
     weapon: wi[0] ? wi[0].weapon : kit.wield || null, sidearm: wi[1] ? wi[1].weapon : kit.sidearm || null,
     shield: h.shieldItem ? [h.shieldItem.shield, h.shieldItem.material || 'wood'] : h.shieldItem === null ? null : kit.shield ? [kit.shield, 'wood'] : null,
   };

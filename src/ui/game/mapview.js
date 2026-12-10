@@ -73,9 +73,9 @@
   };
 
   // Spell effects (data/fx.yaml; strips in art/fx): a bolt in flight, an impact where it lands, a burst over an area
-  // spell, a flame on a burning square. A spell noun picks the colour of its bolt and impact.
+  // spell, a flame on a burning square. A spell's element picks the colour of its bolt and impact.
   const FX = () => (G.Content && G.Content.world.fx) || null;
-  const fxColour = (noun) => { const d = FX(); return d ? (d.nouns || {})[noun] || 'arcane' : null; };
+  const fxColour = (el) => { const d = FX(); return d ? (d.elems || {})[el] || 'arcane' : null; };
   const fxImgs = {};
   function fxImg(file) {
     if (fxImgs[file]) return fxImgs[file];
@@ -323,13 +323,13 @@
     // A bolt: a square of colour, an arrow (opts.shape), or (element given, and the effect sheets there) a fireball,
     // frost shard or spark from art/effects with a flash where it lands. opts.dur: its flight in ms.
     // opts.stop: the square (map coordinates) a wall stops it at, short of `to`.
-    view.bolt = (from, to, color, delay, noun, opts) => {
-      const t0 = clock() + (delay || 0), colour = noun ? fxColour(noun) : null, stop = (opts && opts.stop) || null;
+    view.bolt = (from, to, color, delay, el, opts) => {
+      const t0 = clock() + (delay || 0), colour = el ? fxColour(el) : null, stop = (opts && opts.stop) || null;
       view.fx.push({ k: 'bolt', from, to, stop, color: color || '#ffe9a0', t0, dur: (opts && opts.dur) || (colour ? 320 : 200), colour, shape: opts && opts.shape });
       if (colour && !stop) view.fx.push({ k: 'flash', id: to, colour, t0: t0 + 320, dur: 300 });
     };
     // An area spell going off over a square (map coordinates).
-    view.burst = (x, y, noun, delay) => view.fx.push({ k: 'burst', x, y, colour: fxColour(noun), t0: clock() + (delay || 0), dur: 860 });
+    view.burst = (x, y, el, delay) => view.fx.push({ k: 'burst', x, y, colour: fxColour(el), t0: clock() + (delay || 0), dur: 860 });
     view.shudder = (id, delay) => view.fx.push({ k: 'shudder', id, t0: clock() + (delay || 0), dur: 300 });
     // A hit: the figure washes red and fades back (longer for a wound).
     view.hurt = (id, delay, wound) => view.fx.push({ k: 'hurt', id, t0: clock() + (delay || 0), dur: wound ? 520 : 360 });

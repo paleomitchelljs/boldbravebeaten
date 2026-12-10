@@ -91,7 +91,7 @@
       const r = await G.Combat.applyHit(enc, chars, a, v, o, roller, flags);
       log(enc, `${o.label} hits ${v.name}: ${r.text}`);
     }
-    if (E.element && G.Magic) await G.Magic.elementBlow(enc, chars, a, v, E.element.noun, E.element.mag, roller, E.element.name || def.label || 'The trap', { from: opts.from });
+    if (E.element && G.Magic) await G.Magic.elementBlow(enc, chars, a, v, E.element.elem, E.element.mag, roller, E.element.name || def.label || 'The trap', { from: opts.from });
     return { avoided: false };
   }
 
@@ -158,7 +158,7 @@
       const d = E.blow.damage, kinds = [['piercing', d[0]], ['cutting', d[1]], ['crushing', d[2]]].filter(([, n]) => n > 0).map(([k, n]) => `${k} ${n}`);
       bits.push(`a blow${E.blow.aim ? ` at the ${(names[E.blow.aim] || E.blow.aim).toLowerCase()}` : ''} (${kinds.join(', ')})`);
     }
-    if (E.element) bits.push(`${E.element.noun} ${E.element.mag}`);
+    if (E.element) bits.push(`${E.element.elem} ${E.element.mag}`);
     if (E.terrain) bits.push(((G.CONFIG.terrain[E.terrain] || {}).name || E.terrain).toLowerCase());
     if (E.to) bits.push('a drop to somewhere below');
     const who = (E.radius || 0) > 0 ? 'everyone near' : E.who === 'next' ? 'the one behind whoever sets it off' : 'whoever sets it off';

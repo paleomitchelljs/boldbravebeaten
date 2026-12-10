@@ -180,10 +180,12 @@
       lines.push(g.text);
       for (const f of g.sets || []) W.setFlag(world, f);
     } else if (g.kind === 'book') {
-      if (g.teaches && g.teaches.noun) {
-        if ((c.nouns || []).includes(g.teaches.noun)) return { ok: false, reason: `${c.name} already knows ${g.teaches.noun}.` };
-        c.nouns = (c.nouns || []).concat(g.teaches.noun);
-        lines.push(`${c.name} learns the word ${g.teaches.noun}.`);
+      if (g.teaches && g.teaches.spells) {
+        const S = G.CONFIG.magic.book.spells;
+        const fresh = g.teaches.spells.filter((x) => !(c.spells || []).includes(x));
+        if (!fresh.length) return { ok: false, reason: `${c.name} already knows what it teaches.` };
+        c.spells = (c.spells || []).concat(fresh);
+        lines.push(`${c.name} learns ${fresh.map((x) => S[x].name).join(' and ')}.`);
       }
       for (const s of g.reveals || []) { W.setFlag(world, s); lines.push('You work out what the marks mean.'); }
       W.removeGood(world, id, 1);

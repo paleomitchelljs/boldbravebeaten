@@ -202,19 +202,20 @@
 
   function magicEditor(app, c) {
     const M = G.Magic;
-    const words = G.CONFIG.magic.words;
-    const nouns = Object.keys(words).filter((k) => words[k].kind === 'noun');
+    const book = G.CONFIG.magic.book.spells;
+    const ids = Object.keys(book);
+    c.spells = c.spells || [];
     const max = M.maxSP(c);
     return h('div', { class: 'stack tight' },
       h('div', { class: 'row' },
         h('span', { class: 'label' }, 'Spell points'),
         h('span', { class: 'num' }, max ? `${M.availableSP(c)} usable · ${Math.max(0, max - (c.spSpent || 0))} / ${max} left` : '— (take Casting to gain a pool)'),
         c.spSpent ? h('button', { class: 'small', onclick: () => { c.spSpent = 0; app.save(); app.render(); } }, 'Restore') : null),
-      h('div', { class: 'row' }, h('span', { class: 'label' }, 'Nouns known'),
-        nouns.map((n) => h('label', { class: 'inline small', for: 'noun-' + n },
-          h('input', { id: 'noun-' + n, type: 'checkbox', checked: c.nouns.includes(n), onchange: (e) => { c.nouns = e.target.checked ? c.nouns.concat(n) : c.nouns.filter((x) => x !== n); app.save(); app.render(); } }),
-          words[n].name))),
-      h('p', { class: 'small muted' }, 'Verbs and modifiers come from Magic feats; nouns are found in the world. Spells and their costs appear under Actions and costs. Placeholder rules — see the Rules tab.'));
+      h('div', { class: 'row wrap' }, h('span', { class: 'label' }, 'Spells known'),
+        ids.map((n) => h('label', { class: 'inline small', for: 'spell-' + n },
+          h('input', { id: 'spell-' + n, type: 'checkbox', checked: c.spells.includes(n), onchange: (e) => { c.spells = e.target.checked ? c.spells.concat(n) : c.spells.filter((x) => x !== n); app.save(); app.render(); } }),
+          book[n].name))),
+      h('p', { class: 'small muted' }, 'Spells are learned from books and teachers. Their costs appear under Actions and costs. Placeholder rules — see the Rules tab.'));
   }
 
   function featsSection(app, c) {

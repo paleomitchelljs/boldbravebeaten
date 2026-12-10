@@ -23,7 +23,7 @@
     cloth: ['#7a5a3a', '#4f6b52', '#52607a', '#7a4f5a', '#6b5b7a', '#7a6d45'],
   };
 
-  // spec: { name, attrs, kit, feats: [ids], nouns: [ids], look: {sprite, tint (0-6), ...} }
+  // spec: { name, attrs, kit, feats: [ids], spells: [ids], look: {sprite, tint (0-6), ...} }
   function makeCharacter(spec) { return build(spec).c; }
   function build(spec) {
     const kits = (content().start || {}).kits || [];
@@ -56,7 +56,7 @@
     if (spec.level > 1) { c.level = spec.level; c.xp = xpFor(spec.level); }
     if (spec.bonusFeats) c.bonusFeats = spec.bonusFeats;
     const taken = growAlongPlan(c, spec);
-    c.nouns = (spec.nouns || []).slice();
+    c.spells = (spec.spells || []).slice();
     c.look = Object.assign({ skin: 1, hair: 1, cloth: 0, build: 1, sprite: null, tint: 0 }, spec.look || {}, { kit: spec.kit || (spec.look && spec.look.kit) || null });
     c.xp = xpFor(c.level || 1);
     c.control = 'manual';
@@ -247,7 +247,7 @@
     const shooters = archers.length ? archers : members;
     deal(S.arrows, shooters, 'arrows');
     deal(S.bodkins, shooters, 'bodkins');
-    const casters = members.filter((c) => (c.nouns || []).length || C.rank(c, 'ritualist'));
+    const casters = members.filter((c) => (c.spells || []).length || C.rank(c, 'ritualist'));
     const holders = casters.length ? casters : members;
     for (const [id, n] of Object.entries(S.components)) {
       for (let k = 0; k < n; k++) { const c = holders[k % holders.length]; c.inventory.components[id] = (c.inventory.components[id] || 0) + 1; }

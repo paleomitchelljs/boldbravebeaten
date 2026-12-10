@@ -1,26 +1,33 @@
-# The magic grammar (the user, 2026-11-08; archive/docs/melee/history/PROPOSALS.md §4): a spell is a verb and a noun (1 to 3 words with a
-# modifier, or a second verb: Summon + Bind). The verb says what happens, the noun what it happens to; nouns carry the
-# theme. Verbs and modifiers are studied (feat = the feat that teaches them); nouns are found in the world (c.nouns).
-# Cost = the sum of the words' costs.
+# Spells (docs/magic/OVERHAUL.md, the user 2026-12-10): named, fixed spells in six schools. No words: each spell
+# states its own shape and numbers.
 #
-# Each noun lists what each verb does with it (`does`): a shape the engine knows, and what it is aimed at (`aim`):
-#   foe, ally (or yourself), any (a creature on either side), ground (a square; the default for ground, wall, terrain,
-#   raise, summon, see). Where a verb does two things (Give Fire on a foe burns; on the ground, it covers the squares),
-#   each is its own spell in the cast menu. Other fields of an effect set what it leaves: cond (a condition), ground,
-#   wall, terrain (rules.yaml terrain), ward (a ward's kind), raise, monster, stack (a curse that stacks), only
-#   (undead, living, outsider: who it works on), undead: mend (Give Death mends the undead), and any shape number
-#   (mag, range, beats, radius, length, ticks) to set it for this pair.
-# A verb's `alone` is what it does with no noun (Bind holds a body still; Move steps through space; See reveals).
+# schools: id -> name.
+# shapes: what the engine does, with default numbers: mag (magnitude), range [min, max], ticks, radius, length, beats.
+# elements: what a spell is made of: element (the damage keyword Combat works out), name, hurt (blunt: a physical
+#   blow), onHit (what its blow leaves), curesPoison, wardBlocks (its ward turns the blow aside, not halves it).
+# spells: id -> name, school, tier (1-4), signature (only with the school's feat; M4), shape, aim (foe, ally, any,
+#   ground; default by shape), elem, components, and any shape number to override. Other fields: cond (a condition),
+#   stack (a curse that stacks), ground / wall / terrain (rules.yaml terrain), ward (its kind), raise, better
+#   ([{feat, raise}]), monster, only (undead, living, outsider), undead: mend, heals, cures, what (see), named (a known
+#   name), bound (a summons comes bound), gather (a long, exposed lead), delayed (breaks at round end), condMag, cost
+#   (spell points; default CONFIG.magic.tierCost).
+# components: one unit each, `kind` or `kind/grade` (items.yaml components; grade 1 when not given). Spent at prep (M3).
 
-# ---- Shapes: the base numbers of what a spell does (a pair may set its own) ----------------------------------
+schools:
+  necromancy: Necromancy
+  abjuration: Abjuration
+  enchantment: Enchantment
+  summoning: Summoning
+  elemental: Elemental
+  mysticism: Mysticism
+
 shapes:
-  kind: shapes
   bolt: {mag: 6, range: [1, 6]}            # a blow at one target, through the combat engine
-  area: {mag: 4, range: [0, 6], ticks: 10}     # a bolt made Wide: everyone within the radius (aimed at yourself: round you)
+  area: {mag: 4, range: [0, 6], ticks: 10}     # everyone within the radius of a square (aimed at yourself: round you)
   ground: {mag: 1, range: [1, 8], radius: 1, beats: 3}
   wall: {mag: 1, range: [1, 6], length: 3, beats: 3, ticks: 10}
   terrain: {mag: 0, range: [1, 6], length: 1, ticks: 10}
-  rune: {mag: 5, range: [0, 1], radius: 0, ticks: 10}  # a ground or terrain spell made Hidden
+  rune: {mag: 5, range: [0, 1], radius: 0, ticks: 10}  # waits unseen on a square till someone steps on it
   bane: {mag: 1, range: [1, 8], beats: 3}
   boon: {mag: 1, range: [0, 2], beats: 3, ticks: 5}
   mind: {mag: 1, range: [1, 6], beats: 2}
@@ -37,265 +44,112 @@ shapes:
   channel: {mag: 4, range: [0, 1], ticks: 5}
   see: {mag: 0, range: [0, 6], radius: 2, ticks: 5}
 
-# ---- Verbs ---------------------------------------------------------------------------------------------
-strike: {kind: verb, cost: 2, feat: verb_strike, name: Strike}
-give: {kind: verb, cost: 2, feat: verb_give, name: Give}
-take: {kind: verb, cost: 2, feat: verb_take, name: Take}
-move:
-  kind: verb
-  cost: 3
-  feat: verb_move
-  name: Move
-  alone: {shape: blink}
-raise: {kind: verb, cost: 3, feat: verb_raise, name: Raise}
-bind:
-  kind: verb
-  cost: 3
-  feat: verb_bind
-  name: Bind
-  alone: {shape: bane, aim: foe, cond: paralyzed, beats: 1}
-# Summon: whatever comes is simply in the world. Unbound it is frenzied (strikes the nearest body, friend or foe) for
-# as long as it stays; Summon + Bind brings it bound to the caster.
-summon: {kind: verb, cost: 4, feat: verb_summon, name: Summon, pairs: [bind]}
-# Shape: change a form (polymorph, petrify, illusions). Not built: no noun does anything with it yet.
-shape: {kind: verb, cost: 3, feat: verb_shape, name: Shape}
-see:
-  kind: verb
-  cost: 1
-  feat: verb_see
-  name: See
-  alone: {shape: see, what: hidden}
+elements:
+  fire: {element: fire, name: Fire, onHit: {cond: burning, beats: 2}}
+  frost: {element: frost, name: Frost, onHit: {cond: chilled, beats: 2}}
+  # Lightning runs through metal armor and leaps on.
+  storm: {element: lightning, name: Storm, onHit: {cond: shocked, beats: 1, chain: true}}
+  # Poison and rot: past armor, eating it and the gear in hand (CONFIG.magic.corrode).
+  decay: {element: decay, name: Decay, onHit: {cond: poisoned, beats: 3, corrode: true}, curesPoison: true}
+  force: {element: force, hurt: blunt, name: Force, onHit: {knockdown: true, push: 1}}
+  earth: {element: earth, hurt: blunt, name: Earth}
+  life: {element: life, name: Life}
+  # Spirit: past armor, searing the undead, only a chill to the living (stamina, never attributes).
+  death: {element: spirit, name: Death, wardBlocks: true}
+  speed: {element: body, name: Speed}
+  might: {element: body, name: Might}
+  grace: {element: body, name: Grace}
+  mind: {element: mind, name: Mind}
+  fear: {element: mind, name: Fear}
+  shadow: {element: shadow, name: Shadow}
+  magic: {element: magic, name: Magic}
+  outsider: {element: magic, name: Outsider}
+  name: {element: mind, name: Name}
 
-# ---- Nouns: elements ------------------------------------------------------------------------------------
-fire:
-  kind: noun
-  cost: 1
-  element: fire
-  name: Fire
-  onHit: {cond: burning, beats: 2}
-  does:
-    strike: {shape: bolt}
-    give: [{shape: bane, aim: foe, cond: burning, stack: true}, {shape: ground, ground: hot}]
-    take: {shape: ward, aim: ally, ward: fire}
-    raise: {shape: wall, wall: fireWall}
-    summon: {shape: summon, monster: elemental}
-frost:
-  kind: noun
-  cost: 1
-  element: frost
-  name: Frost
-  onHit: {cond: chilled, beats: 2}
-  does:
-    strike: {shape: bolt}
-    give: [{shape: bane, aim: foe, cond: frostbite, stack: true}, {shape: ground, ground: ice}]
-    take: {shape: ward, aim: ally, ward: frost}
-    raise: {shape: wall, wall: iceWall}
-    summon: {shape: summon, monster: elemental}
-# Storm: lightning (its damage keyword), which runs through metal armor and leaps on.
-storm:
-  kind: noun
-  cost: 1
-  element: lightning
-  name: Storm
-  onHit: {cond: shocked, beats: 1, chain: true}
-  does:
-    strike: {shape: bolt}
-    give: [{shape: bane, aim: foe, cond: shocked, stack: true}, {shape: ground, ground: charged}]
-    take: {shape: ward, aim: ally, ward: storm}
-    raise: {shape: wall, wall: stormWall}
-    summon: {shape: summon, monster: elemental}
-# Decay: poison and rot. Past armor, eating it and the gear in hand (CONFIG.magic.corrode).
-decay:
-  kind: noun
-  cost: 1
-  element: decay
-  name: Decay
-  onHit: {cond: poisoned, beats: 3, corrode: true}
-  curesPoison: true
-  does:
-    strike: {shape: bolt}
-    give: [{shape: bane, aim: foe, cond: poisoned, stack: true}, {shape: ground, ground: miasma}]
-    take: {shape: ward, aim: ally, ward: decay, cures: [corroded]}
-force:
-  kind: noun
-  cost: 1
-  element: force
-  hurt: blunt
-  name: Force
-  onHit: {knockdown: true, push: 1}
-  does:
-    strike: {shape: bolt}
-    # A shell of force: it takes spell and missile damage until it breaks (a ghost's touch too).
-    give: {shape: ward, aim: ally, ward: magic}
-    raise: {shape: wall, wall: forceWall}
-earth:
-  kind: noun
-  cost: 1
-  element: earth
-  hurt: blunt
-  name: Earth
-  does:
-    strike: {shape: bolt}
-    raise: {shape: wall, wall: stoneWall}
-    take: [{shape: terrain, terrain: pit}, {shape: boon, aim: ally, cond: levitating}]
-    summon: {shape: summon, monster: elemental}
+spells:
+  # ---- Elemental --------------------------------------------------------------------------------------------
+  fire_bolt: {name: Fire Bolt, school: elemental, tier: 1, shape: bolt, elem: fire, components: [wood, salt]}
+  frost_bolt: {name: Frost Bolt, school: elemental, tier: 1, shape: bolt, elem: frost, components: [salt, paper]}
+  shock: {name: Shock, school: elemental, tier: 1, shape: bolt, elem: storm, components: [hair, scale]}
+  stone_shot: {name: Stone Shot, school: elemental, tier: 1, shape: bolt, elem: earth, components: [stone, clay]}
+  kindle: {name: Kindle, school: elemental, tier: 1, shape: bane, elem: fire, cond: burning, stack: true, components: [wood]}
+  rime: {name: Rime, school: elemental, tier: 1, shape: bane, elem: frost, cond: frostbite, stack: true, components: [salt]}
+  static: {name: Static, school: elemental, tier: 1, shape: bane, elem: storm, cond: shocked, stack: true, components: [hair]}
+  burning_ground: {name: Burning Ground, school: elemental, tier: 2, shape: ground, elem: fire, ground: hot, components: [wood, wood, stone/2]}
+  ice_sheet: {name: Ice Sheet, school: elemental, tier: 2, shape: ground, elem: frost, ground: ice, components: [salt, salt, herb/2]}
+  charged_ground: {name: Charged Ground, school: elemental, tier: 2, shape: ground, elem: storm, ground: charged, components: [hair, scale, scale/2]}
+  fire_wall: {name: Wall of Fire, school: elemental, tier: 2, shape: wall, elem: fire, wall: fireWall, components: [wood, salt, stone/2]}
+  ice_wall: {name: Wall of Ice, school: elemental, tier: 2, shape: wall, elem: frost, wall: iceWall, components: [salt, paper, herb/2]}
+  storm_wall: {name: Wall of Storm, school: elemental, tier: 2, shape: wall, elem: storm, wall: stormWall, components: [hair, scale, scale/2]}
+  stone_wall: {name: Wall of Stone, school: elemental, tier: 2, shape: wall, elem: earth, wall: stoneWall, components: [stone, clay, stone/2]}
+  pit: {name: Pit, school: elemental, tier: 2, shape: terrain, elem: earth, terrain: pit, components: [clay, stone, stone/2]}
+  hailburst: {name: Hailburst, school: elemental, tier: 3, shape: area, elem: frost, radius: 1, ticks: 12.5, components: [salt, paper, herb/2, gem/2]}
+  fireball: {name: Fireball, school: elemental, tier: 3, signature: true, shape: area, elem: fire, radius: 1, ticks: 12.5, components: [wood, salt, stone/2, gem/2]}
+  thunderbolt: {name: Thunderbolt, school: elemental, tier: 3, signature: true, shape: bolt, elem: storm, mag: 9, gather: true, condMag: 2, components: [hair, scale, scale/2, gem/2]}
+  falling_fire: {name: Falling Fire, school: elemental, tier: 4, signature: true, shape: area, elem: fire, mag: 7, radius: 1, delayed: true, condMag: 2, components: [wood, salt, blood/3, gem/3]}
 
-# ---- Nouns: life and death -------------------------------------------------------------------------------
-life:
-  kind: noun
-  cost: 1
-  element: life
-  name: Life
-  does:
-    give: {shape: restore, aim: ally, heals: true}
-    take: {shape: bolt, range: [1, 1]}
-    move: [{shape: drain, aim: foe}, {shape: give, aim: ally}]
-    raise: {shape: revive, aim: ally}
-# Death: its harm is spirit's (past armor, searing the undead, only a chill to the living: stamina, never attributes).
-death:
-  kind: noun
-  cost: 1
-  element: spirit
-  name: Death
-  wardBlocks: true
-  does:
-    give: {shape: bane, aim: any, cond: withering, undead: mend}
-    take: [{shape: bolt, range: [1, 2]}, {shape: ward, aim: ally, ward: death}]
-    raise: {shape: raise, raise: skeleton, better: [{feat: raise_zombie, raise: zombie}, {feat: raise_mummy, raise: mummy}]}
-    bind: {shape: mind, aim: any, cond: controlled, only: undead}
-    summon: {shape: summon, monster: ghost}
+  # ---- Necromancy (death, and life) -------------------------------------------------------------------------
+  heal: {name: Heal, school: necromancy, tier: 1, shape: restore, aim: ally, elem: life, heals: true, components: [herb, blood]}
+  blight_touch: {name: Blight Touch, school: necromancy, tier: 1, shape: bolt, elem: life, range: [1, 1], components: [bone, blood]}
+  grave_chill: {name: Grave Chill, school: necromancy, tier: 1, shape: bolt, elem: death, range: [1, 2], components: [bone, hair]}
+  wither: {name: Wither, school: necromancy, tier: 1, shape: bane, aim: any, elem: death, cond: withering, undead: mend, components: [bone, blood]}
+  rot: {name: Rot, school: necromancy, tier: 1, shape: bolt, elem: decay, components: [bone, herb]}
+  poison: {name: Poison, school: necromancy, tier: 1, shape: bane, elem: decay, cond: poisoned, stack: true, components: [bone, herb]}
+  drain_life: {name: Drain Life, school: necromancy, tier: 2, shape: drain, elem: life, components: [blood, bone, blood/2]}
+  lifegift: {name: Lifegift, school: necromancy, tier: 2, shape: give, aim: ally, elem: life, components: [blood, herb, blood/2]}
+  mending_circle: {name: Mending Circle, school: necromancy, tier: 2, shape: restore, aim: ally, elem: life, heals: true, radius: 1, ticks: 7.5, components: [herb, herb, herb/2]}
+  miasma: {name: Miasma, school: necromancy, tier: 2, shape: ground, elem: decay, ground: miasma, components: [bone, herb, venom/2]}
+  raise_dead: {name: Raise Dead, school: necromancy, tier: 2, signature: true, shape: raise, elem: death, raise: skeleton, better: [{feat: raise_zombie, raise: zombie}, {feat: raise_mummy, raise: mummy}], components: [bone, bone, blood/2]}
+  call_back: {name: Call Back, school: necromancy, tier: 3, signature: true, shape: revive, aim: ally, elem: life, components: [blood, herb, blood/2, gem/2]}
+  command_undead: {name: Command Undead, school: necromancy, tier: 3, signature: true, shape: mind, aim: any, elem: death, cond: controlled, only: undead, components: [bone, blood, essence/2, gem/2]}
 
-# ---- Nouns: the body -----------------------------------------------------------------------------------
-speed:
-  kind: noun
-  cost: 1
-  element: body
-  name: Speed
-  does:
-    give: {shape: boon, aim: ally, cond: hasted}
-    take: {shape: bane, aim: foe, cond: slowed}
-might:
-  kind: noun
-  cost: 1
-  element: body
-  name: Might
-  does:
-    give: {shape: boon, aim: ally, cond: empowered}
-    take: {shape: bane, aim: foe, cond: enfeebled}
-grace:
-  kind: noun
-  cost: 1
-  element: body
-  name: Grace
-  does:
-    give: {shape: boon, aim: ally, cond: deft}
-    take: {shape: bane, aim: foe, cond: clumsy}
+  # ---- Abjuration -------------------------------------------------------------------------------------------
+  shield: {name: Shield, school: abjuration, tier: 1, shape: ward, aim: ally, elem: force, ward: magic, components: [paper, stone]}
+  ward_fire: {name: Ward against Fire, school: abjuration, tier: 1, shape: ward, aim: ally, elem: fire, ward: fire, components: [salt, stone]}
+  ward_frost: {name: Ward against Frost, school: abjuration, tier: 1, shape: ward, aim: ally, elem: frost, ward: frost, components: [salt, wood]}
+  ward_storm: {name: Ward against Storm, school: abjuration, tier: 1, shape: ward, aim: ally, elem: storm, ward: storm, components: [salt, clay]}
+  ward_decay: {name: Ward against Decay, school: abjuration, tier: 1, shape: ward, aim: ally, elem: decay, ward: decay, cures: [corroded], components: [salt, herb]}
+  ward_death: {name: Ward against Death, school: abjuration, tier: 1, shape: ward, aim: ally, elem: death, ward: death, components: [salt, bone]}
+  ward_fear: {name: Ward against Fear, school: abjuration, tier: 1, shape: ward, aim: ally, elem: fear, ward: fear, components: [salt, hair]}
+  dispel: {name: Dispel, school: abjuration, tier: 2, shape: dispel, aim: any, elem: magic, components: [salt, paper, silver/2]}
+  glyph_fire: {name: Glyph of Fire, school: abjuration, tier: 2, shape: rune, elem: fire, ground: hot, components: [salt, wood, stone/2]}
+  glyph_frost: {name: Glyph of Frost, school: abjuration, tier: 2, shape: rune, elem: frost, ground: ice, components: [salt, paper, herb/2]}
+  glyph_storm: {name: Glyph of Storm, school: abjuration, tier: 2, shape: rune, elem: storm, ground: charged, components: [salt, hair, scale/2]}
+  force_wall: {name: Wall of Force, school: abjuration, tier: 2, signature: true, shape: wall, elem: force, wall: forceWall, components: [stone, paper, silver/2]}
+  unweaving: {name: Unweaving, school: abjuration, tier: 3, signature: true, shape: dispel, elem: magic, components: [salt, paper, silver/2, gem/2]}
+  banish: {name: Banish, school: abjuration, tier: 3, signature: true, shape: banish, elem: outsider, only: outsider, components: [salt, silver/2, gem/2]}
 
-# ---- Nouns: mind and veil ------------------------------------------------------------------------------
-mind:
-  kind: noun
-  cost: 1
-  element: mind
-  name: Mind
-  does:
-    give: [{shape: mind, aim: foe, cond: calmed}, {shape: boon, aim: ally, cond: steadied}]
-    take: {shape: mind, aim: foe, cond: enraged}
-    bind: {shape: mind, aim: foe, cond: enthralled, only: living}
-# Fear (the user, 2026-11-08): the frightened can't come closer to the caster, and each turn must first step at least a
-# square farther away. Take + Fear on an ally lifts it and keeps it off.
-fear:
-  kind: noun
-  cost: 1
-  element: mind
-  name: Fear
-  does:
-    give: {shape: mind, aim: foe, cond: frightened}
-    take: {shape: ward, aim: ally, ward: fear}
-shadow:
-  kind: noun
-  cost: 1
-  element: shadow
-  name: Shadow
-  does:
-    give: [{shape: boon, aim: ally, cond: unseen}, {shape: ground, ground: darkness}]
+  # ---- Enchantment ------------------------------------------------------------------------------------------
+  calm: {name: Calm, school: enchantment, tier: 1, shape: mind, elem: mind, cond: calmed, components: [hair, paper]}
+  steady: {name: Steady, school: enchantment, tier: 1, shape: boon, aim: ally, elem: mind, cond: steadied, components: [hair, salt]}
+  goad: {name: Goad, school: enchantment, tier: 1, shape: mind, elem: mind, cond: enraged, components: [hair, blood]}
+  fear: {name: Fear, school: enchantment, tier: 1, shape: mind, elem: fear, cond: frightened, components: [bone, hair]}
+  hold: {name: Hold, school: enchantment, tier: 2, signature: true, shape: bane, cond: paralyzed, beats: 1, components: [hair, wood, herb/2]}
+  enthrall: {name: Enthrall, school: enchantment, tier: 3, signature: true, shape: mind, elem: mind, cond: enthralled, only: living, components: [hair, paper, herb/2, gem/2]}
+  name_binding: {name: Name-Binding, school: enchantment, tier: 4, signature: true, shape: mind, aim: any, elem: name, cond: controlled, named: true, components: [hair, ink, essence/3, gem/3]}
 
-# ---- Nouns: the arcane ---------------------------------------------------------------------------------
-magic:
-  kind: noun
-  cost: 1
-  element: magic
-  name: Magic
-  does:
-    give: {shape: channel, aim: ally}
-    take: [{shape: dispel, aim: any}, {shape: dispel}]
-    see: {shape: see, what: magic}
-# Outsider: any being from outside the world whose name you don't know (elementals, fiends). Nothing is summoned by
-# it: only elementals (Summon + an element) and ghosts (Summon + Death) come without a name.
-outsider:
-  kind: noun
-  cost: 1
-  element: magic
-  name: Outsider
-  does:
-    bind: {shape: mind, aim: any, cond: controlled, only: outsider}
-    take: {shape: banish, aim: foe, only: outsider}
-    see: {shape: see, what: outsider}
-# A name you know (c.knownNames): a person's or a kind of outsider's. Bind + a name holds what bears it far more surely;
-# Summon + an outsider's name calls that kind.
-name:
-  kind: noun
-  cost: 2
-  element: mind
-  name: Name
-  does:
-    bind: {shape: mind, aim: any, cond: controlled, named: true}
-    summon: {shape: summon, named: true}
+  # ---- Summoning --------------------------------------------------------------------------------------------
+  sense_outsiders: {name: Sense Outsiders, school: summoning, tier: 1, shape: see, elem: outsider, what: outsider, components: [salt, paper]}
+  summon_fire: {name: Summon Fire Elemental, school: summoning, tier: 2, shape: summon, elem: fire, monster: elemental, components: [clay, wood, stone/2]}
+  summon_frost: {name: Summon Frost Elemental, school: summoning, tier: 2, shape: summon, elem: frost, monster: elemental, components: [clay, salt, herb/2]}
+  summon_storm: {name: Summon Storm Elemental, school: summoning, tier: 2, shape: summon, elem: storm, monster: elemental, components: [clay, hair, scale/2]}
+  summon_earth: {name: Summon Earth Elemental, school: summoning, tier: 2, shape: summon, elem: earth, monster: elemental, components: [clay, stone, stone/2]}
+  bind_outsider: {name: Bind Outsider, school: summoning, tier: 2, signature: true, shape: mind, aim: any, elem: outsider, cond: controlled, only: outsider, components: [salt, clay, silver/2]}
+  summon_ghost: {name: Summon Ghost, school: summoning, tier: 3, signature: true, shape: summon, elem: death, monster: ghost, components: [bone, salt, essence/2, gem/2]}
+  call_by_name: {name: Call by Name, school: summoning, tier: 3, signature: true, shape: summon, elem: name, named: true, components: [clay, salt, essence/2, gem/2]}
 
-# ---- Modifiers ------------------------------------------------------------------------------------------
-# Wide: a bolt becomes an area round where it lands (or round the caster, aimed at their own square), a ground spell
-# covers more, a wall runs longer, a heal or a dispel reaches everyone near.
-wide:
-  kind: mod
-  cost: 2
-  radius: 1
-  length: 2
-  ticks: 2.5
-  area: true
-  feat: mod_wide
-  name: Wide
-  shapes: [bolt, ground, wall, terrain, restore, drain, dispel, see]
-far:
-  kind: mod
-  cost: 1
-  rangeMult: 2
-  feat: mod_far
-  name: Far
-  shapes: [bolt, ground, wall, terrain, bane, boon, mind, restore, revive, drain, give, ward, blink, raise, summon, dispel, banish]
-long:
-  kind: mod
-  cost: 1
-  beatsMult: 2
-  feat: mod_long
-  name: Long
-  shapes: [ground, wall, terrain, bane, boon, summon, mind, ward]
-strong: {kind: mod, cost: 2, mag: 3, feat: mod_strong, name: Strong, gather: true}  # gathered: a long lead, exposed (CONFIG.clock.exposes)
-# Hidden: a ground or terrain spell waits unseen on one square until someone steps on it (a rune or a trap).
-hidden:
-  kind: mod
-  cost: 1
-  hidden: true
-  feat: mod_hidden
-  name: Hidden
-  shapes: [ground, terrain]
-# Delayed (PROVISIONAL, the user's idea): more power for less aim. The area is marked for all to see and breaks at
-# the end of the round on whoever is still in it. It makes a bolt an area, as Wide does.
-delayed:
-  kind: mod
-  cost: 1
-  mag: 3
-  radius: 1
-  area: true
-  delayed: true
-  feat: mod_delayed
-  name: Delayed
-  shapes: [bolt]
+  # ---- Mysticism --------------------------------------------------------------------------------------------
+  force_bolt: {name: Force Bolt, school: mysticism, tier: 1, shape: bolt, elem: force, components: [paper, stone]}
+  haste: {name: Haste, school: mysticism, tier: 1, shape: boon, aim: ally, elem: speed, cond: hasted, components: [hair, scale]}
+  slow: {name: Slow, school: mysticism, tier: 1, shape: bane, elem: speed, cond: slowed, components: [hair, clay]}
+  strength: {name: Strength, school: mysticism, tier: 1, shape: boon, aim: ally, elem: might, cond: empowered, components: [blood, bone]}
+  enfeeble: {name: Enfeeble, school: mysticism, tier: 1, shape: bane, elem: might, cond: enfeebled, components: [blood, clay]}
+  grace: {name: Grace, school: mysticism, tier: 1, shape: boon, aim: ally, elem: grace, cond: deft, components: [hair, wood]}
+  fumble: {name: Fumble, school: mysticism, tier: 1, shape: bane, elem: grace, cond: clumsy, components: [hair, clay]}
+  blink: {name: Blink, school: mysticism, tier: 1, shape: blink, components: [paper, salt]}
+  reveal: {name: Reveal, school: mysticism, tier: 1, shape: see, what: hidden, components: [salt, paper]}
+  detect_magic: {name: Detect Magic, school: mysticism, tier: 1, shape: see, elem: magic, what: magic, components: [paper, ink]}
+  darkness: {name: Darkness, school: mysticism, tier: 1, shape: ground, elem: shadow, ground: darkness, components: [ink, hair]}
+  veil: {name: Veil, school: mysticism, tier: 2, signature: true, shape: boon, aim: ally, elem: shadow, cond: unseen, components: [ink, hair, herb/2]}
+  levitate: {name: Levitate, school: mysticism, tier: 2, signature: true, shape: boon, aim: ally, elem: earth, cond: levitating, components: [paper, wood, scale/2]}
+  channel: {name: Channel, school: mysticism, tier: 3, signature: true, shape: channel, aim: ally, elem: magic, components: [paper, silver/2, gem/2]}

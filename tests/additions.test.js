@@ -28,8 +28,8 @@ function mage(name, nouns, side) {
   const m = fighter(name, side);
   m.feats = {};
   m.skills = { arcane: 6 };
-  for (const w of Object.values(B.CONFIG.magic.words)) if (w.feat) m.feats[w.feat] = 1;
-  m.base.INT = 8; m.nouns = nouns; m.stamina = C.maxStamina(m);
+  m.spells = Object.keys(B.CONFIG.magic.book.spells);
+  m.base.INT = 8; m.stamina = C.maxStamina(m);
   return m;
 }
 const good = (id) => B.Content.world.items.goods[id];
@@ -64,7 +64,7 @@ test('rule: an ordinary shield cannot block a spell bolt; a Spellcatcher can', a
   const m = mage('M', ['fire']); m.at = { x: 1, y: 2 };
   const s = fighter('S', 'enemy'); s.shield = Items.makeShield('heater', 'iron', 'average'); s.at = { x: 2, y: 2 };
   const { enc, chars } = await arena([m, s]);
-  const bolt = C.attackOptions(m).find((o) => o.spellKey === 'strike+fire');
+  const bolt = C.attackOptions(m).find((o) => o.spellKey === 'fire_bolt');
   const decl = { actor: m.id, type: 'strike', option: bolt, target: s.id };
   assert.ok(!Combat.defenseOptions(enc, chars, s, m, decl).options.some((o) => o.type === 'block'));
   s.shield = Items.makeShield('heater', 'steel', 'average', { enchantments: ['spellcatching'] });
@@ -150,7 +150,7 @@ test('items: powers cast without spell points from charges that come back with a
   const sp = Magic.maxSP(m);
   wear(m, 'necromancer_amulet');
   assert.equal(Magic.maxSP(m), sp + 3);
-  assert.equal(Magic.spellOptions(m).find((o) => o.spellKey === 'take+life').spell.magnitude, B.CONFIG.magic.words.shapes.bolt.mag + 1);
+  assert.equal(Magic.spellOptions(m).find((o) => o.spellKey === 'blight_touch').spell.magnitude, B.CONFIG.magic.book.shapes.bolt.mag + 1);
 });
 
 test('items: bane blades and gauntlets bite into their prey; the veil hides the wearer beyond arm\'s reach', async () => {
@@ -164,7 +164,7 @@ test('items: bane blades and gauntlets bite into their prey; the veil hides the 
   const v = fighter('V'); wear(v, 'circlet_of_shadow'); v.at = { x: 1, y: 2 };
   const archer = armed('R', 'shortbow', 'enemy'); archer.inventory.arrows = 5; archer.at = { x: 5, y: 2 };
   const r = await arena([v, archer]);
-  const veil = Combat.legalActions(r.enc, r.chars, v.id).spells.find((o) => o.power && o.spell.noun === 'shadow');
+  const veil = Combat.legalActions(r.enc, r.chars, v.id).spells.find((o) => o.power && o.spell.elem === 'shadow');
   assert.ok(veil, 'the circlet veils at will');
   await Clock.act(r.enc, r.chars, { actor: v.id, type: 'cast', option: veil, target: v.id }, { roller: roller([], 5), react: noReact });
   assert.ok(Conditions.has(v, 'unseen'));
@@ -177,13 +177,13 @@ test('spells: decay eats armor and gear; frost chills (half the squares); Bind p
   const t = armed('T', 'longsword', 'enemy'); t.armor = Items.makeArmor('mail', 'full', 'average'); t.at = { x: 2, y: 2 };
   const { enc, chars } = await arena([m, t]);
   const dur = t.armor.durability, wdur = Items.weaponDurability(C.wieldedWeapon(t));
-  await Clock.act(enc, chars, { actor: m.id, type: 'strike', option: C.attackOptions(m).find((o) => o.spellKey === 'strike+decay'), target: t.id }, { roller: roller([10], 5), react: noReact });
-  assert.ok(t.armor.durability <= dur - B.CONFIG.magic.words.shapes.bolt.mag);
+  await Clock.act(enc, chars, { actor: m.id, type: 'strike', option: C.attackOptions(m).find((o) => o.spellKey === 'rot'), target: t.id }, { roller: roller([10], 5), react: noReact });
+  assert.ok(t.armor.durability <= dur - B.CONFIG.magic.book.shapes.bolt.mag);
   assert.ok(Items.weaponDurability(C.wieldedWeapon(t)) < wdur);
   const spd = C.pace(t);
   Conditions.add(t, 'chilled', { beats: 2 });
   assert.ok(C.pace(t) <= Math.ceil(spd / 2));
-  const bind = Combat.legalActions(enc, chars, m.id).spells.find((o) => o.spellKey === 'bind');
+  const bind = Combat.legalActions(enc, chars, m.id).spells.find((o) => o.spellKey === 'hold');
   assert.equal(bind.spell.cond, 'paralyzed', 'Bind alone holds a body still');
   await Clock.act(enc, chars, { actor: m.id, type: 'cast', option: bind, target: t.id }, { roller: roller([10, 10, 1], 10), react: noReact });
   assert.equal(Combat.conditionForbids(enc, chars, t, { type: 'strike' }), 'Paralyzed');
@@ -198,10 +198,10 @@ test('spells: lightning (Storm) leaps to the nearest other body; charm (Bind + M
   const b = fighter('B', 'enemy'); b.at = { x: 3, y: 2 };
   const { enc, chars } = await arena([m, a, b]);
   const sb = b.stamina;
-  await Clock.act(enc, chars, { actor: m.id, type: 'strike', option: C.attackOptions(m).find((o) => o.spellKey === 'strike+storm'), target: a.id }, { roller: roller([10], 1), react: noReact });
+  await Clock.act(enc, chars, { actor: m.id, type: 'strike', option: C.attackOptions(m).find((o) => o.spellKey === 'shock'), target: a.id }, { roller: roller([10], 1), react: noReact });
   assert.ok(enc.log.some((l) => /leaps from A to B/.test(l.text)));
   assert.ok(b.stamina < sb || C.woundLoad(b) > 0);
-  assert.equal(Magic.spellOptions(m).find((o) => o.spellKey === 'bind+mind').spell.cond, 'enthralled');
+  assert.equal(Magic.spellOptions(m).find((o) => o.spellKey === 'enthrall').spell.cond, 'enthralled');
   const r = await arena([mage('N', ['mind']), fighter('X', 'enemy')]);
   const [n, x] = Object.values(r.chars);
   await Magic.afflict(r.enc, n, x, 'enthralled', { beats: 3 }, roller([10, 1]));
@@ -216,8 +216,8 @@ test('spells: Delayed marks an area that breaks at the next beat; darkness hurts
   const f = fighter('F', 'enemy'); f.at = { x: 4, y: 2 };
   const g = fighter('G', 'enemy'); g.at = { x: 6, y: 2 };
   const { enc, chars } = await arena([m, f, g], 9, 5);
-  const o = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'strike+fire+delayed');
-  assert.ok(o && o.spell.shape === 'area' && o.spell.magnitude === B.CONFIG.magic.words.shapes.area.mag + 3);
+  const o = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'falling_fire');
+  assert.ok(o && o.spell.shape === 'area' && o.spell.magnitude === B.CONFIG.magic.book.shapes.area.mag + 3);
   await Clock.act(enc, chars, { actor: m.id, type: 'cast', option: o, at: { x: 4, y: 2 } }, { roller: roller([10], 5), react: noReact });
   assert.ok(Terrain.at(enc, 4, 2).some((t) => t.kind === 'gathering'));
   const sf = f.stamina, sg = g.stamina;
@@ -232,7 +232,7 @@ test('fear: Give + Fear; the frightened can\'t come closer, and must first step 
   const m = mage('M', ['fear']); m.at = { x: 2, y: 2 };
   const f = armed('F', 'longsword', 'enemy'); f.at = { x: 3, y: 2 };
   const { enc, chars } = await arena([m, f], 8, 5);
-  const o = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'give+fear');
+  const o = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'fear');
   assert.equal(o.spell.cond, 'frightened');
   await Clock.act(enc, chars, { actor: m.id, type: 'cast', option: o, target: f.id }, { roller: roller([10, 10, 1], 5), react: noReact });
   assert.ok(Conditions.has(f, 'frightened') && Conditions.fear(f).src === m.id);
@@ -262,7 +262,7 @@ test('fear: Give + Fear; the frightened can\'t come closer, and must first step 
   assert.equal(d.type, 'move');
   assert.ok(Combat.dist(d.to, q.enc.pos[m2.id]) > 1);
   // Take + Fear on an ally lifts it and keeps it off.
-  const t = Magic.spellOptions(m).find((x) => x.spellKey === 'take+fear');
+  const t = Magic.spellOptions(m).find((x) => x.spellKey === 'ward_fear');
   assert.equal(t.spell.ward, 'fear');
 });
 
@@ -271,7 +271,7 @@ test('Raise: Death raises a skeleton, with the feats a zombie or a mummy; Life c
   const knight = armed('Ser Dead', 'greatsword', 'enemy'); knight.status.dead = true; knight.at = { x: 3, y: 2 };
   const f = fighter('F', 'enemy'); f.at = { x: 6, y: 2 };
   const { enc, chars } = await arena([m, knight, f]);
-  const raise = () => Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'raise+death');
+  const raise = () => Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'raise_dead');
   assert.equal(raise().spell.raise, 'skeleton');
   m.feats.raise_zombie = 1;
   assert.equal(raise().spell.raise, 'zombie');
@@ -284,40 +284,39 @@ test('Raise: Death raises a skeleton, with the feats a zombie or a mummy; Life c
   const lines = Magic.beat(enc, chars);
   assert.ok(risen.status.dead && lines.some((l) => /falls/.test(l)));
   // Raise + Life is for an ally just dead, and only them.
-  const o = Magic.spellOptions(m).find((x) => x.spellKey === 'raise+life');
+  const o = Magic.spellOptions(m).find((x) => x.spellKey === 'call_back');
   assert.equal(o.spell.shape, 'revive');
   assert.ok(Magic.callsBack(o.spell));
 });
 
-test('summon: an elemental comes unbound and raging, or bound with Summon + Bind; a Bind brings an unbound one to heel', async () => {
+test('summon: an elemental comes unbound and raging, or bound with Living Flame; Bind Outsider brings an unbound one to heel', async () => {
   const m = mage('M', ['fire']); m.at = { x: 1, y: 2 };
   const f = fighter('F', 'enemy'); f.at = { x: 6, y: 2 };
   const { enc, chars } = await arena([m, f]);
   const spells = () => Combat.legalActions(enc, chars, m.id).spells;
-  const wild = spells().find((x) => x.spellKey === 'summon+fire');
-  const tame = spells().find((x) => x.spellKey === 'summon+bind+fire');
+  const wild = spells().find((x) => x.spellKey === 'summon_fire');
+  m.feats.living_flame = 1;
+  const tame = spells().find((x) => x.spellKey === 'summon_fire');
+  delete m.feats.living_flame;
   assert.ok(wild && tame && !wild.spell.bound && tame.spell.bound);
-  assert.equal(tame.spCost, B.CONFIG.magic.words.summon.cost + B.CONFIG.magic.words.bind.cost + B.CONFIG.magic.words.fire.cost);
-  assert.ok(!spells().some((x) => /^summon\+(mind|life)/.test(x.spellKey)), 'only elementals, ghosts and named outsiders');
   await Clock.act(enc, chars, { actor: m.id, type: 'cast', option: wild, at: { x: 3, y: 2 } }, { roller: roller([10], 5), react: noReact });
   const e = Object.values(enc.extra || {})[0];
   assert.ok(e && e.side === m.side && Conditions.has(e, 'enraged') && !e.conjured.bound && Magic.outsider(e));
-  m.nouns.push('outsider');
-  const bind = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'bind+outsider');
+  const bind = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'bind_outsider');
   assert.ok(bind.targets.some((t) => t.id === e.id && t.inReach), 'it can be bound where it stands');
   // (Resolved straight away.)
   await Magic.resolveCast(enc, chars, { actor: m.id, type: 'cast', option: bind, target: e.id }, roller([10, 10, 1], 5), enc.pos);
   assert.ok(e.conjured.bound && !Conditions.has(e, 'enraged'), enc.log.map((l) => l.text).join(' | '));
 });
 
-test('ghosts: Summon + Death; swords pass through, its touch passes armor and takes stamina only; force and a ward of Death keep it off', async () => {
+test('ghosts: Summon Ghost; swords pass through, its touch passes armor and takes stamina only; force and a ward of Death keep it off', async () => {
   const m = mage('M', ['death', 'force']); m.at = { x: 1, y: 2 };
   const k = armed('K', 'longsword', 'enemy'); k.armor = Items.makeArmor('plate', 'full', 'average'); k.at = { x: 4, y: 2 };
   const { enc, chars } = await arena([m, k]);
-  const o = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'summon+bind+death');
+  const o = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'summon_ghost');
   await Clock.act(enc, chars, { actor: m.id, type: 'cast', option: o, at: { x: 3, y: 2 } }, { roller: roller([10], 5), react: noReact });
   const g = Object.values(enc.extra || {})[0];
-  assert.ok(g && g.monster === 'ghost' && g.conjured.bound && Magic.undead(g) && !Magic.outsider(g));
+  assert.ok(g && g.monster === 'ghost' && Magic.undead(g) && !Magic.outsider(g));
   // A plain sword passes through it.
   const swing = C.attackOptions(k).find((x) => x.motion === 'swing');
   await Combat.applyHit(enc, chars, k, g, swing, roller([], 10), {});
@@ -330,13 +329,13 @@ test('ghosts: Summon + Death; swords pass through, its touch passes armor and ta
   assert.ok(h.stamina > 0 && !h.pts && !h.sev, JSON.stringify(h));
   for (let i = 0; i < 6; i++) await Combat.applyHit(enc, chars, g, k, touch, roller([], 5), {});
   assert.ok(k.stamina < st && C.woundLoad(k) === dmg, 'worn down, never wounded');
-  // A ward of Death (Take + Death on an ally) turns it aside; so does a shell of force (Give + Force) while it holds.
+  // A ward against Death turns it aside; so does a Shield while it holds.
   Conditions.add(k, 'warded', { beats: 3, kind: 'death' });
   assert.ok(Magic.wardAgainst(enc, k, touch, false).blocked);
   Conditions.remove(k, 'warded');
   Conditions.add(k, 'warded', { beats: 3, kind: 'magic', pool: 20 });
   assert.ok(Magic.wardAgainst(enc, k, touch, false).blocked);
-  assert.equal(Magic.spellOptions(m).find((x) => x.spellKey === 'give+force').spell.ward, 'magic');
+  assert.equal(Magic.spellOptions(m).find((x) => x.spellKey === 'shield').spell.ward, 'magic');
 });
 
 test('companions: a familiar adds spell points and fights; its death tears at its owner; a beast comes with Animal Companion', () => {

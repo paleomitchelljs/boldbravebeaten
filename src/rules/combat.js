@@ -850,7 +850,7 @@
       if (patients.length) addOther('bandage', { targets: patients.map((o) => ({ id: o, inReach: true })) });
     }
     // Cauterize (Fire): no bandage needed; the burn is a small wound of its own at the torso.
-    if (C.rank(c, 'cauterize') && (c.nouns || []).includes('fire')) {
+    if (C.rank(c, 'cauterize') && G.Magic && G.Magic.elemsKnown(c).includes('fire')) {
       const patients = enc.ids.filter((o) => C.bleeding(chars[o]) > 0 && !chars[o].status.dead && (o === id || dist(me, enc.pos[o]) <= 1));
       if (patients.length) addOther('cauterize', { note: 'a burn', targets: patients.map((o) => ({ id: o, inReach: true })) });
     }
@@ -2645,7 +2645,7 @@
         // A natural weapon that saps (weapons.yaml trait.sap: the Avatar's claws), as an enchanted blade's strike does.
         else if (!blade && d.option.sap) await strikeEffects(enc, chars, a, t, { name: d.option.label || 'The blow' }, { sap: d.option.sap }, roller, t.stamina < pre.stamina || C.woundLoad(t) > pre.load, posAtStart);
         // Gear that bites back (effects.retaliate): whoever lands a melee blow on the wearer takes an element's blow.
-        if (!d.option.ranged && !d.option.spell && G.Magic && C.isActive(a)) for (const x of G.Effects.list(t, 'retaliate')) await G.Magic.elementBlow(enc, chars, t, a, x.noun, x.mag, roller, x.name || `${Items.itemName(x.from) || x.from.name}`, { from: posAtStart[t.id] });
+        if (!d.option.ranged && !d.option.spell && G.Magic && C.isActive(a)) for (const x of G.Effects.list(t, 'retaliate')) await G.Magic.elementBlow(enc, chars, t, a, x.elem, x.mag, roller, x.name || `${Items.itemName(x.from) || x.from.name}`, { from: posAtStart[t.id] });
         // A conjured elemental's blows carry its element.
         if (a.traits && a.traits.element && !d.option.spell && G.Magic && C.isActive(t)) await G.Magic.onHit(enc, chars, a, t, a.traits.element, roller, { from: posAtStart[a.id] });
         // Springy armor (chitin): the blow rebounds and jars the attacker.
@@ -2855,7 +2855,7 @@
 
   // What an enchanted weapon's blow carries (enchantments.yaml `strike`), once it has landed:
   //   onHit {cond, rounds, chance}   a condition, resisted as a spell (Magic.afflict) — stun, roots
-  //   element {noun, mag}            an element's blow as well (a burning blade)
+  //   element {elem, mag}             an element's blow as well (a burning blade)
   //   sap {attr, n, stamina}         drains an attribute and stamina into the wielder
   //   armorWear n                    eats the target's armor
   //   riled n                        the wielder is Riled: +n to all mitigation until next hurt
@@ -2866,7 +2866,7 @@
       G.Conditions.add(a, 'riled', { beats: 99, mag: fx.riled, src: a.id });
       log(enc, `${name} rouses ${a.name}: riled (+${fx.riled} to all mitigation until hurt).`, 'defend');
     }
-    if (fx.element && G.Magic && !t.status.dead) await G.Magic.elementBlow(enc, chars, a, t, fx.element.noun, fx.element.mag, roller, name, { from: pos[a.id] });
+    if (fx.element && G.Magic && !t.status.dead) await G.Magic.elementBlow(enc, chars, a, t, fx.element.elem, fx.element.mag, roller, name, { from: pos[a.id] });
     if (!landed) return;
     if (fx.armorWear && t.armor && t.armor.durability > 0) {
       t.armor.durability = Math.max(0, t.armor.durability - fx.armorWear);

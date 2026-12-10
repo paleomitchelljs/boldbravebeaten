@@ -112,7 +112,7 @@ test('Cleave: a blow that drops its foe carries on into another in reach', async
 
 test('Overchannel: a spell beyond the pool is paid in harm (a strain wound at the head)', async () => {
   const m = C.newCharacter({ name: 'Mage', side: 'party', starterGear: false });
-  m.skills.arcane = 2; m.feats.verb_strike = 1; m.nouns = ['fire'];
+  m.skills.arcane = 2; m.spells = ['fire_bolt'];
   m.feats.overchannel = 1;
   m.stamina = C.maxStamina(m);
   const o = C.attackOptions(m).find((x) => x.spell);
@@ -129,7 +129,7 @@ test('Overchannel: a spell beyond the pool is paid in harm (a strain wound at th
 
 test('Steady Mind: bolts can be cast in a grapple', () => {
   const m = C.newCharacter({ name: 'Mage', side: 'party', starterGear: false });
-  m.skills.arcane = 2; m.feats.verb_strike = 1; m.nouns = ['fire'];
+  m.skills.arcane = 2; m.spells = ['fire_bolt'];
   m.status.grapple = { role: 'held', partner: 'someone' };
   assert.ok(C.isHeld(m));
   assert.ok(!C.attackOptions(m).some((x) => x.spell));
@@ -200,47 +200,45 @@ test('Sweep: a two-handed swing carries into a foe beside its target at half for
   assert.deepEqual(s.option.damage, o.damage.map((v) => Math.floor(v / 2)));
 });
 
-test('Firestorm makes Fire + Wide a point cheaper; Ember Heart halves fire', () => {
+test('Firestorm makes Fireball a point cheaper; Ember Heart halves fire', () => {
   const m = C.newCharacter({ name: 'Pyre', side: 'party', starterGear: false });
-  m.skills.arcane = 2; m.feats.verb_give = 1; m.feats.mod_wide = 1; m.nouns = ['fire'];
-  const key = (o) => o.spellKey === 'give+fire+ground+wide';
+  m.skills.arcane = 2; m.spells = ['fireball', 'burning_ground'];
   const all = () => B.Magic.spellOptions(m);
-  const before = all().find(key);
-  assert.ok(before, 'a wide fire');
+  const before = all().find((o) => o.spellKey === 'fireball');
+  const ground = all().find((o) => o.spellKey === 'burning_ground').spCost;
   m.feats.firestorm = 1;
-  assert.equal(all().find(key).spCost, before.spCost - 1);
-  assert.equal(all().find((o) => o.spellKey === 'give+fire+ground').spCost, 3, 'not without Wide');
+  assert.equal(all().find((o) => o.spellKey === 'fireball').spCost, before.spCost - 1);
+  assert.equal(all().find((o) => o.spellKey === 'burning_ground').spCost, ground, 'not other fire');
   assert.equal(C.damageMult(m, 'fire'), 1);
   m.feats.ember_heart = 1;
   assert.equal(C.damageMult(m, 'fire'), 0.5);
 });
 
-// ---- Traditions (the spell words, 2026-11-08): necromancy, devotion, summoning ---------------------------------------
-test('traditions: feats strengthen the spells whose words match theirs, and leave the rest alone', () => {
+// ---- Traditions (named spells, OVERHAUL.md M2): necromancy, devotion, summoning ---------------------------------------
+test('traditions: feats strengthen the spells they match, and leave the rest alone', () => {
   const m = C.newCharacter({ name: 'Vess', side: 'party', starterGear: false });
   m.skills.arcane = 6;
-  Object.assign(m.feats, { verb_give: 1, verb_take: 1, verb_move: 1, verb_raise: 1, verb_bind: 1, verb_summon: 1, mod_wide: 1 });
-  m.nouns = ['life', 'death', 'speed', 'fire'];
+  m.spells = Object.keys(B.CONFIG.magic.book.spells);
   const o = (k) => B.Magic.spellOptions(m).find((x) => x.spellKey === k);
-  const before = { harm: o('take+life').spell.magnitude, wither: o('give+death').spell.magnitude, heal: o('give+life').spell.magnitude, slow: o('take+speed').spCost, haste: o('give+speed').spCost, burst: o('give+life+wide').spell.radius };
+  const before = { harm: o('blight_touch').spell.magnitude, wither: o('wither').spell.magnitude, heal: o('heal').spell.magnitude, slow: o('slow').spCost, haste: o('haste').spCost, burst: o('mending_circle').spell.radius };
   m.feats.grave_touch = 2; m.feats.hexer = 1;
-  assert.equal(o('take+life').spell.magnitude, before.harm + 4, 'Grave Touch: Take Life');
-  assert.equal(o('give+death').spell.magnitude, before.wither + 4, 'Grave Touch: Give Death');
-  assert.equal(o('give+life').spell.magnitude, before.heal, 'not a heal');
-  assert.equal(o('take+speed').spCost, before.slow - 1, 'Hexer: Take on a foe');
-  assert.equal(o('give+speed').spCost, before.haste, 'not a blessing');
+  assert.equal(o('blight_touch').spell.magnitude, before.harm + 4, 'Grave Touch: Blight Touch');
+  assert.equal(o('wither').spell.magnitude, before.wither + 4, 'Grave Touch: Wither');
+  assert.equal(o('heal').spell.magnitude, before.heal, 'not a heal');
+  assert.equal(o('slow').spCost, before.slow - 1, 'Hexer: Slow');
+  assert.equal(o('haste').spCost, before.haste, 'not a blessing');
   m.feats.mending_hands = 1; m.feats.wide_mercy = 1; m.feats.blessing = 1;
-  assert.equal(o('give+life').spell.magnitude, before.heal + 2, 'Mending Hands');
-  assert.equal(o('give+life+wide').spell.radius, before.burst + 1, 'Wide Mercy: two squares');
-  assert.equal(o('give+speed').spCost, before.haste - 1, 'Blessing');
-  assert.equal(o('raise+death').spell.raise, 'skeleton');
+  assert.equal(o('heal').spell.magnitude, before.heal + 2, 'Mending Hands');
+  assert.equal(o('mending_circle').spell.radius, before.burst + 1, 'Wide Mercy: two squares');
+  assert.equal(o('haste').spCost, before.haste - 1, 'Blessing');
+  assert.equal(o('raise_dead').spell.raise, 'skeleton');
   m.feats.raise_zombie = 1;
-  assert.equal(o('raise+death').spell.raise, 'zombie');
-  assert.ok(!o('summon+fire').spell.bound);
+  assert.equal(o('raise_dead').spell.raise, 'zombie');
+  assert.ok(!o('summon_fire').spell.bound);
   m.feats.living_flame = 1;
-  assert.ok(o('summon+fire').spell.bound, 'Living Flame: fire comes bound');
+  assert.ok(o('summon_fire').spell.bound, 'Living Flame: fire comes bound');
   m.feats.deathless_command = 1;
-  assert.equal(o('bind+death').spell.contest, 3);
+  assert.equal(o('command_undead').spell.contest, 3);
 });
 
 // ---- The new trees (phase 3): Archery, Shadow, Leadership, Survival, Lore, Athletics, Deception ----------------------
@@ -415,10 +413,10 @@ test('Deception in parley: Cover Story loses no disposition when caught; The Big
 });
 
 test('Cauterize: with Fire, an action stops every bleeding wound for a burn; no feat, no Fire, no bleeding: no action', async () => {
-  const mk = (feat, noun) => {
+  const mk = (feat, fire) => {
     const a = armed('Burner', 'dagger', 'party');
     if (feat) a.feats.cauterize = 1;
-    if (noun) a.nouns = ['fire'];
+    if (fire) a.spells = ['fire_bolt'];
     a.wounds.push({ place: 'arms', sev: 2, kind: 'cut', bleed: 2, pts: 4 });
     return a;
   };

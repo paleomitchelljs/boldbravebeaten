@@ -64,11 +64,11 @@
     const yd = Items.makeWeapon('dagger', 'average');
     ysolde.weapons.push(yd);
     ysolde.sidearm = yd.id;
-    ysolde.feats = { casting: 2, verb_strike: 1, verb_take: 1, verb_raise: 1, verb_give: 1, mod_strong: 1, ritualist: 1 };
+    ysolde.feats = { casting: 2, ritualist: 1 };
     ysolde.inventory.components = { salt: 3, candle: 3, ink: 2, silverDust: 1, chalk: 2, herbs: 2 };
     ysolde.level = 3;
-    ysolde.nouns = ['fire', 'earth', 'frost'];
-    ysolde.notes = 'Example caster: Fire, Earth and Vine. Walls, roots, burning ground. Edit or delete freely.';
+    ysolde.spells = ['fire_bolt', 'stone_shot', 'frost_bolt', 'burning_ground', 'stone_wall', 'pit'];
+    ysolde.notes = 'Example caster: fire, earth and frost. Walls, pits, burning ground. Edit or delete freely.';
 
     [wren, osk, hale, ysolde].forEach((c) => { c.stamina = C.maxStamina(c); add(c); });
     add(G.Enemies.generate('bandit', 1, { seed: 11, name: 'Gorm the bandit' }));

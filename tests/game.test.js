@@ -512,7 +512,7 @@ test('town: potions and books do what they say', () => {
   World.addGood(w, 'tome_stone');
   const mage = World.party(w)[3];
   assert.ok(Town.useGood(w, 'tome_stone', mage).ok);
-  assert.ok(mage.nouns.includes('earth'));
+  assert.ok(mage.spells.includes('stone_shot') && mage.spells.includes('pit'));
   assert.equal(World.goodCount(w, 'tome_stone'), 0);
 });
 

@@ -615,24 +615,23 @@ test('arrows: range 2+, use ammunition, cannot be parried', async () => {
   assert.strictEqual(Combat.legalActions(enc, chars, a.id).attacks.find((o) => o.motion === 'shoot').why, 'No broadheads');
 });
 
-test('magic: words make spells; spell points, fire through armor, backlash', async () => {
+test('magic: known spells; spell points, fire through armor, backlash', async () => {
   const m = fighter('Mage');
-  m.feats = { verb_strike: 1, mod_far: 1, mod_strong: 1 };
+  m.feats = {};
   m.skills = { arcane: 4 };
-  m.nouns = ['fire'];
+  m.spells = ['fire_bolt', 'thunderbolt'];
   m.stamina = C.maxStamina(m);
   assert.strictEqual(B.Magic.maxSP(m), 5 + 2 * 4, 'INT + 2 an Arcane rank');
   const labels = C.attackOptions(m).filter((o) => o.spell).map((o) => o.label).sort();
-  assert.deepStrictEqual(labels, ['Strike + Fire', 'Strike + Fire + Far', 'Strike + Fire + Strong']);
-  const bolt = opt(m, (o) => o.label === 'Strike + Fire + Far');
-  assert.strictEqual(bolt.spCost, 4);
-  assert.strictEqual(bolt.maxRange, 2 * opt(m, (o) => o.label === 'Strike + Fire').maxRange);
-  const strong = opt(m, (o) => o.label === 'Strike + Fire + Strong');
-  assert.ok(strong.exposes && strong.lead > opt(m, (o) => o.label === 'Strike + Fire').lead, 'a Strong spell is gathered: a long lead, exposed');
+  assert.deepStrictEqual(labels, ['Fire Bolt', 'Thunderbolt']);
+  const bolt = opt(m, (o) => o.label === 'Fire Bolt');
+  assert.strictEqual(bolt.spCost, B.CONFIG.magic.tierCost[1]);
+  const strong = opt(m, (o) => o.label === 'Thunderbolt');
+  assert.ok(strong.exposes && strong.lead > bolt.lead, 'a gathered spell: a long lead, exposed');
   const knight = fighter('Knight');
   knight.armor = Items.makeArmor('plate', 'full', 'standard'); // B mitigation 3 → stops 2 fire
   const h = Combat.computeHit(m, knight, bolt, {});
-  const mag = B.CONFIG.magic.words.shapes.bolt.mag;
+  const mag = B.CONFIG.magic.book.shapes.bolt.mag;
   assert.strictEqual(h.fire, mag);
   assert.strictEqual(h.fireStopped, 2, 'plate stops 2 of the fire');
   assert.strictEqual(h.pts + h.stamina, mag - 2, 'the rest burns (a wound) or heats (stamina)');
@@ -1194,14 +1193,13 @@ test('conditions: slowed adds ticks, rooted can\'t move, stoneskin turns blunt',
   assert.strictEqual(Combat.computeHit(atk, c, blow).B, Math.max(0, before - 2));
 });
 
-// A caster who knows every verb and modifier and the given nouns.
+// A caster who knows every spell.
 function mage(name, nouns, opts) {
   const m = fighter(name, opts);
   m.feats = {};
   m.skills = { arcane: 6 };
-  for (const [k, w] of Object.entries(B.CONFIG.magic.words)) if (w.feat) m.feats[w.feat] = 1;
+  m.spells = Object.keys(B.CONFIG.magic.book.spells);
   m.base.INT = 8;
-  m.nouns = nouns;
   m.stamina = C.maxStamina(m);
   return m;
 }
@@ -1220,27 +1218,20 @@ async function castAt(m, foes, spellKey, aim, rolls) {
   return { enc, chars, o };
 }
 
-test('magic grammar: each noun says what each verb makes of it; a few pairings make nothing', () => {
+test('spells: every spell builds an option; the school feats find theirs', () => {
   const M = B.Magic;
-  assert.ok(M.combines('raise', 'earth') && M.combines('raise', 'fire') && M.combines('raise', 'force'), 'walls');
-  assert.ok(!M.combines('raise', 'mind') && !M.combines('raise', 'speed'), 'no wall of mind');
-  assert.ok(M.combines('take', 'earth') && !M.combines('take', 'force'), 'pits are earth taken away');
-  assert.ok(M.combines('give', 'life') && M.combines('take', 'life') && M.combines('move', 'life') && M.combines('raise', 'life') && !M.combines('summon', 'life'));
-  assert.ok(M.combines('raise', 'death') && M.combines('summon', 'death') && M.combines('bind', 'death'), 'Death: raise, summon a ghost, command');
-  assert.ok(M.combines('summon', 'fire') && M.combines('summon', 'earth') && !M.combines('summon', 'force') && !M.combines('summon', 'decay'), 'four elementals');
-  assert.ok(M.combines('bind', null) && M.combines('move', null) && M.combines('see', null) && !M.combines('give', null), 'three verbs alone');
-  assert.ok(M.combines('strike', 'fire', 'wide') && !M.combines('strike', 'fire', 'hidden'), 'Wide bursts a bolt; Hidden is for the ground');
-  assert.deepStrictEqual(M.effectsOf('give', 'fire').map((e) => e.aim), ['foe', 'ground'], 'Give Fire burns a foe or covers the ground');
-  const m = mage('M', ['fire', 'earth', 'mind', 'life']);
+  const m = mage('M');
   const keys = M.spellOptions(m).map((o) => o.spellKey);
-  assert.ok(keys.includes('raise+earth') && keys.includes('give+fire+ground+wide') && keys.includes('give+mind+foe+long') && keys.includes('summon+bind+fire'));
-  assert.ok(keys.length > 40, `${keys.length} spells`);
+  for (const id of Object.keys(B.CONFIG.magic.book.spells)) if (!B.CONFIG.magic.book.spells[id].named) assert.ok(keys.includes(id), id);
+  assert.ok(keys.length > 60, `${keys.length} spells`);
+  m.feats.mending_hands = 1;
+  assert.strictEqual(M.makeOption(m, 'heal').spell.magnitude, M.makeOption(mage('N'), 'heal').spell.magnitude + 2);
 });
 
-test('Raise + Earth builds a stone wall across the line; it blocks the way and arrows', async () => {
+test('Wall of Stone builds a stone wall across the line; it blocks the way and arrows', async () => {
   const m = mage('M', ['earth']);
   const f = armed('F', 'shortbow', { side: 'enemy' });
-  const { enc } = await castAt(m, [f], 'raise+earth', { at: { x: 4, y: 2 } }, [10]);
+  const { enc } = await castAt(m, [f], 'stone_wall', { at: { x: 4, y: 2 } }, [10]);
   const walls = B.Terrain.all(enc).filter((t) => t.f.kind === 'stoneWall').map((t) => t.y).sort();
   assert.deepStrictEqual(walls, [1, 2, 3], 'three squares across');
   assert.ok(B.Terrain.lineCheck(enc, enc.pos[f.id], enc.pos[m.id], 'missile').blocked);
@@ -1250,30 +1241,30 @@ test('Take + Speed slows a foe unless they resist; Give + Speed hastens an ally 
   const m = mage('M', ['speed', 'life']);
   const f = armed('F', 'longsword', { side: 'enemy' });
   // Backlash 10, caster rolls 9, target rolls 1: slowed.
-  await castAt(m, [f], 'take+speed', { target: f.id }, [10, 9, 1]);
+  await castAt(m, [f], 'slow', { target: f.id }, [10, 9, 1]);
   assert.ok(B.Conditions.has(f, 'slowed'));
   const g = armed('G', 'longsword', { side: 'enemy' });
-  await castAt(m, [g], 'take+speed', { target: g.id }, [10, 1, 9]);
+  await castAt(m, [g], 'slow', { target: g.id }, [10, 1, 9]);
   assert.ok(!B.Conditions.has(g, 'slowed'), 'resisted');
   const ally = armed('A', 'longsword');
   ally.at = { x: 2, y: 2 };
   ally.wounds.push({ place: 'torso', sev: 2, kind: 'cut', bleed: 2, pts: 4 });
-  await castAt(m, [ally], 'give+speed', { target: ally.id }, [10]);
+  await castAt(m, [ally], 'haste', { target: ally.id }, [10]);
   assert.strictEqual(C.bleeding(ally), 2, 'a boon: no mending');
   assert.strictEqual(C.woundLoad(ally), 2);
   assert.ok(B.Conditions.has(ally, 'hasted'));
 });
 
-test('Strike + Wide bursts on everyone in the area, friend or foe; dodging aside halves it', async () => {
+test('Fireball bursts on everyone in the area, friend or foe; dodging aside halves it', async () => {
   const m = mage('M', ['fire']);
   const f = armed('F', 'longsword', { side: 'enemy' }); f.at = { x: 6, y: 2 };
   const pal = armed('P', 'longsword'); pal.at = { x: 6, y: 3 };
   for (const c of [f, pal]) c.traits = { size: 3 }; // bodies one burst won't put down
   // backlash 10; F: caster 9 vs 1 (full); P: caster 1 vs 9 (half)
-  const { enc } = await castAt(m, [f, pal], 'strike+fire+wide', { at: { x: 6, y: 2 } }, [10, 9, 1, 1, 9]);
+  const { enc } = await castAt(m, [f, pal], 'fireball', { at: { x: 6, y: 2 } }, [10, 9, 1, 1, 9]);
   const text = enc.log.map((l) => l.text).join('\n');
-  assert.match(text, /Strike \+ Fire \+ Wide hits F:/);
-  assert.match(text, /Strike \+ Fire \+ Wide hits P \(half/);
+  assert.match(text, /Fireball hits F:/);
+  assert.match(text, /Fireball hits P \(half/);
 });
 
 test('a Hidden spell is a rune that springs on a foe who steps on it; lightning goes through plate', async () => {
@@ -1281,7 +1272,7 @@ test('a Hidden spell is a rune that springs on a foe who steps on it; lightning 
   const f = armed('F', 'longsword', { side: 'enemy' });
   f.armor = Items.makeArmor('plate', 'full', 'standard');
   f.at = { x: 4, y: 2 };
-  const { enc, chars } = await castAt(m, [f], 'give+storm+ground+hidden', { at: { x: 2, y: 2 } }, [10]);
+  const { enc, chars } = await castAt(m, [f], 'glyph_storm', { at: { x: 2, y: 2 } }, [10]);
   const rune = B.Terrain.at(enc, 2, 2).find((t) => t.kind === 'rune');
   assert.ok(rune && rune.hidden && rune.ground === 'charged');
   assert.ok(!B.Terrain.visible(rune, 'enemy'));
@@ -1294,20 +1285,21 @@ test('a Hidden spell is a rune that springs on a foe who steps on it; lightning 
   assert.ok(typeof stop === 'boolean');
 });
 
-test('summon: a bound fire elemental joins the caster for a few rounds; Raise + Death raises the dead', async () => {
+test('summon: a bound fire elemental (Living Flame) joins the caster for a few rounds; Raise Dead raises the dead', async () => {
   const m = mage('M', ['fire', 'death']);
+  m.feats.living_flame = 1;
   const f = armed('F', 'longsword', { side: 'enemy' });
-  const { enc, chars } = await castAt(m, [f], 'summon+bind+fire', { at: { x: 2, y: 2 } }, [10]);
+  const { enc, chars } = await castAt(m, [f], 'summon_fire', { at: { x: 2, y: 2 } }, [10]);
   const el = Object.values(enc.extra || {})[0];
   assert.ok(el && el.side === m.side && el.traits.element === 'fire' && el.conjured.bound && !B.Conditions.has(el, 'enraged'));
   assert.ok(enc.ids.includes(el.id) && chars[el.id] === el);
   // Raise: no body, no spell; with a body nearby, the dead rise (a skeleton, for the whole fight).
   m.spSpent = 0;
-  const r1 = await castAt(m, [f], 'raise+death', { at: { x: 3, y: 2 } }, [10]);
+  const r1 = await castAt(m, [f], 'raise_dead', { at: { x: 3, y: 2 } }, [10]);
   assert.ok(!r1.enc.extra);
   const corpse = armed('Dead', 'club', { side: 'enemy' }); corpse.status.dead = true; corpse.at = { x: 3, y: 1 };
   m.spSpent = 0;
-  const r2 = await castAt(m, [f, corpse], 'raise+death', { at: { x: 3, y: 2 } }, [10]);
+  const r2 = await castAt(m, [f, corpse], 'raise_dead', { at: { x: 3, y: 2 } }, [10]);
   const z = Object.values(r2.enc.extra || {})[0];
   assert.ok(z && z.side === m.side && corpse.raised && z.monster === 'skeleton' && z.conjured.beats == null);
 });
@@ -1315,11 +1307,11 @@ test('summon: a bound fire elemental joins the caster for a few rounds; Raise + 
 test('Give + Force: a shell that soaks spells and missiles; Take + Fire on an ally puts out the fire and halves the next', async () => {
   const m = mage('M', ['force', 'fire']);
   const ally = armed('A', 'longsword'); ally.at = { x: 2, y: 2 };
-  await castAt(m, [ally], 'give+force', { target: ally.id }, [10]);
+  await castAt(m, [ally], 'shield', { target: ally.id }, [10]);
   const w = B.Conditions.get(ally, 'warded');
-  assert.ok(w && w.kind === 'magic' && w.pool === B.CONFIG.magic.words.shapes.ward.mag * 3);
+  assert.ok(w && w.kind === 'magic' && w.pool === B.CONFIG.magic.book.shapes.ward.mag * 3);
   const enc = { log: [] };
-  const bolt = B.Magic.spellOptions(m).find((o) => o.spellKey === 'strike+fire');
+  const bolt = B.Magic.spellOptions(m).find((o) => o.spellKey === 'fire_bolt');
   const out = B.Magic.wardAgainst(enc, ally, bolt, true);
   assert.strictEqual(out.magnitude, 0, 'the bolt is soaked');
   assert.ok(out.blocked);
@@ -1328,7 +1320,7 @@ test('Give + Force: a shell that soaks spells and missiles; Take + Fire on an al
   const other = armed('O', 'longsword'); other.at = { x: 2, y: 2 };
   B.Conditions.add(other, 'burning', { beats: 3 });
   m.spSpent = 0;
-  await castAt(m, [other], 'take+fire', { target: other.id }, [10]);
+  await castAt(m, [other], 'ward_fire', { target: other.id }, [10]);
   assert.ok(!B.Conditions.has(other, 'burning'), 'the fire is put out');
   assert.strictEqual(B.Magic.wardAgainst(enc, other, bolt, false).magnitude, Math.floor(bolt.spell.magnitude / 2));
 });
@@ -1397,20 +1389,20 @@ test('mind: Give + Mind calms; Bind + Death commands the undead while the caster
   const m = mage('M', ['mind', 'death']);
   const f = armed('F', 'longsword', { side: 'enemy' });
   // backlash 10, caster 9 vs target 1 → calmed.
-  const { enc, chars } = await castAt(m, [f], 'give+mind+foe', { target: f.id }, [10, 9, 1]);
+  const { enc, chars } = await castAt(m, [f], 'calm', { target: f.id }, [10, 9, 1]);
   assert.ok(B.Conditions.has(f, 'calmed'));
   const a = armed('A', 'club');
   await Combat.applyHit(enc, chars, a, f, opt(a, (o) => o.motion === 'swing'), roller(1, []), {});
   assert.ok(!B.Conditions.has(f, 'calmed'), 'a blow ends it');
   m.spSpent = 0;
   const living = armed('L', 'longsword', { side: 'enemy' });
-  const r0 = await castAt(m, [living], 'bind+death', { target: living.id }, [10, 9, 1]);
+  const r0 = await castAt(m, [living], 'command_undead', { target: living.id }, [10, 9, 1]);
   assert.strictEqual(living.side, 'enemy', 'Bind + Death has no hold on the living');
   assert.ok(r0.enc.log.some((l) => /no hold on L/.test(l.text)));
   m.spSpent = 0;
   const g = Enemies.makeMonster('skeleton')[0];
   g.side = 'enemy';
-  const r = await castAt(m, [g], 'bind+death', { target: g.id }, [10, 9, 1]);
+  const r = await castAt(m, [g], 'command_undead', { target: g.id }, [10, 9, 1]);
   assert.strictEqual(g.side, m.side, 'fights for the caster');
   assert.ok(B.Conditions.has(m, 'concentrating'));
   B.Conditions.remove(g, 'controlled');
@@ -1421,7 +1413,7 @@ test('mind: Give + Mind calms; Bind + Death commands the undead while the caster
 test('mind: Take + Mind sends a foe into a frenzy at the nearest body; calmed foes cannot attack', async () => {
   const m = mage('M', ['mind']);
   const f = armed('F', 'longsword', { side: 'enemy' });
-  await castAt(m, [f], 'take+mind', { target: f.id }, [10, 9, 1]);
+  await castAt(m, [f], 'goad', { target: f.id }, [10, 9, 1]);
   assert.ok(B.Conditions.has(f, 'enraged') && B.Effects.has(f, 'berserk'));
   const c = armed('C', 'longsword', { side: 'enemy' });
   B.Conditions.add(c, 'calmed', { beats: 2 });
@@ -1462,16 +1454,16 @@ test('phase 3: rituals spend components and points, reveal secrets the roll can 
     { id: 's2', subject: 'Old chapel', reveals: ['seek:force'], tier: 'legendary', text: 'The bell is a bound demon.' },
     { id: 's3', subject: 'Old chapel', reveals: ['divine'], tier: 'easy', text: 'The priest lied about the fire.' },
   ];
-  assert.ok(!R.missing(m, 'seek', { noun: 'force' }));
-  assert.match(R.missing(m, 'speak', { noun: 'death' }), /Short of/);
+  assert.ok(!R.missing(m, 'seek', { elem: 'force' }));
+  assert.match(R.missing(m, 'speak', { elem: 'death' }), /Short of/);
   // INT 8 → +4, Ritualist +1; d10 = 8 → 13 vs moderate 8: margin 5, full; reaches easy (6), not legendary (14).
-  const res = await R.perform(m, { kind: 'seek', noun: 'force', subject: 'old chapel', tier: 'moderate' }, roller(1, [8]), secrets);
+  const res = await R.perform(m, { kind: 'seek', elem: 'force', subject: 'old chapel', tier: 'moderate' }, roller(1, [8]), secrets);
   assert.strictEqual(res.outcome, 'full');
   assert.deepStrictEqual(res.revealed.map((s) => s.id), ['s1'], 'the legendary secret is out of reach; divine-only stays hidden');
   assert.strictEqual(m.inventory.components.salt, 1);
   // A bad failure: components gone, backlash.
   const st = m.stamina;
-  const bad = await R.perform(m, { kind: 'seek', noun: 'force', subject: 'old chapel', tier: 'legendary' }, roller(2, [1]), secrets);
+  const bad = await R.perform(m, { kind: 'seek', elem: 'force', subject: 'old chapel', tier: 'legendary' }, roller(2, [1]), secrets);
   assert.strictEqual(bad.outcome, 'fail');
   assert.ok(m.stamina < st);
   assert.strictEqual(m.inventory.components.salt, 0);
@@ -1488,7 +1480,7 @@ test('phase 3: mend heals far better than in a fight; prepared wards take hold w
   assert.strictEqual(res.outcome, 'full');
   assert.strictEqual(C.woundLoad(p), 4 - B.CONFIG.ritual.heals.full, 'severity steps mended');
   assert.strictEqual(C.bleeding(p), 0);
-  const ward = R.preparable(m).find((o) => o.spellKey === 'give+force');
+  const ward = R.preparable(m).find((o) => o.spellKey === 'shield');
   assert.ok(ward);
   await R.perform(m, { kind: 'prepare', spell: ward, target: p, tier: 'easy' }, roller(2, [8]), []);
   assert.strictEqual(m.prepared.length, 1);
@@ -1520,10 +1512,10 @@ test('death: for a few beats after the one they died in, Raise + Life calls the 
   enc.beat = 1 + R.beats;
   assert.ok(B.Magic.revivable(enc, ally) && !B.Magic.revivable(enc, late), `${R.beats} beats after the beat of death, no more`);
   const la = Combat.legalActions(enc, chars, m.id);
-  const ids = la.spells.find((x) => x.spellKey === 'raise+life').targets.map((t) => t.id);
+  const ids = la.spells.find((x) => x.spellKey === 'call_back').targets.map((t) => t.id);
   assert.ok(ids.includes(ally.id) && !ids.includes(late.id), 'Raise + Life can aim at the body still in reach of it');
-  assert.ok(!la.spells.find((x) => x.spellKey === 'give+life').targets.some((t) => t.id === ally.id), 'a heal does not call back');
-  const o = B.Magic.spellOptions(m).find((x) => x.spellKey === 'raise+life');
+  assert.ok(!la.spells.find((x) => x.spellKey === 'heal').targets.some((t) => t.id === ally.id), 'a heal does not call back');
+  const o = B.Magic.spellOptions(m).find((x) => x.spellKey === 'call_back');
   await B.Magic.resolveCast(enc, chars, { actor: m.id, type: 'cast', option: o, target: ally.id, pass: 1, n: 1 }, roller(5, []), JSON.parse(JSON.stringify(enc.pos)));
   assert.equal(ally.status.dead, false, 'alive again');
   assert.equal(C.isDown(ally), true, 'but down');
@@ -1544,7 +1536,7 @@ test('Give + Life mends (bleeding, a severity step, stamina; the collapsed come 
   C.addWound(ally, { place: 'torso', sev: 2, kind: 'cut', bleed: 2, pts: 4 }, null);
   ally.stamina = 0;
   assert.ok(C.isDown(ally));
-  const { o } = await castAt(m, [ally], 'give+life', { target: ally.id });
+  const { o } = await castAt(m, [ally], 'heal', { target: ally.id });
   const H = B.CONFIG.magic.heal;
   assert.equal(C.woundLoad(ally), C.boxes(ally) - 1, 'a severity step better');
   assert.equal(C.bleeding(ally), 0, 'bleeding stops');
@@ -1552,7 +1544,7 @@ test('Give + Life mends (bleeding, a severity step, stamina; the collapsed come 
   assert.equal(C.isActive(ally), true, 'under the boxes again: the down come to');
   // Take + Decay on an ally lifts Poisoned and wards against more.
   B.Conditions.add(ally, 'poisoned', { beats: 3 });
-  await castAt(m, [ally], 'take+decay', { target: ally.id });
+  await castAt(m, [ally], 'ward_decay', { target: ally.id });
   assert.ok(!B.Conditions.has(ally, 'poisoned'));
   assert.equal(B.Conditions.get(ally, 'warded').kind, 'decay');
   // Wide: everyone within a square of the target, friend or foe, at a share of the stamina.
@@ -1563,7 +1555,7 @@ test('Give + Life mends (bleeding, a severity step, stamina; the collapsed come 
   const foe = fighter('Foe');
   foe.stamina = 1;
   foe.at = { x: 2, y: 3 };
-  const r = await castAt(m, [friend, foe], 'give+life+wide', { target: friend.id });
+  const r = await castAt(m, [friend, foe], 'mending_circle', { target: friend.id });
   const gain = Math.round((H.stamina + H.staminaPerMag * r.o.spell.magnitude) * H.areaShare);
   assert.equal(friend.stamina, 1 + gain);
   assert.equal(foe.stamina, 1 + gain);
@@ -1577,14 +1569,14 @@ test('Name: Bind + a name holds only one whose name the caster knows, and holds 
   const enc = Combat.createEncounter('t', Object.keys(chars), chars, 10, 5);
   enc.pos[m.id] = { x: 1, y: 2 };
   enc.pos[foe.id] = { x: 3, y: 2 };
-  assert.ok(!B.Magic.spellOptions(m).some((x) => x.spellKey === 'bind+name'), 'no names known, no Name');
+  assert.ok(!B.Magic.spellOptions(m).some((x) => x.spellKey === 'name_binding'), 'no names known, no Name');
   m.knownNames = ['someone else'];
-  const opt0 = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'bind+name');
+  const opt0 = Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'name_binding');
   assert.ok(opt0 && opt0.spell.named && opt0.spell.contest === B.CONFIG.magic.nameBonus);
   assert.ok(!opt0.targets.find((t) => t.id === foe.id).inReach, 'a stranger is out of its reach');
   m.knownNames.push('grath');
   assert.ok(B.Magic.knowsName(m, foe), 'a learned name reaches a foe');
-  assert.ok(Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'bind+name').targets.find((t) => t.id === foe.id).inReach);
+  assert.ok(Combat.legalActions(enc, chars, m.id).spells.find((x) => x.spellKey === 'name_binding').targets.find((t) => t.id === foe.id).inReach);
 });
 
 test('revenant knight: Battle Casting casts with sword and shield; Soulreaver drinks stamina and wounds', async () => {
@@ -1652,7 +1644,7 @@ test('golem is immune to magic; a constrictor crushes whoever it holds; fliers p
   const [golem] = B.Enemies.makeMonster('stoneGolem');
   const m = mage('Mage', ['fire']);
   golem.at = { x: 3, y: 2 };
-  await castAt(m, [golem], 'strike+fire', { target: golem.id }, [1, 1, 1, 1]);
+  await castAt(m, [golem], 'fire_bolt', { target: golem.id }, [1, 1, 1, 1]);
   assert.equal(C.woundLoad(golem), 0);
   assert.equal(await B.Magic.afflict(Combat.createEncounter('t', [m.id, golem.id], { [m.id]: m, [golem.id]: golem }, 6, 3), m, golem, 'frightened', { beats: 2 }, roller(10, [])), false, 'nothing of the mind lands on it');
   // (Step E: CON 22 is now 10, so a CON-resisted bane such as Slowed can land on a golem.)

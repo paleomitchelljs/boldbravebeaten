@@ -1,20 +1,15 @@
 /*
- * Magic (PROVISIONAL; the spell words of 2026-11-08, archive/docs/melee/history/PROPOSALS.md §4).
+ * Magic (PROVISIONAL; docs/magic/OVERHAUL.md, the user 2026-12-10).
  *
- * A spell is a verb and a noun, 1 to 3 words: a verb alone (Bind, Move, See), a verb and a noun, either with one
- * modifier, or Summon + Bind + a noun. Cost = the sum of the words' costs. Verbs and modifiers are studied (Magic:
- * words feats); nouns are found in the world (c.nouns). Every number lives in spells.yaml or CONFIG.magic.
- *
- *   verb — what happens: Strike, Give, Take, Move, Raise, Bind, Summon, Shape, See
- *   noun — what it happens to. Each noun's `does` says what each verb makes of it: a shape the engine knows
- *          (bolt, area, ground, wall, terrain, rune, bane, boon, mind, restore, revive, drain, give, ward, blink,
- *          raise, summon, dispel, banish, channel, see) and what it is aimed at (foe, ally, any, ground).
- *   mod  — strong (+magnitude), wide (an area, a longer wall, a heal for everyone near), long (twice as long),
- *          far (twice the range), hidden (a ground spell waits as a rune), delayed (an area that breaks at round end)
+ * A spell is a named, fixed entry in spells.yaml `spells`: a school, a tier, a shape the engine knows (bolt, area,
+ * ground, wall, terrain, rune, bane, boon, mind, restore, revive, drain, give, ward, blink, raise, summon, dispel,
+ * banish, channel, see) and its own numbers. `elem` names what it is made of (spells.yaml `elements`: its damage
+ * keyword and what its blow leaves). A caster knows spells (c.spells); monsters list theirs (monsters.yaml `spells`).
+ * Every number lives in spells.yaml or CONFIG.magic.
  *
  * Bolts are declared like attacks ('strike' with a spell option) and resolve through the combat engine (guards,
  * armor). Everything else is a 'cast' declaration aimed at a square or a character, resolved here (resolveCast).
- * Tradition feats (feats.yaml `spell`) strengthen the spells whose words match theirs (spellBonus).
+ * School feats (feats.yaml `spell`) strengthen the spells they match (spellBonus).
  */
 (function (G) {
   'use strict';
@@ -22,13 +17,14 @@
 
   const C = () => G.Character;
   const Items = () => G.Items;
-  const W = () => CONFIG.magic.words;
-  const SHAPES = () => W().shapes || {};
+  const BOOK = () => CONFIG.magic.book;
+  const SHAPES = () => BOOK().shapes || {};
+  const EL = () => BOOK().elements || {};
+  const SPELLS = () => BOOK().spells || {};
   const BOLT = ['bolt'];
-  // What a shape is aimed at when its effect doesn't say.
+  // What a shape is aimed at when its spell doesn't say.
   const SQUARE = ['area', 'ground', 'wall', 'terrain', 'rune', 'raise', 'summon', 'see', 'blink', 'dispel'];
 
-  // Spell points: INT + CONFIG.skills.spPerRank per Arcane rank (none at Arcane 0), + what worn gear adds (sp), + 2 per
   // Familiar rank while it lives.
   function freshSP(c) {
     const r = C().skill(c, 'arcane');
@@ -73,24 +69,34 @@
     return left;
   }
 
-  // A noun is known when found (c.nouns); Name when the caster knows anyone's name; verbs and modifiers by feat.
-  function knows(c, key) {
-    const w = W()[key];
-    if (!w || !w.kind) return false;
-    if (key === 'name') return (c.knownNames || []).length > 0;
-    if (w.kind === 'noun') return (c.nouns || []).includes(key);
-    return !!(w.feat && C().rank(c, w.feat));
+  // A spell by id, with its aim filled in.
+  function spellDef(id) {
+    const D = SPELLS()[id];
+    if (!D) return null;
+    return Object.assign({ aim: SQUARE.includes(D.shape) ? 'ground' : 'foe' }, D, { id });
   }
 
-  // A Bind + Name reaches anyone whose name the caster knows: companions (and themself), or a foe whose name they've
-  // learned (c.knownNames, matched without case).
+  // The spells a caster knows (c.spells).
+  function known(c) {
+    return (c.spells || []).filter((id) => SPELLS()[id]);
+  }
+  function knows(c, id) {
+    return known(c).includes(id);
+  }
+  // The elements a caster works in: those of the spells they know (rituals that take an element).
+  function elemsKnown(c) {
+    return [...new Set(known(c).map((id) => SPELLS()[id].elem).filter(Boolean))];
+  }
+
+  // A spell aimed by name reaches anyone whose name the caster knows: companions (and themself), or a foe whose name
+  // they've learned (c.knownNames, matched without case).
   function knowsName(c, t) {
     if (!t) return false;
     if (t.id === c.id || t.side === c.side || (t.charmed && t.charmed.side === c.side)) return true;
     return (c.knownNames || []).some((n) => String(n).trim().toLowerCase() === String(t.name).trim().toLowerCase());
   }
 
-  // Kinds a spell may be limited to (an effect's `only`).
+  // Kinds a spell may be limited to (its `only`).
   function undead(t) { return !!(t && G.Effects.has(t, 'undead')); }
   function outsider(t) { return !!(t && (G.Effects.has(t, 'outsider') || (t.conjured && t.conjured.summoned && !undead(t)))); }
   function fits(t, only) {
@@ -101,52 +107,28 @@
     return true;
   }
 
-  // What a verb makes of a noun (or of nothing, for a verb alone): a list of effects, each with its aim filled in.
-  function effectsOf(v, n) {
-    const V = W()[v];
-    if (!V || V.kind !== 'verb') return [];
-    let raw;
-    if (n == null) raw = V.alone;
-    else {
-      const N = W()[n];
-      if (!N || N.kind !== 'noun') return [];
-      raw = (N.does || {})[v];
-    }
-    return [].concat(raw || []).map((e) => Object.assign({ aim: SQUARE.includes(e.shape) ? 'ground' : 'foe' }, e));
-  }
-
-  function modFits(e, m) {
-    if (!m) return true;
-    const M = W()[m];
-    if (!M || M.kind !== 'mod') return false;
-    return !M.shapes || M.shapes.includes(e.shape);
-  }
-
-  // Does this verb make anything of this noun (and take this modifier)? (Validation of item powers.)
-  function combines(v, n, m) {
-    return effectsOf(v, n || null).some((e) => modFits(e, m));
-  }
-
-  // The conditions a noun inflicts (its blow's, and its curses'), which a ward of it keeps off and lifts.
-  function curesOf(n) {
-    const N = W()[n];
-    if (!N || N.kind !== 'noun') return [];
-    const out = [N.onHit && N.onHit.cond];
-    for (const v in N.does || {}) for (const e of [].concat(N.does[v])) {
-      if (e.cond && e.aim !== 'ally' && e.shape !== 'boon') out.push(e.cond);
-      for (const k of e.cures || []) out.push(k);
+  // The conditions an element inflicts (its blow's, and its spells' curses), which a ward of it keeps off and lifts.
+  function curesOf(el) {
+    const E = EL()[el];
+    if (!E) return [];
+    const out = [E.onHit && E.onHit.cond];
+    for (const D of Object.values(SPELLS())) {
+      if (D.elem !== el) continue;
+      if (D.cond && D.aim !== 'ally' && D.shape !== 'boon') out.push(D.cond);
+      for (const k of D.cures || []) out.push(k);
     }
     return [...new Set(out.filter((k) => k && CONFIG.conditions[k]))];
   }
 
-  // Tradition feats (feats.yaml `spell`: { match: [{verb, noun, aim, mod, shape}], mag, cost, radius, beatsMult,
-  // contest, bound }): what the caster's feats add to a spell. A rule matches when every field it names agrees.
+  // School feats (feats.yaml `spell`: { match: [{spell, school, shape, aim, elem}], mag, cost, radius, beatsMult,
+  // contest, bound }): what the caster's feats add to a spell. A rule matches when every field it names agrees (a
+  // list: any of it).
   function spellBonus(c, sp) {
     const out = { mag: 0, cost: 0, radius: 0, beatsMult: 1, contest: 0, bound: false };
     const F = G.DATA && G.DATA.FEATS;
     if (!F) return out;
-    const agrees = (r) => (!r.verb || (sp.verbs || [sp.verb]).includes(r.verb)) && (!r.noun || [].concat(r.noun).includes(sp.noun)) &&
-      (!r.aim || r.aim === sp.aim) && (!r.mod || r.mod === sp.mod) && (!r.shape || r.shape === sp.shape);
+    const is = (want, have) => want == null || [].concat(want).includes(have);
+    const agrees = (r) => is(r.spell, sp.id) && is(r.school, sp.school) && is(r.shape, sp.shape) && is(r.aim, sp.aim) && is(r.elem, sp.elem);
     for (const id in c.feats || {}) {
       const f = F[id];
       if (!f || !f.spell || !(c.feats[id] > 0)) continue;
@@ -169,8 +151,8 @@
 
   // Powers of worn and wielded things (a circlet that veils at will, a staff with charges of a dread gaze) and a
   // monster's own (monsters.yaml `powers`: a ghost's chill touch): item.power or an enchantment's power =
-  // { verb, noun, mod, aim, charges (a day; null = at will), name }. A power needs no spell points, no free hand and
-  // no backlash; the wielder's own INT and Arcane still set the contest.
+  // { spell, charges (a day; null = at will), name }. A power needs no spell points, no free hand and no backlash;
+  // the wielder's own INT and Arcane still set the contest.
   function powerSources(c) {
     const out = [];
     for (const p of c.powers || []) out.push({ item: c, power: p });
@@ -189,11 +171,10 @@
   function powerOptions(c) {
     const out = [];
     for (const { item, power: p } of powerSources(c)) {
-      const e = effectsOf(p.verb, p.noun || null).find((x) => (!p.aim || x.aim === p.aim) && modFits(x, p.mod || null));
-      if (!e) continue;
-      const o = makeOption(c, p.verb, p.noun || null, p.mod || null, { effect: e });
+      const o = makeOption(c, p.spell);
+      if (!o) continue;
       const left = chargesLeft(item, p);
-      Object.assign(o, { spCost: 0, power: { item: item.id, name: p.name, left: left === Infinity ? null : left }, label: `${p.name} (${o.label.replace(/ \(([^)]*)\)$/, ', $1')}${left === Infinity ? '' : `, ${left} left`})`, spellKey: `power:${item.id}:${p.name}` });
+      Object.assign(o, { spCost: 0, power: { item: item.id, name: p.name, left: left === Infinity ? null : left }, label: `${p.name} (${o.label}${left === Infinity ? '' : `, ${left} left`})`, spellKey: `power:${item.id}:${p.name}` });
       out.push(o);
     }
     return out;
@@ -224,122 +205,100 @@
     return out;
   }
 
+  // The spells the caster can cast now: those they know (a named summons: one for each kind whose name they know;
+  // a name-bound spell only once they know a name).
   function castableOptions(c) {
-    const words = W();
     if (!maxSP(c)) return [];
-    const verbs = Object.keys(words).filter((k) => words[k].kind === 'verb' && knows(c, k));
-    const nouns = [null].concat(Object.keys(words).filter((k) => words[k].kind === 'noun' && knows(c, k)));
-    const mods = [null].concat(Object.keys(words).filter((k) => words[k].kind === 'mod' && knows(c, k)));
     const out = [];
-    for (const v of verbs) for (const n of nouns) for (const e of effectsOf(v, n)) {
-      // Summon + a name: one spell for each kind of outsider whose name the caster knows.
-      const kinds = e.shape === 'summon' && e.named ? namedOutsiders(c) : [null];
-      for (const kind of kinds) {
-        const extra = kind ? { monster: kind[0], monsterName: kind[1] } : {};
-        for (const m of mods) {
-          if (!modFits(e, m)) continue;
-          out.push(makeOption(c, v, n, m, Object.assign({ effect: e }, extra)));
-        }
-        // Two verbs (Summon + Bind): the third word, so no modifier.
-        for (const p of words[v].pairs || []) if (knows(c, p)) out.push(makeOption(c, v, n, null, Object.assign({ effect: e, pair: p }, extra)));
+    for (const id of known(c)) {
+      const D = SPELLS()[id];
+      if (D.named && D.shape === 'summon') {
+        for (const [k, nm] of namedOutsiders(c)) out.push(makeOption(c, id, { monster: k, monsterName: nm }));
+        continue;
       }
+      if (D.named && !(c.knownNames || []).length) continue;
+      out.push(makeOption(c, id));
     }
-    return out;
+    return out.filter(Boolean);
   }
 
-  // Raise + Life calls back the dead still in the window, and so does Move + Life given to them.
+  // A raise calls back the dead still in the window, and so does life given to them.
   function callsBack(s) {
     return !!s && (s.shape === 'revive' || s.shape === 'give');
   }
 
-  // Magnitude: the shape's, + the modifier's, + affinity with the noun, + gear.
-  function magnitude(c, base, n, M) {
-    let mag = (base || 0) + (M ? M.mag || 0 : 0);
-    const aff = n && (CONFIG.magic.affinity || {})[n];
+  // Magnitude: the spell's, + affinity with its element, + gear.
+  function magnitude(c, base, el) {
+    let mag = base || 0;
+    const aff = el && (CONFIG.magic.affinity || {})[el];
     if (aff) mag += C().rank(c, aff);
-    // Worn gear: a skullcap that strengthens every spell, an amulet that strengthens one noun.
-    if (n) mag += G.Effects.sum(c, 'mag', n);
+    // Worn gear: a skullcap that strengthens every spell, an amulet that strengthens one element.
+    if (el) mag += G.Effects.sum(c, 'mag', el);
     mag += G.Effects.sum(c, 'mag', '*');
     return mag;
   }
 
-  // The damage vector a noun's blow carries (energies — fire, frost, lightning, decay, spirit, life — are worked out
-  // by Combat.computeHit from spell.element and magnitude instead).
-  function damageVector(n, mag) {
-    const kind = n && (W()[n] || {}).hurt;
+  // The damage vector an element's blow carries (energies — fire, frost, lightning, decay, spirit, life — are worked
+  // out by Combat.computeHit from spell.element and magnitude instead).
+  function damageVector(el, mag) {
+    const kind = el && (EL()[el] || {}).hurt;
     if (kind === 'blunt') return [0, 0, mag];
     if (kind === 'halfBlunt') return [0, 0, Math.ceil(mag / 2)];
     if (kind === 'thorns') return [0, Math.ceil(mag / 2), 0];
     return [0, 0, 0];
   }
 
-  const AIM_TEXT = { foe: 'on a foe', ally: 'on an ally', any: 'on anyone', ground: 'on the ground' };
-
-  // One spell. opts: { effect (one of effectsOf(v, n); the first when not given), pair (a second verb: Summon +
-  // Bind), monster and monsterName (Summon + a name) }.
-  function makeOption(c, v, n, m, opts) {
+  // One spell as an option. opts: { monster, monsterName (a summons called by name) }.
+  function makeOption(c, id, opts) {
     opts = opts || {};
-    const w = W();
-    const e = opts.effect || effectsOf(v, n || null)[0];
-    if (!e) return null;
-    const V = w[v], N = n ? w[n] : null, M = m ? w[m] : null;
-    // A Wide or Delayed bolt bursts over an area; a Hidden ground spell waits as a rune.
-    const shape = e.shape === 'bolt' && M && M.area ? 'area' : M && M.hidden ? 'rune' : e.shape;
+    const D = spellDef(id);
+    if (!D) return null;
+    const shape = D.shape;
     const S = SHAPES()[shape] || {};
-    const verbs = [v].concat(opts.pair ? [opts.pair] : []);
+    const E = D.elem ? EL()[D.elem] : null;
     // A raise's tier: the best of `better` whose feat the caster has.
-    let raiseKind = e.raise || null;
-    for (const b of e.better || []) if (C().rank(c, b.feat)) raiseKind = b.raise;
-    const sp = { verb: v, verbs, noun: n || null, aim: e.aim, mod: m || null, shape };
+    let raiseKind = D.raise || null;
+    for (const b of D.better || []) if (C().rank(c, b.feat)) raiseKind = b.raise;
+    const sp = { id, school: D.school || null, tier: D.tier || 1, aim: D.aim, shape, elem: D.elem || null };
     const fb = spellBonus(c, sp);
-    const baseMag = shape !== e.shape ? S.mag : e.mag != null ? e.mag : S.mag;
-    const mag = magnitude(c, baseMag, n, M) + fb.mag;
-    // Firestorm: Fire with Wide costs a point less.
-    const storm = n === 'fire' && m === 'wide' && C().rank(c, 'firestorm') ? 1 : 0;
-    const cost = Math.max(1, verbs.reduce((t, k) => t + (w[k].cost || 0), 0) + (N ? N.cost : 0) + (M ? M.cost : 0) + (e.cost || 0) + fb.cost - storm);
+    const mag = magnitude(c, D.mag != null ? D.mag : S.mag, D.elem) + fb.mag;
+    const tierCost = (CONFIG.magic.tierCost || {})[sp.tier] || 3;
+    const cost = Math.max(1, (D.cost != null ? D.cost : tierCost) + fb.cost);
     const bolt = BOLT.includes(shape);
-    // A Strong spell is gathered: dearer, with a long lead in which the caster is committed and can't block or parry
+    // A gathered spell has a long lead in which the caster is committed and can't block or parry
     // (CONFIG.clock.exposes.strongSpells); any other cast has a short one (CONFIG.magic.lead).
-    const gathered = !!(M && M.gather);
-    const ticks = C().ticksFor(c, (e.ticks || S.ticks || CONFIG.magic.castTicks) + (gathered ? CONFIG.magic.gather.ticks : 0) + (M && M.ticks ? M.ticks : 0), { quick: 'quick_casting' });
+    const gathered = !!D.gather;
+    const ticks = C().ticksFor(c, (D.ticks || S.ticks || CONFIG.magic.castTicks) + (gathered ? CONFIG.magic.gather.ticks : 0), { quick: 'quick_casting' });
     const lead = C().leadOf(ticks, gathered ? CONFIG.magic.gather.lead : CONFIG.magic.lead);
     const exposes = gathered && !!(CONFIG.clock.exposes || {}).strongSpells;
-    const far = M && M.rangeMult ? M.rangeMult : 1;
-    // An area keeps its bolt's reach (Take Life Wide: round the caster or a square beside them).
-    const reach = shape === 'area' ? [0, (e.range || S.range || [0, 6])[1]] : e.range || S.range || [1, 1];
-    const range = [reach[0], reach[1] * far];
-    const beats = e.beats != null ? e.beats : S.beats;
-    const named = !!e.named;
-    const verbLabel = verbs.map((k) => w[k].name).join(' + ');
-    const nounName = opts.monsterName || (N ? N.name : null);
-    const twoAims = n != null && effectsOf(v, n).length > 1;
-    const nounLabel = (nounName || '—') + (twoAims ? ` (${AIM_TEXT[e.aim] || e.aim})` : '');
-    const label = [verbLabel, nounName, M ? M.name : null].filter(Boolean).join(' + ') + (twoAims ? ` (${AIM_TEXT[e.aim] || e.aim})` : '');
+    const range = (D.range || S.range || [1, 1]).slice();
+    const beats = D.beats != null ? D.beats : S.beats;
+    const named = !!D.named;
+    const label = opts.monsterName ? `${D.name}: ${opts.monsterName}` : D.name;
     const spell = Object.assign(sp, {
-      nouns: n ? [n] : [], element: N ? N.element : null, magnitude: mag, cost,
-      radius: (S.radius || 0) + (e.radius || 0) + (M && M.radius ? M.radius : 0) + (fb.radius || 0),
-      length: (S.length || 1) + (M && M.length ? M.length : 0),
-      beats: beats == null ? null : Math.round(beats * (M && M.beatsMult ? M.beatsMult : 1) * fb.beatsMult),
-      delayed: !!(M && M.delayed),
-      condMag: 1 + (M && M.mag ? 1 : 0),
+      name: D.name, element: E ? E.element : null, magnitude: mag, cost,
+      radius: (D.radius != null ? D.radius : S.radius || 0) + (fb.radius || 0),
+      length: D.length || S.length || 1,
+      beats: beats == null ? null : Math.round(beats * fb.beatsMult),
+      delayed: !!D.delayed,
+      condMag: D.condMag || 1,
       named, contest: fb.contest + (named ? CONFIG.magic.nameBonus || 0 : 0),
-      cond: e.cond || null, ground: e.ground || null, wall: e.wall || null, terrain: e.terrain || null, ward: e.ward || null,
-      raise: raiseKind, monster: opts.monster || e.monster || null, stack: !!e.stack, only: e.only || null, undeadMend: e.undead === 'mend',
-      bound: !!opts.pair || fb.bound, heals: !!e.heals, cures: e.cures || [], what: e.what || null,
-      verbKey: verbs.join('+'), verbLabel, nounKey: (n || '') + (opts.monster ? ':' + opts.monster : '') + (twoAims ? '@' + e.aim : ''), nounLabel,
+      cond: D.cond || null, ground: D.ground || null, wall: D.wall || null, terrain: D.terrain || null, ward: D.ward || null,
+      raise: raiseKind, monster: opts.monster || D.monster || null, stack: !!D.stack, only: D.only || null, undeadMend: D.undead === 'mend',
+      bound: !!D.bound || fb.bound, heals: !!D.heals, cures: D.cures || [], what: D.what || null,
     });
     const base = {
-      spellKey: [verbs.join('+'), n, opts.monster, twoAims ? e.aim : null, m].filter(Boolean).join('+'), label, spell, ticks, lead, exposes, stamina: 0, spCost: cost,
+      spellKey: id + (opts.monster ? ':' + opts.monster : ''), label, spell, ticks, lead, exposes, stamina: 0, spCost: cost,
       minRange: range[0], maxRange: range[1], reach: range[1], closePenalty: false,
     };
     if (bolt) {
       return Object.assign(base, {
         kind: 'strike', motion: 'spell', ranged: range[0] > 1,
-        damage: damageVector(n, mag),
+        damage: damageVector(D.elem, mag),
       });
     }
     // target: what the caster aims at — a square, a foe, an ally or themself, or anyone.
-    const target = SQUARE.includes(shape) && !(shape === 'dispel' && e.aim === 'any') ? 'square' : shape === 'drain' ? (spell.radius ? 'square' : 'foe') : e.aim === 'ground' ? 'square' : e.aim;
+    const target = SQUARE.includes(shape) && !(shape === 'dispel' && D.aim === 'any') ? 'square' : shape === 'drain' ? (spell.radius ? 'square' : 'foe') : D.aim === 'ground' ? 'square' : D.aim;
     return Object.assign(base, { kind: 'cast', target, ranged: true });
   }
 
@@ -419,9 +378,9 @@
     return true;
   }
 
-  // What a noun does after its blow lands: conditions, a push, a knockdown.
+  // What an element does after its blow lands: conditions, a push, a knockdown.
   async function onHit(enc, chars, caster, target, n, roller, opts) {
-    const N = W()[n] || {};
+    const N = EL()[n] || {};
     const H = N.onHit;
     if (!H || !G.Character.isActive(target)) return;
     const ward = G.Conditions && G.Conditions.get(target, 'warded');
@@ -496,32 +455,32 @@
     return moved;
   }
 
-  // A noun's blow of some magnitude against one character: damage through the combat engine,
+  // An element's blow of some magnitude against one character: damage through the combat engine,
   // then its after-effects. Used by bursts, runes, hazards and walls.
   async function elementBlow(enc, chars, caster, target, n, mag, roller, label, opts) {
     if (!G.Character.isActive(target) && !target.status.unconscious) return;
     if (target.status.dead) return;
     opts = opts || {};
-    // A noun, or a bare element a hazard names (radiance: light) with no word of its own.
-    const N = W()[n] || { element: n, name: n };
+    // An element, or a bare damage keyword a hazard names (radiance: light) with no entry of its own.
+    const N = EL()[n] || { element: n, name: n };
     let m = mag;
     if (opts.half) m = Math.floor(m / 2);
-    const w = wardAgainst(enc, target, { spell: { element: N.element, noun: n, magnitude: m } }, false);
+    const w = wardAgainst(enc, target, { spell: { element: N.element, elem: n, magnitude: m } }, false);
     if (w.blocked) return;
     m = w.magnitude;
-    const option = { kind: 'strike', motion: 'spell', label, spell: { noun: n, element: N.element, magnitude: m }, damage: damageVector(n, m) };
+    const option = { kind: 'strike', motion: 'spell', label, spell: { elem: n, element: N.element, magnitude: m }, damage: damageVector(n, m) };
     const r = await G.Combat.applyHit(enc, chars, caster, target, option, roller, {});
     logger(enc)(`${label} hits ${target.name}${opts.half ? ' (half: dodged aside)' : ''}: ${r.text}`, 'hit');
     if (m > 0) await onHit(enc, chars, caster, target, n, roller, { from: opts.from || enc.pos[caster.id], condMag: opts.condMag, mag: m });
   }
 
-  // After a bolt lands (combat engine): the noun's after-effects.
+  // After a bolt lands (combat engine): its element's after-effects.
   async function afterHit(enc, chars, a, t, option, hit, roller) {
     const s = option.spell;
-    for (const n of s.nouns || [s.noun]) await onHit(enc, chars, a, t, n, roller, { from: enc.pos[a.id], condMag: s.condMag, mag: s.magnitude });
+    if (s.elem) await onHit(enc, chars, a, t, s.elem, roller, { from: enc.pos[a.id], condMag: s.condMag, mag: s.magnitude });
     // Kindling: a fire spell that lands sets its target burning.
     if (s.element === 'fire' && C().rank(a, 'kindling') && G.Conditions && G.Character.isActive(t)) await afflict(enc, a, t, 'burning', { beats: 2, mag: 1 }, roller);
-    for (const n of s.nouns || [s.noun]) if ((W()[n].onHit || {}).chain) await chainOn(enc, chars, a, t, n, s.magnitude, roller);
+    if (s.elem && ((EL()[s.elem] || {}).onHit || {}).chain) await chainOn(enc, chars, a, t, s.elem, s.magnitude, roller);
   }
 
   // A ward meets a spell or a missile. Returns { blocked, magnitude, damage } for the blow to
@@ -544,15 +503,15 @@
     } else if (ward.kind === 'missiles' && missile) {
       // Half the missiles are turned aside (rolled where a die is at hand: the caller decides).
       out.deflect = 0.5;
-    } else if (spell && ward.kind === spell.noun) {
+    } else if (spell && ward.kind === spell.elem) {
       // A ward of Death keeps a ghost's touch off altogether; the others halve their element.
-      if ((W()[ward.kind] || {}).wardBlocks) {
+      if ((EL()[ward.kind] || {}).wardBlocks) {
         out.magnitude = 0;
         out.blocked = true;
-        log(`${target.name}'s ward against ${(W()[ward.kind] || {}).name || ward.kind} turns it aside.`, 'defend');
+        log(`${target.name}'s ward against ${(EL()[ward.kind] || {}).name || ward.kind} turns it aside.`, 'defend');
       } else {
         out.magnitude = Math.floor(out.magnitude / 2);
-        log(`${target.name}'s ward against ${(W()[ward.kind] || {}).name || ward.kind} halves it.`, 'defend');
+        log(`${target.name}'s ward against ${(EL()[ward.kind] || {}).name || ward.kind} halves it.`, 'defend');
       }
     }
     return out;
@@ -588,11 +547,11 @@
   }
 
   // A rune springs on whoever stepped on it (Terrain.enter calls this).
-  // A Hidden spell: the noun's blow on whoever is on it (or within its radius), a pit opening (Take + Earth), the
-  // ground the spell would have laid (Give + Fire: hot ground) round the square.
+  // A glyph: its element's blow on whoever is on it (or within its radius), a pit opening, the ground it lays
+  // (fire: hot ground) round the square.
   async function springRune(enc, chars, f, x, y, roller) {
     const caster = chars[f.owner] || null;
-    const N = W()[f.noun];
+    const N = EL()[f.elem] || { name: f.elem || 'magic' };
     const r = f.radius || 0;
     for (const id of within(enc, chars, x, y, r)) {
       const t = chars[id];
@@ -601,15 +560,15 @@
         t.status.prone = true;
         logger(enc)(`The ground opens under ${t.name}!`, 'hit');
       }
-      await elementBlow(enc, chars, caster || t, t, f.noun, f.mag, roller, `The rune of ${N.name.toLowerCase()}`, { from: { x, y }, condMag: f.condMag });
+      await elementBlow(enc, chars, caster || t, t, f.elem, f.mag, roller, `The rune of ${N.name.toLowerCase()}`, { from: { x, y }, condMag: f.condMag });
     }
     if (f.ground && CONFIG.terrain[f.ground]) for (let yy = y - 1; yy <= y + 1; yy++) for (let xx = x - 1; xx <= x + 1; xx++) {
-      if (G.Terrain.passable(enc, xx, yy)) G.Terrain.add(enc, xx, yy, f.ground, { beats: 3, mag: Math.max(0, (f.mag || 1) - 4), noun: f.noun, owner: f.owner, side: f.side });
+      if (G.Terrain.passable(enc, xx, yy)) G.Terrain.add(enc, xx, yy, f.ground, { beats: 3, mag: Math.max(0, (f.mag || 1) - 4), elem: f.elem, owner: f.owner, side: f.side });
     }
   }
 
   // Life mends a living body (CONFIG.magic.heal): every wound stops bleeding, the worst wounds condMag severity steps
-  // better (1; 2 with Strong), and stamina back by the spell's magnitude (share < 1 for a burst). The collapsed come
+  // better (condMag: 1; 2 for a stronger heal), and stamina back by the spell's magnitude (share < 1 for a burst). The collapsed come
   // round; the down come to once their wounds are under their boxes. Returns a line.
   function mend(t, s, share) {
     const H = CONFIG.magic.heal;
@@ -659,12 +618,12 @@
     return `${t.name} is called back from death, breathing but ${C().isActive(t) ? 'weak' : 'down'}.`;
   }
 
-  // Give + Life mends; a ward taken against a noun (Take + Fire on an ally) first lifts the conditions it inflicts
+  // A heal mends; a ward against an element first lifts the conditions it inflicts
   // (Decay also drains the poison from the blood). Returns log lines.
   function restore(t, s, share) {
     const lines = [];
-    for (const n of s.nouns || [s.noun]) {
-      const N = W()[n];
+    for (const n of s.elem ? [s.elem] : []) {
+      const N = EL()[n] || {};
       if (s.heals && !C().tireless(t)) lines.push(mend(t, s, share));
       const lifted = (s.heals ? [] : curesOf(n)).concat(s.cures || []).filter((k) => G.Conditions.has(t, k));
       for (const k of lifted) G.Conditions.remove(t, k);
@@ -674,14 +633,14 @@
     return lines;
   }
 
-  // Summon (verb): an elemental of the noun, a ghost (Death), or a kind of outsider called by name. It is simply in
+  // Summon: an elemental of the spell's element, a ghost (Death), or a kind of outsider called by name. It is simply in
   // the world for its beats: unbound, it is frenzied (strikes the nearest body, friend or foe) until a Bind takes
-  // hold of it; Summon + Bind brings it bound to the caster. It stands with the caster's side either way, so the
+  // hold of it; a bound summons comes bound to the caster. It stands with the caster's side either way, so the
   // caster's friends don't go for it unless it goes for them.
   function summon(enc, chars, caster, s, at) {
     if (!G.Enemies || !G.Enemies.makeConjured) return null;
     const kind = s.monster === 'elemental' ? 'elemental' : { monster: s.monster };
-    const c = G.Enemies.makeConjured(kind, s.noun, s.magnitude);
+    const c = G.Enemies.makeConjured(kind, s.elem, s.magnitude);
     if (!c) return null;
     c.traits = Object.assign({}, c.traits, undead(c) ? {} : { outsider: true });
     join(enc, chars, caster, c, at, { by: caster.id, beats: s.beats || 4, summoned: true, bound: !!s.bound });
@@ -695,7 +654,7 @@
     c.conjured.bound = false;
   }
 
-  // Raise (verb): the body nearest the aim (within a square) gets up on the caster's side, as the spell says
+  // Raise Dead: the body nearest the aim (within a square) gets up on the caster's side, as the spell says
   // (CONFIG.magic.raise: a skeleton; with the feats, a zombie or a mummy). It lasts the fight and falls when its
   // caster does.
   function raise(enc, chars, caster, spell, at) {
@@ -709,22 +668,18 @@
     return join(enc, chars, caster, c, enc.pos[body.id], { by: caster.id, beats: null, bound: true });
   }
 
-  // Give + Death on the undead: as Life on the living (the tireless have no stamina: their wounds mend instead,
+  // Wither on the undead: as Life on the living (the tireless have no stamina: their wounds mend instead,
   // ⌈magnitude / 2⌉ + condMag − 1 severity steps).
   function mendUndead(t, s) {
     const steps = C().mendWounds(t, 1, Math.max(1, Math.ceil(s.magnitude / 2)) + s.condMag - 1);
     return `${t.name} drinks the death in: ${steps ? `wounds ${steps} better` : 'nothing to mend'}.`;
   }
 
-  // Conditions a spell can lay (any noun's or verb's effect), and wards: what Take + Magic lifts.
+  // Conditions a spell can lay (any spell's or element's), and wards: what a dispel lifts.
   function dispellable() {
     const out = new Set(['warded', 'controlled', 'enthralled', 'concentrating']);
-    for (const k of Object.keys(W())) {
-      const x = W()[k];
-      if (x.alone && x.alone.cond) out.add(x.alone.cond);
-      for (const v in x.does || {}) for (const e of [].concat(x.does[v])) if (e.cond) out.add(e.cond);
-      if (x.onHit && x.onHit.cond) out.add(x.onHit.cond);
-    }
+    for (const D of Object.values(SPELLS())) if (D.cond) out.add(D.cond);
+    for (const E of Object.values(EL())) if (E.onHit && E.onHit.cond) out.add(E.onHit.cond);
     return out;
   }
 
@@ -768,7 +723,7 @@
     if (distance > o.maxRange || distance < (o.target === 'ally' || o.target === 'any' ? 0 : o.minRange)) return log(`${a.name}'s ${o.label} fizzles — out of range.`, 'fizzle');
     // Blink needs no line (it goes through); everything else does.
     if (distance >= 2 && s.shape !== 'blink' && G.Terrain.lineCheck(enc, from, at, 'missile').blocked) return log(`${a.name}'s ${o.label} fizzles — no clear line.`, 'fizzle');
-    // Spells for one kind (Bind + Death: the undead; Take + Outsider: outsiders) have no hold on others.
+    // Spells for one kind (Command Undead: the undead; Banish: outsiders) have no hold on others.
     const t0 = d.target ? chars[d.target] : null;
     if (t0 && s.only && !fits(t0, s.only)) return log(`${a.name}'s ${o.label} has no hold on ${t0.name}.`, 'fizzle');
     if (!(await G.Combat.castSpell(enc, a, o, roller))) return;
@@ -777,7 +732,7 @@
       case 'area': {
         if (s.delayed) {
           // Delayed: the area is marked for everyone to see and breaks at the next beat (Magic.breakDelayed).
-          for (const { x, y } of area(at, s.radius)) G.Terrain.add(enc, x, y, 'gathering', { beats: 1, owner: a.id, side, noun: s.noun });
+          for (const { x, y } of area(at, s.radius)) G.Terrain.add(enc, x, y, 'gathering', { beats: 1, owner: a.id, side, elem: s.elem });
           (enc.delayed || (enc.delayed = [])).push({ caster: a.id, at: { x: at.x, y: at.y }, spell: s, label: o.label });
           return log(`${a.name} casts ${o.label}: the air over (${at.x + 1}, ${at.y + 1}) begins to gather; it breaks at the next beat.`, 'hit');
         }
@@ -788,7 +743,7 @@
           if (centred && id === a.id) continue;
           const t = chars[id];
           const k = await contest(roller, a, t, 'avoid', o.label);
-          await elementBlow(enc, chars, a, t, s.noun, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag });
+          await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag });
         }
         return;
       }
@@ -798,7 +753,7 @@
         for (const { x, y } of area(at, s.radius)) {
           if (!G.Terrain.passable(enc, x, y)) continue;
           let any = false;
-          for (const g of grounds) if (G.Terrain.add(enc, x, y, g, { beats: s.beats, mag: s.magnitude - 1, noun: s.noun, owner: a.id, side })) any = true;
+          for (const g of grounds) if (G.Terrain.add(enc, x, y, g, { beats: s.beats, mag: s.magnitude - 1, elem: s.elem, owner: a.id, side })) any = true;
           if (any) n++;
         }
         return log(`${a.name} casts ${o.label}: ${grounds.map((g) => CONFIG.terrain[g].name.toLowerCase()).join(' and ')} cover${grounds.length > 1 ? '' : 's'} ${n} squares.`, 'hit');
@@ -806,13 +761,13 @@
       case 'wall': {
         const solid = !!CONFIG.terrain[s.wall].wall;
         const squares = lineAcross(from, at.x, at.y, s.length).filter((q) => G.Terrain.inGrid(enc, q.x, q.y) && !(solid && occupied(enc, chars, q.x, q.y)));
-        for (const q of squares) G.Terrain.add(enc, q.x, q.y, s.wall, { beats: s.beats, mag: Math.max(0, s.magnitude - 1), noun: s.noun, owner: a.id, side });
+        for (const q of squares) G.Terrain.add(enc, q.x, q.y, s.wall, { beats: s.beats, mag: Math.max(0, s.magnitude - 1), elem: s.elem, owner: a.id, side });
         return log(`${a.name} casts ${o.label}: a ${CONFIG.terrain[s.wall].name.toLowerCase()} rises across ${squares.length} square${squares.length === 1 ? '' : 's'}.`, 'hit');
       }
       case 'terrain': {
         const squares = lineAcross(from, at.x, at.y, s.length).filter((q) => G.Terrain.passable(enc, q.x, q.y));
         for (const q of squares) {
-          G.Terrain.add(enc, q.x, q.y, s.terrain, { beats: s.beats, noun: s.noun, owner: a.id, side });
+          G.Terrain.add(enc, q.x, q.y, s.terrain, { beats: s.beats, elem: s.elem, owner: a.id, side });
           const who = enc.ids.find((id) => chars[id] && C().isActive(chars[id]) && enc.pos[id].x === q.x && enc.pos[id].y === q.y);
           if (who) {
             const t = chars[who];
@@ -828,7 +783,7 @@
         return log(`${a.name} casts ${o.label}: the ground opens across ${squares.length} square${squares.length === 1 ? '' : 's'}.`, 'hit');
       }
       case 'rune': {
-        const f = G.Terrain.add(enc, at.x, at.y, 'rune', { noun: s.noun, mag: s.magnitude, owner: a.id, side, hidden: true });
+        const f = G.Terrain.add(enc, at.x, at.y, 'rune', { elem: s.elem, mag: s.magnitude, owner: a.id, side, hidden: true });
         if (f) { f.radius = s.radius; f.condMag = s.condMag; f.terrain = s.terrain; f.ground = s.ground; }
         return log(`${a.name} traces a rune on the ground.`, 'pass');
       }
@@ -837,7 +792,7 @@
         const t = chars[d.target];
         if (!t || !C().isActive(t)) return log(`${a.name}'s ${o.label} fizzles.`, 'fizzle');
         log(`${a.name} casts ${o.label} on ${t.name}.`, 'hit');
-        // Give + Death mends the undead it would wither in the living.
+        // Wither mends the undead it would wither in the living.
         if (s.undeadMend && undead(t)) return log(mendUndead(t, s), 'defend');
         // A Bind on a summons of the caster's own, raging unbound: it is bound now.
         if (s.cond === 'controlled' && t.side === a.side && t.conjured && t.conjured.summoned && !t.conjured.bound) {
@@ -859,7 +814,7 @@
         return log(`${t.name} is ${CONFIG.conditions[s.cond].name.toLowerCase()} (${s.beats} beats).`, 'defend');
       }
       case 'drain': {
-        // Transfer: what each one hit loses of the noun (Life: CON), the caster gains (CONFIG.magic.transfer).
+        // Transfer: what each one hit loses of the element (Life: CON), the caster gains (CONFIG.magic.transfer).
         const who = s.radius ? within(enc, chars, at.x, at.y, s.radius).filter((id) => id !== a.id) : d.target ? [d.target] : [];
         if (!who.length) return log(`${a.name}'s ${o.label} finds no one.`, 'fizzle');
         if (s.radius) log(`${a.name} casts ${o.label} at (${at.x + 1}, ${at.y + 1}).`, 'hit');
@@ -869,7 +824,7 @@
           if (!t || t.status.dead) continue;
           const k = await contest(roller, a, t, 'avoid', o.label);
           const before = C().woundLoad(t);
-          await elementBlow(enc, chars, a, t, s.noun, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag });
+          await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag });
           taken += Math.max(0, C().woundLoad(t) - before);
         }
         if (!taken) return log(`${a.name} draws nothing back.`, 'fizzle');
@@ -898,14 +853,14 @@
         const t = chars[d.target];
         if (!t || t.status.dead || !enc.pos[t.id]) return log(`${a.name}'s ${o.label} fizzles.`, 'fizzle');
         log(`${a.name} casts ${o.label} on ${t === a ? 'themself' : t.name}${s.radius ? ' and all around' : ''}.`, 'defend');
-        // Wide: everyone living within the radius, friend or foe, at a share of the stamina.
+        // With a radius: everyone living within it, friend or foe, at a share of the stamina.
         const who = s.radius ? within(enc, chars, enc.pos[t.id].x, enc.pos[t.id].y, s.radius).map((id) => chars[id]) : [t];
         const share = s.radius ? CONFIG.magic.heal.areaShare : 1;
         for (const x of who) for (const line of restore(x, s, share)) log(line, 'defend');
         return;
       }
       case 'revive': {
-        // Raise + Life: one who died in this fight, still in the window, is called back.
+        // Call Back: one who died in this fight, still in the window, is called back.
         const t = chars[d.target];
         if (!t || !revivable(enc, t) || !enc.pos[t.id]) return log(`${a.name}'s ${o.label} fizzles — no one to call back.`, 'fizzle');
         log(`${a.name} casts ${o.label} on the body of ${t.name}.`, 'defend');
@@ -914,12 +869,12 @@
       case 'ward': {
         const t = chars[d.target];
         if (!t || t.status.dead) return log(`${a.name}'s ${o.label} fizzles.`, 'fizzle');
-        // Take + an element on an ally: what that element left on them is lifted, then it is kept off.
-        if (s.noun && s.ward !== 'magic') for (const line of restore(t, Object.assign({}, s, { heals: false }), 1)) log(line, 'defend');
+        // A ward of an element on an ally: what that element left on them is lifted, then it is kept off.
+        if (s.elem && s.ward !== 'magic') for (const line of restore(t, Object.assign({}, s, { heals: false }), 1)) log(line, 'defend');
         const kind = s.ward;
         const pool = kind === 'magic' ? s.magnitude * 3 : null;
         G.Conditions.add(t, 'warded', { beats: s.beats, mag: s.condMag, kind, pool, src: a.id });
-        const wname = ((W()[kind] || {}).name || kind).toLowerCase();
+        const wname = ((EL()[kind] || {}).name || kind).toLowerCase();
         const what = { magic: `a shell of force (${pool} points against spells and missiles)` }[kind] || `a ward against ${wname}`;
         return log(`${a.name} casts ${o.label}: ${t === a ? 'themself' : t.name} is wrapped in ${what} (${s.beats} beats).`, 'defend');
       }
@@ -940,7 +895,7 @@
         return log(`${a.name} casts ${o.label}: ${c.name} appears at (${p.x + 1}, ${p.y + 1}) for ${c.conjured.beats} beats${s.bound ? ', bound' : ', unbound and raging'}.`, 'hit');
       }
       case 'dispel': {
-        // Take + Magic: every spell on a creature (curses, charms, boons, wards), or every spell laid on the squares
+        // Dispel: every spell on a creature (curses, charms, boons, wards), or every spell laid on the squares
         // round the one aimed at (walls, hazards, runes).
         if (d.target) {
           const t = chars[d.target];
@@ -966,7 +921,7 @@
         return log(`${a.name} casts ${o.label}: ${t.name} is sent out of the world (${k.a} vs ${k.b}).`, 'hit');
       }
       case 'channel': {
-        // Give + Magic: the caster's stamina becomes spell points, theirs or an ally's (CONFIG.magic.channel).
+        // Channel: the caster's stamina becomes spell points, theirs or an ally's (CONFIG.magic.channel).
         const t = chars[d.target];
         if (!t || !C().isActive(t)) return log(`${a.name}'s ${o.label} fizzles.`, 'fizzle');
         const per = (CONFIG.magic.channel || {}).staminaPerPoint || 3;
@@ -1020,7 +975,7 @@
       for (const id of within(enc, chars, d.at.x, d.at.y, s.radius)) {
         const t = chars[id];
         if (!C().isActive(t)) continue;
-        await elementBlow(enc, chars, a, t, s.noun, s.magnitude, roller, d.label, { from: d.at, condMag: s.condMag });
+        await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, d.label, { from: d.at, condMag: s.condMag });
       }
     }
   }
@@ -1046,5 +1001,5 @@
     return lines;
   }
 
-  G.Magic = { effectsOf, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, freshSP, maxSP, restSP, availableSP, overchannelSP, spellOptions, knows, combines, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, freshSP, maxSP, restSP, availableSP, overchannelSP, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

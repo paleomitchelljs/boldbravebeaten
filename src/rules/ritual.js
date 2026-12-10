@@ -8,9 +8,9 @@
  *
  * What a ritual can do:
  *   read    — make sense of a tome or a writing           (reveals secrets marked 'read')
- *   seek    — feel out what is hidden here; the noun says what: Force magic, Earth traps and
+ *   seek    — feel out what is hidden here; the element says what: Force magic, Earth traps and
  *             hidden ways, Life the living, Spirit the dead and spirits, Mind lies and minds
- *             (reveals 'seek' or 'seek:<noun>' secrets)
+ *             (reveals 'seek' or 'seek:<element>' secrets)
  *   divine  — ask about a person, place or thing       (reveals 'divine')
  *   speak   — with the dead (Life), spirits (Spirit) or beasts (Vine)  (reveals 'speak')
  *   mend    — heal a patient far better than in a fight (CON, bleeding; exceptional cures poison
@@ -35,15 +35,16 @@
     const K = R().kinds[kind];
     if (!K) return false;
     if (K.feat && !C().rank(c, K.feat)) return false;
-    if (K.verbFeat && !C().rank(c, K.verbFeat)) return false;
+    if (K.spell && !(G.Magic && G.Magic.knows(c, K.spell))) return false;
     return true;
   }
 
-  function nounsFor(c, kind) {
+  // The elements a ritual can take for this caster: those of the spells they know.
+  function elemsFor(c, kind) {
     const K = R().kinds[kind];
-    const mine = c.nouns || [];
-    if (!K.nouns) return [];
-    return K.nouns === true ? mine.slice() : mine.filter((n) => K.nouns.includes(n));
+    const mine = G.Magic ? G.Magic.elemsKnown(c) : [];
+    if (!K.elems) return [];
+    return K.elems === true ? mine.slice() : mine.filter((n) => K.elems.includes(n));
   }
 
   // The spells this caster could prepare in advance (ward, boon and rune shapes).
@@ -63,8 +64,8 @@
   function missing(c, kind, opts) {
     if (!knows(c, kind)) return `Needs ${(R().kinds[kind].needs || 'the right feats')}`;
     const K = R().kinds[kind];
-    if (K.nouns && !nounsFor(c, kind).length) return 'Needs a noun for it';
-    if (K.nouns && opts && opts.noun && !nounsFor(c, kind).includes(opts.noun)) return 'Unknown noun';
+    if (K.elems && !elemsFor(c, kind).length) return 'Needs a spell of a fitting element';
+    if (K.elems && opts && opts.elem && !elemsFor(c, kind).includes(opts.elem)) return 'No spell of that element known';
     if (K.needsName && !(opts && opts.trueName)) return 'Needs the creature\'s true name';
     if (kind === 'prepare' && !(opts && opts.spell)) return 'Choose a spell to prepare';
     const k = cost(c, kind, opts);
@@ -86,15 +87,15 @@
   const norm = (s) => String(s || '').trim().toLowerCase();
 
   // Secrets this ritual could reveal about the subject, easiest first.
-  function candidates(secrets, kind, noun, subject) {
-    const keys = [kind, noun ? `${kind}:${noun}` : null].filter(Boolean);
+  function candidates(secrets, kind, elem, subject) {
+    const keys = [kind, elem ? `${kind}:${elem}` : null].filter(Boolean);
     const subj = norm(subject);
     return (secrets || []).filter((s) => !s.revealed && (s.reveals || []).some((r) => keys.includes(r)) &&
       (!subj || norm(s.subject).includes(subj) || subj.includes(norm(s.subject))))
       .sort((a, b) => R().tiers[a.tier] - R().tiers[b.tier]);
   }
 
-  // Perform a ritual. spec: { kind, noun, subject, tier, patient (a character), spell (an option
+  // Perform a ritual. spec: { kind, elem, subject, tier, patient (a character), spell (an option
   // from preparable), target (a character, for a prepared ward or boon), trueName }. secrets: the
   // GM's list (mutated: revealed ones are marked). Returns { outcome, total, tn, lines, revealed }.
   async function perform(c, spec, roller, secrets) {
@@ -111,7 +112,7 @@
     const r = (await roller({ actorId: c.id, sides: 10, count: 1, label: `${c.name}: ${K.name}`, detail: `d10 + ${bonus} against ${tn} (${spec.tier || 'moderate'})` }))[0];
     const total = r + bonus, margin = total - tn;
     const outcome = outcomeOf(margin);
-    const lines = [`${c.name} performs ${K.name}${spec.noun ? ` (${G.CONFIG.magic.words[spec.noun].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn} — ${outcome}. ${k.minutes} minutes; ${k.sp} spell points; ${Object.entries(k.components).map(([id, n]) => `${n} ${R().components[id].name.toLowerCase()}`).join(', ') || 'no components'}.`];
+    const lines = [`${c.name} performs ${K.name}${spec.elem ? ` (${G.CONFIG.magic.book.elements[spec.elem].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn} — ${outcome}. ${k.minutes} minutes; ${k.sp} spell points; ${Object.entries(k.components).map(([id, n]) => `${n} ${R().components[id].name.toLowerCase()}`).join(', ') || 'no components'}.`];
     const revealed = [];
     if (outcome === 'fail' && margin <= R().backlashAt) {
       const lost = (tn - total) * 2;
@@ -121,7 +122,7 @@
     if (outcome !== 'fail') {
       const n = R().reveals[outcome];
       if (K.reveals) {
-        const found = candidates(secrets, K.reveals, spec.noun, spec.subject).filter((s) => R().tiers[s.tier] <= total).slice(0, n);
+        const found = candidates(secrets, K.reveals, spec.elem, spec.subject).filter((s) => R().tiers[s.tier] <= total).slice(0, n);
         for (const s of found) { s.revealed = true; s.revealedBy = c.name; revealed.push(s); }
         lines.push(found.length ? `Learned ${found.length}: ${found.map((s) => s.text).join(' / ')}` : 'Nothing more to learn there (or nothing written down yet: the GM may say).');
         if (outcome === 'exceptional') lines.push('Exceptional: the GM adds something unasked.');
@@ -166,7 +167,7 @@
         } else if (s.shape === 'rune') {
           const pos = enc.pos[c.id];
           const dx = c.side === 'party' ? 1 : -1;
-          const f = G.Terrain.add(enc, pos.x + dx, pos.y, 'rune', { noun: s.noun, mag: s.magnitude, owner: c.id, side: c.side, hidden: true });
+          const f = G.Terrain.add(enc, pos.x + dx, pos.y, 'rune', { elem: s.elem, mag: s.magnitude, owner: c.id, side: c.side, hidden: true });
           if (f) { f.radius = s.radius; f.condMag = s.condMag; f.terrain = s.terrain; f.ground = s.ground; lines.push(`${c.name}'s prepared rune lies hidden before them.`); }
         }
       }
@@ -175,5 +176,5 @@
     return lines;
   }
 
-  G.Ritual = { knows, nounsFor, preparable, cost, missing, outcomeOf, candidates, perform, applyPrepared };
+  G.Ritual = { knows, elemsFor, preparable, cost, missing, outcomeOf, candidates, perform, applyPrepared };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

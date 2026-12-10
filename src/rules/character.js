@@ -36,7 +36,7 @@
       offhand: null, // a parrying dagger held in the off hand
       inventory: { bandages: 2, gold: 10, arrows: 0, bodkins: 0, items: [], components: {} },
       prepared: [], // rituals laid in advance (Ritual.applyPrepared at the next fight)
-      nouns: [], // magic nouns learned in the world (Fire, Force…)
+      spells: [], // spells known (spells.yaml ids)
       spSpent: 0, // spell points used since the last rest
       spWeary: 0, // spell points worn off the maximum since the last long rest (Magic.restSP)
       status: freshStatus(),
@@ -103,7 +103,7 @@
     c.inventory = Object.assign({ bandages: 0, gold: 0, arrows: 0, bodkins: 0, items: [], components: {} }, c.inventory || {});
     if (!c.inventory.components) c.inventory.components = {};
     if (!c.prepared) c.prepared = [];
-    c.nouns = c.nouns || [];
+    c.spells = c.spells || [];
     if (c.spSpent == null) c.spSpent = 0;
     if (c.spWeary == null) c.spWeary = 0;
     if (c.level == null) c.level = 1;
@@ -360,9 +360,9 @@
   // cape, boots…; each { attrs, ticks, effects }), and the enchantments (enchantments.yaml `effects`) on
   // the armor, a ready shield and the weapons in hand. Effect keys (all optional):
   //   attrs {STR: 1}   ticks (added to every action)   costMult (× every action's ticks)   regen   stamina (max)   sp
-  //   mag {noun: n, '*': n} (spell magnitude)   init   hit (to beat a defence)   move (squares per move)
+  //   mag {elem: n, '*': n} (spell magnitude)   init   hit (to beat a defence)   move (squares per move)
   //   resist {fire: 0.5} (× harm of that damage keyword: damageMult)   aura {radius, stamina, cond, element, mag}
-  //   retaliate {noun, mag} (an element's blow at whoever lands a melee blow on the wearer)
+  //   retaliate {elem, mag} (an element's blow at whoever lands a melee blow on the wearer)
   //   standing (parley disposition with everyone)   standingWith {faction: n}   heal (extra points a long rest)
   function gearSources(c) {
     const out = [];

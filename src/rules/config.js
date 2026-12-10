@@ -330,18 +330,16 @@
     },
 
     // ---- Magic (PROVISIONAL) ---------------------------------------------------------
-    // Spells are a verb and a noun (the user's spell words, 2026-11-08; archive/docs/melee/history/PROPOSALS.md §4); cost = sum of word costs.
+    // Named spells in six schools (docs/magic/OVERHAUL.md, the user 2026-12-10).
     magic: {
-      // PROVISIONAL. The verb says what happens, the noun what to; each noun's `does` names the shape for each verb
-      // (spells.yaml), and spells.yaml `shapes` holds each shape's numbers: mag (magnitude), range [min, max], ticks
-      // (base ticks, else castTicks), radius / length / beats. A modifier scales it: shapes (the shapes it goes on), area
-      // (a bolt becomes an area: Wide, Delayed), hidden (a ground spell becomes a rune).
-      words: {}, // spells.yaml,
+      book: {}, // spells.yaml: schools, shapes, elements, spells
+      // PROVISIONAL (OVERHAUL.md M2): spell points a spell costs by tier, till preps replace the pool (M3).
+      tierCost: { 1: 3, 2: 4, 3: 6, 4: 8 },
       affinity: { fire: 'fire_affinity' }, // +magnitude per rank
-      // PROVISIONAL (the user, 2026-11-08: a name greatly strengthens a spell): Bind + a name adds this to the caster's
+      // PROVISIONAL (the user, 2026-11-08: a name greatly strengthens a spell): a spell aimed by name adds this to the caster's
       // side of the contest.
       nameBonus: 3,
-      // PROVISIONAL: Give + Magic turns the caster's stamina into spell points, this much stamina a point.
+      // PROVISIONAL: Channel turns the caster's stamina into spell points, this much stamina a point.
       channel: { staminaPerPoint: 3 },
       // Energies the undead fear: light and spirit (Death's harm) do double to them; spirit does nothing to the
       // living beyond a chill (half, to stamina): a ghost's touch never harms attributes (the user, 2026-11-08).
@@ -357,17 +355,17 @@
       // Lightning jumps: after a bolt lands, a d10 ≤ chance × 10 sends it on to the nearest other creature within
       // `range` (friend or foe) at `share` of the magnitude, and again from there.
       chain: { chance: 0.5, range: 2, share: 0.5 },
-      // Raise + Death: what comes back (the user, 2026-11-08: a skeleton, a zombie or a mummy by feats). Each is a
+      // Raise Dead: what comes back (the user, 2026-11-08: a skeleton, a zombie or a mummy by feats). Each is a
       // monsters.yaml template; revenant copies the body (no spell raises one now). Lasts the fight; falls if the
       // caster does.
       raise: { skeleton: 'skeleton', zombie: 'zombie', mummy: 'mummy' },
-      // Healing (Give + Life). PROVISIONAL. Mends one creature: every wound stops bleeding, the worst condMag
+      // Healing (Heal). PROVISIONAL. Mends one creature: every wound stops bleeding, the worst condMag
       // severity steps better (1; 2 with Strong), stamina + staminaPerMag × magnitude stamina back (the collapsed come
       // round; the down come to once under their wound boxes). With Wide, every living creature within a square of
       // the target, friend or foe, at areaShare of the stamina. The dead stay dead, but see revive.
       heal: { stamina: 4, staminaPerMag: 2, areaShare: 0.5 },
       // The user (2026-11-04): one who dies in a fight can be called back for `beats` beats after the one they died
-      // in: Raise + Life (or Move + Life given) stops the bleeding, mends the worst
+      // in: Call Back (or Lifegift) stops the bleeding, mends the worst
       // wound `mend` steps and leaves them alive but down, at 0 stamina. After that they are beyond saving there (a priest in town still can).
       // PROVISIONAL (the user, 2026-11-07): a fight won while one of the party is still revivable leaves time to save
       // them: a living companion with a Life spell that calls back the dead, and the points for it, casts it; else
@@ -426,16 +424,16 @@
         gem: { name: 'Gem', rarity: 'rare' },
       },
       // The rituals: time (minutes, shortened by Ritualist), spell points (less 1 per Ritualist
-      // rank), components, the feat it needs, the nouns it takes (true: any known), and which
+      // rank), components, the feat it needs, the elements it takes (true: any the caster's spells use), and which
       // secrets it reveals.
       kinds: {
         read: { name: 'Read', minutes: 60, sp: 1, components: { ink: 1, candle: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'read', subject: 'a tome or writing' },
-        seek: { name: 'Seek', minutes: 10, sp: 2, components: { salt: 1 }, feat: 'ritualist', needs: 'Ritualist', nouns: true, reveals: 'seek', subject: 'the place you stand' },
+        seek: { name: 'Seek', minutes: 10, sp: 2, components: { salt: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: true, reveals: 'seek', subject: 'the place you stand' },
         divine: { name: 'Divine', minutes: 60, sp: 3, components: { candle: 1, silverDust: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'divine', subject: 'a person, place or thing' },
-        speak: { name: 'Speak', minutes: 30, sp: 3, components: { graveDirt: 1, incense: 1 }, feat: 'ritualist', needs: 'Ritualist', nouns: ['death', 'outsider', 'mind'], reveals: 'speak', subject: 'the dead (Death), an outsider (Outsider) or a beast (Mind)' },
+        speak: { name: 'Speak', minutes: 30, sp: 3, components: { graveDirt: 1, incense: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: ['death', 'outsider', 'mind'], reveals: 'speak', subject: 'the dead (Death), an outsider (Outsider) or a beast (Mind)' },
         mend: { name: 'Mend', minutes: 60, sp: 2, components: { herbs: 2 }, feat: 'rite_of_healing', needs: 'Rite of Healing', subject: 'a patient' },
         prepare: { name: 'Prepare', minutes: 30, sp: 0, components: { chalk: 1 }, feat: 'warding', needs: 'Warding', subject: 'a ward, boon or rune laid in advance' },
-        summon: { name: 'Summon', minutes: 60, sp: 6, components: { gem: 1, chalk: 2 }, feat: 'binding_circle', verbFeat: 'verb_summon', needs: 'Binding Circle and the verb Summon', needsName: true, subject: 'a creature, by its true name' },
+        summon: { name: 'Summon', minutes: 60, sp: 6, components: { gem: 1, chalk: 2 }, feat: 'binding_circle', spell: 'call_by_name', needs: 'Binding Circle and the spell Call by Name', needsName: true, subject: 'a creature, by its true name' },
         raise: { name: 'Raise', minutes: 120, sp: 6, components: { graveDirt: 3, candle: 2 }, feat: 'necromancy', needs: 'Necromancy', evil: true, subject: 'a body' },
       },
     },
@@ -466,7 +464,7 @@
       barkskin: { worth: 12, name: 'Barkskin', mit: { P: 1, S: 1 } },
       shielded: { worth: 12, name: 'Shielded', mit: { P: 1, S: 1, B: 1 } },
       afflicted: { worth: 10, name: 'Lingering harm', dot: { harm: 1 } }, // a Lingering spell's after-burn
-      // Ward (verb): kind 'magic' absorbs `pool` points of spell or missile damage; 'missiles'
+      // Ward: kind 'magic' absorbs `pool` points of spell or missile damage; 'missiles'
       // turns aside half of the arrows and bolts; an element's ward halves that element and
       // keeps off its after-effects; 'mind' keeps off baits and the like.
       warded: { worth: 10, name: 'Warded' },
@@ -502,9 +500,9 @@
       diseased: { worth: 12, type: 'plague', name: 'Diseased', resistedBy: 'CON', attrs: { STR: -1 }, regen: -6, living: true, persist: true },
       // PROVISIONAL (the user's spell list and magic items).
       chilled: { worth: 10, type: 'frost', name: 'Chilled', resistedBy: 'CON', moveMult: 0.5, attrs: { SPD: -1 }, living: true }, // frost: half the squares
-      // PROVISIONAL (the user's spell list: Give + Frost, a curse that stacks): numb and losing stamina each round.
+      // PROVISIONAL (the user's spell list: Rime, a curse that stacks): numb and losing stamina each round.
       frostbite: { worth: 10, type: 'frost', name: 'Frostbite', resistedBy: 'CON', dot: { stamina: 2 }, attrs: { DEX: -1 }, living: true },
-      // PROVISIONAL (Take + Earth on an ally): floats over pits and hazards, as a flier does.
+      // PROVISIONAL (Levitate): floats over pits and hazards, as a flier does.
       levitating: { worth: 16, name: 'Levitating', flying: true },
       paralyzed: { worth: 34, name: 'Paralyzed', resistedBy: 'CON', noAct: true, noGuard: true, helpless: true },
       stunned: { worth: 12, name: 'Stunned', resistedBy: 'CON', stagger: 5, noGuard: true }, // ticks on the clock at once; no guard for the beat
@@ -788,7 +786,7 @@
     // PROVISIONAL reading: the four magic sub-trees "interlock", so tier counts feats across
     // all of them. Counted per sub-tree, Casting and each Affinity line can never pass rank I
     // (their only novice feat is rank I, and everything after needs 2 feats in the tree).
-    featTierGroups: { magicCasting: 'magic', magicWords: 'magic', magicAffinity: 'magic', magicRitual: 'magic' },
+    featTierGroups: { magicCasting: 'magic', magicAffinity: 'magic', magicRitual: 'magic' },
   };
 
   // Every PROVISIONAL choice, shown on the Rules tab so nothing is hidden.
@@ -819,13 +817,13 @@
     'Tireless bodies (step 3; step E): a skeleton, a golem, a construct has no stamina: blunt that would wind it breaks its frame (a crushing wound) wherever it lands; it neither bleeds nor feels shock, and down is broken for good. What its body resists (a skeleton: no piercing, half slashing; each golem two of slashing, blunt and fire) is unchanged, so a point still does nothing to bone.',
     'Maximum stamina reads current attributes (step 3; archive/docs/melee/history/REVIEW.md §2.3 settled): a condition that lowers STR, DEX or SPD lowers it at once, and current stamina with it. Wounds don\'t touch attributes (step E).',
     'Skills (the user, 2026-11-07): twenty skills, 0–10, +1 a rank to the rolls they govern; 10 points at level 1 and 3 a level, spent whenever the party isn\'t fighting. Skills give numbers, feats large benefits; a tree\'s skill unlocks its feats (novice 1, apprentice 3, adept 5, expert 7, master 9). Feats that were only a number became skills. Defences add the gap between the defender\'s skill and the attacker\'s: parry Melee, dodge Evasion + Anticipation, block half of Block; against Melee, Ranged or Arcane.',
-    'The spell words (the user, 2026-11-08; archive/docs/melee/history/PROPOSALS.md §4): a spell is a verb and a noun, 1 to 3 words: a verb alone (Bind holds a foe still, Move steps through space, See reveals), a verb and a noun, either with one modifier, or Summon + Bind + a noun. Verbs: Strike, Give, Take, Move, Raise, Bind, Summon, Shape (not built), See. Nouns: Fire, Frost, Storm, Decay, Force, Earth, Life, Death, Speed, Might, Grace, Mind, Shadow, Magic, Outsider, and a Name you know. Modifiers: Wide, Far, Long, Strong, Hidden, Delayed. Each noun says what each verb makes of it (spells.yaml `does`), and where a verb does two things (Give Fire on a foe burns, on the ground covers it) each is its own spell. Retired: Hex, Bless, Restore, Cover, Ward, Increase, Decrease, Transfer, Launch, Build, Open, Inscribe, Blink, Burst, Beguile, Conjure; Lightning (now Storm), Venom, Acid, Plague (now Decay), Wind, Vine, Light, Bone, Spirit, Veil, Stillness, Calm, Dream, Rage, Fear, Will, Charm; the modifiers Launch, Burst, Lingering and Name, and Word Doubling. Numbers: each shape\'s base in spells.yaml `shapes` (a bolt magnitude 6 at 1–6; a Wide bolt an area of magnitude 4).',
-    'Give, Take, Move (the user, 2026-11-01 as Increase, Decrease, Transfer; renamed 2026-11-08): Give puts the noun into a creature or onto the ground (Give Life heals; Give Fire, Frost, Storm or Decay on a foe is a curse that stacks; on the ground a hazard), Take removes it or keeps it off (Take Life harms at arm\'s reach; Take Speed, Might, Grace slow, weaken, make clumsy; Take + an element on an ally lifts what it left and wards against it, halving it; Take Earth opens a pit or makes an ally float; Take Magic lifts every spell on a creature or the ground), Move shifts a creature or a noun (Move Life drains a foe to mend the caster or, aimed at an ally, gives the caster\'s own life: half the magnitude in points, each a lost CON mended or 3 stamina, each costing the caster 3 stamina).',
-    'Summoning (the user, 2026-11-08): Summon + an element (Fire, Frost, Storm, Earth) brings an elemental; Summon + Death a ghost; Summon + an outsider\'s name that kind of outsider; nothing else is summoned, and animals and people never are. What comes is simply in the world for 4 beats: unbound it is frenzied (strikes the nearest body, friend or foe) until a Bind (Bind + Outsider, + Death, + its name) takes hold; Summon + Bind brings it bound. It stands with the caster\'s side, so the caster\'s friends leave it be unless it goes for them. Take + Outsider banishes one (WIL resists).',
-    'Ghosts (the user, 2026-11-08): only spells and magical weapons touch one; its touch (Take + Death, a power of its own) passes armor and takes stamina only, half the magnitude, never an attribute: it can exhaust you, not kill you. A shell of force (Give + Force: 3 × magnitude points against spells and missiles) soaks it; a ward of Death (Take + Death on an ally) keeps it off altogether. A named ghost is not built.',
-    'Raise (the user, 2026-11-08): Raise + Death on a corpse raises a skeleton; Raise the Flesh (necromancy feat) a zombie; Raise the Wrapped Dead a mummy. It fights for the caster for the rest of the fight and falls when the caster does. Raise + Life calls back an ally dead within the window (CONFIG.magic.revive); Give + Life no longer does. Raise + Earth, Fire, Frost, Storm or Force is a wall.',
-    'Bind (the user, 2026-11-08): alone it paralyzes a foe for a round (CON resists); Bind + Mind charms the living (free, ends on harm); Bind + Death commands the undead and Bind + Outsider an outsider (the caster concentrates); Bind + a name holds one whose name the caster knows, +3 to the contest (CONFIG.magic.nameBonus). The old Name modifier, reaching anyone anywhere, is gone.',
-    'Traditions (the user, 2026-11-08: no classes, specialization): feat trees whose feats strengthen spells by their words (feats.yaml `spell`): Necromancy (Take and Move Life, Give Death, Take on a foe; zombies, mummies, ghosts, Bind + Death), Devotion (Give Life, Wide Mercy to 2 squares, blessings, Take on an ally, Take Death, Raise Life), Summoning (binding, banishing, longer summons). Living Flame (fire affinity capstone) now brings fire elementals bound.',
+    'Named spells (the user, 2026-12-10; docs/magic/OVERHAUL.md M2): the spell words are gone. A spell is a fixed entry in spells.yaml: name, school (Necromancy, Abjuration, Enchantment, Summoning, Elemental, Mysticism), tier I-IV, a shape the engine knows and its own numbers, an element, and components (spent at prep: M3). Casters know spells (c.spells: books, teachers, creation); monsters list theirs. Spell points cost CONFIG.magic.tierCost by tier till preps replace the pool (M3).',
+    'Life spells (the user, 2026-11-01): Heal mends; Mending Circle heals all round; Blight Touch withers at arm\'s reach; Drain Life withers a foe and mends the caster; Lifegift gives the caster\'s own life to an ally (half the magnitude in points, each a lost CON mended or 3 stamina, each costing the caster 3 stamina). Wards against an element (Ward against Fire, ...) lift what it left and halve its next blows; Shield soaks spells and missiles.',
+    'Summoning (the user, 2026-11-08): Summon Fire, Frost, Storm or Earth Elemental; Summon Ghost; Call by Name brings a kind of outsider whose name the caster knows; nothing else is summoned, and animals and people never are. What comes is simply in the world for 4 beats: unbound it is frenzied (strikes the nearest body, friend or foe) until a binding (Bind Outsider, Command Undead, Name-Binding) takes hold; Living Flame brings fire elementals bound. It stands with the caster\'s side, so the caster\'s friends leave it be unless it goes for them. Banish sends an outsider away (WIL resists).',
+    'Ghosts (the user, 2026-11-08): only spells and magical weapons touch one; its touch (Grave Chill, a power of its own) passes armor and takes stamina only, half the magnitude, never an attribute: it can exhaust you, not kill you. Shield (3 × magnitude points against spells and missiles) soaks it; Ward against Death keeps it off altogether. A named ghost is not built.',
+    'Raise (the user, 2026-11-08): Raise Dead on a corpse raises a skeleton; Raise the Flesh (necromancy feat) a zombie; Raise the Wrapped Dead a mummy. It fights for the caster for the rest of the fight and falls when the caster does. Call Back (and Lifegift) calls back an ally dead within the window (CONFIG.magic.revive); Heal does not. Walls: Wall of Stone, Fire, Ice, Storm, Force.',
+    'Binding (the user, 2026-11-08): Hold paralyzes a foe for a round (CON resists); Enthrall charms the living (free, ends on harm); Command Undead commands the undead and Bind Outsider an outsider (the caster concentrates); Name-Binding holds one whose name the caster knows, +3 to the contest (CONFIG.magic.nameBonus).',
+    'Traditions (the user, 2026-11-08: no classes, specialization; schools to come, OVERHAUL.md M4): feat trees whose feats strengthen the spells they match (feats.yaml `spell`: by spell, school, shape, aim, element): Necromancy (Blight Touch, Drain Life, Lifegift, Wither; Slow, Enfeeble, Fumble, Goad cheaper; zombies, mummies, ghosts, Command Undead), Devotion (Heal, Mending Circle to 2 squares, boons and Shield cheaper, wards cheaper and longer, Grave Chill, Call Back), Summoning (binding, banishing, longer summons). Living Flame (fire affinity capstone) brings fire elementals bound.',
     'Saving the fallen after a fight (the user, 2026-11-07): when a fight is won while a party member is dead but still revivable, a companion with a Life spell that calls back the dead and the points for it casts it; failing that, the party\'s best healer makes a Medicine check (hard, 11; TUNED 2026-11-09 from moderate) to bring them back, down. Since step E the dead are few: those finished while down, and those who bled out with no one of their side standing.',
     'Traps as terrain (archive/docs/melee/OVERHAUL.md step C, 2026-11-14): a trap is a places.yaml legend entry with a tell, a trigger, an effect (a blow as a weapon option through Combat.applyHit, an element, a terrain, a drop), a reset, knownTo and ways past (rules.yaml game.traps). Finding is by the Perception margin: the tell (-3), the square (0), the working (+3); knowing (reveal) gives the last without a roll. Ways past: disarm (Trapcraft; a fumble springs it on the disarmer), leap or edge round (each member, Athletics), a pole, a stone or a shield (loud), mark it. Whoever is on the square by marching order takes it; one who knew it was coming gets clear on d10 + the better of dodge and shield against strike 13. In a fight on the map a live trap is hidden terrain (CONFIG.terrain.trap), seen by the sides that know it; its own people walk it safely; the AI shoves foes onto a trap it knows.',
     'Monster tiers (the user, 2026-11-09): every placed monster has a level (its place\'s) and a tier, measured by tools/tiers.js as M, the number of heroes of its level at which it is an even fight: 1 very weak (~0.35), 2 weak (~0.6), 3 moderate (1), 4 tough (2), 5 boss (~3.5: two heroes almost always lose, three have a very tough fight), 6 epic (6+). Encounters scale by numbers; a party is three for tuning. Each boss has a bane oil near it (a leg-up). sim/FINDINGS.md has the numbers.',
