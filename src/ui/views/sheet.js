@@ -185,7 +185,7 @@
         h('tbody', null, atks.map((o) => h('tr', null,
           h('td', null, o.label, o.exposes ? h('span', { class: 'chip warn', style: { marginLeft: '6px' }, title: 'Committed for its lead: no block or parry until it lands' }, 'exposed') : null),
           h('td', { class: 'n' }, o.lead ? `${o.ticks} (lead ${o.lead})` : String(o.ticks)),
-          h('td', { class: 'n' }, o.spell ? `${o.spCost} SP` : o.stamina),
+          h('td', { class: 'n' }, o.spell ? (o.power ? 'charge' : o.unprepped ? 'unprepped' : `${o.preps} preps`) : o.stamina),
           h('td', { class: 'n' }, o.spell ? `${o.spell.magnitude} ${o.spell.element}` : fmt(o.damage)),
           h('td', { class: 'n' }, rangeText(o))))))),
       h('div', { class: 'scroll-x' }, h('table', { class: 'data' },
@@ -205,17 +205,18 @@
     const book = G.CONFIG.magic.book.spells;
     const ids = Object.keys(book);
     c.spells = c.spells || [];
-    const max = M.maxSP(c);
+    const preps = M.prepsOf(c);
     return h('div', { class: 'stack tight' },
       h('div', { class: 'row' },
-        h('span', { class: 'label' }, 'Spell points'),
-        h('span', { class: 'num' }, max ? `${M.availableSP(c)} usable · ${Math.max(0, max - (c.spSpent || 0))} / ${max} left` : '— (take Casting to gain a pool)'),
-        c.spSpent ? h('button', { class: 'small', onclick: () => { c.spSpent = 0; app.save(); app.render(); } }, 'Restore') : null),
+        h('span', { class: 'label' }, 'Preps'),
+        h('span', { class: 'num' }, preps.length ? preps.map((p) => `${book[p.id].name}${p.boost ? ` +${p.boost}` : ''} ×${p.n}`).join(', ') : '—'),
+        c.spells.length ? h('button', { class: 'small', onclick: () => { M.stockPreps(c, 3); app.save(); app.render(); } }, 'Stock 3 each') : null,
+        preps.length ? h('button', { class: 'small', onclick: () => { c.preps = {}; app.save(); app.render(); } }, 'Clear') : null),
       h('div', { class: 'row wrap' }, h('span', { class: 'label' }, 'Spells known'),
         ids.map((n) => h('label', { class: 'inline small', for: 'spell-' + n },
           h('input', { id: 'spell-' + n, type: 'checkbox', checked: c.spells.includes(n), onchange: (e) => { c.spells = e.target.checked ? c.spells.concat(n) : c.spells.filter((x) => x !== n); app.save(); app.render(); } }),
           book[n].name))),
-      h('p', { class: 'small muted' }, 'Spells are learned from books and teachers. Their costs appear under Actions and costs. Placeholder rules — see the Rules tab.'));
+      h('p', { class: 'small muted' }, 'Spells are learned from books and teachers, and prepped out of a fight from components (the spell book). Each cast spends a prep. Placeholder rules — see the Rules tab.'));
   }
 
   function featsSection(app, c) {

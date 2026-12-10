@@ -57,6 +57,8 @@
     if (spec.bonusFeats) c.bonusFeats = spec.bonusFeats;
     const taken = growAlongPlan(c, spec);
     c.spells = (spec.spells || []).slice();
+    // A hero sets out with CONFIG.magic.prep.start preps of each spell they know (OVERHAUL.md M3 D).
+    if (G.Magic) G.Magic.stockPreps(c, G.CONFIG.magic.prep.start);
     c.look = Object.assign({ skin: 1, hair: 1, cloth: 0, build: 1, sprite: null, tint: 0 }, spec.look || {}, { kit: spec.kit || (spec.look && spec.look.kit) || null });
     c.xp = xpFor(c.level || 1);
     c.control = 'manual';
@@ -410,7 +412,6 @@
       const mended = G.Recovery.mendGear(c, frac);
       if (mended.length) lines.push(`${c.name}: ${mended.join(' ')}`);
       if (c.weary) lines.push(`${c.name} is wearied: stamina tops out at ${C.maxStamina(c)} of ${C.freshStamina(c)} until a long rest.`);
-      if (G.Magic && G.Magic.restSP(c)) lines.push(`${c.name}'s spell points come back to ${G.Magic.maxSP(c)} of ${G.Magic.freshSP(c)} until a long rest.`);
     }
     if (G.Companions) G.Companions.rest(world, false);
     for (const l of lines) logLine(world, l, 'info');

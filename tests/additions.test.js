@@ -29,6 +29,7 @@ function mage(name, nouns, side) {
   m.feats = {};
   m.skills = { arcane: 6 };
   m.spells = Object.keys(B.CONFIG.magic.book.spells);
+  B.Magic.stockPreps(m, 9);
   m.base.INT = 8; m.stamina = C.maxStamina(m);
   return m;
 }
@@ -130,11 +131,11 @@ test('items: ebon mail is as hard as plate, halves fire and breathes poison on f
   assert.ok(Conditions.has(f, 'poisoned'), enc.log.map((l) => l.text).join('\n'));
 });
 
-test('items: powers cast without spell points from charges that come back with a long rest; worn effects add up', async () => {
+test('items: powers cast without a prep from charges that come back with a long rest; worn effects add up', async () => {
   const c = armed('C', 'staff', 'party', { enchantments: ['dreadgaze'] });
-  assert.equal(Magic.maxSP(c), 0, 'no caster');
+  assert.ok(!Magic.isCaster(c), 'no caster');
   const p = Magic.spellOptions(c).find((o) => o.power);
-  assert.ok(p && p.spCost === 0 && p.power.left === 3 && p.spell.shape === 'mind' && p.spell.cond === 'frightened');
+  assert.ok(p && !p.prep && p.power.left === 3 && p.spell.shape === 'mind' && p.spell.cond === 'frightened');
   c.at = { x: 1, y: 2 };
   const f = fighter('F', 'enemy'); f.at = { x: 3, y: 2 };
   const { enc, chars } = await arena([c, f]);
@@ -147,9 +148,9 @@ test('items: powers cast without spell points from charges that come back with a
   await B.Recovery.longRest(c, {}, roller([4]));
   assert.equal(Magic.spellOptions(c).find((o) => o.power).power.left, 3);
   const m = mage('M', ['life', 'death']);
-  const sp = Magic.maxSP(m);
+  const mins = Magic.prepMinutes(m, 'heal');
   wear(m, 'necromancer_amulet');
-  assert.equal(Magic.maxSP(m), sp + 3);
+  assert.equal(Magic.prepMinutes(m, 'heal'), Math.round(mins * 0.7), 'preps take 30% less time');
   assert.equal(Magic.spellOptions(m).find((o) => o.spellKey === 'blight_touch').spell.magnitude, B.CONFIG.magic.book.shapes.bolt.mag + 1);
 });
 
@@ -338,16 +339,16 @@ test('ghosts: Summon Ghost; swords pass through, its touch passes armor and take
   assert.equal(Magic.spellOptions(m).find((x) => x.spellKey === 'shield').spell.ward, 'magic');
 });
 
-test('companions: a familiar adds spell points and fights; its death tears at its owner; a beast comes with Animal Companion', () => {
+test('companions: a familiar cuts prep time and fights; its death tears at its owner; a beast comes with Animal Companion', () => {
   const W = B.World;
   const w = W.create(W.presetParty());
   const [brenna, corin, , ysolde] = W.party(w);
   ysolde.feats.familiar = 1;
   corin.skills.nature = Math.max(corin.skills.nature || 0, 1); corin.feats.animal_companion = 1;
-  const sp = B.Magic.maxSP(ysolde);
+  const sp = B.Magic.prepMinutes(ysolde, 'fire_bolt');
   B.Companions.ensure(w);
   assert.ok(ysolde.companion && ysolde.companion.familiar && ysolde.companion.side === 'party');
-  assert.equal(B.Magic.maxSP(ysolde), sp + 2);
+  assert.equal(B.Magic.prepMinutes(ysolde, 'fire_bolt'), Math.round(sp * (1 - B.CONFIG.magic.prep.familiar)));
   assert.equal(corin.companion.monster, 'chokidai');
   assert.ok(!brenna.companion);
   w.explore = null;
@@ -356,7 +357,7 @@ test('companions: a familiar adds spell points and fights; its death tears at it
   ysolde.companion.status.dead = true;
   const lines = B.Companions.afterFight(w);
   assert.ok(lines.length && C.wounds(ysolde).some((w) => w.kind === 'bond' && w.place === 'head'), 'the torn bond is a wound at the head');
-  assert.equal(B.Magic.maxSP(ysolde), sp, 'no familiar points');
+  assert.equal(B.Magic.prepMinutes(ysolde, 'fire_bolt'), sp, 'no familiar cut');
   B.Companions.ensure(w, { town: true });
   assert.ok(!ysolde.companion.status.dead, 'a new one answers in town');
 });

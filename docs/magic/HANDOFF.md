@@ -15,7 +15,13 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
 - [ ] Only single-target Restore raises the dead; town priests raise anytime.
 - [ ] Not built: Ethereal, Counterspell, Reflect (reactions); Focus Bond (audit: delete); Mysticism's unlocking and
   foresight spells (OVERHAUL.md).
-- [ ] Not simmed: named spell numbers (OVERHAUL.md M9); Overchannel; arena mage has no castable spell.
+- [ ] Not simmed: named spell numbers (OVERHAUL.md M9); Overchannel; arena mage has no castable spell; prep times and
+  monster preps (3 of each spell, `CONFIG.magic.prep.monster`, till M5).
+- [ ] M3 defaults to confirm: preps live on their maker (`c.preps`), not the shared pack; a new hero starts with 2 of
+  each spell known; Channel now pours stamina into an ally (no pools to fill); Overchannel casts an unprepped known
+  spell for 2 harm a tier; feats' old `cost` and gear `prepCut` and Familiar cut prep time; backlash against tier x 2.
+- [ ] Ritual components (`CONFIG.ritual.components`: ink, candle, chalk...) are still apart from the spell components
+  goods; fold in at M7.
 - [ ] Lost with the words (M2): free modifiers (Far, Long, Strong, Wide on any spell), area wither (Take Life Wide),
   Summon + Bind bound summons (now Living Flame only). Back as spells or school feats if wanted (M4).
 - [ ] Review §19 soft cover, friendly fire adjacent (kept, modified); §22 healing marks (withdrawn).

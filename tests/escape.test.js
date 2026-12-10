@@ -60,25 +60,36 @@ test('wall of fire: scorches whoever stands beside it at a beat, once however ma
   assert.ok(b.enc.tiles['2,1'].some((f) => f.kind === 'fireWall' && f.beats === 2), 'it burns down');
 });
 
-test('spell points: a rest brings them back, each spent point wears spWeary off the maximum; a night clears it', async () => {
+test('preps (OVERHAUL.md M3): made out of a fight from the party\'s components, time passing; a finer one boosts; a cast spends one', async () => {
   const w = fresh(6);
-  const mage = World.party(w).find((c) => Magic.maxSP(c) > 0);
-  const full = Magic.maxSP(mage);
-  mage.spSpent = 6;
-  World.restAndRepair(w);
-  assert.equal(mage.spSpent, 0);
-  const after = Math.floor(full - 6 * B.CONFIG.magic.spWeary);
-  assert.ok(after < full);
-  assert.equal(Magic.maxSP(mage), after);
-  assert.equal(Magic.availableSP(mage) <= after, true);
-  await B.Recovery.longRest(mage, {}, roll(1));
-  assert.equal(Magic.maxSP(mage), full);
+  const mage = World.party(w).find((c) => Magic.isCaster(c));
+  mage.spells = mage.spells.concat('fire_bolt');
+  mage.preps = {};
+  const t0 = w.minutes;
+  assert.ok(!Town.prep(w, mage, 'fire_bolt').ok, 'no components, no prep');
+  World.addGood(w, 'salt', 2); World.addGood(w, 'wood_twig', 1);
+  const r = Town.prep(w, mage, 'fire_bolt', null, 2);
+  assert.ok(r.ok && r.made === 1, 'one made: the wood ran out');
+  assert.equal(w.minutes - t0, Magic.prepMinutes(mage, 'fire_bolt'));
+  assert.equal(World.goodCount(w, 'wood_twig'), 0);
+  assert.equal(Magic.prepCount(mage, 'fire_bolt'), 1);
+  assert.ok(!Town.prep(w, World.party(w).find((c) => !Magic.knows(c, 'fire_bolt')), 'fire_bolt').ok, 'only a caster who knows it');
+  // Heal asks for blood: dragon blood stands in, +2.
+  const healer = mage;
+  const plan = Magic.prepPlan(healer, 'heal', { dragon_blood: 1, beast_blood: 1, herbs: 5 }, Magic.unitsOf('heal').map((u) => (u.kind === 'blood' ? 'dragon_blood' : null)));
+  if (Magic.unitsOf('heal').some((u) => u.kind === 'blood')) assert.equal(plan.boost, 2);
+  // A cast spends the prep; with none left it is refused.
+  const o = C.attackOptions(mage).find((x) => x.spellKey === 'fire_bolt');
+  assert.ok(o && o.prep === 'fire_bolt');
+  assert.ok(Magic.spendPrep(mage, o.prep));
+  assert.ok(!C.attackOptions(mage).some((x) => x.spellKey === 'fire_bolt'), 'none left to cast');
 });
 
 test('a caster taught Wall of Fire has it to cast', () => {
   const w = fresh(7);
   const j = World.party(w).find((c) => c.name === 'Jabiku');
   j.spells = j.spells.concat(['fire_wall']);
+  Magic.addPrep(j, 'fire_wall', 0, 1);
   const o = Magic.spellOptions(j).find((x) => x.spellKey === 'fire_wall');
   assert.ok(o && o.spell.shape === 'wall' && o.spell.wall === 'fireWall');
 });

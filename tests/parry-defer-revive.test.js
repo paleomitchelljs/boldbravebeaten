@@ -97,19 +97,19 @@ function wonWithOneDown(seed) {
 test('after a fight won in time: a companion with a Life spell calls the fallen back', () => {
   const { w, beren, jab } = wonWithOneDown(3);
   assert.ok(beren.status.dead);
-  const sp = Magic.availableSP(jab);
+  const sp = Magic.prepCount(jab, 'lifegift');
   const r = Battle.finish(w);
   assert.equal(r.result, 'won');
   assert.ok(r.lines.some((l) => /Jabiku casts Lifegift over Beren/.test(l)), r.lines.join('\n'));
   assert.ok(!beren.status.dead);
-  assert.ok(Magic.availableSP(jab) < sp, 'the points are spent');
+  assert.equal(Magic.prepCount(jab, 'lifegift'), sp - 1, 'a prep is spent');
 });
 
 test('after a fight won in time: with no spell for it, the best healer makes a Medicine check', () => {
   let saved = 0, lost = 0;
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
     const { w, beren, jab } = wonWithOneDown(seed);
-    jab.spSpent = Magic.maxSP(jab);
+    jab.preps = {};
     const r = Battle.finish(w);
     const line = r.lines.find((l) => /works over Beren/.test(l));
     assert.ok(line, r.lines.join('\n'));

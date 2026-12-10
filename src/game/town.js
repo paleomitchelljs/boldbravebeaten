@@ -194,6 +194,40 @@
     return { ok: true, lines };
   }
 
+  // ---- Preps (docs/magic/OVERHAUL.md M3) ---------------------------------------------------------------------
+  // Out of a fight: a caster who knows the spell makes `n` preps of it from the party's components (Magic.prepPlan:
+  // `choice`, a good id a unit, picks stand-ins), and the time passes. Each prep is planned on what is left.
+  // Every good the party holds that serves as a component: {goodId: n} (component goods sit in the supplies,
+  // parts such as venom or troll blood in the pack).
+  function componentStock(world) {
+    const out = {};
+    for (const [g, n] of Object.entries(world.supplies.components || {})) if (n > 0 && G.Items.componentOf(g)) out[g] = n;
+    for (const [g, n] of Object.entries(world.pack.goods || {})) if (n > 0 && G.Items.componentOf(g)) out[g] = (out[g] || 0) + n;
+    return out;
+  }
+
+  function prep(world, c, id, choice, n) {
+    const M = G.Magic;
+    n = Math.max(1, n || 1);
+    if (!M.knows(c, id)) return { ok: false, reason: `${c.name} doesn't know that spell.` };
+    if (c.status.dead || !C.isActive(c)) return { ok: false, reason: `${c.name} can't work now.` };
+    const name = M.spellDef(id).name;
+    const made = [];
+    let minutes = 0;
+    for (let i = 0; i < n; i++) {
+      const plan = M.prepPlan(c, id, componentStock(world), choice);
+      if (plan.short.length) { if (!made.length) return { ok: false, reason: `Short of ${plan.short.join(', ')}.` }; break; }
+      for (const g of plan.use) W.removeGood(world, g, 1);
+      made.push(M.addPrep(c, id, plan.boost, 1));
+      minutes += plan.minutes;
+    }
+    W.advance(world, minutes);
+    const boosts = made.map((k) => M.parseKey(k).boost).filter(Boolean);
+    const line = `${c.name} prepares ${made.length} ${name}${made.length > 1 ? 's' : ''}${boosts.length ? ` (boosted ${boosts.map((b) => '+' + b).join(', ')})` : ''}: ${minutes} minutes.`;
+    W.logLine(world, line, 'info');
+    return { ok: true, made: made.length, minutes, lines: [line] };
+  }
+
   // A faction pays for dead members of another once you stand well enough with it (rules.yaml game.bounty:
   // {on, payer, gold, minStanding, standingPer}).
   const bountyCfg = () => Object.assign({ on: null, payer: null, gold: 15, minStanding: 10, standingPer: 0.5 }, G.CONFIG.game.bounty || {});
@@ -211,5 +245,5 @@
     return { ok: true, gold: n * B.gold, lines };
   }
 
-  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood };
+  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood, prep, componentStock };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

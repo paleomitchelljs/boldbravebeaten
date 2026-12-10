@@ -62,7 +62,7 @@
       costMult: '× every action\'s ticks',
       stamina: 'maximum stamina',
       regen: 'stamina regeneration',
-      sp: 'spell points',
+      prepCut: 'prep time cut',
       mag: '{elem: n, "*": n}: spell magnitude',
       init: 'breaks a tie on the clock',
       hit: 'to beat a defence',

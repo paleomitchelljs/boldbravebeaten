@@ -9,9 +9,8 @@
 #   ground; default by shape), elem, components, and any shape number to override. Other fields: cond (a condition),
 #   stack (a curse that stacks), ground / wall / terrain (rules.yaml terrain), ward (its kind), raise, better
 #   ([{feat, raise}]), monster, only (undead, living, outsider), undead: mend, heals, cures, what (see), named (a known
-#   name), bound (a summons comes bound), gather (a long, exposed lead), delayed (breaks at round end), condMag, cost
-#   (spell points; default CONFIG.magic.tierCost).
-# components: one unit each, `kind` or `kind/grade` (items.yaml components; grade 1 when not given). Spent at prep (M3).
+#   name), bound (a summons comes bound), gather (a long, exposed lead), delayed (breaks at round end), condMag.
+# components: one unit each, `kind` or `kind/grade` (items.yaml components; grade 1 when not given). Spent at prep (CONFIG.magic.prep).
 
 schools:
   necromancy: Necromancy

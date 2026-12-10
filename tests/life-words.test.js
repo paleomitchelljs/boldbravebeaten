@@ -29,7 +29,7 @@ async function table(foeAt, opts) {
   return { enc, chars, jab, ally, foes };
 }
 const spell = (c, label) => Magic.spellOptions(c).find((o) => o.label === label);
-const teach = (c) => { c.spells = c.spells.concat('blight_touch'); };
+const teach = (c) => { c.spells = c.spells.concat('blight_touch'); Magic.addPrep(c, 'blight_touch', 0, 3); };
 const cast = (enc, chars, jab, o, where) => Clock.act(enc, chars, Object.assign({ actor: jab.id, type: o.kind === 'strike' ? 'strike' : 'cast', option: o }, where), io(jab.id));
 
 test('life words: Jabiku knows Heal, Mending Circle, Drain Life and Lifegift', () => {
@@ -57,10 +57,11 @@ test('life words: Lifegift gives the caster\'s own life: their wound mended, the
   ally.wounds.push({ place: 'torso', sev: 1, kind: 'cut', bleed: 0, pts: 1 });
   ally.stamina = 0; C.updateCondition(ally); // collapsed
   const st = jab.stamina;
-  assert.equal(await cast(enc, chars, jab, spell(jab, 'Lifegift'), { target: ally.id }), null);
+  const gift = spell(jab, 'Lifegift');
+  assert.equal(await cast(enc, chars, jab, gift, { target: ally.id }), null);
   assert.equal(C.woundLoad(ally), 0, 'the wound mends');
   assert.ok(ally.stamina > 0 && !ally.status.unconscious, 'the rest is stamina, which wakes them');
-  assert.equal(st - jab.stamina, 2 * B.CONFIG.magic.transfer.staminaPerCON, 'two points of life, paid in the caster\'s stamina');
+  assert.equal(st - jab.stamina, Math.ceil(gift.spell.magnitude / 2) * B.CONFIG.magic.transfer.staminaPerCON, 'half the magnitude in points of life, paid in the caster\'s stamina');
 });
 
 test('life words: Lifegift calls back an ally newly dead, and the AI reaches for it', async () => {

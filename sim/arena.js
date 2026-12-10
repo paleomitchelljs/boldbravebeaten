@@ -241,9 +241,9 @@ if (require.main !== module) {
     const c = makeCombatant(a, s, 'A');
     return {
       key: k, armor: a, strategy: s, label: `${ARMOR[a].label} ${STRATEGY[s].label}`,
-      maxStamina: C.maxStamina(c), con: C.attr(c, 'CON'), regen: C.regen(c), sp: L.B.Magic.maxSP(c),
+      maxStamina: C.maxStamina(c), con: C.attr(c, 'CON'), regen: C.regen(c), preps: L.B.Magic.prepsOf(c).reduce((t, p) => t + p.n, 0),
       feats: Object.entries(c.feats).map(([f, r]) => (r > 1 ? `${L.B.DATA.FEATS[f].name} ${r}` : L.B.DATA.FEATS[f].name)),
-      attacks: C.attackOptions(c).filter((o) => !o.unarmed).map((o) => ({ label: o.label, ticks: o.ticks, lead: o.lead, stamina: o.stamina, range: [o.minRange, o.maxRange], damage: o.damage, windUp: !!o.windUp, sp: o.spCost || 0 })),
+      attacks: C.attackOptions(c).filter((o) => !o.unarmed).map((o) => ({ label: o.label, ticks: o.ticks, lead: o.lead, stamina: o.stamina, range: [o.minRange, o.maxRange], damage: o.damage, windUp: !!o.windUp, prep: !!o.prep })),
     };
   });
 

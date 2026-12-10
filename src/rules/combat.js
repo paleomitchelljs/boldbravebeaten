@@ -866,7 +866,9 @@
 
   function spellShort(c, opt) {
     if (opt.power) return opt.power.left === 0 ? 'No charges left' : null;
-    return G.Magic && opt.spCost > G.Magic.availableSP(c) + G.Magic.overchannelSP(c) ? 'Not enough spell points' : null;
+    if (!G.Magic) return null;
+    if (opt.unprepped) return G.Magic.overchannelCost(opt.spell.tier) > G.Magic.overchannelRoom(c) ? 'Too spent to overchannel' : null;
+    return G.Magic.prepCount(c, opt.prep) > 0 ? null : 'No prep left';
   }
 
   // Why an attack can't be made right now, or null.
@@ -2890,26 +2892,25 @@
     }
   }
 
-  // Pay spell points and roll backlash. Returns false if the spell fails to go off.
+  // Spend a prep (or, overchannelling, harm) and roll backlash. Returns false if the spell fails to go off.
   async function castSpell(enc, a, opt, roller) {
-    // An item's power: a charge, no spell points, no backlash.
+    // An item's power: a charge, no prep, no backlash.
     if (opt.power) {
       if (!G.Magic.usePower(a, opt)) { log(enc, `${a.name}'s ${opt.power.name} has nothing left in it.`, 'fizzle'); return false; }
       return true;
     }
-    const avail = G.Magic.availableSP(a);
-    if (opt.spCost > avail + G.Magic.overchannelSP(a)) {
-      log(enc, `${a.name} can't draw enough power for ${opt.label} (${avail} of ${opt.spCost} points).`, 'fizzle');
+    if (opt.unprepped) {
+      // Overchannel: no prep; the casting is paid from the body (Character.harm).
+      const n = G.Magic.overchannelCost(opt.spell.tier);
+      if (n > G.Magic.overchannelRoom(a)) { log(enc, `${a.name} can't force ${opt.spell.name} out unprepped.`, 'fizzle'); return false; }
+      C.harm(a, n, 'head', 'strain');
+      C.updateCondition(a);
+      log(enc, `${a.name} overchannels ${opt.spell.name}: ${n} harm, no prep.`, 'hit');
+    } else if (!G.Magic.spendPrep(a, opt.prep)) {
+      log(enc, `${a.name} has no ${opt.spell.name} prepped.`, 'fizzle');
       return false;
     }
-    a.spSpent = (a.spSpent || 0) + Math.min(avail, opt.spCost);
-    // Overchannel: the points the pool lacks are paid from the body, a point of harm each (Character.harm).
-    if (opt.spCost > avail) {
-      C.harm(a, opt.spCost - avail, 'head', 'strain');
-      C.updateCondition(a);
-      log(enc, `${a.name} overchannels: ${opt.spCost - avail} harm for the points the pool lacks.`, 'hit');
-    }
-    const lost = await G.Magic.backlash(a, opt.spCost, roller);
+    const lost = await G.Magic.backlash(a, opt.spell.tier, roller);
     if (lost > 0) {
       a.stamina = Math.max(0, a.stamina - lost);
       enc.struck[a.id] = (enc.struck[a.id] || 0) + lost;

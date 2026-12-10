@@ -333,13 +333,17 @@
     // Named spells in six schools (docs/magic/OVERHAUL.md, the user 2026-12-10).
     magic: {
       book: {}, // spells.yaml: schools, shapes, elements, spells
-      // PROVISIONAL (OVERHAUL.md M2): spell points a spell costs by tier, till preps replace the pool (M3).
-      tierCost: { 1: 3, 2: 4, 3: 6, 4: 8 },
+      // PROVISIONAL (OVERHAUL.md M3, the user 2026-12-10: no slots, no pool; components the limit): a prep is one
+      // casting made ready out of a fight, carried by its maker (c.preps). `minutes` by tier; `cutPer`: prep time a
+      // feat's `cost` point takes off (a fraction); `minFrac` the least share left; `familiar` the cut a Familiar rank
+      // gives while it lives. `start`: preps a new hero sets out with of each spell known. A stand-in's boost adds to magnitude and to beats. `monster`: preps a monster carries of
+      // each spell it knows (M5 sets pouches). Overchannel casts an unprepped known spell for tier × `overchannel` harm.
+      prep: { minutes: { 1: 10, 2: 20, 3: 40, 4: 60 }, cutPer: 0.25, minFrac: 0.25, familiar: 0.15, monster: 3, start: 2, overchannel: 2 },
       affinity: { fire: 'fire_affinity' }, // +magnitude per rank
       // PROVISIONAL (the user, 2026-11-08: a name greatly strengthens a spell): a spell aimed by name adds this to the caster's
       // side of the contest.
       nameBonus: 3,
-      // PROVISIONAL: Channel turns the caster's stamina into spell points, this much stamina a point.
+      // PROVISIONAL (M3): Channel pours the caster's stamina into an ally, up to magnitude × this.
       channel: { staminaPerPoint: 3 },
       // Energies the undead fear: light and spirit (Death's harm) do double to them; spirit does nothing to the
       // living beyond a chill (half, to stamina): a ghost's touch never harms attributes (the user, 2026-11-08).
@@ -386,22 +390,14 @@
       lead: 0.2,
       gather: { ticks: 2.5, lead: 0.5 },
       joins: 10,
-      poolPerCasting: 3, // spell points = INT + 3 × Casting rank
-      // PROVISIONAL (the user, 2026-10-29): a rest after a fight brings spent points back, but each point spent takes
-      // this much off the maximum until a long rest, as weariness does stamina. A caster can go hard in a fight and
-      // still has only so many fights in a day.
-      // TUNED (the user, 2026-10-30: a long rest after clearing an area, about 6 fights): was 0.5, which halved a
-      // caster who emptied the pool every fight. At 0.15 the maximum runs 100, 85, 72, 61, 52, 44% fight by fight.
-      spWeary: 0.15,
-      // A tired caster can't draw as much power: usable points scale with stamina.
-      staminaLimitsPoints: true,
       // Fire: armor stops half its blunt mitigation; every 2 points left over burn (a wound's point), the rest goes
       // to stamina.
       fireMitigation: 0.5,
       fireConPer: 2,
       // Force: blunt, mitigated normally, with a knockdown check (INT/2 vs footing).
       forceKnockdownMargin: 2,
-      // Backlash: d10 + Control rank; if below the spell's cost, lose 2 stamina per point short.
+      // Backlash: d10 + Control rank against the tier × `backlashPerTier` (OVERHAUL.md D); 2 stamina per point short.
+      backlashPerTier: 2,
       backlashPerPoint: 2,
     },
 
@@ -423,18 +419,17 @@
         silverDust: { name: 'Silver dust', rarity: 'uncommon' }, graveDirt: { name: 'Grave dirt', rarity: 'uncommon' },
         gem: { name: 'Gem', rarity: 'rare' },
       },
-      // The rituals: time (minutes, shortened by Ritualist), spell points (less 1 per Ritualist
-      // rank), components, the feat it needs, the elements it takes (true: any the caster's spells use), and which
+      // The rituals: time (minutes, shortened by Ritualist), components, the feat it needs, the elements it takes (true: any the caster's spells use), and which
       // secrets it reveals.
       kinds: {
-        read: { name: 'Read', minutes: 60, sp: 1, components: { ink: 1, candle: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'read', subject: 'a tome or writing' },
-        seek: { name: 'Seek', minutes: 10, sp: 2, components: { salt: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: true, reveals: 'seek', subject: 'the place you stand' },
-        divine: { name: 'Divine', minutes: 60, sp: 3, components: { candle: 1, silverDust: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'divine', subject: 'a person, place or thing' },
-        speak: { name: 'Speak', minutes: 30, sp: 3, components: { graveDirt: 1, incense: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: ['death', 'outsider', 'mind'], reveals: 'speak', subject: 'the dead (Death), an outsider (Outsider) or a beast (Mind)' },
-        mend: { name: 'Mend', minutes: 60, sp: 2, components: { herbs: 2 }, feat: 'rite_of_healing', needs: 'Rite of Healing', subject: 'a patient' },
-        prepare: { name: 'Prepare', minutes: 30, sp: 0, components: { chalk: 1 }, feat: 'warding', needs: 'Warding', subject: 'a ward, boon or rune laid in advance' },
-        summon: { name: 'Summon', minutes: 60, sp: 6, components: { gem: 1, chalk: 2 }, feat: 'binding_circle', spell: 'call_by_name', needs: 'Binding Circle and the spell Call by Name', needsName: true, subject: 'a creature, by its true name' },
-        raise: { name: 'Raise', minutes: 120, sp: 6, components: { graveDirt: 3, candle: 2 }, feat: 'necromancy', needs: 'Necromancy', evil: true, subject: 'a body' },
+        read: { name: 'Read', minutes: 60, components: { ink: 1, candle: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'read', subject: 'a tome or writing' },
+        seek: { name: 'Seek', minutes: 10, components: { salt: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: true, reveals: 'seek', subject: 'the place you stand' },
+        divine: { name: 'Divine', minutes: 60, components: { candle: 1, silverDust: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'divine', subject: 'a person, place or thing' },
+        speak: { name: 'Speak', minutes: 30, components: { graveDirt: 1, incense: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: ['death', 'outsider', 'mind'], reveals: 'speak', subject: 'the dead (Death), an outsider (Outsider) or a beast (Mind)' },
+        mend: { name: 'Mend', minutes: 60, components: { herbs: 2 }, feat: 'rite_of_healing', needs: 'Rite of Healing', subject: 'a patient' },
+        prepare: { name: 'Prepare', minutes: 30, components: { chalk: 1 }, feat: 'warding', needs: 'Warding', subject: 'a ward, boon or rune laid in advance' },
+        summon: { name: 'Summon', minutes: 60, components: { gem: 1, chalk: 2 }, feat: 'binding_circle', spell: 'call_by_name', needs: 'Binding Circle and the spell Call by Name', needsName: true, subject: 'a creature, by its true name' },
+        raise: { name: 'Raise', minutes: 120, components: { graveDirt: 3, candle: 2 }, feat: 'necromancy', needs: 'Necromancy', evil: true, subject: 'a body' },
       },
     },
 
@@ -817,7 +812,7 @@
     'Tireless bodies (step 3; step E): a skeleton, a golem, a construct has no stamina: blunt that would wind it breaks its frame (a crushing wound) wherever it lands; it neither bleeds nor feels shock, and down is broken for good. What its body resists (a skeleton: no piercing, half slashing; each golem two of slashing, blunt and fire) is unchanged, so a point still does nothing to bone.',
     'Maximum stamina reads current attributes (step 3; archive/docs/melee/history/REVIEW.md §2.3 settled): a condition that lowers STR, DEX or SPD lowers it at once, and current stamina with it. Wounds don\'t touch attributes (step E).',
     'Skills (the user, 2026-11-07): twenty skills, 0–10, +1 a rank to the rolls they govern; 10 points at level 1 and 3 a level, spent whenever the party isn\'t fighting. Skills give numbers, feats large benefits; a tree\'s skill unlocks its feats (novice 1, apprentice 3, adept 5, expert 7, master 9). Feats that were only a number became skills. Defences add the gap between the defender\'s skill and the attacker\'s: parry Melee, dodge Evasion + Anticipation, block half of Block; against Melee, Ranged or Arcane.',
-    'Named spells (the user, 2026-12-10; docs/magic/OVERHAUL.md M2): the spell words are gone. A spell is a fixed entry in spells.yaml: name, school (Necromancy, Abjuration, Enchantment, Summoning, Elemental, Mysticism), tier I-IV, a shape the engine knows and its own numbers, an element, and components (spent at prep: M3). Casters know spells (c.spells: books, teachers, creation); monsters list theirs. Spell points cost CONFIG.magic.tierCost by tier till preps replace the pool (M3).',
+    'Named spells (the user, 2026-12-10; docs/magic/OVERHAUL.md M2): the spell words are gone. A spell is a fixed entry in spells.yaml: name, school (Necromancy, Abjuration, Enchantment, Summoning, Elemental, Mysticism), tier I-IV, a shape the engine knows and its own numbers, an element, and components (spent at prep: M3). Casters know spells (c.spells: books, teachers, creation); monsters list theirs. No spell points (M3): a cast spends a prep (CONFIG.magic.prep), made out of a fight from components, carried and cast only by its maker.',
     'Life spells (the user, 2026-11-01): Heal mends; Mending Circle heals all round; Blight Touch withers at arm\'s reach; Drain Life withers a foe and mends the caster; Lifegift gives the caster\'s own life to an ally (half the magnitude in points, each a lost CON mended or 3 stamina, each costing the caster 3 stamina). Wards against an element (Ward against Fire, ...) lift what it left and halve its next blows; Shield soaks spells and missiles.',
     'Summoning (the user, 2026-11-08): Summon Fire, Frost, Storm or Earth Elemental; Summon Ghost; Call by Name brings a kind of outsider whose name the caster knows; nothing else is summoned, and animals and people never are. What comes is simply in the world for 4 beats: unbound it is frenzied (strikes the nearest body, friend or foe) until a binding (Bind Outsider, Command Undead, Name-Binding) takes hold; Living Flame brings fire elementals bound. It stands with the caster\'s side, so the caster\'s friends leave it be unless it goes for them. Banish sends an outsider away (WIL resists).',
     'Ghosts (the user, 2026-11-08): only spells and magical weapons touch one; its touch (Grave Chill, a power of its own) passes armor and takes stamina only, half the magnitude, never an attribute: it can exhaust you, not kill you. Shield (3 × magnitude points against spells and missiles) soaks it; Ward against Death keeps it off altogether. A named ghost is not built.',
@@ -839,7 +834,7 @@
     'After a fight (the user\'s call): one click rests an hour (was 15 minutes) and mends: stamina back to the weary maximum, armor, shields and weapons get 25% back (50% with Field Repair in the party); broken weapons and shields need a smith. Pressing on keeps stamina where it is.',
     'Weariness (the user\'s idea, on trial): each point of stamina a fighter spends or loses in combat lowers the maximum by 0.25 (by effort since 2026-11-01; was 1 a round for everyone), and every hour awake by 1/32 of it (half after a 16-hour day), at most three quarters in all; only a long rest (camp, inn) clears it.',
     'Getting away (the user, 2026-10-29): no flee roll and no pause between beats. The party is away when, at a beat, no foe can reach striking distance of any of them (a wall across the way, or held fast) or none could in 2 beats of running, and no foe with a missile or a spell has a clear line to them. A wall of fire (Build + Fire) can\'t be walked through and scorches anyone within a square of it for Fire 2 at the end of each round.',
-    'Spell points and rest (the user, 2026-10-29): a rest after a fight brings spent points back, but each point spent takes half a point off the maximum until a long rest.',
+    'Preps (the user, 2026-12-10; docs/magic/OVERHAUL.md M3): no spell points, no slots. A prep is one casting made out of a fight from components (tier I 10 min, II 20, III 40, IV 60, cut by school feats, gear and a familiar), carried and cast only by its maker; a finer component standing in adds its boost (+magnitude, +beats). Backlash: d10 + Control against tier × 2. Overchannel casts an unprepped known spell for 2 harm a tier. Monsters carry 3 preps of each spell they know (till M5).',
     'Time in a dungeon (the user, 2026-10-28): a step is 10 seconds and sneaking 20 (seeing the whole temple by the shortest route takes 2.8 h, walking every square about 12, tools/pace.js; a thorough exploration with searches should come close to a 16-hour day), a search 10 minutes. Every 20 minutes there is a 35% chance of drawing from the place\'s wandering table; loud things (forcing, a fight, a trap) count as extra minutes; a sneaking party can let wanderers pass on a stealth check.',
     'Quick feats (Quick Thrust, Parry, Block, Dodge, Hands, Heavy Tempo, Quick Casting) take a share off every such action: half at the top rank (Quick Thrust I–III: −1/6, −1/3, −1/2; Quick Parry I–II: −1/4, −1/2).',
     'Reactions (step F): defences are not declared ahead. When a blow comes, the target may block, parry or dodge, its ticks going on their clock on the spot (shown with the odds). A fighter whose clock is more than CONFIG.clock.overreach (10) ticks past now can\'t react: its armor takes the blow. A fighter committed to a power blow, a drawn bow or a gathered spell can\'t block or parry until it lands.',
@@ -869,7 +864,7 @@
     'Rats and the spectre: giant rats are weak (STR 3, a third of the stamina) and come alone or as a swarm of six. The spectre is a level-15 undead: incorporeal (weapons without an enchantment pass through; nothing to grab, trip or shove), a legendary war scythe that drinks half the stamina and wounds it deals, and a wail each round that frightens every foe within 2 squares unless they resist (WIL). Magical weapons (high-level gear) and spells hurt it.',
     'Aura of dread and trinkets: at the fight\'s start and each beat, every foe within the aura (2 squares of the revenant knight) loses 3 stamina and is in Dread until the next beat (−1 STR, DEX and SPD, −1 to guard). Trinkets are worn items that shift attributes or ticks: the revenant knight\'s flowing black silk sash gives +1 SPD and +1 AP.',
     'End-game gear and the revenant knight (test build): masterwork dwarven steel plate, a masterwork adamant heater (×3.5) and Soulreaver, a masterwork longsword enchanted with Drinking and Keenness. Battle Casting (feat, adept, needs Casting II): cast with both hands full. Drinking: the wielder takes back half the stamina and half the attribute points each blow deals. The revenant knight is a level-20 character at the human cap (22 feats: Casting IV, Burst, Conjure, Strong, Battle Casting, plate and shield training); Burst + Life + Strong withers a whole area through armor, and Conjure + Life raises the fallen.',
-    'Rituals (magic phase 3 draft): Read, Seek, Divine, Speak, Mend, Prepare, Summon, Raise. Each takes time (shortened by Ritualist), spell points (−1 per Ritualist rank) and components (spent win or lose). Roll d10 + ⌊INT/2⌋ + Ritualist (+3 with True Naming and a true name) against the GM\'s tier (easy 6, moderate 8, hard 10, very hard 12, legendary 14): margin 0+ partial, 3+ full, 6+ exceptional; −5 or worse turns on the caster. Information rituals reveal the GM\'s secrets about the subject that the roll could reach (1 / 2 / 3 by outcome). Mend heals 1 / 2 / 4 CON and stops bleeding (exceptional draws out poison and disease). Prepare lays a ward, boon or rune that takes hold when the next fight starts, twice as long.',
+    'Rituals (magic phase 3 draft): Read, Seek, Divine, Speak, Mend, Prepare, Summon, Raise. Each takes time (shortened by Ritualist) and components; Prepare spends a prep of the spell it lays (spent win or lose). Roll d10 + ⌊INT/2⌋ + Ritualist (+3 with True Naming and a true name) against the GM\'s tier (easy 6, moderate 8, hard 10, very hard 12, legendary 14): margin 0+ partial, 3+ full, 6+ exceptional; −5 or worse turns on the caster. Information rituals reveal the GM\'s secrets about the subject that the roll could reach (1 / 2 / 3 by outcome). Mend heals 1 / 2 / 4 CON and stops bleeding (exceptional draws out poison and disease). Prepare lays a ward, boon or rune that takes hold when the next fight starts, twice as long.',
     'WIL split from WIS (the user\'s call): eight attributes. WIL is resolve: magic defense, resisting fear and compulsion, acting through wounds (step E: pain), coming round from a collapse sooner, and with CON stamina regeneration (⌊(CON + WIL) × 0.75⌋ − armor). WIS stays judgment and perception. Older characters get WIL = their WIS.',
     'Monster attributes go past the human range (1–10, 13 with Conditioning feats), up to 30: bears and trolls STR 16–20, a troll chieftain 24. The usual formulas apply to the raw number (damage bonus ⌊(STR−5)/2⌋, grappling ⌊STR/2⌋, stamina). CON stays in the human range (step E): what a monster\'s high CON stood for is its size (wound boxes), its hide (armor) or nothing.',
     'Monsters (draft): natural weapons are always ready and can\'t be dropped; natural armor can\'t be looted. Traits: knockdown bites, pack bonus (+1 damage per packmate beside the target), venom (Poisoned: up to 2 points of harm a round for 3 rounds, no more than the wound\'s severity; bandages don\'t stop it), rust (corrodes metal armor and shields), displacement (each attack first rolls a d10 to find the real creature: arrows miss on 1–5, blows on 1–2), springy chitin (a blow that lands costs the attacker 3 stamina), sticky webs (each layer adds 3 ticks and 3 stamina to every action, up to two layers; one layer comes loose each round; tear free with d10 + ⌊STR/2⌋ ≥ 8, or burn them), shield-crushing blows, regeneration (unless burned), tireless (undead and constructs: no stamina, blunt breaks the frame, no bleeding, shock or venom), finishes (the AI strikes foes that are down: beasts that feed, the cruel, the undead), resistances (skeletons: no piercing, half slashing), nimble, slippery, leaping, and boss multipliers on AP and stamina.',

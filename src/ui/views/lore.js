@@ -48,7 +48,7 @@
     const field = (label, id, el) => h('label', { class: 'stack tight', for: id }, h('span', { class: 'label' }, label), el);
     return h('section', { class: 'panel' },
       h('h2', null, 'Perform a ritual'),
-      h('p', { class: 'small muted' }, 'Out of combat. Time, spell points and components (spent win or lose); d10 + ⌊INT/2⌋ + Ritualist against the GM\'s tier. Information rituals reveal the GM\'s secrets about the subject.'),
+      h('p', { class: 'small muted' }, 'Out of combat. Time and components (spent win or lose); d10 + ⌊INT/2⌋ + Ritualist against the GM\'s tier. Information rituals reveal the GM\'s secrets about the subject.'),
       h('div', { class: 'grid-2' },
         field('Caster', 'r-caster', select('r-caster', ui.caster, casters.map((x) => [x.id, x.name]), set('caster'))),
         field('Ritual', 'r-kind', select('r-kind', ui.kind, Object.entries(CONFIG.ritual.kinds).map(([id, x]) => [id, `${x.name}${R.knows(c, id) ? '' : ` (needs ${x.needs})`}`]), set('kind'))),
@@ -56,11 +56,11 @@
         K.reveals ? field('Subject', 'r-subject', h('input', { id: 'r-subject', list: 'r-subjects', value: ui.subject, placeholder: K.subject, oninput: (e) => { ui.subject = e.target.value; } })) : null,
         K.reveals ? h('datalist', { id: 'r-subjects' }, subjects.map((x) => h('option', { value: x }))) : null,
         ui.kind === 'mend' ? field('Patient', 'r-patient', select('r-patient', ui.patient || c.id, party(app).map((x) => [x.id, `${x.name}${C.woundLoad(x) ? ` (wounds ${C.woundLoad(x)})` : ''}`]), set('patient'))) : null,
-        ui.kind === 'prepare' ? field('Spell to lay ready', 'r-spell', spells.length ? select('r-spell', ui.spell, spells.map((o) => [o.spellKey, o.label]), set('spell')) : h('span', { class: 'muted small' }, 'No ward, boon or rune known')) : null,
+        ui.kind === 'prepare' ? field('Spell to lay ready', 'r-spell', spells.length ? select('r-spell', ui.spell, spells.map((o) => [o.spellKey, o.label]), set('spell')) : h('span', { class: 'muted small' }, 'No ward, boon or rune prepped')) : null,
         ui.kind === 'prepare' && spell && spell.spell.shape !== 'rune' ? field('On', 'r-target', select('r-target', ui.target || c.id, party(app).map((x) => [x.id, x.name]), set('target'))) : null,
         K.needsName ? field('True name', 'r-name', h('input', { id: 'r-name', value: ui.trueName, oninput: (e) => { ui.trueName = e.target.value; } })) : null,
         field('Difficulty (GM)', 'r-tier', select('r-tier', ui.tier, Object.entries(CONFIG.ritual.tiers).map(([id, tn]) => [id, `${id.replace(/([A-Z])/g, ' $1').toLowerCase()} (${tn})`]), set('tier')))),
-      h('p', { class: 'small' }, `${k.minutes} minutes · ${k.sp} spell points · ${Object.entries(k.components).map(([id, n]) => `${n} ${CONFIG.ritual.components[id].name.toLowerCase()} (have ${(c.inventory.components || {})[id] || 0})`).join(', ') || 'no components'}`),
+      h('p', { class: 'small' }, `${k.minutes} minutes · ${Object.entries(k.components).map(([id, n]) => `${n} ${CONFIG.ritual.components[id].name.toLowerCase()} (have ${(c.inventory.components || {})[id] || 0})`).join(', ') || 'no components'}`),
       h('div', { class: 'row' },
         h('button', { class: 'primary', disabled: !!why || ui.busy, title: why || '', onclick: async () => {
           ui.busy = true;

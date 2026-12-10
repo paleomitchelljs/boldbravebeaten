@@ -44,7 +44,7 @@ skills:
   arcane:
     name: Arcane knowledge
     blurb: Knowing magic, and casting it.
-    used: "Spell points (2 a rank, with INT), the casting roll against a target's resistance, old inscriptions."
+    used: "Casting: the roll against a target's resistance against a target's resistance, old inscriptions."
   nature:
     name: Nature knowledge
     blurb: Plants, beasts, weather and trails.

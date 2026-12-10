@@ -110,26 +110,27 @@ test('Cleave: a blow that drops its foe carries on into another in reach', async
   assert.ok(enc.decls.some((d) => d.cleave && d.target === f2.id), 'the cleave was struck');
 });
 
-test('Overchannel: a spell beyond the pool is paid in harm (a strain wound at the head)', async () => {
+test('Overchannel: a known spell with no prep is cast for harm (a strain wound at the head, 2 a tier)', async () => {
   const m = C.newCharacter({ name: 'Mage', side: 'party', starterGear: false });
   m.skills.arcane = 2; m.spells = ['fire_bolt'];
-  m.feats.overchannel = 1;
   m.stamina = C.maxStamina(m);
+  assert.ok(!C.attackOptions(m).some((x) => x.spell), 'no prep, no Overchannel: no bolt');
+  m.feats.overchannel = 1;
   const o = C.attackOptions(m).find((x) => x.spell);
-  assert.ok(o, 'a fire bolt');
-  m.spSpent = B.Magic.maxSP(m); // pool empty
-  assert.ok(B.Magic.overchannelSP(m) >= o.spCost);
+  assert.ok(o && o.unprepped, 'a fire bolt, unprepped');
+  const n = B.Magic.overchannelCost(o.spell.tier);
+  assert.ok(B.Magic.overchannelRoom(m) >= n);
   const foe = armed('Target', null, 'enemy');
   const { enc, chars } = await field([[m, 1, 1], [foe, 2, 1]]);
   const r = recorder([]);
   assert.equal(await Clock.act(enc, chars, { actor: m.id, type: 'strike', option: o, target: foe.id }, io(r, [10, 10])), null);
   const strain = C.wounds(m).find((w) => w.kind === 'strain');
-  assert.ok(strain && strain.place === 'head' && strain.pts === o.spCost && strain.sev === C.severityOf(m, o.spCost));
+  assert.ok(strain && strain.place === 'head' && strain.pts === n && strain.sev === C.severityOf(m, n));
 });
 
 test('Steady Mind: bolts can be cast in a grapple', () => {
   const m = C.newCharacter({ name: 'Mage', side: 'party', starterGear: false });
-  m.skills.arcane = 2; m.spells = ['fire_bolt'];
+  m.skills.arcane = 2; m.spells = ['fire_bolt']; B.Magic.stockPreps(m, 2);
   m.status.grapple = { role: 'held', partner: 'someone' };
   assert.ok(C.isHeld(m));
   assert.ok(!C.attackOptions(m).some((x) => x.spell));
@@ -200,15 +201,15 @@ test('Sweep: a two-handed swing carries into a foe beside its target at half for
   assert.deepEqual(s.option.damage, o.damage.map((v) => Math.floor(v / 2)));
 });
 
-test('Firestorm makes Fireball a point cheaper; Ember Heart halves fire', () => {
+test('Firestorm makes Fireball quicker to prep; Ember Heart halves fire', () => {
   const m = C.newCharacter({ name: 'Pyre', side: 'party', starterGear: false });
   m.skills.arcane = 2; m.spells = ['fireball', 'burning_ground'];
-  const all = () => B.Magic.spellOptions(m);
-  const before = all().find((o) => o.spellKey === 'fireball');
-  const ground = all().find((o) => o.spellKey === 'burning_ground').spCost;
+  const mins = (k) => B.Magic.prepMinutes(m, k);
+  const before = mins('fireball');
+  const ground = mins('burning_ground');
   m.feats.firestorm = 1;
-  assert.equal(all().find((o) => o.spellKey === 'fireball').spCost, before.spCost - 1);
-  assert.equal(all().find((o) => o.spellKey === 'burning_ground').spCost, ground, 'not other fire');
+  assert.equal(mins('fireball'), Math.round(before * (1 - B.CONFIG.magic.prep.cutPer)));
+  assert.equal(mins('burning_ground'), ground, 'not other fire');
   assert.equal(C.damageMult(m, 'fire'), 1);
   m.feats.ember_heart = 1;
   assert.equal(C.damageMult(m, 'fire'), 0.5);
@@ -219,18 +220,20 @@ test('traditions: feats strengthen the spells they match, and leave the rest alo
   const m = C.newCharacter({ name: 'Vess', side: 'party', starterGear: false });
   m.skills.arcane = 6;
   m.spells = Object.keys(B.CONFIG.magic.book.spells);
+  B.Magic.stockPreps(m, 1);
   const o = (k) => B.Magic.spellOptions(m).find((x) => x.spellKey === k);
-  const before = { harm: o('blight_touch').spell.magnitude, wither: o('wither').spell.magnitude, heal: o('heal').spell.magnitude, slow: o('slow').spCost, haste: o('haste').spCost, burst: o('mending_circle').spell.radius };
+  const mins = (k) => B.Magic.prepMinutes(m, k);
+  const before = { harm: o('blight_touch').spell.magnitude, wither: o('wither').spell.magnitude, heal: o('heal').spell.magnitude, slow: mins('slow'), haste: mins('haste'), burst: o('mending_circle').spell.radius };
   m.feats.grave_touch = 2; m.feats.hexer = 1;
   assert.equal(o('blight_touch').spell.magnitude, before.harm + 4, 'Grave Touch: Blight Touch');
   assert.equal(o('wither').spell.magnitude, before.wither + 4, 'Grave Touch: Wither');
   assert.equal(o('heal').spell.magnitude, before.heal, 'not a heal');
-  assert.equal(o('slow').spCost, before.slow - 1, 'Hexer: Slow');
-  assert.equal(o('haste').spCost, before.haste, 'not a blessing');
+  assert.ok(mins('slow') < before.slow, 'Hexer: Slow');
+  assert.equal(mins('haste'), before.haste, 'not a blessing');
   m.feats.mending_hands = 1; m.feats.wide_mercy = 1; m.feats.blessing = 1;
   assert.equal(o('heal').spell.magnitude, before.heal + 2, 'Mending Hands');
   assert.equal(o('mending_circle').spell.radius, before.burst + 1, 'Wide Mercy: two squares');
-  assert.equal(o('haste').spCost, before.haste - 1, 'Blessing');
+  assert.ok(mins('haste') < before.haste, 'Blessing');
   assert.equal(o('raise_dead').spell.raise, 'skeleton');
   m.feats.raise_zombie = 1;
   assert.equal(o('raise_dead').spell.raise, 'zombie');

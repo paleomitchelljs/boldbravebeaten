@@ -173,7 +173,7 @@
       const pDown = target.status.prone ? 0 : Combat.knockdownOdds(c, target, C.rank(c, 'trip') ? G.CONFIG.maneuver.tripFeatBonus : 0, G.CONFIG.maneuver.kickKnockdownMargin);
       v += (pDown * 10 * RATE) / Math.max(1, opt.ticks);
     }
-    if (opt.spell) v *= 0.85; // spell points are finite and backlash is a risk
+    if (opt.spell) v *= 0.85; // preps are finite and backlash is a risk
     if (opt.flurry) v *= 1.8; // two thrusts, the second only if the first leaves them up
     const disp = target.traits && target.traits.displacement;
     if (disp) v *= 1 - (opt.ranged || opt.spell ? disp.ranged : disp.melee);
@@ -398,7 +398,7 @@
     let best = 0;
     for (const o of C.attackOptions(foe)) {
       if (o.ranged && o.weaponId && C.ammoLeft(foe, o) <= 0) continue;
-      if (o.spell && G.Magic && o.spCost > G.Magic.availableSP(foe)) continue;
+      if (o.spell && !o.power && G.Magic && !o.unprepped && !G.Magic.prepCount(foe, o.prep)) continue;
       best = Math.max(best, rate(foe, me, o, d));
     }
     return best;
@@ -557,15 +557,6 @@
     return v;
   }
 
-  // Spell points to hold back: a caster who can raise the dead keeps enough for it until a body
-  // lies within reach (then the raise itself may spend them).
-  function spReserve(enc, chars, id, la) {
-    const raise = (la.spells || []).find((o) => o.spell.shape === 'raise' && !o.power);
-    if (!raise) return 0;
-    const body = enc.ids.some((o2) => chars[o2] && chars[o2].status.dead && !chars[o2].vanished && !chars[o2].raised);
-    return body ? 0 : raise.spCost;
-  }
-
   // Where a boon matters (0 to 1), read from what it does, not its name: a way loose for the stuck, regeneration for
   // the bleeding, a shroud against archers, a mind ward against casters, flight over a hazard, hiding when foes are
   // close, a boost to blows for a friend who strikes them, protection and speed for whoever is fighting.
@@ -574,7 +565,7 @@
     if (K.freedom) return !Cn.canMove(a) || a.status.webbed ? 1 : 0;
     if (K.regen > 0) return C.bleedLoss(a) > 0 ? 1 : C.woundLoad(a) ? 0.33 : 0;
     if (K.shroud) return foes.some((f) => C.attackOptions(chars[f]).some((x) => x.ranged)) ? 1 : 0;
-    if (K.mindWard) return foes.some((f) => G.Magic.maxSP(chars[f]) > 0) ? 1 : 0;
+    if (K.mindWard) return foes.some((f) => G.Magic.isCaster(chars[f])) ? 1 : 0;
     if (K.flying) return enc.tiles && G.Terrain.at(enc, posOf(tid).x, posOf(tid).y).some((f) => { const d = G.CONFIG.terrain[f.kind] || {}; return d.pit || d.perBeat || d.slick; }) ? 1 : 0;
     if (K.unseen) return tid === c.id && foes.some((f) => Combat.dist(posOf(f), me) <= Math.max(1, meleeReach(chars[f])) + 1) ? 1 : 0;
     if (K.resist) return foes.some((f) => C.attackOptions(chars[f]).some((x) => x.spell && K.resist[x.spell.element])) ? 1 : 0;
@@ -583,16 +574,13 @@
     return fighting ? 1 : 0;
   }
 
-  // Overchannel (the feat): a spell the pool can't pay for, the rest paid a point of CON each. What that costs me, in
-  // hitValue's units: 0 when the pool covers it (and the points kept back for a raise), Infinity when it can't be cast
-  // or would leave me under 3 CON; dearer the less CON I have left.
-  function overDebt(c, o, keep) {
-    if (!o.spCost) return 0;
-    const have = G.Magic.availableSP(c);
-    if (have - o.spCost >= (keep || 0)) return 0;
-    if (have >= o.spCost) return Infinity; // only the reserve is short: keep it, as before
-    const short = o.spCost - have;
-    if (short > G.Magic.overchannelSP(c)) return Infinity;
+  // Overchannel (the feat): a known spell cast with no prep, paid in harm at the head. What that costs me, in
+  // hitValue's units: 0 for a prep or a power, Infinity when it can't be forced or would leave me under 2 boxes;
+  // dearer the fewer boxes I have left.
+  function overDebt(c, o) {
+    if (!o.unprepped) return 0;
+    const short = G.Magic.overchannelCost(o.spell.tier);
+    if (short > G.Magic.overchannelRoom(c)) return Infinity;
     // What the strain leaves: wound boxes still free after it (Character.harm at the head).
     const strain = C.wounds(c).find((w) => w.kind === 'strain' && w.ongoing);
     const more = C.severityOf(c, (strain ? strain.pts : 0) + short) - (strain ? strain.sev : 0);
@@ -603,7 +591,6 @@
 
   function castChoice(enc, chars, id, la, foes) {
     if (!la.spells || !la.spells.length) return null;
-    const keep = spReserve(enc, chars, id, la);
     const c = chars[id];
     const me = Combat.projectedPos(enc, id);
     const Cn = G.Conditions;
@@ -615,13 +602,12 @@
     const conjuredUp = enc.ids.some((o) => chars[o] && chars[o].conjured && chars[o].conjured.by === id && !chars[o].status.dead);
     let best = null;
     const consider = (v, decl, o) => {
-      const r = ((v - overDebt(c, o, o.spell.shape === 'raise' ? 0 : keep)) * RATE) / Math.max(1, o.ticks);
+      const r = ((v - overDebt(c, o)) * RATE) / Math.max(1, o.ticks);
       if (r > 0 && (!best || r > best.v)) best = { v: r, decl };
     };
     for (const o of la.spells) {
       if (!o.affordable) continue;
-      const isRaise = o.spell.shape === 'raise';
-      if (overDebt(c, o, isRaise ? 0 : keep) === Infinity) continue;
+      if (overDebt(c, o) === Infinity) continue;
       const s = o.spell;
       const cast = (extra) => Object.assign({ actor: id, type: 'cast', option: o }, extra);
       if (s.shape === 'mind') {
@@ -681,7 +667,7 @@
         // Ward myself (or a friend) against what the foes throw: spells and missiles (force),
         // missiles (wind), or one element.
         const ranged = foes.filter((f) => C.attackOptions(chars[f]).some((x) => x.ranged));
-        const casters = foes.filter((f) => G.Magic.maxSP(chars[f]) > 0);
+        const casters = foes.filter((f) => G.Magic.isCaster(chars[f]));
         for (const t of o.targets) {
           if (!t.inReach) continue;
           const kind = s.ward;
@@ -841,8 +827,13 @@
           consider(v, cast({ target: t.id }), o);
         }
       } else if (s.shape === 'channel') {
-        // Stamina into spell points when the pool runs low and there's stamina to spare.
-        if (G.Magic.availableSP(c) < 4 && (c.spSpent || 0) >= 2 && c.stamina > C.maxStamina(c) * 0.6) consider(14, cast({ target: id }), o);
+        // My stamina into a flagging friend's, when I have it to spare and they are fighting.
+        for (const t of o.targets || []) {
+          const x = chars[t.id];
+          if (!t.inReach || !x || x === c || !engaged(t.id)) continue;
+          const want = C.maxStamina(x) - x.stamina;
+          if (want >= C.maxStamina(x) * 0.4 && c.stamina > C.maxStamina(c) * 0.6) consider(14, cast({ target: t.id }), o);
+        }
       }
     }
     return best;
@@ -1350,8 +1341,7 @@
       }
     }
 
-    const keep = spReserve(enc, chars, id, la);
-    const usable = la.attacks.filter((o) => !o.why && !(o.spell && overDebt(c, o, keep) === Infinity));
+    const usable = la.attacks.filter((o) => !o.why && !(o.spell && overDebt(c, o) === Infinity));
     // A ranged loadout kites only if its ranged blows are worth at least as much as its blade:
     // a knight with a bolt spell still closes in; a bowman or a mage backs away.
     const rangedOpts = planBase.filter((o) => o.ranged && !o.unarmed);
@@ -1401,7 +1391,7 @@
         if (v > 0 && !down) v *= timing(enc, c, chars[t.id], atk);
         if (v > 0 && !down) v += (sweepWorth(enc, chars, c, chars[t.id], atk, t.distance) * RATE) / Math.max(1, atk.ticks);
         if (v > 0 && !down && atk.whirlwind) v += (whirlwindWorth(enc, chars, c, chars[t.id], atk) * RATE) / Math.max(1, atk.ticks);
-        if (atk.spell) v -= (overDebt(c, atk, keep) * RATE) / Math.max(1, atk.ticks);
+        if (atk.spell) v -= (overDebt(c, atk) * RATE) / Math.max(1, atk.ticks);
         // Aim where it pays (a bare leg under a breastplate), if anywhere does.
         const aim = atk.unarmed ? null : bestAim(c, chars[t.id], atk, t.distance, enc);
         if (aim && aim.loc) v *= aim.ratio;

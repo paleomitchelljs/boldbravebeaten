@@ -271,17 +271,16 @@ test('Feign Death: badly hurt, a friend still up, a foe beside me: lie still, an
 
 // ---- Overchannel -----------------------------------------------------------------------------------------------
 
-test('Overchannel: a caster with an empty pool and wound boxes to spare pays harm for a bolt that puts a foe down, never with under 2 boxes left', async () => {
+test('Overchannel: a caster with no prep left and wound boxes to spare pays harm for a bolt that puts a foe down, never with under 2 boxes left', async () => {
   const m = Enemies.makeMonster('goblinShaman', {})[0];
   m.side = 'party'; m.base.CHA = 1; m.base.CON = 10; m.stamina = C.maxStamina(m);
   m.feats.overchannel = 1;
   const f = armed('Foe', 'longsword', 'enemy');
   for (let i = 0; i < C.boxes(f) - 1; i++) f.wounds.push({ place: 'torso', sev: 1, kind: 'cut', bleed: 0, pts: 1 }); // a bolt puts them down
   const { enc, chars } = await field([[m, 2, 2], [f, 5, 2]]);
+  m.preps = {}; // nothing prepped
   const bolt = C.attackOptions(m).find((o) => o.spell);
-  assert.ok(bolt, 'a fire bolt');
-  m.spSpent = B.Magic.maxSP(m); // the pool is empty
-  assert.ok(B.Magic.availableSP(m) < bolt.spCost);
+  assert.ok(bolt && bolt.unprepped, 'a fire bolt, unprepped');
   // It may step back first (a caster keeps its distance); within the turn it casts.
   let d = AI.choose(enc, chars, m.id, () => 0.99);
   for (let i = 0; i < 3 && d.type === 'move'; i++) { await Combat.submit(enc, chars, d, { roller: roller(2), react: async () => null }); d = AI.choose(enc, chars, m.id, () => 0.99); }

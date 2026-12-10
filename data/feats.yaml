@@ -789,7 +789,7 @@
       branch: bond
       ranks: [novice, apprentice]
       requires: [["skill:arcane:2"]]
-      effect: "A small creature bound to you (data/rules.yaml game.companions): it fights at your side, and gives +2 spell points per rank while it lives. If it dies you take 2 WIL damage; a new one answers after a rest in town"
+      effect: "A small creature bound to you (data/rules.yaml game.companions): it fights at your side, and cuts your prep time by 15% per rank while it lives. If it dies you take 2 WIL damage; a new one answers after a rest in town"
       auto: true
     focus_bond:
       name: Focus Bond
@@ -804,7 +804,7 @@
       capstone: true
       ranks: [master]
       requires: [["skill:arcane:10"]]
-      effect: "Cast past an empty pool: each point it lacks is a point of harm at the head (a strain wound; never past a severity-3 strain or with a box or less left)"
+      effect: "Cast a known spell with no prep: 2 harm a tier at the head (a strain wound; never past a severity-3 strain or with a box or less left)"
       auto: true
 # Traditions (the user, 2026-11-08; schools to come, docs/magic/OVERHAUL.md M4): no classes, but feats that strengthen
 # the spells they match (`spell`: { match: [{spell, school, shape, aim, elem}], mag, cost, radius, beatsMult, contest,
@@ -832,7 +832,7 @@
       branch: blight
       ranks: [novice]
       requires: []
-      effect: "Slow, Enfeeble, Fumble and Goad cost 1 spell point less"
+      effect: "Slow, Enfeeble, Fumble and Goad take a quarter less time to prep"
       auto: true
       spell: {match: [{spell: [slow, enfeeble, fumble, goad]}], cost: -1}
     raise_zombie:
@@ -888,7 +888,7 @@
       branch: warding
       ranks: [novice]
       requires: []
-      effect: "Boons on an ally (Haste, Strength, Grace, Steady, Veil, Levitate) and Shield cost 1 spell point less"
+      effect: "Boons on an ally (Haste, Strength, Grace, Steady, Veil, Levitate) and Shield take a quarter less time to prep"
       auto: true
       spell: {match: [{shape: boon, aim: ally}, {spell: shield}], cost: -1}
     wide_mercy:
@@ -904,7 +904,7 @@
       branch: warding
       ranks: [apprentice]
       requires: []
-      effect: "Wards cost 1 spell point less and last twice as long"
+      effect: "Wards take a quarter less time to prep and last twice as long"
       auto: true
       spell: {match: [{shape: ward}], cost: -1, beatsMult: 2}
     turn_the_dead:
@@ -921,7 +921,7 @@
       capstone: true
       ranks: [expert]
       requires: [["wide_mercy:1"]]
-      effect: "Call Back costs 2 spell points less"
+      effect: "Call Back takes half the time to prep"
       auto: true
       spell: {match: [{spell: call_back}], cost: -2}
 - id: magicSummoning
@@ -990,7 +990,7 @@
       branch: fire
       ranks: [adept]
       requires: [["fire_affinity:2"]]
-      effect: "Fireball and Falling Fire cost 1 spell point less"
+      effect: "Fireball and Falling Fire take a quarter less time to prep"
       auto: true
       spell: {match: [{spell: [fireball, falling_fire]}], cost: -1}
     ember_heart:

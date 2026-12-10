@@ -25,50 +25,6 @@
   // What a shape is aimed at when its spell doesn't say.
   const SQUARE = ['area', 'ground', 'wall', 'terrain', 'rune', 'raise', 'summon', 'see', 'blink', 'dispel'];
 
-  // Familiar rank while it lives.
-  function freshSP(c) {
-    const r = C().skill(c, 'arcane');
-    if (r <= 0) return 0;
-    const fam = C().rank(c, 'familiar') && c.companion && c.companion.familiar && !c.companion.status.dead ? 2 * C().rank(c, 'familiar') : 0;
-    return C().attr(c, 'INT') + CONFIG.skills.spPerRank * r + G.Effects.sum(c, 'sp') + fam;
-  }
-
-  // Less what the day's casting has worn off it (c.spWeary, CONFIG.magic.spWeary; a long rest clears it).
-  function maxSP(c) {
-    const f = freshSP(c);
-    return f ? Math.max(0, Math.floor(f - (c.spWeary || 0))) : 0;
-  }
-
-  // A rest after a fight: the points spent come back, and each wears spWeary off the maximum. Returns the points lost.
-  function restSP(c) {
-    const spent = c.spSpent || 0;
-    if (!spent) return 0;
-    const before = maxSP(c);
-    c.spWeary = Math.min(freshSP(c), (c.spWeary || 0) + spent * (CONFIG.magic.spWeary || 0));
-    c.spSpent = 0;
-    return before - maxSP(c);
-  }
-
-  // Points the caster can draw on right now.
-  // Overchannel (feat): points beyond the pool, paid as harm at the head (Character.harm, a strain wound): up to what
-  // would make that wound severity 3, and none with a box or less left.
-  function overchannelSP(c) {
-    if (!C().rank(c, 'overchannel') || C().woundLoad(c) >= C().boxes(c) - 1) return 0;
-    const strain = C().wounds(c).find((w) => w.kind === 'strain' && w.ongoing);
-    return Math.max(0, Math.floor(CONFIG.wounds.severity[2] * C().sizeOf(c)) - (strain ? strain.pts : 0));
-  }
-
-  function availableSP(c) {
-    const max = maxSP(c);
-    let left = Math.max(0, max - (c.spSpent || 0));
-    if (CONFIG.magic.staminaLimitsPoints) {
-      const ms = C().maxStamina(c);
-      const cap = ms > 0 ? Math.floor((max * Math.max(0, c.stamina)) / ms) : 0;
-      left = Math.min(left, cap);
-    }
-    return left;
-  }
-
   // A spell by id, with its aim filled in.
   function spellDef(id) {
     const D = SPELLS()[id];
@@ -145,13 +101,97 @@
     return out;
   }
 
+  // ---- Preps (OVERHAUL.md M3, the user 2026-12-10) --------------------------------------------------------------
+  // No slots, no pool: a prep is one casting made ready out of a fight from components, carried by its maker
+  // (c.preps: { key: count }, key `id` or `id+boost`) and cast only by them, who must know the spell. A finer component
+  // standing in for a lesser one adds its boost (Items.componentServes) to the prep: + magnitude, + beats.
+  const PREP = () => CONFIG.magic.prep;
+  const prepKey = (id, boost) => (boost ? `${id}+${boost}` : id);
+  function parseKey(key) {
+    const m = /^(.*?)(?:\+(\d+))?$/.exec(key);
+    return { id: m[1], boost: m[2] ? +m[2] : 0 };
+  }
+  // A spell's components: [{kind, grade}].
+  function unitsOf(id) {
+    const D = SPELLS()[id];
+    return ((D && D.components) || []).map((u) => { const [kind, g] = String(u).split('/'); return { kind, grade: g ? +g : 1 }; });
+  }
+  // Minutes to prep: by tier, less the cut of the caster's school feats (their `cost`), worn gear (effect prepCut)
+  // and a living familiar.
+  function prepMinutes(c, id) {
+    const D = spellDef(id);
+    if (!D) return null;
+    const base = PREP().minutes[D.tier || 1] || PREP().minutes[1];
+    const fb = spellBonus(c, { id, school: D.school, shape: D.shape, aim: D.aim, elem: D.elem });
+    const fam = C().rank(c, 'familiar') && c.companion && c.companion.familiar && !c.companion.status.dead ? PREP().familiar * C().rank(c, 'familiar') : 0;
+    const cut = -fb.cost * PREP().cutPer + G.Effects.sum(c, 'prepCut') + fam;
+    return Math.max(1, Math.round(base * Math.max(PREP().minFrac, 1 - cut)));
+  }
+  // What a prep would take from `stock` ({goodId: n}): each unit the asked choice (choice[i], a good id) if it serves,
+  // else the least good that does (lowest grade, then cheapest). Returns { units, use: [goodId], boost, minutes,
+  // short: ['blood (moderate)', ...] }.
+  function prepPlan(c, id, stock, choice) {
+    const units = unitsOf(id);
+    const left = Object.assign({}, stock || {});
+    const goods = ((G.Content && G.Content.world.items) || {}).goods || {};
+    const grades = (((G.Content && G.Content.world.items) || {}).components || {}).grades || {};
+    const use = [], short = [];
+    let boost = 0;
+    units.forEach((u, i) => {
+      const fits = (g) => (left[g] || 0) > 0 && Items().componentServes(g, u.kind, u.grade) != null;
+      let pick = choice && choice[i] && fits(choice[i]) ? choice[i] : null;
+      if (!pick) {
+        const cands = Object.keys(left).filter(fits).sort((x, y) => Items().componentOf(x).grade - Items().componentOf(y).grade || ((goods[x] || {}).value || 0) - ((goods[y] || {}).value || 0));
+        pick = cands[0] || null;
+      }
+      if (!pick) { short.push(`${u.kind}${u.grade > 1 ? ` (${grades[u.grade] || u.grade})` : ''}`); use.push(null); return; }
+      left[pick]--;
+      use.push(pick);
+      boost += Items().componentServes(pick, u.kind, u.grade);
+    });
+    return { units, use, boost, minutes: prepMinutes(c, id), short };
+  }
+  function addPrep(c, id, boost, n) {
+    c.preps = c.preps || {};
+    const k = prepKey(id, boost);
+    c.preps[k] = (c.preps[k] || 0) + (n == null ? 1 : n);
+    return k;
+  }
+  function prepCount(c, key) { return (c.preps && c.preps[key]) || 0; }
+  function spendPrep(c, key) {
+    if (!prepCount(c, key)) return false;
+    if (--c.preps[key] <= 0) delete c.preps[key];
+    return true;
+  }
+  // [{key, id, boost, n}], known spells only, by spell order.
+  function prepsOf(c) {
+    const order = Object.keys(SPELLS());
+    return Object.entries(c.preps || {}).filter(([, n]) => n > 0).map(([key, n]) => Object.assign({ key, n }, parseKey(key)))
+      .filter((p) => SPELLS()[p.id]).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || a.boost - b.boost);
+  }
+  // Stock preps for every spell the caster knows (a monster's carried casts; tests).
+  function stockPreps(c, n) {
+    for (const id of known(c)) addPrep(c, id, 0, n == null ? PREP().monster : n);
+  }
+  // Does this character cast at all (knows a spell)?
+  function isCaster(c) { return known(c).length > 0; }
+
+  // Overchannel (feat): a known spell cast with no prep, paid as harm at the head (Character.harm, a strain wound):
+  // up to what would make that wound severity 3, and none with a box or less left.
+  function overchannelRoom(c) {
+    if (!C().rank(c, 'overchannel') || C().woundLoad(c) >= C().boxes(c) - 1) return 0;
+    const strain = C().wounds(c).find((w) => w.kind === 'strain' && w.ongoing);
+    return Math.max(0, Math.floor(CONFIG.wounds.severity[2] * C().sizeOf(c)) - (strain ? strain.pts : 0));
+  }
+  const overchannelCost = (tier) => (tier || 1) * PREP().overchannel;
+
   function spellOptions(c) {
     return castableOptions(c).concat(powerOptions(c));
   }
 
   // Powers of worn and wielded things (a circlet that veils at will, a staff with charges of a dread gaze) and a
   // monster's own (monsters.yaml `powers`: a ghost's chill touch): item.power or an enchantment's power =
-  // { spell, charges (a day; null = at will), name }. A power needs no spell points, no free hand and no backlash;
+  // { spell, charges (a day; null = at will), name }. A power needs no prep, no free hand and no backlash;
   // the wielder's own INT and Arcane still set the contest.
   function powerSources(c) {
     const out = [];
@@ -174,7 +214,7 @@
       const o = makeOption(c, p.spell);
       if (!o) continue;
       const left = chargesLeft(item, p);
-      Object.assign(o, { spCost: 0, power: { item: item.id, name: p.name, left: left === Infinity ? null : left }, label: `${p.name} (${o.label}${left === Infinity ? '' : `, ${left} left`})`, spellKey: `power:${item.id}:${p.name}` });
+      Object.assign(o, { power: { item: item.id, name: p.name, left: left === Infinity ? null : left }, label: `${p.name} (${o.label}${left === Infinity ? '' : `, ${left} left`})`, spellKey: `power:${item.id}:${p.name}` });
       out.push(o);
     }
     return out;
@@ -205,20 +245,24 @@
     return out;
   }
 
-  // The spells the caster can cast now: those they know (a named summons: one for each kind whose name they know;
-  // a name-bound spell only once they know a name).
+  // The spells the caster can cast now: one option per prep they carry of a spell they know (a named summons: one
+  // for each kind whose name they know; a name-bound spell only once they know a name); with Overchannel, also each
+  // known spell they carry no prep of.
   function castableOptions(c) {
-    if (!maxSP(c)) return [];
     const out = [];
-    for (const id of known(c)) {
+    const build = (id, opts) => {
       const D = SPELLS()[id];
-      if (D.named && D.shape === 'summon') {
-        for (const [k, nm] of namedOutsiders(c)) out.push(makeOption(c, id, { monster: k, monsterName: nm }));
-        continue;
-      }
-      if (D.named && !(c.knownNames || []).length) continue;
-      out.push(makeOption(c, id));
+      if (D.named && D.shape === 'summon') { for (const [k, nm] of namedOutsiders(c)) out.push(makeOption(c, id, Object.assign({ monster: k, monsterName: nm }, opts))); return; }
+      if (D.named && !(c.knownNames || []).length) return;
+      out.push(makeOption(c, id, opts));
+    };
+    const prepped = new Set();
+    for (const p of prepsOf(c)) {
+      if (!knows(c, p.id)) continue;
+      prepped.add(p.id);
+      build(p.id, { prep: p.key, boost: p.boost, n: p.n });
     }
+    if (C().rank(c, 'overchannel')) for (const id of known(c)) if (!prepped.has(id)) build(id, { unprepped: true });
     return out.filter(Boolean);
   }
 
@@ -248,7 +292,8 @@
     return [0, 0, 0];
   }
 
-  // One spell as an option. opts: { monster, monsterName (a summons called by name) }.
+  // One spell as an option. opts: { monster, monsterName (a summons called by name), prep (the prep key it spends),
+  // boost (its stand-ins'), n (preps of it carried), unprepped (Overchannel) }.
   function makeOption(c, id, opts) {
     opts = opts || {};
     const D = spellDef(id);
@@ -261,9 +306,8 @@
     for (const b of D.better || []) if (C().rank(c, b.feat)) raiseKind = b.raise;
     const sp = { id, school: D.school || null, tier: D.tier || 1, aim: D.aim, shape, elem: D.elem || null };
     const fb = spellBonus(c, sp);
-    const mag = magnitude(c, D.mag != null ? D.mag : S.mag, D.elem) + fb.mag;
-    const tierCost = (CONFIG.magic.tierCost || {})[sp.tier] || 3;
-    const cost = Math.max(1, (D.cost != null ? D.cost : tierCost) + fb.cost);
+    const boost = opts.boost || 0;
+    const mag = magnitude(c, D.mag != null ? D.mag : S.mag, D.elem) + fb.mag + boost;
     const bolt = BOLT.includes(shape);
     // A gathered spell has a long lead in which the caster is committed and can't block or parry
     // (CONFIG.clock.exposes.strongSpells); any other cast has a short one (CONFIG.magic.lead).
@@ -274,12 +318,12 @@
     const range = (D.range || S.range || [1, 1]).slice();
     const beats = D.beats != null ? D.beats : S.beats;
     const named = !!D.named;
-    const label = opts.monsterName ? `${D.name}: ${opts.monsterName}` : D.name;
+    const label = (opts.monsterName ? `${D.name}: ${opts.monsterName}` : D.name) + (boost ? ` +${boost}` : '');
     const spell = Object.assign(sp, {
-      name: D.name, element: E ? E.element : null, magnitude: mag, cost,
+      name: D.name, element: E ? E.element : null, magnitude: mag, boost,
       radius: (D.radius != null ? D.radius : S.radius || 0) + (fb.radius || 0),
       length: D.length || S.length || 1,
-      beats: beats == null ? null : Math.round(beats * fb.beatsMult),
+      beats: beats == null ? null : Math.round(beats * fb.beatsMult) + boost,
       delayed: !!D.delayed,
       condMag: D.condMag || 1,
       named, contest: fb.contest + (named ? CONFIG.magic.nameBonus || 0 : 0),
@@ -288,7 +332,8 @@
       bound: !!D.bound || fb.bound, heals: !!D.heals, cures: D.cures || [], what: D.what || null,
     });
     const base = {
-      spellKey: id + (opts.monster ? ':' + opts.monster : ''), label, spell, ticks, lead, exposes, stamina: 0, spCost: cost,
+      spellKey: (opts.prep || id) + (opts.monster ? ':' + opts.monster : ''), label, spell, ticks, lead, exposes, stamina: 0,
+      prep: opts.prep || null, preps: opts.n == null ? null : opts.n, unprepped: !!opts.unprepped,
       minRange: range[0], maxRange: range[1], reach: range[1], closePenalty: false,
     };
     if (bolt) {
@@ -302,8 +347,10 @@
     return Object.assign(base, { kind: 'cast', target, ranged: true });
   }
 
-  // Backlash: d10 + Control vs the spell's cost; stamina lost per point short.
-  async function backlash(c, cost, roller) {
+  // Backlash: d10 + Control vs the spell's tier × CONFIG.magic.backlashPerTier; stamina lost per point short.
+  const backlashTN = (tier) => (tier || 1) * (CONFIG.magic.backlashPerTier || 2);
+  async function backlash(c, tier, roller) {
+    const cost = backlashTN(tier);
     const control = C().rank(c, 'control');
     const r = (await roller({ actorId: c.id, sides: 10, count: 1, label: `${c.name}: backlash`, detail: `d10 + ${control} ≥ ${cost} to cast safely` }))[0];
     const short = cost - (r + control);
@@ -921,16 +968,18 @@
         return log(`${a.name} casts ${o.label}: ${t.name} is sent out of the world (${k.a} vs ${k.b}).`, 'hit');
       }
       case 'channel': {
-        // Channel: the caster's stamina becomes spell points, theirs or an ally's (CONFIG.magic.channel).
+        // Channel (OVERHAUL.md M3 D: no pools left to fill): the caster's stamina poured into an ally, up to
+        // magnitude × CONFIG.magic.channel.staminaPerPoint, never the caster's last point.
         const t = chars[d.target];
-        if (!t || !C().isActive(t)) return log(`${a.name}'s ${o.label} fizzles.`, 'fizzle');
+        if (!t || !C().isActive(t) || t === a) return log(`${a.name}'s ${o.label} fizzles.`, 'fizzle');
         const per = (CONFIG.magic.channel || {}).staminaPerPoint || 3;
-        const pts = Math.min(s.magnitude, t.spSpent || 0, Math.floor((a.stamina - 1) / per));
-        if (pts <= 0) return log(`${a.name}'s ${o.label} finds nothing to fill.`, 'fizzle');
-        a.stamina -= pts * per;
-        t.spSpent -= pts;
+        const n = Math.min(s.magnitude * per, C().maxStamina(t) - t.stamina, a.stamina - 1);
+        if (n <= 0) return log(`${a.name}'s ${o.label} finds nothing to fill.`, 'fizzle');
+        a.stamina -= n;
+        t.stamina += n;
         C().updateCondition(a);
-        return log(`${a.name} casts ${o.label}: −${pts * per} stamina, ${t === a ? 'their' : `${t.name}'s`} pool +${pts}.`, 'defend');
+        C().updateCondition(t);
+        return log(`${a.name} casts ${o.label}: ${n} stamina from ${a.name} to ${t.name}.`, 'defend');
       }
       case 'see': {
         // See: hidden runes and traps round the square come to light for everyone, and the unseen are picked out;
@@ -1001,5 +1050,5 @@
     return lines;
   }
 
-  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, freshSP, maxSP, restSP, availableSP, overchannelSP, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

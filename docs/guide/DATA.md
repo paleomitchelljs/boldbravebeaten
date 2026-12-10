@@ -117,7 +117,7 @@ Loot entries: `{w: 3, gold: [5, 20]}`, `{w: 2, good: salve, n: [1, 2]}`, `{w: 1,
 
 | Key | Where | What it does |
 |---|---|---|
-| `effects.attrs`, `ticks`, `stamina`, `regen`, `sp` | worn, or an enchantment's `effects` | + attributes, ticks added to every action (negative: quicker), max stamina, regeneration, spell points |
+| `effects.attrs`, `ticks`, `stamina`, `regen`, `prepCut` | worn, or an enchantment's `effects` | + attributes, ticks added to every action (negative: quicker), max stamina, regeneration, share off prep time |
 | `effects.costMult` | same | × the ticks of every action (a sash at 0.8). A monster's `traits.tempo` divides every action's ticks (a boss acts like several fighters) |
 | `effects.mag: {elem: n, '*': n}` | same | + spell magnitude for one element or all |
 | `effects.init`, `hit`, `move` | same | + initiative; + to beat a defence; + squares on every move |
@@ -130,7 +130,7 @@ Loot entries: `{w: 3, gold: [5, 20]}`, `{w: 2, good: salve, n: [1, 2]}`, `{w: 1,
 | `strike.onHit: {cond, beats, chance}` | weapon enchantment | a condition on a blow that lands (resisted like a spell) |
 | `strike.element: {elem, mag}`, `sap: {place, n, stamina}`, `armorWear`, `riled`, `slay`, `parrySpells` | weapon enchantment | a burning blow; drain into the wielder; eat armor; Riled; bane damage; parry spell bolts |
 | `ticksLess` | weapon enchantment | ticks off every strike and parry made with it |
-| `power: {spell, charges, name}` | either | casts that spell with no spell points, free hand or backlash; `charges` a day (none: at will) |
+| `power: {spell, charges, name}` | either | casts that spell with no prep, free hand or backlash; `charges` a day (none: at will) |
 | `blockSpells` | shield enchantment | can block spell bolts (ordinary shields can't) |
 | `mitBonus: {P, S, B}`, `resistBonus` | armor enchantment | + mitigation, + the punch a point needs to burst it |
 
@@ -148,9 +148,9 @@ summon, see, blink, dispel). The rest says what it leaves: `cond`, `ground`, `wa
 terrain), `ward` (an element, or `magic` for a shield), `raise` and `better: [{feat, raise}]` (CONFIG.magic.raise),
 `monster` (`elemental`, or a monsters.yaml key), `cures`, `stack` (a curse that adds up), `only` (`undead`, `living`,
 `outsider`), `undead: mend`, `named` (needs a name the caster knows), `bound`, `gather` (a long, exposed lead),
-`delayed`, `condMag`, `cost` (spell points; default `CONFIG.magic.tierCost`). `signature`: learnable only with the
+`delayed`, `condMag`. `signature`: learnable only with the
 school's feat (M4). `components`: one unit each, `kind` or `kind/grade` (items.yaml `components`). A new spell is data
-only; a new shape is rules code. `validate` checks every spell. Characters know `spells: [ids]`; a monster lists
+only; a new shape is rules code. `validate` checks every spell. Prep time by tier: `CONFIG.magic.prep`. Characters know `spells: [ids]` and carry `preps: {key: n}` (key `id` or `id+boost`); a monster lists
 `spells` or has `powers` (spells it casts without points: `{spell, charges, name}`, the ghost's touch).
 
 **A tradition feat** (`feats.yaml`, the magic trees): `spell: {match: [{spell, school, shape, aim, elem}], mag, cost,

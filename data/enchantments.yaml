@@ -51,7 +51,7 @@ enduring:
 #   strike    weapons, on each blow that lands (Combat.strikeEffects): onHit {cond, rounds, chance}, element
 #             {elem, mag}, sap {place, n, stamina}, armorWear, riled, slay [{trait, damage}], parrySpells
 #   ticksLess weapons: ticks off every action made with it (its strikes and parries)
-#   power     a spell the item casts without spell points or a free hand: {spell, charges (a day;
+#   power     a spell the item casts without a prep or a free hand: {spell, charges (a day;
 #             omit for at will), name}
 #   blockSpells   shields: can block a spell bolt (an ordinary shield can't: CONFIG.defense.blockSpells)
 #   mitBonus  armor: added to mitigation after material and origin {P, S, B}; resistBonus: added to the

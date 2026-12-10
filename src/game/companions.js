@@ -5,7 +5,7 @@
  *
  * What may follow whom is data (rules.yaml game.companions): for each kind, the monsters.yaml keys on offer by feat
  * rank (rank II offers stronger beasts). The owner picks one (c.companionChoice); otherwise the last on offer.
- *   familiar  +2 spell points per Familiar rank while it lives (Magic.maxSP); its death costs the owner `death`
+ *   familiar  prep time cut per Familiar rank while it lives (Magic.prepMinutes); its death costs the owner `death`
  *             attribute points (the bond tears)
  *   beast     a fighter at your side
  * A dead companion is gone until the party rests in town (a new one answers the call). DOM-free.

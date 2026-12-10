@@ -615,17 +615,18 @@ test('arrows: range 2+, use ammunition, cannot be parried', async () => {
   assert.strictEqual(Combat.legalActions(enc, chars, a.id).attacks.find((o) => o.motion === 'shoot').why, 'No broadheads');
 });
 
-test('magic: known spells; spell points, fire through armor, backlash', async () => {
+test('magic: known spells; preps, fire through armor, backlash', async () => {
   const m = fighter('Mage');
   m.feats = {};
   m.skills = { arcane: 4 };
   m.spells = ['fire_bolt', 'thunderbolt'];
   m.stamina = C.maxStamina(m);
-  assert.strictEqual(B.Magic.maxSP(m), 5 + 2 * 4, 'INT + 2 an Arcane rank');
+  assert.deepStrictEqual(C.attackOptions(m).filter((o) => o.spell), [], 'known, but none prepped');
+  B.Magic.stockPreps(m, 1);
   const labels = C.attackOptions(m).filter((o) => o.spell).map((o) => o.label).sort();
   assert.deepStrictEqual(labels, ['Fire Bolt', 'Thunderbolt']);
   const bolt = opt(m, (o) => o.label === 'Fire Bolt');
-  assert.strictEqual(bolt.spCost, B.CONFIG.magic.tierCost[1]);
+  assert.strictEqual(bolt.prep, 'fire_bolt');
   const strong = opt(m, (o) => o.label === 'Thunderbolt');
   assert.ok(strong.exposes && strong.lead > bolt.lead, 'a gathered spell: a long lead, exposed');
   const knight = fighter('Knight');
@@ -635,12 +636,9 @@ test('magic: known spells; spell points, fire through armor, backlash', async ()
   assert.strictEqual(h.fire, mag);
   assert.strictEqual(h.fireStopped, 2, 'plate stops 2 of the fire');
   assert.strictEqual(h.pts + h.stamina, mag - 2, 'the rest burns (a wound) or heats (stamina)');
-  // Tired casters draw less power.
-  m.stamina = Math.floor(C.maxStamina(m) / 2);
-  assert.strictEqual(B.Magic.availableSP(m), 6);
-  // Backlash: d10 = 1 vs cost 4 → 3 short → 6 stamina.
-  assert.strictEqual(await B.Magic.backlash(m, 4, roller(1, [1])), 6);
-  assert.strictEqual(await B.Magic.backlash(m, 4, roller(1, [7])), 0);
+  // Backlash: d10 = 1 vs tier 2 × 2 = 4 → 3 short → 6 stamina.
+  assert.strictEqual(await B.Magic.backlash(m, 2, roller(1, [1])), 6);
+  assert.strictEqual(await B.Magic.backlash(m, 2, roller(1, [7])), 0);
 });
 
 test('every feat rank can eventually be taken (no tier deadlocks)', () => {
@@ -1199,6 +1197,7 @@ function mage(name, nouns, opts) {
   m.feats = {};
   m.skills = { arcane: 6 };
   m.spells = Object.keys(B.CONFIG.magic.book.spells);
+  B.Magic.stockPreps(m, 9);
   m.base.INT = 8;
   m.stamina = C.maxStamina(m);
   return m;
@@ -1294,11 +1293,11 @@ test('summon: a bound fire elemental (Living Flame) joins the caster for a few r
   assert.ok(el && el.side === m.side && el.traits.element === 'fire' && el.conjured.bound && !B.Conditions.has(el, 'enraged'));
   assert.ok(enc.ids.includes(el.id) && chars[el.id] === el);
   // Raise: no body, no spell; with a body nearby, the dead rise (a skeleton, for the whole fight).
-  m.spSpent = 0;
+  B.Magic.stockPreps(m, 9);
   const r1 = await castAt(m, [f], 'raise_dead', { at: { x: 3, y: 2 } }, [10]);
   assert.ok(!r1.enc.extra);
   const corpse = armed('Dead', 'club', { side: 'enemy' }); corpse.status.dead = true; corpse.at = { x: 3, y: 1 };
-  m.spSpent = 0;
+  B.Magic.stockPreps(m, 9);
   const r2 = await castAt(m, [f, corpse], 'raise_dead', { at: { x: 3, y: 2 } }, [10]);
   const z = Object.values(r2.enc.extra || {})[0];
   assert.ok(z && z.side === m.side && corpse.raised && z.monster === 'skeleton' && z.conjured.beats == null);
@@ -1319,7 +1318,7 @@ test('Give + Force: a shell that soaks spells and missiles; Take + Fire on an al
   assert.strictEqual(left ? left.pool : 0, Math.max(0, w.pool - bolt.spell.magnitude), 'what it soaked comes off the shell (gone at 0)');
   const other = armed('O', 'longsword'); other.at = { x: 2, y: 2 };
   B.Conditions.add(other, 'burning', { beats: 3 });
-  m.spSpent = 0;
+  B.Magic.stockPreps(m, 9);
   await castAt(m, [other], 'ward_fire', { target: other.id }, [10]);
   assert.ok(!B.Conditions.has(other, 'burning'), 'the fire is put out');
   assert.strictEqual(B.Magic.wardAgainst(enc, other, bolt, false).magnitude, Math.floor(bolt.spell.magnitude / 2));
@@ -1394,12 +1393,12 @@ test('mind: Give + Mind calms; Bind + Death commands the undead while the caster
   const a = armed('A', 'club');
   await Combat.applyHit(enc, chars, a, f, opt(a, (o) => o.motion === 'swing'), roller(1, []), {});
   assert.ok(!B.Conditions.has(f, 'calmed'), 'a blow ends it');
-  m.spSpent = 0;
+  B.Magic.stockPreps(m, 9);
   const living = armed('L', 'longsword', { side: 'enemy' });
   const r0 = await castAt(m, [living], 'command_undead', { target: living.id }, [10, 9, 1]);
   assert.strictEqual(living.side, 'enemy', 'Bind + Death has no hold on the living');
   assert.ok(r0.enc.log.some((l) => /no hold on L/.test(l.text)));
-  m.spSpent = 0;
+  B.Magic.stockPreps(m, 9);
   const g = Enemies.makeMonster('skeleton')[0];
   g.side = 'enemy';
   const r = await castAt(m, [g], 'command_undead', { target: g.id }, [10, 9, 1]);

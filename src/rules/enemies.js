@@ -189,7 +189,7 @@
       Object.assign(c.base, { INT: 1, WIS: 3, CHA: 1, WIL: Math.max(5, c.base.WIL || 5) });
       for (const f of Object.keys(c.feats || {})) if (G.DATA.FEATS[f] && /^magic/.test(G.DATA.FEATS[f].tree)) delete c.feats[f];
       c.spells = [];
-      c.spSpent = 0;
+      c.preps = {};
       c.traits = Object.assign({}, c.traits || {}, { tireless: true, undead: true });
       c.status = C.freshStatus();
       c.trinkets = [];
@@ -232,9 +232,10 @@
     c.skills = Object.assign({}, M.skills || {});
     c.feats = Object.assign({}, M.feats || {});
     if (M.featPrefs) chooseFeats(c, M.featPrefs, makeRng(c.level * 7919 + 1));
-    if (M.spells) c.spells = M.spells.slice();
+    // A monster carries CONFIG.magic.prep.monster preps of each spell it knows (M5 sets pouches and lists).
+    if (M.spells) { c.spells = M.spells.slice(); c.preps = {}; if (G.Magic) G.Magic.stockPreps(c); }
     if (M.trinkets) c.trinkets = JSON.parse(JSON.stringify(M.trinkets));
-    // Powers of its own (a ghost's chill touch): spells it casts with no spell points (Magic.powerSources).
+    // Powers of its own (a ghost's chill touch): spells it casts with no prep (Magic.powerSources).
     if (M.powers) c.powers = JSON.parse(JSON.stringify(M.powers));
     // Gear: `craft` for everything carried; armorItem, weaponItems and shieldItem
     // spell out an item's tags ({type | size, coverage, material, origin, craft, enchantments, name}).

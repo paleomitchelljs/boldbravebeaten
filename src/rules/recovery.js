@@ -82,8 +82,6 @@
     c.weary = 0; // a night's sleep clears the weariness of the day's fights and hours
     c.wearyCarry = 0;
     c.stamina = C.maxStamina(c);
-    c.spSpent = 0;
-    c.spWeary = 0;
     c.status = C.freshStatus();
     C.updateCondition(c); // still over their wound boxes: down until mended
 

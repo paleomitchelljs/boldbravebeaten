@@ -312,7 +312,7 @@
     for (const id of theirs) {
       const f = chars[id], at = enc.pos[id];
       const opts = C.attackOptions(f);
-      const shoots = opts.some((o) => o.ranged) || (G.Magic && G.Magic.availableSP(f) > 0);
+      const shoots = opts.some((o) => o.ranged) || (G.Magic && G.Magic.castableOptions(f).some((o) => o.ranged));
       if (shoots && mine.some((m) => !T.lineCheck(enc, at, enc.pos[m], 'missile').blocked)) return { ok: false, why: `${f.name} can still shoot` };
       const reach = Math.max(1, ...opts.filter((o) => !o.ranged).map((o) => o.maxRange || 1));
       if (mine.some((m) => near(at, enc.pos[m], reach))) return { ok: false, why: `${f.name} is on you` };
@@ -383,10 +383,10 @@
       for (const h of helpers) {
         const give = (o) => Math.min(Math.ceil(o.spell.magnitude / 2), Math.floor((h.stamina - 1) / per));
         const o = G.Magic.spellOptions(h)
-          .filter((x) => x.kind === 'cast' && !x.power && G.Magic.callsBack(x.spell) && x.spCost <= G.Magic.availableSP(h) && (x.spell.shape !== 'give' || give(x) > 0))
-          .sort((x, y) => x.spCost - y.spCost)[0];
+          .filter((x) => x.kind === 'cast' && !x.power && G.Magic.callsBack(x.spell) && !x.unprepped && G.Magic.prepCount(h, x.prep) > 0 && (x.spell.shape !== 'give' || give(x) > 0))
+          .sort((x, y) => x.spell.tier - y.spell.tier)[0];
         if (!o) continue;
-        h.spSpent = (h.spSpent || 0) + o.spCost;
+        G.Magic.spendPrep(h, o.prep);
         if (o.spell.shape === 'give') h.stamina -= give(o) * per;
         cast = `${h.name} casts ${o.label} over ${c.name}. ${G.Magic.revive(c)}`;
         break;

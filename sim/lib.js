@@ -110,7 +110,8 @@ function build(arch, opts) {
     c.sidearm = s.id;
   }
   c.inventory.bandages = 1;
-  if (A.spells) c.spells = A.spells.slice();
+  // Preps (OVERHAUL.md M3): an archetype's `preps` of each spell it knows (default CONFIG.magic.prep.monster).
+  if (A.spells) { c.spells = A.spells.slice(); c.preps = {}; B.Magic.stockPreps(c, A.preps); }
   if (A.arrows) c.inventory.arrows = A.arrows;
   if (opts.feats) {
     // Explicit feats ({id: rank}) are held as given; skills are opts.skills, else the archetype's plan for the level

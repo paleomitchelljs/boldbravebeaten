@@ -167,8 +167,8 @@ function watch(M, enc, chars, heroIds) {
 //                   distance at the beat (the edge of a melee reach + 2, or in range and in line of a shot or bolt): the walk
 //                   up across a big map doesn't count; a stand-off: three such beats in a row
 //   feat actions    Vanish, Feign, Rally, Command, To Your Feet, Demoralize, Name the Weakness, by count
-//   casts           spells cast (a bolt or a cast), per fight of each fighter with spell points; the share of their
-//                   spell points still unspent at the fight's end; overchannels
+//   casts           spells cast (a bolt or a cast), per fight of each fighter who knows a spell; the share of their
+//                   preps still uncast at the fight's end; overchannels
 function aiWatch(A, enc, chars) {
   const Combat = B.Combat, AI = B.AI;
   const seen = new WeakSet();
@@ -177,7 +177,9 @@ function aiWatch(A, enc, chars) {
   const FEAT = ['vanish', 'feign', 'rally', 'command', 'rouse', 'demoralize', 'nameWeakness'];
   const ACT = new Set(['strike', 'cast', 'trip', 'disarm', 'shove', 'clinch', 'grapple', 'pin', 'throw', 'demoralize', 'nameWeakness']);
   let round = enc.beat || 0, busy = false, idleRun = 0, stood = false;
-  const casters = Object.values(chars).filter((c) => B.Magic && B.Magic.maxSP(c) > 0).length;
+  const casters = Object.values(chars).filter((c) => B.Magic && B.Magic.isCaster(c)).length;
+  const prepsAt = {};
+  for (const c of Object.values(chars)) if (B.Magic && B.Magic.isCaster(c)) prepsAt[c.id] = B.Magic.prepsOf(c).reduce((t, p) => t + p.n, 0);
   const sides = () => new Set(Object.values(chars).filter((c) => C.isActive(c)).map((c) => c.side)).size > 1;
   // Within striking distance: two foes at the edge of a melee reach (+2), or one in range of the other's shot or bolt.
   const engaged = () => {
@@ -261,9 +263,9 @@ function aiWatch(A, enc, chars) {
       this.poll();
       closeRound();
       A.casterFights += casters;
-      // Spell points a caster still had at the end (of a fight it was in at the start): what it never used.
-      for (const c of Object.values(chars)) { const mx = B.Magic ? B.Magic.maxSP(c) : 0; if (mx > 0) { A.spMax += mx; A.spLeft += Math.min(mx, B.Magic.availableSP(c)); } }
-      for (const l of enc.log) if (/ overchannels: /.test(l.text || '')) A.overchannel++;
+      // Preps a caster still had at the end (of a fight it was in at the start): what it never cast.
+      for (const c of Object.values(chars)) { const mx = prepsAt[c.id] || 0; if (mx > 0) { A.spMax += mx; A.spLeft += Math.min(mx, B.Magic.prepsOf(c).reduce((t, p) => t + p.n, 0)); } }
+      for (const l of enc.log) if (/ overchannels /.test(l.text || '')) A.overchannel++;
     },
   };
 }
@@ -530,7 +532,7 @@ function report(M, indent) {
     M.heroDowns.n ? `${I}  heroes downed by a blow (${M.heroDowns.n}): by ${fmtShares(shareOf(M.heroDowns.action))}; at ${fmtShares(shareOf(M.heroDowns.loc))}; the last wound's severity ${fmtShares(shareOf(M.heroDowns.sev))}; by ${fmtShares(shareOf(M.heroDowns.byFoe))}` : null,
     M.heroDeaths.n ? `${I}  heroes killed (${M.heroDeaths.n}): by ${fmtShares(shareOf(M.heroDeaths.action))}; at ${fmtShares(shareOf(M.heroDeaths.loc))}; down already ${pc(M.heroDeaths.down / M.heroDeaths.n)}, standing and able to react ${pc(M.heroDeaths.apLeft / M.heroDeaths.n)}, in beat 1 ${pc(M.heroDeaths.round1 / M.heroDeaths.n)}; by ${fmtShares(shareOf(M.heroDeaths.byFoe))}` : null,
     `${I}  AI: moves into a foe's reach ${s.ai.intoReach}, unable to react ${s.ai.intoReachBare} (${pc(s.ai.intoReach ? s.ai.intoReachBare / s.ai.intoReach : 0)}); sidearms drawn ${s.ai.sidearm}, trading down ${s.ai.tradeDown}; strikes ${s.ai.strikes}, at a body immune to them ${s.ai.immune}, that could do nothing else ${s.ai.worthless}`,
-    `${I}    idle beats ${s.ai.idleRounds} (${(s.ai.idleRounds / (s.fights || 1)).toFixed(2)} a fight), stand-offs ${s.ai.standOffs}; casts ${s.ai.casts} (${s.ai.casterFights ? (s.ai.casts / s.ai.casterFights).toFixed(2) : '-'} a caster a fight, ${s.ai.spMax ? pc(s.ai.spLeft / s.ai.spMax) : '-'} of spell points unspent at the end), overchannels ${s.ai.overchannel}; spent actions ${s.ai.spent}; feat actions ${Object.entries(s.ai.feat).map(([k, v]) => k + ' ' + v).join(', ') || 'none'}`,
+    `${I}    idle beats ${s.ai.idleRounds} (${(s.ai.idleRounds / (s.fights || 1)).toFixed(2)} a fight), stand-offs ${s.ai.standOffs}; casts ${s.ai.casts} (${s.ai.casterFights ? (s.ai.casts / s.ai.casterFights).toFixed(2) : '-'} a caster a fight, ${s.ai.spMax ? pc(s.ai.spLeft / s.ai.spMax) : '-'} of preps uncast at the end), overchannels ${s.ai.overchannel}; spent actions ${s.ai.spent}; feat actions ${Object.entries(s.ai.feat).map(([k, v]) => k + ' ' + v).join(', ') || 'none'}`,
   ].filter(Boolean).concat(tempoReport(M.tempo, I));
 }
 

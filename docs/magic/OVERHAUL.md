@@ -49,7 +49,7 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 |---|---|---|
 | M1 | Components: goods with `component`, the grades, the user's lists; loot tables by zone and grade; shop stock; beast and boss drops | done |
 | M2 | Spell list: `spells.yaml` rewritten as named spells (standard and signatures) on the shape handlers; grammar, word feats, noun finds removed; monster `nouns`/`powers`, trinket `power`, tradition `match` moved to spell ids; tests rewritten | done |
-| M3 | Known and prepped: character state, prep (time passes, components spent, stand-in boosts), preps as goods, cast from a prep; SP retired; spell book screen | open |
+| M3 | Known and prepped: character state, prep (time passes, components spent, stand-in boosts), preps as goods, cast from a prep; SP retired; spell book screen | done |
 | M4 | Schools: feats remapped (signatures, Quick Prep, Thrift) | open |
 | M5 | Enemy casters: prepped lists, pouches, books; AI casts (old plan 2.1) | open |
 | M6 | General preps (potion, scroll, talisman feats) and charge item (weapon on-hit, item action); item use in a fight (old plan 5.1) | open |
@@ -59,6 +59,8 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 
 ## Unsure (say if wrong)
 - General preps cost x2 a personal prep.
+- Preps live on their maker (`c.preps`), not in the shared pack; a new hero sets out with 2 of each spell known.
+- Channel (no pools left) pours the caster's stamina into an ally.
 
 ## Log
 | Date | Step | Result |
@@ -68,3 +70,4 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 | 2026-12-10 | Design | The user: prep time and components rise with tier, feats cut them; no slots: preps are goods, components the limit; schools Necromancy, Abjuration, Enchantment, Summoning, Elemental, Mysticism (healing maybe Necromancy's) |
 | 2026-12-10 | M2 | `spells.yaml`: `schools`, `shapes`, `elements` (the old nouns' damage and after-effects), 75 `spells` (Elemental 19, Necromancy 13, Abjuration 14, Enchantment 7, Summoning 8, Mysticism 14; 3 signatures each; components by tier: I commons, II + a moderate, III + a gem, IV a potent and a fine gem). Magic: words tree, verb/noun/mod grammar, `c.nouns` gone: casters know `c.spells`; monsters list `spells`; powers `{spell}`; books `teaches: {spells}`; tradition feats match `{spell, school, shape, aim, elem}`; rituals take elements of known spells. Spell points kept for now: `CONFIG.magic.tierCost` (3/4/6/8, PROVISIONAL) till M3. Battle menu: school, then spell. Lost: free modifiers, area wither, Summon + Bind (magic HANDOFF) |
 | 2026-12-10 | Design | The user: healing stays in Necromancy for now; a prep is cast only by its maker, and prepping needs the spell known; general preps (potions, scrolls, talismans), world spells (binding and summoning circles, trap runes) and enchantments (charges on an item, permanent etching) each behind feats |
+| 2026-12-10 | M3 | Spell points, `spWeary`, rest refills and `tierCost` gone. `CONFIG.magic.prep` (PROVISIONAL): minutes I 10, II 20, III 40, IV 60; school feats' old `cost` cuts a quarter a point, gear `prepCut` (Necromancer's Amulet 0.3, Skullcap 0.2), Familiar 0.15 a rank, floor a quarter. `Magic.prepPlan` picks the least serving good a unit (or the chosen stand-in; its boost: + magnitude, + beats); `Town.prep` spends the party's component goods and the time; preps on the maker, `c.preps {id or id+boost: n}`. Casting spends one; none, no option (Overchannel: 2 harm a tier). Backlash d10 + Control vs tier x 2. Monsters carry 3 of each spell (M5 replaces); new heroes 2. Rituals cost no SP; Prepare spends a prep. Character sheet: Spells tab (by school, components, stand-in picks, Prep). Channel: stamina to an ally |

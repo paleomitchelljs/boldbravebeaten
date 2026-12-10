@@ -489,8 +489,11 @@
   }
 
   function costText(ticks, st, sp, spent, lead) {
-    return [`${ticks}t${lead ? ` (lands +${lead})` : ''}`, st ? `${st} st${spent ? ' (spent)' : ''}` : null, sp ? `${sp} SP` : null].filter(Boolean).join(' · ');
+    return [`${ticks}t${lead ? ` (lands +${lead})` : ''}`, st ? `${st} st${spent ? ' (spent)' : ''}` : null, sp || null].filter(Boolean).join(' · ');
   }
+
+  // What a spell spends (OVERHAUL.md M3): a prep, or overchannelled harm; a power its charge.
+  const prepText = (o) => !o || !o.spell || o.power ? null : o.unprepped ? `${G.Magic.overchannelCost(o.spell.tier)} harm` : `a prep (${o.preps} carried)`;
 
   // A spent action (CONFIG.stamina.spent): more stamina than the fighter has; taken anyway, weaker.
   const SPENT_HINT = 'Spent: you haven\'t the stamina. Taken anyway, it leaves you at 1, and a blow lands softer and is easier to meet (a defence is harder to make).';
@@ -564,7 +567,7 @@
     summon: 'Something appears for some beats. Unbound, it rages at whatever is nearest, friend or foe.',
     dispel: 'Lifts every spell on a creature, or every spell laid on the ground.',
     banish: 'Sends an outsider out of the world; WIL resists.',
-    channel: 'Your stamina becomes spell points, yours or an ally\'s.',
+    channel: 'Your stamina poured into an ally.',
     see: 'Brings hidden runes and the unseen to light.',
   };
 
@@ -579,7 +582,7 @@
     const why = (o) => o.why || (o.affordable ? null : 'Not possible now');
     const martial = [], maneuver = [], magic = [], other = [];
     for (const o of legal.attacks) {
-      const e = { key: 'a:' + C.optionKey(o), option: o, ticks: o.ticks, lead: o.lead, stamina: o.stamina, sp: o.spCost, affordable: o.affordable, why: why(o), spent: !!o.spent };
+      const e = { key: 'a:' + C.optionKey(o), option: o, ticks: o.ticks, lead: o.lead, stamina: o.stamina, sp: prepText(o), affordable: o.affordable, why: why(o), spent: !!o.spent };
       if (o.spell) magic.push(Object.assign(e, { kind: 'strike', label: o.label, targets: sortTargets(o.targets, chars, c) }));
       else {
         const w = o.weaponId ? c.weapons.find((x) => x.id === o.weaponId) : null;
@@ -595,7 +598,7 @@
       else maneuver.push(Object.assign(e, { group: 'Maneuvers' }));
     }
     for (const o of legal.spells || []) {
-      magic.push({ key: 's:' + o.spellKey, kind: 'cast', option: o, label: o.label, ticks: o.ticks, lead: o.lead, stamina: 0, sp: o.spCost, affordable: o.affordable, why: why(o),
+      magic.push({ key: 's:' + o.spellKey, kind: 'cast', option: o, label: o.label, ticks: o.ticks, lead: o.lead, stamina: 0, sp: prepText(o), affordable: o.affordable, why: why(o),
         square: o.target === 'square', targets: o.target === 'square' ? null : sortTargets(o.targets || [], chars, c, o.target === 'ally') });
     }
     legal.other.forEach((o) => {
@@ -788,18 +791,18 @@
       h('span', null, `every action +${Math.round(after * 100)}% ticks${after > now ? ' (this makes it worse)' : ''}`));
   }
 
-  // The pane's head: who, their clock (the chosen action's ticks on it), stamina and SP.
+  // The pane's head: who, their clock (the chosen action's ticks on it), stamina and preps carried.
   function paneHead(app, enc, id, legal, plan) {
     const chars = app.state.characters;
     const c = chars[id];
-    const sp = G.Magic && G.Magic.maxSP(c) ? G.Magic.availableSP(c) : null;
+    const sp = G.Magic && G.Magic.isCaster(c) ? G.Magic.prepsOf(c).reduce((t, p) => t + p.n, 0) : null;
     const max = C.maxStamina(c);
     return h('div', { class: 'cmd-head' },
       UI.Sprites ? h('button', { class: 'cmd-face', title: 'Character sheet', 'aria-label': `${c.name}: character sheet`, onclick: () => openSheet(app, enc, id) }, UI.Sprites.portrait(c, 40)) : null,
       h('div', { class: 'cmd-id' },
         h('button', { class: 'who linkish', onclick: () => openSheet(app, enc, id), title: 'Character sheet' }, c.name),
-        h('div', { class: 'cmd-stats', title: `Stamina ${c.stamina}/${max}${sp != null ? ` · ${sp} SP` : ''}${C.fatigueShare(c) ? ` · tired: actions +${Math.round(100 * C.fatigueShare(c))}% ticks` : ''}` }, bar(c.stamina, max), h('span', { class: 'small num muted' }, `${c.stamina}`),
-          sp != null ? h('div', { class: 'sp-bar', title: `${sp} of ${G.Magic.maxSP(c)} spell points` }, bar(sp, G.Magic.maxSP(c))) : null)),
+        h('div', { class: 'cmd-stats', title: `Stamina ${c.stamina}/${max}${sp != null ? ` · ${sp} preps` : ''}${C.fatigueShare(c) ? ` · tired: actions +${Math.round(100 * C.fatigueShare(c))}% ticks` : ''}` }, bar(c.stamina, max), h('span', { class: 'small num muted' }, `${c.stamina}`),
+          sp != null ? h('span', { class: 'small num muted', title: `${sp} preps carried` }, ` · ${sp} preps`) : null)),
       legal ? h('div', { class: 'cmd-ap', title: `Tick ${enc.now}: beat ${enc.beat + 1}, the next beat at ${enc.nextBeat}` }, clockMeter(enc, id, plan)) : null,
       gearWarn(c),
       woundText(c) ? h('span', { class: 'chip wound-chip num', title: `Wounds: ${woundText(c)} (attributes lost until healed)` }, woundText(c)) : null);

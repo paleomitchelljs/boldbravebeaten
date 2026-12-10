@@ -1,7 +1,7 @@
 /*
  * Rituals and information magic (PROVISIONAL draft, magic phase 3).
  *
- * A ritual takes time, spell points and components (CONFIG.ritual). The caster rolls d10 +
+ * A ritual takes time and components (CONFIG.ritual; no spell points since OVERHAUL.md M3). The caster rolls d10 +
  * ⌊INT/2⌋ + Ritualist rank (+ True Naming with a true name) against the difficulty tier the GM
  * sets. The margin gives the outcome: fail, partial, full or exceptional. Components are spent
  * either way; a bad failure backlashes.
@@ -15,8 +15,8 @@
  *   speak   — with the dead (Life), spirits (Spirit) or beasts (Vine)  (reveals 'speak')
  *   mend    — heal a patient far better than in a fight (CON, bleeding; exceptional cures poison
  *             and disease)
- *   prepare — lay a ward, boon or rune in advance; it takes hold when the next fight starts,
- *             twice as long
+ *   prepare — lay a ward, boon or rune in advance from one of the caster's preps (spent); it takes hold
+ *             when the next fight starts, twice as long
  *   summon / raise — call a named creature onto a binding circle / raise the dead (the GM
  *             decides what answers; the draft records it)
  *
@@ -50,14 +50,13 @@
   // The spells this caster could prepare in advance (ward, boon and rune shapes).
   function preparable(c) {
     if (!G.Magic) return [];
-    return G.Magic.spellOptions(c).filter((o) => o.kind === 'cast' && ['ward', 'boon', 'rune'].includes(o.spell.shape));
+    return G.Magic.castableOptions(c).filter((o) => o.kind === 'cast' && !o.unprepped && ['ward', 'boon', 'rune'].includes(o.spell.shape));
   }
 
-  // Spell points and components a ritual needs; `opts.spell` for prepare.
-  function cost(c, kind, opts) {
+  // Components and minutes a ritual needs.
+  function cost(c, kind) {
     const K = R().kinds[kind];
-    const sp = Math.max(0, (opts && opts.spell ? opts.spell.spCost : K.sp) - C().rank(c, 'ritualist'));
-    return { sp, components: Object.assign({}, K.components), minutes: Math.max(5, Math.round(K.minutes / (1 + 0.25 * C().rank(c, 'ritualist')))) };
+    return { components: Object.assign({}, K.components), minutes: Math.max(5, Math.round(K.minutes / (1 + 0.25 * C().rank(c, 'ritualist')))) };
   }
 
   // What's missing to perform it now (null if nothing).
@@ -68,8 +67,8 @@
     if (K.elems && opts && opts.elem && !elemsFor(c, kind).includes(opts.elem)) return 'No spell of that element known';
     if (K.needsName && !(opts && opts.trueName)) return 'Needs the creature\'s true name';
     if (kind === 'prepare' && !(opts && opts.spell)) return 'Choose a spell to prepare';
-    const k = cost(c, kind, opts);
-    if (G.Magic && k.sp > G.Magic.availableSP(c)) return 'Not enough spell points';
+    const k = cost(c, kind);
+    if (kind === 'prepare' && (opts.spell.unprepped || !G.Magic.prepCount(c, opts.spell.prep))) return 'No prep of that spell';
     const inv = (c.inventory && c.inventory.components) || {};
     const short = Object.entries(k.components).filter(([id, n]) => (inv[id] || 0) < n).map(([id]) => R().components[id].name.toLowerCase());
     if (short.length) return `Short of ${short.join(', ')}`;
@@ -102,9 +101,9 @@
     const K = R().kinds[spec.kind];
     const why = missing(c, spec.kind, spec);
     if (why) return { outcome: 'not performed', lines: [why], revealed: [] };
-    const k = cost(c, spec.kind, spec);
-    // Pay: spell points and components, whatever comes of it.
-    c.spSpent = (c.spSpent || 0) + k.sp;
+    const k = cost(c, spec.kind);
+    // Pay: components (and a prepared spell's prep), whatever comes of it.
+    if (spec.kind === 'prepare') G.Magic.spendPrep(c, spec.spell.prep);
     const inv = c.inventory.components;
     for (const [id, n] of Object.entries(k.components)) inv[id] -= n;
     const tn = R().tiers[spec.tier || 'moderate'];
@@ -112,7 +111,7 @@
     const r = (await roller({ actorId: c.id, sides: 10, count: 1, label: `${c.name}: ${K.name}`, detail: `d10 + ${bonus} against ${tn} (${spec.tier || 'moderate'})` }))[0];
     const total = r + bonus, margin = total - tn;
     const outcome = outcomeOf(margin);
-    const lines = [`${c.name} performs ${K.name}${spec.elem ? ` (${G.CONFIG.magic.book.elements[spec.elem].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn} — ${outcome}. ${k.minutes} minutes; ${k.sp} spell points; ${Object.entries(k.components).map(([id, n]) => `${n} ${R().components[id].name.toLowerCase()}`).join(', ') || 'no components'}.`];
+    const lines = [`${c.name} performs ${K.name}${spec.elem ? ` (${G.CONFIG.magic.book.elements[spec.elem].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn} — ${outcome}. ${k.minutes} minutes; ${Object.entries(k.components).map(([id, n]) => `${n} ${R().components[id].name.toLowerCase()}`).join(', ') || 'no components'}.`];
     const revealed = [];
     if (outcome === 'fail' && margin <= R().backlashAt) {
       const lost = (tn - total) * 2;
@@ -154,7 +153,8 @@
       const c = chars[id];
       if (!c || !c.prepared || !c.prepared.length) continue;
       for (const p of c.prepared) {
-        const o = G.Magic.spellOptions(c).find((x) => x.spellKey === p.spellKey);
+        const pk = G.Magic.parseKey(String(p.spellKey).split(':')[0]);
+        const o = G.Magic.makeOption(c, pk.id, { boost: pk.boost });
         if (!o) continue;
         const s = o.spell;
         const t = chars[p.target] && enc.ids.includes(p.target) ? chars[p.target] : c;
