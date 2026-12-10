@@ -45,7 +45,7 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 
 | # | Step | State |
 |---|---|---|
-| M1 | Components: goods with `component`, the four grades, the user's lists; loot tables by zone and grade; shop stock; beast and boss drops | open |
+| M1 | Components: goods with `component`, the grades, the user's lists; loot tables by zone and grade; shop stock; beast and boss drops | done |
 | M2 | Spell list: `spells.yaml` rewritten as named spells (standard and signatures), mapped onto the shapes; word feats retired; tests ported | open |
 | M3 | Known and prepped: character state, prep (time passes, components spent, stand-in boosts), slots, cast from a prep; spell book screen | open |
 | M4 | Schools: feats remapped (signatures, Quick Prep, Thrift) | open |
@@ -59,3 +59,8 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 - Prep time flat 10 min at every tier, or longer for higher tiers.
 - Slots from the old pool's formula; whether casting without a prep is ever allowed.
 - Six schools as listed; the bible names ward, death and elemental magic only.
+
+## Log
+| Date | Step | Result |
+|---|---|---|
+| 2026-12-09 | M1 | `items.yaml` `components` (17 kinds; grades 1 common, 2 moderate, 3 potent: gems span all three, not a fourth grade). 56 goods carry `component`: 35 old components, parts and the rough garnet graded, 21 new (the user's nine commons less salt, quartz; spider venom, troll blood, obsidian, moonpetal, blackroot, amber, jade; ruby, sapphire, diamond; dragon blood, griffon feather). Drops: spiders venom, trolls troll blood, griffons feathers, Dragon Lord blood, wolves pelts, ghosts ectoplasm. Loot: `pouch_common` in every humanoid purse; `purse_fire` (obsidian, amber), `purse_swamp` (moonpetal, jade), `purse_jungle` (blackroot, jade); gems in troll and barrow hoards. Shops selling herbs stock the commons and quartz; four markets their region's moderates. `Items.componentServes` (stand-in boost = grades over the asked one). `tests/components.test.js` |

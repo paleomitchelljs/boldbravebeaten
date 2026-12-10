@@ -22,7 +22,7 @@ No anchors or tags. Keys must be unique.
 | `monsters.yaml` | Creatures and packs. |
 | `foes.yaml` | Templates for generated people (bandit, militia…), scaled by level. |
 | `skills.yaml` | `skills`: the twenty skills (0–10, +1 a rank; `used` says where the rules read each, `unused: true` none yet). `checks`: checks outside combat, each attributes + one skill + an armor penalty. Points and feat tiers: rules.yaml `skills`. A preset, recruit, monster or template band (`skills: [{…}, {…}, {…}]`) has `skills: {melee: 3}`. |
-| `items.yaml` | `goods` (supplies, potions, oils, keys, books, trinkets, trade goods, components) and loot `tables`. |
+| `items.yaml` | `goods` (supplies, potions, oils, keys, books, trinkets, trade goods, components) loot `tables`, spell component `components` (kinds, grades). |
 | `factions.yaml` | Who is who, allies, enemies, start standing, ranks, perks. |
 | `npcs.yaml` | People you can talk to, with topics. |
 | `quests.yaml` | Staged quests with rewards. |
@@ -98,7 +98,8 @@ sets only how fast the item wears and how easily it breaks. A monster's carried 
 of it, or items spelled out: `armorItem: {type: plate, material: steel, origin: dwarven}`,
 `weaponItems: [{type: longsword, name: Soulreaver, enchantments: [drinking]}]`, `shieldItem: {size: heater, material: adamant}`.
 
-**An item** (`items.yaml` goods): `kind` is `supply | potion | oil | key | book | trinket | trade | component`.
+**An item** (`items.yaml` goods): `kind` is `supply | potion | oil | key | book | trinket | trade | component | part`.
+`component: {kind, grade}` (grade 1-3; on a component or part) makes it a spell component (`Items.componentServes`).
 Potions have `use: {heal: 1}`, `{cure: bleeding}`, `{cure: poison}` or `{repair: 0.3}`. An oil is worked into the
 weapon in hand from the pack: `coat: {slay: [{trait: golem, damage: 4}], hits: 5}` adds the damage against foes with
 that trait for the next `hits` blows that land, then is spent. Books have `teaches: {noun: fire}` or `reveals: [flag]`

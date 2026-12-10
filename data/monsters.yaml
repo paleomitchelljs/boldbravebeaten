@@ -21,6 +21,7 @@ wolf:
   armor: fur
   traits: {pack: 2, finishes: true}
   feats: {}
+  parts: {wolf_pelt: [0, 1]}
 alphaWolf:
   name: Alpha wolf
   blurb: "The pack leader. Bigger, harder bite, and the others follow where it lunges."
@@ -35,6 +36,7 @@ alphaWolf:
   armor: fur
   traits: {pack: 2, finishes: true}
   feats: {toughness: 1}
+  parts: {wolf_pelt: 1}
 # ---- The continent's fauna (the user, 2026-11-25: reptilian; chokidai hunt where wolves would, guar and Eolambia graze
 # the grasslands and fight only if attacked: a `docile` creature never starts a fight, tools/worldgen.js scatters herds).
 chokidai:
@@ -210,6 +212,7 @@ giantSpider:
   traits: {finishes: true}
   feats: {}
   policy: {kite: false}
+  parts: {spider_venom: [1, 2]}
 beakbear:
   name: Beakbear
   blurb: "Part bear, part beak, all grip. It pins one and crushes. No room for a bow or a greatsword in those arms."
@@ -238,6 +241,7 @@ caveTroll:
   armor: trollHide
   traits: {size: 1.3, regrow: {mend: 1, stamina: 6}, finishes: true}
   feats: {power_swing: 1, shield_breaker: 1}
+  parts: {troll_blood: 1}
 trollChieftain:
   name: Troll chieftain
   blurb: "Twice a troll's size and twice as mean. Regenerates, fights three at once, and enjoys it."
@@ -252,6 +256,7 @@ trollChieftain:
   armor: trollHide
   traits: {size: 1.5, regrow: {mend: 1, stamina: 6}, tempo: 2, finishes: true}
   feats: {power_swing: 1, shield_breaker: 1, toughness: 1}
+  parts: {troll_blood: 2}
 ogre:
   name: Ogre
   blurb: "Bigger than a troll and smarter about it. A tree-trunk club and a hand that pins a man to the ground."
@@ -363,6 +368,7 @@ ghost:
   traits: {tireless: true, undead: true, incorporeal: true, flying: true, finishes: true}
   powers: [{verb: take, noun: death, aim: foe, name: Chill touch}]
   feats: {}
+  parts: {ectoplasm: [0, 1]}
 # PROVISIONAL (the user, 2026-11-08): the best of the raised (Raise + Death with Raise the Wrapped Dead).
 mummy:
   name: Mummy
@@ -549,7 +555,7 @@ bogfolk:
   # Fitted to its figure (froglok-plain: unarmed, a mail shirt, bare arms and legs; the user, 2026-11-24: change the
   # placeholder enemy, not the sprite). It had a spear, a shield and slick skin for armour.
   sprite: {art: froglok-plain, kind: orc, tint: "#7a9aa0"}
-  loot: humanoid_purse
+  loot: purse_swamp
   attrs: {STR: 5, CON: 5, DEX: 6, SPD: 6, INT: 4, WIS: 5, CHA: 4}
   skills: {melee: 2, evasion: 2, athletics: 2, stealth: 2, nature: 2}
   natural: []
@@ -572,7 +578,7 @@ scaleward:
   level: 1
   glyph: "🦎"
   sprite: {art: lizardfolk-warrior, kind: orc_warrior, tint: "#6a9a8a"}
-  loot: humanoid_purse
+  loot: purse_jungle
   attrs: {STR: 12, CON: 10, DEX: 5, SPD: 5, INT: 4, WIS: 4, CHA: 3}
   skills: {melee: 3, armor: 1}
   natural: [tail]
@@ -592,7 +598,7 @@ suracaylSkink:
   level: 2
   glyph: "🦎"
   sprite: {art: lizardfolk-alt, kind: rogue, tint: "#4a4a5a"}
-  loot: humanoid_purse
+  loot: purse_jungle
   attrs: {STR: 6, CON: 8, DEX: 8, SPD: 8, INT: 5, WIS: 6, CHA: 4}
   skills: {melee: 3, evasion: 4, stealth: 2}
   natural: [claws, monitorBite]
@@ -647,7 +653,7 @@ dreadShaman:
   tier: 5
   glyph: "🦎"
   sprite: {art: dread-shaman, kind: orc_shaman, tint: "#c8b890"}
-  loot: humanoid_purse
+  loot: purse_jungle
   level: 3
   attrs: {STR: 6, CON: 10, DEX: 6, SPD: 6, INT: 9, WIL: 10, WIS: 8, CHA: 8}
   skills: {melee: 1, evasion: 2, arcane: 4, deception: 2}
@@ -667,7 +673,7 @@ venril:
   tier: 5
   glyph: "💀"
   sprite: {art: venril, kind: orc_shaman}
-  loot: humanoid_purse
+  loot: purse_jungle
   level: 4
   attrs: {STR: 7, CON: 10, DEX: 6, SPD: 6, INT: 10, WIL: 11, WIS: 9, CHA: 10}
   skills: {evasion: 4, melee: 2, arcane: 9, anticipation: 3, deception: 3}
@@ -759,6 +765,7 @@ spectre:
     - heavy_tempo
     - riposte
     - iron_stance
+  parts: {ectoplasm: 1}
 revenantCourt:
   name: Revenant knight and his dead
   blurb: The revenant knight with two skeletons at his side.
@@ -867,7 +874,7 @@ fireGoblin:
   level: 1
   glyph: "👺"
   sprite: {art: goblin-orange, kind: orc, scale: 0.85}
-  loot: humanoid_purse
+  loot: purse_fire
   attrs: {STR: 5, CON: 4, DEX: 7, SPD: 7, INT: 4, WIS: 4, CHA: 3}
   skills: {melee: 1, evasion: 1}
   natural: []
@@ -888,7 +895,7 @@ fireGoblinArcher:
   level: 1
   glyph: "👺"
   sprite: {art: goblin-orange, kind: orc_rogue, scale: 0.85}
-  loot: humanoid_purse
+  loot: purse_fire
   attrs: {STR: 4, CON: 6, DEX: 8, SPD: 7, INT: 4, WIS: 5, CHA: 3}
   skills: {ranged: 3, evasion: 1}
   natural: []
@@ -910,7 +917,7 @@ goblinMiner:
   level: 1
   glyph: "👺"
   sprite: {art: goblin, kind: orc, scale: 0.85}
-  loot: humanoid_purse
+  loot: purse_fire
   attrs: {STR: 6, CON: 5, DEX: 6, SPD: 6, INT: 3, WIS: 3, CHA: 3}
   skills: {melee: 1, athletics: 1}
   natural: []
@@ -929,7 +936,7 @@ goblinWarrior:
   tier: 2
   glyph: "👺"
   sprite: {art: goblin-orange, artScale: 1.05, kind: orc_warrior, scale: 0.9}
-  loot: humanoid_purse
+  loot: purse_fire
   level: 1
   attrs: {STR: 8, CON: 10, DEX: 7, SPD: 6, INT: 4, WIS: 4, CHA: 3}
   skills: {melee: 5, block: 4}
@@ -950,7 +957,7 @@ goblinShaman:
   tier: 3
   glyph: "👺"
   sprite: {art: goblin-orange, artScale: 0.95, kind: orc_shaman, scale: 0.85}
-  loot: humanoid_purse
+  loot: purse_fire
   level: 1
   attrs: {STR: 4, CON: 5, DEX: 6, SPD: 6, INT: 7, WIL: 7, WIS: 6, CHA: 5}
   skills: {melee: 1, arcane: 2}
@@ -969,7 +976,7 @@ goblinChampion:
   tier: 4
   glyph: "👹"
   sprite: {art: goblin-warlord, kind: orc_warrior, scale: 1.0}
-  loot: humanoid_purse
+  loot: purse_fire
   level: 2
   attrs: {STR: 11, CON: 10, DEX: 7, SPD: 6, INT: 4, WIL: 6, WIS: 5, CHA: 4}
   skills: {melee: 6, block: 4, armor: 3, intimidation: 2}
@@ -991,7 +998,7 @@ goblinKing:
   tier: 5
   glyph: "👑"
   sprite: {art: goblin-king, kind: orc_warrior, scale: 1.1}
-  loot: humanoid_purse
+  loot: purse_fire
   level: 3
   attrs: {STR: 11, CON: 10, DEX: 7, SPD: 7, INT: 7, WIL: 8, WIS: 6, CHA: 8}
   skills: {melee: 8, block: 5, armor: 5, persuasion: 3, intimidation: 4}
@@ -1014,7 +1021,7 @@ goblinHighShaman:
   tier: 4
   glyph: "🔥"
   sprite: {art: goblin-shaman, kind: orc_shaman, scale: 1.0}
-  loot: humanoid_purse
+  loot: purse_fire
   level: 3
   attrs: {STR: 5, CON: 10, DEX: 6, SPD: 6, INT: 10, WIL: 10, WIS: 8, CHA: 7}
   skills: {melee: 2, arcane: 8, anticipation: 3}
@@ -1318,7 +1325,7 @@ dragonLord:
   blurb: "A hundred feet, gold flecks on its belly, smoke from its nostrils. It rules by making itself necessary. It is clever, and it is old, and it is amused."
   faction: fire_giants
   xp: 2000
-  parts: {dragon_scale: [2, 4]}
+  parts: {dragon_scale: [2, 4], dragon_blood: [1, 2]}
   tier: 6
   glyph: "🐉"
   sprite: {art: dragon-lord, kind: orc_shaman, scale: 3, tint: "#b03020"}
@@ -2113,6 +2120,7 @@ griffon:
   skills: {melee: 3, athletics: 3, perception: 4}
   natural: [claws]
   traits: {size: 1.4}
+  parts: {griffon_feather: [1, 2]}
 
 # ---- Labyrinth (docs/world/dungeons/labyrinth.md): the Herd's sentinels and raiders.
 minotaurSentinel:

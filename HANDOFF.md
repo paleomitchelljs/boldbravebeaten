@@ -6,8 +6,8 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09): M1 components next, then M2-M9
-in order; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in `docs/world/HANDOFF.md`
+Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09): M1 done; M2 (named spell list) next once the
+user answers OVERHAUL.md "Unsure", then M3-M9 in order; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in `docs/world/HANDOFF.md`
 ("Light and vision", "Notes") after; the user plays dungeons and coasts.
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
@@ -39,7 +39,7 @@ in order; defaults marked D, "Unsure" list for the user. World: lighting and the
 |---|---|---|---|
 | World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.2 walls and roofs. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
-| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | `OVERHAUL.md` M1 components. |
+| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | `OVERHAUL.md` M2 spell list. |
 
 Links: world phase 5 = melee 10.2 re-tune = magic 5.2 loot. Melee step 5 (morale, XP, objectives) serves sneaking
 and talking.

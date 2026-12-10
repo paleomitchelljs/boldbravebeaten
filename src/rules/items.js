@@ -483,7 +483,20 @@
     return Math.max(reachOf(def, 'swing'), reachOf(def, 'thrust'));
   }
 
+  // ---- Spell components (items.yaml goods' `component`, docs/magic/OVERHAUL.md M1) ----------------------------------
+  const goodsDef = () => ((G.Content && G.Content.world.items) || {}).goods || {};
+  // A good's component: {kind, grade, boost?}, or null.
+  function componentOf(id) { const g = goodsDef()[id]; return (g && g.component) || null; }
+  // How a good serves a spell asking for `kind` at `grade`: null if it can't; else the boost (its grade over the
+  // asked one, or its own `boost`). A finer good stands in for a lesser one (dragon blood for blood) and strengthens it.
+  function componentServes(id, kind, grade) {
+    const c = componentOf(id);
+    if (!c || c.kind !== kind || c.grade < (grade || 1)) return null;
+    return c.boost != null && c.grade > (grade || 1) ? c.boost : c.grade - (grade || 1);
+  }
+
   G.Items = {
+    componentOf, componentServes,
     weaponStats, uid, makeArmor, makeShield, makeWeapon, armorBase, armorMaxDurability, coversOf, coverShare, shieldStats, itemName, itemRarity,
     weaponMaterial, weaponMaxDurability, weaponDurability, weaponBroken, weaponEfficacy, hardness,
     craftId, craftOf, originOf, enchantsOf, materialOf, tagMult, wearMult, tagValue, isMetal, rusts, normalizeItem,

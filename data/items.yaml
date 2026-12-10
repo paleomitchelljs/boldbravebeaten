@@ -12,6 +12,9 @@
 #     legs, feet) or ring (either ring slot); attrs {SPD: 1}; ap: extra AP; effects: what it does (see
 #     enchantments.yaml for the keys); power: a spell it casts ({verb, noun, mod, charges, name}).
 #     Weapons, armor and shields with magic are gear in tables and stock: a type + tags + enchantments + name.
+# component: {kind, grade} on a component or part: what a spell's prep can spend it as (docs/magic/OVERHAUL.md M1).
+#   kind: a `components.kinds` key; grade 1 common, 2 moderate, 3 potent (gems span the three). A good serves a spell
+#   asking for its kind at its grade or lower; each grade above the asked one boosts the spell (`boost` overrides).
 # tables: loot. Each entry has w (weight) and one of
 #   gold: [min, max] | good: id, n: [min, max] | weapon: id | armor: id, coverage | shield: size, material
 #   | nothing: true. Gear may add its tags: material, origin, craft (poor, average, master), enchantments.
@@ -34,21 +37,21 @@ goods:
   repair_kit:
     {name: Repair kit, kind: supply, value: 25, rarity: common, use: {repair: 0.3}, blurb: "Restores 30% of an armor piece's durability."}
   salt:
-    {name: Salt, kind: component, value: 2, rarity: common, blurb: "A ritual component."}
+    {name: Salt, kind: component, value: 2, rarity: common, component: {kind: salt, grade: 1}, blurb: "A ritual component."}
   candle:
-    {name: Tallow candle, kind: component, value: 1, rarity: common, blurb: "A ritual component."}
+    {name: Tallow candle, kind: component, value: 1, rarity: common, component: {kind: wax, grade: 1}, blurb: "A ritual component."}
   ink:
-    {name: Scribe's ink, kind: component, value: 4, rarity: common, blurb: "A ritual component."}
+    {name: Scribe's ink, kind: component, value: 4, rarity: common, component: {kind: ink, grade: 1}, blurb: "A ritual component."}
   chalk:
-    {name: Chalk, kind: component, value: 1, rarity: common, blurb: "A ritual component."}
+    {name: Chalk, kind: component, value: 1, rarity: common, component: {kind: stone, grade: 1}, blurb: "A ritual component."}
   herbs:
-    {name: Hedge herbs, kind: component, value: 3, rarity: common, blurb: "A ritual component."}
+    {name: Hedge herbs, kind: component, value: 3, rarity: common, component: {kind: herb, grade: 1}, blurb: "A ritual component."}
   silverDust:
-    {name: Silver dust, kind: component, value: 30, rarity: rare, blurb: "A ritual component; expensive."}
+    {name: Silver dust, kind: component, value: 30, rarity: rare, component: {kind: silver, grade: 2}, blurb: "A ritual component; expensive."}
   silver_chalice:
     {name: Silver chalice, kind: trade, value: 120, rarity: rare, blurb: "Tarnished, heavy."}
   gem_small:
-    {name: Rough garnet, kind: trade, value: 35, rarity: uncommon, blurb: "Unpolished."}
+    {name: Rough garnet, kind: component, component: {kind: gem, grade: 2}, value: 35, rarity: uncommon, blurb: "Unpolished."}
   trade_bar:
     {name: Iron trade bar, kind: trade, value: 15, rarity: common, blurb: "Currency in the villages."}
   # Test items for the labyrinth (the user, 2026-10-29): lying on the floor inside its door.
@@ -114,63 +117,110 @@ goods:
   ivandyr_hoop:
     {name: Ivandyr's Hoop, kind: trinket, slot: ear, power: {verb: take, noun: death, aim: foe, name: Leech, charges: 3}, value: 900, rarity: very rare, blurb: "Three times a day: Take + Death — chills the living (stamina), sears the undead."}
 
+  # ---- Spell components (docs/magic/OVERHAUL.md M1, the user 2026-12-09). Common: most zones' loot, shops.
+  clay:
+    {name: Lump of clay, kind: component, component: {kind: clay, grade: 1}, value: 1, rarity: common, blurb: "Riverbank clay, kept damp in a cloth."}
+  paper:
+    {name: Sheet of paper, kind: component, component: {kind: paper, grade: 1}, value: 2, rarity: common, blurb: "Rag paper, a little foxed."}
+  stone_chips:
+    {name: Stone chips, kind: component, component: {kind: stone, grade: 1}, value: 1, rarity: common, blurb: "A pouch of flaked fieldstone."}
+  beast_blood:
+    {name: Vial of blood, kind: component, component: {kind: blood, grade: 1}, value: 2, rarity: common, blurb: "Beast blood, stoppered before it clotted."}
+  wood_twig:
+    {name: Ash twig, kind: component, component: {kind: wood, grade: 1}, value: 1, rarity: common, blurb: "Straight, dry, cut at the new moon."}
+  bone_shard:
+    {name: Bone shard, kind: component, component: {kind: bone, grade: 1}, value: 1, rarity: common, blurb: "Split long-bone, scraped clean."}
+  hair_lock:
+    {name: Lock of hair, kind: component, component: {kind: hair, grade: 1}, value: 1, rarity: common, blurb: "Tied with thread. Whose, no one says."}
+  shed_scales:
+    {name: Shed scales, kind: component, component: {kind: scale, grade: 1}, value: 1, rarity: common, blurb: "Moulted scales, swept up from a lizard-house floor."}
+  quartz:
+    {name: Quartz crystal, kind: component, component: {kind: gem, grade: 1}, value: 8, rarity: common, blurb: "Clear, a finger long."}
+  # Moderate: some zones only.
+  spider_venom:
+    {name: Spider venom, kind: part, component: {kind: venom, grade: 2}, value: 18, rarity: uncommon, blurb: "Milked from a giant spider's fangs. Do not breathe over it."}
+  troll_blood:
+    {name: Troll blood, kind: part, component: {kind: blood, grade: 2}, value: 25, rarity: uncommon, blurb: "Black, and the stopper keeps working loose: it tries to knit."}
+  obsidian:
+    {name: Obsidian shard, kind: component, component: {kind: stone, grade: 2}, value: 15, rarity: uncommon, blurb: "Volcanic glass, edge like a razor."}
+  moonpetal:
+    {name: Moonpetal, kind: component, component: {kind: herb, grade: 2}, value: 16, rarity: uncommon, blurb: "A pale swamp flower that only opens after dark. Pressed."}
+  blackroot:
+    {name: Blackroot, kind: component, component: {kind: herb, grade: 2}, value: 14, rarity: uncommon, blurb: "A jungle tuber, bitter as sin, sold dried."}
+  amber:
+    {name: Amber, kind: component, component: {kind: gem, grade: 2}, value: 30, rarity: uncommon, blurb: "Honey-gold, a gnat caught inside."}
+  jade:
+    {name: Jade, kind: component, component: {kind: gem, grade: 2}, value: 35, rarity: uncommon, blurb: "Green and cool, river-worn."}
+  # Gems of the first water: hoards, mines, the great cities' jewellers.
+  ruby:
+    {name: Ruby, kind: component, component: {kind: gem, grade: 3}, value: 150, rarity: rare, blurb: "Pigeon's-blood red, cut."}
+  sapphire:
+    {name: Sapphire, kind: component, component: {kind: gem, grade: 3}, value: 150, rarity: rare, blurb: "Deep blue, cut."}
+  diamond:
+    {name: Diamond, kind: component, component: {kind: gem, grade: 3}, value: 250, rarity: very rare, blurb: "Small, flawless, very hard to come by."}
+  # Potent: from bosses and the rarest beasts.
+  dragon_blood:
+    {name: Dragon blood, kind: part, component: {kind: blood, grade: 3}, value: 300, rarity: very rare, blurb: "It glows in the vial and is never cold."}
+  griffon_feather:
+    {name: Griffon feather, kind: part, component: {kind: feather, grade: 3}, value: 120, rarity: rare, blurb: "Bronze barbs, a forearm long. It lifts in still air."}
+
   # ---- Body parts (the user, 2026-11-09): cut from the fallen (monsters.yaml parts), for crafting and spells later.
   rat_tail:
-    {name: Giant rat tail, kind: part, value: 1, rarity: common, blurb: "A long, bare tail."}
+    {name: Giant rat tail, kind: part, value: 1, rarity: common, component: {kind: hair, grade: 1}, blurb: "A long, bare tail."}
   wolf_pelt:
-    {name: Wolf pelt, kind: part, value: 6, rarity: common, blurb: "Grey fur, a little torn."}
+    {name: Wolf pelt, kind: part, value: 6, rarity: common, component: {kind: hair, grade: 1}, blurb: "Grey fur, a little torn."}
   chokidai_hide:
-    {name: Chokidai hide, kind: part, value: 6, rarity: common, blurb: "Green scaled hide, the back plates still on it."}
+    {name: Chokidai hide, kind: part, value: 6, rarity: common, component: {kind: scale, grade: 1}, blurb: "Green scaled hide, the back plates still on it."}
   guar_hide:
-    {name: Guar hide, kind: part, value: 8, rarity: common, blurb: "Tough, pebbled hide. Saddlers want it."}
+    {name: Guar hide, kind: part, value: 8, rarity: common, component: {kind: scale, grade: 1}, blurb: "Tough, pebbled hide. Saddlers want it."}
   eolambia_hide:
-    {name: Eolambia hide, kind: part, value: 14, rarity: common, blurb: "A broad sheet of thick brown hide, striped down the tail."}
+    {name: Eolambia hide, kind: part, value: 14, rarity: common, component: {kind: scale, grade: 1}, blurb: "A broad sheet of thick brown hide, striped down the tail."}
   suracayl_scale:
-    {name: Suracayl scales, kind: part, value: 8, rarity: common, blurb: "Hard green-black scales cut from a Suracayl."}
+    {name: Suracayl scales, kind: part, value: 8, rarity: common, component: {kind: scale, grade: 1}, blurb: "Hard green-black scales cut from a Suracayl."}
   gorilla_pelt:
-    {name: Great ape pelt, kind: part, value: 10, rarity: common, blurb: "Coarse black fur."}
+    {name: Great ape pelt, kind: part, value: 10, rarity: common, component: {kind: hair, grade: 1}, blurb: "Coarse black fur."}
   raptor_claw:
-    {name: Raptor sickle claw, kind: part, value: 9, rarity: uncommon, blurb: "The hooked killing claw of a raptor."}
+    {name: Raptor sickle claw, kind: part, value: 9, rarity: uncommon, component: {kind: bone, grade: 1}, blurb: "The hooked killing claw of a raptor."}
   snake_skin:
-    {name: Great snake skin, kind: part, value: 14, rarity: uncommon, blurb: "A long, patterned shed of hide."}
+    {name: Great snake skin, kind: part, value: 14, rarity: uncommon, component: {kind: scale, grade: 1}, blurb: "A long, patterned shed of hide."}
   gator_hide:
-    {name: Alligator hide, kind: part, value: 14, rarity: uncommon, blurb: "Ridged and heavy."}
+    {name: Alligator hide, kind: part, value: 14, rarity: uncommon, component: {kind: scale, grade: 1}, blurb: "Ridged and heavy."}
   golem_clay:
-    {name: Golem clay, kind: part, value: 12, rarity: uncommon, blurb: "Clay that still holds a shape it was told to."}
+    {name: Golem clay, kind: part, value: 12, rarity: uncommon, component: {kind: clay, grade: 3}, blurb: "Clay that still holds a shape it was told to."}
   golem_stone:
-    {name: Golem stone, kind: part, value: 16, rarity: uncommon, blurb: "A shard of a stone body, carved with words."}
+    {name: Golem stone, kind: part, value: 16, rarity: uncommon, component: {kind: stone, grade: 3}, blurb: "A shard of a stone body, carved with words."}
   golem_core:
-    {name: Golem core, kind: part, value: 40, rarity: rare, blurb: "The iron heart that moved a golem."}
+    {name: Golem core, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3}, blurb: "The iron heart that moved a golem."}
   bone_dust:
-    {name: Bone dust, kind: part, value: 4, rarity: common, blurb: "Ground from the bones of the risen."}
+    {name: Bone dust, kind: part, value: 4, rarity: common, component: {kind: bone, grade: 1}, blurb: "Ground from the bones of the risen."}
   ectoplasm:
-    {name: Ectoplasm, kind: part, value: 30, rarity: rare, blurb: "Cold, pale and slow to dry."}
+    {name: Ectoplasm, kind: part, value: 30, rarity: rare, component: {kind: essence, grade: 2}, blurb: "Cold, pale and slow to dry."}
   avatar_ichor:
-    {name: Black ichor, kind: part, value: 120, rarity: very rare, blurb: "What ran in the Avatar of Fear. It is still afraid."}
+    {name: Black ichor, kind: part, value: 120, rarity: very rare, component: {kind: blood, grade: 3}, blurb: "What ran in the Avatar of Fear. It is still afraid."}
   goblin_blood:
-    {name: Fire goblin blood, kind: part, value: 5, rarity: common, blurb: "Warm in the vial long after it is drawn."}
+    {name: Fire goblin blood, kind: part, value: 5, rarity: common, component: {kind: blood, grade: 1}, blurb: "Warm in the vial long after it is drawn."}
   beetle_chitin:
-    {name: Lava beetle chitin, kind: part, value: 8, rarity: common, blurb: "A plate of shell, still glowing faintly."}
+    {name: Lava beetle chitin, kind: part, value: 8, rarity: common, component: {kind: scale, grade: 1}, blurb: "A plate of shell, still glowing faintly."}
   imp_horn:
-    {name: Imp horn, kind: part, value: 12, rarity: uncommon, blurb: "Small, black, warm."}
+    {name: Imp horn, kind: part, value: 12, rarity: uncommon, component: {kind: bone, grade: 2}, blurb: "Small, black, warm."}
   fire_essence:
-    {name: Fire essence, kind: part, value: 25, rarity: uncommon, blurb: "A flame that burns on nothing, in a stoppered jar."}
+    {name: Fire essence, kind: part, value: 25, rarity: uncommon, component: {kind: essence, grade: 2}, blurb: "A flame that burns on nothing, in a stoppered jar."}
   steam_essence:
-    {name: Steam essence, kind: part, value: 25, rarity: uncommon, blurb: "Mist that will not leave its bottle."}
+    {name: Steam essence, kind: part, value: 25, rarity: uncommon, component: {kind: essence, grade: 2}, blurb: "Mist that will not leave its bottle."}
   drake_scale:
-    {name: Drake scale, kind: part, value: 30, rarity: rare, blurb: "A red scale the size of a palm."}
+    {name: Drake scale, kind: part, value: 30, rarity: rare, component: {kind: scale, grade: 2}, blurb: "A red scale the size of a palm."}
   clockwork_gear:
     {name: Clockwork gears, kind: part, value: 15, rarity: uncommon, blurb: "Bronze teeth and springs, finely cut."}
   kobold_scale:
-    {name: Kobold scales, kind: part, value: 4, rarity: common, blurb: "Small rust-red scales."}
+    {name: Kobold scales, kind: part, value: 4, rarity: common, component: {kind: scale, grade: 1}, blurb: "Small rust-red scales."}
   hound_pelt:
-    {name: Gorge hound pelt, kind: part, value: 10, rarity: common, blurb: "Red fur, thick at the neck."}
+    {name: Gorge hound pelt, kind: part, value: 10, rarity: common, component: {kind: hair, grade: 1}, blurb: "Red fur, thick at the neck."}
   orc_tusk:
-    {name: Orc tusk, kind: part, value: 5, rarity: common, blurb: "Yellow and chipped."}
+    {name: Orc tusk, kind: part, value: 5, rarity: common, component: {kind: bone, grade: 1}, blurb: "Yellow and chipped."}
   giant_blood:
-    {name: Fire giant blood, kind: part, value: 45, rarity: rare, blurb: "It smokes in the cold."}
+    {name: Fire giant blood, kind: part, value: 45, rarity: rare, component: {kind: blood, grade: 2}, blurb: "It smokes in the cold."}
   shade_ash:
-    {name: Shade ash, kind: part, value: 40, rarity: rare, blurb: "Red ash that drifts upward."}
+    {name: Shade ash, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3}, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
   slayer_hilt:
     {name: "Tumbexa's hilt", kind: trinket, value: 80, rarity: rare, text: "A dragon-head hilt, the blade long gone. Eireirewa work.", blurb: "The slayer's hilt from the Silt Halls; the Lodge would know it."}
@@ -211,7 +261,12 @@ goods:
   pay_tag:
     {name: Notched pay-tag, kind: trade, value: 2, rarity: common, blurb: "Bronze, notched for every pay-day missed. An orc without one is shamed."}
   dragon_scale:
-    {name: Dragon scale, kind: part, value: 400, rarity: very rare, blurb: "A scale like a black-red shield, warm to the touch."}
+    {name: Dragon scale, kind: part, value: 400, rarity: very rare, component: {kind: scale, grade: 3}, blurb: "A scale like a black-red shield, warm to the touch."}
+
+components:
+  # Grades and kinds of spell components (docs/magic/OVERHAUL.md). Spells (M2) ask for a kind at a grade.
+  grades: {1: common, 2: moderate, 3: potent}
+  kinds: {clay: Clay, paper: Paper, stone: Stone, salt: Salt, blood: Blood, wood: Wood, bone: Bone, hair: Hair, scale: Scale, herb: Herb, venom: Venom, gem: Gem, feather: Feather, essence: Essence, ink: Ink, wax: Wax, silver: Silver}
 
 tables:
   # Ice fortress
@@ -319,6 +374,8 @@ tables:
     - {w: 4, gold: [40, 120]}
     - {w: 2, good: silver_chalice}
     - {w: 2, good: tome_ember}
+    - {w: 1, good: sapphire}
+    - {w: 1, good: diamond}
     - {w: 2, good: antidote}
     - {w: 1, good: sash_quick}
     - {w: 1, armor: mail, material: steel, coverage: full}
@@ -331,14 +388,44 @@ tables:
     - {w: 2, nothing: true}
     - {w: 1, good: bandage}
     - {w: 1, good: trade_bar}
+    - {w: 2, table: pouch_common}
+  # Spell components (docs/magic/OVERHAUL.md M1): the common nine anywhere; each zone's purse adds its own.
+  pouch_common:
+    - {w: 2, good: clay, n: [1, 2]}
+    - {w: 2, good: paper, n: [1, 2]}
+    - {w: 2, good: stone_chips, n: [1, 2]}
+    - {w: 2, good: salt, n: [1, 2]}
+    - {w: 2, good: beast_blood}
+    - {w: 2, good: wood_twig, n: [1, 2]}
+    - {w: 2, good: bone_shard, n: [1, 2]}
+    - {w: 2, good: hair_lock}
+    - {w: 2, good: shed_scales, n: [1, 2]}
+    - {w: 1, good: quartz}
+  purse_fire:
+    - {w: 6, table: humanoid_purse}
+    - {w: 2, good: obsidian}
+    - {w: 1, good: amber}
+  purse_swamp:
+    - {w: 6, table: humanoid_purse}
+    - {w: 2, good: moonpetal}
+    - {w: 1, good: jade}
+  purse_jungle:
+    - {w: 6, table: humanoid_purse}
+    - {w: 2, good: blackroot}
+    - {w: 1, good: jade}
   beast_leavings:
     - {w: 14, nothing: true}
     - {w: 1, good: charm_wolf}
     - {w: 2, good: herbs}
+    - {w: 2, good: beast_blood}
+    - {w: 2, good: bone_shard}
   troll_hoard:
     - {w: 4, gold: [60, 140]}
     - {w: 1, table: relic_cache}
     - {w: 3, good: gem_small}
+    - {w: 2, good: amber}
+    - {w: 1, good: ruby}
+    - {w: 1, good: sapphire}
     - {w: 2, good: ring_iron}
     - {w: 2, armor: mail, material: steel, coverage: full}
     - {w: 1, armor: mail, material: steel, coverage: half}

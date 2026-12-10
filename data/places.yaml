@@ -101,6 +101,15 @@ karvar:
             - {good: ink}
             - {good: chalk}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote, req: {standing: {faction: merchants_guild, min: 10}}}
             - {good: bodkin_arrows, req: {standing: {faction: merchants_guild, min: 10}}}
             - {good: silverDust, req: {standing: {faction: merchants_guild, min: 30}}}
@@ -2171,6 +2180,16 @@ muawea:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
+            - {good: moonpetal}
     - id: deep_temple
       name: Temple of the Deep
       glyph: "🏮"
@@ -2242,6 +2261,18 @@ zhomelonga:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
+            - {good: amber}
+            - {good: jade}
+            - {good: ruby}
             - {good: antidote}
             - {good: repair_kit}
     - id: fire_tongue_temple
@@ -2321,6 +2352,18 @@ isdi:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
+            - {good: amber}
+            - {good: obsidian}
+            - {good: blackroot}
             - {good: repair_kit}
     - id: cathedral
       name: Cathedral of Light
@@ -2397,6 +2440,15 @@ iitanii:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: wayfarers_chapel
       name: The Wayfarers' Chapel
       glyph: "🏮"
@@ -2467,6 +2519,17 @@ migbo:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
+            - {good: jade}
+            - {good: moonpetal}
             - {good: antidote}
     - id: tide_temple
       name: Temple of the Tide
@@ -2543,6 +2606,15 @@ sozhozengo:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote}
     - id: sozhozengo_temple
       name: "The Shrine Arcades"
@@ -2593,6 +2665,15 @@ numbagagu:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote}
     - id: numbagagu_temple
       name: "The Dragon Temple"
@@ -2643,6 +2724,15 @@ edhavab:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote}
     - id: edhavab_temple
       name: "The Voices' Chapel"
@@ -2693,6 +2783,15 @@ insoma:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote}
     - id: insoma_temple
       name: "The House of Still Water"
@@ -2743,6 +2842,15 @@ muulautlu:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote}
     - id: muulautlu_temple
       name: "The Baths"
@@ -2793,6 +2901,15 @@ ixiumu:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote}
     - id: ixiumu_temple
       name: "The Hall of Ancestors"
@@ -2843,6 +2960,15 @@ moelra:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
             - {good: antidote}
     - id: moelra_temple
       name: "The Chapel of the Clearing"
@@ -2909,6 +3035,15 @@ sharjavar:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: sharjavar_alley
       name: "Gods' Alley"
       glyph: "🏮"
@@ -2958,6 +3093,15 @@ umu:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: umu_temple
       name: "Temple of Umu"
       glyph: "🏮"
@@ -3001,6 +3145,15 @@ ighumu:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: ighumu_temple
       name: "Temple of Ighumu"
       glyph: "🏮"
@@ -3044,6 +3197,15 @@ nambawia:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: nambawia_temple
       name: "Temple of Nambawia"
       glyph: "🏮"
@@ -3087,6 +3249,15 @@ yumbazhane:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: yumbazhane_temple
       name: "Temple of Yumbazhane"
       glyph: "🏮"
@@ -3130,6 +3301,15 @@ chirtavi:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: chirtavi_temple
       name: "Temple of Chirtavi"
       glyph: "🏮"
@@ -3173,6 +3353,15 @@ eimouch:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: eimouch_temple
       name: "Temple of Eimouch"
       glyph: "🏮"
@@ -3216,6 +3405,15 @@ jisrau:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: jisrau_temple
       name: "Temple of Jisrau"
       glyph: "🏮"
@@ -3259,6 +3457,15 @@ kherba:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: kherba_temple
       name: "Temple of Kherba"
       glyph: "🏮"
@@ -3302,6 +3509,15 @@ shezheua:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: shezheua_temple
       name: "Temple of Shezheua"
       glyph: "🏮"
@@ -3345,6 +3561,15 @@ nombangom:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: nombangom_temple
       name: "Temple of Nombangom"
       glyph: "🏮"
@@ -3388,6 +3613,15 @@ oumorigo:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: oumorigo_temple
       name: "Temple of Oumorigo"
       glyph: "🏮"
@@ -3431,6 +3665,15 @@ muzhelula:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: muzhelula_temple
       name: "Temple of Muzhelula"
       glyph: "🏮"
@@ -3474,6 +3717,15 @@ kajam:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: kajam_temple
       name: "Temple of Kajam"
       glyph: "🏮"
@@ -3517,6 +3769,15 @@ sutan:
             - {good: salve}
             - {good: tonic}
             - {good: herbs}
+            - {good: clay}
+            - {good: paper}
+            - {good: stone_chips}
+            - {good: beast_blood}
+            - {good: wood_twig}
+            - {good: bone_shard}
+            - {good: hair_lock}
+            - {good: shed_scales}
+            - {good: quartz}
     - id: sutan_temple
       name: "Temple of Sutan"
       glyph: "🏮"

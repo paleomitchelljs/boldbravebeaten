@@ -129,6 +129,14 @@
       }
     };
     const goodExists = (id) => has(goods, id);
+    const comp = (W.items && W.items.components) || {};
+    for (const [id, g] of Object.entries(goods)) {
+      const c = g && g.component;
+      if (!c) continue;
+      if (!has(comp.kinds || {}, c.kind)) err(`items.goods.${id}: component kind "${c.kind}" is not in items.yaml components.kinds`);
+      if (![1, 2, 3].includes(c.grade)) err(`items.goods.${id}: component grade must be 1, 2 or 3`);
+      if (!['component', 'part'].includes(g.kind)) err(`items.goods.${id}: a component must be a good of kind component or part`);
+    }
     // An item's tags: material, origin, craft and enchantments, checked against its kind.
     const tagsOk = (where, kind, type, e) => {
       if (e.name != null && typeof e.name !== 'string') err(`${where}: name must be text`);
