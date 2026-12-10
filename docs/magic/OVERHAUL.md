@@ -1,7 +1,8 @@
 # Magic overhaul: prepared spells and components
 
 The user's goals (2026-12-09). Supersedes the spell words (`spells.yaml` grammar, the "Magic: words" feats) and the
-spell-point pool. Keeps the engine's shapes (`spells.yaml` `shapes`, `resolveCast`): a spell is a named, fixed shape.
+spell-point pool. Words go entirely (option B, 2026-12-10): each spell states its own shape and numbers; the shape
+handlers (bolt, area, ward, ...) stay as mechanics.
 Defaults taken below are marked **D**; the user may overrule any.
 
 ## Goals (the user)
@@ -25,7 +26,7 @@ Defaults taken below are marked **D**; the user may overrule any.
 ## Design
 | Part | Rule |
 |---|---|
-| Spell | `spells.yaml` entry: name, school, tier I-IV, shape and its numbers (the old verb-noun `does` entry, fixed), components, prep minutes |
+| Spell | `spells.yaml` entry: name, school, tier I-IV, shape and its own numbers (no verb, noun or modifier), components, prep minutes |
 | Standard | ~14 spells any caster may learn (Arcane 1+): bolts (fire, frost, storm, force), heal, haste, slow, ward, light, see, blink, calm, darkness, minor rune |
 | Schools **D** | Six, from the tradition feats: Elemental (affinity), Necromancy, Devotion, Summoning, Mind (Mind, Fear, Shadow nouns), Warding (ritual, runes, counters). Three signatures each, learnable only with the school's feat |
 | Known | Learned from a spell book (copy: 60 min, ink and paper) or a town teacher (gold); a list per character. Start: two standard spells per Arcane rank **D** |
@@ -46,7 +47,7 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 | # | Step | State |
 |---|---|---|
 | M1 | Components: goods with `component`, the grades, the user's lists; loot tables by zone and grade; shop stock; beast and boss drops | done |
-| M2 | Spell list: `spells.yaml` rewritten as named spells (standard and signatures), mapped onto the shapes; word feats retired; tests ported | open |
+| M2 | Spell list: `spells.yaml` rewritten as named spells (standard and signatures) on the shape handlers; grammar, word feats, noun finds removed; monster `nouns`/`powers`, trinket `power`, tradition `match` moved to spell ids; tests rewritten | open |
 | M3 | Known and prepped: character state, prep (time passes, components spent, stand-in boosts), slots, cast from a prep; spell book screen | open |
 | M4 | Schools: feats remapped (signatures, Quick Prep, Thrift) | open |
 | M5 | Enemy casters: prepped lists, pouches, books; AI casts (old plan 2.1) | open |
@@ -64,3 +65,4 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 | Date | Step | Result |
 |---|---|---|
 | 2026-12-09 | M1 | `items.yaml` `components` (17 kinds; grades 1 common, 2 moderate, 3 potent: gems span all three, not a fourth grade). 56 goods carry `component`: 35 old components, parts and the rough garnet graded, 21 new (the user's nine commons less salt, quartz; spider venom, troll blood, obsidian, moonpetal, blackroot, amber, jade; ruby, sapphire, diamond; dragon blood, griffon feather). Drops: spiders venom, trolls troll blood, griffons feathers, Dragon Lord blood, wolves pelts, ghosts ectoplasm. Loot: `pouch_common` in every humanoid purse; `purse_fire` (obsidian, amber), `purse_swamp` (moonpetal, jade), `purse_jungle` (blackroot, jade); gems in troll and barrow hoards. Shops selling herbs stock the commons and quartz; four markets their region's moderates. `Items.componentServes` (stand-in boost = grades over the asked one). `tests/components.test.js` |
+| 2026-12-10 | M2 | The user: drop the words entirely (B). Words' only gain was keeping dependents, and M2-M6 rewrite those anyway |
