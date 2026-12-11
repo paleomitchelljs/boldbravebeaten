@@ -6,10 +6,11 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1-M9 all done (M9 measured,
-nothing changed). Waiting on the user: OVERHAUL.md "Unsure" and `docs/magic/HANDOFF.md` M3-M9 defaults; the M9 supply
-question (moderates early). Meanwhile, next: magic PLAN open steps (2.2 caster archetype in `sim/lib.js` and hero caster
-tiers, F11), then the World track below. World: lighting and the user's notes in
+Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1-M9 done; PLAN 2.2-2.3 done
+(2026-12-11: caster archetypes `mage`/`mystic`, `sim/casters.js`, FINDINGS "Magic 2.2-2.3" and "Magic F11"). Waiting on
+the user: OVERHAUL.md "Unsure", `docs/magic/HANDOFF.md` rulings (M3-M9 defaults, M9 supply, F11 Arcane worth ~0 a rank
+in a fight, Spawnee can't cast before L8, mage's pair record). Meanwhile, next: magic PLAN 3.3 (`sim/crawl.js` deaths
+with and without a healer: Jabiku's worth), then the World track below. World: lighting and the user's notes in
 `docs/world/HANDOFF.md` ("Light and vision", "Notes") after; the user plays dungeons and coasts.
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
@@ -43,7 +44,7 @@ Quest booklets (trial, 2026-12-10): `docs/world/questbooks/` (3 PDFs; `tools/que
 |---|---|---|---|
 | World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.2 walls and roofs. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
-| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Overhaul done; user's rulings on defaults; PLAN 2.2 caster archetype. |
+| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Overhaul, 2.2-2.3 done; user's rulings; PLAN 3.3 healer crawl. |
 
 Links: world phase 5 = melee 10.2 re-tune = magic 5.2 loot. Melee step 5 (morale, XP, objectives) serves sneaking
 and talking.

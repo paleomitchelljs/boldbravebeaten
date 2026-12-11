@@ -58,6 +58,7 @@ const STRATEGY = {
   archery: { label: 'Archery', hero: 'lorc' },
   magic: { label: 'Spellsword (fire)', hero: 'spawnee' },
   cleric: { label: 'Life mage', hero: 'jabiku' },
+  mage: { label: 'Fire mage', from: 'mage' },
 };
 
 // A start.yaml hero's plan as an archetype.
@@ -105,7 +106,7 @@ function makeCombatant(armorKey, stratKey, side, opts) {
 
 // Magic users are back with the magic overhaul (they were left out while magic was a stub).
 // Pass --no-magic to leave them out.
-if (argv.includes('--no-magic')) { delete STRATEGY.magic; delete STRATEGY.cleric; }
+if (argv.includes('--no-magic')) { delete STRATEGY.magic; delete STRATEGY.cleric; delete STRATEGY.mage; }
 
 const KEYS = [];
 for (const a of Object.keys(ARMOR)) for (const s of Object.keys(STRATEGY)) KEYS.push(a + '/' + s);

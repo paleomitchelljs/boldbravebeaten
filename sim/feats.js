@@ -153,7 +153,7 @@ async function duels(env, name, level, change) {
     }
   }
   const s = Metrics.summary(M);
-  return { wins, deaths, rounds, taken, dealt, med: s.medianBeats, half: s.half, collapsed: s.hero.collapses / (s.fights || 1) };
+  return { wins, deaths, beats: rounds, taken, dealt, med: s.medianBeats, half: s.half, collapsed: s.hero.collapses / (s.fights || 1) };
 }
 
 // ---- A crawl run: a party of those heroes, the hero with the change, n crawls ---------------------------------------
@@ -244,7 +244,7 @@ if (process.env.FEATS_TASK) {
       for (const i of idx) {
         if (tasks[i].base) continue;
         const r = results[i];
-        if (r.error) { rows.push({ label: tasks[i].change.label, err: r.error }); continue; }
+        if (r.error || !r.wins) { rows.push({ label: tasks[i].change.label, err: r.error || 'no wins: ' + JSON.stringify(r).slice(0, 200) }); continue; }
         const d = r.wins.map((x, j) => x - base.wins[j]);
         const md = mean(d), sd = Math.sqrt(mean(d.map((x) => (x - md) ** 2)) * d.length / Math.max(1, d.length - 1));
         rows.push({ label: tasks[i].change.label, kind: tasks[i].change.kind, delta: 100 * md, se: 100 * sd / Math.sqrt(d.length), win: pc(mean(r.wins)), dead: mean(r.deaths) - mean(base.deaths), beats: r.crawl ? mean(r.beats) : mean(r.beats) - mean(base.beats), taken: r.crawl ? 0 : mean(r.taken) - mean(base.taken), dealt: r.crawl ? 0 : mean(r.dealt) - mean(base.dealt), half: r.half != null ? r.half - base.half : null });

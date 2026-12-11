@@ -73,6 +73,23 @@ const ARCHETYPES = {
     feats: ['trip', 'quick_hands', 'heavy_hands', 'pin', 'brawlers_wind', 'coup_de_grace', 'takedown', 'strength'],
     policy: { maneuverRate: 0.5 },
   },
+  // Casters (magic PLAN 2.2): a staff is a focus, so both cast with it in hand. Preps: CONFIG.magic.prep.monster.
+  mage: {
+    label: 'Fire mage (unarmored, staff)',
+    attrs: { STR: 3, CON: 5, DEX: 5, SPD: 5, INT: 8, WIL: 7, WIS: 3, CHA: 4 },
+    armor: null, shield: null, weapon: 'staff', sidearm: 'dagger',
+    skills: [{ arcane: 5, evasion: 3, anticipation: 2, perception: 2 }, { arcane: 7, evasion: 4 }, { arcane: 9, anticipation: 4 }, { arcane: 10, evasion: 6 }],
+    feats: ['elementalist', 'quick_elemental', 'fire_affinity', 'quick_casting', 'control', 'fire_affinity', 'kindling', 'control', 'firestorm', 'quick_casting', 'steady_mind'],
+    spells: ['fire_bolt', 'frost_bolt', 'kindle', 'fireball', 'shield'],
+  },
+  mystic: {
+    label: 'Mystic (unarmored, staff)',
+    attrs: { STR: 3, CON: 5, DEX: 5, SPD: 6, INT: 8, WIL: 6, WIS: 4, CHA: 3 },
+    armor: null, shield: null, weapon: 'staff', sidearm: 'dagger',
+    skills: [{ arcane: 5, evasion: 3, anticipation: 2, perception: 2 }, { arcane: 7, evasion: 4 }, { arcane: 9, anticipation: 4 }, { arcane: 10, evasion: 6 }],
+    feats: ['mystic', 'quick_mysticism', 'quick_casting', 'control', 'quick_mysticism', 'control', 'quick_casting', 'steady_mind', 'control'],
+    spells: ['force_bolt', 'slow', 'fumble', 'haste', 'shield'],
+  },
 };
 
 // opts: { level, quality (a craft; old quality names work), feats (explicit {id: rank}), attrs (overrides),

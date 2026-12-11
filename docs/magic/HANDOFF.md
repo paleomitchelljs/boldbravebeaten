@@ -9,13 +9,16 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
 - [ ] Unbound summons: a third side?
 - [ ] Wall of fire back to someone?
 - [ ] Lantern raises only friends: fine?
-- [ ] F11 the cost of Arcane (`archive/docs/melee/FEATS-AUDIT.md` §6).
+- [ ] F11 the cost of Arcane: now worth ~0 a rank in a fight (FINDINGS "Magic F11"); a pure unlock of seven trees.
+  Give it a fight number, split the unlocks, or leave?
+- [ ] Spawnee (sword + buckler) casts nothing before Battle Casting (L8): plan order, or a hand freed to cast?
+- [ ] Mage wins every pair fight L1-L8 on 8-9 of 13 preps (FINDINGS "Magic 2.2-2.3"): limited by the day. Fine?
 
 ## Magic
 - [ ] Only single-target Restore raises the dead; town priests raise anytime.
 - [ ] Not built: Ethereal, Counterspell, Reflect (reactions); Focus Bond (audit: delete); Mysticism's unlocking and
   foresight spells (OVERHAUL.md).
-- [ ] Not simmed: named spell numbers (OVERHAUL.md M9); Overchannel; arena mage has no castable spell; prep times and
+- [ ] Not simmed: named spell numbers (OVERHAUL.md M9); Overchannel; prep times and
   monster preps (by tier, `CONFIG.magic.prep.monster`); pouch yield per fight.
 - [ ] M3 defaults to confirm: preps live on their maker (`c.preps`), not the shared pack; a new hero starts with 2 of
   each spell known; Channel now pours stamina into an ally (no pools to fill); Overchannel casts an unprepped known
@@ -28,7 +31,7 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
 - [ ] M7 defaults to confirm: laid magic lasts a day; ward zone radius 2, circles 1; binding roots 3 beats with no contest; summoning circle binds and doubles; circles cost components, runes and wards a prep. Not built: a foe laying runes; runes seen by Perception.
 - [ ] M8 defaults to confirm: Bind Item at expert; 10x components and time plus a gem; bound weapons' bolts are a power, not on-hit; a bound boon or ward lasts the whole fight.
 - [ ] M9 supply (FINDINGS "Magic M9"): no moderates from foes in tier I-II places (but the sewer); gems scarce. Moderates in early purses, or tier II a market spell?
-- [ ] Not simmed: hero caster tiers (caster archetype in `sim/lib.js`), Arcane's cost (F11).
+- [ ] AI: a caster out of bolts baits in a loop (mystic); casters don't kite (bolts not `ranged` in the kite test).
 - [ ] Shop potions (goods `kind: potion`) still not usable in a fight.
 - [ ] Lost with the words (M2): free modifiers (Far, Long, Strong, Wide on any spell), area wither (Take Life Wide),
   Summon + Bind bound summons (now Living Flame only). Back as spells or school feats if wanted (M4).

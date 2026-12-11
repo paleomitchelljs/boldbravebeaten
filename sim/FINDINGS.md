@@ -3062,3 +3062,43 @@ Monster preps by tier (M5). n = 12: a tier off is within noise for M near a boun
 - Five of eight on tier; the three off are one tier each way, no direction: no caster-wide change.
 - Dread shaman alone is tier 3; its court encounter (escort) is the authored check (`--enc`), not rerun.
 - Not done: Arcane's feat cost (F11), hero caster tiers (needs a caster archetype in `sim/lib.js`, old 2.2).
+
+## Magic 2.2-2.3: casters against fighters (2026-12-11, `node sim/casters.js --n 20 --levels L`)
+Caster archetypes in `sim/lib.js`: `mage` (fire, staff), `mystic` (force bolt, slow, fumble, haste, shield). Arena
+strategy `mage`. Caster's win % against each fighter archetype of its level, open 20x12 / room 12x6 (timeouts half);
+Pair = knight + caster against knight + sellsword, open. Sellsword = the fighters' yardstick.
+
+| Caster | L1 mean | L3 | L5 | L8 | Pair L1/3/5/8 | Hard counter |
+|---|---|---|---|---|---|---|
+| mage | 74 | 67 | 76 | 68 | 100/100/100/100 | duelist 0-25 |
+| mystic | 53 | 47 | 62 | 32 | 90/90/68/77 | militia, brute 0 (padded/leather stop blunt Force Bolt) |
+| cleric (Jabiku) | 21 | 19 | 15 | 14 | 25/15/25/43 | everything |
+| spellsword (Spawnee) | 50 | 39 | 47 | 59 | 50/55/55/100 | casts only from L8 |
+| sellsword | 54 | 55 | 69 | 38 | 50/35/60/60 | duelist |
+
+- Mage: bolts 4 ticks, no stamina, from range; beats armor. Spends 8.1 (L1) / 8.8 (L5) of 13 preps a pair fight: about
+  1.5 fights a day, ~18 commons a fight (M9: orc_castle's foes yield 19.6). Strong a fight, limited a day: no change.
+- Spawnee: sword + buckler fills both hands; casts nothing until Battle Casting (8th feat, L8). Arena "Spellsword" =
+  a sword-and-buckler fighter below L8. Ruling: plan order, or a hand freed to cast (drop/sheathe).
+- Jabiku: weak alone and adds less to a pair than a sellsword. Healing worth is a crawl measure (PLAN 3.3), not a duel.
+- Mystic: no bolts left after 3, then baits in a loop (AI: bait with no blow worth following). Not fixed.
+- Staff swing at STR 3: 69 ticks, 56 stamina (physics). Casters' melee is a thrust only.
+- No change made.
+
+## Magic F11: Arcane's price (2026-12-11, paired seeds, 6 fighter archetypes x 20, 12x6 room)
+Δ win % for one more rank:
+
+| Build | +Arcane L1 | +Arcane L3 | Yardstick |
+|---|---|---|---|
+| mage | 0.0 ± 1.2 | 0.0 ± 0.0 | +Evasion: +7.5 ± 2.4, +10.0 ± 3.2 |
+| mystic | +0.8 ± 1.4 | +0.8 ± 0.8 | |
+| knight / sellsword / duelist | | | +Melee: +5.0 / +2.5 / +5.0 (L1); +3.3 / +2.5 / -0.8 (L3) |
+
+`sim/feats.js --skills` (L3, L5): +Arcane 0.0 ± 0.0 for Jabiku and Spawnee too (Spawnee cannot cast).
+- Arcane no longer pays in a fight: it trims a defender's skill edge (`Combat.skillEdge`), but bolts went undefended
+  in every log read; otherwise it enters only condition contests (d10 + INT/2 + Arcane). The old F11
+  (a rank worth twice a fighter's) is gone with the spell points.
+- What stays: one skill opens the tiers of seven magic trees. Arcane is now a pure unlock, and cheap.
+- Open for the user: give Arcane a fight number (bolt magnitude or a to-hit), or split the unlocks (FEATS-AUDIT §6), or
+  leave it.
+- Fixed: `sim/feats.js` read `beats` from a child that sent `rounds` (crashed every run since the rename).
