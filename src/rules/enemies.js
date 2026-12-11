@@ -232,8 +232,12 @@
     c.skills = Object.assign({}, M.skills || {});
     c.feats = Object.assign({}, M.feats || {});
     if (M.featPrefs) chooseFeats(c, M.featPrefs, makeRng(c.level * 7919 + 1));
-    // A monster carries CONFIG.magic.prep.monster preps of each spell it knows (M5 sets pouches and lists).
-    if (M.spells) { c.spells = M.spells.slice(); c.preps = {}; if (G.Magic) G.Magic.stockPreps(c); }
+    // Its spells (OVERHAUL.md M5): a list, prepped by tier (CONFIG.magic.prep.monster), or a map {spell: preps}.
+    if (M.spells) {
+      c.preps = {};
+      if (Array.isArray(M.spells)) { c.spells = M.spells.slice(); if (G.Magic) G.Magic.stockPreps(c); }
+      else { c.spells = Object.keys(M.spells); for (const [id, n] of Object.entries(M.spells)) if (n > 0 && G.Magic) G.Magic.addPrep(c, id, 0, n); }
+    }
     if (M.trinkets) c.trinkets = JSON.parse(JSON.stringify(M.trinkets));
     // Powers of its own (a ghost's chill touch): spells it casts with no prep (Magic.powerSources).
     if (M.powers) c.powers = JSON.parse(JSON.stringify(M.powers));

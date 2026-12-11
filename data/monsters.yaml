@@ -446,6 +446,7 @@ drake:
   natural: [drakeBite, drakeClaws, wingBuffet]
   armor: drakeScales
   spells: [fire_bolt, fireball]
+  pouch: false  # a beast: no pouch
   traits: {flying: true, moveMult: 1.5, slippery: 2, dragon: true}
   feats: {toughness: 1}
 wyvern:
@@ -662,6 +663,7 @@ dreadShaman:
   armor: bogSkin
   keepUnarmed: true
   spells: [rot, poison, miasma, fear]
+  book: {good: book_dread_shaman, chance: 0.25}
   feats: {}
 venril:
   name: Venril
@@ -682,6 +684,7 @@ venril:
   armor: bogSkin
   keepUnarmed: true
   spells: [grave_chill, wither, raise_dead, darkness, veil, fear, ward_death, ward_fear]
+  book: book_venril
   feats: {toughness: 1}
 revenantKnight:
   name: Revenant knight
@@ -959,6 +962,7 @@ goblinShaman:
   weapons: [staff]
   keepUnarmed: true
   spells: [fire_bolt]
+  book: {good: book_goblin_shaman, chance: 0.2}
   traits: {goblin: true, resist: {fire: 0.25}}
   feats: {}
 goblinChampion:
@@ -1023,6 +1027,7 @@ goblinHighShaman:
   weapons: [staff]
   keepUnarmed: true
   spells: [fire_bolt, fireball, kindle, burning_ground, fear]
+  book: book_high_shaman
   traits: {tempo: 2.2, goblin: true, resist: {fire: 0}}
   feats: {}
 redDrake:
@@ -1040,6 +1045,7 @@ redDrake:
   natural: [drakeBite, drakeClaws, wingBuffet]
   armor: drakeScales
   spells: [fire_bolt, fireball]
+  pouch: false  # a beast: no pouch
   traits: {flying: true, moveMult: 1.5, slippery: 2, dragon: true, resist: {fire: 0}}
   feats: {toughness: 1}
 fireElemental:
@@ -1104,6 +1110,7 @@ efreetLord:
   natural: [avatarArms]
   armor: avatarHide
   spells: [fire_bolt, fireball]
+  pouch: false  # an outsider: no pouch
   traits: {fireborn: true, size: 1.6, flying: true, element: fire, outsider: true, resist: {fire: 0, mind: 0.5}}
   feats: {toughness: 1}
 gnomeWarrior:
@@ -1275,6 +1282,7 @@ fireGiantMagus:
   weapons: [staff]
   keepUnarmed: true
   spells: [fire_bolt, fireball, force_bolt]
+  book: book_giant_magus
   traits: {giant: true, size: 2.5, resist: {fire: 0, mind: 0.5}}
   feats: {toughness: 2}
 fireGiantKing:
@@ -1328,6 +1336,7 @@ dragonLord:
   natural: [drakeBite, drakeClaws, wingBuffet, tail]
   armor: drakeScales
   spells: [fire_bolt, fireball]
+  pouch: false  # a beast: no pouch
   traits: {tempo: 1.8, size: 4, flying: true, dragon: true, grip: 6, resist: {fire: 0, mind: 0.5}}
   feats: {toughness: 4}
 # The orc valley (archive/docs/world/orc-valley-build-notes.md): the legion, its officers and its court. First guesses: encounter tuning
@@ -1584,6 +1593,7 @@ koboldShaman:
   weapons: [staff]
   keepUnarmed: true
   spells: [frost_bolt, rot, rime, poison, ice_sheet, miasma, heal]
+  book: {good: book_kobold_shaman, chance: 0.25}
   traits: {kobold: true, resist: {fire: 0.75}}
   feats: {}
 koboldElder:
@@ -1604,6 +1614,7 @@ koboldElder:
   weapons: [staff]
   keepUnarmed: true
   spells: [frost_bolt, rot, rime, poison, ice_sheet, miasma, heal, mending_circle, strength]
+  book: {good: book_kobold_elder, chance: 0.5}
   traits: {kobold: true, resist: {fire: 0.75}}
   feats: {}
 koboldHighShaman:
@@ -1626,6 +1637,7 @@ koboldHighShaman:
   craft: master
   keepUnarmed: true
   spells: [frost_bolt, rot, rime, poison, ice_sheet, miasma, heal, mending_circle, strength, fear, thunderbolt]
+  book: book_kobold_high
   traits: {tempo: 1.2, kobold: true, resist: {fire: 0.5}}
   feats: {}
 koboldKing:
@@ -2660,5 +2672,6 @@ patientNecromancer:
   weapons: [staff]
   keepUnarmed: true
   spells: [grave_chill]
+  book: book_necromancer
   traits: {}
   feats: {}

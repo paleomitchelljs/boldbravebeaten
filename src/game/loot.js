@@ -48,6 +48,17 @@
     if (foe.lootTable) merge(out, roll(foe.lootTable));
     // Body parts (monsters.yaml parts: {good: n | [min, max]}): what can be cut from it, for crafts and spells later.
     const M = foe.monster && G.Enemies.MONSTERS[foe.monster];
+    // A caster's pouch (OVERHAUL.md M5): each unit of each spell it knows, at CONFIG.magic.pouch.perUnit, the least
+    // good that serves it; none for a beast (monsters.yaml pouch: false) or anything conjured. Its book (`book`: a good,
+    // or {good, chance}).
+    if (M && M.spells && !foe.conjured && M.pouch !== false) {
+      const p = (G.CONFIG.magic.pouch || {}).perUnit || 0;
+      for (const id of foe.spells || []) for (const u of G.Magic.unitsOf(id)) if (R.chance(p)) { const g = G.Magic.leastGood(u); if (g) out.goods.push({ id: g, n: 1 }); }
+    }
+    if (M && M.book && !foe.conjured) {
+      const b = typeof M.book === 'string' ? { good: M.book } : M.book;
+      if (R.chance(b.chance == null ? 1 : b.chance)) out.goods.push({ id: b.good, n: 1 });
+    }
     if (M && M.parts && !foe.conjured) for (const [id, n] of Object.entries(M.parts)) { const k = R.amount(n); if (k > 0) out.goods.push({ id, n: k }); }
     return out;
   }

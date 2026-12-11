@@ -151,7 +151,10 @@ terrain), `ward` (an element, or `magic` for a shield), `raise` and `better: [{f
 `delayed`, `condMag`. `signature`: learnable only with the
 school's feat (M4). `components`: one unit each, `kind` or `kind/grade` (items.yaml `components`). A new spell is data
 only; a new shape is rules code. `validate` checks every spell. Prep time by tier: `CONFIG.magic.prep`. Characters know `spells: [ids]` and carry `preps: {key: n}` (key `id` or `id+boost`); a monster lists
-`spells` or has `powers` (spells it casts without points: `{spell, charges, name}`, the ghost's touch).
+`spells` (a list, prepped by tier: `CONFIG.magic.prep.monster`; or a map `{spell: preps}`) or has `powers` (spells it
+casts with no prep: `{spell, charges, name}`, the ghost's touch). A caster drops a pouch (each unit of its spells at
+`CONFIG.magic.pouch.perUnit`; `pouch: false` for a beast) and its `book` (a book good, or `{good, chance}`). A book's
+spells are copied (`CONFIG.magic.copy`: an hour, ink and paper each), the book kept.
 
 **A school feat** (`feats.yaml`, one tree a school): `school: <id>` on the one feat that unlocks the school's
 signatures (validate: one a school; a preset's signature needs it). `spell: {match: [{spell, school, shape, aim, elem}],

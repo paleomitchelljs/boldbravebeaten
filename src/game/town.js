@@ -182,18 +182,32 @@
     } else if (g.kind === 'book') {
       if (g.teaches && g.teaches.spells) {
         const S = G.CONFIG.magic.book.spells;
-        // A signature needs its school's feat (Magic.cannotLearn); the book stays if nothing in it is learnable.
+        // Copied, not used up (OVERHAUL.md M5): each spell takes CONFIG.magic.copy minutes and goods (ink, paper), as
+        // many as the goods allow. A signature needs its school's feat (Magic.cannotLearn).
+        if (world.battle) return { ok: false, reason: 'Not in a fight.' };
         const fresh = g.teaches.spells.filter((x) => !(c.spells || []).includes(x));
         if (!fresh.length) return { ok: false, reason: `${c.name} already knows what it teaches.` };
         const why = fresh.map((x) => G.Magic.cannotLearn(c, x)).filter(Boolean);
         const can = fresh.filter((x) => !G.Magic.cannotLearn(c, x));
         if (!can.length) return { ok: false, reason: why[0] };
-        c.spells = (c.spells || []).concat(can);
-        lines.push(`${c.name} learns ${can.map((x) => S[x].name).join(' and ')}.`);
+        const K = G.CONFIG.magic.copy;
+        const afford = () => Object.entries(K.goods).every(([q, n]) => W.goodCount(world, q) >= n);
+        const got = [];
+        for (const x of can) {
+          if (!afford()) break;
+          for (const [q, n] of Object.entries(K.goods)) W.removeGood(world, q, n);
+          got.push(x);
+        }
+        const need = Object.entries(K.goods).map(([q, n]) => `${n} ${W.goodDef(q).name.toLowerCase()}`).join(' and ');
+        if (!got.length) return { ok: false, reason: `Copying a spell takes ${need}.` };
+        c.spells = (c.spells || []).concat(got);
+        W.advance(world, got.length * K.minutes);
+        lines.push(`${c.name} copies ${got.map((x) => S[x].name).join(' and ')} from the ${g.name.toLowerCase()} (${got.length * K.minutes} minutes).`);
+        if (got.length < can.length) lines.push(`Out of ink or paper: ${can.length - got.length} left uncopied.`);
         for (const w of why) lines.push(w);
       }
       for (const s of g.reveals || []) { W.setFlag(world, s); lines.push('You work out what the marks mean.'); }
-      W.removeGood(world, id, 1);
+      if (!g.teaches) W.removeGood(world, id, 1);
     } else return { ok: false, reason: 'It does nothing on its own.' };
     for (const l of lines) W.logLine(world, l, 'info');
     return { ok: true, lines };

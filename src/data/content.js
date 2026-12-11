@@ -289,7 +289,15 @@
       for (const w of m.weapons || []) if (!has(D.WEAPONS, w)) err(`monsters.${id}: weapon "${w}" is not in weapons.yaml`);
       for (const f of Object.keys(m.feats || {})) if (!has(D.FEATS, f)) err(`monsters.${id}: feat "${f}" is not in feats.yaml`);
       for (const f of m.featPrefs || []) if (!has(D.FEATS, f)) err(`monsters.${id}: featPrefs "${f}" is not in feats.yaml`);
-      for (const x of m.spells || []) spellOk(`monsters.${id}`, x);
+      for (const x of Array.isArray(m.spells) ? m.spells : Object.keys(m.spells || {})) spellOk(`monsters.${id}`, x);
+      if (m.spells && !Array.isArray(m.spells)) for (const [x, n] of Object.entries(m.spells)) if (!Number.isInteger(n) || n < 0) err(`monsters.${id}.spells.${x}: preps a whole number`);
+      if (m.book) {
+        const b = typeof m.book === 'string' ? { good: m.book } : m.book;
+        const g = ((W.items || {}).goods || {})[b.good];
+        if (!g || g.kind !== 'book' || !g.teaches) err(`monsters.${id}.book: "${b.good}" is not a book that teaches`);
+        if (b.chance != null && !(b.chance > 0 && b.chance <= 1)) err(`monsters.${id}.book: chance in (0, 1]`);
+        if (!m.spells) err(`monsters.${id}.book: only a caster carries one`);
+      }
       if (m.nouns) err(`monsters.${id}: nouns retired; list spells`);
       (m.powers || []).forEach((p, i) => powerOk(`monsters.${id}.powers[${i}]`, p));
       if (m.faction && !has(factions, m.faction)) err(`monsters.${id}: faction "${m.faction}" is not in factions.yaml`);

@@ -511,9 +511,39 @@ test('town: potions and books do what they say', () => {
   assert.equal(C.woundLoad(c), 2 - 1, 'a step better');
   World.addGood(w, 'tome_stone');
   const mage = World.party(w)[3];
+  w.supplies.components.ink = 0; w.supplies.components.paper = 0;
+  assert.equal(Town.useGood(w, 'tome_stone', mage).ok, false, 'no ink, no copy');
+  World.addGood(w, 'ink', 1); World.addGood(w, 'paper', 1);
+  const r = Town.useGood(w, 'tome_stone', mage);
+  assert.ok(r.ok);
+  assert.equal(mage.spells.filter((x) => ['stone_shot', 'pit'].includes(x)).length, 1, 'one spell for one ink and paper');
+  assert.equal(World.goodCount(w, 'tome_stone'), 1, 'the book is kept');
+  World.addGood(w, 'ink', 1); World.addGood(w, 'paper', 1);
   assert.ok(Town.useGood(w, 'tome_stone', mage).ok);
   assert.ok(mage.spells.includes('stone_shot') && mage.spells.includes('pit'));
-  assert.equal(World.goodCount(w, 'tome_stone'), 0);
+  assert.equal(Town.useGood(w, 'tome_stone', mage).ok, false, 'nothing left to copy');
+});
+
+test('enemy casters (M5): preps by tier or map; a pouch from its spells; its book', () => {
+  const E = B.Enemies;
+  const [hs] = E.makeMonster('goblinHighShaman');
+  const P = B.CONFIG.magic.prep.monster;
+  assert.equal(B.Magic.prepCount(hs, 'fire_bolt'), P[1]);
+  assert.equal(B.Magic.prepCount(hs, 'fireball'), P[3]);
+  B.Rand.seed(7);
+  const old = B.CONFIG.magic.pouch.perUnit;
+  B.CONFIG.magic.pouch.perUnit = 1;
+  const loot = B.Loot.fromFoe(hs);
+  B.CONFIG.magic.pouch.perUnit = old;
+  B.Rand.unseed();
+  const ids = loot.goods.map((g) => g.id);
+  assert.ok(ids.includes('book_high_shaman'), 'its book');
+  assert.ok(ids.some((g) => B.Items.componentOf(g)), 'components from its pouch');
+  const [dr] = E.makeMonster('drake');
+  B.CONFIG.magic.pouch.perUnit = 1;
+  const dl = B.Loot.fromFoe(dr);
+  B.CONFIG.magic.pouch.perUnit = old;
+  assert.ok(!dl.goods.some((g) => B.Items.componentOf(g.id) && !(B.Enemies.MONSTERS.drake.parts || {})[g.id]), 'a beast has no pouch');
 });
 
 // ---- XP --------------------------------------------------------------------------------------------------------------------

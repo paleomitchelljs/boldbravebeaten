@@ -2995,3 +2995,10 @@ Pace: lab_centre 187, lab_road_n 70, lab_road_s 133. Crawl not run.
 | `CONFIG.magic.prep.quick` | 0.5 a rank | OVERHAUL.md design (halved per rank). Unsimmed: M9 |
 | `CONFIG.magic.prep.thrift` | I: a common; II: + a moderate | OVERHAUL.md default D. Unsimmed: M9 component supply |
 | Quick Prep, Thrift ranks | novice, apprentice | Cheap so a level-1 caster can take school feat + one; revisit with M9 |
+
+## Magic M5: enemy casters (2026-12-10, not simmed)
+| Number | Value | Evidence |
+|---|---|---|
+| `CONFIG.magic.prep.monster` | I 3, II 2, III 1, IV 1 | Default D; a boss's one Fireball is a set piece. M9 |
+| `CONFIG.magic.pouch.perUnit` | 0.25 | Default D: about one unit a tier-I spell known every two kills. M9 component supply |
+| `CONFIG.magic.copy` | 60 min, 1 ink, 1 paper | OVERHAUL.md design |

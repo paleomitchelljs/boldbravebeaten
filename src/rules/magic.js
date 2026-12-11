@@ -187,9 +187,17 @@
     return Object.entries(c.preps || {}).filter(([, n]) => n > 0).map(([key, n]) => Object.assign({ key, n }, parseKey(key)))
       .filter((p) => SPELLS()[p.id]).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || a.boost - b.boost);
   }
-  // Stock preps for every spell the caster knows (a monster's carried casts; tests).
+  // Stock preps for every spell the caster knows (a monster's carried casts; tests): n each, or by tier
+  // (CONFIG.magic.prep.monster).
   function stockPreps(c, n) {
-    for (const id of known(c)) addPrep(c, id, 0, n == null ? PREP().monster : n);
+    for (const id of known(c)) addPrep(c, id, 0, n == null ? PREP().monster[SPELLS()[id].tier || 1] || 1 : n);
+  }
+  // A good that serves a component unit at its asked grade, the least (lowest grade, then cheapest): a pouch's find.
+  function leastGood(u) {
+    const goods = ((G.Content && G.Content.world.items) || {}).goods || {};
+    const ids = Object.keys(goods).filter((g) => Items().componentServes(g, u.kind, u.grade) === 0);
+    ids.sort((x, y) => (goods[x].value || 0) - (goods[y].value || 0));
+    return ids[0] || null;
   }
   // Can `c` learn spell `id`? null, or why not: a signature needs its school's feat (feats.yaml `school`).
   function schoolFeat(school) {
@@ -1082,5 +1090,5 @@
     return lines;
   }
 
-  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

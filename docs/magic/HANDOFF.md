@@ -16,13 +16,14 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
 - [ ] Not built: Ethereal, Counterspell, Reflect (reactions); Focus Bond (audit: delete); Mysticism's unlocking and
   foresight spells (OVERHAUL.md).
 - [ ] Not simmed: named spell numbers (OVERHAUL.md M9); Overchannel; arena mage has no castable spell; prep times and
-  monster preps (3 of each spell, `CONFIG.magic.prep.monster`, till M5).
+  monster preps (by tier, `CONFIG.magic.prep.monster`); pouch yield per fight.
 - [ ] M3 defaults to confirm: preps live on their maker (`c.preps`), not the shared pack; a new hero starts with 2 of
   each spell known; Channel now pours stamina into an ally (no pools to fill); Overchannel casts an unprepped known
   spell for 2 harm a tier; feats' old `cost` and gear `prepCut` and Familiar cut prep time; backlash against tier x 2.
 - [ ] Ritual components (`CONFIG.ritual.components`: ink, candle, chalk...) are still apart from the spell components
   goods; fold in at M7.
 - [ ] M4 defaults to confirm: Quick Prep and Thrift 2 ranks each from novice, needing the school feat; signatures gated at learning only (prep and cast of a known one need nothing more); monsters exempt; Hexer dropped, Blessing and Cleansing now double durations, Firestorm +2 magnitude; Enchantment's tree has only the school three.
+- [ ] M5 defaults to confirm: monster preps I 3, II 2, III 1, IV 1; pouch 25% a component unit of each spell known; book drops (bosses always, shamans 20-50%); books copied and kept (old primers no longer used up), an hour and ink and paper a spell.
 - [ ] Lost with the words (M2): free modifiers (Far, Long, Strong, Wide on any spell), area wither (Take Life Wide),
   Summon + Bind bound summons (now Living Flame only). Back as spells or school feats if wanted (M4).
 - [ ] Review §19 soft cover, friendly fire adjacent (kept, modified); §22 healing marks (withdrawn).

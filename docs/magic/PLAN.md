@@ -18,7 +18,7 @@ bearer can do, never their pool.
 - [ ] 1.4 Rulings list.
 
 ## 2. Casters that fight
-- [ ] 2.1 AI casts: words, targets, overchannel (own sight only).
+- [x] 2.1 AI casts: words, targets, overchannel (own sight only). Done through OVERHAUL M2-M5: `ai.js castChoice` casts from preps, weighs Overchannel (`overDebt`), sees only its foes.
 - [ ] 2.2 Arena mage with castable spells; caster archetype in `sim/lib.js`.
 - [ ] 2.3 Measure casters' tiers (now M 1.4-2.5) and Arcane's cost (F11).
 

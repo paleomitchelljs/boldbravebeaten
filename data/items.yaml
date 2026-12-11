@@ -6,7 +6,7 @@
 #   supply: engine: bandages | arrows | bodkins -> pooled in the party's supplies.
 #   oil: worked into the weapon in hand (Use), it lasts `coat.hits` landed blows: coat.slay [{trait, damage}] adds
 #     damage against foes with that trait, as a bane blade does.
-#   book: teaches: {spells: [ids]} (spells.yaml; copied into the reader's known spells) or reveals: [secret ids] (Lore), used up when read; or text: what it
+#   book: teaches: {spells: [ids]} (spells.yaml; each copied into the reader's known spells for CONFIG.magic.copy: an hour, ink and paper; the book kept) or reveals: [secret ids] (Lore), used up when read; or text: what it
 #     says, read as often as you like (sets: [flags] the first time).
 #   trinket: something worn: slot = a worn slot (rules.yaml game.wornSlots: head, neck, shoulders, cape, arms, hands,
 #     legs, feet) or ring (either ring slot); attrs {SPD: 1}; ap: extra AP; effects: what it does (see
@@ -80,13 +80,32 @@ goods:
   maze_journal:
     {name: Water-stained journal, kind: book, value: 1, rarity: common, text: "Most pages have run. One line is still clear: \"This oil should help if we lose control of the golem.\"", blurb: "A few pages in a cramped hand."}
   tome_ember:
-    {name: "Charred primer: Fire", kind: book, value: 150, rarity: rare, teaches: {spells: [fire_bolt, kindle]}, blurb: "Teaches Fire Bolt and Kindle to one reader."}
+    {name: "Charred primer: Fire", kind: book, value: 150, rarity: rare, teaches: {spells: [fire_bolt, kindle]}, blurb: "Teaches Fire Bolt and Kindle."}
   tome_roots:
-    {name: "Hedge-witch's notes: Mind", kind: book, value: 150, rarity: rare, teaches: {spells: [calm, goad]}, blurb: "Teaches Calm and Goad to one reader."}
+    {name: "Hedge-witch's notes: Mind", kind: book, value: 150, rarity: rare, teaches: {spells: [calm, goad]}, blurb: "Teaches Calm and Goad."}
   tome_stone:
-    {name: "Mason's rhymes: Earth", kind: book, value: 150, rarity: rare, teaches: {spells: [stone_shot, pit]}, blurb: "Teaches Stone Shot and Pit to one reader."}
+    {name: "Mason's rhymes: Earth", kind: book, value: 150, rarity: rare, teaches: {spells: [stone_shot, pit]}, blurb: "Teaches Stone Shot and Pit."}
   tome_still:
-    {name: "A hush of words: Force", kind: book, value: 200, rarity: rare, teaches: {spells: [force_bolt, shield]}, blurb: "Teaches Force Bolt and Shield to one reader."}
+    {name: "A hush of words: Force", kind: book, value: 200, rarity: rare, teaches: {spells: [force_bolt, shield]}, blurb: "Teaches Force Bolt and Shield."}
+  # Casters' books (OVERHAUL.md M5): monsters.yaml `book`.
+  book_dread_shaman:
+    {name: Dread shaman's bone-book, kind: book, value: 120, rarity: rare, teaches: {spells: [rot, poison, miasma]}, blurb: "Bark pages stitched with sinew; the marks are scratched, not inked."}
+  book_goblin_shaman:
+    {name: Goblin shaman's fire-slate, kind: book, value: 60, rarity: uncommon, teaches: {spells: [fire_bolt, kindle]}, blurb: "Two slates bound with wire, the marks scorched in."}
+  book_high_shaman:
+    {name: The high shaman's ledger, kind: book, value: 400, rarity: very rare, teaches: {spells: [fire_bolt, kindle, burning_ground, fireball]}, blurb: "Soot-black leather; the last pages are still warm."}
+  book_kobold_shaman:
+    {name: Kobold shaman's scrolls, kind: book, value: 90, rarity: uncommon, teaches: {spells: [frost_bolt, rime, ice_sheet]}, blurb: "Tight little scrolls in a frost-rimed tube."}
+  book_kobold_elder:
+    {name: Kobold elder's scrolls, kind: book, value: 200, rarity: rare, teaches: {spells: [heal, mending_circle, strength, miasma]}, blurb: "Herb-stained, with a cure scratched beside each."}
+  book_kobold_high:
+    {name: The high shaman's storm-roll, kind: book, value: 600, rarity: very rare, teaches: {spells: [thunderbolt, ice_sheet, mending_circle]}, blurb: "One long roll; the ink crackles faintly."}
+  book_venril:
+    {name: Venril's grave-book, kind: book, value: 500, rarity: very rare, teaches: {spells: [grave_chill, wither, raise_dead, ward_death, ward_fear]}, blurb: "Pages of something that is not paper."}
+  book_giant_magus:
+    {name: The giants' magus's tome, kind: book, value: 500, rarity: very rare, teaches: {spells: [fireball, force_bolt]}, blurb: "A giant's book: each page a hand wide and an arm long."}
+  book_necromancer:
+    {name: A patient necromancer's notes, kind: book, value: 100, rarity: uncommon, teaches: {spells: [grave_chill, wither]}, blurb: "Neat, dated, and very patient."}
   sash_quick:
     {name: Courier's sash, kind: trinket, slot: waist, attrs: {SPD: 1}, value: 220, rarity: rare, blurb: "+1 SPD."}
   ring_iron:
