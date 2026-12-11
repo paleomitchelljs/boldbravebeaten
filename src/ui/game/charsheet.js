@@ -229,7 +229,19 @@
       h('span', null, `${G.CONFIG.magic.forms[p.form].name} of ${S.spells[p.id].name}${p.boost ? ` +${p.boost}` : ''} ×${p.n}`),
       others.length ? h('select', { 'aria-label': 'Give to', onchange: (e) => { const to = game.world.chars[e.target.value]; if (!to) return; const r = G.Town.givePrep(game.world, c, to, p.key); toast(r.ok ? `${to.name} takes it.` : r.reason); game.render(); } },
         [h('option', { value: '' }, 'Give to…')].concat(others.map((x) => h('option', { value: x.id }, x.name)))) : null);
+    // Laying magic on the map (M7): a prepped rune or ward, or a circle, where the party stands.
+    const L = G.CONFIG.magic.lay;
+    const lays = editable && game.world.explore ? Object.entries(L.kinds).filter(([, K]) => C.rank(c, K.feat)).map(([kind, K]) => {
+      const go = (key) => { const r = G.Town.lay(game.world, c, kind, key); toast(r.ok ? r.lines[0] : r.reason); game.render(); };
+      if (!K.shape) return h('button', { class: 'small', title: `${K.units.join(', ')}; ${K.minutes} minutes`, onclick: () => go(null) }, `Lay ${K.name.toLowerCase()}`);
+      const mine = carried.filter((p) => !p.form && S.spells[p.id].shape === K.shape);
+      return mine.length ? h('select', { class: 'small', 'aria-label': `Lay a ${K.name.toLowerCase()}`, onchange: (e) => e.target.value && go(e.target.value) },
+        [h('option', { value: '' }, `Lay ${K.name.toLowerCase()}…`)].concat(mine.map((p) => h('option', { value: p.key }, `${S.spells[p.id].name}${p.boost ? ` +${p.boost}` : ''}`)))) : null;
+    }).filter(Boolean) : [];
+    const laid = editable ? G.Town.laidHere(game.world).filter((l) => l.owner === c.id) : [];
     return h('div', { class: 'stack tight' },
+      lays.length ? h('div', { class: 'row wrap small' }, h('span', { class: 'label' }, 'Lay here'), lays) : null,
+      laid.length ? h('p', { class: 'small muted' }, `Laid: ${laid.map((l) => `${L.kinds[l.kind].name.toLowerCase()}${l.spell ? ` (${S.spells[l.spell].name})` : ''} at ${l.place} ${l.x},${l.y}`).join('; ')}`) : null,
       forms.length ? h('div', { class: 'stack tight' }, h('span', { class: 'label' }, 'Potions, scrolls, talismans'), forms.map(formRow)) : null,
       h('div', { class: 'row spread small' }, h('span', null, `${known.length} spells known · ${carried.reduce((t, p) => t + p.n, 0)} preps carried`),
         tip('A prep is one casting made ready from components, out of a fight; only its maker casts it. Time and components rise with the tier. A finer component of the asked kind stands in and boosts the spell (+magnitude, +beats).', 'Preps')),

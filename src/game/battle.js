@@ -134,6 +134,45 @@
       if (foes.some((fo) => G.Traps.knows(c.def, fo))) f.knownBy.push('enemy');
     }
   }
+  // Magic laid on the map (OVERHAUL.md M7) inside the arena: a rune hidden on its square, a ward zone warding the
+  // party standing in it, a binding circle rooting outsiders, a summoning circle remembered for summons (enc.circles).
+  function layLaid(world, enc, arena, members, foes) {
+    const L = G.CONFIG.magic.lay;
+    world.laid = (world.laid || []).filter((l) => l.until > world.minutes);
+    enc.circles = [];
+    const near = (c, x, y, r) => enc.pos[c.id] && G.Combat.dist(enc.pos[c.id], { x, y }) <= r;
+    for (const l of world.laid) {
+      if (l.place !== arena.place) continue;
+      const x = l.x - arena.ox, y = l.y - arena.oy;
+      if (x < 0 || y < 0 || x >= arena.w || y >= arena.h) continue;
+      const owner = world.chars[l.owner];
+      const r = L.kinds[l.kind].radius;
+      const o = l.spell && owner ? G.Magic.makeOption(owner, l.spell, { boost: l.boost }) : null;
+      if (l.kind === 'rune' && o) {
+        const s = o.spell;
+        const f = G.Terrain.add(enc, x, y, 'rune', { elem: s.elem, mag: s.magnitude, owner: l.owner, side: 'party', hidden: true });
+        if (f) { f.radius = s.radius; f.condMag = s.condMag; f.terrain = s.terrain; f.ground = s.ground; f.laid = l.id; }
+      } else if (l.kind === 'ward' && o) {
+        const s = o.spell;
+        for (const m of members) if (near(m, x, y, r)) {
+          G.Conditions.add(m, 'warded', { beats: Math.round((s.beats || 3) * L.wardMult), mag: s.condMag, kind: s.ward, pool: s.ward === 'magic' ? s.magnitude * 3 : null, src: l.owner });
+          G.Combat.log(enc, `The ward zone wraps ${m.name} (${o.label}).`, 'pass');
+        }
+      } else if (l.kind === 'binding') {
+        for (const f of foes) if (near(f, x, y, r) && G.Magic.outsider(f)) {
+          G.Conditions.add(f, 'rooted', { beats: L.bindBeats, mag: 1, src: l.owner });
+          G.Combat.log(enc, `The binding circle holds ${f.name} where it stands.`, 'hit');
+        }
+      } else if (l.kind === 'summoning') enc.circles.push({ kind: 'summoning', owner: l.owner, x, y, r });
+    }
+  }
+  // After the fight: a laid rune that sprang is gone from the map.
+  function writeBackLaid(world, b) {
+    if (!b.arena || b.arena.place !== world.place || !b.enc.tiles) return;
+    const left = new Set(G.Terrain.all(b.enc).filter((t) => t.f.kind === 'rune' && t.f.laid).map((t) => t.f.laid));
+    const A = b.arena;
+    world.laid = (world.laid || []).filter((l) => l.kind !== 'rune' || l.place !== A.place || l.x < A.ox || l.y < A.oy || l.x >= A.ox + A.w || l.y >= A.oy + A.h || left.has(l.id));
+  }
   function trapsKnownBy(enc, foes) {
     for (const t of G.Terrain.all(enc)) if (t.f.kind === 'trap' && t.f.def && foes.some((fo) => G.Traps.knows(t.f.def, fo)) && !t.f.knownBy.includes('enemy')) t.f.knownBy.push('enemy');
   }
@@ -224,6 +263,7 @@
       const joinIds = new Set(joined.flatMap((j) => j.ids));
       placeOnArena(enc, arena, members.map((c) => c.id), foes.filter((f) => !joinIds.has(f.id)).map((f) => f.id), joined);
       layTraps(world, enc, arena, foes);
+      layLaid(world, enc, arena, members, foes);
     }
     // The side caught off guard starts late: CONFIG.clock.surprise ticks, more against an ambusher (factor: what it
     // keeps, ambushFactor: 0.5 → ×1, 0.25 → ×1.5, 0 → ×2).
@@ -410,6 +450,7 @@
     if (out.result === 'won') out.lines.push(...saveFallen(enc, t.characters));
     Combat.cleanup(enc, t.characters);
     writeBackTraps(world, b);
+    writeBackLaid(world, b);
     const foes = Object.values(b.foes).filter((f) => !f.conjured);
     if (out.result === 'won') {
       const fallen = foes;

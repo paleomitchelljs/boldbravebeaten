@@ -1187,16 +1187,30 @@
       name: Binding Circle
       branch: circle
       ranks: [novice]
-      requires: [["ritualist:1"]]
-      effect: Prepare binding runes for summons
-      auto: false
+      requires: [["skill:arcane:2"]]
+      effect: "Lay a binding circle on the map (30 min; salt, salt, moderate silver): for a day, outsiders standing in it as a fight starts are rooted 3 beats. Also the Summon ritual"
+      auto: true
+    summoning_circle:
+      name: Summoning Circle
+      branch: circle
+      ranks: [apprentice]
+      requires: [["skill:arcane:3"]]
+      effect: "Lay a summoning circle on the map (30 min; salt, clay, moderate silver): for a day, what you summon from inside it comes bound and stays twice as long"
+      auto: true
+    trap_runes:
+      name: Trap Runes
+      branch: circle
+      ranks: [novice]
+      requires: [["skill:arcane:2"]]
+      effect: "Lay a prepped glyph on the map square you stand on (10 min): hidden for a day, it springs on a foe who steps there in a fight"
+      auto: true
     warding:
       name: Warding
       branch: circle
       ranks: [apprentice]
-      requires: [["ritualist:1"]]
-      effect: "Wards, barriers, and magical traps"
-      auto: false
+      requires: [["skill:arcane:2"]]
+      effect: "Lay a prepped ward on the map as a ward zone (10 min): for a day, the party within 2 squares as a fight starts is warded, twice as long. Also the Prepare ritual"
+      auto: true
     rite_of_healing:
       name: Rite of Healing
       branch: rites

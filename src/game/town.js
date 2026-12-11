@@ -249,6 +249,49 @@
     return { ok: true, made: made.length, minutes, lines: [line] };
   }
 
+  // Spend component units ([{kind, grade}]) from the party's stock, each the least good that serves it (an exact grade
+  // first). Nothing spent if any is short: returns why, else null.
+  function spendUnits(world, units) {
+    const stock = componentStock(world);
+    const use = [], short = [];
+    for (const u of units) {
+      const ok = (x, exact) => stock[x] > 0 && (exact ? G.Items.componentServes(x, u.kind, u.grade) === 0 : G.Items.componentServes(x, u.kind, u.grade) != null);
+      const g = Object.keys(stock).find((x) => ok(x, true)) || Object.keys(stock).find((x) => ok(x, false));
+      if (!g) { short.push(u.kind); continue; }
+      stock[g]--; use.push(g);
+    }
+    if (short.length) return `Short of ${[...new Set(short)].join(', ')}.`;
+    for (const g of use) W.removeGood(world, g, 1);
+    return null;
+  }
+
+  // Magic laid on the map (OVERHAUL.md M7; CONFIG.magic.lay): where the party stands, out of a fight. A rune or a ward
+  // zone spends one of `c`'s preps of that shape (`key`); a circle spends components. world.laid holds it till
+  // `lasts` runs out or a rune springs.
+  function lay(world, c, kind, key) {
+    const L = G.CONFIG.magic.lay, K = L.kinds[kind], M = G.Magic;
+    if (!K) return { ok: false, reason: 'Nothing to lay.' };
+    if (world.battle) return { ok: false, reason: 'Not in a fight.' };
+    if (!world.explore) return { ok: false, reason: 'Only out on the map.' };
+    if (!C.rank(c, K.feat)) return { ok: false, reason: `${c.name} lacks ${(G.DATA.FEATS[K.feat] || {}).name || K.feat}.` };
+    let spell = null, boost = 0;
+    if (K.shape) {
+      const p = key && M.parseKey(key);
+      if (!p || p.form || !M.knows(c, p.id) || M.spellDef(p.id).shape !== K.shape) return { ok: false, reason: `Choose a ${K.shape} ${c.name} has prepped.` };
+      if (!M.spendPrep(c, key)) return { ok: false, reason: `${c.name} has none prepped.` };
+      spell = p.id; boost = p.boost;
+    } else {
+      const why = spendUnits(world, K.units.map((u) => { const [k, g] = u.split('/'); return { kind: k, grade: g ? +g : 1 }; }));
+      if (why) return { ok: false, reason: why };
+    }
+    W.advance(world, K.minutes);
+    (world.laid = world.laid || []).push({ id: G.Items.uid('lay'), kind, owner: c.id, spell, boost, place: world.place, x: world.explore.x, y: world.explore.y, until: world.minutes + L.lasts });
+    const line = `${c.name} lays a ${K.name.toLowerCase()}${spell ? ` (${M.spellDef(spell).name})` : ''} here: ${K.minutes} minutes; it lasts a day${kind === 'rune' ? ' or till sprung' : ''}.`;
+    W.logLine(world, line, 'info');
+    return { ok: true, lines: [line] };
+  }
+  const laidHere = (world) => (world.laid || []).filter((l) => l.until > world.minutes);
+
   // Charge Item (OVERHAUL.md M6): put charges of a known spell into an item `c` wears or holds (an armor piece, a
   // shield, a weapon, a trinket): charges × the prep's time and components (no stand-in boost). A fresh charge replaces
   // an old one. Anyone wielding it uses it.
@@ -258,16 +301,8 @@
     if (!n) return { ok: false, reason: `${c.name} lacks Charge Item.` };
     if (!M.knows(c, id)) return { ok: false, reason: `${c.name} doesn't know that spell.` };
     if (!item) return { ok: false, reason: 'No item.' };
-    const units = [].concat(...Array.from({ length: n }, () => M.unitsOf(id)));
-    const stock = componentStock(world);
-    const use = [], short = [];
-    for (const u of units) {
-      const g = Object.keys(stock).filter((x) => stock[x] > 0 && G.Items.componentServes(x, u.kind, u.grade) === 0)[0] || Object.keys(stock).filter((x) => stock[x] > 0 && G.Items.componentServes(x, u.kind, u.grade) != null)[0];
-      if (!g) { short.push(u.kind); continue; }
-      stock[g]--; use.push(g);
-    }
-    if (short.length) return { ok: false, reason: `Short of ${[...new Set(short)].join(', ')}.` };
-    for (const g of use) W.removeGood(world, g, 1);
+    const why = spendUnits(world, [].concat(...Array.from({ length: n }, () => M.unitsOf(id))));
+    if (why) return { ok: false, reason: why };
     const minutes = n * M.prepMinutes(c, id);
     W.advance(world, minutes);
     item.charged = { spell: id, n };
@@ -303,5 +338,5 @@
     return { ok: true, gold: n * B.gold, lines };
   }
 
-  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood, prep, givePrep, chargeItem, componentStock };
+  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood, prep, givePrep, chargeItem, spendUnits, lay, laidHere, componentStock };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

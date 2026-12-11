@@ -1032,10 +1032,13 @@
       }
       case 'summon': {
         if (!G.Terrain.passable(enc, at.x, at.y) || occupied(enc, chars, at.x, at.y)) return log(`${a.name}'s ${o.label} fizzles — no room.`, 'fizzle');
-        const c = summon(enc, chars, a, s, at);
+        // Called from inside the caster's own summoning circle (OVERHAUL.md M7): bound, and twice as long.
+        const circle = (enc.circles || []).find((q) => q.kind === 'summoning' && q.owner === a.id && enc.pos[a.id] && G.Combat.dist(enc.pos[a.id], q) <= q.r);
+        const ss = circle ? Object.assign({}, s, { bound: true, beats: (s.beats || 4) * 2 }) : s;
+        const c = summon(enc, chars, a, ss, at);
         if (!c) return log(`${a.name}'s ${o.label} fizzles.`, 'fizzle');
         const p = enc.pos[c.id];
-        return log(`${a.name} casts ${o.label}: ${c.name} appears at (${p.x + 1}, ${p.y + 1}) for ${c.conjured.beats} beats${s.bound ? ', bound' : ', unbound and raging'}.`, 'hit');
+        return log(`${a.name} casts ${o.label}${circle ? ' from the circle' : ''}: ${c.name} appears at (${p.x + 1}, ${p.y + 1}) for ${c.conjured.beats} beats${ss.bound ? ', bound' : ', unbound and raging'}.`, 'hit');
       }
       case 'dispel': {
         // Dispel: every spell on a creature (curses, charms, boons, wards), or every spell laid on the squares

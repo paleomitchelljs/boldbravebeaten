@@ -345,6 +345,22 @@
       // PROVISIONAL (OVERHAUL.md M6): general preps. `feat` to make one, `cost` times the prep's time and components,
       // `shapes` it takes (none: any), `self` works on its user alone, `ticks` its own (else the spell's), `held` needs
       // no free hand.
+      // PROVISIONAL (OVERHAUL.md M7): magic laid on a map square, out of a fight. `kinds`: the feat, what it takes (a
+      // prep of a `shape`, or component `units`), its `minutes`, the `radius` it reaches; each lasts `lasts` minutes or
+      // till sprung. A rune springs on a foe; a ward zone wards the party standing in it as a fight starts (beats x
+      // `wardMult`); a binding circle roots outsiders in it for `bindBeats`; a summons called from inside a summoning
+      // circle comes bound and stays twice as long.
+      lay: {
+        lasts: 1440,
+        wardMult: 2,
+        bindBeats: 3,
+        kinds: {
+          rune: { name: 'Trap rune', feat: 'trap_runes', shape: 'rune', minutes: 10, radius: 0 },
+          ward: { name: 'Ward zone', feat: 'warding', shape: 'ward', minutes: 10, radius: 2 },
+          binding: { name: 'Binding circle', feat: 'binding_circle', units: ['salt', 'salt', 'silver/2'], minutes: 30, radius: 1 },
+          summoning: { name: 'Summoning circle', feat: 'summoning_circle', units: ['salt', 'clay', 'silver/2'], minutes: 30, radius: 1 },
+        },
+      },
       // Charge Item (M6): charges a rank; a weapon's spell of these shapes fires on a hit, any other is an item action.
       charge: { per: { 1: 3, 2: 5 }, onHit: ['bolt', 'bane'] },
       forms: {
@@ -832,6 +848,7 @@
     'Ghosts (the user, 2026-11-08): only spells and magical weapons touch one; its touch (Grave Chill, a power of its own) passes armor and takes stamina only, half the magnitude, never an attribute: it can exhaust you, not kill you. Shield (3 × magnitude points against spells and missiles) soaks it; Ward against Death keeps it off altogether. A named ghost is not built.',
     'Raise (the user, 2026-11-08): Raise Dead on a corpse raises a skeleton; Raise the Flesh (necromancy feat) a zombie; Raise the Wrapped Dead a mummy. It fights for the caster for the rest of the fight and falls when the caster does. Call Back (and Lifegift) calls back an ally dead within the window (CONFIG.magic.revive); Heal does not. Walls: Wall of Stone, Fire, Ice, Storm, Force.',
     'Binding (the user, 2026-11-08): Hold paralyzes a foe for a round (CON resists); Enthrall charms the living (free, ends on harm); Command Undead commands the undead and Bind Outsider an outsider (the caster concentrates); Name-Binding holds one whose name the caster knows, +3 to the contest (CONFIG.magic.nameBonus).',
+    'Laid magic (OVERHAUL.md M7): on the map square the party stands on, for a day. Trap Runes lays a prepped glyph (hidden; springs on a foe; gone when sprung); Warding a prepped ward as a zone (the party within 2 as a fight starts is warded, twice as long); Binding Circle (salt, salt, silver) roots outsiders within 1 for 3 beats; Summoning Circle (salt, clay, silver) makes the owner\'s summons from inside it bound and twice as long.',
     'General preps and charges (OVERHAUL.md M6): Brew Potions, Scribe Scrolls and Make Talismans prep a spell as a potion (a boon, heal or ward, drunk on oneself), a scroll (any spell, read) or a talisman (a ward or boon, held up, no free hand) at twice the time and components; anyone carrying one uses it, no backlash, and it can be handed over. Charge Item puts 3 charges (5 at rank II) of a known spell in a worn or held item at that many preps: a weapon\'s bolt or bane fires on a hit, any other spell is an item action; charges never come back.',
     'Enemy casters (OVERHAUL.md M5): a fallen caster leaves a pouch (each component unit of each spell it knows at a 25% chance, the least good that serves) unless a beast, and maybe its book. A spell book is copied, not used up: an hour, 1 ink and 1 paper a spell.',
     'Schools (OVERHAUL.md M4, the user 2026-12-10): a feat tree a school (Necromancy, Abjuration, Enchantment, Summoning, Mysticism, Elemental), all counted together for tier with Casting and Ritual. Its school feat (Necromancer, Abjurer, Enchanter, Summoner, Mystic, Elementalist) is needed to learn its three signatures (a book teaching one keeps it back). Quick Prep (2 ranks): the school\'s spells take half the prep time a rank (gear and a familiar cut first, floor a quarter; never under a minute). Thrift (2 ranks): rank I waives one common component a prep, rank II a moderate too (a unit the stock lacks goes first). Others strengthen the spells they match (feats.yaml `spell`): Grave Touch, Turn the Dead, Mending Hands, Wide Mercy, zombies, mummies, ghosts, Command Undead, Call Back (half time) in Necromancy; Cleansing (wards twice as long), Banisher in Abjuration; Binder, Long Summons in Summoning; Blessing (ally boons twice as long) in Mysticism; Fire Affinity, Kindling, Cauterize, Firestorm (+2 Fireball and Falling Fire), Ember Heart, Living Flame in Elemental. Hexer gone (Quick Prep covers it).',

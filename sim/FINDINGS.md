@@ -3009,3 +3009,10 @@ Pace: lab_centre 187, lab_road_n 70, lab_road_s 133. Crawl not run.
 | `CONFIG.magic.forms.*.cost` | x2 | OVERHAUL.md Unsure list (default D) |
 | potion, talisman `ticks` | 5 | A boon's own cast ticks (spells.yaml shapes) |
 | `CONFIG.magic.charge.per` | I 3, II 5 | OVERHAUL.md default D |
+
+## Magic M7: laid magic (2026-12-10, not simmed)
+| Number | Value | Evidence |
+|---|---|---|
+| `CONFIG.magic.lay.lasts` | 1440 min | OVERHAUL.md design (a day) |
+| ward zone radius, `wardMult` | 2, x2 | Matches ritual Prepare's doubling |
+| `bindBeats` | 3 | A bane's default beats |
