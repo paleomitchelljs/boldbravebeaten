@@ -74,7 +74,7 @@ zhomelonga_05_muehe:
   name: "Muehe"
   title: "Priest of the Fire-Tongue"
   faction: "hegemony_temple"
-  sprite: {art: "venril", kind: "knight"}
+  sprite: {art: "dread-shaman", kind: "knight"}
   placeholder: true
   look: "Priest of the Fire-Tongue of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -91,7 +91,7 @@ zhomelonga_06_lasa:
   name: "Lasa"
   title: "Priest of the Fire-Tongue"
   faction: "hegemony_temple"
-  sprite: {art: "venril", kind: "knight"}
+  sprite: {art: "dread-shaman", kind: "knight"}
   placeholder: true
   look: "Priest of the Fire-Tongue of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -108,7 +108,7 @@ zhomelonga_07_malwea:
   name: "Malwea"
   title: "Scribe of the Hegemony"
   faction: "hegemony_court"
-  sprite: {art: "venril", kind: "knight"}
+  sprite: {art: "lizardfolk-alt-purple", kind: "knight"}
   placeholder: true
   look: "Scribe of the Hegemony of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -125,7 +125,7 @@ zhomelonga_08_sozhoma:
   name: "Sozhoma"
   title: "Scribe of the Hegemony"
   faction: "hegemony_court"
-  sprite: {art: "venril", kind: "knight"}
+  sprite: {art: "lizardfolk-alt-purple", kind: "knight"}
   placeholder: true
   look: "Scribe of the Hegemony of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}

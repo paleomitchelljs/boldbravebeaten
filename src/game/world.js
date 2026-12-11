@@ -146,6 +146,7 @@
       secrets: [], settings: { autoRoll: 'all', aiEnemies: true, gmView: false },
     };
     for (const f of S.flags || []) world.flags[f] = true;
+    for (const [id, n] of Object.entries(S.goods || {})) addGood(world, id, n);
     for (const spec of specs) {
       const c = makeCharacter(spec);
       world.chars[c.id] = c;

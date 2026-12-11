@@ -318,7 +318,11 @@
       // The camera may look three squares past an edge with a way out on it, to show the road leaving.
       // In the open world the camera keeps the party in the middle up to the edge: the next place shows past it.
       margin: p.world ? { l: 9, r: 9, t: 9, b: 9 } : Explore.exits(w.place).reduce((m, e) => { if (e.dx < 0) m.l = 3; if (e.dx > 0) m.r = 3; if (e.dy < 0) m.t = 3; if (e.dy > 0) m.b = 3; return m; }, {}),
-      light: { x: ex.x, y: ex.y, r: Explore.lightRadius(w) },
+      // Light and vision (Explore.lightRadius): no circle outdoors or where the place is lit throughout; under a roof
+      // or ground the party's carried light and the place's own lights (lamps, braziers, lava).
+      light: Explore.litThroughout(w) ? null : { x: ex.x, y: ex.y, r: Explore.lightRadius(w) },
+      lights: Explore.litThroughout(w) ? null : Explore.lights(w.place),
+      glow: { x: ex.x, y: ex.y, r: Explore.lightRadius(w) },
       // The hour's light over the open world (calendar parts' `tint`); none under a roof or ground.
       ambient: G.Content.world.places[w.place] && G.Content.world.places[w.place].open && G.Calendar.tint ? G.Calendar.tint(w) : null,
       cam: { x: ex.x, y: ex.y },

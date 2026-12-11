@@ -41,8 +41,47 @@
   }
 
   const place = (world) => places()[world.place];
-  // How far the party sees: the place's look.light (an open court in daylight), else the torch's game.lightRadius.
-  const lightRadius = (world) => { const p = place(world); return (p && p.look && p.look.light) || cfg().lightRadius; };
+  // Light and vision (rules.yaml game.vision; the user, 2026-12-09). Outdoors (`open`) and in a place lit throughout
+  // (`look.lit`) there is no circle. Under a roof or ground the party sees its best carried light (pack goods of kind
+  // `light`), else `dark`, and whatever a map light lights within `sight`.
+  const vis = () => cfg().vision || {};
+  const outdoors = (world) => { const p = place(world); return !!(p && p.open); };
+  const litThroughout = (world) => { const p = place(world); return !!(p && (p.open || (p.look && p.look.lit))); };
+  function lightRadius(world) {
+    let r = vis().dark != null ? vis().dark : 1;
+    const goods = (G.Content.world.items || {}).goods || {};
+    for (const [id, n] of Object.entries((world.pack && world.pack.goods) || {})) if (n > 0 && goods[id] && goods[id].kind === 'light') r = Math.max(r, goods[id].light || 0);
+    return r;
+  }
+  // The place's own lights, [{x, y, r}]: a legend square's `light`, else vision.lights by its sprite; a ground's `light`.
+  const lightCache = {};
+  function lights(placeId) {
+    const p = places()[placeId];
+    if (!p || !p.map) return [];
+    const c0 = lightCache[placeId];
+    if (c0 && c0.map === p.map) return c0.list;
+    const g = grid(placeId), bySprite = vis().lights || {}, list = [];
+    for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+      const ch = g.rows[y][x], def = g.legend[ch];
+      const r = def ? (def.light != null ? def.light : bySprite[def.sprite] || 0) : ((groundOf(ch) || {}).light || 0);
+      if (r > 0) list.push(def ? { x, y, r } : { x, y, r, ground: true });
+    }
+    lightCache[placeId] = { map: p.map, list, lit: null };
+    return list;
+  }
+  // The squares the place's lights reach ("x,y" -> 1), each in its light's line of sight. Kept for the place.
+  function litSquares(world) {
+    const list = lights(world.place), c = lightCache[world.place];
+    if (!c) return {};
+    if (c.lit) return c.lit;
+    const g = here(world), lit = {};
+    for (const L of list) for (let y = L.y - L.r; y <= L.y + L.r; y++) for (let x = L.x - L.r; x <= L.x + L.r; x++) {
+      if (x < 0 || y < 0 || x >= g.w || y >= g.h || lit[posKey(x, y)]) continue;
+      if ((x - L.x) ** 2 + (y - L.y) ** 2 > L.r * L.r + 1) continue;
+      if (lineClear(world, L.x, L.y, x, y)) lit[posKey(x, y)] = 1;
+    }
+    return (c.lit = lit);
+  }
   const here = (world) => grid(world.place);
   const ents = (world, placeId) => W.mapState(world, placeId || world.place).ents;
   const posKey = (x, y) => x + ',' + y;
@@ -152,12 +191,17 @@
       ms.allSeen = 1;
       return;
     }
-    const r = lightRadius(world);
-    for (let y = ex.y - r; y <= ex.y + r; y++) {
-      for (let x = ex.x - r; x <= ex.x + r; x++) {
-        const g = here(world);
-        if (x < 0 || y < 0 || x >= g.w || y >= g.h) continue;
-        if ((x - ex.x) ** 2 + (y - ex.y) ** 2 > r * r + 1) continue;
+    // In sight and inside some light: the party's own, the place's lights, or a place lit throughout.
+    const r = lightRadius(world), whole = litThroughout(world);
+    const lit = whole ? null : litSquares(world);
+    const reach = whole || lights(world.place).length ? Math.max(r, vis().sight || 20) : r;
+    const g = here(world);
+    for (let y = ex.y - reach; y <= ex.y + reach; y++) {
+      for (let x = ex.x - reach; x <= ex.x + reach; x++) {
+        if (x < 0 || y < 0 || x >= g.w || y >= g.h || ms.seen[posKey(x, y)]) continue;
+        const d2 = (x - ex.x) ** 2 + (y - ex.y) ** 2;
+        if (d2 > reach * reach + 1) continue;
+        if (!whole && d2 > r * r + 1 && !lit[posKey(x, y)]) continue;
         if (lineClear(world, ex.x, ex.y, x, y)) ms.seen[posKey(x, y)] = 1;
       }
     }
@@ -1022,7 +1066,7 @@
   G.Explore = {
     serviceList,
     trapOf, live, learn, springTrap,
-    DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, placeAt,
+    DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, lights, litSquares, outdoors, litThroughout, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, placeAt,
     enter, leave, townStand, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
     levelAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
   };

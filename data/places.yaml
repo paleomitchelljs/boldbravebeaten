@@ -90,6 +90,8 @@ karvar:
           faction: merchants_guild
           buys: [good]
           stock:
+            - {good: torch}
+            - {good: lantern}
             - {good: bandage}
             - {good: arrows}
             - {good: salve}
@@ -145,7 +147,7 @@ mill_cellars:
   kind: dungeon
   blurb: Damp stone under the old mill, lizard-cut and older than Karvar. Crates, barrels, people who would rather you hadn't come, and a bricked arch in the north wall.
   level: 1
-  look: {wall: "#3a3634", floor: "#4a4640", ceiling: "#2a2826", fog: "#0a0908", torch: 1, tileset: orc_mine, light: 10}
+  look: {wall: "#3a3634", floor: "#4a4640", ceiling: "#2a2826", fog: "#0a0908", torch: 1, tileset: orc_mine}
   map:
     - "########N#############"
     - "########A#############"
@@ -191,7 +193,7 @@ karvar_shrines:
   kind: dungeon
   blurb: "Household shrines bricked up whole when Beitijava was cleared: lamps, urns, names on the shelves, and the families still in them."
   level: 2
-  look: {wall: "#3a3634", floor: "#46423a", ceiling: "#22201c", fog: "#08080a", torch: 1, tileset: orc_mine, light: 8}
+  look: {wall: "#3a3634", floor: "#46423a", ceiling: "#22201c", fog: "#08080a", torch: 1, tileset: orc_mine}
   map:
     - "##########################"
     - "##########################"
@@ -238,7 +240,7 @@ karvar_breach:
   kind: dungeon
   blurb: "A raw tunnel clawed through the cellar wall, reeking of musk. It goes down toward the gnolls' den."
   level: 3
-  look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0806", torch: 0, tileset: orc_mine, light: 6}
+  look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0806", torch: 0, tileset: orc_mine}
   map:
     - "################"
     - "################"
@@ -268,7 +270,7 @@ sarnak_fort:
   kind: dungeon
   blurb: "The upper floor of Chejeumu's old hero-hall, two blocks and a rope bridge. The Wet Road Company sleeps here, by its eggs."
   level: 3
-  look: {wall: "#5a6458", floor: "#6f7868", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: lakeland, light: 18}
+  look: {wall: "#5a6458", floor: "#6f7868", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: lakeland, lit: true}
   map:
     - "@@@@@@@@@@@@xxx@@@@@@@@@@@@"
     - "@.........n@xxx@n.......X.@"
@@ -305,7 +307,7 @@ chejeumu_cellars:
   kind: dungeon
   blurb: "Under the hero-hall: store-rooms half drowned, the raiders' loot-cache from the Wet Road barges, and an old froglok tomb-niche."
   level: 4
-  look: {wall: "#4a5450", floor: "#5a6458", ceiling: "#141c1c", fog: "#040808", torch: 1, tileset: lakeland, light: 10}
+  look: {wall: "#4a5450", floor: "#5a6458", ceiling: "#141c1c", fog: "#040808", torch: 1, tileset: lakeland}
   map:
     - "##############################"
     - "##############################"
@@ -350,7 +352,7 @@ orc_castle:
   kind: dungeon
   blurb: A moated stone fort that every orc calls a camp. Two hundred and fifty-nine years of ash jars, and a company still waiting to be paid.
   level: 5
-  look: {wall: "#283438", floor: "#24402f", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: orc_castle, light: 18}
+  look: {wall: "#283438", floor: "#24402f", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: orc_castle, lit: true}
   map:
     - "########################################################"
     - "########################################################"
@@ -457,7 +459,7 @@ orc_mines:
   kind: dungeon
   blurb: Iron galleries hacked from grey stone under the quarry. Froglok captives at the face, overseers with clubs. The company calls it debt-labour.
   level: 3
-  look: {wall: "#222426", floor: "#3a3c3e", ceiling: "#1a1b1c", fog: "#060606", torch: 1, tileset: orc_mine, light: 16}
+  look: {wall: "#222426", floor: "#3a3c3e", ceiling: "#1a1b1c", fog: "#060606", torch: 1, tileset: orc_mine, lit: true}
   map:
     - "####################################"
     - "####################################"
@@ -524,7 +526,7 @@ hr_den:
   kind: dungeon
   blurb: Warm, close tunnels under the hill, smelling of marrow and musk. Laughter carries a long way down here, and it means things.
   level: 4
-  look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0705", torch: 1, tileset: orc_mine, light: 9}
+  look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0705", torch: 1, tileset: orc_mine}
   map:
     - "####################################################"
     - "####.###########.##################.........########"
@@ -608,7 +610,7 @@ temple_maze:
   kind: dungeon
   blurb: Damp sandstone passages, winding back on themselves. The Suracayl live here.
   level: 2
-  look: {wall: "#a8926c", floor: "#8a7656", ceiling: "#2a3a22", fog: "#0c120a", torch: 1, tileset: temple_maze, light: 14}
+  look: {wall: "#a8926c", floor: "#8a7656", ceiling: "#2a3a22", fog: "#0c120a", torch: 1, tileset: temple_maze, lit: true}
   # Laid out by tools/labyrinth.js --seed 7 --cols 10 --rows 6 --loops 0.05 --wide 3 (three-square passages, the user,
   # 2026-10-31: the two-square ones were too narrow for the figures), then the letters filled in.
   map:
@@ -675,7 +677,7 @@ temple_court2:
   kind: dungeon
   blurb: A second court, nearly filled by a stepped pyramid with an altar on top.
   level: 3
-  look: {wall: "#cdb98a", floor: "#4d6a33", ceiling: "#2a3a22", fog: "#0c120a", torch: 1, tileset: temple_court, ground: ",", light: 20}
+  look: {wall: "#cdb98a", floor: "#4d6a33", ceiling: "#2a3a22", fog: "#0c120a", torch: 1, tileset: temple_court, ground: ",", lit: true}
   # A 3-square rind of grass round a 28-square pyramid: four tiers, each a riser (^) and a terrace two squares wide
   # (- : * &), each 3 squares in from the last. One stair design, two squares wide, on the south face of every tier
   # (the user: "a single, well-matched set of north-south stairs ... at all levels"): the way up zigzags from the west
@@ -757,7 +759,7 @@ temple_sewer:
   kind: dungeon
   blurb: Rank water under the temple. Slimed walkways, plank bridges, and things that live in both.
   level: 2
-  look: {wall: "#46503f", floor: "#3a4436", ceiling: "#101810", fog: "#060a06", torch: 1, tileset: temple_sewer, light: 7}
+  look: {wall: "#46503f", floor: "#3a4436", ceiling: "#101810", fog: "#060a06", torch: 1, tileset: temple_sewer}
   # A main channel from under the gatehouse east to a cistern, where a ring of planks runs round the drain down to the
   # ritual chamber; branches from under the labyrinth's well (south) and the pyramid's (north-east). The walkways stop
   # on one side or the other, so the bridges are the way through. Laid out with a throwaway script, then checked that
@@ -827,7 +829,7 @@ temple_ritual:
   kind: dungeon
   blurb: Rose stone deep under the temple. A shallow pool, a dais, and on the dais a great green orb with something in it.
   level: 5
-  look: {wall: "#806062", floor: "#244440", ceiling: "#1a2e2c", fog: "#081210", torch: 1, tileset: temple_ritual, light: 8}
+  look: {wall: "#806062", floor: "#244440", ceiling: "#1a2e2c", fog: "#081210", torch: 1, tileset: temple_ritual}
   # First laid out by assets/wip/temple-ritual/layout.js (the user's reference: assets/ideas/refs/ritual-chamber-reference.png),
   # then shrunk by hand to 11 by 10 (the user, 2026-10-25: tight round the Avatar, but room for a party to move). You
   # fall in from the sewer drain (one way) into the pool; the way out is the stair up to the palace.
@@ -864,7 +866,7 @@ temple_palace:
   kind: dungeon
   blurb: The palace east of the court. A gallery of statues, side chambers, a great hall with a throne.
   level: 4
-  look: {wall: "#b4a26a", floor: "#433d34", ceiling: "#2a2620", fog: "#0c0a08", torch: 1, tileset: temple_palace, light: 14}
+  look: {wall: "#b4a26a", floor: "#433d34", ceiling: "#2a2620", fog: "#0c0a08", torch: 1, tileset: temple_palace, lit: true}
   # assets/wip/temple-palace/layout.js. The user's references: assets/ideas/refs/palace-hall-reference.png (a raised
   # platform along the hall, a brazier, a great stone mask on the wall) and palace-throne-reference.png.
   map:
@@ -926,7 +928,7 @@ temple_palace_stair:
   kind: dungeon
   blurb: Nyumbe's stair behind the Empty Seat: two small rooms, sulphur in the air, and the ritual chamber at the bottom.
   level: 4
-  look: {wall: "#b4a26a", floor: "#433d34", ceiling: "#2a2620", fog: "#0c0a08", torch: 1, tileset: temple_palace, light: 9}
+  look: {wall: "#b4a26a", floor: "#433d34", ceiling: "#2a2620", fog: "#0c0a08", torch: 1, tileset: temple_palace}
   map:
     - "######################"
     - "######################"
@@ -973,7 +975,7 @@ temple_deep:
   kind: dungeon
   blurb: "Flooded caves running out under the Mother's Eye, warm near the vent and cold beyond. Something very large lives in the water."
   level: 6
-  look: {wall: "#806062", floor: "#244440", ceiling: "#1a2e2c", fog: "#081210", torch: 0, tileset: temple_ritual, light: 5}
+  look: {wall: "#806062", floor: "#244440", ceiling: "#1a2e2c", fog: "#081210", torch: 0, tileset: temple_ritual}
   map:
     - "####################################"
     - "####################################"
@@ -1016,7 +1018,7 @@ ember_hall:
   kind: dungeon
   blurb: "The Cinder goblins' outer caves in the foot of the rim: salt and stolen iron change hands here, and guides can be hired."
   level: 1
-  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt}
   map:
     - "##############################################################################"
     - "##############################################################################"
@@ -1144,7 +1146,7 @@ ember_warrens:
   kind: dungeon
   blurb: Low winding tunnels of black rock. Hidden doors, the barracks at the far end, and a drake that hunts in the dark.
   level: 2
-  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt}
   map:
     - "####################################################################"
     - "##########################B#########################################"
@@ -1236,7 +1238,7 @@ ember_lake:
   kind: dungeon
   blurb: A cavern of moving lava under a black roof. The only way across is a line of stones.
   level: 5
-  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt}
   map:
     - "############################################"
     - "############j##################y############"
@@ -1291,7 +1293,7 @@ ember_pit:
   kind: dungeon
   blurb: "The fire at the heart of the Forge-Hall is Pavur, an efreet bound into it three hundred years ago."
   level: 6
-  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt}
   map:
     - "######################"
     - "######################"
@@ -1328,7 +1330,7 @@ ember_barracks:
   kind: dungeon
   blurb: "The Ring's counting-house on the salt floor: scales, ledgers, ingots under guard, and Factor Bulale-Sozho."
   level: 2
-  look: {wall: "#6a6866", floor: "#57534f", ceiling: "#1a1614", fog: "#0e0a08", torch: 1, tileset: ember_masonry, light: 8}
+  look: {wall: "#6a6866", floor: "#57534f", ceiling: "#1a1614", fog: "#0e0a08", torch: 1, tileset: ember_masonry}
   map:
     - "####################################"
     - "####################################"
@@ -1379,7 +1381,7 @@ ember_gnomes:
   kind: dungeon
   blurb: A fort of dark stone, held by gnome miners cut off from the surface for eleven years. One gate faces the lava chasm, the other the goblins.
   level: 3
-  look: {wall: "#3e4044", floor: "#4a4a4c", ceiling: "#14141a", fog: "#0a0a0e", torch: 1, tileset: ember_gnome, light: 9}
+  look: {wall: "#3e4044", floor: "#4a4a4c", ceiling: "#14141a", fog: "#0a0a0e", torch: 1, tileset: ember_gnome}
   map:
     - "##########################################"
     - "################d#########################"
@@ -1437,7 +1439,7 @@ ember_castle:
   kind: dungeon
   blurb: "The deep caves of the Cinder goblins, round Chief Mboa's seat of black rock. A chimney climbs from here to the north rim."
   level: 3
-  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt}
   map:
     - "##############################################################################"
     - "##############################################################################"
@@ -1553,7 +1555,7 @@ ember_jail:
   kind: dungeon
   blurb: Cells and question rooms under the throne. A stair goes on down.
   level: 2
-  look: {wall: "#6a6866", floor: "#57534f", ceiling: "#1a1614", fog: "#0e0a08", torch: 1, tileset: ember_masonry, light: 8}
+  look: {wall: "#6a6866", floor: "#57534f", ceiling: "#1a1614", fog: "#0e0a08", torch: 1, tileset: ember_masonry}
   map:
     - "################################"
     - "################################"
@@ -1597,7 +1599,7 @@ ember_duct:
   kind: dungeon
   blurb: "Black glass, heat, and the Deep Door down to the Throat. A vent-shaft comes in from Thewe's tower."
   level: 5
-  look: {wall: "#1e1a1c", floor: "#2e2a2a", ceiling: "#0c0808", fog: "#100404", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#1e1a1c", floor: "#2e2a2a", ceiling: "#0c0808", fog: "#100404", torch: 1, tileset: ember_basalt}
   map:
     - "##############################.#####"
     - "#####k#########......#########/#####"
@@ -1666,7 +1668,7 @@ ember_kobolds:
   kind: dungeon
   blurb: "Inside the dome: the kobolds' pens and the Bell Hall, where the quota bell rings. Hot, loud, lit by lamps on poles."
   level: 4
-  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: ember_basalt}
   map:
     - "############################NN############################OO#########"
     - "############################..############################..#########"
@@ -1853,7 +1855,7 @@ ember_citadel:
   kind: dungeon
   blurb: "The fire giants' hall, built round the Great Furnace. Twenty smiths at their anvils. Guest-right is everything here."
   level: 7
-  look: {wall: "#2b2731", floor: "#37323e", ceiling: "#0c0b0e", fog: "#0c0608", torch: 1, tileset: ember_citadel, light: 9}
+  look: {wall: "#2b2731", floor: "#37323e", ceiling: "#0c0b0e", fog: "#0c0608", torch: 1, tileset: ember_citadel}
   map:
     - "##################################################N#########"
     - "##################################################.#########"
@@ -2024,7 +2026,7 @@ ember_lair:
   kind: dungeon
   blurb: "The crater inside the dome, open to the sky: the hoard on its basalt shelf, the Pyre of black glass, and the clutch in the deepest vent."
   level: 8
-  look: {wall: "#2a1e16", floor: "#3c2c22", ceiling: "#140604", fog: "#200604", torch: 1, tileset: ember_basalt, light: 12}
+  look: {wall: "#2a1e16", floor: "#3c2c22", ceiling: "#140604", fog: "#200604", torch: 1, tileset: ember_basalt}
   map:
     - "##################################"
     - "##################################"
@@ -2072,7 +2074,7 @@ ember_chimney:
   kind: dungeon
   blurb: "A crack in the rim rock climbing from the goblin caves to daylight, warm air breathing up it. Handholds worn by goblin feet."
   level: 4
-  look: {wall: "#3a2e2a", floor: "#4a3a32", ceiling: "#1a1412", fog: "#0a0606", torch: 0, tileset: ember_basalt, light: 6}
+  look: {wall: "#3a2e2a", floor: "#4a3a32", ceiling: "#1a1412", fog: "#0a0606", torch: 0, tileset: ember_basalt}
   map:
     - "############"
     - "############"
@@ -2117,7 +2119,7 @@ ember_gallery_x:
   kind: dungeon
   blurb: "A sealed gallery older than the giants' hall: lizard overseers of Mujumbua at their tally-desks, dead, and still counting."
   level: 6
-  look: {wall: "#3a3634", floor: "#4a4640", ceiling: "#2a2826", fog: "#0a0908", torch: 1, tileset: ember_masonry, light: 8}
+  look: {wall: "#3a3634", floor: "#4a4640", ceiling: "#2a2826", fog: "#0a0908", torch: 1, tileset: ember_masonry}
   map:
     - "########################"
     - "########################"
@@ -2175,6 +2177,8 @@ muawea:
           name: Lake goods
           buys: [good]
           stock:
+            - {good: torch}
+            - {good: lantern}
             - {good: bandage}
             - {good: arrows}
             - {good: salve}
@@ -2256,6 +2260,8 @@ zhomelonga:
           name: Grand market goods
           buys: [good]
           stock:
+            - {good: torch}
+            - {good: lantern}
             - {good: bandage}
             - {good: arrows}
             - {good: salve}
@@ -4059,7 +4065,7 @@ ih_mines:
   kind: dungeon
   blurb: "Sap tunnels from the fourth sack, shored with old timber, running under the Lines toward the hill. King Thaada's goblins live here and charge the king's toll."
   level: 3
-  look: {wall: "#4a4038", floor: "#5a5048", ceiling: "#1a1612", fog: "#080604", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#4a4038", floor: "#5a5048", ceiling: "#1a1612", fog: "#080604", torch: 1, tileset: ember_basalt}
   map:
     - "##############################"
     - "##############################"
@@ -4106,7 +4112,7 @@ ih_culvert:
   kind: dungeon
   blurb: "A culvert stair from the upper city down to the silted harbour. The ninth sack's children went down it, one rope at a time."
   level: 4
-  look: {wall: "#4a4a44", floor: "#5a5a52", ceiling: "#1a1a18", fog: "#060606", torch: 0, tileset: ember_masonry, light: 6}
+  look: {wall: "#4a4a44", floor: "#5a5a52", ceiling: "#1a1a18", fog: "#060606", torch: 0, tileset: ember_masonry}
   map:
     - "########################"
     - "########################"
@@ -4134,7 +4140,7 @@ ig_quiet:
   kind: dungeon
   blurb: "The old temple-hospice of Inggomi, swept and silent. The dead lie in rows until their hour comes. At dusk the choir sings, and the song is the leash."
   level: 4
-  look: {wall: "#5a5650", floor: "#6a665e", ceiling: "#1a1816", fog: "#060606", torch: 1, tileset: ember_masonry, light: 10}
+  look: {wall: "#5a5650", floor: "#6a665e", ceiling: "#1a1816", fog: "#060606", torch: 1, tileset: ember_masonry}
   map:
     - "####################################################################################"
     - "####################################################################################"
@@ -4187,7 +4193,7 @@ ig_cistern:
   kind: dungeon
   blurb: "Under the Burn: the Reed-Market Cistern, black water, the cracked sewer that fed it, and things the song cannot hold."
   level: 5
-  look: {wall: "#4a3e36", floor: "#5a4e44", ceiling: "#141010", fog: "#040302", torch: 0, tileset: ember_masonry, light: 6}
+  look: {wall: "#4a3e36", floor: "#5a4e44", ceiling: "#141010", fog: "#040302", torch: 0, tileset: ember_masonry}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -4237,7 +4243,7 @@ salt_works:
   kind: dungeon
   blurb: "Brine caves under Shezheua's ruined fields, worked by Hegemony convicts. Behind the working face, the old galleries and their salt-dead."
   level: 2
-  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: ember_basalt, light: 10}
+  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: ember_basalt}
   map:
     - "##############################"
     - "##############################"
@@ -4278,7 +4284,7 @@ salt_long:
   kind: dungeon
   blurb: "The oldest gallery, running north-east toward Ritromgago. A fall blocks it, half dug open from the far side. A Tier III dig lies beyond."
   level: 3
-  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: ember_basalt, light: 6}
+  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: ember_basalt}
   map:
     - "######################"
     - "######################"
@@ -4299,7 +4305,7 @@ miisib_granary:
   kind: dungeon
   blurb: "The flooded cellar under Mii'isib's grain hall. Salt-preserved dead sit against the walls; the water has not kept the others."
   level: 4
-  look: {wall: "#8a8478", floor: "#9a9488", ceiling: "#2a2824", fog: "#0a0a08", torch: 0, tileset: ember_masonry, light: 6}
+  look: {wall: "#8a8478", floor: "#9a9488", ceiling: "#2a2824", fog: "#0a0a08", torch: 0, tileset: ember_masonry}
   map:
     - "########################"
     - "########################"
@@ -4329,7 +4335,7 @@ omo_market:
   kind: dungeon
   blurb: "Omomi's market, slid half into the sea: columns, a dry arcade, and something large that eats the wreckers' leftovers."
   level: 3
-  look: {wall: "#5a6460", floor: "#6a7470", ceiling: "#1a2020", fog: "#060808", torch: 0, tileset: lakeland, light: 10}
+  look: {wall: "#5a6460", floor: "#6a7470", ceiling: "#1a2020", fog: "#060808", torch: 0, tileset: lakeland}
   map:
     - "##############################"
     - "##############################"
@@ -4362,7 +4368,7 @@ ibrati_ribhall:
   kind: dungeon
   blurb: "The Ibrati dragon-tomb: a barrow roofed by the dragon's own ribs, its slayers buried at its side."
   level: 4
-  look: {wall: "#6a6a5a", floor: "#7a7a6a", ceiling: "#2a2a22", fog: "#0a0a08", torch: 1, tileset: ember_masonry, light: 10}
+  look: {wall: "#6a6a5a", floor: "#7a7a6a", ceiling: "#2a2a22", fog: "#0a0a08", torch: 1, tileset: ember_masonry}
   map:
     - "##########################"
     - "##########################"
@@ -4390,7 +4396,7 @@ nb_catacombs:
   kind: dungeon
   blurb: "Under Nombangom's temple: bull-masked dead in their niches and a maze of galleries. The condemned go in; whoever comes out by the far door at dawn is pardoned."
   level: 5
-  look: {wall: "#5a4a3e", floor: "#6a5a4e", ceiling: "#1a1410", fog: "#060402", torch: 0, tileset: ember_masonry, light: 6}
+  look: {wall: "#5a4a3e", floor: "#6a5a4e", ceiling: "#1a1410", fog: "#060402", torch: 0, tileset: ember_masonry}
   map:
     - "################################"
     - "################################"
@@ -4425,7 +4431,7 @@ lab_halls:
   kind: dungeon
   blurb: "The minotaurs' city inside the maze: halls roofed in granite slabs, yards, a well. Walls that move when the Mother breathes."
   level: 6
-  look: {wall: "#6a6058", floor: "#7a7068", ceiling: "#2a2622", fog: "#0a0908", torch: 1, tileset: ember_masonry, light: 10}
+  look: {wall: "#6a6058", floor: "#7a7068", ceiling: "#2a2622", fog: "#0a0908", torch: 1, tileset: ember_masonry}
   map:
     - "##############################################################################"
     - "##############################################################################"
@@ -4485,7 +4491,7 @@ rm_drain:
   kind: dungeon
   blurb: "A brine crawl under the Spear House, down to the kin graves. Wet salt carries every sound."
   level: 5
-  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: ember_basalt, light: 6}
+  look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: ember_basalt}
   map:
     - "##############################"
     - "##############################"
@@ -4520,7 +4526,7 @@ rm_dig:
   kind: dungeon
   blurb: "Grey-white galleries six thousand years old, pillars left by the first miners, brine in the low places. Jabiku's cut runs east through the kin graves to a sealed door."
   level: 6
-  look: {wall: "#d0ccc4", floor: "#aeaaa2", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: ember_basalt, light: 8}
+  look: {wall: "#d0ccc4", floor: "#aeaaa2", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: ember_basalt}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -4587,7 +4593,7 @@ rm_tomb:
   kind: dungeon
   blurb: "The cavern where the First Slain fell. Its skeleton lies across the floor, skull gone, chest open, salt grown through the ribs like frost. Nine niches round the walls."
   level: 8
-  look: {wall: "#e0dcd2", floor: "#c8c4bc", ceiling: "#2a2826", fog: "#121210", torch: 0, tileset: ember_basalt, light: 8}
+  look: {wall: "#e0dcd2", floor: "#c8c4bc", ceiling: "#2a2826", fog: "#121210", torch: 0, tileset: ember_basalt}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -4648,7 +4654,7 @@ ng_strata:
   kind: dungeon
   blurb: "A switchback ramp down through eleven buried towns. Each leg a different Keeping; deeper is older."
   level: 6
-  look: {wall: "#a89068", floor: "#8a7658", ceiling: "#2a2218", fog: "#0e0a06", torch: 1, tileset: ember_masonry, light: 8}
+  look: {wall: "#a89068", floor: "#8a7658", ceiling: "#2a2218", fog: "#0e0a06", torch: 1, tileset: ember_masonry}
   map:
     - "############################################################"
     - "############################################################"
@@ -4721,7 +4727,7 @@ ng_house:
   kind: dungeon
   blurb: "The first Keeping's archive: a long sandstone hall lit by colony lamps, shelves into the dark, and beyond a line cut in the floor, the Sealed Stack."
   level: 7
-  look: {wall: "#b89a70", floor: "#9a8060", ceiling: "#2a2218", fog: "#0e0a06", torch: 1, tileset: ember_masonry, light: 9}
+  look: {wall: "#b89a70", floor: "#9a8060", ceiling: "#2a2218", fog: "#0e0a06", torch: 1, tileset: ember_masonry}
   map:
     - "##############################################################################"
     - "##############################################################################"
@@ -4784,7 +4790,7 @@ sg_hall:
   kind: dungeon
   blurb: "The governors' palace: green-veined marble under a roof of living vine, rain running down channels cut in the walls. Venril's court."
   level: 8
-  look: {wall: "#5a7a62", floor: "#7a9480", ceiling: "#1a2a1e", fog: "#060a08", torch: 1, tileset: ember_masonry, light: 9}
+  look: {wall: "#5a7a62", floor: "#7a9480", ceiling: "#1a2a1e", fog: "#060a08", torch: 1, tileset: ember_masonry}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -4836,7 +4842,7 @@ sg_gardens:
   kind: dungeon
   blurb: "Under the Green Hall: beds of pale fungus grown on plague dead, and the plague's mother-culture in sealed jars."
   level: 8
-  look: {wall: "#6a6a5a", floor: "#5a5a4a", ceiling: "#1a1a14", fog: "#080806", torch: 0, tileset: ember_masonry, light: 6}
+  look: {wall: "#6a6a5a", floor: "#5a5a4a", ceiling: "#1a1a14", fog: "#080806", torch: 0, tileset: ember_masonry}
   map:
     - "########################################"
     - "########################################"
@@ -4884,7 +4890,7 @@ ice_warrens:
   kind: dungeon
   blurb: "Tunnels in the glacier, blue with daylight through the ice, too low for anyone tall. The Rime clan's home."
   level: 6
-  look: {wall: "#8ab0d0", floor: "#c0d8e8", ceiling: "#4a6a8a", fog: "#1a2a3a", torch: 0, tileset: lakeland, light: 8}
+  look: {wall: "#8ab0d0", floor: "#c0d8e8", ceiling: "#4a6a8a", fog: "#1a2a3a", torch: 0, tileset: lakeland}
   map:
     - "########################################"
     - "########################################"
@@ -4935,7 +4941,7 @@ ice_hold:
   kind: dungeon
   blurb: "Halls carved inside the glacier, lit blue by daylight through the ice. Every wall is carved."
   level: 6
-  look: {wall: "#7a9ab8", floor: "#a8c0d4", ceiling: "#3a5a7a", fog: "#14202c", torch: 1, tileset: lakeland, light: 9}
+  look: {wall: "#7a9ab8", floor: "#a8c0d4", ceiling: "#3a5a7a", fog: "#14202c", torch: 1, tileset: lakeland}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -4984,7 +4990,7 @@ ice_court:
   kind: dungeon
   blurb: "The fortress on the summit, walls of giant-cut ice blocks. Cold here is a weapon."
   level: 8
-  look: {wall: "#c8dcec", floor: "#e0ecf4", ceiling: "#6a8aa8", fog: "#2a3a4a", torch: 0, tileset: lakeland, light: 10}
+  look: {wall: "#c8dcec", floor: "#e0ecf4", ceiling: "#6a8aa8", fog: "#2a3a4a", torch: 0, tileset: lakeland}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -5043,7 +5049,7 @@ ingouma_silt:
   kind: dungeon
   blurb: "The lowest city, under the lake bed, dug out of the silt by the dead. Seep-water knee-deep; glowing lake-weed in the domes."
   level: 6
-  look: {wall: "#4a5a4a", floor: "#3a4a3a", ceiling: "#1a2a1e", fog: "#081008", torch: 0, tileset: temple_sewer, light: 6}
+  look: {wall: "#4a5a4a", floor: "#3a4a3a", ceiling: "#1a2a1e", fog: "#081008", torch: 0, tileset: temple_sewer}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -5101,7 +5107,7 @@ ingouma_throne:
   kind: dungeon
   blurb: "The old palace's lowest hall, under a dome that has held its air since 1665. Quxamba among his forebears' empty seats."
   level: 8
-  look: {wall: "#3a4a42", floor: "#2a3a32", ceiling: "#101a14", fog: "#040806", torch: 1, tileset: temple_court, light: 7}
+  look: {wall: "#3a4a42", floor: "#2a3a32", ceiling: "#101a14", fog: "#040806", torch: 1, tileset: temple_court}
   map:
     - "################################################################################"
     - "################################################################################"
@@ -5160,7 +5166,7 @@ lab_centre:
   kind: dungeon
   blurb: "A round chamber cut deep in the granite, warm, smelling of milk and blood. The Mother fills its north half."
   level: 8
-  look: {wall: "#6a5a4a", floor: "#8a7a62", ceiling: "#2a2018", fog: "#100a06", torch: 1, tileset: temple_maze, light: 7}
+  look: {wall: "#6a5a4a", floor: "#8a7a62", ceiling: "#2a2018", fog: "#100a06", torch: 1, tileset: temple_maze}
   map:
     - "######################################################"
     - "######################################################"
@@ -5216,7 +5222,7 @@ lab_road_n:
   kind: dungeon
   blurb: "The old road Ingouma's children were led down, south under the lake bed. Names scratched low on the walls."
   level: 8
-  look: {wall: "#4a4a42", floor: "#5a5a50", ceiling: "#1a1a16", fog: "#060604", torch: 0, tileset: temple_sewer, light: 5}
+  look: {wall: "#4a4a42", floor: "#5a5a50", ceiling: "#1a1a16", fog: "#060604", torch: 0, tileset: temple_sewer}
   map:
     - "######################################################################"
     - "######################################################################"
@@ -5247,7 +5253,7 @@ lab_road_s:
   kind: dungeon
   blurb: "The road's south end, two days under the lake: the diggers' camp, the bone-shrine, the waiting-room, the Last Door."
   level: 8
-  look: {wall: "#3a4a42", floor: "#4a5a50", ceiling: "#101a16", fog: "#040806", torch: 0, tileset: temple_sewer, light: 5}
+  look: {wall: "#3a4a42", floor: "#4a5a50", ceiling: "#101a16", fog: "#040806", torch: 0, tileset: temple_sewer}
   map:
     - "####################################################################"
     - "####################################################################"

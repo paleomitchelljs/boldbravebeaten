@@ -6,12 +6,15 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1-M9 done; PLAN 2.2-2.3 done
-(2026-12-11: caster archetypes `mage`/`mystic`, `sim/casters.js`, FINDINGS "Magic 2.2-2.3" and "Magic F11"). Waiting on
-the user: OVERHAUL.md "Unsure", `docs/magic/HANDOFF.md` rulings (M3-M9 defaults, M9 supply, F11 Arcane worth ~0 a rank
-in a fight, Spawnee can't cast before L8, mage's pair record). Meanwhile, next: magic PLAN 3.3 (`sim/crawl.js` deaths
-with and without a healer: Jabiku's worth), then the World track below. World: lighting and the user's notes in
-`docs/world/HANDOFF.md` ("Light and vision", "Notes") after; the user plays dungeons and coasts.
+Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1-M9 done; PLAN 2.2-2.3, 3.3 done
+(2026-12-11: `sim/casters.js`; `sim/crawl.js --heroes/--level/--mute`; FINDINGS "Magic 2.2-2.3", "Magic F11", "Magic
+3.3"). Waiting on the user: OVERHAUL.md "Unsure", `docs/magic/HANDOFF.md` rulings (M3-M9 defaults, M9 supply, F11
+Arcane worth ~0 a rank, Spawnee can't cast before L8, mage's pair record, healer worth less than an archer at L1,
+karvar_shrines ghost stalemate). World 2026-12-11: "Light and vision" built (carried torches/lanterns, map lights,
+`look.lit`, no circle outdoors); Notes: Venril's sprite off townsfolk, lizard guards checked, prop margin for pop-in
+(`docs/world/HANDOFF.md`). Waiting on the user: walk dark dungeons (torches, which places `lit`), say where houses
+still pop, the rest of the "cell transitions" note, houses-look-like-tiles. Next: world PLAN 6.3 (road verges, Isdi
+lawns to layered grass), then 6.4.
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
    S, A, B, C, R (R1, R7 dropped), G (G1 shoals, G2 beach by relief, G3 spits, G4 decor `gap`, G5 dry buffers, G6
@@ -42,9 +45,9 @@ Quest booklets (trial, 2026-12-10): `docs/world/questbooks/` (3 PDFs; `tools/que
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.2 walls and roofs. Phase 5: all rows built; user to play; cold rule. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.3 road verges. Light and vision built. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
-| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Overhaul, 2.2-2.3 done; user's rulings; PLAN 3.3 healer crawl. |
+| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Overhaul, 2.2-2.3, 3.3 done; user's rulings. |
 
 Links: world phase 5 = melee 10.2 re-tune = magic 5.2 loot. Melee step 5 (morale, XP, objectives) serves sneaking
 and talking.

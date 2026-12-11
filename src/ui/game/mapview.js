@@ -4,7 +4,8 @@
  *
  * A view is a canvas plus a `scene()` function the view calls each frame. A scene is
  *   { cell(x, y) -> Explore.cell-like info, w, h,          the dungeon grid
- *     seen(x, y) -> bool | null (null = show everything), light: {x, y, r},
+ *     seen(x, y) -> bool | null (null = show everything), light: {x, y, r} (the party's; null: no fog),
+ *     lights: [{x, y, r, ground}] (the place's own), glow: {x, y, r} (the party's flame),
  *     cam: {x, y} (tile the camera centres on) | origin: {x, y} (fixed top-left tile),
  *     actors: [{id, x, y, kind, tint, size, anim, flip, face: {x, y}, alpha, down, bar, ring, tag, label}],
  *     marks: [{x, y, type: 'move'|'late'|'target'|'cast'|'ghost'|'select', text}],
@@ -659,6 +660,8 @@
       }
     }
 
+    // How far past the view a prop's anchor square may lie and still be drawn (its art reaches up and sideways).
+    const PROP_MARGIN = { x: 4, y: 8 };
     function draw(now) {
       const sc = scene();
       if (!sc) return;
@@ -718,6 +721,14 @@
         // A prop with `over: true` hangs overhead (a bridge between two towers): drawn after everyone, who walk beneath.
         if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + 0.99, prop: { c: cc, x: c.x, y: c.y } });
       }
+      // Tall and wide props standing just off the view (a house whose front is below the bottom edge, a wide hall
+      // anchored past a side): drawn too, so they slide in with the camera instead of popping in.
+      for (let y = y0 - 1; y <= y0 + rows + PROP_MARGIN.y; y++) for (let x = x0 - 1 - PROP_MARGIN.x; x <= x0 + cols + PROP_MARGIN.x; x++) {
+        if (x >= x0 - 1 && x <= x0 + cols && y <= y0 + rows) continue;
+        if (x < 0 || y < 0 || x >= sc.w || y >= sc.h || (sc.seen && !sc.seen(x, y))) continue;
+        const cc = sc.cell(x, y);
+        if (cc && ['prop', 'enter'].includes(cc.kind)) (cc.def && cc.def.over ? overhead : list).push({ y: y + 0.99, prop: { c: cc, x, y } });
+      }
       // Past the map's edge in the open world: the next place's trees and rocks (sc.outside gives its squares).
       if (sc.outside && ts) for (let y = y0 - 1; y <= y0 + rows + 2; y++) for (let x = x0 - 1; x <= x0 + cols + 1; x++) {
         if (x >= 0 && y >= 0 && x < sc.w && y < sc.h) continue;
@@ -757,24 +768,43 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.restore();
       }
+      // Light and vision: the dark (slate, not black, so an edge reads as distance and haze, not a hole) over all but
+      // the party's light and the place's own lights, each a soft hole cut in one fog layer. Outdoors sc.light is null:
+      // no circle, the hour's tint alone.
       if (sc.light && !UI.noFog) {
-        const L = sc.light, cx = ox + (L.x + 0.5) * size, cy = oy + (L.y + 0.5) * size;
-        const r0 = L.r * 0.45 * size, r1 = (L.r * 0.45 + 0.72 * L.r * 1.1) * size;
-        // Slate, not black, so the edge reads as distance and haze, not a hole.
-        const g = ctx.createRadialGradient(cx, cy, r0, cx, cy, r1);
-        g.addColorStop(0, 'rgba(14,22,28,0)');
-        g.addColorStop(1, 'rgba(14,22,28,0.72)');
-        ctx.fillStyle = g;
-        ctx.fillRect(ox + (x0 - 1) * size, oy + (y0 - 1) * size, (cols + 3) * size, (rows + 3) * size);
-        // A torch's warm glow round the party where the hour's light is dim (night, dusk, under ground).
-        if (!amb || amb[3] >= 0.2) {
-          const t = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * 1.4 + size);
-          t.addColorStop(0, 'rgba(255,190,110,0.10)'); t.addColorStop(1, 'rgba(255,190,110,0)');
-          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = t;
-          ctx.fillRect(cx - r0 * 1.4 - size, cy - r0 * 1.4 - size, 2 * (r0 * 1.4 + size), 2 * (r0 * 1.4 + size));
-          ctx.restore();
-        }
+        const fog = view.fog || (view.fog = document.createElement('canvas'));
+        if (fog.width !== canvas.width || fog.height !== canvas.height) { fog.width = canvas.width; fog.height = canvas.height; }
+        const f = fog.getContext('2d');
+        f.globalCompositeOperation = 'source-over';
+        f.clearRect(0, 0, fog.width, fog.height);
+        f.fillStyle = 'rgba(14,22,28,0.72)';
+        f.fillRect(0, 0, fog.width, fog.height);
+        f.globalCompositeOperation = 'destination-out';
+        const hole = (L, r0, r1) => {
+          const cx = ox + (L.x + 0.5) * size, cy = oy + (L.y + 0.5) * size;
+          if (cx + r1 < 0 || cy + r1 < 0 || cx - r1 > fog.width || cy - r1 > fog.height) return;
+          const g = f.createRadialGradient(cx, cy, r0, cx, cy, r1);
+          g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          f.fillStyle = g; f.fillRect(cx - r1, cy - r1, 2 * r1, 2 * r1);
+        };
+        const L = sc.light;
+        hole(L, L.r * 0.45 * size, (L.r * 0.45 + 0.72 * L.r * 1.1) * size);
+        for (const M of sc.lights || []) hole(M, M.r * 0.6 * size, (M.r + 0.8) * size);
+        ctx.drawImage(fog, 0, 0);
       }
+      // A flame's warm glow: round the party where the hour's light is dim (night, dusk, under ground), and round each
+      // of the place's lights.
+      const warm = (L, r, a) => {
+        const cx = ox + (L.x + 0.5) * size, cy = oy + (L.y + 0.5) * size;
+        if (cx + r < 0 || cy + r < 0 || cx - r > canvas.width || cy - r > canvas.height) return;
+        const t = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        t.addColorStop(0, `rgba(255,190,110,${a})`); t.addColorStop(1, 'rgba(255,190,110,0)');
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = t;
+        ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+        ctx.restore();
+      };
+      if (sc.glow && !UI.noFog && sc.glow.r > 1 && (!amb || amb[3] >= 0.2)) warm(sc.glow, sc.glow.r * 0.45 * 1.4 * size + size, 0.10);
+      if (sc.light && !UI.noFog) for (const M of sc.lights || []) if (!M.ground && (!sc.seen || sc.seen(M.x, M.y))) warm(M, (M.r * 0.6 + 0.6) * size, 0.08);
       // Icons over heads, bolts in flight and rising numbers sit above everything on the map.
       drawOver(ctx, sc, ox, oy, clock());
       // Hover outline.

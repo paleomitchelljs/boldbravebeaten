@@ -38,6 +38,11 @@ goods:
     {name: Repair kit, kind: supply, value: 25, rarity: common, use: {repair: 0.3}, blurb: "Restores 30% of an armor piece's durability."}
   salt:
     {name: Salt, kind: component, value: 2, rarity: common, component: {kind: salt, grade: 1}, blurb: "A ritual component."}
+  # Lights (the user, 2026-12-09): carried in the pack, the best one sets how far the party sees under a roof or ground.
+  torch:
+    {name: Torch, kind: light, light: 5, value: 1, rarity: common, blurb: "Pitch and rag. Five squares of light."}
+  lantern:
+    {name: Hooded lantern, kind: light, light: 7, value: 15, rarity: common, blurb: "Oil and horn. Seven squares of light."}
   candle:
     {name: Tallow candle, kind: component, value: 1, rarity: common, component: {kind: wax, grade: 1}, blurb: "A ritual component."}
   ink:

@@ -58,16 +58,25 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   No human statue sprite (Moelra's Clearer is `hu_milestone`). Moelra Strand: shanties only on row 25.
 
 ## Light and vision (the user, 2026-12-09)
-- [ ] Outdoors: no vision circle (the hour's tint stays).
-- [ ] Indoors: the circle stays; its size is the light carried (torch, lantern, spell).
-- [ ] Map lights: lava, torches, braziers, glowing features each light a radius; far lit rooms and features show,
-  the ground between radii murky or dark. Visibility = in sight and inside some light.
+- [x] Outdoors: no vision circle (the hour's tint stays). Night glow round the party kept.
+- [x] Indoors: the circle is the light carried: goods `torch` 5, `lantern` 7 (shops: Isdi, Muawea, the grand market);
+  none: `vision.dark` 1. A new game starts with 2 torches (`start.yaml goods`). Not built: a light spell, torches
+  burning down.
+- [x] Map lights: legend `light: r` or `vision.lights` by sprite (brazier, torchpost, lanterns), lava ground 2; seen
+  within `vision.sight` 20. One fog layer with a hole a light (`mapview.js`). Places with old `look.light` ≥ 14 now
+  `look.lit: true` (no circle); the rest dark but for lights. `tests/light.test.js`.
+- [ ] User to walk: dark dungeons now need torches; places with few lights may want more (legend `light`), and
+  which places are `lit` (sarnak_fort, orc_castle, orc_mines, temple_maze, temple_court2, temple_palace).
+- [ ] The fight view has no fog (sight only); the AI's sight ignores light.
 
 ## Notes (the user, 2026-12-09; "potentially old")
-- [ ] Sozhoma Scribe of the Hegemony and other town NPCs use Venril's sprite.
-- [ ] Lizard guards use human sprites.
+- [x] Sozhoma Scribe of the Hegemony and other town NPCs use Venril's sprite. Zhomelonga's priests now `dread-shaman`,
+  scribes `lizardfolk-alt-purple` (`cities.yaml`, `citizens.yaml`); `art.yaml venril` is `hero: Venril` (validate).
+- [x] Lizard guards use human sprites. Checked 2026-12-11: all lizard citizens and guard foes wear lizard art.
 - [ ] Houses look made from tiles.
-- [ ] Houses pop into view.
+- [ ] Houses pop into view. Props anchored up to 4 squares past a side or 8 below the view now drawn
+  (`mapview.js PROP_MARGIN`): tall props slide in. Kit houses are ground tiles (chunks), not props: if they still
+  pop, it is chunk build lag; user to say where.
 - [ ] Cell transitions are abrupt (note cut off: ask the rest).
 
 ## Town art (6.1 done 2026-12-07)

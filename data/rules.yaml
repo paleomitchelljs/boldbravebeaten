@@ -184,7 +184,14 @@ game:
     noise: {force: 10, fight: 15, trap: 5}
   noticeDistance: 4          # tiles at which an awake group notices an unhidden party
   sleepNoticeDistance: 2     # ...and a sleeping one
-  lightRadius: 7
+  # Light and vision (the user, 2026-12-09). Outdoors (open places): no circle, the hour's tint. Under a roof or ground:
+  # the party sees `dark` squares round itself, or its best carried light (items goods `kind: light`, `light: r`);
+  # map lights (a legend square's `light: r`, else `lights` by its sprite; a ground's `light: r`, as lava) light their
+  # radius, seen from as far as `sight`. A place's `look.lit: true` is lit throughout (sunlit courts, lamp-lit halls).
+  vision:
+    dark: 1
+    sight: 20
+    lights: {brazier: 4, torchpost: 4, lantern: 3, cl_lantern: 3, hu_lantern_post: 5, fr_lantern_post: 5}
   # The battlefield view, w × h squares. whole: true (the user, 2026-11-01) plays the fight on the whole map, so it can
   # spill into the next room and draw in groups it comes near (joinDistance, checked every beat); false, on a slice
   # of the map that size.
@@ -226,7 +233,7 @@ game:
     "&": {name: Top terrace, tile: tier4, color: "#bab286"}
     "|": {name: Dais, tile: dais, color: "#c8b67a"}            # a raised platform you walk on (the palace's throne)
     # The fire-goblin mine (archive/docs/world/exeomo-build-notes.md). Lava: nobody walks in, but a shove or a fall puts you there.
-    "$": {name: Lava, walk: false, fight: lava, tile: lava, color: "#c8401a"}
+    "$": {name: Lava, walk: false, fight: lava, tile: lava, color: "#c8401a", light: 2}
     ")": {name: Stone bridge, under: "$", tile: bridge, color: "#4a4440"}
     "/": {name: Stair, tile: steps, color: "#3a3634"}          # cut steps you walk up or down (a winding stair)
     "]": {name: Jungle, wall: true, tile: jungle, color: "#24381f"}   # the jungle edge round the temple swamp (its own wall)

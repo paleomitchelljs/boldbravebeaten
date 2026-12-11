@@ -11,6 +11,7 @@ starts:
 day: 1
 gold: 60
 supplies: {bandages: 4, arrows: 0, bodkins: 0}
+goods: {torch: 2}   # pack goods a new game starts with
 flags: []
 # Starter kits: gear by type. Everyone starts in padded armor with a wooden shield (Philosophy: gear,
 # not level). A kit swaps the weapons. Attribute spreads below are suggestions for the creation screen.

@@ -98,7 +98,7 @@ sets only how fast the item wears and how easily it breaks. A monster's carried 
 of it, or items spelled out: `armorItem: {type: plate, material: steel, origin: dwarven}`,
 `weaponItems: [{type: longsword, name: Soulreaver, enchantments: [drinking]}]`, `shieldItem: {size: heater, material: adamant}`.
 
-**An item** (`items.yaml` goods): `kind` is `supply | potion | oil | key | book | trinket | trade | component | part`.
+**An item** (`items.yaml` goods): `kind` is `supply | potion | oil | key | book | trinket | trade | component | part | light` (`light: r`, carried).
 `component: {kind, grade}` (grade 1-3; on a component or part) makes it a spell component (`Items.componentServes`).
 Potions have `use: {heal: 1}`, `{cure: bleeding}`, `{cure: poison}` or `{repair: 0.3}`. An oil is worked into the
 weapon in hand from the pack: `coat: {slay: [{trait: golem, damage: 4}], hits: 5}` adds the damage against foes with
@@ -264,8 +264,10 @@ field over the town's entry here; their buildings are drawn from PixelLab buildi
 writes the town tileset's props between its marks in `tilesets.yaml`. Their townsfolk are `data/citizens.yaml`
 (placeholders, merged over `npcs.yaml`); a town record with no `map` may have `at: {place, x, y}` (an overworld square, `data/outdoors.yaml` merges field by field): the town is reached there, not as a place, and an overworld legend `enter {location, town}` opens that record's location (`town` omitted: this place); `npc {npc}` puts a citizen in the streets; a person with `home: {place, location}` is among that location's people. `look` colors the first-person view; in a dungeon
 it may also name a `tileset` (the map is then drawn flat from `tilesets.yaml`, at the scale of its cell size), a `ground`
-letter for its plain floor and legend squares (the temple court is grass), and `light`, how far the party sees (an open
-court in daylight; default `game.lightRadius`).
+letter for its plain floor and legend squares (the temple court is grass), and `lit: true`, lit throughout (a sunlit
+court, a lamp-lit hall): no circle. Otherwise under a roof or ground the party sees its best carried light (goods
+`kind: light`, `light: r`; else `game.vision.dark`) and what map lights light (a legend square's `light: r`, else
+`game.vision.lights` by its sprite; a ground's `light`, as lava), from as far as `game.vision.sight`.
 A fight on the map keeps the map's ground (water, shallows, rubble), and every other group that is awake, within
 `game.joinDistance` of the party or of the group fought, in sight, and inside the slice joins it from where it stood.
 

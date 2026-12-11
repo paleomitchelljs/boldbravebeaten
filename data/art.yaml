@@ -681,6 +681,7 @@ fire-elemental:
 # The user's new creatures (2026-11-01, character-animation-plan.md cycle 3): walk, strike, death; flashed strike
 # frames patched with their neighbours (a fresh pull brings them back).
 venril:
+  hero: Venril
   type: pixellab
   dir: art/characters/pixellab/Venril/Idle
   name: Venril

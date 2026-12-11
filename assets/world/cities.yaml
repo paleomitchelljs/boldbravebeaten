@@ -144,8 +144,8 @@ towns:
     roles:
       - {title: Innkeeper, home: sovereigns_rest, sprite: lizardfolk-varanus-brown, faction: hegemony_traders, temper: venal}
       - {title: Stall-keeper, n: 3, rect: [4, 31, 42, 31], sprite: lizardfolk, faction: hegemony_traders, temper: venal, serves: grand_market}
-      - {title: Priest of the Fire-Tongue, n: 2, rect: [17, 12, 26, 14], sprite: venril, faction: hegemony_temple, temper: moral}
-      - {title: Scribe of the Hegemony, n: 2, rect: [8, 24, 32, 24], sprite: venril, faction: hegemony_court, temper: loyal}
+      - {title: Priest of the Fire-Tongue, n: 2, rect: [17, 12, 26, 14], sprite: dread-shaman, faction: hegemony_temple, temper: moral}
+      - {title: Scribe of the Hegemony, n: 2, rect: [8, 24, 32, 24], sprite: lizardfolk-alt-purple, faction: hegemony_court, temper: loyal}
       - {title: Gate guard, n: 2, rect: [19, 43, 24, 43], sprite: lizardfolk-knight, faction: hegemony_court, temper: loyal}
       - {title: Palace guard, n: 2, rect: [2, 14, 8, 15], sprite: lizardfolk-knight, faction: hegemony_court, temper: loyal}
       - {title: Smelter, n: 2, rect: [36, 9, 45, 22], sprite: lizardfolk-varanus, faction: hegemony_traders, temper: provincial}
