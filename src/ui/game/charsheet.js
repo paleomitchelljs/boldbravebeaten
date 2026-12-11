@@ -197,6 +197,7 @@
       const unit = (u, i) => {
         const fits = Object.keys(stock).filter((g) => G.Items.componentServes(g, u.kind, u.grade) != null);
         const label = `${u.kind}${u.grade > 1 ? ` (${grades[u.grade]})` : ''}`;
+        if (plan.use[i] === 'waived') return h('span', { class: 'chip muted', title: 'Thrift waives it' }, `${label}: waived`);
         if (!editable || fits.length < 2) return h('span', { class: 'chip' + (plan.use[i] ? '' : ' warn') }, plan.use[i] ? (goods[plan.use[i]] || {}).name || label : label);
         return h('select', { 'aria-label': `${D.name}: ${label}`, onchange: (e) => { const ch = (o.prepChoice[id] || []).slice(); ch[i] = e.target.value; o.prepChoice[id] = ch; game.render(); } },
           fits.map((g) => { const b = G.Items.componentServes(g, u.kind, u.grade); return h('option', { value: g, selected: plan.use[i] === g }, `${goods[g].name} ×${stock[g]}${b ? ` (+${b})` : ''}`); }));

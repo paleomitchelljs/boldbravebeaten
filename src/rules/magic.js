@@ -76,11 +76,11 @@
     return [...new Set(out.filter((k) => k && CONFIG.conditions[k]))];
   }
 
-  // School feats (feats.yaml `spell`: { match: [{spell, school, shape, aim, elem}], mag, cost, radius, beatsMult,
-  // contest, bound }): what the caster's feats add to a spell. A rule matches when every field it names agrees (a
-  // list: any of it).
+  // School feats (feats.yaml `spell`: { match: [{spell, school, shape, aim, elem}], mag, quick, thrift, radius,
+  // beatsMult, contest, bound }): what the caster's feats add to a spell. A rule matches when every field it names
+  // agrees (a list: any of it). `quick` and `thrift` count ranks (prepMinutes, prepPlan).
   function spellBonus(c, sp) {
-    const out = { mag: 0, cost: 0, radius: 0, beatsMult: 1, contest: 0, bound: false };
+    const out = { mag: 0, quick: 0, thrift: 0, radius: 0, beatsMult: 1, contest: 0, bound: false };
     const F = G.DATA && G.DATA.FEATS;
     if (!F) return out;
     const is = (want, have) => want == null || [].concat(want).includes(have);
@@ -92,7 +92,8 @@
       if (!S.match || ![].concat(S.match).some(agrees)) continue;
       const k = c.feats[id];
       out.mag += (S.mag || 0) * k;
-      out.cost += (S.cost || 0) * k;
+      out.quick += (S.quick || 0) * k;
+      out.thrift += (S.thrift || 0) * k;
       out.radius += S.radius || 0;
       out.contest += (S.contest || 0) * k;
       if (S.beatsMult) out.beatsMult *= S.beatsMult;
@@ -116,20 +117,35 @@
     const D = SPELLS()[id];
     return ((D && D.components) || []).map((u) => { const [kind, g] = String(u).split('/'); return { kind, grade: g ? +g : 1 }; });
   }
-  // Minutes to prep: by tier, less the cut of the caster's school feats (their `cost`), worn gear (effect prepCut)
-  // and a living familiar.
+  const bonusOf = (c, D) => spellBonus(c, { id: D.id, school: D.school, shape: D.shape, aim: D.aim, elem: D.elem });
+  // Minutes to prep: by tier, less worn gear's cut (effect prepCut) and a living familiar's (floor minFrac), halved for
+  // each rank of Quick Prep (school feats' `quick`); never under a minute.
   function prepMinutes(c, id) {
     const D = spellDef(id);
     if (!D) return null;
     const base = PREP().minutes[D.tier || 1] || PREP().minutes[1];
-    const fb = spellBonus(c, { id, school: D.school, shape: D.shape, aim: D.aim, elem: D.elem });
     const fam = C().rank(c, 'familiar') && c.companion && c.companion.familiar && !c.companion.status.dead ? PREP().familiar * C().rank(c, 'familiar') : 0;
-    const cut = -fb.cost * PREP().cutPer + G.Effects.sum(c, 'prepCut') + fam;
-    return Math.max(1, Math.round(base * Math.max(PREP().minFrac, 1 - cut)));
+    const cut = G.Effects.sum(c, 'prepCut') + fam;
+    return Math.max(1, Math.round(base * Math.max(PREP().minFrac, 1 - cut) * Math.pow(PREP().quick, bonusOf(c, D).quick)));
+  }
+  // Units Thrift waives (OVERHAUL.md M4): at rank k, one unit of each grade in CONFIG.magic.prep.thrift[k] (rank 1: a
+  // common; rank 2: a common and a moderate). Of a grade, the unit the stock can't serve goes first, then the last.
+  function waived(c, id, stock) {
+    const D = spellDef(id);
+    const k = Math.min(bonusOf(c, D).thrift, PREP().thrift.length - 1);
+    const units = unitsOf(id);
+    const out = new Set();
+    for (const g of PREP().thrift[k] || []) {
+      const of = units.map((u, i) => i).filter((i) => units[i].grade === g && !out.has(i));
+      if (!of.length) continue;
+      const lack = of.find((i) => !Object.keys(stock || {}).some((x) => (stock[x] || 0) > 0 && Items().componentServes(x, units[i].kind, g) != null));
+      out.add(lack != null ? lack : of[of.length - 1]);
+    }
+    return out;
   }
   // What a prep would take from `stock` ({goodId: n}): each unit the asked choice (choice[i], a good id) if it serves,
-  // else the least good that does (lowest grade, then cheapest). Returns { units, use: [goodId], boost, minutes,
-  // short: ['blood (moderate)', ...] }.
+  // else the least good that does (lowest grade, then cheapest); a unit Thrift waives takes nothing. Returns { units,
+  // use: [goodId, or 'waived'], boost, minutes, short: ['blood (moderate)', ...] }.
   function prepPlan(c, id, stock, choice) {
     const units = unitsOf(id);
     const left = Object.assign({}, stock || {});
@@ -137,7 +153,9 @@
     const grades = (((G.Content && G.Content.world.items) || {}).components || {}).grades || {};
     const use = [], short = [];
     let boost = 0;
+    const free = waived(c, id, stock);
     units.forEach((u, i) => {
+      if (free.has(i)) { use.push('waived'); return; }
       const fits = (g) => (left[g] || 0) > 0 && Items().componentServes(g, u.kind, u.grade) != null;
       let pick = choice && choice[i] && fits(choice[i]) ? choice[i] : null;
       if (!pick) {
@@ -172,6 +190,20 @@
   // Stock preps for every spell the caster knows (a monster's carried casts; tests).
   function stockPreps(c, n) {
     for (const id of known(c)) addPrep(c, id, 0, n == null ? PREP().monster : n);
+  }
+  // Can `c` learn spell `id`? null, or why not: a signature needs its school's feat (feats.yaml `school`).
+  function schoolFeat(school) {
+    const F = (G.DATA && G.DATA.FEATS) || {};
+    return Object.keys(F).find((f) => F[f].school === school) || null;
+  }
+  function cannotLearn(c, id) {
+    const D = SPELLS()[id];
+    if (!D) return 'No such spell.';
+    if (knows(c, id)) return `${c.name} already knows ${D.name}.`;
+    if (!D.signature) return null;
+    const f = schoolFeat(D.school);
+    if (f && C().rank(c, f) > 0) return null;
+    return `${D.name} is a signature of ${BOOK().schools[D.school] || D.school}: it needs the ${f ? G.DATA.FEATS[f].name : 'school\'s'} feat.`;
   }
   // Does this character cast at all (knows a spell)?
   function isCaster(c) { return known(c).length > 0; }
@@ -1050,5 +1082,5 @@
     return lines;
   }
 
-  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

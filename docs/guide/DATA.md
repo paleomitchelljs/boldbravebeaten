@@ -153,9 +153,11 @@ school's feat (M4). `components`: one unit each, `kind` or `kind/grade` (items.y
 only; a new shape is rules code. `validate` checks every spell. Prep time by tier: `CONFIG.magic.prep`. Characters know `spells: [ids]` and carry `preps: {key: n}` (key `id` or `id+boost`); a monster lists
 `spells` or has `powers` (spells it casts without points: `{spell, charges, name}`, the ghost's touch).
 
-**A tradition feat** (`feats.yaml`, the magic trees): `spell: {match: [{spell, school, shape, aim, elem}], mag, cost,
-radius, beatsMult, contest, bound}` strengthens every spell a rule matches (a rule matches when each field it names
-agrees; any field may be a list).
+**A school feat** (`feats.yaml`, one tree a school): `school: <id>` on the one feat that unlocks the school's
+signatures (validate: one a school; a preset's signature needs it). `spell: {match: [{spell, school, shape, aim, elem}],
+mag, quick, thrift, radius, beatsMult, contest, bound}` strengthens every spell a rule matches (a rule matches when each
+field it names agrees; any field may be a list). `quick`: prep time × `CONFIG.magic.prep.quick` a rank; `thrift`: waives
+units of the grades in `CONFIG.magic.prep.thrift[rank]`.
 
 **Companions** (`rules.yaml game.companions`): which monsters answer the Familiar and Animal Companion feats, by rank.
 

@@ -92,7 +92,7 @@ presets:
     # Life (the user, 2026-11-07: drain a foe, or give to an ally); Control against backlash. The healer of the party
     # (Medicine).
     skills: [{arcane: 5, medicine: 3, anticipation: 3, nature: 2, perception: 2, evasion: 1}, {arcane: 7, medicine: 5}, {arcane: 9, anticipation: 5, medicine: 7}, {arcane: 10, evasion: 3}, {medicine: 9, anticipation: 6, perception: 4}]
-    feats: [blessing, cleansing, grave_touch, control, quick_casting, mending_hands, control, grave_touch, mending_hands, wide_mercy, steady_mind, control]
+    feats: [necromancer, quick_necromancy, grave_touch, control, quick_casting, mending_hands, control, grave_touch, mending_hands, wide_mercy, steady_mind, control]
     spells: [heal, mending_circle, drain_life, lifegift]
     look: {sprite: "art:jabiku"}
 
@@ -169,7 +169,7 @@ recruits:
     weaponItems: [{weapon: shortsword, material: steel}, {weapon: dagger}]
     shieldItem: {shield: buckler, material: wood}
     skills: [{arcane: 5, melee: 4, block: 3, evasion: 2, perception: 2}, {arcane: 7, melee: 6, block: 5}, {arcane: 9, melee: 7, block: 6}, {evasion: 4, arcane: 10}, {melee: 9, block: 8, perception: 4}]
-    feats: [hexer, blessing, cleansing, quick_block, quick_casting, fire_affinity, control, battle_casting, fire_affinity, kindling, control, firestorm]
+    feats: [elementalist, quick_elemental, cleansing, quick_block, quick_casting, fire_affinity, control, battle_casting, fire_affinity, kindling, control, firestorm]
     spells: [fire_bolt, fireball, kindle, ward_fire]
     look: {sprite: "art:spawnee"}
 
@@ -182,11 +182,11 @@ trials:
     party:
       # A death knight: mostly martial, in Ebony Mail with the silk sash, and able to raise the dead. Raise sits deep
       # in the magic tree (8 magic feats with Battle Casting), more than a level-8 budget of 10 leaves for fighting, so
-      # this trial character gets 6 feats over the budget (16 in all). Trial only; not a rule.
+      # this trial character gets 8 feats over the budget (18 in all; Necromancer and Mystic for Raise Dead and Veil). Trial only; not a rule.
       - name: Tevax Thaukori
         kit: sword
         level: 8
-        bonusFeats: 6
+        bonusFeats: 8
         attrs: {STR: 8, CON: 8, DEX: 6, SPD: 6, INT: 6, WIL: 7, WIS: 5, CHA: 5}
         armorItem: {armor: mail, material: steel, craft: master, enchantments: [ebon], name: Ebony Mail}
         weaponItems:
@@ -195,6 +195,6 @@ trials:
         shieldItem: {shield: heater, material: steel, enchantments: [spellcatching], name: Spellbreaker}
         trinkets: [silk_sash]
         skills: {melee: 7, block: 6, armor: 7, arcane: 7, athletics: 2, intimidation: 2}
-        feats: [mail_mobility, quick_block, mail_mobility, mail_endurance, iron_stance, strength, raise_zombie, battle_casting]
+        feats: [mail_mobility, quick_block, mail_mobility, mail_endurance, iron_stance, strength, necromancer, mystic, raise_zombie, battle_casting]
         spells: [veil, darkness, blight_touch, heal, wither, grave_chill, ward_death, raise_dead]
         look: {sprite: "art:tevax"}

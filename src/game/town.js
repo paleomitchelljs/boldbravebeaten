@@ -182,10 +182,15 @@
     } else if (g.kind === 'book') {
       if (g.teaches && g.teaches.spells) {
         const S = G.CONFIG.magic.book.spells;
+        // A signature needs its school's feat (Magic.cannotLearn); the book stays if nothing in it is learnable.
         const fresh = g.teaches.spells.filter((x) => !(c.spells || []).includes(x));
         if (!fresh.length) return { ok: false, reason: `${c.name} already knows what it teaches.` };
-        c.spells = (c.spells || []).concat(fresh);
-        lines.push(`${c.name} learns ${fresh.map((x) => S[x].name).join(' and ')}.`);
+        const why = fresh.map((x) => G.Magic.cannotLearn(c, x)).filter(Boolean);
+        const can = fresh.filter((x) => !G.Magic.cannotLearn(c, x));
+        if (!can.length) return { ok: false, reason: why[0] };
+        c.spells = (c.spells || []).concat(can);
+        lines.push(`${c.name} learns ${can.map((x) => S[x].name).join(' and ')}.`);
+        for (const w of why) lines.push(w);
       }
       for (const s of g.reveals || []) { W.setFlag(world, s); lines.push('You work out what the marks mean.'); }
       W.removeGood(world, id, 1);
@@ -217,7 +222,7 @@
     for (let i = 0; i < n; i++) {
       const plan = M.prepPlan(c, id, componentStock(world), choice);
       if (plan.short.length) { if (!made.length) return { ok: false, reason: `Short of ${plan.short.join(', ')}.` }; break; }
-      for (const g of plan.use) W.removeGood(world, g, 1);
+      for (const g of plan.use) if (g !== 'waived') W.removeGood(world, g, 1);
       made.push(M.addPrep(c, id, plan.boost, 1));
       minutes += plan.minutes;
     }

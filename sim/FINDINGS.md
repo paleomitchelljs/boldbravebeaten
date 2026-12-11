@@ -2988,3 +2988,10 @@ Pace: ingouma_silt 254 steps, ingouma_throne 176. Crawl not run.
 | lab_centre/stone (minotaur, sentinel) | 8 | 2 heroes 58%, 3 heroes 92% |
 
 Pace: lab_centre 187, lab_road_n 70, lab_road_s 133. Crawl not run.
+
+## Magic M4: school feats (2026-12-10, not simmed)
+| Number | Value | Evidence |
+|---|---|---|
+| `CONFIG.magic.prep.quick` | 0.5 a rank | OVERHAUL.md design (halved per rank). Unsimmed: M9 |
+| `CONFIG.magic.prep.thrift` | I: a common; II: + a moderate | OVERHAUL.md default D. Unsimmed: M9 component supply |
+| Quick Prep, Thrift ranks | novice, apprentice | Cheap so a level-1 caster can take school feat + one; revisit with M9 |

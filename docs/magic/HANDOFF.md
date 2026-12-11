@@ -22,6 +22,7 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
   spell for 2 harm a tier; feats' old `cost` and gear `prepCut` and Familiar cut prep time; backlash against tier x 2.
 - [ ] Ritual components (`CONFIG.ritual.components`: ink, candle, chalk...) are still apart from the spell components
   goods; fold in at M7.
+- [ ] M4 defaults to confirm: Quick Prep and Thrift 2 ranks each from novice, needing the school feat; signatures gated at learning only (prep and cast of a known one need nothing more); monsters exempt; Hexer dropped, Blessing and Cleansing now double durations, Firestorm +2 magnitude; Enchantment's tree has only the school three.
 - [ ] Lost with the words (M2): free modifiers (Far, Long, Strong, Wide on any spell), area wither (Take Life Wide),
   Summon + Bind bound summons (now Living Flame only). Back as spells or school feats if wanted (M4).
 - [ ] Review §19 soft cover, friendly fire adjacent (kept, modified); §22 healing marks (withdrawn).

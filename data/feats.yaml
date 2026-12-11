@@ -806,19 +806,45 @@
       requires: [["skill:arcane:10"]]
       effect: "Cast a known spell with no prep: 2 harm a tier at the head (a strain wound; never past a severity-3 strain or with a box or less left)"
       auto: true
-# Traditions (the user, 2026-11-08; schools to come, docs/magic/OVERHAUL.md M4): no classes, but feats that strengthen
-# the spells they match (`spell`: { match: [{spell, school, shape, aim, elem}], mag, cost, radius, beatsMult, contest,
-# bound }). Necromancy
-# takes and moves Life, gives and raises Death; Devotion gives to allies and calls back the dead.
+# Schools (docs/magic/OVERHAUL.md M4): one tree a school. Its school feat (`school`) lets a caster learn the school's
+# signature spells; Quick Prep (`spell.quick`: prep time halved a rank) and Thrift (`spell.thrift`: rank 1 waives one
+# common component, rank 2 a moderate as well) work on the school's spells. Other feats strengthen the spells they
+# match (`spell`: { match: [{spell, school, shape, aim, elem}], mag, quick, thrift, radius, beatsMult, contest, bound }).
 - id: magicNecromancy
   name: "Magic: necromancy"
   attrs: INT
   group: magic
   skill: arcane
   branches:
+    - {id: school, name: "School", blurb: "Necromancy's signatures; quick and thrifty preps."}
     - {id: blight, name: "Blight", blurb: "Taking life and strength from the living."}
     - {id: grave, name: "Grave", blurb: "The dead raised, bound and called."}
+    - {id: mercy, name: "Mercy", blurb: "Mending the living and calling back the dead."}
   feats:
+    necromancer:
+      name: Necromancer
+      branch: school
+      ranks: [novice]
+      requires: [["skill:arcane:1"]]
+      effect: "Learn Necromancy's signatures: Raise Dead, Call Back, Command Undead"
+      auto: true
+      school: necromancy
+    quick_necromancy:
+      name: Quick Prep (Necromancy)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["necromancer:1"]]
+      effect: "Necromancy spells take half the time to prep a rank"
+      auto: true
+      spell: {match: [{school: necromancy}], quick: 1}
+    thrift_necromancy:
+      name: Thrift (Necromancy)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["necromancer:1"]]
+      effect: "Necromancy preps waive one common component; at rank II a moderate one too"
+      auto: true
+      spell: {match: [{school: necromancy}], thrift: 1}
     grave_touch:
       name: Grave Touch
       branch: blight
@@ -827,14 +853,14 @@
       effect: "+2 magnitude a rank to Blight Touch, Drain Life, Lifegift and Wither"
       auto: true
       spell: {match: [{spell: [blight_touch, drain_life, lifegift, wither]}], mag: 2}
-    hexer:
-      name: Hexer
+    turn_the_dead:
+      name: Turn the Dead
       branch: blight
-      ranks: [novice]
+      ranks: [adept]
       requires: []
-      effect: "Slow, Enfeeble, Fumble and Goad take a quarter less time to prep"
+      effect: "+3 magnitude to Grave Chill"
       auto: true
-      spell: {match: [{spell: [slow, enfeeble, fumble, goad]}], cost: -1}
+      spell: {match: [{spell: grave_chill}], mag: 3}
     raise_zombie:
       name: Raise the Flesh
       branch: grave
@@ -866,15 +892,6 @@
       requires: [["raise_zombie:1"]]
       effect: "Raise Dead raises a mummy"
       auto: true
-- id: magicDevotion
-  name: "Magic: devotion"
-  attrs: "INT, WIL"
-  group: magic
-  skill: arcane
-  branches:
-    - {id: mercy, name: "Mercy", blurb: "Mending the living and calling back the dead."}
-    - {id: warding, name: "Warding", blurb: "Blessings and wards on allies; the dead put down."}
-  feats:
     mending_hands:
       name: Mending Hands
       branch: mercy
@@ -883,14 +900,6 @@
       effect: "+2 magnitude a rank to Heal and Mending Circle"
       auto: true
       spell: {match: [{spell: [heal, mending_circle]}], mag: 2}
-    blessing:
-      name: Blessing
-      branch: warding
-      ranks: [novice]
-      requires: []
-      effect: "Boons on an ally (Haste, Strength, Grace, Steady, Veil, Levitate) and Shield take a quarter less time to prep"
-      auto: true
-      spell: {match: [{shape: boon, aim: ally}, {spell: shield}], cost: -1}
     wide_mercy:
       name: Wide Mercy
       branch: mercy
@@ -899,22 +908,6 @@
       effect: "Mending Circle reaches everyone within 2 squares"
       auto: true
       spell: {match: [{spell: mending_circle}], radius: 1}
-    cleansing:
-      name: Cleansing
-      branch: warding
-      ranks: [apprentice]
-      requires: []
-      effect: "Wards take a quarter less time to prep and last twice as long"
-      auto: true
-      spell: {match: [{shape: ward}], cost: -1, beatsMult: 2}
-    turn_the_dead:
-      name: Turn the Dead
-      branch: warding
-      ranks: [adept]
-      requires: []
-      effect: "+3 magnitude to Grave Chill"
-      auto: true
-      spell: {match: [{spell: grave_chill}], mag: 3}
     call_back:
       name: Call Back
       branch: mercy
@@ -923,15 +916,121 @@
       requires: [["wide_mercy:1"]]
       effect: "Call Back takes half the time to prep"
       auto: true
-      spell: {match: [{spell: call_back}], cost: -2}
+      spell: {match: [{spell: call_back}], quick: 1}
+- id: magicAbjuration
+  name: "Magic: abjuration"
+  attrs: "INT, WIL"
+  group: magic
+  skill: arcane
+  branches:
+    - {id: school, name: "School", blurb: "Abjuration's signatures; quick and thrifty preps."}
+    - {id: warding, name: "Warding", blurb: "Wards kept up; outsiders sent away."}
+  feats:
+    abjurer:
+      name: Abjurer
+      branch: school
+      ranks: [novice]
+      requires: [["skill:arcane:1"]]
+      effect: "Learn Abjuration's signatures: Wall of Force, Unweaving, Banish"
+      auto: true
+      school: abjuration
+    quick_abjuration:
+      name: Quick Prep (Abjuration)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["abjurer:1"]]
+      effect: "Abjuration spells take half the time to prep a rank"
+      auto: true
+      spell: {match: [{school: abjuration}], quick: 1}
+    thrift_abjuration:
+      name: Thrift (Abjuration)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["abjurer:1"]]
+      effect: "Abjuration preps waive one common component; at rank II a moderate one too"
+      auto: true
+      spell: {match: [{school: abjuration}], thrift: 1}
+    cleansing:
+      name: Cleansing
+      branch: warding
+      ranks: [apprentice]
+      requires: []
+      effect: "Wards last twice as long"
+      auto: true
+      spell: {match: [{shape: ward}], beatsMult: 2}
+    banisher:
+      name: Banisher
+      branch: warding
+      ranks: [apprentice]
+      requires: []
+      effect: "+3 to Banish"
+      auto: true
+      spell: {match: [{spell: banish}], contest: 3}
+- id: magicEnchantment
+  name: "Magic: enchantment"
+  attrs: "INT, CHA"
+  group: magic
+  skill: arcane
+  branches:
+    - {id: school, name: "School", blurb: "Enchantment's signatures; quick and thrifty preps."}
+  feats:
+    enchanter:
+      name: Enchanter
+      branch: school
+      ranks: [novice]
+      requires: [["skill:arcane:1"]]
+      effect: "Learn Enchantment's signatures: Hold, Enthrall, Name-Binding"
+      auto: true
+      school: enchantment
+    quick_enchantment:
+      name: Quick Prep (Enchantment)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["enchanter:1"]]
+      effect: "Enchantment spells take half the time to prep a rank"
+      auto: true
+      spell: {match: [{school: enchantment}], quick: 1}
+    thrift_enchantment:
+      name: Thrift (Enchantment)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["enchanter:1"]]
+      effect: "Enchantment preps waive one common component; at rank II a moderate one too"
+      auto: true
+      spell: {match: [{school: enchantment}], thrift: 1}
 - id: magicSummoning
   name: "Magic: summoning"
   attrs: "INT, WIL"
   group: magic
   skill: arcane
   branches:
-    - {id: calling, name: "Calling", blurb: "Outsiders brought, held and sent away."}
+    - {id: school, name: "School", blurb: "Summoning's signatures; quick and thrifty preps."}
+    - {id: calling, name: "Calling", blurb: "Outsiders brought and held."}
   feats:
+    summoner:
+      name: Summoner
+      branch: school
+      ranks: [novice]
+      requires: [["skill:arcane:1"]]
+      effect: "Learn Summoning's signatures: Bind Outsider, Summon Ghost, Call by Name"
+      auto: true
+      school: summoning
+    quick_summoning:
+      name: Quick Prep (Summoning)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["summoner:1"]]
+      effect: "Summoning spells take half the time to prep a rank"
+      auto: true
+      spell: {match: [{school: summoning}], quick: 1}
+    thrift_summoning:
+      name: Thrift (Summoning)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["summoner:1"]]
+      effect: "Summoning preps waive one common component; at rank II a moderate one too"
+      auto: true
+      spell: {match: [{school: summoning}], thrift: 1}
     binder:
       name: Binder
       branch: calling
@@ -940,14 +1039,6 @@
       effect: "+2 a rank to Bind Outsider and Name-Binding"
       auto: true
       spell: {match: [{spell: [bind_outsider, name_binding]}], contest: 2}
-    banisher:
-      name: Banisher
-      branch: calling
-      ranks: [apprentice]
-      requires: []
-      effect: "+3 to Banish"
-      auto: true
-      spell: {match: [{spell: banish}], contest: 3}
     long_summons:
       name: Long Summons
       branch: calling
@@ -956,14 +1047,80 @@
       effect: "What you summon stays twice as long"
       auto: true
       spell: {match: [{shape: summon}], beatsMult: 2}
-- id: magicAffinity
-  name: "Magic: affinity (fire)"
+- id: magicMysticism
+  name: "Magic: mysticism"
+  attrs: "INT, WIS"
+  group: magic
+  skill: arcane
+  branches:
+    - {id: school, name: "School", blurb: "Mysticism's signatures; quick and thrifty preps."}
+    - {id: boons, name: "Boons", blurb: "Gifts that last."}
+  feats:
+    mystic:
+      name: Mystic
+      branch: school
+      ranks: [novice]
+      requires: [["skill:arcane:1"]]
+      effect: "Learn Mysticism's signatures: Veil, Levitate, Channel"
+      auto: true
+      school: mysticism
+    quick_mysticism:
+      name: Quick Prep (Mysticism)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["mystic:1"]]
+      effect: "Mysticism spells take half the time to prep a rank"
+      auto: true
+      spell: {match: [{school: mysticism}], quick: 1}
+    thrift_mysticism:
+      name: Thrift (Mysticism)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["mystic:1"]]
+      effect: "Mysticism preps waive one common component; at rank II a moderate one too"
+      auto: true
+      spell: {match: [{school: mysticism}], thrift: 1}
+    blessing:
+      name: Blessing
+      branch: boons
+      ranks: [novice]
+      requires: []
+      effect: "Boons on an ally (Haste, Strength, Grace, Steady, Veil, Levitate) last twice as long"
+      auto: true
+      spell: {match: [{shape: boon, aim: ally}], beatsMult: 2}
+- id: magicElemental
+  name: "Magic: elemental"
   attrs: INT
   group: magic
   skill: arcane
   branches:
+    - {id: school, name: "School", blurb: "Elemental signatures; quick and thrifty preps."}
     - {id: fire, name: "Fire", blurb: "The flame's own way."}
   feats:
+    elementalist:
+      name: Elementalist
+      branch: school
+      ranks: [novice]
+      requires: [["skill:arcane:1"]]
+      effect: "Learn the Elemental signatures: Fireball, Thunderbolt, Falling Fire"
+      auto: true
+      school: elemental
+    quick_elemental:
+      name: Quick Prep (Elemental)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["elementalist:1"]]
+      effect: "Elemental spells take half the time to prep a rank"
+      auto: true
+      spell: {match: [{school: elemental}], quick: 1}
+    thrift_elemental:
+      name: Thrift (Elemental)
+      branch: school
+      ranks: [novice, apprentice]
+      requires: [["elementalist:1"]]
+      effect: "Elemental preps waive one common component; at rank II a moderate one too"
+      auto: true
+      spell: {match: [{school: elemental}], thrift: 1}
     fire_affinity:
       name: Fire Affinity
       branch: fire
@@ -990,9 +1147,9 @@
       branch: fire
       ranks: [adept]
       requires: [["fire_affinity:2"]]
-      effect: "Fireball and Falling Fire take a quarter less time to prep"
+      effect: "+2 magnitude to Fireball and Falling Fire"
       auto: true
-      spell: {match: [{spell: [fireball, falling_fire]}], cost: -1}
+      spell: {match: [{spell: [fireball, falling_fire]}], mag: 2}
     ember_heart:
       name: Ember Heart
       branch: fire

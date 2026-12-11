@@ -196,6 +196,12 @@
           if (!Object.values(goods).some((g) => g.component && g.component.kind === kind && g.component.grade >= (+grade || 1))) err(`${where}: no good serves "${c}"`);
         }
       }
+      // A school feat (`school`) a school, each school one; its signatures need it.
+      for (const f of Object.values(D.FEATS)) if (f.school && !has(schools, f.school)) err(`feats.${f.id}: school "${f.school}" unknown`);
+      for (const sc of Object.keys(schools)) {
+        const n = Object.values(D.FEATS).filter((f) => f.school === sc).length;
+        if (n !== 1) err(`feats: school "${sc}" has ${n} school feats (one wanted)`);
+      }
       // School feats name spells, schools, shapes and elements that exist.
       for (const f of Object.values(D.FEATS)) for (const r of (f.spell && [].concat(f.spell.match || [])) || []) {
         for (const x of [].concat(r.spell || [])) spellOk(`feats.${f.id}.spell`, x);
@@ -513,6 +519,10 @@
     for (const p of [].concat(S.presets || [], S.recruits || [], ...(S.trials || []).map((t) => t.party || []))) {
       for (const f of p.feats || []) if (!has(D.FEATS, f)) err(`start: ${p.name}'s feat "${f}" unknown`);
       for (const x of p.spells || []) spellOk(`start: ${p.name}`, x);
+      for (const x of p.spells || []) {
+        const sp = spellIds[x];
+        if (sp && sp.signature && !(p.feats || []).some((f) => (D.FEATS[f] || {}).school === sp.school)) err(`start: ${p.name} knows the signature "${x}" without the ${sp.school} school feat`);
+      }
       skillsOk(`start: ${p.name}'s skills`, p.skills);
     }
     // A caster whose first weapon takes both hands cannot cast (a spell needs a free hand) without Battle Casting,

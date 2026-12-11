@@ -201,39 +201,37 @@ test('Sweep: a two-handed swing carries into a foe beside its target at half for
   assert.deepEqual(s.option.damage, o.damage.map((v) => Math.floor(v / 2)));
 });
 
-test('Firestorm makes Fireball quicker to prep; Ember Heart halves fire', () => {
+test('Firestorm strengthens Fireball; Ember Heart halves fire', () => {
   const m = C.newCharacter({ name: 'Pyre', side: 'party', starterGear: false });
   m.skills.arcane = 2; m.spells = ['fireball', 'burning_ground'];
-  const mins = (k) => B.Magic.prepMinutes(m, k);
-  const before = mins('fireball');
-  const ground = mins('burning_ground');
+  B.Magic.stockPreps(m, 1);
+  const mag = (k) => B.Magic.spellOptions(m).find((x) => x.spellKey === k).spell.magnitude;
+  const before = { ball: mag('fireball'), ground: mag('burning_ground') };
   m.feats.firestorm = 1;
-  assert.equal(mins('fireball'), Math.round(before * (1 - B.CONFIG.magic.prep.cutPer)));
-  assert.equal(mins('burning_ground'), ground, 'not other fire');
+  assert.equal(mag('fireball'), before.ball + 2);
+  assert.equal(mag('burning_ground'), before.ground, 'not other fire');
   assert.equal(C.damageMult(m, 'fire'), 1);
   m.feats.ember_heart = 1;
   assert.equal(C.damageMult(m, 'fire'), 0.5);
 });
 
-// ---- Traditions (named spells, OVERHAUL.md M2): necromancy, devotion, summoning ---------------------------------------
-test('traditions: feats strengthen the spells they match, and leave the rest alone', () => {
+// ---- Schools (named spells, OVERHAUL.md M2, M4) ---------------------------------------------------------------------
+test('schools: feats strengthen the spells they match, and leave the rest alone', () => {
   const m = C.newCharacter({ name: 'Vess', side: 'party', starterGear: false });
   m.skills.arcane = 6;
   m.spells = Object.keys(B.CONFIG.magic.book.spells);
   B.Magic.stockPreps(m, 1);
   const o = (k) => B.Magic.spellOptions(m).find((x) => x.spellKey === k);
-  const mins = (k) => B.Magic.prepMinutes(m, k);
-  const before = { harm: o('blight_touch').spell.magnitude, wither: o('wither').spell.magnitude, heal: o('heal').spell.magnitude, slow: mins('slow'), haste: mins('haste'), burst: o('mending_circle').spell.radius };
-  m.feats.grave_touch = 2; m.feats.hexer = 1;
+  const before = { harm: o('blight_touch').spell.magnitude, wither: o('wither').spell.magnitude, heal: o('heal').spell.magnitude, burst: o('mending_circle').spell.radius, haste: o('haste').spell.beats, ward: o('shield').spell.beats };
+  m.feats.grave_touch = 2;
   assert.equal(o('blight_touch').spell.magnitude, before.harm + 4, 'Grave Touch: Blight Touch');
   assert.equal(o('wither').spell.magnitude, before.wither + 4, 'Grave Touch: Wither');
   assert.equal(o('heal').spell.magnitude, before.heal, 'not a heal');
-  assert.ok(mins('slow') < before.slow, 'Hexer: Slow');
-  assert.equal(mins('haste'), before.haste, 'not a blessing');
-  m.feats.mending_hands = 1; m.feats.wide_mercy = 1; m.feats.blessing = 1;
+  m.feats.mending_hands = 1; m.feats.wide_mercy = 1; m.feats.blessing = 1; m.feats.cleansing = 1;
   assert.equal(o('heal').spell.magnitude, before.heal + 2, 'Mending Hands');
   assert.equal(o('mending_circle').spell.radius, before.burst + 1, 'Wide Mercy: two squares');
-  assert.ok(mins('haste') < before.haste, 'Blessing');
+  assert.equal(o('haste').spell.beats, before.haste * 2, 'Blessing');
+  assert.equal(o('shield').spell.beats, before.ward * 2, 'Cleansing');
   assert.equal(o('raise_dead').spell.raise, 'skeleton');
   m.feats.raise_zombie = 1;
   assert.equal(o('raise_dead').spell.raise, 'zombie');
@@ -242,6 +240,57 @@ test('traditions: feats strengthen the spells they match, and leave the rest alo
   assert.ok(o('summon_fire').spell.bound, 'Living Flame: fire comes bound');
   m.feats.deathless_command = 1;
   assert.equal(o('command_undead').spell.contest, 3);
+});
+
+test('schools: Quick Prep halves its school\'s prep time a rank, and no other school\'s', () => {
+  const m = C.newCharacter({ name: 'Ossa', side: 'party', starterGear: false });
+  m.skills.arcane = 4; m.spells = ['raise_dead', 'heal', 'haste'];
+  const mins = (k) => B.Magic.prepMinutes(m, k);
+  const before = { raise: mins('raise_dead'), heal: mins('heal'), haste: mins('haste') };
+  m.feats.necromancer = 1; m.feats.quick_necromancy = 1;
+  assert.equal(mins('raise_dead'), Math.round(before.raise / 2));
+  assert.equal(mins('heal'), Math.round(before.heal / 2));
+  assert.equal(mins('haste'), before.haste, 'Mysticism untouched');
+  m.feats.quick_necromancy = 2;
+  assert.equal(mins('raise_dead'), Math.round(before.raise / 4));
+  m.feats.call_back = 1; m.spells.push('call_back');
+  assert.equal(mins('call_back'), Math.max(1, Math.round(B.CONFIG.magic.prep.minutes[3] / 8)), 'Call Back stacks with Quick Prep');
+});
+
+test('schools: Thrift waives a common unit, at rank II a moderate too; the rest is still spent', () => {
+  const m = C.newCharacter({ name: 'Ossa', side: 'party', starterGear: false });
+  m.skills.arcane = 4; m.spells = ['raise_dead'];
+  const stock = { bone_shard: 5, beast_blood: 5 };
+  const goods = B.Content.world.items.goods;
+  const kinds = (p) => p.use.filter((g) => g && g !== 'waived');
+  // Raise Dead: bone, bone, blood/2.
+  assert.ok(goods.bone_shard.component && goods.beast_blood.component, 'common bone and blood');
+  let p = B.Magic.prepPlan(m, 'raise_dead', stock);
+  assert.equal(p.use.filter((g) => g === 'waived').length, 0);
+  assert.ok(p.short.length, 'no moderate blood: short');
+  m.feats.necromancer = 1; m.feats.thrift_necromancy = 1;
+  p = B.Magic.prepPlan(m, 'raise_dead', stock);
+  assert.equal(p.use.filter((g) => g === 'waived').length, 1);
+  assert.equal(kinds(p).length, 1, 'one bone spent');
+  m.feats.thrift_necromancy = 2;
+  p = B.Magic.prepPlan(m, 'raise_dead', stock);
+  assert.deepEqual(p.short, [], 'the moderate blood is waived');
+  assert.equal(p.use.filter((g) => g === 'waived').length, 2);
+});
+
+test('schools: a signature needs its school feat to learn; a book keeps it back', () => {
+  const m = C.newCharacter({ name: 'Lio', side: 'party', starterGear: false });
+  m.skills.arcane = 4; m.spells = [];
+  assert.ok(B.Magic.cannotLearn(m, 'fireball'), 'Fireball needs Elementalist');
+  assert.equal(B.Magic.cannotLearn(m, 'fire_bolt'), null, 'a standard spell does not');
+  assert.equal(B.Magic.schoolFeat('elemental'), 'elementalist');
+  m.feats.elementalist = 1;
+  assert.equal(B.Magic.cannotLearn(m, 'fireball'), null);
+  for (const sc of Object.keys(B.CONFIG.magic.book.schools)) {
+    const sig = Object.values(B.CONFIG.magic.book.spells).filter((d) => d.school === sc && d.signature);
+    assert.equal(sig.length, 3, `${sc}: three signatures`);
+    assert.ok(B.Magic.schoolFeat(sc), `${sc}: a school feat`);
+  }
 });
 
 // ---- The new trees (phase 3): Archery, Shadow, Leadership, Survival, Lore, Athletics, Deception ----------------------
