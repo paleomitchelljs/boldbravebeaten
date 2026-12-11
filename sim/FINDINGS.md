@@ -3002,3 +3002,10 @@ Pace: lab_centre 187, lab_road_n 70, lab_road_s 133. Crawl not run.
 | `CONFIG.magic.prep.monster` | I 3, II 2, III 1, IV 1 | Default D; a boss's one Fireball is a set piece. M9 |
 | `CONFIG.magic.pouch.perUnit` | 0.25 | Default D: about one unit a tier-I spell known every two kills. M9 component supply |
 | `CONFIG.magic.copy` | 60 min, 1 ink, 1 paper | OVERHAUL.md design |
+
+## Magic M6: general preps, Charge Item (2026-12-10, not simmed)
+| Number | Value | Evidence |
+|---|---|---|
+| `CONFIG.magic.forms.*.cost` | x2 | OVERHAUL.md Unsure list (default D) |
+| potion, talisman `ticks` | 5 | A boon's own cast ticks (spells.yaml shapes) |
+| `CONFIG.magic.charge.per` | I 3, II 5 | OVERHAUL.md default D |

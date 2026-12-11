@@ -713,7 +713,7 @@
     if (G.Magic && !C.isPinned(c)) {
       for (const opt of G.Magic.spellOptions(c)) {
         if (opt.kind !== 'cast') continue;
-        if (!opt.power && !C.castingHands(c)) continue; // spells need a free hand; an item's power doesn't
+        if (!opt.power && !opt.held && !C.castingHands(c)) continue; // spells need a free hand; an item's power or a talisman doesn't
         if (isGrappled(c) && opt.spell.shape !== 'blink' && !C.rank(c, 'steady_mind')) continue; // held: only a blink gets you out (or Steady Mind)
         const why = spellShort(c, opt);
         const targets = opt.target === 'square' ? null : enc.ids.filter((o) => {
@@ -2643,6 +2643,8 @@
           log(enc, `${t.name} catches fire.`, 'hit');
         }
         if (d.option.spell && G.Magic && G.Magic.afterHit) await G.Magic.afterHit(enc, chars, a, t, d.option, r.hit, roller);
+        // A charged weapon (Charge Item) fires its bolt or bane into what it hits.
+        if (blade && blade.charged && !d.option.spell && G.Magic) await G.Magic.chargedHit(enc, chars, a, t, blade, roller, posAtStart);
         if (blade && Object.keys(fx).length) await strikeEffects(enc, chars, a, t, blade, fx, roller, t.stamina < pre.stamina || C.woundLoad(t) > pre.load, posAtStart);
         // A natural weapon that saps (weapons.yaml trait.sap: the Avatar's claws), as an enchanted blade's strike does.
         else if (!blade && d.option.sap) await strikeEffects(enc, chars, a, t, { name: d.option.label || 'The blow' }, { sap: d.option.sap }, roller, t.stamina < pre.stamina || C.woundLoad(t) > pre.load, posAtStart);
@@ -2910,6 +2912,8 @@
       log(enc, `${a.name} has no ${opt.spell.name} prepped.`, 'fizzle');
       return false;
     }
+    // A potion, scroll or talisman: no backlash (its maker paid at the prep).
+    if (opt.form) return true;
     const lost = await G.Magic.backlash(a, opt.spell.tier, roller);
     if (lost > 0) {
       a.stamina = Math.max(0, a.stamina - lost);

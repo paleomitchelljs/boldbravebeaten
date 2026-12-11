@@ -178,6 +178,8 @@
       h('div', { class: 'row small muted' }, 'd10 + this against a target', tip('Easy 6, moderate 8, hard 11, formidable 14.')));
   }
 
+  // What a caster can charge (Charge Item): the gear they wear and hold.
+  const chargeable = (c) => [c.armor, c.shield].concat(c.pieces || [], c.weapons || [], c.trinkets || []).filter((x) => x && x.id);
   // The spell book (docs/magic/OVERHAUL.md M3): spells known by school, what each prep takes, the preps carried; out
   // of a fight, Prep makes one from the party's components (a finer one picked for a unit stands in and boosts it).
   function spellsTab(game, o, c, editable) {
@@ -193,7 +195,7 @@
       const D = S.spells[id];
       const choice = o.prepChoice[id] || [];
       const plan = M.prepPlan(c, id, stock, choice);
-      const have = carried.filter((p) => p.id === id).map((p) => `${p.n}${p.boost ? ` (+${p.boost})` : ''}`).join(', ');
+      const have = carried.filter((p) => p.id === id && !p.form).map((p) => `${p.n}${p.boost ? ` (+${p.boost})` : ''}`).join(', ');
       const unit = (u, i) => {
         const fits = Object.keys(stock).filter((g) => G.Items.componentServes(g, u.kind, u.grade) != null);
         const label = `${u.kind}${u.grade > 1 ? ` (${grades[u.grade]})` : ''}`;
@@ -207,11 +209,28 @@
           h('span', null, h('b', null, D.name), ` · ${roman[D.tier]}${D.signature ? ' · signature' : ''} · ${plan.minutes} min`),
           h('span', { class: 'row' }, h('span', { class: 'num muted' }, have ? `carried ${have}` : 'none carried'),
             editable ? h('button', { class: 'small primary', disabled: plan.short.length > 0, title: plan.short.length ? `Short of ${plan.short.join(', ')}` : `Prep one${plan.boost ? ` (+${plan.boost})` : ''}: ${plan.minutes} minutes`,
-              onclick: () => { const r = G.Town.prep(game.world, c, id, o.prepChoice[id], 1); toast(r.ok ? r.lines[0] : r.reason); game.render(); } }, plan.boost ? `Prep +${plan.boost}` : 'Prep') : null)),
+              onclick: () => { const r = G.Town.prep(game.world, c, id, o.prepChoice[id], 1); toast(r.ok ? r.lines[0] : r.reason); game.render(); } }, plan.boost ? `Prep +${plan.boost}` : 'Prep') : null,
+            // Charge Item (M6): charges of this spell into a carried item.
+            editable && M.chargeRoom(c) ? h('select', { class: 'small', 'aria-label': `Charge an item with ${D.name}`, onchange: (e) => { const it = chargeable(c).find((x) => x.id === e.target.value); if (!it) return; const r = G.Town.chargeItem(game.world, c, it, id); toast(r.ok ? r.lines[0] : r.reason); game.render(); } },
+              [h('option', { value: '' }, `Charge ×${M.chargeRoom(c)}…`)].concat(chargeable(c).map((it) => h('option', { value: it.id }, `${G.Items.itemName(it)}${it.charged ? ` (has ${it.charged.n})` : ''}`)))) : null,
+            // General preps (M6): a potion, scroll or talisman, at the form's cost.
+            editable ? Object.entries(G.CONFIG.magic.forms || {}).filter(([f]) => !M.cannotForm(c, id, f)).map(([f, F]) => {
+              const fp = M.prepPlan(c, id, stock, o.prepChoice[id], f);
+              return h('button', { class: 'small', disabled: fp.short.length > 0, title: fp.short.length ? `Short of ${fp.short.join(', ')}` : `Make a ${F.name.toLowerCase()} for anyone to use: ${fp.minutes} minutes, ${F.cost}× components`,
+                onclick: () => { const r = G.Town.prep(game.world, c, id, o.prepChoice[id], 1, f); toast(r.ok ? r.lines[0] : r.reason); game.render(); } }, F.name);
+            }) : null)),
         h('div', { class: 'chips small' }, plan.units.map(unit)));
     };
     const known = M.known(c);
+    // Potions, scrolls and talismans carried: anyone uses them; hand one to another member.
+    const forms = carried.filter((p) => p.form);
+    const others = editable ? World.party(game.world).filter((x) => x.id !== c.id && !x.status.dead) : [];
+    const formRow = (p) => h('div', { class: 'row spread small' },
+      h('span', null, `${G.CONFIG.magic.forms[p.form].name} of ${S.spells[p.id].name}${p.boost ? ` +${p.boost}` : ''} ×${p.n}`),
+      others.length ? h('select', { 'aria-label': 'Give to', onchange: (e) => { const to = game.world.chars[e.target.value]; if (!to) return; const r = G.Town.givePrep(game.world, c, to, p.key); toast(r.ok ? `${to.name} takes it.` : r.reason); game.render(); } },
+        [h('option', { value: '' }, 'Give to…')].concat(others.map((x) => h('option', { value: x.id }, x.name)))) : null);
     return h('div', { class: 'stack tight' },
+      forms.length ? h('div', { class: 'stack tight' }, h('span', { class: 'label' }, 'Potions, scrolls, talismans'), forms.map(formRow)) : null,
       h('div', { class: 'row spread small' }, h('span', null, `${known.length} spells known · ${carried.reduce((t, p) => t + p.n, 0)} preps carried`),
         tip('A prep is one casting made ready from components, out of a fight; only its maker casts it. Time and components rise with the tier. A finer component of the asked kind stands in and boosts the spell (+magnitude, +beats).', 'Preps')),
       w0(game) ? h('p', { class: 'small muted' }, 'Prep when the fight is over.') : null,
@@ -239,7 +258,7 @@
     const apLine = enc && enc.clock && enc.clock[c.id] != null ? `ready in ${G.Combat.ahead(enc, c.id)} ticks` : null;
     const body = tab === 'gear' ? gearTab(game, o, c, editable) : tab === 'stats' ? statsTab(c) : tab === 'feats' ? featsTab(game, c, editable) : tab === 'skills' ? skillsTab(game, c, editable) : tab === 'spells' ? spellsTab(game, o, c, editable)
       : h('textarea', { 'aria-label': 'Notes', value: c.notes || '', placeholder: 'Notes about this character', onchange: (e) => { c.notes = e.target.value; } });
-    const tabs = ['gear', 'Gear', 'stats', 'Stats', 'feats', 'Feats', 'skills', 'Skills'].concat(mine && (c.spells || []).length ? ['spells', 'Spells'] : [], mine ? ['notes', 'Notes'] : []);
+    const tabs = ['gear', 'Gear', 'stats', 'Stats', 'feats', 'Feats', 'skills', 'Skills'].concat(mine && ((c.spells || []).length || G.Magic.prepsOf(c).some((p) => p.form)) ? ['spells', 'Spells'] : [], mine ? ['notes', 'Notes'] : []);
     const tabList = []; for (let i = 0; i < tabs.length; i += 2) tabList.push(tabBtn(tabs[i], tabs[i + 1]));
     return h('div', { class: 'modal game-modal sheet-pop', role: 'dialog', 'aria-modal': 'true', 'aria-label': c.name, onclick: (e) => e.stopPropagation() },
       h('div', { class: 'sheet-top' },

@@ -107,33 +107,52 @@
   // (c.preps: { key: count }, key `id` or `id+boost`) and cast only by them, who must know the spell. A finer component
   // standing in for a lesser one adds its boost (Items.componentServes) to the prep: + magnitude, + beats.
   const PREP = () => CONFIG.magic.prep;
-  const prepKey = (id, boost) => (boost ? `${id}+${boost}` : id);
+  // A key: `id`, `id+boost`, or a general prep's `form:id[+boost]` (potion, scroll, talisman: OVERHAUL.md M6).
+  const prepKey = (id, boost, form) => (form ? `${form}:` : '') + (boost ? `${id}+${boost}` : id);
   function parseKey(key) {
-    const m = /^(.*?)(?:\+(\d+))?$/.exec(key);
-    return { id: m[1], boost: m[2] ? +m[2] : 0 };
+    const m = /^(?:([a-z]+):)?(.*?)(?:\+(\d+))?$/.exec(key);
+    return { id: m[2], boost: m[3] ? +m[3] : 0, form: m[1] || null };
+  }
+  // General preps (OVERHAUL.md M6; CONFIG.magic.forms): a potion (drunk: a boon, a heal, a ward), a scroll (read: any
+  // spell) or a talisman (held: a ward or a boon), made by a feat holder who knows the spell, at `cost` times the
+  // time and components; anyone who carries one uses it, with no backlash. Why `c` can't make `form` of `id`, or null.
+  const FORMS = () => CONFIG.magic.forms || {};
+  function formFits(form, id) {
+    const F = FORMS()[form], D = SPELLS()[id];
+    return !!(F && D && (!F.shapes || F.shapes.includes(D.shape)));
+  }
+  function cannotForm(c, id, form) {
+    const F = FORMS()[form];
+    if (!F) return 'No such form.';
+    if (!C().rank(c, F.feat)) return `${c.name} lacks ${(G.DATA.FEATS[F.feat] || {}).name || F.feat}.`;
+    if (!formFits(form, id)) return `${SPELLS()[id].name} can't be made a ${form}.`;
+    return null;
   }
   // A spell's components: [{kind, grade}].
-  function unitsOf(id) {
+  function unitsOf(id, form) {
     const D = SPELLS()[id];
-    return ((D && D.components) || []).map((u) => { const [kind, g] = String(u).split('/'); return { kind, grade: g ? +g : 1 }; });
+    const one = ((D && D.components) || []).map((u) => { const [kind, g] = String(u).split('/'); return { kind, grade: g ? +g : 1 }; });
+    const k = form ? (FORMS()[form] || {}).cost || 1 : 1;
+    return [].concat(...Array.from({ length: k }, () => one.map((u) => Object.assign({}, u))));
   }
   const bonusOf = (c, D) => spellBonus(c, { id: D.id, school: D.school, shape: D.shape, aim: D.aim, elem: D.elem });
   // Minutes to prep: by tier, less worn gear's cut (effect prepCut) and a living familiar's (floor minFrac), halved for
   // each rank of Quick Prep (school feats' `quick`); never under a minute.
-  function prepMinutes(c, id) {
+  function prepMinutes(c, id, form) {
     const D = spellDef(id);
     if (!D) return null;
     const base = PREP().minutes[D.tier || 1] || PREP().minutes[1];
     const fam = C().rank(c, 'familiar') && c.companion && c.companion.familiar && !c.companion.status.dead ? PREP().familiar * C().rank(c, 'familiar') : 0;
     const cut = G.Effects.sum(c, 'prepCut') + fam;
-    return Math.max(1, Math.round(base * Math.max(PREP().minFrac, 1 - cut) * Math.pow(PREP().quick, bonusOf(c, D).quick)));
+    const k = form ? (FORMS()[form] || {}).cost || 1 : 1;
+    return Math.max(1, Math.round(k * base * Math.max(PREP().minFrac, 1 - cut) * Math.pow(PREP().quick, bonusOf(c, D).quick)));
   }
   // Units Thrift waives (OVERHAUL.md M4): at rank k, one unit of each grade in CONFIG.magic.prep.thrift[k] (rank 1: a
   // common; rank 2: a common and a moderate). Of a grade, the unit the stock can't serve goes first, then the last.
-  function waived(c, id, stock) {
+  function waived(c, id, stock, form) {
     const D = spellDef(id);
     const k = Math.min(bonusOf(c, D).thrift, PREP().thrift.length - 1);
-    const units = unitsOf(id);
+    const units = unitsOf(id, form);
     const out = new Set();
     for (const g of PREP().thrift[k] || []) {
       const of = units.map((u, i) => i).filter((i) => units[i].grade === g && !out.has(i));
@@ -146,14 +165,14 @@
   // What a prep would take from `stock` ({goodId: n}): each unit the asked choice (choice[i], a good id) if it serves,
   // else the least good that does (lowest grade, then cheapest); a unit Thrift waives takes nothing. Returns { units,
   // use: [goodId, or 'waived'], boost, minutes, short: ['blood (moderate)', ...] }.
-  function prepPlan(c, id, stock, choice) {
-    const units = unitsOf(id);
+  function prepPlan(c, id, stock, choice, form) {
+    const units = unitsOf(id, form);
     const left = Object.assign({}, stock || {});
     const goods = ((G.Content && G.Content.world.items) || {}).goods || {};
     const grades = (((G.Content && G.Content.world.items) || {}).components || {}).grades || {};
     const use = [], short = [];
     let boost = 0;
-    const free = waived(c, id, stock);
+    const free = waived(c, id, stock, form);
     units.forEach((u, i) => {
       if (free.has(i)) { use.push('waived'); return; }
       const fits = (g) => (left[g] || 0) > 0 && Items().componentServes(g, u.kind, u.grade) != null;
@@ -167,11 +186,11 @@
       use.push(pick);
       boost += Items().componentServes(pick, u.kind, u.grade);
     });
-    return { units, use, boost, minutes: prepMinutes(c, id), short };
+    return { units, use, boost, minutes: prepMinutes(c, id, form), short };
   }
-  function addPrep(c, id, boost, n) {
+  function addPrep(c, id, boost, n, form) {
     c.preps = c.preps || {};
-    const k = prepKey(id, boost);
+    const k = prepKey(id, boost, form);
     c.preps[k] = (c.preps[k] || 0) + (n == null ? 1 : n);
     return k;
   }
@@ -213,6 +232,11 @@
     if (f && C().rank(c, f) > 0) return null;
     return `${D.name} is a signature of ${BOOK().schools[D.school] || D.school}: it needs the ${f ? G.DATA.FEATS[f].name : 'school\'s'} feat.`;
   }
+  // Charge Item (OVERHAUL.md M6): how many charges `c` can put in an item (CONFIG.magic.charge.per[rank]), or 0.
+  function chargeRoom(c) {
+    const r = C().rank(c, 'charge_item');
+    return r ? (CONFIG.magic.charge.per[r] || 0) : 0;
+  }
   // Does this character cast at all (knows a spell)?
   function isCaster(c) { return known(c).length > 0; }
 
@@ -239,10 +263,32 @@
     for (const t of c.trinkets || []) if (t.power) out.push({ item: t, power: t.power });
     const held = C().armorPieces(c).filter((p) => p.durability > 0).concat([c.shield && c.shield.durability > 0 ? c.shield : null, C().wieldedWeapon(c), C().offhandWeapon(c)]);
     for (const it of held) if (it) for (const e of Items().enchantsOf(it)) if (e.power) out.push({ item: it, power: e.power });
+    // A charged item (OVERHAUL.md M6, Charge Item): its charges, used as an item action; a weapon's on-hit charge isn't.
+    for (const it of held.concat(c.trinkets || [])) {
+      if (!it || !it.charged || !(it.charged.n > 0) || chargeOnHit(it)) continue;
+      out.push({ item: it, power: { spell: it.charged.spell, charges: it.charged.n, name: `${(SPELLS()[it.charged.spell] || {}).name} charge`, charged: true, boost: it.charged.boost || 0 } });
+    }
     return out;
+  }
+  // A weapon charged with a bolt or a bane fires it on a hit (CONFIG.magic.charge.onHit shapes).
+  function chargeOnHit(it) {
+    return !!(it && it.kind === 'weapon' && it.charged && (CONFIG.magic.charge.onHit || []).includes((SPELLS()[it.charged.spell] || {}).shape));
+  }
+  // A charged weapon's blow lands: its spell goes into the target, a charge gone.
+  async function chargedHit(enc, chars, a, t, blade, roller, pos) {
+    if (!chargeOnHit(blade) || !(blade.charged.n > 0) || !C().isActive(t)) return; // a body down takes no charge
+    const o = makeOption(a, blade.charged.spell, { boost: blade.charged.boost || 0 });
+    if (!o) return;
+    const s = o.spell;
+    const label = `${Items().itemName(blade)}: ${s.name}`;
+    if (--blade.charged.n <= 0) delete blade.charged;
+    if (s.shape === 'bolt') await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, label, { from: pos && pos[a.id] });
+    else if (s.cond) await afflict(enc, a, t, s.cond, { beats: s.beats || 1, mag: s.condMag || 1 }, roller);
+    if (!blade.charged) logger(enc)(`The charge in ${a.name}'s ${Items().itemName(blade)} is spent.`, 'info');
   }
 
   function chargesLeft(item, p) {
+    if (p.charged) return (item.charged && item.charged.n) || 0;
     if (p.charges == null) return Infinity;
     const used = (item.used || {})[p.name] || 0;
     return Math.max(0, p.charges - used);
@@ -251,7 +297,7 @@
   function powerOptions(c) {
     const out = [];
     for (const { item, power: p } of powerSources(c)) {
-      const o = makeOption(c, p.spell);
+      const o = makeOption(c, p.spell, { boost: p.boost || 0 });
       if (!o) continue;
       const left = chargesLeft(item, p);
       Object.assign(o, { power: { item: item.id, name: p.name, left: left === Infinity ? null : left }, label: `${p.name} (${o.label}${left === Infinity ? '' : `, ${left} left`})`, spellKey: `power:${item.id}:${p.name}` });
@@ -264,6 +310,7 @@
   function usePower(c, o) {
     const src = powerSources(c).find((s) => s.item.id === o.power.item && s.power.name === o.power.name);
     if (!src || chargesLeft(src.item, src.power) <= 0) return false;
+    if (src.power.charged) { if (--src.item.charged.n <= 0) delete src.item.charged; return true; }
     if (src.power.charges != null) { src.item.used = src.item.used || {}; src.item.used[src.power.name] = (src.item.used[src.power.name] || 0) + 1; }
     return true;
   }
@@ -298,6 +345,7 @@
     };
     const prepped = new Set();
     for (const p of prepsOf(c)) {
+      if (p.form) { build(p.id, { prep: p.key, boost: p.boost, n: p.n, form: p.form }); continue; }
       if (!knows(c, p.id)) continue;
       prepped.add(p.id);
       build(p.id, { prep: p.key, boost: p.boost, n: p.n });
@@ -358,7 +406,8 @@
     const range = (D.range || S.range || [1, 1]).slice();
     const beats = D.beats != null ? D.beats : S.beats;
     const named = !!D.named;
-    const label = (opts.monsterName ? `${D.name}: ${opts.monsterName}` : D.name) + (boost ? ` +${boost}` : '');
+    const F = opts.form ? FORMS()[opts.form] : null;
+    const label = (F ? `${F.name} of ` : '') + (opts.monsterName ? `${D.name}: ${opts.monsterName}` : D.name) + (boost ? ` +${boost}` : '');
     const spell = Object.assign(sp, {
       name: D.name, element: E ? E.element : null, magnitude: mag, boost,
       radius: (D.radius != null ? D.radius : S.radius || 0) + (fb.radius || 0),
@@ -376,6 +425,13 @@
       prep: opts.prep || null, preps: opts.n == null ? null : opts.n, unprepped: !!opts.unprepped,
       minRange: range[0], maxRange: range[1], reach: range[1], closePenalty: false,
     };
+    // A potion or a talisman works on its user alone, in its own time; a talisman needs no free hand.
+    if (F) {
+      base.form = opts.form;
+      if (F.self) Object.assign(base, { minRange: 0, maxRange: 0, reach: 0 });
+      if (F.ticks) { base.ticks = C().ticksFor(c, F.ticks); base.lead = C().leadOf(base.ticks, CONFIG.magic.lead); }
+      if (F.held) base.held = true;
+    }
     if (bolt) {
       return Object.assign(base, {
         kind: 'strike', motion: 'spell', ranged: range[0] > 1,
@@ -1090,5 +1146,5 @@
     return lines;
   }
 
-  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, formFits, cannotForm, chargeOnHit, chargedHit, chargeRoom, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

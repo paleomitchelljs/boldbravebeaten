@@ -225,19 +225,21 @@
     return out;
   }
 
-  function prep(world, c, id, choice, n) {
+  // `form`: a potion, scroll or talisman (Magic.cannotForm), for anyone to use.
+  function prep(world, c, id, choice, n, form) {
     const M = G.Magic;
     n = Math.max(1, n || 1);
     if (!M.knows(c, id)) return { ok: false, reason: `${c.name} doesn't know that spell.` };
+    if (form && M.cannotForm(c, id, form)) return { ok: false, reason: M.cannotForm(c, id, form) };
     if (c.status.dead || !C.isActive(c)) return { ok: false, reason: `${c.name} can't work now.` };
-    const name = M.spellDef(id).name;
+    const name = (form ? `${G.CONFIG.magic.forms[form].name.toLowerCase()} of ` : '') + M.spellDef(id).name;
     const made = [];
     let minutes = 0;
     for (let i = 0; i < n; i++) {
-      const plan = M.prepPlan(c, id, componentStock(world), choice);
+      const plan = M.prepPlan(c, id, componentStock(world), choice, form);
       if (plan.short.length) { if (!made.length) return { ok: false, reason: `Short of ${plan.short.join(', ')}.` }; break; }
       for (const g of plan.use) if (g !== 'waived') W.removeGood(world, g, 1);
-      made.push(M.addPrep(c, id, plan.boost, 1));
+      made.push(M.addPrep(c, id, plan.boost, 1, form));
       minutes += plan.minutes;
     }
     W.advance(world, minutes);
@@ -245,6 +247,43 @@
     const line = `${c.name} prepares ${made.length} ${name}${made.length > 1 ? 's' : ''}${boosts.length ? ` (boosted ${boosts.map((b) => '+' + b).join(', ')})` : ''}: ${minutes} minutes.`;
     W.logLine(world, line, 'info');
     return { ok: true, made: made.length, minutes, lines: [line] };
+  }
+
+  // Charge Item (OVERHAUL.md M6): put charges of a known spell into an item `c` wears or holds (an armor piece, a
+  // shield, a weapon, a trinket): charges × the prep's time and components (no stand-in boost). A fresh charge replaces
+  // an old one. Anyone wielding it uses it.
+  function chargeItem(world, c, item, id) {
+    const M = G.Magic;
+    const n = M.chargeRoom(c);
+    if (!n) return { ok: false, reason: `${c.name} lacks Charge Item.` };
+    if (!M.knows(c, id)) return { ok: false, reason: `${c.name} doesn't know that spell.` };
+    if (!item) return { ok: false, reason: 'No item.' };
+    const units = [].concat(...Array.from({ length: n }, () => M.unitsOf(id)));
+    const stock = componentStock(world);
+    const use = [], short = [];
+    for (const u of units) {
+      const g = Object.keys(stock).filter((x) => stock[x] > 0 && G.Items.componentServes(x, u.kind, u.grade) === 0)[0] || Object.keys(stock).filter((x) => stock[x] > 0 && G.Items.componentServes(x, u.kind, u.grade) != null)[0];
+      if (!g) { short.push(u.kind); continue; }
+      stock[g]--; use.push(g);
+    }
+    if (short.length) return { ok: false, reason: `Short of ${[...new Set(short)].join(', ')}.` };
+    for (const g of use) W.removeGood(world, g, 1);
+    const minutes = n * M.prepMinutes(c, id);
+    W.advance(world, minutes);
+    item.charged = { spell: id, n };
+    const line = `${c.name} charges the ${G.Items.itemName(item)} with ${n} ${M.spellDef(id).name}: ${minutes} minutes.`;
+    W.logLine(world, line, 'info');
+    return { ok: true, lines: [line], minutes };
+  }
+
+  // A potion, scroll or talisman handed to another member (a personal prep stays with its maker).
+  function givePrep(world, from, to, key) {
+    const M = G.Magic;
+    if (!M.parseKey(key).form) return { ok: false, reason: 'Only its maker can cast a prep.' };
+    if (!M.spendPrep(from, key)) return { ok: false, reason: `${from.name} has none.` };
+    to.preps = to.preps || {};
+    to.preps[key] = (to.preps[key] || 0) + 1;
+    return { ok: true };
   }
 
   // A faction pays for dead members of another once you stand well enough with it (rules.yaml game.bounty:
@@ -264,5 +303,5 @@
     return { ok: true, gold: n * B.gold, lines };
   }
 
-  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood, prep, componentStock };
+  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood, prep, givePrep, chargeItem, componentStock };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

@@ -342,6 +342,16 @@
       // and goods. Overchannel casts an unprepped known spell for tier × `overchannel` harm.
       prep: { minutes: { 1: 10, 2: 20, 3: 40, 4: 60 }, quick: 0.5, thrift: [[], [1], [1, 2]], minFrac: 0.25, familiar: 0.15, monster: { 1: 3, 2: 2, 3: 1, 4: 1 }, start: 2, overchannel: 2 },
       pouch: { perUnit: 0.25 },
+      // PROVISIONAL (OVERHAUL.md M6): general preps. `feat` to make one, `cost` times the prep's time and components,
+      // `shapes` it takes (none: any), `self` works on its user alone, `ticks` its own (else the spell's), `held` needs
+      // no free hand.
+      // Charge Item (M6): charges a rank; a weapon's spell of these shapes fires on a hit, any other is an item action.
+      charge: { per: { 1: 3, 2: 5 }, onHit: ['bolt', 'bane'] },
+      forms: {
+        potion: { name: 'Potion', feat: 'brew_potions', cost: 2, shapes: ['boon', 'restore', 'ward'], self: true, ticks: 5 },
+        scroll: { name: 'Scroll', feat: 'scribe_scrolls', cost: 2 },
+        talisman: { name: 'Talisman', feat: 'make_talismans', cost: 2, shapes: ['ward', 'boon'], self: true, ticks: 5, held: true },
+      },
       copy: { minutes: 60, goods: { ink: 1, paper: 1 } },
       affinity: { fire: 'fire_affinity' }, // +magnitude per rank
       // PROVISIONAL (the user, 2026-11-08: a name greatly strengthens a spell): a spell aimed by name adds this to the caster's
@@ -822,6 +832,7 @@
     'Ghosts (the user, 2026-11-08): only spells and magical weapons touch one; its touch (Grave Chill, a power of its own) passes armor and takes stamina only, half the magnitude, never an attribute: it can exhaust you, not kill you. Shield (3 × magnitude points against spells and missiles) soaks it; Ward against Death keeps it off altogether. A named ghost is not built.',
     'Raise (the user, 2026-11-08): Raise Dead on a corpse raises a skeleton; Raise the Flesh (necromancy feat) a zombie; Raise the Wrapped Dead a mummy. It fights for the caster for the rest of the fight and falls when the caster does. Call Back (and Lifegift) calls back an ally dead within the window (CONFIG.magic.revive); Heal does not. Walls: Wall of Stone, Fire, Ice, Storm, Force.',
     'Binding (the user, 2026-11-08): Hold paralyzes a foe for a round (CON resists); Enthrall charms the living (free, ends on harm); Command Undead commands the undead and Bind Outsider an outsider (the caster concentrates); Name-Binding holds one whose name the caster knows, +3 to the contest (CONFIG.magic.nameBonus).',
+    'General preps and charges (OVERHAUL.md M6): Brew Potions, Scribe Scrolls and Make Talismans prep a spell as a potion (a boon, heal or ward, drunk on oneself), a scroll (any spell, read) or a talisman (a ward or boon, held up, no free hand) at twice the time and components; anyone carrying one uses it, no backlash, and it can be handed over. Charge Item puts 3 charges (5 at rank II) of a known spell in a worn or held item at that many preps: a weapon\'s bolt or bane fires on a hit, any other spell is an item action; charges never come back.',
     'Enemy casters (OVERHAUL.md M5): a fallen caster leaves a pouch (each component unit of each spell it knows at a 25% chance, the least good that serves) unless a beast, and maybe its book. A spell book is copied, not used up: an hour, 1 ink and 1 paper a spell.',
     'Schools (OVERHAUL.md M4, the user 2026-12-10): a feat tree a school (Necromancy, Abjuration, Enchantment, Summoning, Mysticism, Elemental), all counted together for tier with Casting and Ritual. Its school feat (Necromancer, Abjurer, Enchanter, Summoner, Mystic, Elementalist) is needed to learn its three signatures (a book teaching one keeps it back). Quick Prep (2 ranks): the school\'s spells take half the prep time a rank (gear and a familiar cut first, floor a quarter; never under a minute). Thrift (2 ranks): rank I waives one common component a prep, rank II a moderate too (a unit the stock lacks goes first). Others strengthen the spells they match (feats.yaml `spell`): Grave Touch, Turn the Dead, Mending Hands, Wide Mercy, zombies, mummies, ghosts, Command Undead, Call Back (half time) in Necromancy; Cleansing (wards twice as long), Banisher in Abjuration; Binder, Long Summons in Summoning; Blessing (ally boons twice as long) in Mysticism; Fire Affinity, Kindling, Cauterize, Firestorm (+2 Fireball and Falling Fire), Ember Heart, Living Flame in Elemental. Hexer gone (Quick Prep covers it).',
     'Saving the fallen after a fight (the user, 2026-11-07): when a fight is won while a party member is dead but still revivable, a companion with a Life spell that calls back the dead and the points for it casts it; failing that, the party\'s best healer makes a Medicine check (hard, 11; TUNED 2026-11-09 from moderate) to bring them back, down. Since step E the dead are few: those finished while down, and those who bled out with no one of their side standing.',

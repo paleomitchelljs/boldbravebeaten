@@ -24,13 +24,14 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
   goods; fold in at M7.
 - [ ] M4 defaults to confirm: Quick Prep and Thrift 2 ranks each from novice, needing the school feat; signatures gated at learning only (prep and cast of a known one need nothing more); monsters exempt; Hexer dropped, Blessing and Cleansing now double durations, Firestorm +2 magnitude; Enchantment's tree has only the school three.
 - [ ] M5 defaults to confirm: monster preps I 3, II 2, III 1, IV 1; pouch 25% a component unit of each spell known; book drops (bosses always, shamans 20-50%); books copied and kept (old primers no longer used up), an hour and ink and paper a spell.
+- [ ] M6 defaults to confirm: forms cost x2; potions and talismans on the user only; scrolls no backlash; charges never come back; a fresh charge replaces an old one; a charged weapon uses the wielder's INT and Arcane for its bane's contest; Brew Potions novice, the rest apprentice, Charge Item Arcane 3.
+- [ ] Shop potions (goods `kind: potion`) still not usable in a fight.
 - [ ] Lost with the words (M2): free modifiers (Far, Long, Strong, Wide on any spell), area wither (Take Life Wide),
   Summon + Bind bound summons (now Living Flame only). Back as spells or school feats if wanted (M4).
 - [ ] Review §19 soft cover, friendly fire adjacent (kept, modified); §22 healing marks (withdrawn).
 
 ## Items
 - [ ] Crafting does nothing (`crafts.yaml`).
-- [ ] No item use in a fight.
 - [ ] Not simmed: strong magic items; wear and weariness.
 - [ ] Epics: twelve in the bible, none built.
 - [ ] Gear trial: waiting on the user's step 1a (8 standing views + south punch, shortsword layer, bare froglok).

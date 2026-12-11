@@ -1211,13 +1211,34 @@
       requires: [["ritualist:2"]]
       effect: Name substitution gives a larger bonus
       auto: false
-    imbue:
-      name: Imbue
+    brew_potions:
+      name: Brew Potions
       branch: craft
-      ranks: [expert]
-      requires: [["ritualist:3"]]
-      effect: Enchant spells into items with gems
-      auto: false
+      ranks: [novice]
+      requires: [["skill:arcane:1"]]
+      effect: "Prep a boon, heal or ward as a potion (twice the time and components): anyone drinks it, on themself"
+      auto: true
+    scribe_scrolls:
+      name: Scribe Scrolls
+      branch: craft
+      ranks: [apprentice]
+      requires: [["skill:arcane:2"]]
+      effect: "Prep any spell as a scroll (twice the time and components): anyone reads it, with no backlash"
+      auto: true
+    make_talismans:
+      name: Make Talismans
+      branch: craft
+      ranks: [apprentice]
+      requires: [["skill:arcane:2"]]
+      effect: "Prep a ward or boon as a talisman (twice the time and components): anyone holds it up, on themself, no hand free needed"
+      auto: true
+    charge_item:
+      name: Charge Item
+      branch: craft
+      ranks: [apprentice, adept]
+      requires: [["skill:arcane:3"]]
+      effect: "Put 3 charges (5 at rank II) of a known spell in a worn or held item, at that many preps' time and components. A weapon's bolt or bane fires on a hit; any other is an item action. Anyone wielding it uses it"
+      auto: true
     necromancy:
       name: Necromancy
       branch: rites
@@ -1230,7 +1251,7 @@
       branch: craft
       capstone: true
       ranks: [master]
-      requires: [["imbue:1"]]
+      requires: [["charge_item:1"]]
       effect: Create items that grant feats
       auto: false
 - id: subterfuge

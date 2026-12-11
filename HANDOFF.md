@@ -7,8 +7,8 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 
 ## Next step
 Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1 components, M2 named spells,
-M3 preps, M4 school feats, M5 enemy casters done (preps by tier, pouches, `book` drops, books copied); next M6
-(general preps: potion, scroll, talisman feats; Charge Item: weapon on-hit, item action), then M7-M9 in order; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in
+M3 preps, M4 school feats, M5 enemy casters, M6 general preps and Charge Item done; next M7 (runes, ward zones,
+binding and summoning circles laid on the map: `world.laid`, `Battle` layLaid), then M8-M9 in order; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in
 `docs/world/HANDOFF.md` ("Light and vision", "Notes") after; the user plays dungeons and coasts.
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
@@ -42,7 +42,7 @@ Quest booklets (trial, 2026-12-10): `docs/world/questbooks/` (3 PDFs; `tools/que
 |---|---|---|---|
 | World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.2 walls and roofs. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
-| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | `OVERHAUL.md` M6 general preps, Charge Item. |
+| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | `OVERHAUL.md` M7 laid magic. |
 
 Links: world phase 5 = melee 10.2 re-tune = magic 5.2 loot. Melee step 5 (morale, XP, objectives) serves sneaking
 and talking.

@@ -33,7 +33,7 @@ bearer can do, never their pool.
 - [ ] 4.3 Unbound summons as a third side (ruling).
 
 ## 5. Items in play
-- [ ] 5.1 Use an item in a fight: an action with ticks and lead.
+- [x] 5.1 Use an item in a fight: an action with ticks and lead. Via OVERHAUL M6: potions, scrolls, talismans (preps any holder casts), charged items. Shop potions (goods) still town-only.
 - [ ] 5.2 Items by tier I-IV; loot per dungeon (world phase 4).
 - [ ] 5.3 Crafting does something (`crafts.yaml`).
 - [ ] 5.4 Wear and weariness over a long crawl.
