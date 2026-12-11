@@ -451,6 +451,16 @@
       const here = T_(x, y), me = here.d || here.t, t = tdef(ts, me), rk = tdef(ts, here.t).rank;
       // `decor` may be a list of layers, each laid over the one before everywhere (soft patches, then tufts, then ferns).
       if (t.decor && !here.over) [].concat(t.decor).forEach((d, li) => {
+        // `seam` (6.3 verges): only on a square whose side meets the ground it is laid `over` (a road beside grass), the
+        // pieces laid along that side, straddling the join.
+        if (d.seam) {
+          const sides = [[0, -1], [1, 0], [0, 1], [-1, 0]].filter(([dx, dy]) => {
+            const q = T_(x + dx, y + dy);
+            return !q.over && (q.d || q.t) === t.over;
+          });
+          if (sides.length) (layers[li] = layers[li] || []).push(...candidates(d, x, y, 'seam', ts.cell, li * 100, sides));
+          return;
+        }
         let clear = true;
         // With `edge`, the pieces may also lie where it meets anything drawn under it (ferns spilling onto grass), or,
         // for a terrain drawn `as` another, that other.
@@ -631,7 +641,7 @@
       prior.push([cx, cy]); out.push(p);
     }
   }
-  function candidates(d, x, y, where, cell, salt) {
+  function candidates(d, x, y, where, cell, salt, sides) {
     const out = [];
     const pieces = d.pieces || [], tries = Math.max(1, Math.ceil(d.density == null ? 0.4 : d.density));
     if (!pieces.length) return out;
@@ -643,6 +653,15 @@
       let k = pick(x, y);
       for (let n = 0; n < 2 && pieces.length > 2 && near.includes(k); n++) k = (k + 1) % pieces.length;
       const pc = pieces[k], m = d.margin == null ? 2 : d.margin;
+      // A seam piece: one of the given sides, anywhere along it, its centre `depth` art px either way of the join.
+      if (where === 'seam') {
+        const [sx, sy] = sides[hash(x, y, 71 + i) % sides.length], dep = d.depth == null ? 10 : d.depth;
+        const across = hash(x, y, 61 + i) % (2 * dep + 1) - dep, along = (len) => hash(x, y, 51 + i) % Math.max(1, cell - len + 1);
+        const at = (s, len) => (s < 0 ? 0 : cell) - s * across - len / 2;
+        const dx = sx ? at(sx, pc[3]) : along(pc[3]), dy = sy ? at(sy, pc[4]) : along(pc[4]);
+        out.push({ x, y, piece: pc, dx: Math.round(dx), dy: Math.round(dy), flip: !!d.flip && hash(x, y, 91 + i) % 2 === 1, face: false });
+        continue;
+      }
       const sp = d.spread || 0, room = (len) => Math.max(0, cell - 2 * m - len + 2 * sp);
       const dx = m - sp + (hash(x, y, 51 + i) % (room(pc[3]) + 1));
       const band = d.band || [0, cell];

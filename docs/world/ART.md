@@ -106,8 +106,8 @@ Still open, in order (each: try free first, then PixelLab within a user budget; 
    dark eave line one course past the wall (overhang), a 2-4 px drop shadow onto the wall face. Paid: roof pieces of
    a new kit.
 3. **Hard 90° grass-road edges.** The wang sets cut square. Free: scatter tufts and stones along the seam (a
-   `decor` layer on `pave-granite`, as the grasses have). Paid: re-roll `pave-granite` with a curb/verge transition, ≈ 25.
-4. **Grass flat.** w1 grass has shade patches and tufts; Isdi's lawns are `,` paint. Use the layered grass there.
+   `decor` layer on `pave-granite`, as the grasses have; done 2026-12-11, `seam` decor). Paid: re-roll `pave-granite` with a curb/verge transition, ≈ 25.
+4. **Grass flat.** w1 grass has shade patches and tufts; Isdi's lawns are `,` paint. Use the layered grass there (done: `,` is the root grass).
 5. **Ground variants.** `repave.py` gives each stone its own tone but one tile per corner case; 3-4 variants per
    wang case need the sheet's `variants` (as `pave-*` in tilesets): add when a set is re-rolled.
 6. **Scale.** Figures 1.3 squares vs walls 2: right for a top-down kit. Not changing figure scale.
