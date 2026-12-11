@@ -12,6 +12,10 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
 - [ ] F11 the cost of Arcane: now worth ~0 a rank in a fight (FINDINGS "Magic F11"); a pure unlock of seven trees.
   Give it a fight number, split the unlocks, or leave?
 - [ ] Spawnee (sword + buckler) casts nothing before Battle Casting (L8): plan order, or a hand freed to cast?
+- [ ] Healer in a crawl (FINDINGS "Magic 3.3"): healing lifts clears (hall L1 4 → 19 of 30) but an archer in the slot
+  clears more at L1 (30); equal at L5. After-fight call-back ~never fires. Fine, or give Heal more?
+- [ ] karvar_shrines ghosts: a 40-beat stalemate in every crawl (weapons don't hurt them; Drain Life not cast at them).
+  By design or an AI gap?
 - [ ] Mage wins every pair fight L1-L8 on 8-9 of 13 preps (FINDINGS "Magic 2.2-2.3"): limited by the day. Fine?
 
 ## Magic

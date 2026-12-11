@@ -8,6 +8,9 @@
  *   node sim/crawl.js <place> [<place>…] [--n 30] [--party 3] [--arrive '<'] [--seed 4242] [--set path=value …] [--metrics]
  *
  *   --party   heroes taken from start.yaml's presets (picked at random when fewer than all)
+ *   --heroes  these heroes by id (presets or recruits: beren,cyrus,jabiku), in place of --party
+ *   --mute    these heroes (by id) know no spells and hold no preps: the same body and Medicine, no magic
+ *   --level   the heroes grown along their plans and kitted by the gear ladder to this level (sim/grow.js heroesAt)
  *   --arrive  the map letter the party comes in at (default '<', or 'S' where a map has none)
  *   --set     try a rule number without editing it: --set apCurve.knee=3 --set weaponPhysics.pointDamage=0.18
  *             (a path into CONFIG)
@@ -27,7 +30,7 @@ const path = require('path');
 const B = require(path.join(__dirname, '..', 'tests', 'load.js'));
 const { World, Battle, Auto, Rand, Content, Explore, CONFIG, Combat } = B;
 const Metrics = require('./metrics');
-const { outfit } = require('./grow');
+const { outfit, heroesAt } = require('./grow');
 
 const argv = process.argv.slice(2);
 const flags = {}, sets = [], places = [];
@@ -85,13 +88,35 @@ async function watched(world, M, max) {
 }
 
 function party(n) {
+  if (flags.heroes || flags.level) {
+    const all = heroesAt(Number(flags.level || 1));
+    if (!flags.heroes) return all.filter((h) => World.presetParty().some((p) => p.id === h.id)).sort(() => Rand.rng() - 0.5).slice(0, n);
+    return flags.heroes.split(',').map((id) => { const h = all.find((x) => x.id === id); if (!h) throw new Error('no such hero: ' + id); return h; });
+  }
   const specs = World.presetParty();
   return n >= specs.length ? specs : specs.slice().sort(() => Rand.rng() - 0.5).slice(0, n);
 }
 const arrival = (place) => flags.arrive || (Explore.findChar(place, '<') ? '<' : 'S');
 
+// The heroes' casts, counted as they are declared (Combat.submit, which Auto.battle calls).
+const heroNames = new Set();
+const MUTE = new Set(String(flags.mute || '').split(',').filter(Boolean));
+function mute(world) {
+  for (const c of World.party(world)) {
+    const spec = World.heroes().find((h) => h.name === c.name);
+    if (spec && MUTE.has(spec.id)) { c.spells = []; c.preps = {}; }
+  }
+}
+let castTally = null;
+const submit0 = Combat.submit;
+Combat.submit = function (enc, chars, decl, io) {
+  if (castTally && decl && decl.type === 'cast' && chars[decl.actor] && heroNames.has(chars[decl.actor].name)) castTally[decl.option.label] = (castTally[decl.option.label] || 0) + 1;
+  return submit0.apply(this, arguments);
+};
 async function crawl(place, tally) {
   const world = World.create(party(SIZE), { log: false });
+  for (const c of World.party(world)) heroNames.add(c.name);
+  mute(world);
   Explore.enter(world, place, arrival(place));
   return through(world, tally);
 }
@@ -102,6 +127,7 @@ async function through(world, tally, P) {
     const t = open(world)[0];
     if (!t) return true;
     const dead0 = World.party(world).filter((c) => c.status.dead).length;
+    castTally = tally.casts;
     Battle.start(world, Object.assign({ name: t.def.label }, Explore.encounterSpec(world, t.def)), { ctx: { x: t.x, y: t.y, back: true } });
     const enc = tally.metrics ? await watched(world, tally.metrics, 40) : await Auto.battle(world, { maxBeats: 40 });
     const f = tally.fights[k] || (tally.fights[k] = { n: 0, won: 0, foes: 0, beats: 0, dead: 0 });
@@ -118,7 +144,14 @@ async function through(world, tally, P) {
       if (/is DEAD/.test(text)) { tally.killedBy[m[1]] = (tally.killedBy[m[1]] || 0) + 1; tally.kills++; }
     }
     const out = Battle.finish(world);
+    for (const l of out.lines || []) {
+      const t = String(l.text || l);
+      if (/ casts .* over /.test(t)) tally.saved.spell++;
+      else if (/works over .* too late/.test(t)) tally.saved.late++;
+      else if (/works over /.test(t)) tally.saved.medicine++;
+    }
     f.dead += World.party(world).filter((c) => c.status.dead).length;
+    tally.died = (tally.died || 0) + World.party(world).filter((c) => c.status.dead).length - dead0;
     if (P) { P.fights++; P.dead += World.party(world).filter((c) => c.status.dead).length - dead0; }
     if (out.result !== 'won' || !World.living(world).length) return false;
     f.won++;
@@ -144,10 +177,13 @@ async function town(world) {
     outfit(c, specs[id], c.level || 1);
     c.stamina = B.Character.maxStamina(c);
   }
+  mute(world);
 }
 
 async function campaign(tally) {
   const world = World.create(party(SIZE), { log: false });
+  for (const c of World.party(world)) heroNames.add(c.name);
+  mute(world);
   for (const c of World.party(world)) { const sp = World.heroes().find((h) => h.name === c.name); if (sp) outfit(c, sp, 1); }
   for (const place of places) {
     const P = tally.places[place] || (tally.places[place] = { reached: 0, cleared: 0, tries: 0, level: 0, dead: 0, fights: 0, metrics: tally.metricsOn ? Metrics.create() : null });
@@ -171,7 +207,7 @@ async function campaign(tally) {
   if (sets.length) console.log('with ' + sets.join(', '));
   if (flags.campaign) {
     Rand.seed(SEED);
-    const tally = { fights: {}, blows: 0, kills: 0, landed: {}, by: {}, killedBy: {}, places: {}, metricsOn: !!flags.metrics, deaths: 0 };
+    const tally = { fights: {}, blows: 0, kills: 0, landed: {}, by: {}, killedBy: {}, casts: {}, saved: { spell: 0, medicine: 0, late: 0 }, places: {}, metricsOn: !!flags.metrics, deaths: 0 };
     let done = 0;
     const stuck = {};
     for (let i = 0; i < N; i++) { const s = await campaign(tally); if (!s) done++; else stuck[s] = (stuck[s] || 0) + 1; }
@@ -189,7 +225,7 @@ async function campaign(tally) {
   for (const place of places) {
     if (!Content.world.places[place]) { console.error('no such place: ' + place); continue; }
     Rand.seed(SEED);
-    const tally = { fights: {}, blows: 0, kills: 0, landed: {}, by: {}, killedBy: {}, metrics: flags.metrics ? Metrics.create() : null };
+    const tally = { fights: {}, blows: 0, kills: 0, landed: {}, by: {}, killedBy: {}, casts: {}, saved: { spell: 0, medicine: 0, late: 0 }, metrics: flags.metrics ? Metrics.create() : null };
     let cleared = 0;
     for (let i = 0; i < N; i++) if (await crawl(place, tally)) cleared++;
     console.log(`${place}: party of ${SIZE}, cleared ${cleared}/${N}`);
@@ -199,6 +235,11 @@ async function campaign(tally) {
     console.log(`  blows landed ${tally.blows}, killing ${pct(tally.kills, tally.blows)}; landed on: ${share(tally.landed)}`);
     console.log(`  landed by: ${share(tally.by)}`);
     console.log(`  killed by: ${share(tally.killedBy)}`);
+    const nf = Object.values(tally.fights).reduce((a, f) => a + f.n, 0);
+    console.log(`  fights ${nf}, heroes dead a fight ${(tally.died / (nf || 1)).toFixed(2)}`);
+    console.log(`  heroes' casts a fight: ${Object.entries(tally.casts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${(v / nf).toFixed(2)}`).join(', ') || 'none'}`);
+    console.log(`  after a fight, the dead: called back by a spell ${tally.saved.spell}, by Medicine ${tally.saved.medicine}, too late ${tally.saved.late}`);
+    if (flags.json && !tally.metrics) require('fs').appendFileSync(flags.json, JSON.stringify({ sim: 'crawl', place, party: SIZE, heroes: flags.heroes || null, level: Number(flags.level || 1), n: N, seed: SEED, cleared, sets, died: tally.died, fights: tally.fights, casts: tally.casts, saved: tally.saved }) + '\n');
     if (tally.metrics) {
       for (const l of Metrics.report(tally.metrics)) console.log(l);
       console.log(`  cleared ${cleared}/${N}`);

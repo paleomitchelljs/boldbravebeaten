@@ -3102,3 +3102,30 @@ Pair = knight + caster against knight + sellsword, open. Sellsword = the fighter
 - Open for the user: give Arcane a fight number (bolt magnitude or a to-hit), or split the unlocks (FEATS-AUDIT §6), or
   leave it.
 - Fixed: `sim/feats.js` read `beats` from a child that sent `rounds` (crashed every run since the rename).
+
+## Magic 3.3: a healer in a crawl (2026-12-11, `node sim/crawl.js <places> --n 30 --level L --heroes beren,cyrus,X [--mute jabiku]`)
+Party Beren, Cyrus + third: Jabiku (heals), Jabiku muted (same body and Medicine, no spells), Lorc (archer). Seed 4242
+(paired), 30 crawls a cell (±9 points), no rest of preps within a crawl. Cleared / heroes dead a fight:
+
+| Place | L1 Jabiku | L1 muted | L1 Lorc | L5 Jabiku | L5 muted | L5 Lorc |
+|---|---|---|---|---|---|---|
+| orc_mines | 6 / .26 | 4 / .25 | 30 / 0 | 30 / 0 | 23 / .04 | 30 / 0 |
+| ember_hall | 19 / .03 | 4 / .14 | 30 / 0 | 30 / 0 | 27 / .01 | 30 / 0 |
+| temple_court2 | 0 / .03 | 0 / .05 | 0 / .01 | 20 / 0 | 8 / .03 | 21 / .05 |
+| mill_cellars | 30 / 0 | 28 / .04 | 30 / 0 | 30 / 0 | 30 / 0 | 30 / 0 |
+| salt_works | 30 / 0 | 30 / 0 | 30 / 0 | 30 / 0 | 30 / 0 | 30 / 0 |
+| karvar_shrines | 0 / 0 | 0 / 0 | 0 / .27 | 0 / 0 | 0 / 0 | 0 / .07 |
+
+Jabiku's casts a fight (L1, mines / hall / court2): Heal .52/.24/.75, Mending Circle .41/.25/.71, Lifegift
+.37/.19/.68, Drain Life .12/.13/.57.
+
+- Healing pays: muted to healing, the hall L1 4 → 19, court2 L5 8 → 20, mines L5 23 → 30; deaths a fight to ~0.
+- An archer's body pays more at L1: Lorc clears mines and hall 30/30 where Jabiku clears 6 and 19. At L5 equal (court2
+  20 v 21). Jabiku's slot is worth a fighter's only once the party outlevels the place.
+- Calling back after a fight almost never fires: 1 spell call-back and 2 Medicine saves in ~2,800 fights. Deaths come
+  in lost fights (no one standing to save) or bleeding out mid-fight. Lifegift mid-fight is where life is saved.
+- Lost fights are long stalemates, not wipes: court2 L1 fight 2 runs 31-38 beats (cap 40); Jabiku heals keep it going.
+- karvar_shrines 0/30 in every cell: the ghosts' fight hits the 40-beat cap, neither side falling (weapons can't hurt
+  them; Jabiku's Drain Life never cast at them). Not looked into: by design (needs a bane or a ward), or an AI gap.
+- No change made. Open for the user: a healer worth less than a fighter at L1 is fine (preparation over level), or
+  give Heal more (the Healing ruling: prevent death, restore CON).

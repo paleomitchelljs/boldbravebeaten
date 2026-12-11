@@ -25,7 +25,7 @@ bearer can do, never their pool.
 ## 3. Healing and life
 - [ ] 3.1 Give/Move Life prevent death, mend wounds (ruling: how much; target the dying clock).
 - [ ] 3.2 Restore beyond one target; priests' raising priced.
-- [ ] 3.3 `sim/crawl.js` deaths a fight with and without a healer.
+- [x] 3.3 `sim/crawl.js` deaths a fight with and without a healer. `--heroes`, `--level`, `--mute`; FINDINGS "Magic 3.3".
 
 ## 4. Defence against magic
 - [ ] 4.1 Counterspell, Reflect (reactions); Shape, Ethereal.
