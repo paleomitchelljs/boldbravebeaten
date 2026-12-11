@@ -213,6 +213,9 @@
             // Charge Item (M6): charges of this spell into a carried item.
             editable && M.chargeRoom(c) ? h('select', { class: 'small', 'aria-label': `Charge an item with ${D.name}`, onchange: (e) => { const it = chargeable(c).find((x) => x.id === e.target.value); if (!it) return; const r = G.Town.chargeItem(game.world, c, it, id); toast(r.ok ? r.lines[0] : r.reason); game.render(); } },
               [h('option', { value: '' }, `Charge ×${M.chargeRoom(c)}…`)].concat(chargeable(c).map((it) => h('option', { value: it.id }, `${G.Items.itemName(it)}${it.charged ? ` (has ${it.charged.n})` : ''}`)))) : null,
+            // Bind Item (M8): this spell into a carried item for good.
+            editable && C.rank(c, 'bind_item') ? h('select', { class: 'small', 'aria-label': `Bind ${D.name} into an item`, onchange: (e) => { const it = chargeable(c).find((x) => x.id === e.target.value); if (!it) return; const r = G.Town.bindItem(game.world, c, it, id); toast(r.ok ? r.lines[0] : r.reason); game.render(); } },
+              [h('option', { value: '' }, 'Bind into…')].concat(chargeable(c).map((it) => h('option', { value: it.id }, `${G.Items.itemName(it)}${it.bound ? ` (bound: ${(S.spells[it.bound.spell] || {}).name})` : ''}`)))) : null,
             // General preps (M6): a potion, scroll or talisman, at the form's cost.
             editable ? Object.entries(G.CONFIG.magic.forms || {}).filter(([f]) => !M.cannotForm(c, id, f)).map(([f, F]) => {
               const fp = M.prepPlan(c, id, stock, o.prepChoice[id], f);

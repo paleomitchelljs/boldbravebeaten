@@ -210,6 +210,8 @@
     resetBeat(enc, chars);
     // Wards, boons and runes laid in advance by ritual take hold.
     if (G.Ritual) for (const line of G.Ritual.applyPrepared(enc, chars)) log(enc, line, 'pass');
+    // Bound boons and wards (Bind Item) are on from the start.
+    if (G.Magic && G.Magic.applyBound) for (const line of G.Magic.applyBound(enc, chars)) log(enc, line, 'pass');
     const sp = enc.surprise;
     for (const id of enc.ids) {
       if (!chars[id]) continue;

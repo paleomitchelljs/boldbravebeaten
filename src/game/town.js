@@ -311,6 +311,25 @@
     return { ok: true, lines: [line], minutes };
   }
 
+  // Bind Item (OVERHAUL.md M8): a known spell bound into an item for good (CONFIG.magic.bind): cost x its prep's
+  // components and time, and a gem of its tier's grade. A fresh binding replaces an old one.
+  function bindItem(world, c, item, id) {
+    const M = G.Magic, K = G.CONFIG.magic.bind;
+    if (!C.rank(c, 'bind_item')) return { ok: false, reason: `${c.name} lacks Bind Item.` };
+    if (!M.knows(c, id)) return { ok: false, reason: `${c.name} doesn't know that spell.` };
+    if (!item) return { ok: false, reason: 'No item.' };
+    const units = [].concat(...Array.from({ length: K.cost }, () => M.unitsOf(id)), [{ kind: 'gem', grade: M.bindGem(id) }]);
+    const why = spendUnits(world, units);
+    if (why) return { ok: false, reason: why };
+    const minutes = K.cost * M.prepMinutes(c, id);
+    W.advance(world, minutes);
+    item.bound = { spell: id };
+    delete item.charged;
+    const line = `${c.name} binds ${M.spellDef(id).name} into the ${G.Items.itemName(item)} for good: ${Math.round(minutes / 60)} hours.`;
+    W.logLine(world, line, 'info');
+    return { ok: true, lines: [line], minutes };
+  }
+
   // A potion, scroll or talisman handed to another member (a personal prep stays with its maker).
   function givePrep(world, from, to, key) {
     const M = G.Magic;
@@ -338,5 +357,5 @@
     return { ok: true, gold: n * B.gold, lines };
   }
 
-  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood, prep, givePrep, chargeItem, spendUnits, lay, laidHere, componentStock };
+  G.Town = { leftForDead, riseAgain, bountyCfg, bountyDue, collectBounty, autoRoller, sleep, innRest, campRest, heal, raise, trainable, train, useGood, prep, givePrep, chargeItem, bindItem, spendUnits, lay, laidHere, componentStock };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

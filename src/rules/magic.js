@@ -263,6 +263,11 @@
     for (const t of c.trinkets || []) if (t.power) out.push({ item: t, power: t.power });
     const held = C().armorPieces(c).filter((p) => p.durability > 0).concat([c.shield && c.shield.durability > 0 ? c.shield : null, C().wieldedWeapon(c), C().offhandWeapon(c)]);
     for (const it of held) if (it) for (const e of Items().enchantsOf(it)) if (e.power) out.push({ item: it, power: e.power });
+    // A bound item (OVERHAUL.md M8, Bind Item): a spell not a boon or ward is a power, CONFIG.magic.bind.charges a rest.
+    for (const it of held.concat(c.trinkets || [])) {
+      if (!it || !it.bound || boundConstant(it)) continue;
+      out.push({ item: it, power: { spell: it.bound.spell, charges: CONFIG.magic.bind.charges, name: `${(SPELLS()[it.bound.spell] || {}).name} (bound)` } });
+    }
     // A charged item (OVERHAUL.md M6, Charge Item): its charges, used as an item action; a weapon's on-hit charge isn't.
     for (const it of held.concat(c.trinkets || [])) {
       if (!it || !it.charged || !(it.charged.n > 0) || chargeOnHit(it)) continue;
@@ -270,6 +275,31 @@
     }
     return out;
   }
+  // A bound boon or ward is always on while its item is worn or held (applyBound at a fight's start).
+  function boundConstant(it) {
+    return !!(it && it.bound && (CONFIG.magic.bind.constant || []).includes((SPELLS()[it.bound.spell] || {}).shape));
+  }
+  // As a fight starts, each bound boon or ward worn or held takes hold for the whole fight. Returns log lines.
+  function applyBound(enc, chars) {
+    const lines = [];
+    for (const id of enc.ids) {
+      const c = chars[id];
+      if (!c || !C().isActive(c)) continue;
+      const held = C().armorPieces(c).filter((p) => p.durability > 0).concat([c.shield && c.shield.durability > 0 ? c.shield : null, C().wieldedWeapon(c), C().offhandWeapon(c)], c.trinkets || []);
+      for (const it of held) {
+        if (!boundConstant(it)) continue;
+        const o = makeOption(c, it.bound.spell);
+        if (!o) continue;
+        const s = o.spell;
+        if (s.shape === 'ward') G.Conditions.add(c, 'warded', { beats: 999, mag: s.condMag, kind: s.ward, pool: s.ward === 'magic' ? s.magnitude * 3 : null, src: c.id });
+        else if (s.cond) G.Conditions.add(c, s.cond, { beats: 999, mag: s.condMag, src: c.id });
+        lines.push(`${c.name}'s ${Items().itemName(it)} holds ${s.name} about them.`);
+      }
+    }
+    return lines;
+  }
+  // Bind Item: the gem grade a spell's tier asks (CONFIG.magic.bind.gem by tier).
+  const bindGem = (id) => CONFIG.magic.bind.gem[(SPELLS()[id] || {}).tier || 1];
   // A weapon charged with a bolt or a bane fires it on a hit (CONFIG.magic.charge.onHit shapes).
   function chargeOnHit(it) {
     return !!(it && it.kind === 'weapon' && it.charged && (CONFIG.magic.charge.onHit || []).includes((SPELLS()[it.charged.spell] || {}).shape));
@@ -1149,5 +1179,5 @@
     return lines;
   }
 
-  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, formFits, cannotForm, chargeOnHit, chargedHit, chargeRoom, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, formFits, cannotForm, chargeOnHit, chargedHit, chargeRoom, boundConstant, applyBound, bindGem, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

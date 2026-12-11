@@ -361,6 +361,10 @@
           summoning: { name: 'Summoning circle', feat: 'summoning_circle', units: ['salt', 'clay', 'silver/2'], minutes: 30, radius: 1 },
         },
       },
+      // PROVISIONAL (OVERHAUL.md M8) Bind Item: a spell bound into an item for good at `cost` x the prep's components and
+      // time, plus a gem of `gem[tier]` grade. A bound `constant` shape is on all fight while worn or held; any other is a
+      // power with `charges` a long rest.
+      bind: { cost: 10, gem: { 1: 1, 2: 1, 3: 2, 4: 3 }, constant: ['boon', 'ward'], charges: 1 },
       // Charge Item (M6): charges a rank; a weapon's spell of these shapes fires on a hit, any other is an item action.
       charge: { per: { 1: 3, 2: 5 }, onHit: ['bolt', 'bane'] },
       forms: {
@@ -848,6 +852,7 @@
     'Ghosts (the user, 2026-11-08): only spells and magical weapons touch one; its touch (Grave Chill, a power of its own) passes armor and takes stamina only, half the magnitude, never an attribute: it can exhaust you, not kill you. Shield (3 × magnitude points against spells and missiles) soaks it; Ward against Death keeps it off altogether. A named ghost is not built.',
     'Raise (the user, 2026-11-08): Raise Dead on a corpse raises a skeleton; Raise the Flesh (necromancy feat) a zombie; Raise the Wrapped Dead a mummy. It fights for the caster for the rest of the fight and falls when the caster does. Call Back (and Lifegift) calls back an ally dead within the window (CONFIG.magic.revive); Heal does not. Walls: Wall of Stone, Fire, Ice, Storm, Force.',
     'Binding (the user, 2026-11-08): Hold paralyzes a foe for a round (CON resists); Enthrall charms the living (free, ends on harm); Command Undead commands the undead and Bind Outsider an outsider (the caster concentrates); Name-Binding holds one whose name the caster knows, +3 to the contest (CONFIG.magic.nameBonus).',
+    'Bind Item (OVERHAUL.md M8): a known spell bound into an item for good at ten times its prep\'s components and time and a gem by tier. A bound boon or ward is on for the whole fight while worn or held; any other spell is a power once a long rest.',
     'Laid magic (OVERHAUL.md M7): on the map square the party stands on, for a day. Trap Runes lays a prepped glyph (hidden; springs on a foe; gone when sprung); Warding a prepped ward as a zone (the party within 2 as a fight starts is warded, twice as long); Binding Circle (salt, salt, silver) roots outsiders within 1 for 3 beats; Summoning Circle (salt, clay, silver) makes the owner\'s summons from inside it bound and twice as long.',
     'General preps and charges (OVERHAUL.md M6): Brew Potions, Scribe Scrolls and Make Talismans prep a spell as a potion (a boon, heal or ward, drunk on oneself), a scroll (any spell, read) or a talisman (a ward or boon, held up, no free hand) at twice the time and components; anyone carrying one uses it, no backlash, and it can be handed over. Charge Item puts 3 charges (5 at rank II) of a known spell in a worn or held item at that many preps: a weapon\'s bolt or bane fires on a hit, any other spell is an item action; charges never come back.',
     'Enemy casters (OVERHAUL.md M5): a fallen caster leaves a pouch (each component unit of each spell it knows at a 25% chance, the least good that serves) unless a beast, and maybe its book. A spell book is copied, not used up: an hour, 1 ink and 1 paper a spell.',

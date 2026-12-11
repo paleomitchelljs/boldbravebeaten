@@ -6,9 +6,10 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
-Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1 components, M2 named spells,
-M3 preps, M4 school feats, M5 enemy casters, M6 general preps and Charge Item, M7 laid magic done; next M8 (Bind
-Item: 10x components and a gem; bound boons and wards on all fight, others a power once a rest), then M9 sims; defaults marked D, "Unsure" list for the user. World: lighting and the user's notes in
+Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1-M9 all done (M9 measured,
+nothing changed). Waiting on the user: OVERHAUL.md "Unsure" and `docs/magic/HANDOFF.md` M3-M9 defaults; the M9 supply
+question (moderates early). Meanwhile, next: magic PLAN open steps (2.2 caster archetype in `sim/lib.js` and hero caster
+tiers, F11), then the World track below. World: lighting and the user's notes in
 `docs/world/HANDOFF.md` ("Light and vision", "Notes") after; the user plays dungeons and coasts.
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
@@ -42,7 +43,7 @@ Quest booklets (trial, 2026-12-10): `docs/world/questbooks/` (3 PDFs; `tools/que
 |---|---|---|---|
 | World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6 town art: 6.2 walls and roofs. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
-| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | `OVERHAUL.md` M8 Bind Item. |
+| Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Overhaul done; user's rulings on defaults; PLAN 2.2 caster archetype. |
 
 Links: world phase 5 = melee 10.2 re-tune = magic 5.2 loot. Melee step 5 (morale, XP, objectives) serves sneaking
 and talking.

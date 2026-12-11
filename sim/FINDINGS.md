@@ -3016,3 +3016,49 @@ Pace: lab_centre 187, lab_road_n 70, lab_road_s 133. Crawl not run.
 | `CONFIG.magic.lay.lasts` | 1440 min | OVERHAUL.md design (a day) |
 | ward zone radius, `wardMult` | 2, x2 | Matches ritual Prepare's doubling |
 | `bindBeats` | 3 | A bane's default beats |
+
+## Magic M8: Bind Item (2026-12-10, not simmed)
+| Number | Value | Evidence |
+|---|---|---|
+| `CONFIG.magic.bind.cost` | x10 | OVERHAUL.md design |
+| `bind.gem` | I-II common, III moderate, IV potent | OVERHAUL.md (a gem of the spell's tier) |
+| `bind.charges` | 1 a rest | OVERHAUL.md default D |
+
+## Magic M9: component supply (2026-12-10, `node sim/components.js <places> --n 100`)
+Foes' drops a clear (no chests, hoards, shops). Preps bought: I = 2 commons; II = + a moderate; III = + a moderate gem.
+
+| Place | Foes | Common | Moderate | Potent | Gems 1/2/3 | Preps I / II / III |
+|---|---|---|---|---|---|---|
+| mill_cellars | 6 | 1.7 | 0 | 0 | 0.1/0/0 | 0.6 / 0 / 0 |
+| sarnak_fort | 6 | 1.4 | 0 | 0 | 0/0/0 | 0.5 / 0 / 0 |
+| orc_castle | 18 | 19.6 | 0 | 0 | 0.1/0/0 | 9.5 / 0 / 0 |
+| orc_mines | 9 | 7.7 | 0 | 0 | 0.1/0/0 | 3.6 / 0 / 0 |
+| temple_sewer | 11 | 7.8 | 0.8 | 0 | 0/0.4/0 | 2.9 / 0.6 / 0.2 |
+| temple_deep | 4 | 1.4 | 0 | 0 | 0/0/0 | 0.5 / 0 / 0 |
+| ember_warrens | 7 | 5.6 | 2.7 | 0 | 0/0.5/0 | 0.4 / 1.7 / 0.4 |
+| ember_kobolds | 44 | 95.9 | 7.6 | 0 | 0.5/0.2/0 | 40.1 / 7.4 / 0.2 |
+| ember_citadel | 29 | 7.3 | 41.9 | 3.0 | 0/6.4/2.4 | 0 / 0 / 3.4 |
+| temple_ritual, ember_lair (bosses) | 1 | 0 | 0 | 2.5, 4.5 | 0 | 0 |
+
+- Commons: plenty where humanoids are (purses), scarce in beast and undead places; shops sell them, so never binding.
+- Moderates: none from foes in tier I-II places but the sewer; tier II spells there run on the four regional markets.
+- Gems: the bind on tier III; only Exeomo's citadel yields them freely (fire beasts' parts), short of commons there.
+- No change made. Open for the user: moderates in early purses, or keep tier II a market spell.
+
+## Magic M9: caster tiers (2026-12-10, `node tools/tiers.js <casters> --n 12`)
+Monster preps by tier (M5). n = 12: a tier off is within noise for M near a boundary.
+
+| Monster | L | Authored | M | Measured |
+|---|---|---|---|---|
+| goblinShaman | 1 | 3 | 0.71 | 2 |
+| koboldShaman | 4 | 2 | 1.00 | 3 |
+| koboldElder | 4 | 3 | 1.00 | 3 |
+| dreadShaman | 3 | 5 | 1.22 | 3 (alone; authored for its court with escort) |
+| iceGoblinShaman | 6 | 2 | 0.50 | 2 |
+| goblinHighShaman | 3 | 4 | 1.41 | 4 |
+| patientNecromancer | 8 | 1 | 0.21 | 1 |
+| fireGiantWizard | 7 | 5 | 3.22 | 5 |
+
+- Five of eight on tier; the three off are one tier each way, no direction: no caster-wide change.
+- Dread shaman alone is tier 3; its court encounter (escort) is the authored check (`--enc`), not rerun.
+- Not done: Arcane's feat cost (F11), hero caster tiers (needs a caster archetype in `sim/lib.js`, old 2.2).

@@ -32,6 +32,7 @@
 ## Sims (results to `sim/FINDINGS.md`; tuning party = 3)
 - `node tools/tiers.js` (M per monster; `--enc place/id`).
 - `node sim/crawl.js <place>` (`--set path=value`, `--campaign`, `--metrics`).
+- `node sim/components.js <place>…` (`--n`): foes' spell-component drops a clear, preps bought.
 - `node tools/encounters.js --n 300` (~7 min).
 - `sim/`: duels, styles, swarm, spiral, arena, gauntlet, run, feats (`--attrs`, `--skills`, `--level`), partysize,
   aicheck, sweep, locations, party-arena, probe-blows, probe-defence.

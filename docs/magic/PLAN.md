@@ -20,7 +20,7 @@ bearer can do, never their pool.
 ## 2. Casters that fight
 - [x] 2.1 AI casts: words, targets, overchannel (own sight only). Done through OVERHAUL M2-M5: `ai.js castChoice` casts from preps, weighs Overchannel (`overDebt`), sees only its foes.
 - [ ] 2.2 Arena mage with castable spells; caster archetype in `sim/lib.js`.
-- [ ] 2.3 Measure casters' tiers (now M 1.4-2.5) and Arcane's cost (F11).
+- [ ] 2.3 Measure casters' tiers (now M 1.4-2.5) and Arcane's cost (F11). Monster casters measured (FINDINGS "Magic M9"); heroes and F11 open.
 
 ## 3. Healing and life
 - [ ] 3.1 Give/Move Life prevent death, mend wounds (ruling: how much; target the dying clock).

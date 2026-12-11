@@ -1260,12 +1260,19 @@
       requires: [["ritualist:1"]]
       effect: "Reanimation rituals; evil components"
       auto: false
+    bind_item:
+      name: Bind Item
+      branch: craft
+      ranks: [expert]
+      requires: [["charge_item:1"]]
+      effect: "Bind a known spell into an item for good (10x a prep's components and time, and a gem by tier): a boon or ward is on all fight while it is worn or held; any other is a power once a long rest. Anyone wielding it uses it"
+      auto: true
     archmages_seal:
       name: Archmage's Seal
       branch: craft
       capstone: true
       ranks: [master]
-      requires: [["charge_item:1"]]
+      requires: [["bind_item:1"]]
       effect: Create items that grant feats
       auto: false
 - id: subterfuge
