@@ -79,6 +79,9 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] To rule: Moelra's Clean Wall face (Emagrip civic kit, corrugated white): re-roll the kit (PixelLab) or another kit.
 - [ ] 86 other dungeon exits have `sprite: none`; those to the open world now show as daylight (`vision.daylight`).
   Inner ones (stair to stair) still invisible: give sprites per tileset, or accept.
+- [x] World map: the map overlay's World tab (`overlays.js` `worldMap`): regions visited, one pixel a square in
+  tileset terrain colours, buildings roof red; party ring; region name on hover. Local map caption dropped.
+- [ ] The outdoor local map (64x64 tiled at scale 2) hangs headless Chrome (old code too); check in a browser.
 - [ ] User to walk: coasts (sea tint, shoals), mountains (slate tiers), Nombangom's temple, a dark dungeon.
 
 ## Notes (the user, 2026-12-09; "potentially old")

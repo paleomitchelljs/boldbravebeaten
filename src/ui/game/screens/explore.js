@@ -527,7 +527,7 @@
           ibtn('search', 'Search nearby for traps and hidden doors (X)', () => search(game)),
           ibtn('eye', ex.sneak ? 'Sneaking: slower and quieter (H)' : 'Sneak: slower and quieter (H)', () => toggleSneak(game), { on: ex.sneak }),
           ibtn('tent', 'Make camp and rest (C)', () => camp(game)),
-          ibtn('scroll', 'Map of the whole level (M)', () => game.openOverlay('map'))),
+          ibtn('scroll', 'Map: here and the world (M)', () => game.openOverlay('map'))),
         ex.sneak ? h('span', { class: 'chip ok sneak-chip' }, 'Sneaking') : null,
         prompt,
         logBox(game)));

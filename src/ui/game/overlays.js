@@ -182,17 +182,84 @@
   }
 
   // ---- Map, text, loot ---------------------------------------------------------------------------------------------------------------------
-  UI.Overlays.map = function (game) {
+  // The map: here (the place, as seen) and the world (every overworld region visited, one pixel a square).
+  UI.Overlays.map = function (game, o) {
+    o = o || {};
     const close = () => game.closeOverlay();
     const w = game.world;
-    if (!w.explore) return shell('Map', h('p', { class: 'muted' }, 'There is no map of the town. Ask around.'), close);
+    const tab = o.tab || (w.explore ? 'here' : 'world');
+    const tabBtn = (id, label) => h('button', { class: `tab ${tab === id ? 'active' : ''}`, onclick: () => { o.tab = id; game.openOverlay('map', o); } }, label);
+    const tabs = h('div', { class: 'tabs' }, w.explore ? tabBtn('here', 'Here') : null, tabBtn('world', 'World'));
+    if (tab === 'world') return shell('The world', h('div', { class: 'stack' }, tabs, worldMap(w)), close, true);
     const g = G.Explore.here(w), ms = World.mapState(w, w.place), ex = w.explore;
     const mv = UI.MapView.create({ cols: g.w, rows: g.h, scale: 2, label: 'Map of what you have seen', scene: () => ({
       w: g.w, h: g.h, origin: { x: 0, y: 0 }, cell: (x, y) => G.Explore.peek(w, x, y), seen: (x, y) => !!ms.seen[x + ',' + y],
       actors: [Object.assign({ id: 'me', x: ex.x, y: ex.y, size: 1 }, UI.Sprites.look(World.active(w)[0]), { size: 1, ring: 'rgba(255,255,255,0.85)' })], marks: [], hoverable: false }) });
     mv.start();
-    return shell(G.Explore.place(w).name, h('div', { class: 'stack' }, h('div', { class: 'mapfull' }, mv.el), h('p', { class: 'small muted' }, 'What you have seen, as you saw it. The ring is your party.')), close, true);
+    return shell(G.Explore.place(w).name, h('div', { class: 'stack' }, tabs, h('div', { class: 'mapfull' }, mv.el)), close, true);
   };
+
+  // A region drawn square by square in its grounds' colours (tileset terrain colours; buildings a roof red, rock grey).
+  const regionArt = {};
+  function regionCanvas(id) {
+    const p = G.Content.world.places[id], g = G.Explore.grid(id);
+    const key = id + '|' + g.key.length;
+    if (regionArt[id] && regionArt[id].key === key) return regionArt[id].cv;
+    const ts = p.look && p.look.tileset ? UI.Tilemap.tileset(p.look.tileset) : null;
+    const colorOf = (gr) => (gr && ts && ts.terrains[gr.tile] && ts.terrains[gr.tile].color) || (gr && gr.color) || '#4a6a34';
+    const cv = document.createElement('canvas'); cv.width = g.w; cv.height = g.h;
+    const ctx = cv.getContext('2d');
+    for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+      const ch = g.rows[y][x], gr = G.Explore.groundOf(ch), def = g.legend[ch];
+      let c;
+      if (ch === '#' || ch === ' ') c = '#55554f';
+      else if (gr) c = colorOf(gr);
+      else if (def && def.kind === 'prop' && def.solid !== false && (def.sprite === 'none' || String(((ts && ts.props[def.sprite]) || [])[0] || '').includes('towns/'))) c = '#8a4e36';
+      else c = colorOf((def && def.on && G.Explore.groundOf(def.on)) || g.under);
+      ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1);
+    }
+    regionArt[id] = { key, cv };
+    return cv;
+  }
+
+  function worldMap(w) {
+    const places = G.Content.world.places;
+    const regions = Object.entries(places).filter(([, p]) => p.world && p.open && p.map);
+    if (!regions.length) return h('p', { class: 'muted' }, 'No map of the world.');
+    const R = regions.map(([, p]) => p.world[0]), C = regions.map(([, p]) => p.world[1]);
+    const r0 = Math.min(...R), c0 = Math.min(...C), rows = Math.max(...R) - r0 + 1, cols = Math.max(...C) - c0 + 1;
+    const g0 = G.Explore.grid(regions[0][0]), RW = g0.w, RH = g0.h, K = 2;
+    const cv = h('canvas', { class: 'worldcanvas', width: cols * RW * K, height: rows * RH * K, 'aria-label': 'Map of the regions you have been to' });
+    const caption = h('p', { class: 'small muted' }, ' ');
+    if (!cv.getContext) return h('div', { class: 'mapfull' }, cv);
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#0b0f12'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.imageSmoothingEnabled = false;
+    const at = {};
+    for (const [id, p] of regions) {
+      const x = (p.world[1] - c0) * RW * K, y = (p.world[0] - r0) * RH * K;
+      at[(p.world[0] - r0) + ',' + (p.world[1] - c0)] = id;
+      if (!w.maps[id]) { ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.strokeRect(x + 0.5, y + 0.5, RW * K - 1, RH * K - 1); continue; }
+      ctx.drawImage(regionCanvas(id), x, y, RW * K, RH * K);
+    }
+    // The party: where it stands outdoors, or the region it went down from.
+    const here = places[w.place];
+    if (w.explore && here && here.world && here.open) {
+      const x = ((here.world[1] - c0) * RW + w.explore.x) * K, y = ((here.world[0] - r0) * RH + w.explore.y) * K;
+      ctx.lineWidth = 7; ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#ffd34a'; ctx.fillRect(x - 4, y - 4, 8, 8);
+    }
+    const where = here && here.world && here.open ? here.name : here ? `${here.name} (below ground)` : '';
+    caption.textContent = where;
+    cv.onmousemove = (e) => {
+      const b = cv.getBoundingClientRect(), px = (e.clientX - b.left) * cv.width / b.width, py = (e.clientY - b.top) * cv.height / b.height;
+      const id = at[Math.floor(py / (RH * K)) + ',' + Math.floor(px / (RW * K))];
+      caption.textContent = id && w.maps[id] ? places[id].name : id ? 'Not yet visited' : where;
+    };
+    cv.onmouseleave = () => { caption.textContent = where; };
+    return h('div', { class: 'stack' }, h('div', { class: 'mapfull' }, cv), caption);
+  }
 
   // o.actions: extra buttons [{label, onclick}] beside Close (the camp's Train).
   UI.Overlays.text = function (game, o) {
