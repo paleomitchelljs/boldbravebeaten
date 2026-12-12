@@ -63,7 +63,9 @@
     const g = grid(placeId), bySprite = vis().lights || {}, list = [];
     for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
       const ch = g.rows[y][x], def = g.legend[ch];
-      const r = def ? (def.light != null ? def.light : bySprite[def.sprite] || 0) : ((groundOf(ch) || {}).light || 0);
+      // A way out to the open world lets the day in (vision.daylight), so the exit reads in the dark.
+      const out = def && ['stairs', 'drop'].includes(def.kind) && def.to && (places()[def.to] || {}).open ? vis().daylight || 0 : 0;
+      const r = def ? (def.light != null ? def.light : bySprite[def.sprite] || out) : ((groundOf(ch) || {}).light || 0);
       if (r > 0) list.push(def ? { x, y, r } : { x, y, r, ground: true });
     }
     lightCache[placeId] = { map: p.map, list, lit: null };

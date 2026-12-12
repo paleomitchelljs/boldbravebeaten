@@ -248,11 +248,14 @@ for (const k of continent) {
   const steps = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 3) + 1;
   // A gentle meander: the reach bows to one side by noise.
   const bow = (vnoise(x0 / 7, y0 / 7, 21) - 0.5) * 3, nx = -(y1 - y0), ny = x1 - x0, nl = Math.hypot(nx, ny) || 1;
+  // On it a fine wander (a square or so either way over a few squares) and a width that swells and narrows, so a
+  // short reach's banks don't run ruler-straight.
   for (let s = 0; s <= steps; s++) {
-    const t = s / steps, b = Math.sin(Math.PI * t) * bow;
-    const x = x0 + (x1 - x0) * t + nx / nl * b, y = y0 + (y1 - y0) * t + ny / nl * b;
-    for (let gy = Math.floor(y - w); gy <= Math.ceil(y + w); gy++) for (let gx = Math.floor(x - w); gx <= Math.ceil(x + w); gx++) {
-      if (!zoneAt(gx, gy) || Math.hypot(gx + 0.5 - x, gy + 0.5 - y) > w + 0.15) continue;
+    const t = s / steps, bx = x0 + (x1 - x0) * t, by = y0 + (y1 - y0) * t;
+    const b = Math.sin(Math.PI * t) * bow + (vnoise(bx / 3, by / 3, 23) - 0.5) * 2.2 * Math.min(1, 4 * t, 4 * (1 - t));
+    const x = bx + nx / nl * b, y = by + ny / nl * b, ww = w * (0.8 + 0.4 * vnoise(bx / 2, by / 2, 25));
+    for (let gy = Math.floor(y - ww - 1); gy <= Math.ceil(y + ww + 1); gy++) for (let gx = Math.floor(x - ww - 1); gx <= Math.ceil(x + ww + 1); gx++) {
+      if (!zoneAt(gx, gy) || Math.hypot(gx + 0.5 - x, gy + 0.5 - y) > ww + 0.15) continue;
       const cl = CLS[I(gx, gy)]; if (cl === 'ocean' || cl === 'lake' || (cl === 'river' && so < 2)) continue;
       CLS[I(gx, gy)] = so < 2 ? 'stream' : 'river';   // a first-order stream: shallow water, waded
     }
@@ -651,7 +654,7 @@ function alignCliffs() {
 // ---- Towns: a site's open cluster of a culture's buildings along streets, walled or open (OVERWORLD.md §3) -----------
 // Interim until citygen lays the kits' own buildings (PLAN 3.4). s.town: {kit, side (even; walled ≡ 2 mod 4), wall (a
 // wall terrain's tile, e.g. fort; none: open), gate (S, N, E, W: the wall's gateway and the road out), big (how many of
-// the kit's big buildings), hall (a letter for the building north of the square), marks ({letter: [dx, dy]} from the
+// the kit's big buildings), hall (a letter for the building north of the square), marks ({letter: [dx, dy] or a list of them} from the
 // square's centre)}. Layout `kits`: {house: [...], big: [...], well, green, clutter: [...], gate, legend}. A main street
 // from the gate to the square, cross streets every four rows, buildings fronting them from the north three squares
 // apart, clutter beside the streets. Returns the site's stamp, legend and parity.
@@ -702,7 +705,8 @@ function makeTown(s) {
   }
   // The square: a well (a green in a village) at its west end.
   if (sq) g[mid][mid - 3] = n <= 10 && K.green ? K.green : K.well; else if (g[mid - 1][0] === '·') g[mid - 1][0] = K.well;
-  for (const [ch, [dx, dy]] of Object.entries(t.marks || {})) { const x = mid + dx, y = mid + dy; if (g[y] && g[y][x] != null) g[y][x] = ch; }
+  // (a mark may be a list of squares: a building's footprint round its door)
+  for (const [ch, at] of Object.entries(t.marks || {})) for (const [dx, dy] of Array.isArray(at[0]) ? at : [at]) { const x = mid + dx, y = mid + dy; if (g[y] && g[y][x] != null) g[y][x] = ch; }
   // `record`: a town record of places.yaml (its locations, its people) laid in the streets. Each location's door is the
   // street square in front of one building (the nearest the square first: the big ones for the inn, the market, the
   // temple); the record's `at` is the square beside the well. Its citizens stand on street squares clear of the main
@@ -914,10 +918,11 @@ function fitLand(s, x0, y0, w, h, st) {
   };
   const inside = (x, y) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h;
   // The ring is round and ragged, not a box: a square outside the stamp is in it within a noisy distance of the stamp
-  // (m - 1 to m + 1 squares, round at the corners; at least 1.5, so a gate's step stays land). Land made from the sea
-  // there is beached with sand.
+  // (m - 2.5 to m + 2.5 squares, round at the corners; at least 1.5, so a gate's step stays land). Land made from
+  // the sea there is beached with sand. The noise is fine and never clamped (a clamped one held flat for squares on
+  // end, so the shore ran ruler-straight beside the stamp's side).
   const dist = (x, y) => Math.hypot(Math.max(x0 - x, 0, x - (x0 + w - 1)), Math.max(y0 - y, 0, y - (y0 + h - 1)));
-  const reachAt = (x, y) => m <= 1 ? 1.5 : Math.max(1.5, m - 1 + 2 * Math.min(1, Math.max(0, (fbm(x / 3, y / 3, 83) - 0.3) / 0.4)));
+  const reachAt = (x, y) => m <= 1 ? 1.5 : Math.max(1.5, m - 2 + 4 * vnoise(x / 2.5, y / 2.5, 83) + (hash(x, y, 84) - 0.5));
   const fromSea = [];
   for (let y = y0 - m - 1; y < y0 + h + m + 1; y++) for (let x = x0 - m - 1; x < x0 + w + m + 1; x++) {
     if (!zoneAt(x, y)) continue;
@@ -1318,22 +1323,28 @@ function stepCost(gx, gy) {
   // running ruler-straight; an old road (cost below 1) is still followed.
   return c >= 1 && c < Infinity ? c * (0.35 + 0.8 * fbm(gx / 9, gy / 9, 31) + 0.6 * vnoise(gx / 2.5, gy / 2.5, 37)) : c;
 }
-const DIST = new Float64Array(GW * GH), PREV = new Int32Array(GW * GH);
+// A state is a square and the way it was entered (0-3, 4 a start), so a way over water (a bridge: layPath) runs straight
+// from bank to bank: no turn on a square to be bridged, so no bridge bends, ends in the water or runs beside another.
+const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const DIST = new Float64Array(GW * GH * 5), PREV = new Int32Array(GW * GH * 5);
+const toBridge = (i) => !FIX[i] && (['river', 'lake', 'ocean'].includes(CLS[i]) || wetCh(CH[i]));
 // Cheapest way from any start to a square isGoal accepts; a goal square may be entered whatever it costs.
 function search(starts, isGoal, costFn) {
   DIST.fill(Infinity); PREV.fill(-1);
   const h = new Heap();
-  for (const [x, y] of starts) { const i = I(x, y); DIST[i] = 0; h.push(0, i); }
+  for (const [x, y] of starts) { const s = I(x, y) * 5 + 4; DIST[s] = 0; h.push(0, s); }
   while (h.size) {
-    const [d, i] = h.pop(); if (d > DIST[i]) continue;
-    const x = i % GW, y = Math.floor(i / GW);
-    if (isGoal(x, y, i)) { const p = []; for (let k = i; k >= 0; k = PREV[k]) p.push(k); return p.reverse(); }
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
-      const j = I(nx, ny);
+    const [d, s] = h.pop(); if (d > DIST[s]) continue;
+    const i = Math.floor(s / 5), dir = s % 5, x = i % GW, y = Math.floor(i / GW);
+    if (isGoal(x, y, i)) { const p = []; for (let k = s; k >= 0; k = PREV[k]) p.push(Math.floor(k / 5)); return p.reverse(); }
+    const wetHere = dir < 4 && toBridge(i);
+    for (let nd4 = 0; nd4 < 4; nd4++) {
+      if (wetHere && nd4 !== dir) continue;
+      const [dx, dy] = DIRS[nd4], nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
+      const j = I(nx, ny), t = j * 5 + nd4;
       let c = costFn(nx, ny); if (c === Infinity) { if (!isGoal(nx, ny, j)) continue; c = 1; }
       const nd = d + c;
-      if (nd < DIST[j]) { DIST[j] = nd; PREV[j] = i; h.push(nd, j); }
+      if (nd < DIST[t]) { DIST[t] = nd; PREV[t] = s; h.push(nd, t); }
     }
   }
   return null;
@@ -1416,7 +1427,7 @@ if (TER.shoal) {
     if (!NEAR4.some(([dx, dy]) => zoneAt(gx + dx, gy + dy) && land(I(gx + dx, gy + dy)))) continue;
     let ok = true;
     for (const [dx, dy] of NEAR8) { const j = I(gx + dx, gy + dy); if (!zoneAt(gx + dx, gy + dy)) continue;
-      if (isCliff(j) || not.has(CLS[j]) || FIX[j] || PLAIN[j]) { ok = false; by[CLS[j]] = (by[CLS[j]] || 0) + 1; break; } }
+      if (isCliff(j) || not.has(CLS[j]) || FIX[j] || PLAIN[j] || CLS[j] === 'bridge') { ok = false; by[CLS[j]] = (by[CLS[j]] || 0) + 1; break; } }
     if (ok) got.push(i);
   }
   for (const i of got) { CLS[i] = 'shoal'; CH[i] = TER.shoal.char || RG[REG[i]].chars.stream; }
@@ -1439,11 +1450,61 @@ if (TER.spits) {
     }
     for (const i of got) {
       const x = i % GW, y = Math.floor(i / GW), sea = NEAR4.some(([dx, dy]) => zoneAt(x + dx, y + dy) && ['ocean', 'shoal'].includes(CLS[I(x + dx, y + dy)]));
-      if (sea && TER.shoal) { CLS[i] = 'shoal'; CH[i] = TER.shoal.char || chOf(i, 'stream'); } else { CLS[i] = 'stream'; CH[i] = chOf(i, 'stream'); }
+      // By a lake too: the stream's shallows drawn inside a lake read as a box of another water.
+      const lake = NEAR4.some(([dx, dy]) => zoneAt(x + dx, y + dy) && CLS[I(x + dx, y + dy)] === 'lake' && CH[I(x + dx, y + dy)] === chOf(I(x + dx, y + dy), 'lake'));
+      if ((sea || lake) && TER.shoal) { CLS[i] = 'shoal'; CH[i] = TER.shoal.char || chOf(i, 'stream'); } else { CLS[i] = 'stream'; CH[i] = chOf(i, 'stream'); }
     }
     n += got.length;
   }
   console.log(`spits: ${n} squares to wadeable water`);
+}
+
+// ---- Inlets: still water one or two squares wide between land on an axis (a slot of sea or lake left by a town's ring or a
+// beach) becomes land, sand by the sea; and a pond of one or two squares of sea, lake or shoal (left by the passes
+// above) becomes the ground round it. Rivers and streams stay. Stamped squares and town margins stay. Twice.
+{
+  const STILL = new Set(['ocean', 'shoal', 'lake']);
+  const dry = (x, y) => zoneAt(x, y) && !STILL.has(CLS[I(x, y)]) && !['river', 'stream'].includes(CLS[I(x, y)]) && !wetCh(CH[I(x, y)]);
+  const still = (x, y) => zoneAt(x, y) && STILL.has(CLS[I(x, y)]) && !FIX[I(x, y)] && !SEAL[I(x, y)];
+  const toLand = (i) => {
+    const x = i % GW, y = Math.floor(i / GW);
+    const bySea = NEAR8.some(([dx, dy]) => zoneAt(x + dx, y + dy) && ['ocean', 'shoal'].includes(CLS[I(x + dx, y + dy)]));
+    if (bySea) { CLS[i] = 'sand'; CH[i] = chOf(i, 'sand'); return; }
+    const cnt = {};
+    for (const [dx, dy] of NEAR8) { const j = I(x + dx, y + dy); if (dry(x + dx, y + dy) && CH[j] === groundCh(j)) cnt[CH[j]] = (cnt[CH[j]] || 0) + 1; }
+    const best = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+    CLS[i] = 'ground'; CH[i] = best ? best[0] : groundCh(i);
+  };
+  let n = 0, ponds = 0;
+  for (let pass = 0; pass < 2; pass++) {
+    const got = [];
+    for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+      const i = I(gx, gy);
+      if (!zoneAt(gx, gy) || !STILL.has(CLS[i]) || FIX[i] || SEAL[i]) continue;
+      // a run of one or two squares of it between dry land on an axis
+      const run = (dx, dy) => (dry(gx - dx, gy - dy) && (dry(gx + dx, gy + dy) || (still(gx + dx, gy + dy) && dry(gx + 2 * dx, gy + 2 * dy)))) ||
+        (dry(gx + dx, gy + dy) && still(gx - dx, gy - dy) && dry(gx - 2 * dx, gy - 2 * dy));
+      if (run(1, 0) || run(0, 1)) got.push(i);
+    }
+    for (const i of got) toLand(i);
+    n += got.length;
+  }
+  const WETC = new Set(['ocean', 'shoal', 'lake', 'river', 'stream']), seenP = new Uint8Array(GW * GH);
+  for (let s0 = 0; s0 < GW * GH; s0++) {
+    if (seenP[s0] || !WETC.has(CLS[s0]) || !zoneAt(s0 % GW, Math.floor(s0 / GW))) continue;
+    const comp = [s0], q = [s0]; seenP[s0] = 1;
+    while (q.length && comp.length < 3) { const i = q.pop(), x = i % GW; for (const d of [1, -1, GW, -GW]) { const j = i + d; if (j < 0 || j >= GW * GH || seenP[j] || !WETC.has(CLS[j]) || Math.abs((j % GW) - x) > 1) continue; seenP[j] = 1; comp.push(j); q.push(j); } }
+    if (comp.length < 3 && comp.every((i) => STILL.has(CLS[i]) && !FIX[i] && !SEAL[i])) { for (const i of comp) toLand(i); ponds++; }
+  }
+  // Swamp of under four squares (a bog drawn as a dark box in the grass) is the ground round it.
+  const seenB = new Uint8Array(GW * GH); let bogs = 0;
+  for (let s0 = 0; s0 < GW * GH; s0++) {
+    if (seenB[s0] || CLS[s0] !== 'swamp' || !zoneAt(s0 % GW, Math.floor(s0 / GW))) continue;
+    const comp = [s0], q = [s0]; seenB[s0] = 1;
+    while (q.length) { const i = q.pop(), x = i % GW; for (const d of [1, -1, GW, -GW]) { const j = i + d; if (j < 0 || j >= GW * GH || seenB[j] || CLS[j] !== 'swamp' || Math.abs((j % GW) - x) > 1) continue; seenB[j] = 1; comp.push(j); q.push(j); } }
+    if (comp.length < 4 && comp.every((i) => !FIX[i] && !SEAL[i])) { for (const i of comp) { CLS[i] = 'ground'; CH[i] = groundCh(i); } bogs++; }
+  }
+  console.log(`inlets: ${n} squares of one-wide still water to land; ${ponds} ponds of one or two squares filled; ${bogs} bogs under four squares dried`);
 }
 
 // ---- One world: each place one piece of walkable ground, and every place reached from home's --------------------------
@@ -1477,7 +1538,11 @@ function fixDiagonals() {
       if (w) { flood(I(...w)); n++; continue; }
     }
     const opens = blockers.filter(([x, y]) => !FIX[I(x, y)] && !SEAL[I(x, y)]).sort((p, q) => (COST[CLS[I(...p)]] ?? 9) - (COST[CLS[I(...q)]] ?? 9));
-    if (opens.length) { layPath([I(...opens[0])], 'ground'); n++; continue; }
+    // Water opened is made bank (sand by the sea), not a one-square bridge between two corners.
+    if (opens.length) { const o = I(...opens[0]);
+      if (toBridge(o)) { const sea = ['ocean', 'shoal'].includes(CLS[o]) || NEAR4.some(([dx, dy]) => ['ocean', 'shoal'].includes(CLS[o + dx + dy * GW])); CLS[o] = sea ? 'sand' : 'ground'; CH[o] = sea ? chOf(o, 'sand') : groundCh(o); RIM[o] = 0; }
+      else layPath([o], 'ground');
+      n++; continue; }
     if (walkers.length) { flood(I(...walkers[0])); n++; }
   }
   return n;
@@ -1609,6 +1674,28 @@ if (settle === 30) console.warn('the map did not settle: some corners or pieces 
   for (let h = 0; h < q.length; h++) { const i = q[h], x = i % GW; for (const d of [1, -1, GW, -GW, GW + 1, GW - 1, -GW + 1, -GW - 1]) { const j = i + d; if (j < 0 || j >= GW * GH || Math.abs((j % GW) - x) > 1 || D[j] <= D[i] + 1) continue; D[j] = D[i] + 1; q.push(j); } }
   const UP = { '#': ['#', '(', '?'], '▵': ['▵', '▴', '▴'] };
   for (let i = 0; i < GW * GH; i++) if (grp(i) && !FIX[i]) { const t = UP[CG(CH[i])], k = t.indexOf(CH[i]); const want = Math.min(k, D[i] - 1); if (want < k) CH[i] = t[Math.max(0, want)]; }
+  // The open mountain's tiers (`#`) in whole blocks, as the canyon's: each a slate cliff stacked on the one below
+  // (tileset `ledge`, `summit`), so they share the even grid's 2x2 rule. A block wholly of the rock, three squares from
+  // open ground, is a ledge; five, a summit. Anything else is the rock's first tier. Two blocks of a tier that meet only
+  // at a corner: the second steps down.
+  const T3 = UP['#'];
+  for (let by = 0; by < GH; by += 2) for (let bx = 0; bx < GW; bx += 2) {
+    const b = blockOf(I(bx, by)), mine = b.filter((i) => CG(CH[i]) === '#' && !FIX[i]);
+    if (!mine.length) continue;
+    if (mine.length < 4) { for (const i of mine) CH[i] = '#'; continue; }
+    const m = Math.min(...b.map((i) => D[i]));
+    for (const i of b) CH[i] = T3[m >= 5 ? 2 : m >= 3 ? 1 : 0];
+  }
+  const tierOf = (bx, by) => (zoneAt(bx, by) ? T3.indexOf(CH[I(bx, by)]) : -1);
+  for (let k = 2; k >= 1; k--) for (let again = 1; again;) {
+    again = 0;
+    for (let by = 0; by + 2 < GH; by += 2) for (let bx = 0; bx + 2 < GW; bx += 2) {
+      const a = tierOf(bx, by) >= k, b = tierOf(bx + 2, by) >= k, c = tierOf(bx, by + 2) >= k, d = tierOf(bx + 2, by + 2) >= k;
+      const down = (x, y) => { const q = blockOf(I(x, y)); if (q.some((i) => FIX[i])) return; for (const i of q) CH[i] = T3[k - 1]; again = 1; };
+      if (a && d && !b && !c) down(bx + 2, by + 2);
+      else if (b && c && !a && !d) down(bx, by + 2);
+    }
+  }
 }
 // Open mountain the settling squared up against a canyon's rock (beside a fall) joins that rock, as before settling.
 {

@@ -692,8 +692,12 @@
           paintPlan(ctx, tp, ts, env, () => { if (ts.raw.tallFaces !== false) liftFaces(ctx, sc, ts, x0, y0, ox, oy, size); baseShadows(ctx, sc, ts, x0, y0, ox, oy, size); });
         }
         plan.shown = {};
+        // Under a light (a dark place) the unseen squares go into the fog layer as a soft mask (below); else each is
+        // put back in the dark here.
+        const softDark = !!(sc.light && !UI.noFog);
         for (let y = y0 - 1; y <= y0 + rows; y++) for (let x = x0 - 1; x <= x0 + cols; x++) {
           if (!sc.seen || sc.seen(x, y)) { plan.shown[x + ',' + y] = 1; continue; }
+          if (softDark) continue;
           ctx.fillStyle = '#080b0d'; ctx.fillRect(ox + x * size, oy + y * size, size, size);
         }
         if (HAS_IMG) animSpurts(ctx, sc, ts, x0, y0, ox, oy, size, now || 0, plan.shown);
@@ -790,6 +794,31 @@
         const L = sc.light;
         hole(L, L.r * 0.45 * size, (L.r * 0.45 + 0.72 * L.r * 1.1) * size);
         for (const M of sc.lights || []) hole(M, M.r * 0.6 * size, (M.r + 0.8) * size);
+        // What has never been seen: near-opaque dark from a mask a pixel a square, scaled up smoothly and blurred, so
+        // the dark closes round the light in a soft edge, not in black squares (the user, 2026-12-12).
+        // The blurred picture is kept until the view's squares, the scale or what has been seen change.
+        if (sc.seen) {
+          const mw = cols + 4, mh = rows + 4;
+          let bits = '';
+          for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) bits += sc.seen(x0 - 2 + x, y0 - 2 + y) ? '1' : '0';
+          const key = x0 + ',' + y0 + ',' + size + ',' + mw + ',' + mh + ',' + bits, D = view.dark || (view.dark = {});
+          if (D.key !== key) {
+            const mk = D.mask || (D.mask = document.createElement('canvas'));
+            mk.width = mw; mk.height = mh;
+            const g = mk.getContext('2d');
+            g.clearRect(0, 0, mw, mh); g.fillStyle = 'rgba(8,12,15,0.98)';
+            for (let i = 0; i < mw * mh; i++) if (bits[i] === '0') g.fillRect(i % mw, Math.floor(i / mw), 1, 1);
+            const big = D.big || (D.big = document.createElement('canvas'));
+            big.width = mw * size; big.height = mh * size;
+            const b = big.getContext('2d');
+            b.clearRect(0, 0, big.width, big.height);
+            b.imageSmoothingEnabled = true; b.imageSmoothingQuality = 'high'; b.filter = `blur(${Math.round(size * 0.3)}px)`;
+            b.drawImage(mk, 0, 0, mw, mh, 0, 0, big.width, big.height);
+            D.key = key;
+          }
+          f.globalCompositeOperation = 'source-over';
+          f.drawImage(D.big, ox + (x0 - 2) * size, oy + (y0 - 2) * size);
+        }
         ctx.drawImage(fog, 0, 0);
       }
       // A flame's warm glow: round the party where the hour's light is dim (night, dusk, under ground), and round each

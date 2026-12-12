@@ -127,6 +127,27 @@ State: open, doing, done, dropped (reason in Log).
 | Contact shadows | Partly done | Figures (`shadow`) and tall props (foot pool) have them; boulders and cliff bases don't (R6) |
 | Lighting "in the chunk baker" | Changed: the frame's hour pass in `mapview.js` | There is no chunk baker; one multiply over the drawn frame |
 
+## Playtest bugs (the user, 2026-12-12)
+The user's overworld shots, described by Gemini with proposed fixes (fixes taken as proposals). Shots before/after:
+`assets/wip/artpass/shots/bugs/`, `bugs2/`, `crypt/`.
+
+| Report | Cause | Call |
+|---|---|---|
+| bz_9_2 22,13 ruler-straight sand edge, V-notch | Two-wide sea slot between Kajam's fit ring and the cliffs | worldgen `inlets`: still water one or two wide between banks becomes land (731 squares); fit-ring noise finer, unclamped |
+| bz_9_2 9,20 U-shaped sand slot, water meets dirt | One-wide sea slot | Same |
+| bz_9_2 22,13 bridge into a cliff; bz_8_6 staggered bridges | `fixDiagonals` opened water between corner-touching land as one-square bridges; road search turned on water | Search state is square and heading: no turn on water (bridges straight bank to bank); `fixDiagonals` makes the square bank; no shoal beside a bridge. Bad runs 36 of 81 to 23 of 49 (the rest stamps: Ingouma, Inggomi, orc camp) |
+| bz_9_4 2,18 cyan box with grey cutout | `spits` made stream shallows inside a lake (streamlake sheet) | By a lake, spits become shoal (drawn as the lake) |
+| bz_8_7 0,47 water box under a banyan | A lone shoal square amid hill and moss | Ponds of one or two still squares filled (399) |
+| bz_9_3 4,0, bz_8_7 boulders in tan boxes | Mountain tiers drawn with gledge/gsummit (legacy sheets) | Tiers laid in whole blocks (as the canyon's); ledge, summit drawn as slate stacked on the rock. Gemini's map-object boulders not needed |
+| Deep sea static, hard seam to shallows | Sea a static sheet over animated lake water | Sea is a tint (`tools/seatint.py`) over the lake's animation (tileset `animUnder`); ranked under the shores |
+| bz_8_2 42,9 acacia stump | Camera: the trunk on the view's top row, canopy above the window | Not a sprite fault; no change |
+| bz_7_2 14,37 identical houses, no foot shadow | One facade per kit size | `buildings.py`: window gap moves with the variant, odd variants shutters, shade at the foot and under the eaves; all kit towns rebuilt |
+| bz_9_6 1,11 roof wing on a corrugated wall | Moelra's wall tower (2 wide, by design) on the Emagrip civic kit (white dressed stone, `cities.yaml`) | No 2x2 rule needed. Wall face: re-roll the kit (PixelLab) or another kit: the user to rule |
+| Bull crypt entrance small | A lone `door_south` on grass; layout `record` nested in `marks` | Temple of the Bull: `nb_temple` (Edhavab's dark stone shrine) over a solid footprint, door on the stair |
+| Bull crypt exit vanishes | `U` had `sprite: none` (87 dungeon exits do) | `U` a door; every exit to an open place lets in daylight (`vision.daylight` 2) |
+| Black cells in the dark | Unseen squares filled square by square | Under a light, unseen squares are a blurred mask in the fog layer |
+| Tiny bogs drawn as dark boxes (found) | G-region swamp of 1-3 squares | Dried to ground (51) |
+
 ## Log
 | Date | Item | Spend | Result / issue |
 |---|---|---|---|
@@ -179,3 +200,4 @@ State: open, doing, done, dropped (reason in Log).
 | 2026-12-09 | C8 | 32 | Doors: `create_map_object` closed plank door (64x96) and double door (128x96), `assets/wip/cities/doors/`; `buildings.py` fits one to each doorway's opening (all kit towns). Emagrip: re-rolls `emagrip/house3` (olive walls, orange check roof) and `civic3` (tan brick walls) both missed white; kept white `-g` walls, roofs from civic3's terracotta (kit `roof:` key, `cities.yaml`). Iitanii: `iitanii/civic2` warm honey stone and red brick, red tile; the town wall and civic buildings lose the lavender. Shots `shots/c7` |
 | 2026-12-11 | PLAN 6.3 | 0 | Verges: tiler decor `seam: true` (`depth` art px either way of the join): pieces only on a square whose side meets its `over` ground, laid along that side. `pave-granite`, `lane`: grass tufts (density 6) and stones (0.6). Grass shade patches tried: not seen, dropped. Isdi lawns: `,` already the root grass, nothing to do. Shots `shots/v63/ab-*.png` (top before) |
 | 2026-12-11 | PLAN 6.4 | 0 | Verges on every kit town's paving: brick, limestone, saurian (over grass) tufts and stones; sandstone (over sand), basalt (over path) stones only. Where paving meets other ground than its `over` (Sozhozengo's dirt) nothing is laid. `repave.py` not run (C6 re-rolls stand). Shots `shots/v64/ab-{a,b,zoom}.png` (left C7, right now) |
+| 2026-12-12 | Playtest bugs | 0 | Free. Section above: worldgen inlets, ponds, bogs, straight bridges, block mountain tiers, river wander; sea tint over moving water; soft dark; crypt temple and exits; building foot and eave shade, facade variants. Validate clean |

@@ -11,7 +11,7 @@
 ## Look
 - Serve (`python3 -m http.server`): `index.html` game, `gm.html` GM table, `art.html`, `bench.html`.
 - `node tools/bundle.js`: `data/bundle.js` for opening from disk.
-- `tools/shot.sh out.png "<js>"`: headless Chrome. Cloud: `node tools/shot-pw.js out.png "<js>"` (`SIZE=w,h`).
+- `tools/shot.sh out.png "<js>"`: headless Chrome (runs the js once the content is in). Cloud: `node tools/shot-pw.js out.png "<js>"` (`SIZE=w,h`).
 - `tools/questbook.sh [pdf | shots names...]`: quest booklets (`notes/questbooks/`, local): shots, crop (`tools/questcrop.py`), `latexmk`. TeX in `/Library/TeX/texbin`.
 
 ## World
@@ -28,7 +28,7 @@
 - `tools/w1sheet.py raw.png out.png`: a PixelLab top-down sheet (with its `.meta.json`) in the `w1` look: chained
   grounds swapped to w1's toned tiles (`assets/world/w1-grounds.json`), the rest graded; writes the `-cut` sheet.
 - Art pass: `tools/artshots.sh <round> [views]` (the fixed views of `assets/wip/artpass/spots.txt`), `tools/artsheet.py out.png before r1 ...` (side by side), `tools/earthgrade.py` (the muted grade; `--undo`), `tools/repave.py` (paving setts), `tools/plainswap.py` (a re-rolled `plain/` sheet's grass back to plain), `tools/ovsheet.py` and `tools/reground.py` (ground overhaul: ART.md). `--hour=HH:MM` on artshots (fog on). Art improvement (`ART-IMPROVEMENT.md`): `assets/wip/overhaul/style.py ... --ref shore|flat|cliff` (style images; `--refs` rebuilds), `tools/testshore.py SHEET` (QA blob map), `tools/plainvar.py SHEET CAND[:i]...` (plain variants; `--dry`, `--upper=N`), `tools/fetchtiles.sh JOB DIR` (a tiles-pro job), `node tools/needles.js` (one-wide cliffs and land, G3).
-- Art helpers: `tools/wallsheet.py` (city wall sheets), `tools/cutsheet.py`, `plaingrounds.py`, `grade.py`, `reground.py`, `squarewalls.js`, `labyrinth.js`,
+- Art helpers: `tools/seatint.py CUT OUT` (the sea's tint sheet over the moving lake water, from a cut sheet), `tools/wallsheet.py` (city wall sheets), `tools/cutsheet.py`, `plaingrounds.py`, `grade.py`, `reground.py`, `squarewalls.js`, `labyrinth.js`,
   `pixellab-pull.js`.
 
 ## Sims (results to `sim/FINDINGS.md`; tuning party = 3)

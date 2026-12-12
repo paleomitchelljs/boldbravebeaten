@@ -6,6 +6,11 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
+Playtest art bugs (the user, 2026-12-12) fixed: `docs/world/ART-IMPROVEMENT.md` "Playtest bugs" (worldgen inlets,
+ponds, bogs, straight bridges, block mountain tiers; sea tint over moving water; soft dark; Bull crypt temple and
+exits; building foot/eave shade, facade variants). Waiting on the user: walk them; rule Moelra's Clean Wall face
+(`docs/world/HANDOFF.md` "Playtest bugs"). Otherwise as below.
+
 Active track: **Magic overhaul** (`docs/magic/OVERHAUL.md`, the user 2026-12-09/10): M1-M9 done; PLAN 2.2-2.3, 3.3 done
 (2026-12-11: `sim/casters.js`; `sim/crawl.js --heroes/--level/--mute`; FINDINGS "Magic 2.2-2.3", "Magic F11", "Magic
 3.3"). Waiting on the user: OVERHAUL.md "Unsure", `docs/magic/HANDOFF.md` rulings (M3-M9 defaults, M9 supply, F11

@@ -81,6 +81,23 @@ def window(dr, img, cx, top, style):
         dr.rectangle([cx - 4, top + 1, cx + 4, top + 4], fill=(10, 9, 8, 255))
         dr.rectangle([cx - 6, top + 31, cx + 6, top + 33], fill=light + (255,))
 
+def shutters(dr, cx, top, style):
+    """Timber shutters folded back beside a window (odd variants)."""
+    half, h = (13, 32) if style == 'arch' else (8, 32)
+    for sx in (cx - half - 8, cx + half + 1):
+        dr.rectangle([sx, top + 1, sx + 6, top + h], fill=(74, 50, 32, 255))
+        dr.rectangle([sx + 1, top + 2, sx + 5, top + h - 1], fill=(104, 72, 44, 255))
+        dr.line([sx + 1, top + h // 2, sx + 5, top + h // 2], fill=(64, 42, 26, 255))
+
+def darken(img, x0, x1, y0, y1, k0, k1):
+    """Multiply the opaque pixels of rows y0..y1 by a factor running k0 to k1."""
+    px = img.load()
+    for y in range(max(0, y0), min(img.height, y1)):
+        k = k0 + (k1 - k0) * (y - y0) / max(1, y1 - y0 - 1)
+        for x in range(max(0, x0), min(img.width, x1)):
+            r, g, b, a = px[x, y]
+            if a: px[x, y] = (int(r * k), int(g * k), int(b * k), a)
+
 # A variant's roof: darker or lighter, warmer or cooler (variant 0 is the kit's own).
 TONES = [(1.0, 0), (0.86, 6), (1.1, -6), (0.94, -10)]
 
@@ -148,9 +165,17 @@ def building(kit, w, d, door, variant=0, storeys=1):
     for x in range(w):
         if x in cols or (w >= 4 and x in (0, w - 1) and door == 'none'): continue
         if any(abs(x - c) == 0 for c in cols): continue
-        # Two windows in three squares (ART-IMPROVEMENT.md C6: one a square read as a grate).
-        if x % 3 == 2: continue
-        window(dr, out, MX + x * CELL + CELL // 2, fb - CELL * 2 + 30, style)
+        # Two windows in three squares (ART-IMPROVEMENT.md C6: one a square read as a grate); the gap moves with the
+        # variant, so neighbours built from one kit don't repeat one facade (2026-12-12).
+        if (x + variant) % 3 == 2: continue
+        cx, top = MX + x * CELL + CELL // 2, fb - CELL * 2 + 30
+        window(dr, out, cx, top, style)
+        if variant % 2 and style != 'none': shutters(dr, cx, top, style)
+    # Weight at the foot and under the eaves (2026-12-12): the front face darkens over its last few pixels where it
+    # meets the ground, and under the roof's edge, so a building sits on the street and its roof overhangs.
+    eave = MY + d * CELL - LIFT
+    darken(out, MX, MX + w * CELL, fb - 7, fb, 0.9, 0.55)
+    darken(out, MX, MX + w * CELL, eave, eave + 12, 0.55, 1.0)
     roof = Image.new('RGBA', out.size)
     for y in range(d):
         for x in range(w):

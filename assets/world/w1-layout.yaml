@@ -670,9 +670,11 @@ sites:
   - id: nombangom
     at: [-88.25, -15.25]
     level: 2
-    town: {kit: human, side: 10, marks: {K: [3, 3], record: nombangom}}
+    # The catacombs' temple (2026-12-12): its door the stair down, a dark stone hall drawn over a solid footprint (X).
+    town: {kit: human, side: 12, record: nombangom, marks: {K: [3, 3], X: [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [1, 3], [2, 3], [4, 3], [5, 3]]}}
     legend:
-      K: {kind: stairs, to: nb_catacombs, at: U, sprite: door_south, label: "The catacombs of the Bull, under the temple: a barred stair", on: "·"}
+      K: {kind: stairs, to: nb_catacombs, at: U, sprite: nb_temple, label: "The temple of the Bull: the catacombs' barred stair inside", on: "·"}
+      X: {kind: prop, sprite: none, label: "The temple of the Bull", on: "·"}
   - id: oumorigo
     at: [-111.75, -5.25]
     town: {kit: froglok, side: 10, record: oumorigo}
@@ -766,7 +768,7 @@ sites:
       р: {kind: npc, npc: drover, sprite: {kind: rogue, tint: "#7a6a4a"}, label: "A drover by the fire", on: "·"}
       б: {kind: prop, sprite: milestone, label: "The Third Stone: drovers leave a pinch of salt for luck", on: "·"}
       х: {kind: prop, sprite: hu_toll_house, label: "The Third Stone toll-house", on: "·"}
-      к: {kind: npc, npc: toll_clerk, sprite: {art: wolfpack-bandit, kind: rogue, tint: "#8a8a92"}, label: "The Assay's clerk and the receipt book", on: "·"}
+      к: {kind: npc, npc: toll_clerk, sprite: {art: townsman, kind: rogue, tint: "#8a8a92"}, label: "The Assay's clerk and the receipt book", on: "·"}
       ж: {kind: monster, encounter: toll, label: "Assay toughs in grey coats", on: "·"}
       ц: {kind: chest, label: "The toll-house strongroom", loot: toll_strongbox, rolls: 1, tn: 12, on: "·"}
       н: {kind: monster, encounter: narrows, label: "Riders on the cliffs above the Narrows", on: "·"}

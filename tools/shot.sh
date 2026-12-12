@@ -21,7 +21,8 @@ tmp=tmp/shot
 mkdir -p "$tmp"
 prof="$(mktemp -d)"
 trap 'rm -rf "$prof" "$tmp/$$.html" "$tmp/$$.js"' EXIT
-printf 'setTimeout(() => { const Game = BBB.UI.Game; %s; Game.render(); }, 1500);\n' "$js" > "$tmp/$$.js"
+# Runs once the content is in (polled; a fixed wait lost the race on big windows), at least 1.5 s after load.
+printf '(function go(t) { const ok = window.BBB && BBB.UI && BBB.UI.Game && BBB.Content && BBB.Content.world && BBB.Content.world.places && Object.keys(BBB.Content.world.places).length; if (!ok || t < 1500) return setTimeout(() => go(t + 250), 250); const Game = BBB.UI.Game; %s; Game.render(); })(0);\n' "$js" > "$tmp/$$.js"
 { echo '<!doctype html>'; echo '<base href="/">'; tail -n +2 index.html; echo "<script src=\"$tmp/$$.js\"></script>"; } > "$tmp/$$.html"
-"$CHROME" --headless=new --disable-gpu --no-sandbox --user-data-dir="$prof" --window-size="${SIZE:-1280,900}" --virtual-time-budget=6000 --screenshot="$out" "http://localhost:8765/$tmp/$$.html" 2>/dev/null
+"$CHROME" --headless=new --disable-gpu --no-sandbox --user-data-dir="$prof" --window-size="${SIZE:-1280,900}" --virtual-time-budget=10000 --screenshot="$out" "http://localhost:8765/$tmp/$$.html" 2>/dev/null
 echo "$out"

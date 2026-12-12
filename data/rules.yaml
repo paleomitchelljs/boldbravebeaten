@@ -192,6 +192,7 @@ game:
     dark: 1
     sight: 20
     lights: {brazier: 4, torchpost: 4, lantern: 3, cl_lantern: 3, hu_lantern_post: 5, fr_lantern_post: 5}
+    daylight: 2              # a way out to the open world (stairs or a drop to an open place) lets in this much light (2026-12-12)
   # The battlefield view, w × h squares. whole: true (the user, 2026-11-01) plays the fight on the whole map, so it can
   # spill into the next room and draw in groups it comes near (joinDistance, checked every beat); false, on a slice
   # of the map that size.

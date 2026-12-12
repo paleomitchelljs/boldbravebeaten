@@ -680,7 +680,7 @@
     if (kind === 'base') {
       const t = tdef(ts, p.t), X = env.ox + p.x * size, Y = env.oy + p.y * size;
       // A moving terrain (lava): the view draws it every frame under the cached ground, so its square is left clear.
-      if (t.anim && env.animGround) return;
+      if ((t.anim || t.animUnder) && env.animGround) return;
       const im = t.tile ? env.imgAt(ts.dir + (Array.isArray(t.tile) ? t.tile[hash(p.x, p.y) % t.tile.length] : t.tile)) : null;
       if (im && im.ok && p.f) {
         ctx.save(); ctx.translate(X + (p.f & 1 ? size : 0), Y + (p.f & 2 ? size : 0)); ctx.scale(p.f & 1 ? -1 : 1, p.f & 2 ? -1 : 1);
@@ -758,7 +758,8 @@
   // The moving terrain (one with `anim`, lava) to draw under square x, y: its own, or a neighbour's whose edge reaches
   // into it (the corner tiles straddle squares). `own` says the square is that terrain itself.
   function animAt(sc, ts, x, y) {
-    const of = (xx, yy) => { const t = ts.terrains[terrainOf(sc, ts, xx, yy).t]; return t && t.anim ? t : null; };
+    // `animUnder`: a terrain drawn as a tint over another's moving ground (the sea over the lake's water).
+    const of = (xx, yy) => { let t = ts.terrains[terrainOf(sc, ts, xx, yy).t]; if (t && !t.anim && t.animUnder) t = ts.terrains[t.animUnder]; return t && t.anim ? t : null; };
     const me = of(x, y);
     if (me) return { t: me, own: true };
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const n = (dx || dy) && of(x + dx, y + dy); if (n) return { t: n, own: false }; }

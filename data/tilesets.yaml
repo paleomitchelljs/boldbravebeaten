@@ -2167,6 +2167,10 @@ w1:
   terrains:
     water: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
     river: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
+    # 2026-12-12: the lake's moving water under it (`animUnder`) and the sea a soft dark tint over that (tools/seatint.py
+    # from sea-water-cut), so deep and shallow water move together and meet in a gradient, not a static hard edge.
+    # Ranked under the shores (sand, grass) so they lie over the tint, not under it.
+    sea: {color: "#1f3a5a", wang: ov/sea-tint.png, cut: ov/sea-tint.png, over: water, animUnder: water}
     swampwater:
       color: "#2a3824"
       tile: ../jungle/water.png
@@ -2254,10 +2258,8 @@ w1:
     glass: {color: "#2f7a4a", wang: glass.png, cut: glass-cut.png, over: grass}
     ice: {color: "#cfe0ee", wang: ice.png, cut: ice-cut.png, over: water}
     dunes: {color: "#d8b060", wang: ov/dunes-sand.png, cut: ov/dunes-sand-cut.png, over: sand}
-    # 3.2 (2026-11-30; assets/wip/w1/README.md): deep sea over lake water (sea.png: PixelLab's lower is the sea, so the
-    # corners are read the other way up, as swamplake; its deep water hue-shifted toward the lake's, the shallows untouched)
-    # and salt crust over sand (a recolour of dunes' upper).
-    sea: {color: "#1f3a5a", wang: ov/sea-water.png, cut: ov/sea-water-cut.png, over: water}
+    # 3.2 (2026-11-30; assets/wip/w1/README.md): salt crust over sand (a recolour of dunes' upper). (The deep sea, laid
+    # then, is now a tint beside the water, above.)
     salt: {color: "#ece8dc", wang: ov/salt-sand.png, cut: ov/salt-sand-cut.png, over: sand}
     # 3.10c (2026-11-30; tile pass 2, tools/w1sheet.py): heather moor (highland), wildflower meadow, tall dry grass,
     # cracked mud and high dunes (desert inland), mangrove (jungle coast).
@@ -2339,8 +2341,10 @@ w1:
     cledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
     csummit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
     wall: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
-    ledge: {color: "#838c96", wang: gledge.png, over: wall, cut: gledge-cut.png}
-    summit: {color: "#dfe0df", wang: gsummit.png, over: ledge, cut: gsummit-cut.png}
+    # The open mountain's tiers (2026-12-12; were gledge/gsummit, boulder sheets on a tan ground that boxed the slate):
+    # slate cliffs stacked on the rock as the canyon's (worldgen lays them in whole blocks).
+    ledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: wall, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    summit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: ledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
     jslope: {like: forest, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
     jring: {color: "#8a9a7a", wang: plain/jring.png, over: jslope, cut: plain/jring-cut.png}
     basalt: {color: "#2a2a30", wang: plain/basalt.png, over: grass, cut: plain/basalt-cut.png}
@@ -2760,6 +2764,8 @@ w1:
     hu_firewood: [human.png, 531, 0, 54, 48]
     hu_bench: [human.png, 589, 0, 55, 54]
     hu_hay_bale: [human.png, 648, 0, 54, 48]
+    # Nombangom's temple over the catacombs (2026-12-12): Edhavab's dark stone shrine, its door centred on the stair square.
+    nb_temple: [../../towns/edhavab/ed_shrine.png, 0, 0, 294, 226, -115, -162]
     hu_shrine: [human.png, 706, 0, 44, 61]
     hu_milestone: [human.png, 754, 0, 26, 41]
     hu_trough: [human.png, 784, 0, 62, 44]

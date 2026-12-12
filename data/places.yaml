@@ -4415,7 +4415,7 @@ nb_catacombs:
     - "################################"
     - "################################"
   legend:
-    U: {kind: stairs, to: bz_7_5, at: K, up: true, sprite: none, label: "Up into the temple"}
+    U: {kind: stairs, to: bz_7_5, at: K, up: true, sprite: door_south, label: "Up into the temple"}
     s: {kind: prop, sprite: bones, label: "Bull-masked dead in a niche"}
     M: {kind: monster, encounter: bull, label: "Breathing in the dark, and hooves"}
     F: {kind: note, sets: [nb_far_door], label: "The far door", text: "A bronze door with a bull's head, barred from outside. It opens at dawn, the priests say, for whoever reaches it. (The dawn clock is not built.)"}

@@ -74,6 +74,13 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Shots `assets/wip/artpass/shots/v63/`, `v64/`. Subtle at play zoom.
 - [ ] 6.5 sprites: group 1 done 2026-12-11 (112 gens; SPRITES.md, ledger); rows 1-2 (townsfolk variants, recurring monsters) 146 gens. Bestiary: https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`node tools/bestiary.js`, republish after art changes). User to rank the dungeon figures by the measured cost (10 a walker, +6 a fighter). 6.7 roll-out: mostly done by ART-IMPROVEMENT; close or name sets.
 
+## Playtest bugs (the user, 2026-12-12)
+- [x] Ten overworld reports plus deep sea, crypt, dark: causes and fixes in `ART-IMPROVEMENT.md` "Playtest bugs".
+- [ ] To rule: Moelra's Clean Wall face (Emagrip civic kit, corrugated white): re-roll the kit (PixelLab) or another kit.
+- [ ] 86 other dungeon exits have `sprite: none`; those to the open world now show as daylight (`vision.daylight`).
+  Inner ones (stair to stair) still invisible: give sprites per tileset, or accept.
+- [ ] User to walk: coasts (sea tint, shoals), mountains (slate tiers), Nombangom's temple, a dark dungeon.
+
 ## Notes (the user, 2026-12-09; "potentially old")
 - [x] Sozhoma Scribe of the Hegemony and other town NPCs use Venril's sprite. Zhomelonga's priests now `dread-shaman`,
   scribes `lizardfolk-alt-purple` (`cities.yaml`, `citizens.yaml`); `art.yaml venril` is `hero: Venril` (validate).
