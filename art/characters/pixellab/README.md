@@ -115,7 +115,7 @@ standing views only; none of these has an idle animation yet.
 | Stall_Keeper | `stall-keeper` | 9f02dd03-25e3-4250-922f-1f03ff64257e | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
 | City_Dead | `city-dead` | 8b32bacf-7f4c-4a39-8eaa-6f28aca8f9cb | 64 | idle ×8, walk ×5, strike ×5 (S, N frames patched by hand), death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
 | Unslept | `unslept` | 5e450bed-2008-4ba7-9f49-d27f394e1d01 | 64 | idle ×8, walk ×5, strike ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
-| Dried_Keeper | `dried-keeper` | cbceeb37-6ec3-4edf-9158-a59daf34a3a4 | 64 | idle ×8, walk ×5, strike ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Dried_Keeper | `dried-keeper` | be97af71-eb93-460a-8354-b8845e5b4074 | 64 | idle ×8, walk ×5, strike ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
 | Ice_Goblin | `ice-goblin` | ab228893-f7ac-43ff-a155-08d2bd252467 | 48 | idle ×8, walk ×5, thrust ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
 | Frost_Beast | `frost-beast` | ab0ba398-bb12-46ed-8c1a-0cd3e78a0862 | 64 | idle ×8, walk ×5, bite ×5, death (Pro Flash, dog) (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
 | Salt_Crab | `salt-crab` | af4f245f-f360-45e8-b7f0-f64b4a72a16f | 64 | idle ×8, walk ×5, pinch ×5 (Pro Flash, custom; death unused) (2026-12-11, Claude: SPRITES.md rows 1-2) | — |

@@ -23,7 +23,7 @@ zhomelonga_02_mugo:
   name: "Mugo"
   title: "Stall-keeper"
   faction: "hegemony_traders"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -40,7 +40,7 @@ zhomelonga_03_suyo:
   name: "Suyo"
   title: "Stall-keeper"
   faction: "hegemony_traders"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -57,7 +57,7 @@ zhomelonga_04_monlu:
   name: "Monlu"
   title: "Stall-keeper"
   faction: "hegemony_traders"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -275,7 +275,7 @@ zhomelonga_16_buawelo:
 zhomelonga_17_eyanzemu:
   name: "Eyanzemu"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -291,7 +291,7 @@ zhomelonga_17_eyanzemu:
 zhomelonga_18_muleyanzha:
   name: "Muleyanzha"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -307,7 +307,7 @@ zhomelonga_18_muleyanzha:
 zhomelonga_19_mazjungo:
   name: "Mazjungo"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -323,7 +323,7 @@ zhomelonga_19_mazjungo:
 zhomelonga_20_yumbawele:
   name: "Yumbawele"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -339,7 +339,7 @@ zhomelonga_20_yumbawele:
 zhomelonga_21_muwealo:
   name: "Muwealo"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -770,7 +770,7 @@ isdi_19_kaslo:
 isdi_20_mueluhe:
   name: "Mueluhe"
   title: "Tributary"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Tributary of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -786,7 +786,7 @@ isdi_20_mueluhe:
 isdi_21_erzihuwa:
   name: "Erzihuwa"
   title: "Tributary"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Tributary of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1136,7 +1136,7 @@ iitanii_20_sarmlo:
 iitanii_21_yumbaga:
   name: "Yumbaga"
   title: "Tributary"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Tributary of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1152,7 +1152,7 @@ iitanii_21_yumbaga:
 iitanii_22_eskha:
   name: "Eskha"
   title: "Tributary"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Tributary of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1170,7 +1170,7 @@ sozhozengo_01_sozhoze:
   name: "Sozhoze"
   title: "Innkeeper"
   faction: "sozhozengo_crown"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1187,7 +1187,7 @@ sozhozengo_01_sozhoze:
 sozhozengo_02_buaweho:
   name: "Buaweho"
   title: "Stall-keeper"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1203,7 +1203,7 @@ sozhozengo_02_buaweho:
 sozhozengo_03_sozhozema:
   name: "Sozhozema"
   title: "Stall-keeper"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1219,7 +1219,7 @@ sozhozengo_03_sozhozema:
 sozhozengo_04_munyolo:
   name: "Munyolo"
   title: "Stall-keeper"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1236,7 +1236,7 @@ sozhozengo_05_zhole:
   name: "Zhole"
   title: "Masked Hundred"
   faction: "sozhozengo_crown"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Masked Hundred of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1253,7 +1253,7 @@ sozhozengo_06_thawama:
   name: "Thawama"
   title: "Masked Hundred"
   faction: "sozhozengo_crown"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Masked Hundred of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1270,7 +1270,7 @@ sozhozengo_07_lahu:
   name: "Lahu"
   title: "Tally soldier"
   faction: "hegemony_court"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Tally soldier of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1287,7 +1287,7 @@ sozhozengo_08_buhwesa:
   name: "Buhwesa"
   title: "Tally soldier"
   faction: "hegemony_court"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Tally soldier of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1303,7 +1303,7 @@ sozhozengo_08_buhwesa:
 sozhozengo_09_bulahaze:
   name: "Bulahaze"
   title: "Mask-maker"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Mask-maker of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1319,7 +1319,7 @@ sozhozengo_09_bulahaze:
 sozhozengo_10_muzheyo:
   name: "Muzheyo"
   title: "Mask-maker"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Mask-maker of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1335,7 +1335,7 @@ sozhozengo_10_muzheyo:
 sozhozengo_11_mulonlo:
   name: "Mulonlo"
   title: "Boatman"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Boatman of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1351,7 +1351,7 @@ sozhozengo_11_mulonlo:
 sozhozengo_12_mazma:
   name: "Mazma"
   title: "Boatman"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Boatman of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1367,7 +1367,7 @@ sozhozengo_12_mazma:
 sozhozengo_13_buawewa:
   name: "Buawewa"
   title: "Returner"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Returner of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1383,7 +1383,7 @@ sozhozengo_13_buawewa:
 sozhozengo_14_buzhedlo:
   name: "Buzhedlo"
   title: "Returner"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Returner of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1399,7 +1399,7 @@ sozhozengo_14_buzhedlo:
 sozhozengo_15_yumma:
   name: "Yumma"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1415,7 +1415,7 @@ sozhozengo_15_yumma:
 sozhozengo_16_muuzelu:
   name: "Muuzelu"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1431,7 +1431,7 @@ sozhozengo_16_muuzelu:
 sozhozengo_17_nggago:
   name: "Nggago"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1447,7 +1447,7 @@ sozhozengo_17_nggago:
 sozhozengo_18_erhaze:
   name: "Erhaze"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1463,7 +1463,7 @@ sozhozengo_18_erhaze:
 sozhozengo_19_mujungo:
   name: "Mujungo"
   title: "Townsfolk"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1630,7 +1630,7 @@ edhavab_09_markra:
 edhavab_10_buawa:
   name: "Buawa"
   title: "Foundation elder"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Foundation elder of Edhavab. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1744,7 +1744,7 @@ insoma_01_mazhezira:
 insoma_02_malle:
   name: "Malle"
   title: "Coppersmith"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Coppersmith of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1760,7 +1760,7 @@ insoma_02_malle:
 insoma_03_eyanwele:
   name: "Eyanwele"
   title: "Coppersmith"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Coppersmith of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1777,7 +1777,7 @@ insoma_04_monze:
   name: "Monze"
   title: "Throne guard"
   faction: "insoma_throne"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Throne guard of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1794,7 +1794,7 @@ insoma_05_muulo:
   name: "Muulo"
   title: "Throne guard"
   faction: "insoma_throne"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Throne guard of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1810,7 +1810,7 @@ insoma_05_muulo:
 insoma_06_mutluzsa:
   name: "Mutluzsa"
   title: "Keeper of the Still Water"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Keeper of the Still Water of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1826,7 +1826,7 @@ insoma_06_mutluzsa:
 insoma_07_erzime:
   name: "Erzime"
   title: "Refugee"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1842,7 +1842,7 @@ insoma_07_erzime:
 insoma_08_zhomega:
   name: "Zhomega"
   title: "Refugee"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1858,7 +1858,7 @@ insoma_08_zhomega:
 insoma_09_mazheze:
   name: "Mazheze"
   title: "Refugee"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1874,7 +1874,7 @@ insoma_09_mazheze:
 insoma_10_mutluzle:
   name: "Mutluzle"
   title: "Boatman"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Boatman of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1890,7 +1890,7 @@ insoma_10_mutluzle:
 insoma_11_mazhelo:
   name: "Mazhelo"
   title: "Boatman"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Boatman of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2021,7 +2021,7 @@ muulautlu_04_ishath:
   name: "Ishath"
   title: "Shield guard"
   faction: "muulautlu_shield"
-  sprite: {art: "sarnak", kind: "knight"}
+  sprite: {art: "sarnak-figure", kind: "knight"}
   placeholder: true
   look: "Shield guard of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2038,7 +2038,7 @@ muulautlu_05_betirhat:
   name: "Betirhat"
   title: "Shield guard"
   faction: "muulautlu_shield"
-  sprite: {art: "sarnak", kind: "knight"}
+  sprite: {art: "sarnak-figure", kind: "knight"}
   placeholder: true
   look: "Shield guard of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2054,7 +2054,7 @@ muulautlu_05_betirhat:
 muulautlu_06_sumalu:
   name: "Sumalu"
   title: "Sand-warden"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Sand-warden of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2070,7 +2070,7 @@ muulautlu_06_sumalu:
 muulautlu_07_mazhehe:
   name: "Mazhehe"
   title: "Sand-warden"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Sand-warden of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2086,7 +2086,7 @@ muulautlu_07_mazhehe:
 muulautlu_08_erga:
   name: "Erga"
   title: "Bather"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Bather of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2167,7 +2167,7 @@ muulautlu_12_arolo:
 ixiumu_01_eryanzha:
   name: "Eryanzha"
   title: "Innkeeper"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2184,7 +2184,7 @@ ixiumu_01_eryanzha:
 ixiumu_02_musa:
   name: "Musa"
   title: "Salt trader"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Salt trader of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2200,7 +2200,7 @@ ixiumu_02_musa:
 ixiumu_03_bulalelo:
   name: "Bulalelo"
   title: "Salt trader"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Salt trader of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2217,7 +2217,7 @@ ixiumu_04_mazhaba:
   name: "Mazhaba"
   title: "Mourner"
   faction: "ixiu_throne"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Mourner of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2234,7 +2234,7 @@ ixiumu_05_muuzira:
   name: "Muuzira"
   title: "Mourner"
   faction: "ixiu_throne"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Mourner of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2285,7 +2285,7 @@ ixiumu_08_malhulu:
   name: "Malhulu"
   title: "Thunder crew"
   faction: "ixiu_throne"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Thunder crew of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2301,7 +2301,7 @@ ixiumu_08_malhulu:
 ixiumu_09_eryo:
   name: "Eryo"
   title: "Townsfolk"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2317,7 +2317,7 @@ ixiumu_09_eryo:
 ixiumu_10_buahulu:
   name: "Buahulu"
   title: "Townsfolk"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2333,7 +2333,7 @@ ixiumu_10_buahulu:
 ixiumu_11_yozhuwa:
   name: "Yozhuwa"
   title: "Townsfolk"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2349,7 +2349,7 @@ ixiumu_11_yozhuwa:
 ixiumu_12_monle:
   name: "Monle"
   title: "Townsfolk"
-  sprite: {art: "froglok", kind: "knight"}
+  sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2484,7 +2484,7 @@ moelra_07_ishatvar:
 moelra_08_monhe:
   name: "Monhe"
   title: "Strand dweller"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2500,7 +2500,7 @@ moelra_08_monhe:
 moelra_09_suhe:
   name: "Suhe"
   title: "Strand dweller"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2516,7 +2516,7 @@ moelra_09_suhe:
 moelra_10_buzsa:
   name: "Buzsa"
   title: "Strand dweller"
-  sprite: {art: "lizardfolk", kind: "knight"}
+  sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
   look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}

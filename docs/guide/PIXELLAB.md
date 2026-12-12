@@ -57,3 +57,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 
 **Town figures (the user, 2026-12-11):** SPRITES.md group 1, new characters allowed for it; measure, then rank the rest. Spent 112 (balance 1238). Ledger "Cycle of 2026-12-11".
 **Rows 1-2 (the user, 2026-12-11):** western townsfolk and recurring dungeon monsters. Spent 146 (balance 1092).
+**Dried keeper remade (2026-12-11):** 13 (balance 1079).

@@ -195,7 +195,7 @@
       c.trinkets = [];
       c.companion = null;
       c.look = null;
-      c.sprite = { art: 'shadow-knight', kind: 'skeleton_warrior', tint: '#7a7a9a' };
+      c.sprite = { art: 'skeleton', kind: 'skeleton_warrior', tint: '#7a7a9a' };
       for (const w of c.weapons || []) w.id = G.Items.uid('wpn');
       c.wield = c.weapons && c.weapons.length ? (c.weapons.find((w) => !G.Items.weaponBroken(w)) || c.weapons[0]).id : null;
       c.sidearm = null;

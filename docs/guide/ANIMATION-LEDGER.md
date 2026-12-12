@@ -557,3 +557,8 @@ Balance 1238 → 1092 (146).
 
 Yield: 12 of 12 characters kept first try; 1 of 6 deaths unused; 1 strike patched. Monsters with 5 walk directions
 (the west side mirrors) cost 13 with a strike and death; Pro Flash bodies (quadruped, custom) 17.
+
+### Dried keeper remade (the user, 2026-12-11)
+First cut off at the knees in every frame (missed on review). v3 64 again with "full body, head to feet" and robes "to
+the shins": fits (box [6, 1, 58, 64]). Character 2, walk ×5, strike ×5, death: 13. Old character left on PixelLab.
+Lesson: check the rotation bbox for a bottom edge row before animating (`bestiary` edge scan).

@@ -9,10 +9,12 @@ Character sprites wanted, and what stands in now. PixelLab rules and budget: `PI
   arvir, crusader, dragonborn-blue, orc-warrior, aela, kaladin, dovahkiin, kregon, sorkvild, vivec-alt, thysgnon).
   `tools/validate.js` fails on a breach.
 - The exceptions are the heroes themselves as NPCs (`arvir_npc`, `jabiku_dig`: same name).
-- A placeholder is a generic base: species art (`lizardfolk`, `froglok`, `sarnak`, `goblin`, `minotaur`, …) or a
-  Pixel Crawler kind (`knight`, `rogue`, `wizard`), tinted.
-- Unsure (ask): `warrior-woman` (11 NPC uses), `hooded-knight`, `hooded-thief`, `thief`, `spellblade`,
-  `wolfpack-bandit` are `party: true` but unnamed. Not marked hero.
+- A placeholder is a generic base: species art (`lizardfolk-warrior-tan`, `froglok-plain`, `sarnak-figure`, `goblin`,
+  `minotaur-large`, …) or a Pixel Crawler kind (`knight`, `rogue`, `wizard`), tinted.
+- Unsure (ask): `warrior-woman` (11 NPC uses), `hooded-knight`, `hooded-thief` are `party: true` but unnamed. Not
+  marked hero.
+- Pre-PixelLab creature sheets retired 2026-12-11 (the user: style clashes): `art/archive/creatures.yaml`, files local.
+  Reference for PixelLab generations only. Their wearers moved to the nearest PixelLab figure or to the stock figure.
 
 ## Moved off hero art (2026-12-07): done 2026-12-11
 All made and wired (`art.yaml` keys below; ledger "Cycle of 2026-12-11"; 112 generations).
@@ -40,28 +42,33 @@ ranking: 6 western townsfolk, 6 recurring monsters; ledger). `tools/bestiary.js`
 | Plan | Who | Want | Stand-in |
 |---|---|---|---|
 | shegambea | ~~City dead~~ `city-dead` | rain-soaked dead lizardfolk, dark soft hide over bone, faded robes | `lizardfolk-skeleton` |
-| shegambea | Marshal Kazhoewu | skeletal lizard knight, green-bronze scale, halberd | `shadow-knight` |
+| shegambea | Marshal Kazhoewu | skeletal lizard knight, green-bronze scale, halberd | `lizardfolk-wight` |
 | shegambea | Governor Zhaneyumba | translucent lizardfolk governor, green sash, rope mark | `sarnak-ghost` |
 | shegambea | Ishamar (wolf / man) | werewolf captain, bronze sun gorget, torn ear; lean human of forty, branded forearm | `werewolf`; `knight` |
 | shegambea | Asmshara | grey-robed human healer, burn-scarred hands | `warrior-woman` |
 | drowned_ingouma | ~~Ghoul~~ has `frogfolk-ghoul` | gaunt grey froglok, long claws, milk eyes | `frogfolk-ghoul` |
 | drowned_ingouma | ~~Unslept~~ `unslept` | drowned froglok, lake-weed hair | `froglok-zombie` |
-| drowned_ingouma | Ombuxe | floating drowned froglok, lake-weed hair (could wear `unslept`) | `froglok-zombie` |
+| drowned_ingouma | Ombuxe | floating drowned froglok, lake-weed hair | `unslept` |
 | drowned_ingouma | Quxamba | ancient froglok king, swollen throat-sac, reed-gold crown | `frogfolk-ghoul-lord` |
 | drowned_ingouma | Edembe, Quiwo | ghoul raid-captain with hook hand; tall ghoul herald, green reed | `frogfolk-ghoul-*` |
-| ngoumigami | Dune wyrm (the Hourglass) | dune wyrm with a glass belly, scrolls inside | `coatl` |
+| ngoumigami | Dune wyrm (the Hourglass) | dune wyrm with a glass belly, scrolls inside | stock |
 | ngoumigami | ~~Dried keeper~~ `dried-keeper` | desert-dried lizardfolk mummy in scribe's robes | `lizardfolk-skeleton` |
 | ngoumigami | Ewulonga | ghost of an old lizardfolk archivist, green robes, ledger | `sarnak-ghost` |
 | ritromgago | ~~Salt crab~~ `salt-crab` | giant salt crab | `lava-beetle` |
-| ritromgago | Kin salt-mummy | lizardfolk mummy in white crystal | `froglok-zombie` |
+| ritromgago | Kin salt-mummy | lizardfolk mummy in white crystal | `dried-keeper` |
 | ice_fortress | ~~Frost beast~~ `frost-beast` | pale cold-adapted lizard-hound | `chokidai` |
 | ice_fortress | ~~Ice goblin~~ `ice-goblin` | white fur hood, blue lips, bone spear | `goblin` |
 | ice_fortress | Snow elemental | packed snow, ice-shard claws | `fire-elemental` |
-| inggomi | Lantern warden; Mother Ibexu; Ime; Oumbe | scorched coat and lantern; vast froglok priestess; burned ghoul; dead chorister | `knight`; `froglok-plain`; `froglok-zombie` |
+| inggomi | Lantern warden; Mother Ibexu; Ime; Oumbe | scorched coat and lantern; vast froglok priestess; burned ghoul; dead chorister | `lantern-brother`; `froglok-plain`; `unslept` |
 | ihizingo | Marshal Dexenga; Ketta | froglok marshal, bronze scale; muddy woman, spade | `bone-wraith`; `rogue` |
-| labyrinth | Umuze; Masha-Dzenga; Mira, Ijucha | colossal horned mother; black scarred bull; blind grey matriarch, young bull | `minotaur-large`; `minotaur-axe`; `minotaur` |
+| labyrinth | Umuze; Masha-Dzenga; Mira, Ijucha | colossal horned mother; black scarred bull; blind grey matriarch, young bull | `minotaur-large`; `minotaur-axe`; `minotaur-large` |
 | high_road_pass | Mouzriira; Old Tally; Hilth | huge old gnoll; tiny ancient gnoll; old orc in spectacles | `gnoll-white`; `gnoll`; `ambassador` |
 | chejeumu, drowned_ingouma | Giant eel | giant black lake eel | `alligator` |
+| archive | Drake | fire drake (was `dragon` sheet) | stock |
+| archive | Wyvern | wyvern (was `coatl` sheet) | stock |
+| archive | Giant constrictor | giant snake (was `snake` sheet) | stock |
+| archive | Giant rat | giant rat (was `rat` sheet) | stock |
+| archive | Ogre | ogre (was `ogre` sheet, cut off) | `hill-giant` small |
 
 ## For the user to make (world HANDOFF)
 | Plan | Who | Want | Stand-in |

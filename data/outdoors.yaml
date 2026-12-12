@@ -7990,7 +7990,7 @@ bz_7_9:
   legend:
     "J": {kind: prop, sprite: gatehouse, solid: false, label: "Sharjavar's north toll gate"}
     "х": {kind: prop, sprite: hu_toll_house, label: "The Third Stone toll-house", "on": ","}
-    "к": {kind: npc, npc: toll_clerk, sprite: {art: "wolfpack-bandit", kind: rogue, tint: "#8a8a92"}, label: "The Assay's clerk and the receipt book", "on": ","}
+    "к": {kind: npc, npc: toll_clerk, sprite: {art: "townsman", kind: rogue, tint: "#8a8a92"}, label: "The Assay's clerk and the receipt book", "on": ","}
     "ж": {kind: monster, encounter: toll, label: "Assay toughs in grey coats", "on": ","}
     "ц": {kind: chest, label: "The toll-house strongroom", loot: toll_strongbox, rolls: 1, tn: 12, "on": ","}
     "н": {kind: monster, encounter: narrows, label: "Riders on the cliffs above the Narrows", "on": ","}

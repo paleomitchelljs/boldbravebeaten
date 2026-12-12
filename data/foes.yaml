@@ -6,7 +6,7 @@
 bandit:
   faction: cutthroats
   name: Bandit
-  sprite: {art: thief, kind: rogue, tint: "#9a8a8a"}
+  sprite: {art: hooded-thief, kind: rogue, tint: "#9a8a8a"}
   primary: [DEX, SPD]
   weak: [INT]
   skills: [{melee: 2, evasion: 2, stealth: 2, anticipation: 1, deception: 1}, {melee: 4, evasion: 3, stealth: 3, anticipation: 2, deception: 2}, {melee: 6, evasion: 4, stealth: 4, anticipation: 3, deception: 3}]
@@ -71,7 +71,7 @@ sellsword:
 brute:
   faction: cutthroats
   name: Brute
-  sprite: {art: wolfpack-bandit, kind: orc_warrior, tint: "#b0907a"}
+  sprite: {art: orc-brute, kind: orc_warrior, tint: "#b0907a"}
   primary: [STR, CON]
   weak: [INT, DEX]
   skills: [{melee: 2, athletics: 3, intimidation: 2}, {melee: 4, athletics: 4, intimidation: 3}, {melee: 6, athletics: 5, intimidation: 4}]

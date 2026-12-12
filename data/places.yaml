@@ -1372,7 +1372,7 @@ ember_barracks:
     bunks: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, text: "Hired guards off duty, in the Ring's grey. They reach for clubs."}
     mess: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, text: "The guards at mess look up from the pot."}
     drill: {foes: [{monster: assayTough}], docile: true, text: "A guard at the ingot store steps into your way."}
-    captain: {foes: [{monster: assayTough}, {monster: tollBreaker, sprite: {art: wolfpack-bandit}}], docile: true, parley: factor_bulale, text: "The Factor's own guard, a bow and a club, between you and the scales."}
+    captain: {foes: [{monster: assayTough}, {monster: tollBreaker, sprite: {art: duelist}}], docile: true, parley: factor_bulale, text: "The Factor's own guard, a bow and a club, between you and the scales."}
   wandering: []
   secrets: []
 

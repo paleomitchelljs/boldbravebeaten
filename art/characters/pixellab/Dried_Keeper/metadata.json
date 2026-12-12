@@ -1,11 +1,11 @@
 {
-  "group_id": "6244ebe8-b4ae-45ca-8963-26810caec478",
+  "group_id": "ca13ada0-c9d6-4bfa-95a1-53d4519a8ebb",
   "states": [
     {
       "character": {
-        "id": "cbceeb37-6ec3-4edf-9158-a59daf34a3a4",
+        "id": "be97af71-eb93-460a-8354-b8845e5b4074",
         "name": "Idle",
-        "prompt": "Desert mummy of a lizardfolk scribe: a reptilian humanoid dried hard and brown like leather, tight cracked scales, sunken eyes, wearing tattered sand-coloured scribe's robes with a reed pen case at the belt, clawed hands.",
+        "prompt": "Full body, head to feet, standing upright: desert mummy of a lizardfolk scribe, a slim reptilian humanoid dried hard and brown like leather, tight cracked scales, sunken eyes, tattered sand-coloured scribe's robes to the shins, reed pen case at the belt, clawed hands, bare clawed feet and tail tip visible.",
         "size": {
           "width": 64,
           "height": 64
@@ -13,7 +13,7 @@
         "template_id": "mannequin",
         "directions": 8,
         "view": "low top-down",
-        "created_at": "2026-12-12T02:06:37.799812+00:00"
+        "created_at": "2026-12-12T03:27:34.286545+00:00"
       },
       "folder": "Idle",
       "frames": {
@@ -28,49 +28,15 @@
           "south-west": "Idle/rotations/south-west.png"
         },
         "animations": {
-          "Walk": {
-            "north": [
-              "Idle/animations/Walk/north/frame_000.png",
-              "Idle/animations/Walk/north/frame_001.png",
-              "Idle/animations/Walk/north/frame_002.png",
-              "Idle/animations/Walk/north/frame_003.png",
-              "Idle/animations/Walk/north/frame_004.png",
-              "Idle/animations/Walk/north/frame_005.png"
-            ],
-            "east": [
-              "Idle/animations/Walk/east/frame_000.png",
-              "Idle/animations/Walk/east/frame_001.png",
-              "Idle/animations/Walk/east/frame_002.png",
-              "Idle/animations/Walk/east/frame_003.png",
-              "Idle/animations/Walk/east/frame_004.png",
-              "Idle/animations/Walk/east/frame_005.png"
-            ],
-            "north-east": [
-              "Idle/animations/Walk/north-east/frame_000.png",
-              "Idle/animations/Walk/north-east/frame_001.png",
-              "Idle/animations/Walk/north-east/frame_002.png",
-              "Idle/animations/Walk/north-east/frame_003.png",
-              "Idle/animations/Walk/north-east/frame_004.png",
-              "Idle/animations/Walk/north-east/frame_005.png"
-            ],
-            "south": [
-              "Idle/animations/Walk/south/frame_000.png",
-              "Idle/animations/Walk/south/frame_001.png",
-              "Idle/animations/Walk/south/frame_002.png",
-              "Idle/animations/Walk/south/frame_003.png",
-              "Idle/animations/Walk/south/frame_004.png",
-              "Idle/animations/Walk/south/frame_005.png"
-            ],
-            "south-east": [
-              "Idle/animations/Walk/south-east/frame_000.png",
-              "Idle/animations/Walk/south-east/frame_001.png",
-              "Idle/animations/Walk/south-east/frame_002.png",
-              "Idle/animations/Walk/south-east/frame_003.png",
-              "Idle/animations/Walk/south-east/frame_004.png",
-              "Idle/animations/Walk/south-east/frame_005.png"
-            ]
-          },
           "Strike": {
+            "east": [
+              "Idle/animations/Strike/east/frame_000.png",
+              "Idle/animations/Strike/east/frame_001.png",
+              "Idle/animations/Strike/east/frame_002.png",
+              "Idle/animations/Strike/east/frame_003.png",
+              "Idle/animations/Strike/east/frame_004.png",
+              "Idle/animations/Strike/east/frame_005.png"
+            ],
             "south": [
               "Idle/animations/Strike/south/frame_000.png",
               "Idle/animations/Strike/south/frame_001.png",
@@ -102,14 +68,48 @@
               "Idle/animations/Strike/north/frame_003.png",
               "Idle/animations/Strike/north/frame_004.png",
               "Idle/animations/Strike/north/frame_005.png"
+            ]
+          },
+          "Walk": {
+            "north-east": [
+              "Idle/animations/Walk/north-east/frame_000.png",
+              "Idle/animations/Walk/north-east/frame_001.png",
+              "Idle/animations/Walk/north-east/frame_002.png",
+              "Idle/animations/Walk/north-east/frame_003.png",
+              "Idle/animations/Walk/north-east/frame_004.png",
+              "Idle/animations/Walk/north-east/frame_005.png"
+            ],
+            "south": [
+              "Idle/animations/Walk/south/frame_000.png",
+              "Idle/animations/Walk/south/frame_001.png",
+              "Idle/animations/Walk/south/frame_002.png",
+              "Idle/animations/Walk/south/frame_003.png",
+              "Idle/animations/Walk/south/frame_004.png",
+              "Idle/animations/Walk/south/frame_005.png"
             ],
             "east": [
-              "Idle/animations/Strike/east/frame_000.png",
-              "Idle/animations/Strike/east/frame_001.png",
-              "Idle/animations/Strike/east/frame_002.png",
-              "Idle/animations/Strike/east/frame_003.png",
-              "Idle/animations/Strike/east/frame_004.png",
-              "Idle/animations/Strike/east/frame_005.png"
+              "Idle/animations/Walk/east/frame_000.png",
+              "Idle/animations/Walk/east/frame_001.png",
+              "Idle/animations/Walk/east/frame_002.png",
+              "Idle/animations/Walk/east/frame_003.png",
+              "Idle/animations/Walk/east/frame_004.png",
+              "Idle/animations/Walk/east/frame_005.png"
+            ],
+            "north": [
+              "Idle/animations/Walk/north/frame_000.png",
+              "Idle/animations/Walk/north/frame_001.png",
+              "Idle/animations/Walk/north/frame_002.png",
+              "Idle/animations/Walk/north/frame_003.png",
+              "Idle/animations/Walk/north/frame_004.png",
+              "Idle/animations/Walk/north/frame_005.png"
+            ],
+            "south-east": [
+              "Idle/animations/Walk/south-east/frame_000.png",
+              "Idle/animations/Walk/south-east/frame_001.png",
+              "Idle/animations/Walk/south-east/frame_002.png",
+              "Idle/animations/Walk/south-east/frame_003.png",
+              "Idle/animations/Walk/south-east/frame_004.png",
+              "Idle/animations/Walk/south-east/frame_005.png"
             ]
           },
           "Death": {
@@ -127,5 +127,5 @@
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-12-12T02:17:49.432408"
+  "export_date": "2026-12-12T03:30:38.585743"
 }

@@ -14,13 +14,13 @@ karvar_shrines ghost stalemate). World 2026-12-11: "Light and vision" built (car
 `look.lit`, no circle outdoors); Notes: Venril's sprite off townsfolk, lizard guards checked, prop margin for pop-in
 (`docs/world/HANDOFF.md`). Waiting on the user: walk dark dungeons (torches, which places `lit`), say where houses
 still pop, the rest of the "cell transitions" note, houses-look-like-tiles. World PLAN 6.3-6.4 done 2026-12-11 (tiler
-`seam` decor: verges on every paving set; ART-IMPROVEMENT log). 6.5: group 1 (town figures, 112) and rows 1-2 (western townsfolk, recurring monsters, 146) made and wired 2026-12-11, balance 1092 (ledger "Cycle of 2026-12-11"). Bestiary https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`tools/bestiary.js`). Waiting on the user: rows 3-4 of the ranking (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures; 6.7 (roll-out,
+`seam` decor: verges on every paving set; ART-IMPROVEMENT log). 6.5: group 1 (town figures, 112) and rows 1-2 (western townsfolk, recurring monsters, 146) made and wired 2026-12-11, dried keeper remade (13), balance 1079 (ledger "Cycle of 2026-12-11"). Bestiary https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`tools/bestiary.js`, copy `notes/bestiary.html`). Pre-PixelLab creature sheets archived 2026-12-11 (`art/archive/`); Drake, Wyvern, Giant constrictor, Giant rat now stock figures (SPRITES.md "archive" rows); Ogre wears `hill-giant`. Waiting on the user: rows 3-4 of the ranking (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures; 6.7 (roll-out,
 ≤ 1000) largely done by ART-IMPROVEMENT: close it or name sets. Without a ruling: world HANDOFF open items (cold rule
 with melee; DUNGEONS flags tidy).
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
    S, A, B, C, R (R1, R7 dropped), G (G1 shoals, G2 beach by relief, G3 spits, G4 decor `gap`, G5 dry buffers, G6
-   checked, G7 dirt lanes). G QA: `assets/wip/artpass/shots/gqa-sheet.png`. C8 (doors, Emagrip roofs, Iitanii wall) done. Balance 1092 (refill
+   checked, G7 dirt lanes). G QA: `assets/wip/artpass/shots/gqa-sheet.png`. C8 (doors, Emagrip roofs, Iitanii wall) done. Balance 1079 (refill
    2026-12-24).
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only (superseded for art by ART-IMPROVEMENT.md: kits and map objects allowed).

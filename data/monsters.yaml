@@ -122,7 +122,7 @@ rat:
   tier: 1
   level: 1
   glyph: "🐀"
-  sprite: {art: rat, kind: orc, scale: 0.55, tint: "#8a6a4a"}
+  sprite: {kind: orc, scale: 0.55, tint: "#8a6a4a"}
   attrs: {STR: 3, CON: 3, DEX: 7, SPD: 7, INT: 1, WIS: 4, CHA: 1}
   skills: {melee: 1, evasion: 1, stealth: 2, perception: 2}
   natural: [ratBite]
@@ -158,7 +158,7 @@ fireSprite:
   faction: wilds
   xp: 12
   glyph: "🔥"
-  sprite: {art: ember-spirit, kind: orc_shaman, scale: 0.6, tint: "#e08040"}
+  sprite: {art: fire-elemental, artScale: 0.6, kind: orc_shaman, scale: 0.6, tint: "#e08040"}
   attrs: {STR: 3, CON: 4, DEX: 7, SPD: 8, INT: 4, WIS: 5, CHA: 3}
   skills: {melee: 1, evasion: 2}
   natural: [elementalTouch]
@@ -219,7 +219,7 @@ beakbear:
   faction: wilds
   xp: 90
   glyph: "🐻"
-  sprite: {art: girallon, kind: orc_warrior, scale: 1.2, tint: "#9a7a4a"}
+  sprite: {art: grizzly, kind: orc_warrior, scale: 1.2, tint: "#9a7a4a"}
   attrs: {STR: 18, CON: 10, DEX: 5, SPD: 5, INT: 2, WIS: 5, CHA: 2}
   skills: {melee: 3, athletics: 4}
   natural: [claws, beak]
@@ -263,7 +263,7 @@ ogre:
   faction: wilds
   xp: 140
   glyph: "👹"
-  sprite: {art: ogre, kind: orc_warrior, scale: 1.4, tint: "#b0a080"}
+  sprite: {art: hill-giant, artScale: 0.8, kind: orc_warrior, scale: 1.4, tint: "#b0a080"}
   loot: troll_hoard
   level: 8
   attrs: {STR: 23, CON: 10, DEX: 4, SPD: 5, INT: 3, WIL: 5, WIS: 4, CHA: 3}
@@ -281,7 +281,7 @@ hillGiant:
   faction: wilds
   xp: 260
   glyph: "🗿"
-  sprite: {art: ogre, artScale: 1.35, kind: orc_warrior, scale: 1.7, tint: "#a0b0c0"}
+  sprite: {art: hill-giant, kind: orc_warrior, scale: 1.7, tint: "#a0b0c0"}
   loot: troll_hoard
   level: 12
   attrs: {STR: 28, CON: 10, DEX: 4, SPD: 5, INT: 4, WIL: 6, WIS: 5, CHA: 4}
@@ -343,7 +343,7 @@ zombie:
   faction: grave_cult
   xp: 25
   glyph: "🧟"
-  sprite: {art: froglok-zombie, kind: skeleton, tint: "#7aa070"}
+  sprite: {art: unslept, kind: skeleton, tint: "#7aa070"}
   attrs: {STR: 9, CON: 10, DEX: 3, SPD: 3, INT: 1, WIS: 1, CHA: 1}
   skills: {melee: 1, athletics: 2}
   natural: [claws, zombieBite]
@@ -360,7 +360,7 @@ ghost:
   faction: grave_cult
   xp: 40
   glyph: "👻"
-  sprite: {art: bone-wraith, kind: skeleton_mage, tint: "#c0d8f0"}
+  sprite: {art: spectre, kind: skeleton_mage, tint: "#c0d8f0"}
   level: 3
   attrs: {STR: 2, CON: 6, DEX: 7, SPD: 7, INT: 6, WIL: 8, WIS: 5, CHA: 4}
   skills: {evasion: 3, arcane: 3}
@@ -376,7 +376,7 @@ mummy:
   faction: grave_cult
   xp: 60
   glyph: "🧟"
-  sprite: {art: froglok-zombie, kind: skeleton, tint: "#c8b890"}
+  sprite: {art: dried-keeper, kind: skeleton, tint: "#c8b890"}
   attrs: {STR: 12, CON: 10, DEX: 4, SPD: 4, INT: 1, WIS: 1, CHA: 1}
   skills: {melee: 3, athletics: 3}
   natural: [claws]
@@ -439,7 +439,7 @@ drake:
   faction: wilds
   xp: 200
   glyph: "🐉"
-  sprite: {art: dragon, kind: orc_shaman, scale: 1.3, tint: "#9a4a3a"}
+  sprite: {kind: orc_shaman, scale: 1.3, tint: "#9a4a3a"}
   level: 8
   attrs: {STR: 14, CON: 10, DEX: 8, SPD: 8, INT: 6, WIL: 8, WIS: 6, CHA: 6}
   skills: {melee: 4, evasion: 2, arcane: 4, perception: 3}
@@ -455,7 +455,7 @@ wyvern:
   faction: wilds
   xp: 230
   glyph: "🐉"
-  sprite: {art: coatl, kind: orc_shaman, scale: 1.4, tint: "#4a7a5a"}
+  sprite: {kind: orc_shaman, scale: 1.4, tint: "#4a7a5a"}
   level: 10
   attrs: {STR: 17, CON: 10, DEX: 6, SPD: 7, INT: 3, WIL: 7, WIS: 5, CHA: 3}
   skills: {melee: 4, evasion: 2, perception: 3}
@@ -472,7 +472,7 @@ constrictor:
   tier: 3
   level: 2
   glyph: "🐍"
-  sprite: {art: snake, kind: orc, scale: 0.8, tint: "#6a9a5a"}
+  sprite: {kind: orc, scale: 0.8, tint: "#6a9a5a"}
   attrs: {STR: 18, CON: 10, DEX: 7, SPD: 5, INT: 2, WIL: 6, WIS: 5, CHA: 2}
   skills: {melee: 2, athletics: 6, stealth: 3}
   natural: [constrictorBite]
@@ -692,7 +692,7 @@ revenantKnight:
   faction: grave_cult
   xp: 400
   glyph: "⚔"
-  sprite: {art: shadow-knight, kind: skeleton_warrior, scale: 1.25, tint: "#4a4a5a"}
+  sprite: {art: lizardfolk-wight, kind: skeleton_warrior, scale: 1.25, tint: "#4a4a5a"}
   loot: barrow_hoard
   level: 20
   attrs: {STR: 10, CON: 10, DEX: 8, SPD: 7, INT: 10, WIL: 10, WIS: 7, CHA: 8}
@@ -1751,7 +1751,7 @@ minotaur:
   tier: 4
   level: 4
   glyph: "🐂"
-  sprite: {art: minotaur, kind: orc_warrior, scale: 1.3, tint: "#7a5a40"}
+  sprite: {art: minotaur-large, kind: orc_warrior, scale: 1.3, tint: "#7a5a40"}
   loot: troll_hoard
   attrs: {STR: 15, CON: 10, DEX: 5, SPD: 6, INT: 4, WIL: 7, WIS: 5, CHA: 3}
   skills: {melee: 3, athletics: 3, intimidation: 2, perception: 2}
@@ -1864,7 +1864,7 @@ assayTough:
   tier: 2
   level: 2
   glyph: "🗡"
-  sprite: {art: wolfpack-bandit, kind: rogue, tint: "#8a8a92"}
+  sprite: {art: duelist, kind: rogue, tint: "#8a8a92"}
   loot: humanoid_purse
   attrs: {STR: 7, CON: 7, DEX: 5, SPD: 5, INT: 5, WIL: 6, WIS: 5, CHA: 4}
   skills: {melee: 4, block: 1, intimidation: 3, perception: 2}
@@ -2073,7 +2073,7 @@ lanternWarden:
   tier: 2
   level: 3
   glyph: "🔥"
-  sprite: {art: wolfpack-bandit, kind: warrior, tint: "#5a4a3a"}
+  sprite: {art: lantern-brother, kind: warrior, tint: "#5a4a3a"}
   loot: humanoid_purse
   attrs: {STR: 7, CON: 7, DEX: 6, SPD: 6, INT: 6, WIL: 7, WIS: 6, CHA: 5}
   skills: {melee: 2, perception: 2}
@@ -2090,7 +2090,7 @@ lampMan:
   tier: 2
   level: 2
   glyph: "🏮"
-  sprite: {art: wolfpack-bandit, kind: rogue, tint: "#4a5a6a"}
+  sprite: {art: lantern-brother, kind: rogue, tint: "#4a5a6a"}
   loot: humanoid_purse
   attrs: {STR: 6, CON: 6, DEX: 7, SPD: 6, INT: 5, WIL: 5, WIS: 5, CHA: 4}
   skills: {melee: 1, stealth: 2, athletics: 2}
@@ -2136,7 +2136,7 @@ minotaurSentinel:
   tier: 3
   level: 4
   glyph: "🐂"
-  sprite: {art: minotaur, kind: orc_warrior, scale: 1.1, tint: "#8a6a50"}
+  sprite: {art: minotaur-axe, kind: orc_warrior, scale: 1.1, tint: "#8a6a50"}
   attrs: {STR: 11, CON: 8, DEX: 6, SPD: 6, INT: 5, WIL: 6, WIS: 5, CHA: 3}
   skills: {melee: 2, athletics: 3, perception: 3}
   natural: [gore]
@@ -2184,7 +2184,7 @@ mujugaziRider:
   tier: 1
   level: 4
   glyph: "🏹"
-  sprite: {art: thief, kind: rogue, tint: "#b89a6a"}
+  sprite: {art: hooded-thief, kind: rogue, tint: "#b89a6a"}
   loot: humanoid_purse
   attrs: {STR: 6, CON: 8, DEX: 7, SPD: 7, INT: 5, WIL: 5, WIS: 6, CHA: 4}
   skills: {melee: 3, ranged: 4, evasion: 2, stealth: 2}
@@ -2233,7 +2233,7 @@ saltMummy:
   tier: 3
   level: 6
   glyph: "🧟"
-  sprite: {art: froglok-zombie, kind: skeleton, tint: "#ece8dc"}
+  sprite: {art: dried-keeper, kind: skeleton, tint: "#ece8dc"}
   attrs: {STR: 12, CON: 9, DEX: 4, SPD: 4, INT: 1, WIS: 1, CHA: 1}
   skills: {melee: 3, athletics: 3}
   natural: [claws]
@@ -2313,7 +2313,7 @@ looter:
   tier: 2
   level: 5
   glyph: "🗡"
-  sprite: {art: thief, kind: rogue, tint: "#a08a6a"}
+  sprite: {art: hooded-thief, kind: rogue, tint: "#a08a6a"}
   loot: humanoid_purse
   attrs: {STR: 7, CON: 7, DEX: 6, SPD: 6, INT: 5, WIL: 5, WIS: 5, CHA: 4}
   skills: {melee: 3, evasion: 2, stealth: 2}
@@ -2343,7 +2343,7 @@ duneWyrm:
   tier: 4
   level: 7
   glyph: "🐍"
-  sprite: {art: coatl, kind: orc_warrior, scale: 1.8, tint: "#d8b878"}
+  sprite: {kind: orc_warrior, scale: 1.8, tint: "#d8b878"}
   attrs: {STR: 14, CON: 13, DEX: 5, SPD: 6, INT: 2, WIS: 5, CHA: 1}
   skills: {melee: 5, athletics: 4, perception: 4}
   natural: [constrictorBite]
@@ -2451,7 +2451,7 @@ boneGuard:
   tier: 3
   level: 7
   glyph: "🛡"
-  sprite: {art: shadow-knight, kind: skeleton_warrior, tint: "#5a7a5a"}
+  sprite: {art: lizardfolk-wight, kind: skeleton_warrior, tint: "#5a7a5a"}
   attrs: {STR: 9, CON: 7, DEX: 5, SPD: 5, INT: 3, WIL: 8, WIS: 3, CHA: 2}
   skills: {melee: 3, block: 1}
   weapons: [warScythe]

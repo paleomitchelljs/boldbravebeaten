@@ -143,14 +143,14 @@ towns:
     # location (its people) instead of on the street.
     roles:
       - {title: Innkeeper, home: sovereigns_rest, sprite: lizardfolk-varanus-brown, faction: hegemony_traders, temper: venal}
-      - {title: Stall-keeper, n: 3, rect: [4, 31, 42, 31], sprite: lizardfolk, faction: hegemony_traders, temper: venal, serves: grand_market}
+      - {title: Stall-keeper, n: 3, rect: [4, 31, 42, 31], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: hegemony_traders, temper: venal, serves: grand_market}
       - {title: Priest of the Fire-Tongue, n: 2, rect: [17, 12, 26, 14], sprite: dread-shaman, faction: hegemony_temple, temper: moral}
       - {title: Scribe of the Hegemony, n: 2, rect: [8, 24, 32, 24], sprite: lizardfolk-alt-purple, faction: hegemony_court, temper: loyal}
       - {title: Gate guard, n: 2, rect: [19, 43, 24, 43], sprite: lizardfolk-knight, faction: hegemony_court, temper: loyal}
       - {title: Palace guard, n: 2, rect: [2, 14, 8, 15], sprite: lizardfolk-knight, faction: hegemony_court, temper: loyal}
       - {title: Smelter, n: 2, rect: [36, 9, 45, 22], sprite: lizardfolk-varanus, faction: hegemony_traders, temper: provincial}
       - {title: Sailor, n: 2, rect: [36, 3, 45, 3], sprite: lizardfolk-varanus-black, temper: provincial}
-      - {title: Townsfolk, n: 5, rect: [1, 30, 45, 43], sprite: lizardfolk, temper: provincial}
+      - {title: Townsfolk, n: 5, rect: [1, 30, 45, 43], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: provincial}
       - {title: Foreign merchant, n: 1, rect: [36, 3, 45, 3], sprite: old-man, people: western, faction: hegemony_traders, temper: venal}
       - {title: Elder of the elves, n: 1, rect: [51, 23, 59, 24], sprite: ambassador, people: elvish, temper: fearful}
       - {title: Elf, n: 4, rect: [51, 3, 59, 40], sprite: hegemony-elf, people: elvish, temper: fearful}
@@ -288,7 +288,7 @@ towns:
       - {title: Smith, n: 2, rect: [42, 23, 56, 24], sprite: smith, faction: barjiy_guild, temper: provincial}
       - {title: Caravan hand, n: 2, rect: [42, 5, 56, 6], sprite: townsman, temper: provincial}
       - {title: Townsfolk, n: 5, rect: [1, 36, 56, 43], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
-      - {title: Tributary, n: 2, rect: [1, 42, 20, 43], sprite: lizardfolk, people: saurian, temper: fearful}
+      - {title: Tributary, n: 2, rect: [1, 42, 20, 43], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
     greetings:
       Innkeeper: "Your cup, friend. Pour the last of it in the runnel, or I'll think my water foul."
       Stall-keeper: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
@@ -398,7 +398,7 @@ towns:
       - {title: Smith, n: 1, rect: [1, 38, 10, 39], sprite: smith, temper: provincial}
       - {title: Dyer, n: 2, rect: [2, 44, 18, 45], sprite: townswoman, temper: provincial}
       - {title: Townsfolk, n: 5, rect: [1, 26, 38, 28], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
-      - {title: Tributary, n: 2, rect: [1, 44, 38, 45], sprite: lizardfolk, people: saurian, temper: fearful}
+      - {title: Tributary, n: 2, rect: [1, 44, 38, 45], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
     greetings:
       Innkeeper: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
       Stall-keeper: "Iitanii red by the length. Bone-white costs more; it takes more work."
@@ -510,14 +510,14 @@ towns:
       - {sprite: lz_potted_palm, at: [[2, 33], [9, 33], [44, 26]]}
       - {sprite: lz_crates, at: [[29, 7]], label: "Cargo on the quay"}
     roles:
-      - {title: Innkeeper, home: sozhozengo_inn, sprite: lizardfolk, faction: sozhozengo_crown, temper: venal}
-      - {title: Stall-keeper, n: 3, rect: [9, 26, 24, 26], sprite: lizardfolk, temper: venal, serves: sozhozengo_market}
-      - {title: Masked Hundred, n: 2, rect: [12, 20, 20, 21], sprite: lizardfolk, faction: sozhozengo_crown, temper: loyal}
-      - {title: Tally soldier, n: 2, rect: [36, 37, 44, 38], sprite: lizardfolk, faction: hegemony_court, temper: loyal}
-      - {title: Mask-maker, n: 2, rect: [35, 11, 48, 11], sprite: lizardfolk, temper: venal}
-      - {title: Boatman, n: 2, rect: [19, 7, 30, 7], sprite: froglok, people: saurian, temper: provincial}
-      - {title: Returner, n: 2, rect: [2, 37, 12, 38], sprite: lizardfolk, temper: fearful}
-      - {title: Townsfolk, n: 5, rect: [31, 17, 48, 33], sprite: lizardfolk, temper: provincial}
+      - {title: Innkeeper, home: sozhozengo_inn, sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: sozhozengo_crown, temper: venal}
+      - {title: Stall-keeper, n: 3, rect: [9, 26, 24, 26], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: venal, serves: sozhozengo_market}
+      - {title: Masked Hundred, n: 2, rect: [12, 20, 20, 21], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: sozhozengo_crown, temper: loyal}
+      - {title: Tally soldier, n: 2, rect: [36, 37, 44, 38], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: hegemony_court, temper: loyal}
+      - {title: Mask-maker, n: 2, rect: [35, 11, 48, 11], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: venal}
+      - {title: Boatman, n: 2, rect: [19, 7, 30, 7], sprite: froglok-plain, people: saurian, temper: provincial}
+      - {title: Returner, n: 2, rect: [2, 37, 12, 38], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: fearful}
+      - {title: Townsfolk, n: 5, rect: [31, 17, 48, 33], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: provincial}
     greetings:
       Innkeeper: "A mat, a meal from the barge, and the night bell's hour. Humans out before it rings."
       Stall-keeper: "First price is an insult. Make me a second."
@@ -613,7 +613,7 @@ towns:
       - {title: Speaker, n: 2, rect: [17, 20, 28, 23], sprite: ambassador, faction: edhavab_council, temper: moral}
       - {title: Rider, n: 3, rect: [1, 4, 11, 9], sprite: warrior-woman, faction: edhavab_council, temper: provincial}
       - {title: Voice, n: 1, rect: [29, 8, 35, 9], sprite: ambassador, temper: moral}
-      - {title: Foundation elder, n: 1, rect: [17, 18, 21, 19], sprite: lizardfolk, people: saurian, temper: loyal}
+      - {title: Foundation elder, n: 1, rect: [17, 18, 21, 19], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: loyal}
       - {title: Townsfolk, n: 5, rect: [1, 28, 44, 36], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "Your name and three ancestors, then the bed. Silence is the only rudeness here."
@@ -704,11 +704,11 @@ towns:
       - {sprite: fr_barge, at: [[21, 27]], label: "The king's barge at the royal landing"}
     roles:
       - {title: Innkeeper, home: insoma_inn, sprite: innkeeper, temper: venal}
-      - {title: Coppersmith, n: 2, rect: [21, 31, 30, 32], sprite: froglok, temper: venal, serves: insoma_market}
-      - {title: Throne guard, n: 2, rect: [17, 10, 26, 13], sprite: froglok, faction: insoma_throne, temper: loyal}
-      - {title: Keeper of the Still Water, n: 1, rect: [2, 13, 10, 14], sprite: froglok, temper: moral}
-      - {title: Refugee, n: 3, rect: [2, 1, 10, 8], sprite: froglok, temper: fearful}
-      - {title: Boatman, n: 2, rect: [2, 26, 11, 29], sprite: lizardfolk, temper: provincial}
+      - {title: Coppersmith, n: 2, rect: [21, 31, 30, 32], sprite: froglok-plain, temper: venal, serves: insoma_market}
+      - {title: Throne guard, n: 2, rect: [17, 10, 26, 13], sprite: froglok-plain, faction: insoma_throne, temper: loyal}
+      - {title: Keeper of the Still Water, n: 1, rect: [2, 13, 10, 14], sprite: froglok-plain, temper: moral}
+      - {title: Refugee, n: 3, rect: [2, 1, 10, 8], sprite: froglok-plain, temper: fearful}
+      - {title: Boatman, n: 2, rect: [2, 26, 11, 29], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: provincial}
       - {title: Townsfolk, n: 4, rect: [33, 6, 43, 30], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "A bed above the water and a net over it. The frogs sing all night; you'll stop hearing them."
@@ -788,9 +788,9 @@ towns:
     roles:
       - {title: Innkeeper, home: muulautlu_inn, sprite: innkeeper, temper: venal}
       - {title: Scribe, n: 2, rect: [16, 13, 24, 13], sprite: old-man, temper: venal, serves: muulautlu_market}
-      - {title: Shield guard, n: 2, rect: [26, 13, 31, 15], sprite: sarnak, faction: muulautlu_shield, temper: loyal}
-      - {title: Sand-warden, n: 2, rect: [5, 6, 20, 6], sprite: lizardfolk, people: saurian, temper: provincial}
-      - {title: Bather, n: 1, rect: [6, 11, 14, 11], sprite: lizardfolk, people: saurian, temper: provincial}
+      - {title: Shield guard, n: 2, rect: [26, 13, 31, 15], sprite: sarnak-figure, faction: muulautlu_shield, temper: loyal}
+      - {title: Sand-warden, n: 2, rect: [5, 6, 20, 6], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: provincial}
+      - {title: Bather, n: 1, rect: [6, 11, 14, 11], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: provincial}
       - {title: Townsfolk, n: 4, rect: [5, 16, 31, 21], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
@@ -876,12 +876,12 @@ towns:
       - {sprite: fr_lantern_post, at: [[40, 33], [10, 33]], label: "A floating lamp"}
       - {sprite: fr_crates, at: [[39, 32]], label: "Salt from the south"}
     roles:
-      - {title: Innkeeper, home: ixiumu_inn, sprite: froglok, temper: venal}
-      - {title: Salt trader, n: 2, rect: [28, 17, 30, 17], sprite: lizardfolk, temper: venal, serves: ixiumu_market}
-      - {title: Mourner, n: 2, rect: [13, 12, 22, 13], sprite: froglok, faction: ixiu_throne, temper: moral}
+      - {title: Innkeeper, home: ixiumu_inn, sprite: froglok-plain, temper: venal}
+      - {title: Salt trader, n: 2, rect: [28, 17, 30, 17], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: venal, serves: ixiumu_market}
+      - {title: Mourner, n: 2, rect: [13, 12, 22, 13], sprite: froglok-plain, faction: ixiu_throne, temper: moral}
       - {title: Host knight, n: 2, rect: [4, 12, 8, 15], sprite: host-knight, faction: ixiu_throne, temper: loyal}
-      - {title: Thunder crew, n: 1, rect: [27, 12, 30, 13], sprite: froglok, faction: ixiu_throne, temper: provincial}
-      - {title: Townsfolk, n: 4, rect: [9, 30, 30, 30], sprite: froglok, temper: provincial}
+      - {title: Thunder crew, n: 1, rect: [27, 12, 30, 13], sprite: froglok-plain, faction: ixiu_throne, temper: provincial}
+      - {title: Townsfolk, n: 4, rect: [9, 30, 30, 30], sprite: froglok-plain, temper: provincial}
     greetings:
       Innkeeper: "The Dry Quay's beds are the only ones for dry-folk. Mind the floor; it's water underneath."
       Salt trader: "Salt by the thimble. It came a long way south to north."
@@ -971,7 +971,7 @@ towns:
       - {title: Banker, n: 1, rect: [11, 29, 15, 29], sprite: old-man, temper: venal, serves: moelra_market}
       - {title: Garrison soldier, n: 3, rect: [17, 18, 28, 18], sprite: warrior-woman, faction: moelra_governor, temper: loyal}
       - {title: Grant farmer, n: 2, rect: [0, 0, 45, 3], sprite: farmer, faction: moelra_governor, temper: provincial}
-      - {title: Strand dweller, n: 3, rect: [0, 34, 22, 34], sprite: lizardfolk, people: saurian, temper: fearful}
+      - {title: Strand dweller, n: 3, rect: [0, 34, 22, 34], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
       - {title: Townsfolk, n: 3, rect: [17, 19, 28, 23], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "Papers first, if you please. Curfew at the last bell; your non-human friends sleep on the Strand."

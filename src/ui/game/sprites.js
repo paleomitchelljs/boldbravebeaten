@@ -24,7 +24,7 @@
   const KIT_KIND = { sword: 'knight', club: 'knight', spear: 'knight', hammer: 'knight', rapier: 'rogue', bow: 'rogue', staff: 'wizard' };
 
   const sheets = {};       // `${kind}_${anim}` -> { img, tinted: {color: canvas}, ok }
-  const ART_DIR = 'art/characters/creatures/';
+  const ART_DIR = 'art/characters/creatures/'; // retired sheets (art/archive/); format kept
   const waiting = [];      // callbacks to run when something finishes loading
   // Only the newest wait: a portrait drawn anew on every frame queues a callback each time, and a sheet that never loads
   // (missing art, or no images at all under the tests' fake page) would keep every old canvas alive.
