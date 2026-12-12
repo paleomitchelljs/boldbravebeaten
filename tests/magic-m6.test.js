@@ -19,9 +19,10 @@ test('M6: a potion costs twice, needs its feat and a fitting shape, and anyone c
   assert.equal(Magic.unitsOf('heal', 'potion').length, 2 * Magic.unitsOf('heal').length);
   const r = Town.prep(w, a, 'heal', null, 1, 'potion');
   assert.ok(r.ok, r.reason);
-  assert.equal(Magic.prepCount(a, 'potion:heal'), 1);
+  const pk = Magic.prepsOf(a).find((p) => p.form === 'potion' && p.id === 'heal').key;
+  assert.equal(Magic.prepCount(a, pk), 1);
   assert.equal(Town.givePrep(w, a, b, 'heal').ok, false, 'a personal prep stays');
-  assert.ok(Town.givePrep(w, a, b, 'potion:heal').ok);
+  assert.ok(Town.givePrep(w, a, b, pk).ok);
   b.spells = [];
   const o = Magic.spellOptions(b).find((x) => x.form === 'potion');
   assert.ok(o, 'a non-caster can drink it');

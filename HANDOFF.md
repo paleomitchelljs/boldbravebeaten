@@ -6,6 +6,10 @@ After every push: tick the track PLAN, update its HANDOFF, set this line, rewrit
 `docs/guide/FILES.md`. Pre-split list: `archive/docs/HANDOFF-to-2026-11-29.md`.
 
 ## Next step
+2026-12-12 (the user): combat "Close in" (`docs/melee/HANDOFF.md` "Combat UI") and reagent traits
+(`docs/magic/OVERHAUL.md` "Reagents") built. Waiting on the user: feel both in play; confirm reagent defaults; name the
+next combat clunk.
+
 Playtest art bugs (the user, 2026-12-12) fixed: `docs/world/ART-IMPROVEMENT.md` "Playtest bugs" (worldgen inlets,
 ponds, bogs, straight bridges, block mountain tiers; sea tint over moving water; soft dark; Bull crypt temple and
 exits; building foot/eave shade, facade variants). Waiting on the user: walk them; rule Moelra's Clean Wall face

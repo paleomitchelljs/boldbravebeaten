@@ -753,7 +753,7 @@
       if (kind !== 'bait' && kind !== 'readIntent') for (const t of targets) if (chars[t.id] && G.Effects.has(chars[t.id], 'incorporeal')) t.inReach = false;
       out.maneuvers.push({ type: kind, ticks: cost.ticks, lead: cost.lead, stamina: cost.stamina, affordable: targets.some((t) => t.inReach), targets });
     };
-    const near = (o) => ({ id: o, inReach: dist(me, enc.pos[o]) <= reach });
+    const near = (o) => ({ id: o, inReach: dist(me, enc.pos[o]) <= reach, distance: dist(me, enc.pos[o]), range: reach });
     // Trips, disarms and shoves: free, or a trip or disarm from a clinch.
     if (!c.status.prone && !grappled && !C.holding(c)) {
       for (const kind of ['shove', 'trip', 'disarm']) {
@@ -761,7 +761,7 @@
         let r = reach;
         if (kind === 'trip' && hookWeapon(c)) r = Math.max(r, Items.longestReach(WEAPONS[C.wieldedWeapon(c).type]));
         if (kind === 'shove') r = shoveReach(c);
-        pushManeuver(kind, others.filter((o) => !chars[o].status.unconscious).map((o) => ({ id: o, inReach: dist(me, enc.pos[o]) <= r })));
+        pushManeuver(kind, others.filter((o) => !chars[o].status.unconscious).map((o) => ({ id: o, inReach: dist(me, enc.pos[o]) <= r, distance: dist(me, enc.pos[o]), range: r })));
       }
     }
     // The grappling ladder.
@@ -2916,7 +2916,9 @@
     }
     // A potion, scroll or talisman: no backlash (its maker paid at the prep).
     if (opt.form) return true;
-    const lost = await G.Magic.backlash(a, opt.spell.tier, roller);
+    // A reagent that mends (its trait): the caster, as the spell goes.
+    if (opt.spell.mend) a.stamina = Math.min(C.maxStamina(a), a.stamina + opt.spell.mend);
+    const lost = await G.Magic.backlash(a, opt.spell.tier, roller, opt.spell.backlash);
     if (lost > 0) {
       a.stamina = Math.max(0, a.stamina - lost);
       enc.struck[a.id] = (enc.struck[a.id] || 0) + lost;

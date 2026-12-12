@@ -343,7 +343,7 @@
         return;
       }
       if (entry && entry.targets && id && entry.targets.some((t) => t.id === id)) {
-        if (cmd.target === id) { if (entry.affordable) P().declareEntry(bs.app, bs.enc, actor, entry, cmd); else toast(entry.why || 'Not enough AP'); }
+        if (cmd.target === id) { const t = entry.targets.find((x) => x.id === id); if (entry.affordable || (t && !t.inReach && !t.unseen && t.distance != null)) P().declareEntry(bs.app, bs.enc, actor, entry, cmd); else toast(entry.why || 'Not possible now'); }
         else { cmd.target = id; cmd.moveTo = null; game.render(); }
         return;
       }

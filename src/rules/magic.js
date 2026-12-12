@@ -108,10 +108,27 @@
   // standing in for a lesser one adds its boost (Items.componentServes) to the prep: + magnitude, + beats.
   const PREP = () => CONFIG.magic.prep;
   // A key: `id`, `id+boost`, or a general prep's `form:id[+boost]` (potion, scroll, talisman: OVERHAUL.md M6).
-  const prepKey = (id, boost, form) => (form ? `${form}:` : '') + (boost ? `${id}+${boost}` : id);
+  // `with`: the trait-bearing reagents it was made with (`~a.b`, sorted): their traits ride on the prep (reagentTraits).
+  const prepKey = (id, boost, form, w) => (form ? `${form}:` : '') + (boost ? `${id}+${boost}` : id) + (w && w.length ? '~' + w.join('.') : '');
   function parseKey(key) {
-    const m = /^(?:([a-z]+):)?(.*?)(?:\+(\d+))?$/.exec(key);
-    return { id: m[2], boost: m[3] ? +m[3] : 0, form: m[1] || null };
+    const m = /^(?:([a-z]+):)?(.*?)(?:\+(\d+))?(?:~([A-Za-z0-9_.]+))?$/.exec(key);
+    return { id: m[2], boost: m[3] ? +m[3] : 0, form: m[1] || null, with: m[4] ? m[4].split('.') : [] };
+  }
+  // The reagents' traits (the user, 2026-12-12; items.yaml components.traits), each counted once, summed:
+  // { mag, beatsMult, range, ticksMult, contest, backlash, mend, afflicts: [{cond, beats, mag}] }.
+  function reagentTraits(goods) {
+    const out = { mag: 0, beatsMult: 1, range: 0, ticksMult: 1, contest: 0, backlash: 0, mend: 0, afflicts: [] };
+    const seen = new Set();
+    for (const g of goods || []) {
+      const t = Items().traitOf(g);
+      if (!t || seen.has(t.id)) continue;
+      seen.add(t.id);
+      out.mag += t.mag || 0; out.range += t.range || 0; out.contest += t.contest || 0; out.backlash += t.backlash || 0; out.mend += t.mend || 0;
+      if (t.beatsMult) out.beatsMult *= t.beatsMult;
+      if (t.ticksMult) out.ticksMult *= t.ticksMult;
+      if (t.afflict) out.afflicts.push(Object.assign({}, t.afflict));
+    }
+    return out;
   }
   // General preps (OVERHAUL.md M6; CONFIG.magic.forms): a potion (drunk: a boon, a heal, a ward), a scroll (read: any
   // spell) or a talisman (held: a ward or a boon), made by a feat holder who knows the spell, at `cost` times the
@@ -186,11 +203,12 @@
       use.push(pick);
       boost += Items().componentServes(pick, u.kind, u.grade);
     });
-    return { units, use, boost, minutes: prepMinutes(c, id, form), short };
+    const w = [...new Set(use.filter((g) => g && g !== 'waived' && Items().traitOf(g)))].sort();
+    return { units, use, boost, with: w, minutes: prepMinutes(c, id, form), short };
   }
-  function addPrep(c, id, boost, n, form) {
+  function addPrep(c, id, boost, n, form, w) {
     c.preps = c.preps || {};
-    const k = prepKey(id, boost, form);
+    const k = prepKey(id, boost, form, w);
     c.preps[k] = (c.preps[k] || 0) + (n == null ? 1 : n);
     return k;
   }
@@ -375,10 +393,10 @@
     };
     const prepped = new Set();
     for (const p of prepsOf(c)) {
-      if (p.form) { build(p.id, { prep: p.key, boost: p.boost, n: p.n, form: p.form }); continue; }
+      if (p.form) { build(p.id, { prep: p.key, boost: p.boost, n: p.n, form: p.form, with: p.with }); continue; }
       if (!knows(c, p.id)) continue;
       prepped.add(p.id);
-      build(p.id, { prep: p.key, boost: p.boost, n: p.n });
+      build(p.id, { prep: p.key, boost: p.boost, n: p.n, with: p.with });
     }
     if (C().rank(c, 'overchannel')) for (const id of known(c)) if (!prepped.has(id)) build(id, { unprepped: true });
     return out.filter(Boolean);
@@ -425,27 +443,33 @@
     const sp = { id, school: D.school || null, tier: D.tier || 1, aim: D.aim, shape, elem: D.elem || null };
     const fb = spellBonus(c, sp);
     const boost = opts.boost || 0;
-    const mag = magnitude(c, D.mag != null ? D.mag : S.mag, D.elem) + fb.mag + boost;
+    const tr = reagentTraits(opts.with);
+    const mag = magnitude(c, D.mag != null ? D.mag : S.mag, D.elem) + fb.mag + boost + (D.mag != null || S.mag != null ? tr.mag : 0);
     const bolt = BOLT.includes(shape);
     // A gathered spell has a long lead in which the caster is committed and can't block or parry
     // (CONFIG.clock.exposes.strongSpells); any other cast has a short one (CONFIG.magic.lead).
     const gathered = !!D.gather;
-    const ticks = C().ticksFor(c, (D.ticks || S.ticks || CONFIG.magic.castTicks) + (gathered ? CONFIG.magic.gather.ticks : 0), { quick: 'quick_casting' });
+    const ticks = C().ticksFor(c, ((D.ticks || S.ticks || CONFIG.magic.castTicks) + (gathered ? CONFIG.magic.gather.ticks : 0)) * tr.ticksMult, { quick: 'quick_casting' });
     const lead = C().leadOf(ticks, gathered ? CONFIG.magic.gather.lead : CONFIG.magic.lead);
     const exposes = gathered && !!(CONFIG.clock.exposes || {}).strongSpells;
     const range = (D.range || S.range || [1, 1]).slice();
+    if (tr.range && range[1] > 1) range[1] += tr.range;
     const beats = D.beats != null ? D.beats : S.beats;
     const named = !!D.named;
     const F = opts.form ? FORMS()[opts.form] : null;
-    const label = (F ? `${F.name} of ` : '') + (opts.monsterName ? `${D.name}: ${opts.monsterName}` : D.name) + (boost ? ` +${boost}` : '');
+    // Made with a reagent of note: named after it (what it does is for the caster to learn: never said).
+    const goods = ((G.Content && G.Content.world.items) || {}).goods || {};
+    const withNames = (opts.with || []).map((g) => (goods[g] || {}).name || g).join(', ').toLowerCase();
+    const label = (F ? `${F.name} of ` : '') + (opts.monsterName ? `${D.name}: ${opts.monsterName}` : D.name) + (boost ? ` +${boost}` : '') + (withNames ? ` (${withNames})` : '');
     const spell = Object.assign(sp, {
       name: D.name, element: E ? E.element : null, magnitude: mag, boost,
       radius: (D.radius != null ? D.radius : S.radius || 0) + (fb.radius || 0),
       length: D.length || S.length || 1,
-      beats: beats == null ? null : Math.round(beats * fb.beatsMult) + boost,
+      beats: beats == null ? null : Math.round(beats * fb.beatsMult * tr.beatsMult) + boost,
       delayed: !!D.delayed,
       condMag: D.condMag || 1,
-      named, contest: fb.contest + (named ? CONFIG.magic.nameBonus || 0 : 0),
+      named, contest: fb.contest + tr.contest + (named ? CONFIG.magic.nameBonus || 0 : 0),
+      afflicts: tr.afflicts, backlash: tr.backlash, mend: tr.mend,
       cond: D.cond || null, ground: D.ground || null, wall: D.wall || null, terrain: D.terrain || null, ward: D.ward || null,
       raise: raiseKind, monster: opts.monster || D.monster || null, stack: !!D.stack, only: D.only || null, undeadMend: D.undead === 'mend',
       bound: !!D.bound || fb.bound, heals: !!D.heals, cures: D.cures || [], what: D.what || null,
@@ -475,8 +499,8 @@
 
   // Backlash: d10 + Control vs the spell's tier × CONFIG.magic.backlashPerTier; stamina lost per point short.
   const backlashTN = (tier) => (tier || 1) * (CONFIG.magic.backlashPerTier || 2);
-  async function backlash(c, tier, roller) {
-    const cost = backlashTN(tier);
+  async function backlash(c, tier, roller, mod) {
+    const cost = backlashTN(tier) + (mod || 0);
     const control = C().rank(c, 'control');
     const r = (await roller({ actorId: c.id, sides: 10, count: 1, label: `${c.name}: backlash`, detail: `d10 + ${control} ≥ ${cost} to cast safely` }))[0];
     const short = cost - (r + control);
@@ -645,12 +669,18 @@
     const r = await G.Combat.applyHit(enc, chars, caster, target, option, roller, {});
     logger(enc)(`${label} hits ${target.name}${opts.half ? ' (half: dodged aside)' : ''}: ${r.text}`, 'hit');
     if (m > 0) await onHit(enc, chars, caster, target, n, roller, { from: opts.from || enc.pos[caster.id], condMag: opts.condMag, mag: m });
+    if (m > 0) await reagentAfflicts(enc, caster, target, opts.afflicts, roller);
   }
 
   // After a bolt lands (combat engine): its element's after-effects.
+  // A prep's reagent traits that afflict whoever its blow hits (burning, poison...).
+  async function reagentAfflicts(enc, a, t, list, roller) {
+    for (const x of list || []) if (G.Conditions && G.Character.isActive(t) && !t.status.dead) await afflict(enc, a, t, x.cond, { beats: x.beats, mag: x.mag }, roller);
+  }
   async function afterHit(enc, chars, a, t, option, hit, roller) {
     const s = option.spell;
     if (s.elem) await onHit(enc, chars, a, t, s.elem, roller, { from: enc.pos[a.id], condMag: s.condMag, mag: s.magnitude });
+    await reagentAfflicts(enc, a, t, s.afflicts, roller);
     // Kindling: a fire spell that lands sets its target burning.
     if (s.element === 'fire' && C().rank(a, 'kindling') && G.Conditions && G.Character.isActive(t)) await afflict(enc, a, t, 'burning', { beats: 2, mag: 1 }, roller);
     if (s.elem && ((EL()[s.elem] || {}).onHit || {}).chain) await chainOn(enc, chars, a, t, s.elem, s.magnitude, roller);
@@ -916,7 +946,7 @@
           if (centred && id === a.id) continue;
           const t = chars[id];
           const k = await contest(roller, a, t, 'avoid', o.label);
-          await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag });
+          await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag, afflicts: s.afflicts });
         }
         return;
       }
@@ -997,7 +1027,7 @@
           if (!t || t.status.dead) continue;
           const k = await contest(roller, a, t, 'avoid', o.label);
           const before = C().woundLoad(t);
-          await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag });
+          await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, o.label, { half: k.resisted, from: at, condMag: s.condMag, afflicts: s.afflicts });
           taken += Math.max(0, C().woundLoad(t) - before);
         }
         if (!taken) return log(`${a.name} draws nothing back.`, 'fizzle');
@@ -1153,7 +1183,7 @@
       for (const id of within(enc, chars, d.at.x, d.at.y, s.radius)) {
         const t = chars[id];
         if (!C().isActive(t)) continue;
-        await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, d.label, { from: d.at, condMag: s.condMag });
+        await elementBlow(enc, chars, a, t, s.elem, s.magnitude, roller, d.label, { from: d.at, condMag: s.condMag, afflicts: s.afflicts });
       }
     }
   }
@@ -1179,5 +1209,5 @@
     return lines;
   }
 
-  G.Magic = { spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, formFits, cannotForm, chargeOnHit, chargedHit, chargeRoom, boundConstant, applyBound, bindGem, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { reagentTraits, spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, formFits, cannotForm, chargeOnHit, chargedHit, chargeRoom, boundConstant, applyBound, bindGem, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

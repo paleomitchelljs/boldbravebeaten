@@ -495,8 +495,14 @@
     return c.boost != null && c.grade > (grade || 1) ? c.boost : c.grade - (grade || 1);
   }
 
+  // A reagent's hidden trait (items.yaml components.traits): its definition, or null.
+  function traitOf(id) {
+    const c = componentOf(id), T = (((G.Content && G.Content.world.items) || {}).components || {}).traits || {};
+    return c && c.trait && T[c.trait] ? Object.assign({ id: c.trait }, T[c.trait]) : null;
+  }
+
   G.Items = {
-    componentOf, componentServes,
+    componentOf, componentServes, traitOf,
     weaponStats, uid, makeArmor, makeShield, makeWeapon, armorBase, armorMaxDurability, coversOf, coverShare, shieldStats, itemName, itemRarity,
     weaponMaterial, weaponMaxDurability, weaponDurability, weaponBroken, weaponEfficacy, hardness,
     craftId, craftOf, originOf, enchantsOf, materialOf, tagMult, wearMult, tagValue, isMetal, rusts, normalizeItem,

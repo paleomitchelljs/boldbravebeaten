@@ -636,6 +636,7 @@
       // A fighter's turn opens on the tab they last used; a caster's first turn on Magic.
       const last = ui.lastType && ui.lastType[id];
       ui.cmd = { for: id, type: last || (model.magic.length && C.skill(c, 'arcane') ? 'magic' : null), act: null, target: null, vs: '' };
+      if (!aiControlled(app, c)) runQueue(app, enc, id, model);
     }
     const cmd = ui.cmd;
     if (!model.types.some((t) => t[0] === cmd.type)) cmd.type = model.types[0] ? model.types[0][0] : null;
@@ -766,8 +767,61 @@
     return null;
   }
 
+  // Close in (the user, 2026-12-12: "choosing to thrust should cue up a move to put you in range", as in Baldur's Gate
+  // 3): an action at a target out of reach moves the fighter first, to the cheapest square in this move's reach from
+  // which it reaches (else the nearest the move gets), and queues the action; when the fighter's clock comes up again
+  // it is declared at once if the target is in reach, or the walk goes on (APPROACH_TRIES moves at most).
+  const APPROACH_TRIES = 4;
+  const rangeOf = (e) => e.option ? { minRange: e.option.minRange || (e.kind === 'cast' && e.option.target !== 'foe' ? 0 : 1), maxRange: e.option.maxRange != null ? e.option.maxRange : e.option.reach || 1 } : { minRange: 1, maxRange: 1 };
+  const approachable = (t) => !!t && !t.inReach && !t.unseen && t.distance != null;
+  function approachSquare(app, enc, id, e, targetId) {
+    const reach = app.ui.lastReach, tp = Combat.projectedPos(enc, targetId);
+    if (!reach || !tp) return null;
+    const tt = e.targets && e.targets.find((x) => x.id === targetId);
+    const r = tt && tt.range != null ? { minRange: 1, maxRange: tt.range } : rangeOf(e), kind = (r.maxRange > 1.5 || e.kind === 'cast') ? 'missile' : 'melee';
+    let best = null, near = null;
+    for (const [k, ticks] of Object.entries(reach)) {
+      const [x, y] = k.split(',').map(Number), d = Combat.dist({ x, y }, tp);
+      if (d >= r.minRange && d <= r.maxRange && !(d >= 2 && G.Terrain && enc.tiles && G.Terrain.lineCheck(enc, { x, y }, tp, kind).blocked)) {
+        if (!best || ticks < best.ticks) best = { x, y, ticks };
+      } else if (d > r.maxRange) {
+        if (!near || d < near.d || (d === near.d && ticks < near.ticks)) near = { x, y, d, ticks };
+      }
+    }
+    if (best) return { to: { x: best.x, y: best.y }, there: true };
+    const from = Combat.projectedPos(enc, id);
+    return near && near.d < Combat.dist(from, tp) ? { to: { x: near.x, y: near.y }, there: false } : null;
+  }
+  function approach(app, enc, id, e, cmd) {
+    const ui = bui(app), q = ui.queue || (ui.queue = {});
+    const prev = q[id];
+    const sq = approachSquare(app, enc, id, e, cmd.target);
+    if (!sq) { delete q[id]; toast(`No way to get ${G.Character && app.state.characters[cmd.target] ? app.state.characters[cmd.target].name : 'them'} in reach from here.`); return; }
+    q[id] = { key: e.key, target: cmd.target, location: cmd.location, tries: prev && prev.key === e.key && prev.target === cmd.target ? prev.tries + 1 : 1 };
+    if (!sq.there) toast('Closing in: too far for one move.');
+    declare(app, enc, { actor: id, type: 'move', to: sq.to });
+  }
+  // On the fighter's next turn: the queued action, if it can be done now.
+  function runQueue(app, enc, id, model) {
+    const ui = bui(app), q = ui.queue && ui.queue[id];
+    if (!q) return;
+    delete ui.queue[id];
+    const all = [].concat(model.martial, model.maneuver, model.magic, model.other);
+    const e = all.find((x) => x.key === q.key), t = e && e.targets && e.targets.find((x) => x.id === q.target);
+    const tc = app.state.characters[q.target];
+    if (!e || !t || !tc || !C.isActive(tc)) return;
+    const cmd = ui.cmd;
+    Object.assign(cmd, { act: e.key, target: q.target, location: q.location });
+    if (e.kind === 'cast') { cmd.type = 'magic'; cmd.mSchool = e.option.spell.school || ''; cmd.mSpell = e.key; }
+    else cmd.type = model.martial.includes(e) ? 'martial' : model.maneuver.includes(e) ? 'maneuver' : 'other';
+    if (t.inReach) { if (e.affordable !== false || e.kind === 'maneuver') setTimeout(() => declareEntry(app, enc, id, e, cmd), 0); return; }
+    if (approachable(t) && q.tries < APPROACH_TRIES) { ui.queue[id] = q; setTimeout(() => approach(app, enc, id, e, cmd), 0); }
+  }
+
   function declareEntry(app, enc, id, e, cmd) {
     const t = cmd.target;
+    const tt = e.targets && e.targets.find((x) => x.id === t);
+    if (approachable(tt) && app.state.characters[id] && !(G.Effects && G.Effects.has(app.state.characters[id], 'noAct'))) return approach(app, enc, id, e, cmd);
     if (e.kind === 'strike') {
       const ac = aimChoices(enc, app.state.characters, id, e, t);
       const pick = !ac || !cmd.location || cmd.location === 'unaimed' ? null : cmd.location === 'best' ? ac.best : cmd.location;
@@ -931,7 +985,8 @@
       go = h('button', { class: 'primary', onclick: () => declareMove(app, enc, id, cmd.moveTo, cmd, rerender) },
         h('span', null, risky ? 'Move here (hazard)' : cmd.hazardOk ? 'Move here anyway' : 'Move here'), h('span', { class: 'cost' }, `${moveAP}t`));
     } else if (entry) {
-      const blocked = !entry.affordable || (entry.targets && !target);
+      const far = approachable(target) && !!model.move;
+      const blocked = (!entry.affordable && !far) || (entry.targets && !target);
       const name = entry.label.split(' · ')[0].replace(/\s*\(.*\)$/, '');
       go = entry.square && cmd.castAt
         ? h('button', { class: 'primary', onclick: () => declare(app, enc, { actor: id, type: 'cast', option: entry.option, at: cmd.castAt }) },
@@ -941,7 +996,7 @@
         : entry.targets && entry.targets.length && !target && app.hooks && app.hooks.choose
         ? h('span', { class: 'tap-hint' }, 'Click a target on the map')
         : h('button', { class: 'primary', disabled: blocked, title: entry.why || 'Enter', onclick: () => declareEntry(app, enc, id, entry, cmd) },
-          h('span', null, target ? `${name} → ${chars[target.id].name}` : name), h('span', { class: 'cost' }, costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)));
+          h('span', null, target ? `${far ? 'Close in, ' + name.toLowerCase() : name} → ${chars[target.id].name}` : name), h('span', { class: 'cost' }, costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)));
     }
     return pane('', h('div', null, head, tabs), rows, [
       oddsFoot,

@@ -18,6 +18,13 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Shield bash breaks bone without its feat? Blank hero? Full padded suit for Cyrus?
 - [ ] What "slow" means in play. Narrow places (palace stairs, sewer walks).
 
+## Combat UI (the user, 2026-12-12: "clunky"; Baldur's Gate 3's approach)
+- [x] Close in: an action at a target out of reach moves to the cheapest square in this move's reach that reaches it
+  (else nearest), queues the action; the fighter's next turn declares it at once, or walks on (4 moves at most). Button
+  "Close in, <action>"; a second click on a far target on the map does the same. `src/ui/views/battle.js` `approach`,
+  `runQueue`; test `tests/ui-approach.test.js`. Maneuver targets carry `distance`, `range`.
+- [ ] Not looked at in a browser. Next clunk to name: the user to list (one-click commit? the tabs and selects?).
+
 ## From review step 1
 - [ ] Court deaths 0.03 -> 0.08 a fight; scalewards' beak 0 -> 4% of blows (AI weight or rule: unchecked).
 - [ ] Tiers flat (tiers.js counts fights lost, not heroes dead).

@@ -239,7 +239,7 @@
       const plan = M.prepPlan(c, id, componentStock(world), choice, form);
       if (plan.short.length) { if (!made.length) return { ok: false, reason: `Short of ${plan.short.join(', ')}.` }; break; }
       for (const g of plan.use) if (g !== 'waived') W.removeGood(world, g, 1);
-      made.push(M.addPrep(c, id, plan.boost, 1, form));
+      made.push(M.addPrep(c, id, plan.boost, 1, form, plan.with));
       minutes += plan.minutes;
     }
     W.advance(world, minutes);

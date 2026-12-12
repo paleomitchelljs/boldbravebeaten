@@ -72,17 +72,18 @@ test('preps (OVERHAUL.md M3): made out of a fight from the party\'s components, 
   assert.ok(r.ok && r.made === 1, 'one made: the wood ran out');
   assert.equal(w.minutes - t0, Magic.prepMinutes(mage, 'fire_bolt'));
   assert.equal(World.goodCount(w, 'wood_twig'), 0);
-  assert.equal(Magic.prepCount(mage, 'fire_bolt'), 1);
+  const fk = 'fire_bolt~salt.wood_twig';   // its reagents' traits ride on it (reagents.test.js)
+  assert.equal(Magic.prepCount(mage, fk), 1);
   assert.ok(!Town.prep(w, World.party(w).find((c) => !Magic.knows(c, 'fire_bolt')), 'fire_bolt').ok, 'only a caster who knows it');
   // Heal asks for blood: dragon blood stands in, +2.
   const healer = mage;
   const plan = Magic.prepPlan(healer, 'heal', { dragon_blood: 1, beast_blood: 1, herbs: 5 }, Magic.unitsOf('heal').map((u) => (u.kind === 'blood' ? 'dragon_blood' : null)));
   if (Magic.unitsOf('heal').some((u) => u.kind === 'blood')) assert.equal(plan.boost, 2);
   // A cast spends the prep; with none left it is refused.
-  const o = C.attackOptions(mage).find((x) => x.spellKey === 'fire_bolt');
-  assert.ok(o && o.prep === 'fire_bolt');
+  const o = C.attackOptions(mage).find((x) => x.spellKey === fk);
+  assert.ok(o && o.prep === fk);
   assert.ok(Magic.spendPrep(mage, o.prep));
-  assert.ok(!C.attackOptions(mage).some((x) => x.spellKey === 'fire_bolt'), 'none left to cast');
+  assert.ok(!C.attackOptions(mage).some((x) => x.spellKey === fk), 'none left to cast');
 });
 
 test('a caster taught Wall of Fire has it to cast', () => {

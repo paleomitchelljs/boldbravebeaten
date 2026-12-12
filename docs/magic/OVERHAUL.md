@@ -42,6 +42,20 @@ Defaults taken below are marked **D**; the user may overrule any.
 | Enemy casters | `monsters.yaml` `spells:` (prepped), loot `pouch` (components by the zone's grades) and `book` (a spell book: its spells copyable) |
 | Sources | Common: most zone loot, shops, beasts (bone, hide as scales, hair). Moderate: region tables (`items.yaml` tables by zone). Gems: hoards, mines, Iitanii and Isdi shops. Potent: bosses' own drops |
 
+## Reagents (the user, 2026-12-12)
+Goal: reagents as in Elder Scrolls alchemy and the old words: a reagent does the same thing in every spell, a logic
+under the effects; never spelled out in a menu; in-game books on it later, not at the start.
+
+| Part | Rule |
+|---|---|
+| Slot | Unchanged: a spell asks for kinds (`blood`, `stone/2`); any good of the kind at or above the grade fills it |
+| Trait | `items.yaml` `components.traits`; a good's `component.trait`, one each **D**. 49 of 56 carry one; the plainest commons none |
+| Effect | Same in every spell: ember, rime, spark, venom, grave afflict burning, frostbite, shocked, poisoned, withering on whoever the blow hits; potent +1 mag; wild +2 mag, backlash +2; lasting beats x1.5; far +2 range (ranged only); quick ticks x0.8; keen +1 contest; steady backlash -2; mending 3 stamina to the caster on casting **D** |
+| Stacking | Each trait once a prep **D** |
+| Prep | Key `id[+boost]~good.good`: the trait-bearing goods used. Charges, binds, monster preps: none **D** |
+| Shown | The cast's label names the reagent (`Fire Bolt (ash twig)`); its effect never. The prep picker lists goods by kind as before |
+| Later | Books naming traits; a skill (Alchemy) to read a reagent; spells' kind lists made to follow the traits |
+
 ## Steps
 Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` with evidence in `sim/FINDINGS.md`.
 
@@ -77,3 +91,5 @@ Each: tests and validate pass; PROVISIONAL numbers in `rules.yaml`/`config.js` w
 | 2026-12-10 | M7 | `CONFIG.magic.lay`; `Town.lay(world, c, kind, key)` on the map square the party stands on: trap rune (Trap Runes; a rune prep; hidden, springs on a foe, gone when sprung), ward zone (Warding; a ward prep; party within 2 at a fight's start warded x2 beats), binding circle (Binding Circle; salt, salt, silver/2; outsiders within 1 rooted 3 beats), summoning circle (Summoning Circle; salt, clay, silver/2; the owner's summons from inside: bound, x2 beats). Each lasts a day (`world.laid`). `Battle` layLaid / writeBackLaid. Spells tab: Lay here. Ritual Prepare kept (laid on the party, not the map); its ritual components still apart |
 | 2026-12-10 | M8 | Bind Item (expert, needs Charge Item; Archmage's Seal now needs Bind Item). `CONFIG.magic.bind`: 10x the prep's components and time, a gem of grade by tier (I-II 1, III 2, IV 3). `item.bound {spell}` replaces a charge. Boon or ward: on for the whole fight from its start while worn or held (`Magic.applyBound`, 999 beats). Other spells: a power once a long rest (`powerSources`, recharged by `rechargeAll`). Spells tab: Bind into |
 | 2026-12-10 | M9 | `sim/components.js` (new): foes' component drops a clear, and preps they buy. Commons plenty where humanoids are; moderates none from foes in tier I-II places but the sewer; gems only in Exeomo's citadel. Caster tiers (`tools/tiers.js`): 5 of 8 on tier, 3 one off each way. FINDINGS "Magic M9". No numbers changed |
+
+| 2026-12-12 | Reagents | Traits (13) on 49 goods; `Magic.reagentTraits`, prep key `~with`, `makeOption` applies, `afterHit`/`elementBlow` afflict, backlash mod, mend. `tests/reagents.test.js` |
