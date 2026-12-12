@@ -1967,3 +1967,142 @@ duelist:
   walks: [east, south-east, south, south-west, west, north-west, north, north-east]
   attack: {anim: Thrust, frames: 6, dirs: [south, south-east, east, north-east, north]}
   death: {anim: Death, frames: 6, dirs: [south]}
+
+# SPRITES.md rows 1-2, 2026-12-11: western townsfolk; recurring dungeon monsters (v3 or Pro Flash, ledger "Cycle of 2026-12-11").
+townsman:
+  type: pixellab
+  dir: art/characters/pixellab/Townsman/Idle
+  name: Townsman
+  size: 64
+  box: [13, 0, 50, 63]
+  height: 1.35
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+townswoman:
+  type: pixellab
+  dir: art/characters/pixellab/Townswoman/Idle
+  name: Townswoman
+  size: 64
+  box: [10, 1, 53, 63]
+  height: 1.3
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+old-woman:
+  type: pixellab
+  dir: art/characters/pixellab/Old_Woman/Idle
+  name: Old woman
+  size: 64
+  box: [7, 2, 55, 63]
+  height: 1.2
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+innkeeper:
+  type: pixellab
+  dir: art/characters/pixellab/Innkeeper/Idle
+  name: Innkeeper
+  size: 64
+  box: [3, 1, 60, 62]
+  height: 1.35
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+smith:
+  type: pixellab
+  dir: art/characters/pixellab/Smith/Idle
+  name: Smith
+  size: 64
+  box: [2, 1, 61, 63]
+  height: 1.4
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+stall-keeper:
+  type: pixellab
+  dir: art/characters/pixellab/Stall_Keeper/Idle
+  name: Stall-keeper
+  size: 64
+  box: [10, 1, 52, 63]
+  height: 1.3
+  walk: Walk
+  walkFrames: 6
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+city-dead:
+  # Strike S frames 1-2, N 0-2 were magic flashes: copied from clean frames by hand (a re-pull loses it).
+  type: pixellab
+  dir: art/characters/pixellab/City_Dead/Idle
+  name: City dead
+  size: 64
+  box: [3, 1, 60, 63]
+  height: 1.4
+  walk: Walk
+  walkFrames: 6
+  walks: [south, south-east, east, north-east, north]
+  attack: {anim: Strike, frames: 6, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 6, dirs: [south]}
+unslept:
+  type: pixellab
+  dir: art/characters/pixellab/Unslept/Idle
+  name: Unslept
+  size: 64
+  box: [2, 0, 61, 64]
+  height: 1.35
+  walk: Walk
+  walkFrames: 6
+  walks: [south, south-east, east, north-east, north]
+  attack: {anim: Strike, frames: 6, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 6, dirs: [south]}
+dried-keeper:
+  type: pixellab
+  dir: art/characters/pixellab/Dried_Keeper/Idle
+  name: Dried keeper
+  size: 64
+  box: [3, 0, 62, 64]
+  height: 1.4
+  walk: Walk
+  walkFrames: 6
+  walks: [south, south-east, east, north-east, north]
+  attack: {anim: Strike, frames: 6, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 6, dirs: [south]}
+ice-goblin:
+  type: pixellab
+  dir: art/characters/pixellab/Ice_Goblin/Idle
+  name: Ice goblin
+  size: 48
+  box: [1, 1, 47, 46]
+  height: 1.0
+  maxWidth: 1.4
+  walk: Walk
+  walkFrames: 6
+  walks: [south, south-east, east, north-east, north]
+  attack: {anim: Strike, frames: 6, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 6, dirs: [south]}
+frost-beast:
+  # Pro Flash, dog body.
+  type: pixellab
+  dir: art/characters/pixellab/Frost_Beast/Idle
+  name: Frost beast
+  size: 64
+  box: [2, 2, 60, 62]
+  height: 0.9
+  maxWidth: 1.4
+  walk: Walk
+  walkFrames: 6
+  walks: [south, south-east, east, north-east, north]
+  attack: {anim: Strike, frames: 6, dirs: [south, south-east, east, north-east, north]}
+  death: {anim: Death, frames: 6, dirs: [south]}
+salt-crab:
+  # Pro Flash, custom body. Its death clip never fell (ends standing): not used.
+  type: pixellab
+  dir: art/characters/pixellab/Salt_Crab/Idle
+  name: Salt crab
+  size: 64
+  box: [5, 5, 59, 59]
+  height: 0.6
+  maxWidth: 1.4
+  walk: Walk
+  walkFrames: 6
+  walks: [south, south-east, east, north-east, north]
+  attack: {anim: Strike, frames: 6, dirs: [south, south-east, east, north-east, north]}

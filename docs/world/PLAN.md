@@ -141,6 +141,6 @@ Saves: none kept; no migrations (ruled 2026-11-29).
 - [x] 6.4 Same pass for each kit town; `repave.py` per paving set.
   2026-12-11: `seam` verges on pave-brick, -limestone, -saurian (tufts, stones), -sandstone, -basalt (stones). Walls, roofs, paving per town done in C6; `repave.py` dropped (C6 re-rolls would be overwritten).
 - [ ] 6.5 Sprites in `docs/guide/SPRITES.md`: needs a user budget (none set).
-  2026-12-11: group 1 (10 town figures, 11 characters) made and wired, 112 gens (the user: do group 1, measure). Rest: user to rank.
+  2026-12-11: group 1 (10 town figures, 11 characters) made and wired, 112 gens (the user: do group 1, measure). Rows 1-2 (6 western townsfolk, 6 recurring monsters) done, 146 gens. Bestiary: `tools/bestiary.js`. Rest: user to rank.
 - [x] 6.6 Art pass pilot (`ART.md` "Art pass"): earth grade, hour tint, slate fog, band patch minimum, gcliff2, dunes3.
 - [ ] 6.7 Art pass roll-out: re-roll the sets the pilot shows worst, per yield; ≤ 1000 credits in all.

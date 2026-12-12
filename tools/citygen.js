@@ -248,7 +248,8 @@ function build(id, T) {
       const topics = [];
       if (rumors.length) topics.push({ id: 'rumors', label: "What's the talk?", need: 1, kind: 'info', text: rumors[rumor++ % rumors.length] });
       citizens[nid] = {
-        name: nm, title: R.title, faction, sprite: ['knight', 'rogue', 'wizard'].includes(R.sprite) ? { kind: R.sprite } : { art: R.sprite, kind: 'knight' }, placeholder: true,
+        // `sprite` may be a list: each head takes the next (townsfolk of three looks).
+        name: nm, title: R.title, faction, sprite: ((s) => ['knight', 'rogue', 'wizard'].includes(s) ? { kind: s } : { art: s, kind: 'knight' })([].concat(R.sprite)[i % [].concat(R.sprite).length]), placeholder: true,
         look: `${R.title} of ${town.name}. (A placeholder: tools/citygen.js.)`,
         attrs: { WIS: 5, WIL: 5, CHA: 5, INT: 5 }, disposition: R.temper === 'provincial' ? -1 : 0, willingness: 3, courage: 4, patience: 5,
         temperament: [R.temper || 'provincial'], interests: [],

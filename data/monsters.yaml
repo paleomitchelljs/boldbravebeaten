@@ -2057,7 +2057,7 @@ unslept:
   tier: 2
   level: 3
   glyph: "👤"
-  sprite: {art: froglok-zombie, kind: skeleton, tint: "#7a9aa0"}
+  sprite: {art: unslept, kind: skeleton}
   attrs: {STR: 8, CON: 9, DEX: 4, SPD: 4, INT: 3, WIL: 6, WIS: 3, CHA: 2}
   skills: {melee: 1, athletics: 2}
   natural: [claws]
@@ -2200,7 +2200,7 @@ saltCrab:
   tier: 2
   level: 4
   glyph: "🦀"
-  sprite: {art: lava-beetle, kind: orc, scale: 0.9, tint: "#ece8dc"}
+  sprite: {art: salt-crab, kind: orc}
   attrs: {STR: 6, CON: 6, DEX: 4, SPD: 5, INT: 1, WIS: 3, CHA: 1}
   skills: {melee: 2}
   natural: [mandibles]
@@ -2376,7 +2376,7 @@ driedKeeper:
   tier: 3
   level: 6
   glyph: "🧟"
-  sprite: {art: lizardfolk-skeleton, kind: skeleton, tint: "#b8a070"}
+  sprite: {art: dried-keeper, kind: skeleton}
   attrs: {STR: 9, CON: 8, DEX: 4, SPD: 4, INT: 1, WIS: 1, CHA: 1}
   skills: {melee: 2, athletics: 2}
   natural: [claws]
@@ -2437,7 +2437,7 @@ cityDead:
   tier: 2
   level: 6
   glyph: "💀"
-  sprite: {art: lizardfolk-skeleton, kind: skeleton, tint: "#3a4a3a"}
+  sprite: {art: city-dead, kind: skeleton}
   attrs: {STR: 6, CON: 5, DEX: 4, SPD: 4, INT: 2, WIS: 2, CHA: 2}
   skills: {melee: 1}
   natural: [claws]
@@ -2471,7 +2471,7 @@ frostBeast:
   tier: 2
   level: 6
   glyph: "🦎"
-  sprite: {art: chokidai, kind: orc, scale: 0.8, tint: "#d8e8f0"}
+  sprite: {art: frost-beast, kind: orc}
   loot: beast_leavings
   attrs: {STR: 7, CON: 7, DEX: 7, SPD: 8, INT: 2, WIS: 6, CHA: 2}
   skills: {melee: 3, evasion: 2, perception: 4, stealth: 3}
@@ -2487,7 +2487,7 @@ iceGoblin:
   tier: 2
   level: 6
   glyph: "👺"
-  sprite: {art: goblin, kind: orc, scale: 0.85, tint: "#b8d0e8"}
+  sprite: {art: ice-goblin, kind: orc}
   loot: humanoid_purse
   attrs: {STR: 5, CON: 5, DEX: 7, SPD: 7, INT: 4, WIS: 3, CHA: 3}
   skills: {melee: 1, evasion: 1, stealth: 2}

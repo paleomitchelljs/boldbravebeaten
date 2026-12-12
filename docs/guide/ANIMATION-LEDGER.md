@@ -542,3 +542,18 @@ Yield: 11 of 11 characters kept first try. Lessons: a figure holding a weapon ge
 no crop. A bad walk direction left out of `walks` plays its mirror twin or one step off (free).
 Per figure: 10 (character 2 + walk 8); a fighter +6 (strike ×5, death).
 Re-pull loses: `Barjiy_Guard` Walk/west, `Iitanii_Militia` Walk/south, west (copied from WalkFix).
+
+### Rows 1-2 (the user, 2026-12-11: townsfolk variants, recurring dungeon monsters)
+Balance 1238 → 1092 (146).
+
+| Figure (`art.yaml`) | Made | Notes | Gens |
+|---|---|---|---|
+| `townsman`, `townswoman`, `old-woman`, `innkeeper`, `smith`, `stall-keeper` | v3 64, v3 walk ×8 | held things kept | 10 each |
+| `city-dead` | v3 64, walk ×5, rake ×5, death | strike S f1-2, N f0-2 magic flashes: clean frames copied in (a re-pull loses it) | 13 |
+| `unslept`, `dried-keeper` | v3 64, walk ×5, strike ×5, death | good | 13 each |
+| `ice-goblin` | v3 48, walk ×5, spear thrust ×5, death | good | 13 |
+| `frost-beast` | Pro Flash 64 (dog body), walk ×5, bite ×5, death | reads as a white hound | 6 + 11 |
+| `salt-crab` | Pro Flash 64 (custom body), walk ×5, pinch ×5, death | death never fell: not wired | 6 + 11 |
+
+Yield: 12 of 12 characters kept first try; 1 of 6 deaths unused; 1 strike patched. Monsters with 5 walk directions
+(the west side mirrors) cost 13 with a strike and death; Pro Flash bodies (quadruped, custom) 17.

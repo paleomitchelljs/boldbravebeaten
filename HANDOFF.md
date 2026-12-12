@@ -14,13 +14,13 @@ karvar_shrines ghost stalemate). World 2026-12-11: "Light and vision" built (car
 `look.lit`, no circle outdoors); Notes: Venril's sprite off townsfolk, lizard guards checked, prop margin for pop-in
 (`docs/world/HANDOFF.md`). Waiting on the user: walk dark dungeons (torches, which places `lit`), say where houses
 still pop, the rest of the "cell transitions" note, houses-look-like-tiles. World PLAN 6.3-6.4 done 2026-12-11 (tiler
-`seam` decor: verges on every paving set; ART-IMPROVEMENT log). 6.5 group 1 (town figures) made and wired 2026-12-11, 112 gens, balance 1238 (ledger "Cycle of 2026-12-11"). Waiting on the user: rank the rest of `docs/guide/SPRITES.md` (cost 10 a walker, +6 a fighter); 6.7 (roll-out,
+`seam` decor: verges on every paving set; ART-IMPROVEMENT log). 6.5: group 1 (town figures, 112) and rows 1-2 (western townsfolk, recurring monsters, 146) made and wired 2026-12-11, balance 1092 (ledger "Cycle of 2026-12-11"). Bestiary https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`tools/bestiary.js`). Waiting on the user: rows 3-4 of the ranking (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures; 6.7 (roll-out,
 ≤ 1000) largely done by ART-IMPROVEMENT: close it or name sets. Without a ruling: world HANDOFF open items (cold rule
 with melee; DUNGEONS flags tidy).
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
    S, A, B, C, R (R1, R7 dropped), G (G1 shoals, G2 beach by relief, G3 spits, G4 decor `gap`, G5 dry buffers, G6
-   checked, G7 dirt lanes). G QA: `assets/wip/artpass/shots/gqa-sheet.png`. C8 (doors, Emagrip roofs, Iitanii wall) done. Balance 1238 (refill
+   checked, G7 dirt lanes). G QA: `assets/wip/artpass/shots/gqa-sheet.png`. C8 (doors, Emagrip roofs, Iitanii wall) done. Balance 1092 (refill
    2026-12-24).
    **Order (the user, 2026-11-30):** tiles and map done; now the dungeons with stand-in NPCs and monsters. No sprite
    generation or animation until the dungeons are built. PixelLab: tiles only (superseded for art by ART-IMPROVEMENT.md: kits and map objects allowed).
@@ -47,7 +47,7 @@ Quest booklets (trial, 2026-12-10): `docs/world/questbooks/` (3 PDFs; `tools/que
 ## Tracks
 | Track | Plan | Open items | Next |
 |---|---|---|---|
-| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6: 6.3-6.4 done; 6.5 group 1 done, rest to rank; 6.7 ruling. Light and vision built. Phase 5: all rows built; user to play; cold rule. |
+| World | `docs/world/PLAN.md` | `docs/world/HANDOFF.md` | Phase 6: 6.3-6.4 done; 6.5 group 1, rows 1-2 done, rows 3-4 to rule; 6.7 ruling. Light and vision built. Phase 5: all rows built; user to play; cold rule. |
 | Melee | `docs/melee/PLAN.md` | `docs/melee/HANDOFF.md` | Step 0 rulings; then review step 1 leftovers. |
 | Magic | `docs/magic/PLAN.md` | `docs/magic/HANDOFF.md` | Overhaul, 2.2-2.3, 3.3 done; user's rulings. |
 

@@ -280,14 +280,14 @@ towns:
       - {sprite: hu_hay_bale, at: [[40, 43]], label: "Hay"}
       - {sprite: hu_milestone, at: [[33, 47]], label: "A milestone: Beshwes, Karvar"}
     roles:
-      - {title: Innkeeper, home: iron_crown, sprite: farmer, faction: barjiy_guild, temper: venal}
-      - {title: Stall-keeper, n: 3, rect: [4, 32, 55, 32], sprite: old-man, faction: barjiy_guild, temper: venal, serves: bazaar}
+      - {title: Innkeeper, home: iron_crown, sprite: innkeeper, faction: barjiy_guild, temper: venal}
+      - {title: Stall-keeper, n: 3, rect: [4, 32, 55, 32], sprite: stall-keeper, faction: barjiy_guild, temper: venal, serves: bazaar}
       - {title: Priest of the Rite, n: 2, rect: [3, 23, 16, 24], sprite: ambassador, faction: barjiy_cathedral, temper: moral}
       - {title: Watchman, n: 2, rect: [26, 43, 33, 43], sprite: barjiy-guard, faction: barjiy_crown, temper: loyal}
       - {title: Man-at-arms, n: 2, rect: [22, 4, 37, 11], sprite: barjiy-guard, faction: barjiy_crown, temper: loyal}
-      - {title: Smith, n: 2, rect: [42, 23, 56, 24], sprite: farmer, faction: barjiy_guild, temper: provincial}
-      - {title: Caravan hand, n: 2, rect: [42, 5, 56, 6], sprite: farmer, temper: provincial}
-      - {title: Townsfolk, n: 5, rect: [1, 36, 56, 43], sprite: farmer, temper: provincial}
+      - {title: Smith, n: 2, rect: [42, 23, 56, 24], sprite: smith, faction: barjiy_guild, temper: provincial}
+      - {title: Caravan hand, n: 2, rect: [42, 5, 56, 6], sprite: townsman, temper: provincial}
+      - {title: Townsfolk, n: 5, rect: [1, 36, 56, 43], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
       - {title: Tributary, n: 2, rect: [1, 42, 20, 43], sprite: lizardfolk, people: saurian, temper: fearful}
     greetings:
       Innkeeper: "Your cup, friend. Pour the last of it in the runnel, or I'll think my water foul."
@@ -389,15 +389,15 @@ towns:
       - {sprite: hu_bench, at: [[4, 5], [34, 5]], label: "A bench in the garden"}
       - {sprite: pine, at: [[2, 4], [6, 4], [10, 8], [28, 4], [34, 8], [37, 4]]}
     roles:
-      - {title: Innkeeper, home: broken_yoke, sprite: farmer, faction: iitanii_traders, temper: venal}
-      - {title: Stall-keeper, n: 3, rect: [3, 29, 37, 29], sprite: old-man, faction: iitanii_traders, temper: venal, serves: border_market}
+      - {title: Innkeeper, home: broken_yoke, sprite: innkeeper, faction: iitanii_traders, temper: venal}
+      - {title: Stall-keeper, n: 3, rect: [3, 29, 37, 29], sprite: stall-keeper, faction: iitanii_traders, temper: venal, serves: border_market}
       - {title: Chaplain of the Watch, n: 1, rect: [28, 22, 36, 28], sprite: ambassador, faction: iitanii_chapel, temper: moral}
       - {title: Militia guard, n: 3, rect: [15, 47, 24, 47], sprite: iitanii-militia, faction: iitanii_militia, temper: loyal}
       - {title: Knight of the Crown Ring, n: 2, rect: [14, 10, 25, 11], sprite: crown-ring-knight, faction: iitanii_militia, temper: loyal}
       - {title: Duellist, n: 2, rect: [2, 16, 15, 18], sprite: warrior-woman, faction: iitanii_militia, temper: loyal}
-      - {title: Smith, n: 1, rect: [1, 38, 10, 39], sprite: farmer, temper: provincial}
-      - {title: Dyer, n: 2, rect: [2, 44, 18, 45], sprite: farmer, temper: provincial}
-      - {title: Townsfolk, n: 5, rect: [1, 26, 38, 28], sprite: farmer, temper: provincial}
+      - {title: Smith, n: 1, rect: [1, 38, 10, 39], sprite: smith, temper: provincial}
+      - {title: Dyer, n: 2, rect: [2, 44, 18, 45], sprite: townswoman, temper: provincial}
+      - {title: Townsfolk, n: 5, rect: [1, 26, 38, 28], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
       - {title: Tributary, n: 2, rect: [1, 44, 38, 45], sprite: lizardfolk, people: saurian, temper: fearful}
     greetings:
       Innkeeper: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
@@ -608,13 +608,13 @@ towns:
       - {sprite: lz_serpent_statue, at: [[20, 30], [26, 30]], label: "A plastered lizard face, fallen from the fortress gate"}
       - {sprite: hu_lantern_post, at: [[11, 27], [34, 27], [25, 36], [11, 36]], label: "A bottle-glass lantern"}
     roles:
-      - {title: Innkeeper, home: edhavab_inn, sprite: farmer, temper: venal}
+      - {title: Innkeeper, home: edhavab_inn, sprite: innkeeper, temper: venal}
       - {title: Glassblower, n: 2, rect: [37, 19, 44, 20], sprite: old-man, temper: venal, serves: edhavab_market}
       - {title: Speaker, n: 2, rect: [17, 20, 28, 23], sprite: ambassador, faction: edhavab_council, temper: moral}
       - {title: Rider, n: 3, rect: [1, 4, 11, 9], sprite: warrior-woman, faction: edhavab_council, temper: provincial}
       - {title: Voice, n: 1, rect: [29, 8, 35, 9], sprite: ambassador, temper: moral}
       - {title: Foundation elder, n: 1, rect: [17, 18, 21, 19], sprite: lizardfolk, people: saurian, temper: loyal}
-      - {title: Townsfolk, n: 5, rect: [1, 28, 44, 36], sprite: farmer, temper: provincial}
+      - {title: Townsfolk, n: 5, rect: [1, 28, 44, 36], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "Your name and three ancestors, then the bed. Silence is the only rudeness here."
       Glassblower: "Glass from the coast's sand: beads, windows, blades. The blades are for skin, not plate."
@@ -703,13 +703,13 @@ towns:
       - {sprite: fr_eel_basket, at: [[10, 27]], label: "Eel baskets"}
       - {sprite: fr_barge, at: [[21, 27]], label: "The king's barge at the royal landing"}
     roles:
-      - {title: Innkeeper, home: insoma_inn, sprite: farmer, temper: venal}
+      - {title: Innkeeper, home: insoma_inn, sprite: innkeeper, temper: venal}
       - {title: Coppersmith, n: 2, rect: [21, 31, 30, 32], sprite: froglok, temper: venal, serves: insoma_market}
       - {title: Throne guard, n: 2, rect: [17, 10, 26, 13], sprite: froglok, faction: insoma_throne, temper: loyal}
       - {title: Keeper of the Still Water, n: 1, rect: [2, 13, 10, 14], sprite: froglok, temper: moral}
       - {title: Refugee, n: 3, rect: [2, 1, 10, 8], sprite: froglok, temper: fearful}
       - {title: Boatman, n: 2, rect: [2, 26, 11, 29], sprite: lizardfolk, temper: provincial}
-      - {title: Townsfolk, n: 4, rect: [33, 6, 43, 30], sprite: farmer, temper: provincial}
+      - {title: Townsfolk, n: 4, rect: [33, 6, 43, 30], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "A bed above the water and a net over it. The frogs sing all night; you'll stop hearing them."
       Coppersmith: "Copper for roofs, bells, name-plates. Every house that matters wears it."
@@ -786,12 +786,12 @@ towns:
       - {sprite: sa_war_horn, at: [[31, 13]], label: "The Hot-Gate's horn"}
       - {sprite: fr_nets, at: [[5, 8]], label: "Nets at the harbour"}
     roles:
-      - {title: Innkeeper, home: muulautlu_inn, sprite: farmer, temper: venal}
+      - {title: Innkeeper, home: muulautlu_inn, sprite: innkeeper, temper: venal}
       - {title: Scribe, n: 2, rect: [16, 13, 24, 13], sprite: old-man, temper: venal, serves: muulautlu_market}
       - {title: Shield guard, n: 2, rect: [26, 13, 31, 15], sprite: sarnak, faction: muulautlu_shield, temper: loyal}
       - {title: Sand-warden, n: 2, rect: [5, 6, 20, 6], sprite: lizardfolk, people: saurian, temper: provincial}
       - {title: Bather, n: 1, rect: [6, 11, 14, 11], sprite: lizardfolk, people: saurian, temper: provincial}
-      - {title: Townsfolk, n: 4, rect: [5, 16, 31, 21], sprite: farmer, temper: provincial}
+      - {title: Townsfolk, n: 4, rect: [5, 16, 31, 21], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
       Scribe: "Petitions, letters, copies. Mind the doorways; they're cut for sarnak."
@@ -967,12 +967,12 @@ towns:
       - {sprite: hu_barrels, at: [[25, 35]], label: "Wine from Uvue on the mole"}
       - {sprite: hu_hay_bale, at: [[4, 1], [40, 2]], label: "A grant farm's sheaves"}
     roles:
-      - {title: Innkeeper, home: moelra_inn, sprite: farmer, temper: venal}
+      - {title: Innkeeper, home: moelra_inn, sprite: innkeeper, temper: venal}
       - {title: Banker, n: 1, rect: [11, 29, 15, 29], sprite: old-man, temper: venal, serves: moelra_market}
       - {title: Garrison soldier, n: 3, rect: [17, 18, 28, 18], sprite: warrior-woman, faction: moelra_governor, temper: loyal}
       - {title: Grant farmer, n: 2, rect: [0, 0, 45, 3], sprite: farmer, faction: moelra_governor, temper: provincial}
       - {title: Strand dweller, n: 3, rect: [0, 34, 22, 34], sprite: lizardfolk, people: saurian, temper: fearful}
-      - {title: Townsfolk, n: 3, rect: [17, 19, 28, 23], sprite: farmer, temper: provincial}
+      - {title: Townsfolk, n: 3, rect: [17, 19, 28, 23], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "Papers first, if you please. Curfew at the last bell; your non-human friends sleep on the Strand."
       Banker: "Salt Street lends against grants. Your grant, sir? Ah. Then against what?"

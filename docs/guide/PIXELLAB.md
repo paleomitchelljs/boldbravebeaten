@@ -56,3 +56,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **Art pass (the user, 2026-12-07):** up to 1000 of the ~2981 left, on re-rolls for the art pass (`docs/world/ART.md` "Art pass"): pilot in the ten views first, then roll out once the per-set yield is known. Stop at balance 1981.
 
 **Town figures (the user, 2026-12-11):** SPRITES.md group 1, new characters allowed for it; measure, then rank the rest. Spent 112 (balance 1238). Ledger "Cycle of 2026-12-11".
+**Rows 1-2 (the user, 2026-12-11):** western townsfolk and recurring dungeon monsters. Spent 146 (balance 1092).

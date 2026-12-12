@@ -34,25 +34,28 @@ All made and wired (`art.yaml` keys below; ledger "Cycle of 2026-12-11"; 112 gen
 Cost from group 1 (64 px v3): 10 a walker (character 2, walk 8), +6 a fighter (strike ×5, death). Larger figures and
 non-humanoids (wyrm, crab, eel, elemental) more: v3 above 90 px 3+, pro rotate from a drawn sprite 10-25, animation
 by canvas.
-Order: town people first (seen most), then each dungeon's selling figure.
+Order: town people first (seen most), then each dungeon's selling figure. Struck rows: made (2026-12-11, rows 1-2 of the
+ranking: 6 western townsfolk, 6 recurring monsters; ledger). `tools/bestiary.js` lists the rest as wanted.
 
 | Plan | Who | Want | Stand-in |
 |---|---|---|---|
-| shegambea | City dead | rain-soaked dead lizardfolk, dark soft hide over bone, faded robes | `lizardfolk-skeleton` |
+| shegambea | ~~City dead~~ `city-dead` | rain-soaked dead lizardfolk, dark soft hide over bone, faded robes | `lizardfolk-skeleton` |
 | shegambea | Marshal Kazhoewu | skeletal lizard knight, green-bronze scale, halberd | `shadow-knight` |
 | shegambea | Governor Zhaneyumba | translucent lizardfolk governor, green sash, rope mark | `sarnak-ghost` |
 | shegambea | Ishamar (wolf / man) | werewolf captain, bronze sun gorget, torn ear; lean human of forty, branded forearm | `werewolf`; `knight` |
 | shegambea | Asmshara | grey-robed human healer, burn-scarred hands | `warrior-woman` |
-| drowned_ingouma | Ghoul | gaunt grey froglok, long claws, milk eyes | `frogfolk-ghoul` |
-| drowned_ingouma | Unslept, Ombuxe | floating drowned froglok, lake-weed hair | `froglok-zombie` |
+| drowned_ingouma | ~~Ghoul~~ has `frogfolk-ghoul` | gaunt grey froglok, long claws, milk eyes | `frogfolk-ghoul` |
+| drowned_ingouma | ~~Unslept~~ `unslept` | drowned froglok, lake-weed hair | `froglok-zombie` |
+| drowned_ingouma | Ombuxe | floating drowned froglok, lake-weed hair (could wear `unslept`) | `froglok-zombie` |
 | drowned_ingouma | Quxamba | ancient froglok king, swollen throat-sac, reed-gold crown | `frogfolk-ghoul-lord` |
 | drowned_ingouma | Edembe, Quiwo | ghoul raid-captain with hook hand; tall ghoul herald, green reed | `frogfolk-ghoul-*` |
 | ngoumigami | Dune wyrm (the Hourglass) | dune wyrm with a glass belly, scrolls inside | `coatl` |
-| ngoumigami | Dried keeper | desert-dried lizardfolk mummy in scribe's robes | `lizardfolk-skeleton` |
+| ngoumigami | ~~Dried keeper~~ `dried-keeper` | desert-dried lizardfolk mummy in scribe's robes | `lizardfolk-skeleton` |
 | ngoumigami | Ewulonga | ghost of an old lizardfolk archivist, green robes, ledger | `sarnak-ghost` |
-| ritromgago | Salt crab; kin salt-mummy | giant salt crab; lizardfolk mummy in white crystal | `rustBeetle`; `froglok-zombie` |
-| ice_fortress | Frost beast | pale cold-adapted lizard-hound | `chokidai` |
-| ice_fortress | Ice goblin | white fur hood, blue lips, bone spear | `goblin` |
+| ritromgago | ~~Salt crab~~ `salt-crab` | giant salt crab | `lava-beetle` |
+| ritromgago | Kin salt-mummy | lizardfolk mummy in white crystal | `froglok-zombie` |
+| ice_fortress | ~~Frost beast~~ `frost-beast` | pale cold-adapted lizard-hound | `chokidai` |
+| ice_fortress | ~~Ice goblin~~ `ice-goblin` | white fur hood, blue lips, bone spear | `goblin` |
 | ice_fortress | Snow elemental | packed snow, ice-shard claws | `fire-elemental` |
 | inggomi | Lantern warden; Mother Ibexu; Ime; Oumbe | scorched coat and lantern; vast froglok priestess; burned ghoul; dead chorister | `knight`; `froglok-plain`; `froglok-zombie` |
 | ihizingo | Marshal Dexenga; Ketta | froglok marshal, bronze scale; muddy woman, spade | `bone-wraith`; `rogue` |
@@ -60,5 +63,13 @@ Order: town people first (seen most), then each dungeon's selling figure.
 | high_road_pass | Mouzriira; Old Tally; Hilth | huge old gnoll; tiny ancient gnoll; old orc in spectacles | `gnoll-white`; `gnoll`; `ambassador` |
 | chejeumu, drowned_ingouma | Giant eel | giant black lake eel | `alligator` |
 
+## For the user to make (world HANDOFF)
+| Plan | Who | Want | Stand-in |
+|---|---|---|---|
+| user | Vampire | a vampire (no monster yet) | none |
+| user | Kawe | Kawe (D8) | none |
+| moelra | Moelra's Clearer | human statue | `hu_milestone` |
+
 Generic art used many times (not hero, but thin): `farmer` 42 uses, `old-man` 15, `ambassador` 12. Town people
-variants (2-3 per kit) would cut the repetition.
+variants (2-3 per kit) would cut the repetition. Done 2026-12-11 for the western towns: `townsman`, `townswoman`,
+`old-woman`, `innkeeper`, `smith`, `stall-keeper` (Townsfolk roles take a list: `citygen.js` gives each head the next).

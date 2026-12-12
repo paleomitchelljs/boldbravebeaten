@@ -115,5 +115,17 @@
   "Dragonborn_Priest": "88655c03-326e-43d6-89f0-8cdec216118b",
   "Shefewule_Ice": "2017643d-cd94-45d4-97b1-8804b90121b5",
   "Lantern_Brother": "53ebdcef-0484-4b7b-a169-ae6e34ff9c6e",
-  "Duelist": "43affe1e-4722-4400-9f79-2dcad9bbb805"
+  "Duelist": "43affe1e-4722-4400-9f79-2dcad9bbb805",
+  "Townsman": "3a9909a8-1e95-432f-bbf2-f8cb2b666619",
+  "Townswoman": "525f693d-83db-4968-b1d8-ec20de6335dd",
+  "Old_Woman": "68fc207d-4d06-493a-8cef-4b5a3d3b1b61",
+  "Innkeeper": "b7a4275f-3d86-45cc-b522-9a20b9cf8f01",
+  "Smith": "6e259104-71f4-4948-bcbc-1c33e1d5d95f",
+  "Stall_Keeper": "9f02dd03-25e3-4250-922f-1f03ff64257e",
+  "City_Dead": "8b32bacf-7f4c-4a39-8eaa-6f28aca8f9cb",
+  "Unslept": "5e450bed-2008-4ba7-9f49-d27f394e1d01",
+  "Dried_Keeper": "cbceeb37-6ec3-4edf-9158-a59daf34a3a4",
+  "Ice_Goblin": "ab228893-f7ac-43ff-a155-08d2bd252467",
+  "Frost_Beast": "ab0ba398-bb12-46ed-8c1a-0cd3e78a0862",
+  "Salt_Crab": "af4f245f-f360-45e8-b7f0-f64b4a72a16f"
 }

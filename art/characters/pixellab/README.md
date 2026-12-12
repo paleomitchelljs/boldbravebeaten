@@ -107,3 +107,15 @@ standing views only; none of these has an idle animation yet.
 | Shefewule_Ice | `shefewule-ice` | 2017643d-cd94-45d4-97b1-8804b90121b5 | 64 | idle ×8 (frozen in ice) (2026-12-11, Claude: SPRITES.md group 1) | — |
 | Lantern_Brother | `lantern-brother` | 53ebdcef-0484-4b7b-a169-ae6e34ff9c6e | 64 | idle ×8, walk ×8 (v3) (2026-12-11, Claude: SPRITES.md group 1) | — |
 | Duelist | `duelist` | 43affe1e-4722-4400-9f79-2dcad9bbb805 | 64 | idle ×8, walk ×8 (v3), thrust ×5, death (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Townsman | `townsman` | 3a9909a8-1e95-432f-bbf2-f8cb2b666619 | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Townswoman | `townswoman` | 525f693d-83db-4968-b1d8-ec20de6335dd | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Old_Woman | `old-woman` | 68fc207d-4d06-493a-8cef-4b5a3d3b1b61 | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Innkeeper | `innkeeper` | b7a4275f-3d86-45cc-b522-9a20b9cf8f01 | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Smith | `smith` | 6e259104-71f4-4948-bcbc-1c33e1d5d95f | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Stall_Keeper | `stall-keeper` | 9f02dd03-25e3-4250-922f-1f03ff64257e | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| City_Dead | `city-dead` | 8b32bacf-7f4c-4a39-8eaa-6f28aca8f9cb | 64 | idle ×8, walk ×5, strike ×5 (S, N frames patched by hand), death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Unslept | `unslept` | 5e450bed-2008-4ba7-9f49-d27f394e1d01 | 64 | idle ×8, walk ×5, strike ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Dried_Keeper | `dried-keeper` | cbceeb37-6ec3-4edf-9158-a59daf34a3a4 | 64 | idle ×8, walk ×5, strike ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Ice_Goblin | `ice-goblin` | ab228893-f7ac-43ff-a155-08d2bd252467 | 48 | idle ×8, walk ×5, thrust ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Frost_Beast | `frost-beast` | ab0ba398-bb12-46ed-8c1a-0cd3e78a0862 | 64 | idle ×8, walk ×5, bite ×5, death (Pro Flash, dog) (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Salt_Crab | `salt-crab` | af4f245f-f360-45e8-b7f0-f64b4a72a16f | 64 | idle ×8, walk ×5, pinch ×5 (Pro Flash, custom; death unused) (2026-12-11, Claude: SPRITES.md rows 1-2) | — |

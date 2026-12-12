@@ -454,7 +454,7 @@ isdi_01_javarro:
   name: "Javarro"
   title: "Innkeeper"
   faction: "barjiy_guild"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -472,7 +472,7 @@ isdi_02_taratva:
   name: "Taratva"
   title: "Stall-keeper"
   faction: "barjiy_guild"
-  sprite: {art: "old-man", kind: "knight"}
+  sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -489,7 +489,7 @@ isdi_03_majatir:
   name: "Majatir"
   title: "Stall-keeper"
   faction: "barjiy_guild"
-  sprite: {art: "old-man", kind: "knight"}
+  sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -506,7 +506,7 @@ isdi_04_jomezil:
   name: "Jomezil"
   title: "Stall-keeper"
   faction: "barjiy_guild"
-  sprite: {art: "old-man", kind: "knight"}
+  sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -625,7 +625,7 @@ isdi_11_jamrat:
   name: "Jamrat"
   title: "Smith"
   faction: "barjiy_guild"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "smith", kind: "knight"}
   placeholder: true
   look: "Smith of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -642,7 +642,7 @@ isdi_12_farvar:
   name: "Farvar"
   title: "Smith"
   faction: "barjiy_guild"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "smith", kind: "knight"}
   placeholder: true
   look: "Smith of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -658,7 +658,7 @@ isdi_12_farvar:
 isdi_13_mark:
   name: "Mark"
   title: "Caravan hand"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Caravan hand of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -674,7 +674,7 @@ isdi_13_mark:
 isdi_14_aram:
   name: "Aram"
   title: "Caravan hand"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Caravan hand of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -690,7 +690,7 @@ isdi_14_aram:
 isdi_15_moelozil:
   name: "Moelozil"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -706,7 +706,7 @@ isdi_15_moelozil:
 isdi_16_moelom:
   name: "Moelom"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -722,7 +722,7 @@ isdi_16_moelom:
 isdi_17_mirzil:
   name: "Mirzil"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -754,7 +754,7 @@ isdi_18_naarme:
 isdi_19_kaslo:
   name: "Kaslo"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-man", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -804,7 +804,7 @@ iitanii_01_markhat:
   name: "Markhat"
   title: "Innkeeper"
   faction: "iitanii_traders"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -822,7 +822,7 @@ iitanii_02_maylo:
   name: "Maylo"
   title: "Stall-keeper"
   faction: "iitanii_traders"
-  sprite: {art: "old-man", kind: "knight"}
+  sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -839,7 +839,7 @@ iitanii_03_sarmro:
   name: "Sarmro"
   title: "Stall-keeper"
   faction: "iitanii_traders"
-  sprite: {art: "old-man", kind: "knight"}
+  sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -856,7 +856,7 @@ iitanii_04_mayzil:
   name: "Mayzil"
   title: "Stall-keeper"
   faction: "iitanii_traders"
-  sprite: {art: "old-man", kind: "knight"}
+  sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
   look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1008,7 +1008,7 @@ iitanii_12_jammri:
 iitanii_13_mirhat:
   name: "Mirhat"
   title: "Smith"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "smith", kind: "knight"}
   placeholder: true
   look: "Smith of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1024,7 +1024,7 @@ iitanii_13_mirhat:
 iitanii_14_jammh:
   name: "Jammh"
   title: "Dyer"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Dyer of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1040,7 +1040,7 @@ iitanii_14_jammh:
 iitanii_15_jammzil:
   name: "Jammzil"
   title: "Dyer"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Dyer of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1056,7 +1056,7 @@ iitanii_15_jammzil:
 iitanii_16_itir:
   name: "Itir"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1072,7 +1072,7 @@ iitanii_16_itir:
 iitanii_17_belo:
   name: "Belo"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1088,7 +1088,7 @@ iitanii_17_belo:
 iitanii_18_ishattir:
   name: "Ishattir"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1120,7 +1120,7 @@ iitanii_19_naarva:
 iitanii_20_sarmlo:
   name: "Sarmlo"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-man", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1480,7 +1480,7 @@ sozhozengo_19_mujungo:
 edhavab_01_moelorat:
   name: "Moelorat"
   title: "Innkeeper"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Edhavab. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1646,7 +1646,7 @@ edhavab_10_buawa:
 edhavab_11_naark:
   name: "Naark"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1662,7 +1662,7 @@ edhavab_11_naark:
 edhavab_12_naashra:
   name: "Naashra"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1678,7 +1678,7 @@ edhavab_12_naashra:
 edhavab_13_moemoglo:
   name: "Moemoglo"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1710,7 +1710,7 @@ edhavab_14_betir:
 edhavab_15_iriv:
   name: "Iriv"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-man", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1727,7 +1727,7 @@ edhavab_15_iriv:
 insoma_01_mazhezira:
   name: "Mazhezira"
   title: "Innkeeper"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1906,7 +1906,7 @@ insoma_11_mazhelo:
 insoma_12_eryo:
   name: "Eryo"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1922,7 +1922,7 @@ insoma_12_eryo:
 insoma_13_mualoba:
   name: "Mualoba"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1938,7 +1938,7 @@ insoma_13_mualoba:
 insoma_14_mutluzhaze:
   name: "Mutluzhaze"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -1971,7 +1971,7 @@ insoma_15_ehaze:
 muulautlu_01_irivva:
   name: "Irivva"
   title: "Innkeeper"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2102,7 +2102,7 @@ muulautlu_08_erga:
 muulautlu_09_jammra:
   name: "Jammra"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2118,7 +2118,7 @@ muulautlu_09_jammra:
 muulautlu_10_arorat:
   name: "Arorat"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2134,7 +2134,7 @@ muulautlu_10_arorat:
 muulautlu_11_taratrat:
   name: "Taratrat"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2366,7 +2366,7 @@ ixiumu_12_monle:
 moelra_01_mirrivta:
   name: "Mirrivta"
   title: "Innkeeper"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
   look: "Innkeeper of Moelra. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2532,7 +2532,7 @@ moelra_10_buzsa:
 moelra_11_jomemu:
   name: "Jomemu"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2548,7 +2548,7 @@ moelra_11_jomemu:
 moelra_12_entir:
   name: "Entir"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
@@ -2564,7 +2564,7 @@ moelra_12_entir:
 moelra_13_moelo:
   name: "Moelo"
   title: "Townsfolk"
-  sprite: {art: "farmer", kind: "knight"}
+  sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
