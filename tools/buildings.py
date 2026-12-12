@@ -76,6 +76,17 @@ def window(dr, img, cx, top, style):
         dr.line([cx, y0 + 2, cx, y1], fill=dark + (255,), width=2)
         dr.line([x0, y0 + 16, x1, y0 + 16], fill=dark + (255,), width=2)
         dr.rectangle([x0 - 3, y1 + 1, x1 + 3, y1 + 3], fill=light + (255,))
+    elif style == 'casement':   # glazed, four panes in a timber frame, lintel and sill in the wall's light tone
+        x0, x1, y0, y1 = cx - 11, cx + 11, top - 2, top + 28
+        dr.rectangle([x0 - 3, y0 - 4, x1 + 3, y0 - 1], fill=light + (255,))
+        dr.rectangle([x0 - 1, y0, x1 + 1, y1], fill=(58, 40, 26, 255))
+        dr.rectangle([x0 + 2, y0 + 3, x1 - 2, y1 - 3], fill=(44, 58, 70, 255))
+        for gx, gy in ((x0 + 3, y0 + 4), (cx + 2, y0 + 4)):
+            dr.line([gx, gy + 6, gx + 4, gy], fill=(128, 156, 170, 255), width=2)
+        dr.line([cx, y0 + 2, cx, y1 - 2], fill=(58, 40, 26, 255), width=2)
+        dr.line([x0 + 2, (y0 + y1) // 2, x1 - 2, (y0 + y1) // 2], fill=(58, 40, 26, 255), width=2)
+        dr.rectangle([x0 - 4, y1 + 1, x1 + 4, y1 + 4], fill=light + (255,))
+        dr.line([x0 - 4, y1 + 5, x1 + 4, y1 + 5], fill=dark + (255,))
     else:   # a slit, dark, under a pale lintel
         dr.rectangle([cx - 7, top - 3, cx + 7, top], fill=light + (255,))
         dr.rectangle([cx - 4, top + 1, cx + 4, top + 30], fill=(22, 20, 18, 255))
@@ -89,6 +100,14 @@ def shutters(dr, cx, top, style):
         dr.rectangle([sx, top + 1, sx + 6, top + h], fill=(74, 50, 32, 255))
         dr.rectangle([sx + 1, top + 2, sx + 5, top + h - 1], fill=(104, 72, 44, 255))
         dr.line([sx + 1, top + h // 2, sx + 5, top + h // 2], fill=(64, 42, 26, 255))
+
+def flowerbox(dr, cx, y):
+    """A planter under the sill, flowers in it (variant 2)."""
+    dr.rectangle([cx - 14, y + 6, cx + 14, y + 12], fill=(92, 62, 38, 255))
+    dr.line([cx - 14, y + 12, cx + 14, y + 12], fill=(60, 40, 24, 255))
+    for i, c in enumerate([(70, 120, 50), (196, 70, 64), (70, 120, 50), (232, 196, 90), (70, 120, 50), (196, 70, 64), (70, 120, 50)]):
+        x = cx - 12 + i * 4
+        dr.rectangle([x, y + 2 + (i % 2), x + 3, y + 6], fill=c + (255,))
 
 def darken(img, x0, x1, y0, y1, k0, k1):
     """Multiply the opaque pixels of rows y0..y1 by a factor running k0 to k1."""
@@ -168,17 +187,20 @@ def building(kit, w, d, door, variant=0, storeys=1):
     if extra:
         plain = Image.new('RGBA', (W, H)); walls(kit, w, d, [], 'none', plain, at)
         out = taller(out, plain, fb, extra); fb += extra
+    # Windows (the user, 2026-12-12: slits read as black holes): glazed casements, but the kit's arches stand, and a
+    # doorless tower keeps arrow slits. `none` in the kit means only that its pieces carry none.
     style = kit.get('windows', 'slit')
+    style = 'arch' if style == 'arch' else 'slit' if door == 'none' and w <= 2 else 'casement'
     dr = ImageDraw.Draw(out)
     for x in range(w):
         if x in cols or (w >= 4 and x in (0, w - 1) and door == 'none'): continue
-        if any(abs(x - c) == 0 for c in cols): continue
-        # Two windows in three squares (ART-IMPROVEMENT.md C6: one a square read as a grate); the gap moves with the
-        # variant, so neighbours built from one kit don't repeat one facade (2026-12-12).
-        if (x + variant) % 3 == 2: continue
+        # Fronts four or more wide: two windows in three squares (ART-IMPROVEMENT.md C6: one a square read as a
+        # grate), the gap moving with the variant; narrower: a window each side of the door (2026-12-12).
+        if w >= 4 and (x + variant) % 3 == 2: continue
         cx, top = MX + x * CELL + CELL // 2, fb - CELL * 2 + 30
         window(dr, out, cx, top, style)
-        if variant % 2 and style != 'none': shutters(dr, cx, top, style)
+        if variant % 4 in (1, 3) and style != 'slit': shutters(dr, cx, top, style)
+        elif variant % 4 == 2 and style != 'slit': flowerbox(dr, cx, top + 30)
     # Weight at the foot and under the eaves (2026-12-12): the front face darkens over its last few pixels where it
     # meets the ground, and under the roof's edge, so a building sits on the street and its roof overhangs.
     eave = MY + d * CELL - LIFT
