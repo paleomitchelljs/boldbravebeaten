@@ -15,8 +15,10 @@ karvar_shrines ghost stalemate). World 2026-12-11: "Light and vision" built (car
 (`docs/world/HANDOFF.md`). Waiting on the user: walk dark dungeons (torches, which places `lit`), say where houses
 still pop, the rest of the "cell transitions" note, houses-look-like-tiles. World PLAN 6.3-6.4 done 2026-12-11 (tiler
 `seam` decor: verges on every paving set; ART-IMPROVEMENT log). 6.5: group 1 (town figures, 112) and rows 1-2 (western townsfolk, recurring monsters, 146) made and wired 2026-12-11, dried keeper remade (13), balance 1079 (ledger "Cycle of 2026-12-11"). Bestiary https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`tools/bestiary.js`, copy `notes/bestiary.html`). Pre-PixelLab creature sheets archived 2026-12-11 (`art/archive/`); Drake, Wyvern, Giant constrictor, Giant rat now stock figures (SPRITES.md "archive" rows); Ogre wears `hill-giant`. Waiting on the user: rows 3-4 of the ranking (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures; 6.7 (roll-out,
-≤ 1000) largely done by ART-IMPROVEMENT: close it or name sets. Without a ruling: world HANDOFF open items (cold rule
-with melee; DUNGEONS flags tidy).
+≤ 1000) largely done by ART-IMPROVEMENT: close it or name sets. Flags tidy done 2026-12-12 (`tools/flags.js`, test
+`tests/flags.test.js`: every read flag has a setter; new NPCs `zhulu_mazhaze` Numbagagu, `imri_javar` Iitanii; Lodge
+oath topics; `palace_throne`, `old_wound` retired). Without a ruling: cold rule (Ice fortress, with melee: OVERWORLD §6),
+then quests on the built places (DUNGEONS "Quests and flags"; 124 set-never-read flags are their hooks).
 
 0. **Art improvement (the user's brief, 2026-12-08):** `docs/world/ART-IMPROVEMENT.md` Order all closed (2026-12-09):
    S, A, B, C, R (R1, R7 dropped), G (G1 shoals, G2 beach by relief, G3 spits, G4 decor `gap`, G5 dry buffers, G6
@@ -30,7 +32,7 @@ with melee; DUNGEONS flags tidy).
    playing them.
 2. All 14 DUNGEONS rows built, Ingouma 3-4 and Labyrinth 3-4 included (2026-12-07). Next, in order: the user plays
    the new dungeons (world HANDOFF lists each); the cold rule for the Ice fortress (Ruling 1; with the melee track);
-   then the flags tidy (`docs/world/DUNGEONS.md` loose flags) and quests on the built places (encounters and quests
+   flags tidy done 2026-12-12; then quests on the built places (encounters and quests
    after the world, per the user 2026-12-05).
    Pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks in 2-thick walls), interiors relinked and repopulated per the bible,
    maps kept unless broken, NPCs for the court, giants-style docile groups where a fight is not the point, tiers

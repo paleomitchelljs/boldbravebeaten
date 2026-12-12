@@ -104,6 +104,7 @@ Holdovers rewritten from the bible (AUDIT): `temple_waters` (Drowned Banks, Ysa)
 
 - `ntaba_eater_dead` closes the Rite and the village's trust; opens the Patient's missionary a year on.
 - Standing: faction `ntaba`; `ntaba_hated` after the Eye is stolen or a body is burned.
+- 2026-12-12: `palace_throne` and `old_wound` retired (Ysa's four topics too; flags `venril_dead`, `avatar_dead` had no setter). Lore notes keep their flags.
 - `old_wound` (epic): `avatar_dead` goes (the Avatar is gone); `read_palace_frieze` maps to the mural gallery; epic itself is rewritten from the bible's epics, not here.
 - Ties to carry: Ngoumigami library (the route: envoy dispatches), Nsouga (way in), Ibrati tomb (Lodge muster), Ingouma Wall of Names and Shegambea's roll (names for the Rite).
 

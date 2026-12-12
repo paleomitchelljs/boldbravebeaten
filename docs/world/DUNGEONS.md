@@ -29,18 +29,18 @@ Per-plan rulings: defaults, no asking (the user, 2026-12-05). World built and po
 |---|---|
 | Water | `wading` (slow) or blocking only; swimming only if a plan needs it. |
 | Calendar | Plan one (PLAN 5.0). Named nights (Moon Night, Ihizingo's eleven, salvage sale) run on it, not on loose flags. |
-| Flags | Loose flags fine; each listed below, tidied once the world is built. |
+| Flags | Loose flags fine. Tidied 2026-12-12: `tools/flags.js` audits; every read flag has a setter. |
 | Factions | Add as many as the plans need. |
 | Balance | Broad strokes only. Retiers (minotaur, sarnak, venril, …) wait; spectre retune approved. |
 | Werewolves | Cursed people, not fauna: fine on W1. |
 | Art | PixelLab order: world tiles, animate needed sprites, sprite list to the user (they generate; then animate), the White last. |
 
-## Loose flags (tidy once the world is built)
-Add each new flag at build. Set by / read by.
+## Loose flags
+Add each new flag at build. Set by / read by. Audit: `node tools/flags.js` (2026-12-12: 246 flags, 0 read-never-set; 124 set-never-read, hooks for quests).
 | Flag | Set by | Read by |
 |---|---|---|
 | `ritromgago_done` | Ritromgago: Jabiku alive and stopped (dialogue) | Jabiku `join` |
-| `ibrati_lodge_standing` | quest `lodge_oath` (Ibrati plan) | Crusader `join` |
+| `slayers_oath`, `ring_cell_caught`, `ibrati_lodge_standing` | `lodge_warden` `swear` (after `slayers_oath_read`), ringcell beaten, `lodge_warden` `deed` | `deed`; Crusader `join` |
 | `kalavar_freed`, `kalavar_duel_won` | High Road D: cage lock, mud-pit champion | Kalavar `join` |
 | `cairn_paid`, `musk`, `gnoll_laughter`, `den_audience`, `audience_asked` | High Road A, B: cairn scouts, musk note, Old Tally, Mouzriira, Mboa | gnoll `peaceFlags`, Mouzriira |
 | `told_tally`, `tally_evidence`, `heir_trade_found`, `told_mouzriira_heir`, `iirajou_bargain`, `iirajou_dead`, `packmother_dead`, `den_massacre`, `griffon_found`, `mboa_quiet` | High Road A, B | topics, `packmother_asks` |
@@ -60,10 +60,10 @@ Add each new flag at build. Set by / read by.
 | `sg_moon_night`, `sg_patient_token`, `sg_thiwe_known`, `sg_gardens_known`, `sg_names_seen`, `sg_mulongas_known`, `sg_pardon_asked`, `sg_customs_known`, `sg_guest`, `sg_compact`, `sg_hoard_known`, `sg_marshal_right`, `sg_heir_named`, `sg_serves_venril`, `sg_register_named`, `sg_archive_read`, `sg_gardens_seen`, `sg_culture_taken` | Shegambea | later quests |
 | `ice_reeve_met`, `ice_gauge_books`, `ice_barjiy_pact`, `ice_lodge_found`, `rime_champion`, `ice_tunnel_known`, `ice_guest_rite`, `ice_song_read`, `ice_white_parley`, `ice_white_word`, `white_confession`, `ice_cap_held`, `kept_thawed`, `shefewule_letter`, `ice_vault_seen`, `ice_letters_read`, `winter_scale_taken` | Ice fortress | Drowned Ingouma (the Judgement), Exeomo (the Red), later quests |
 | `ig_wall_names`, `ig_choir_song`, `ig_wall_copied`, `ig_edembe_bested`, `ig_iyenja_found`, `ig_wenmar_orders`, `ig_crown_taken`, `ig_white_shape`, `ig_knots_read`, `ig_judgement`, `ig_king_rests`, `ig_tablet_read`, `ig_scouts_found` | Drowned Ingouma 3-4 | later quests |
-| `iitanii_knots_rubbed` | nothing yet (Iitanii citadel) | Quxamba `knots` |
+| `iitanii_knots_rubbed` | `imri_javar` `rubbing` (Iitanii, Frontier Post; stand-in for the citadel heist) | Quxamba `knots` |
 | `herd_asking_won`, `willing_tithe`, `mother_boon_asked`, `making_seen`, `tithe_pens_seen`, `tithe_marks_read`, `tithe_orders_seen`, `bone_shrine_seen`, `tithe_ghost_met` | Labyrinth 3-4 | later quests |
 | `first_slain_name` | Ngoumigami: Xalgoz `name` | Ritromgago's Nine-Lock Door |
-| `venril_answer_known`, `zhulu_takes_jabiku` | nothing yet (Venril, Numbagagu) | Jabiku `ritromgago_done`; the Nine-Lock Door |
+| `venril_answer_known`, `zhulu_takes_jabiku` | `venril_npc` `dragon`; `zhulu_mazhaze` `jabiku` (Numbagagu, Dragon Temple) | Jabiku `ritromgago_done`; the Nine-Lock Door |
 | `salt_long_open` | salt caves fall (force) or Jabiku's `gallery` topic | both maps |
 | `sarnak_warden_dead` | Chejeumu C2 | Chejeumu |
 

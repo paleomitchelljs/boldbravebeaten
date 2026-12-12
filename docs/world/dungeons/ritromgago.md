@@ -55,7 +55,7 @@ He joins after the dig is resolved, not the tomb. Dialogue sets `ritromgago_done
 | 5 kill | no recruit | no |
 | 6 leave him to dig | no recruit | no |
 
-His recruit square: bz_2_7 [6,58], by the Old Workings head (done at build). Setters: `jabiku_dig` topics `answer` (`venril_answer_known`) and `temple` (`zhulu_takes_jabiku`); nothing sets those two yet. His recruit level 1 vs the dig's L6-7: the gap every follower has; not planned here.
+His recruit square: bz_2_7 [6,58], by the Old Workings head (done at build). Setters: `jabiku_dig` topics `answer` (`venril_answer_known`) and `temple` (`zhulu_takes_jabiku`); set by `venril_npc` `dragon` and `zhulu_mazhaze` `jabiku` (2026-12-12). His recruit level 1 vs the dig's L6-7: the gap every follower has; not planned here.
 
 ## Reused
 Nothing built. Art: `jabiku`, `lizardfolk-warrior` (Guard), `lizardfolk-alt`/`-alt2` (pilgrims, salt workers), `lizardfolk-skeleton` (dead diggers), `mummy-lord` (the Nine), `stone-golem` tinted white (brine wardens), `Nagafen` skeleton art (the Remnant's dream), `froglok-zombie` tint (salt-mummy stand-in). Monsters: `mummy` (kin salt-mummy), `skeleton`, `stoneGolem`, `rustBeetle` (stand-in `brineCrawler`, shared with `salt_caves.md`), `militia` base (Guard), `bandit` base (riders). Tilesets: `temple/` (Spear House), `cinder/` recoloured grey-white (dig; same as salt caves), salt class (OVERWORLD §5) for the pans. Claw daggers sold to the Lodge: `ibrati_tomb.md`.

@@ -2490,7 +2490,7 @@ iitanii:
       name: The Frontier Post
       glyph: "🛡"
       blurb: A wooden post at the gate. The captain pins bounties to the wall with a knife.
-      npcs: []
+      npcs: [imri_javar]
       services: [{kind: bounty, name: "Frontier bounties"}]
   exits:
     - {to: bz_5_2, label: "Out to the frontier", arrive: C}
@@ -2685,7 +2685,7 @@ numbagagu:
       name: "The Dragon Temple"
       glyph: "🏮"
       blurb: "A small temple where a priest tends the sick."
-      npcs: []
+      npcs: [zhulu_mazhaze]
       services: [{kind: healer, name: "The dragon's mercy"}]
     - id: numbagagu_yard
       name: "The Pilgrim Yard"
@@ -4387,7 +4387,7 @@ ibrati_ribhall:
     o: {kind: note, sets: [slayers_oath_read], label: "The oath-stone", text: "The Slayers' Oath, cut deep and worn shallow by hands. Under it, newer: a list of ribs, numbered, with gaps where some have been taken."}
     k: {kind: monster, encounter: ringcell, label: "Ring diggers prying out a rib"}
   encounters:
-    ringcell: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, peaceFlags: [ring_cell_helped], text: "\"The bones go home. Stand aside.\""}
+    ringcell: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, flags: [ring_cell_caught], peaceFlags: [ring_cell_helped], text: "\"The bones go home. Stand aside.\""}
   wandering: []
   secrets: []
 

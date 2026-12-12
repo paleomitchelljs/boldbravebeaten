@@ -69,7 +69,7 @@ Target: L2-3 party handles field and cell; griffons at L4. Results to `sim/FINDI
 | layout site `ibrati` (bz_4_4), 10 × 6 glass | Rib Hall `B` -> `ibrati_ribhall`; griffons (docile, spared by default); Ring diggers (help: `ring_cell_helped`); Lodge warden (`lodge_told_ribs`); garrison (docile); glass note |
 | `ibrati_ribhall` 26 × 11, new | slayers' tombs, oath-stone (`slayers_oath_read`), Ring cell (docile, peace `ring_cell_helped`) |
 
-New monster `griffon` (art exists). Not built: glass hazard (Ruling 2), quest `lodge_oath`.
+New monster `griffon` (art exists). Not built: glass hazard (Ruling 2). 2026-12-12: no quest; `lodge_warden` `swear` (`slayers_oath`) + `deed` (`ring_cell_caught`: ringcell beaten) sets `ibrati_lodge_standing`. Other deeds (blade return, errand) later.
 
 ## Rulings (the user, 2026-12-05: all defaults)
 1. Standing flag: quest-completion flag or faction threshold on `join`? Recommend the flag via quest `lodge_oath`; no engine change.

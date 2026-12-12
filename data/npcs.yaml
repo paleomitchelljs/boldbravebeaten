@@ -261,39 +261,6 @@ warden_ysa:
       requires: {flag: banks_restored}
       sets: [told_ysa_banks]
       text: "The water is finding its way back. I can see it from the wall — the mud is wet where it hasn't been wet in years. Whether the Suracayl will treat with us now ... I think they might. You've given them a reason to."
-    - id: throne_quest
-      label: "What holds the temple palace?"
-      need: 3
-      kind: quest
-      starts: palace_throne
-      hide: {quest: palace_throne}
-      tag: mercy
-      text: "A shaman called Venril. Dead — or should be. It sits the throne and raises what it kills to stand guard. The Suracayl avoid the palace now. Even they are afraid of it."
-    - id: throne_done
-      label: "Venril is dead."
-      need: 1
-      kind: info
-      once: true
-      requires: {flag: venril_dead}
-      sets: [told_ysa_venril]
-      text: "The palace is quiet? Then maybe the Suracayl will use it again. They built it for their dead — not for one of them to stay."
-    - id: wound_quest
-      label: "The sarnaks and the Suracayl — are they related?"
-      need: 4
-      kind: quest
-      starts: old_wound
-      hide: {quest: old_wound}
-      tag: mercy
-      requires: {any: [{flag: read_sarnak_glyphs}, {flag: read_palace_frieze}]}
-      text: "One people, long ago — before the temple, before the fortress on the lake. Something broke them apart. I've seen the carvings on the temple walls: a shape with no face, coiled between two columns of the same folk going different ways. The sarnaks have a stone at their fortress. The temple has a frieze. And the giants in the mine — they know something about it too. If you're asking the question, follow it."
-    - id: wound_done
-      label: "I know what the faceless thing is."
-      need: 1
-      kind: info
-      once: true
-      requires: {flag: avatar_dead}
-      sets: [told_ysa_old_wound]
-      text: "A fear old enough to split a people in two. And the dragon kept it sleeping — not out of kindness, but because frightened things are easy to rule. You've undone a very old bargain. I don't know what comes next. But the Suracayl and the sarnaks will have to find out for themselves, without that thing between them."
     - id: dead
       label: "The barrow — what's down there?"
       need: 4
@@ -2673,6 +2640,22 @@ lodge_warden:
       kind: info
       sets: [lodge_told_ribs]
       text: "We know. A rib a month, at night. Catch them and the Lodge owes you. And the griffons: an omen, the old ones say. Don't touch them."
+    - id: swear
+      label: "Swear the Slayers' Oath"
+      need: 2
+      kind: favor
+      once: true
+      requires: {flag: slayers_oath_read}
+      sets: [slayers_oath]
+      text: "Hand on the stone. Say it as it's cut, not as it's worn. ... Good. Now you're one of ours, until you shame it."
+    - id: deed
+      label: "The rib-thieves are caught"
+      need: 1
+      kind: favor
+      once: true
+      requires: {flag: [slayers_oath, ring_cell_caught, lodge_told_ribs]}
+      sets: [ibrati_lodge_standing]
+      text: "Sworn, and you kept it. The Lodge stands by you. There's a knight at the house who's been asking for a cause."
 ring_cell:
   name: Ring diggers
   title: Of the Ring of Scale
@@ -3343,6 +3326,7 @@ venril_npc:
     - {id: hegemony, label: "The Hegemony burned your body.", need: 4, kind: info, requires: {flag: knows_letters_8896}, text: "In 9513, on the steps of my last city. They broke away in 8896 because I was dead. I laid no siege in six hundred years. Ask them who laid sieges."}
     - {id: heir, label: "Who poisoned you?", need: 6, kind: secret, requires: {flag: knows_ledger}, once: true, sets: [sg_heir_named], text: "My heir. At my own table, in 8889. I have never said his name. I rose that night in the census of my people, and I have counted them since."}
     - {id: serve, label: "Is there work at your court?", need: 5, kind: favor, requires: {flag: sg_guest}, once: true, sets: [sg_serves_venril], standing: {ntaba: 15, lantern_order: -20, hegemony_court: -15}, text: "There is. Carry my word to the cities that still think I am a war. You will be paid, and you will be hated, and you will be right."}
+    - {id: dragon, label: "What will you do with the First Slain?", need: 5, kind: info, once: true, sets: [venril_answer_known], text: "Raise it. Bound by its name, it keeps the Long Peace for me: no army, no city, no crown comes south again. Jabiku thinks it will wake as itself. It will wake as mine. I do not lie to my guests."}
     - {id: register, label: "Your soul is in the Register.", need: 8, kind: secret, requires: {flag: ng_register_found}, once: true, sets: [sg_register_named], text: "Then you have been in the Far House, and you know where to end me. Burn it, if you can answer me first."}
 asmshara:
   name: Asmshara
@@ -3614,3 +3598,41 @@ tithe_ghost:
   greeting: "Is it morning? They said we go in the morning."
   topics:
     - {id: morning, label: "Where are you going?", need: 1, kind: info, sets: [tithe_ghost_met], text: "Down the road, to the Mother. Then we will be strong and live a long time, they said. Ombeya is the bravest. She went first."}
+
+zhulu_mazhaze:
+  name: Zhulu-Mazhaze
+  title: High Priestess of the Dragon-Temple
+  faction: hegemony_temple
+  sprite: {art: dragonborn-priest, kind: priest, tint: "#b05030"}
+  glyph: "🏮"
+  look: A tall copper-red dragonborn in a white kilt and red mantle, gold paint round her eyes, her left palm a lattice of scars.
+  attrs: {WIS: 8, WIL: 9, CHA: 9, INT: 7}
+  disposition: 1
+  willingness: 2
+  courage: 8
+  patience: 7
+  temperament: [moral]
+  interests: [the First Slain, the faithful]
+  greeting: "Pilgrim or petitioner? Either way, the Temple listens."
+  topics:
+    - {id: temple, label: "What does the Temple ask?", need: 1, kind: info, text: "Dragon remains brought home to it. Pilgrims guarded on the road to Ritromgago. And the Lodge's agent in my city found."}
+    - {id: jabiku, label: "Jabiku, your old novice, is digging at Ritromgago.", need: 5, kind: favor, once: true, sets: [zhulu_takes_jabiku], standing: {hegemony_temple: 5}, text: "I cast him out for saying it should come back. ... Tell him the Temple sings, and a singer is never cast out for long. He may come home."}
+
+imri_javar:
+  name: Imri Javar
+  title: Warden of the Foundation
+  faction: ~
+  sprite: {kind: warrior, tint: "#6a5a4a"}
+  glyph: "🗝"
+  look: A careful man of middle years with the citadel's keys at his belt and lime dust on his cuffs.
+  attrs: {WIS: 7, WIL: 7, CHA: 6, INT: 8}
+  disposition: 0
+  willingness: 2
+  courage: 5
+  patience: 6
+  temperament: [venal]
+  interests: [the foundation, the old plans]
+  greeting: "The citadel is closed to the street. What do you want with it?"
+  topics:
+    - {id: footing, label: "What's under the keep?", need: 2, kind: info, text: "The first fort's footing, and older things in it. Cords of knotted shell set in the mortar. Nobody here can read them."}
+    - {id: rubbing, label: "Let us take a rubbing of the knots.", need: 5, kind: favor, once: true, sets: [iitanii_knots_rubbed], takes_gold: 20, text: "One night, one sheet of paper, and you were never here. ... There. Mind the lime."}

@@ -4,6 +4,7 @@
 - `node --test`: ~8 min idle (15 wall on the Mac). Not beside sims. Heap: `NODE_OPTIONS=--max-old-space-size=8192`.
   `tests/ui-node.test.js` may time out in the cloud container.
 - `node tools/validate.js`.
+- `node tools/flags.js [--all|--json]`: flag audit. Read-never-set fails (test `tests/flags.test.js`); set-never-read are hooks.
 - After map changes: `node tools/pace.js` (dungeon area ≈ one day), `tools/walls.js`, `tools/diagonals.js`,
   `tools/joins.js`.
 

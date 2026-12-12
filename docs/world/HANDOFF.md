@@ -28,7 +28,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Bible (`notes/bible/QUEUE.md` Open): Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit.
 
 - [ ] Starts (3.5): start blurbs are draft one-liners.
-- [ ] Followers (3.6): flags nothing sets yet: `ritromgago_done` (Jabiku topics wait on Venril/Numbagagu flags), `ibrati_lodge_standing` (no Lodge faction).
+- [x] Followers (3.6): join flags all set (2026-12-12): Jabiku via Venril `dragon` or Zhulu-Mazhaze `jabiku`; Crusader via Lodge `swear` + `deed`. No Lodge faction yet (no standing gift).
   Kalavar: cage at the mud pits, bz_7_9 [11, 29] (High Road, 2026-12-05). New Game offers every preset:
   ruled (the user, 2026-11-30): Beren, Cyrus, Lorc always pickable, not the only ones. Flags: `DUNGEONS.md` list.
 
@@ -129,7 +129,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 - [ ] Not built: Feast riot, strike event, Guard storm, Nine at dawn, Remnant, Dream stages, bones' fate, auction rivals.
 - [ ] Off tier: `shrineGuard` M 1.0 (target 0.6), `brineWarden` M 1.0 (2; two per encounter), `mujugaziRider` 0.28
   (0.6; three per encounter). Tier fields set to measured.
-- [ ] Jabiku's join setters (`venril_answer_known`, `zhulu_takes_jabiku`) have no setter. `first_slain_name`: Xalgoz.
+- [x] Jabiku's join setters built 2026-12-12 (`venril_npc` `dragon`, new `zhulu_mazhaze` in Numbagagu). `first_slain_name`: Xalgoz.
 
 ## Labyrinth (5.1 row 10, areas 1-2 built 2026-12-05)
 - [ ] User to play: site `labyrinth` (bz_4_9/bz_4_10), the Horn-Halls.

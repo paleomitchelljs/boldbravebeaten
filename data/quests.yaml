@@ -93,30 +93,6 @@ sarnak_scouts:
     - {text: "Tell Warden-Captain Irit Malo.", done_when: {flag: told_hollis_sarnaks}}
   reward: {gold: 60, xp: 120, standing: {town_watch: 10}, renown: 2}
 
-palace_throne:
-  name: The Throne in the Temple
-  giver: warden_ysa
-  faction: lantern_order
-  summary: "A dead shaman sits the throne in the temple palace and raises the fallen to serve it. Ysa has watched its light from the wall for years."
-  stages:
-    - {text: "Kill the shaman Venril in the temple palace.", done_when: {flag: venril_dead}}
-    - {text: "Tell Warden Ysa.", done_when: {flag: told_ysa_venril}}
-  reward: {gold: 40, xp: 150, standing: {ntaba: 10}, renown: 2}
-
-# ---- Epic quest: the Faceless Thing ----
-old_wound:
-  name: The Old Wound
-  giver: warden_ysa
-  faction: lantern_order
-  summary: "The sarnaks and the Suracayl were one people once. Something split them. The same something sleeps under the temple in a green orb, and the dragon in the mine keeps it asleep — for a price. Three places, three visits, and the shape of what happened."
-  stages:
-    - {text: "Read the glyph stone in the sarnak fortress on the lake.", done_when: {flag: read_sarnak_glyphs}}
-    - {text: "Find the frieze in the temple palace that tells the same story.", done_when: {flag: read_palace_frieze}}
-    - {text: "Find proof of the bargain in the fire giant citadel.", done_when: {flag: read_citadel_tablet}}
-    - {text: "Kill the faceless thing in the ritual chamber beneath the temple.", done_when: {flag: avatar_dead}}
-    - {text: "Tell Warden Ysa what you found.", done_when: {flag: told_ysa_old_wound}}
-  reward: {xp: 500, standing: {ntaba: 20}, renown: 5}
-
 # ---- The High Road pass (docs/world/dungeons/high_road_pass.md) ----
 packmother_asks:
   name: The Packmother's Asks
