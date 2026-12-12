@@ -54,3 +54,5 @@ cycle (balance ≤ 3000); check in then. Order: `docs/world/ART.md` 18 (tile pas
 world and dungeons are built (stand-ins fine). Spend only on sets the map work shows missing.
 
 **Art pass (the user, 2026-12-07):** up to 1000 of the ~2981 left, on re-rolls for the art pass (`docs/world/ART.md` "Art pass"): pilot in the ten views first, then roll out once the per-set yield is known. Stop at balance 1981.
+
+**Town figures (the user, 2026-12-11):** SPRITES.md group 1, new characters allowed for it; measure, then rank the rest. Spent 112 (balance 1238). Ledger "Cycle of 2026-12-11".

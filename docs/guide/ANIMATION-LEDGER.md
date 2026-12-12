@@ -522,3 +522,23 @@ deaths south; walks template walking-6 ×8 unless noted. Idles not made (the fig
 | The White (`the-white`, Vox 168 px) | walk ×5 (v3), bite ×5, death | 3-5 a direction. Death frames 5-6 had ice specks: frame 4 copied in | 20 + 20 + 3 |
 
 Not wired to monsters yet: the new art keys (phase 5 places them).
+
+## Cycle of 2026-12-11: town figures (SPRITES.md group 1)
+The user (2026-12-11): make group 1, measure the spend, then rank the rest. New characters allowed for this group
+only. Balance 1350 → 1238 (112).
+
+| Figure (`art.yaml`) | Made | Notes | Gens |
+|---|---|---|---|
+| `barjiy-guard` | v3 64, template walk ×8, v3 walk W | template lost the spear going W: v3 W copied into `Walk/west` by hand | 2 + 8 + 1 |
+| `iitanii-militia` | v3 64, template walk ×8, v3 walk S, E, W | template lost the halberd S, E, W; v3 kept it S, W (copied in), not E (left out of `walks`) | 2 + 8 + 3 |
+| `crown-ring-knight` | v3 64, template walk ×8 | shield gone S, SE: left out of `walks` | 2 + 8 |
+| `hegemony-elf`, `dragonborn-factor`, `dragonborn-agent` | v3 64, template walk ×8 | good | 10 each |
+| `host-knight`, `dragonborn-priest`, `lantern-brother` | v3 64, v3 walk ×8 | held things kept | 10 each |
+| `shefewule-ice` | v3 64 | standing only (frozen) | 2 |
+| `duelist` | v3 64, v3 walk ×8, thrust ×5, death | walk S/SE flourishes the rapier | 2 + 8 + 5 + 1 |
+
+Yield: 11 of 11 characters kept first try. Lessons: a figure holding a weapon gets a v3 walk (same price as template at
+64 px: 1 a direction); template walks for empty hands. v3 frames come on 84-92 px canvases: the engine centres them,
+no crop. A bad walk direction left out of `walks` plays its mirror twin or one step off (free).
+Per figure: 10 (character 2 + walk 8); a fighter +6 (strike ×5, death).
+Re-pull loses: `Barjiy_Guard` Walk/west, `Iitanii_Militia` Walk/south, west (copied from WalkFix).

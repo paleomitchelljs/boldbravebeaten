@@ -96,3 +96,14 @@ standing views only; none of these has an idle animation yet.
 | Gargoyle | `stone-gargoyle` | b095f20b-2c4a-4ec1-b48c-b9ea7c9248b3 | 76 | idle ×8, walk ×8, rake ×5, death (2026-11-30) | idle anim |
 | Ice_Giant | `ice-giant` | 2ca8dcd9-bc25-4d2c-9c79-21dfbbfbe8d1 | 100 | idle ×8, walk ×8, smash ×5, death (2026-11-30) | idle anim |
 | Vox | `the-white` | 890bfe67-9138-4e55-a704-6111610221ec | 168 | idle ×8, walk ×5 (7 frames), bite ×5, death (frames 5-6 patched) (2026-11-30) | idle anim, breath |
+| Barjiy_Guard | `barjiy-guard` | b1748779-587a-4167-aa58-5f66bdd3b61e | 64 | idle ×8, walk ×8 (W from WalkFix, by hand) (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Iitanii_Militia | `iitanii-militia` | 6edb0895-5930-4e8d-8a6e-77e2e4e6d77a | 64 | idle ×8, walk ×7 (S, W from WalkFix, by hand; no E) (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Crown_Ring_Knight | `crown-ring-knight` | 6f9fc327-ad39-4569-82cd-1239c433f2a0 | 64 | idle ×8, walk ×6 (no S, SE) (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Hegemony_Elf | `hegemony-elf` | 41b72186-6adf-4a60-87a8-d6478ab841a3 | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Host_Knight | `host-knight` | e975d9ea-fdcb-4984-9f2e-febb8cf6936b | 64 | idle ×8, walk ×8 (v3) (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Dragonborn_Factor | `dragonborn-factor` | c3b47c2d-45f6-4756-a8a7-7a4c06eea87e | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Dragonborn_Agent | `dragonborn-agent` | dead8d91-debb-4052-8440-e9a3fb5a39ee | 64 | idle ×8, walk ×8 (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Dragonborn_Priest | `dragonborn-priest` | 88655c03-326e-43d6-89f0-8cdec216118b | 64 | idle ×8, walk ×8 (v3) (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Shefewule_Ice | `shefewule-ice` | 2017643d-cd94-45d4-97b1-8804b90121b5 | 64 | idle ×8 (frozen in ice) (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Lantern_Brother | `lantern-brother` | 53ebdcef-0484-4b7b-a169-ae6e34ff9c6e | 64 | idle ×8, walk ×8 (v3) (2026-12-11, Claude: SPRITES.md group 1) | — |
+| Duelist | `duelist` | 43affe1e-4722-4400-9f79-2dcad9bbb805 | 64 | idle ×8, walk ×8 (v3), thrust ×5, death (2026-12-11, Claude: SPRITES.md group 1) | — |

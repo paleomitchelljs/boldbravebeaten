@@ -72,7 +72,7 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
 ## Town art (phase 6)
 - [x] 6.3-6.4 (2026-12-11): verges (tiler decor `seam`) on every paving set; Isdi lawns already the root grass.
   Shots `assets/wip/artpass/shots/v63/`, `v64/`. Subtle at play zoom.
-- [ ] 6.5 sprites: needs a budget. 6.7 roll-out: mostly done by ART-IMPROVEMENT; close or name sets.
+- [ ] 6.5 sprites: group 1 done 2026-12-11 (112 gens; SPRITES.md, ledger). User to rank the dungeon figures by the measured cost (10 a walker, +6 a fighter). 6.7 roll-out: mostly done by ART-IMPROVEMENT; close or name sets.
 
 ## Notes (the user, 2026-12-09; "potentially old")
 - [x] Sozhoma Scribe of the Hegemony and other town NPCs use Venril's sprite. Zhomelonga's priests now `dread-shaman`,

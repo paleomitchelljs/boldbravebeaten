@@ -1735,7 +1735,7 @@ factor_bulale:
   name: Factor Bulale-Sozho
   title: Of the Ring
   faction: merchants_guild
-  sprite: {art: lizardfolk, kind: rogue, tint: "#6a6a7a"}
+  sprite: {art: dragonborn-factor, kind: rogue}
   glyph: "⚖"
   look: An elderly dragonborn in a clerk's coat, ink to the elbow, a scale under his tongue.
   attrs: {WIS: 8, WIL: 7, CHA: 6, INT: 9}
@@ -2677,7 +2677,7 @@ ring_cell:
   name: Ring diggers
   title: Of the Ring of Scale
   faction: ~
-  sprite: {art: lizardfolk, kind: rogue, tint: "#5a6a7a"}
+  sprite: {art: dragonborn-agent, kind: rogue}
   glyph: "🦴"
   look: Diggers in dun cloaks with a sledge and a rib, working fast and looking up often.
   attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 6}
@@ -2895,7 +2895,7 @@ yozha:
   name: Mother Yozha
   title: Of the Mourners
   faction: hegemony_temple
-  sprite: {art: lizardfolk, kind: priest, tint: "#a04040"}
+  sprite: {art: dragonborn-priest, kind: priest}
   glyph: "🎐"
   look: A grey-scaled dragonborn singer with red cords braided into her crest.
   attrs: {WIS: 8, WIL: 7, CHA: 8, INT: 6}
@@ -3232,7 +3232,7 @@ lantern_watcher:
   name: Brother Isandu
   title: Of the Lantern Order, counting litters
   faction: lantern_order
-  sprite: {kind: knight, tint: "#8a7a5a"}
+  sprite: {art: lantern-brother, kind: knight}
   glyph: "🏮"
   look: A tired man in a waxed cloak, a hooded lantern and a tally-stick notched past counting.
   attrs: {WIS: 7, WIL: 8, CHA: 5, INT: 7}
@@ -3499,7 +3499,7 @@ shefewule:
   name: Shefewule
   title: A Ring courier, frozen in the Garden
   faction: wilds
-  sprite: {art: lizardfolk, kind: knight, tint: "#c0d8f0"}
+  sprite: {art: shefewule-ice, kind: knight}
   glyph: "🧊"
   look: A dragonborn in a courier's harness inside a block of clear ice, a sealed letter-case at his hip. His eyes move.
   attrs: {WIS: 6, WIL: 8, CHA: 6, INT: 7}

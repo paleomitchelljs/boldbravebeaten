@@ -95,7 +95,7 @@ brute:
 duelist:
   faction: cutthroats
   name: Duelist
-  sprite: {kind: rogue, tint: "#9a7a9a"}
+  sprite: {art: duelist, kind: rogue}
   primary: [DEX, SPD]
   weak: [STR]
   skills: [{melee: 3, evasion: 2, anticipation: 2, deception: 1}, {melee: 5, evasion: 3, anticipation: 3, deception: 3}, {melee: 7, evasion: 4, anticipation: 5, deception: 4}]

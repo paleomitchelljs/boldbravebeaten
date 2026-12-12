@@ -14,21 +14,26 @@ Character sprites wanted, and what stands in now. PixelLab rules and budget: `PI
 - Unsure (ask): `warrior-woman` (11 NPC uses), `hooded-knight`, `hooded-thief`, `thief`, `spellblade`,
   `wolfpack-bandit` are `party: true` but unnamed. Not marked hero.
 
-## Moved off hero art (2026-12-07): to generate
-| Who | Where | Was | Placeholder | Want |
+## Moved off hero art (2026-12-07): done 2026-12-11
+All made and wired (`art.yaml` keys below; ledger "Cycle of 2026-12-11"; 112 generations).
+
+| Who | Where | Was | Now | Want |
 |---|---|---|---|---|
-| Watchman, Man-at-arms | Isdi (`cities.yaml` people) | `crusader` | `knight` kind | Barjiy town guard: steel cap, blue-grey tabard with the prince's banner, spear |
-| Militia guard, Knight of the Crown Ring | Iitanii | `crusader` | `knight` kind | Iitanii militia: padded coat, kettle helm, halberd; knight in ring-marked surcoat |
-| Elf | Zhomelonga | `aela` | `rogue` kind | Elf of the Hegemony quarter: long coat, hood down, pale |
-| Host knight | Ixiumu | `krump` | `froglok` | Froglok knight of the Host: lily-pad plate, reed lance |
-| Factor Bulale | npc `factor_bulale` | `dragonborn-blue` | `lizardfolk` grey | Dragonborn factor: merchant's coat, ledger |
-| Ring cell agent | npc `ring_cell` | `dragonborn-blue` | `lizardfolk` slate | Dragonborn agent, plain hooded cloak |
-| Yozha | npc `yozha` (Ritromgago) | `dragonborn-blue` | `lizardfolk` red | Dragonborn rite-priest, red vestments |
-| Shefewule | npc `shefewule` (Ice fortress) | `dragonborn-blue` | `lizardfolk` ice tint | Dragonborn courier in harness, frozen in clear ice (a prop pose) |
-| Brother Isandu | npc `lantern_watcher` (Shegambea) | `crusader` | `knight` kind | Lantern Order brother: waxed cloak, hooded lantern, tally-stick |
-| Duelist | foe `duelist` | `cyrus` | `rogue` kind | Hired duelist: rapier, slashed doublet |
+| Watchman, Man-at-arms | Isdi (`cities.yaml` people) | `crusader` | `barjiy-guard` | Barjiy town guard: steel cap, blue-grey tabard with the prince's banner, spear |
+| Militia guard, Knight of the Crown Ring | Iitanii | `crusader` | `iitanii-militia`, `crown-ring-knight` | Iitanii militia: padded coat, kettle helm, halberd; knight in ring-marked surcoat |
+| Elf | Zhomelonga | `aela` | `hegemony-elf` | Elf of the Hegemony quarter: long coat, hood down, pale |
+| Host knight | Ixiumu | `krump` | `host-knight` | Froglok knight of the Host: lily-pad plate, reed lance |
+| Factor Bulale | npc `factor_bulale` | `dragonborn-blue` | `dragonborn-factor` | Dragonborn factor: merchant's coat, ledger |
+| Ring cell agent | npc `ring_cell` | `dragonborn-blue` | `dragonborn-agent` | Dragonborn agent, plain hooded cloak |
+| Yozha | npc `yozha` (Ritromgago) | `dragonborn-blue` | `dragonborn-priest` | Dragonborn rite-priest, red vestments |
+| Shefewule | npc `shefewule` (Ice fortress) | `dragonborn-blue` | `shefewule-ice` | Dragonborn courier in harness, frozen in clear ice (a prop pose) |
+| Brother Isandu | npc `lantern_watcher` (Shegambea) | `crusader` | `lantern-brother` | Lantern Order brother: waxed cloak, hooded lantern, tally-stick |
+| Duelist | foe `duelist` | `cyrus` | `duelist` | Hired duelist: rapier, slashed doublet |
 
 ## Dungeon needs (from the plans' Monsters and NPCs tables; all have stand-ins)
+Cost from group 1 (64 px v3): 10 a walker (character 2, walk 8), +6 a fighter (strike ×5, death). Larger figures and
+non-humanoids (wyrm, crab, eel, elemental) more: v3 above 90 px 3+, pro rotate from a drawn sprite 10-25, animation
+by canvas.
 Order: town people first (seen most), then each dungeon's selling figure.
 
 | Plan | Who | Want | Stand-in |

@@ -1,0 +1,36 @@
+{
+  "group_id": "9b4fabf0-2ac7-433c-82b1-cb524d1d6208",
+  "states": [
+    {
+      "character": {
+        "id": "2017643d-cd94-45d4-97b1-8804b90121b5",
+        "name": "Idle",
+        "prompt": "Dragonborn courier frozen solid inside a block of clear pale-blue ice: a reptilian humanoid with a dragon head and frost-white scales, wearing a leather courier harness with straps and a satchel, standing stiff, encased in translucent ice with frost on top.",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-12T01:09:34.376777+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T01:12:11.762805"
+}
