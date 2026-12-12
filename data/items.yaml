@@ -52,7 +52,7 @@ goods:
   herbs:
     {name: Hedge herbs, kind: component, value: 3, rarity: common, component: {kind: herb, grade: 1, trait: mending}, blurb: "A ritual component."}
   silverDust:
-    {name: Silver dust, kind: component, value: 30, rarity: rare, component: {kind: silver, grade: 2, trait: keen}, blurb: "A ritual component; expensive."}
+    {name: Silver dust, kind: component, value: 30, rarity: rare, component: {kind: silver, grade: 2, traits: [keen, lasting]}, blurb: "A ritual component; expensive."}
   silver_chalice:
     {name: Silver chalice, kind: trade, value: 120, rarity: rare, blurb: "Tarnished, heavy."}
   gem_small:
@@ -164,7 +164,7 @@ goods:
   spider_venom:
     {name: Spider venom, kind: part, component: {kind: venom, grade: 2, trait: venom}, value: 18, rarity: uncommon, blurb: "Milked from a giant spider's fangs. Do not breathe over it."}
   troll_blood:
-    {name: Troll blood, kind: part, component: {kind: blood, grade: 2, trait: lasting}, value: 25, rarity: uncommon, blurb: "Black, and the stopper keeps working loose: it tries to knit."}
+    {name: Troll blood, kind: part, component: {kind: blood, grade: 2, traits: [lasting, mending]}, value: 25, rarity: uncommon, blurb: "Black, and the stopper keeps working loose: it tries to knit."}
   obsidian:
     {name: Obsidian shard, kind: component, component: {kind: stone, grade: 2, trait: wild}, value: 15, rarity: uncommon, blurb: "Volcanic glass, edge like a razor."}
   moonpetal:
@@ -177,16 +177,16 @@ goods:
     {name: Jade, kind: component, component: {kind: gem, grade: 2, trait: steady}, value: 35, rarity: uncommon, blurb: "Green and cool, river-worn."}
   # Gems of the first water: hoards, mines, the great cities' jewellers.
   ruby:
-    {name: Ruby, kind: component, component: {kind: gem, grade: 3, trait: ember}, value: 150, rarity: rare, blurb: "Pigeon's-blood red, cut."}
+    {name: Ruby, kind: component, component: {kind: gem, grade: 3, traits: [ember, potent]}, value: 150, rarity: rare, blurb: "Pigeon's-blood red, cut."}
   sapphire:
-    {name: Sapphire, kind: component, component: {kind: gem, grade: 3, trait: rime}, value: 150, rarity: rare, blurb: "Deep blue, cut."}
+    {name: Sapphire, kind: component, component: {kind: gem, grade: 3, traits: [rime, potent]}, value: 150, rarity: rare, blurb: "Deep blue, cut."}
   diamond:
-    {name: Diamond, kind: component, component: {kind: gem, grade: 3, trait: potent}, value: 250, rarity: very rare, blurb: "Small, flawless, very hard to come by."}
+    {name: Diamond, kind: component, component: {kind: gem, grade: 3, traits: [potent, steady, far]}, value: 250, rarity: very rare, blurb: "Small, flawless, very hard to come by."}
   # Potent: from bosses and the rarest beasts.
   dragon_blood:
-    {name: Dragon blood, kind: part, component: {kind: blood, grade: 3, trait: ember}, value: 300, rarity: very rare, blurb: "It glows in the vial and is never cold."}
+    {name: Dragon blood, kind: part, component: {kind: blood, grade: 3, traits: [ember, potent, wild]}, value: 300, rarity: very rare, blurb: "It glows in the vial and is never cold."}
   griffon_feather:
-    {name: Griffon feather, kind: part, component: {kind: feather, grade: 3, trait: far}, value: 120, rarity: rare, blurb: "Bronze barbs, a forearm long. It lifts in still air."}
+    {name: Griffon feather, kind: part, component: {kind: feather, grade: 3, traits: [far, quick]}, value: 120, rarity: rare, blurb: "Bronze barbs, a forearm long. It lifts in still air."}
 
   # ---- Body parts (the user, 2026-11-09): cut from the fallen (monsters.yaml parts), for crafting and spells later.
   rat_tail:
@@ -210,17 +210,17 @@ goods:
   gator_hide:
     {name: Alligator hide, kind: part, value: 14, rarity: uncommon, component: {kind: scale, grade: 1, trait: steady}, blurb: "Ridged and heavy."}
   golem_clay:
-    {name: Golem clay, kind: part, value: 12, rarity: uncommon, component: {kind: clay, grade: 3, trait: lasting}, blurb: "Clay that still holds a shape it was told to."}
+    {name: Golem clay, kind: part, value: 12, rarity: uncommon, component: {kind: clay, grade: 3, traits: [lasting, steady]}, blurb: "Clay that still holds a shape it was told to."}
   golem_stone:
-    {name: Golem stone, kind: part, value: 16, rarity: uncommon, component: {kind: stone, grade: 3, trait: steady}, blurb: "A shard of a stone body, carved with words."}
+    {name: Golem stone, kind: part, value: 16, rarity: uncommon, component: {kind: stone, grade: 3, traits: [steady, potent]}, blurb: "A shard of a stone body, carved with words."}
   golem_core:
-    {name: Golem core, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3, trait: potent}, blurb: "The iron heart that moved a golem."}
+    {name: Golem core, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3, traits: [potent, lasting]}, blurb: "The iron heart that moved a golem."}
   bone_dust:
     {name: Bone dust, kind: part, value: 4, rarity: common, component: {kind: bone, grade: 1, trait: grave}, blurb: "Ground from the bones of the risen."}
   ectoplasm:
-    {name: Ectoplasm, kind: part, value: 30, rarity: rare, component: {kind: essence, grade: 2, trait: grave}, blurb: "Cold, pale and slow to dry."}
+    {name: Ectoplasm, kind: part, value: 30, rarity: rare, component: {kind: essence, grade: 2, traits: [grave, keen]}, blurb: "Cold, pale and slow to dry."}
   avatar_ichor:
-    {name: Black ichor, kind: part, value: 120, rarity: very rare, component: {kind: blood, grade: 3, trait: wild}, blurb: "What ran in the Avatar of Fear. It is still afraid."}
+    {name: Black ichor, kind: part, value: 120, rarity: very rare, component: {kind: blood, grade: 3, traits: [wild, grave]}, blurb: "What ran in the Avatar of Fear. It is still afraid."}
   goblin_blood:
     {name: Fire goblin blood, kind: part, value: 5, rarity: common, component: {kind: blood, grade: 1, trait: ember}, blurb: "Warm in the vial long after it is drawn."}
   beetle_chitin:
@@ -232,7 +232,7 @@ goods:
   steam_essence:
     {name: Steam essence, kind: part, value: 25, rarity: uncommon, component: {kind: essence, grade: 2, trait: quick}, blurb: "Mist that will not leave its bottle."}
   drake_scale:
-    {name: Drake scale, kind: part, value: 30, rarity: rare, component: {kind: scale, grade: 2, trait: ember}, blurb: "A red scale the size of a palm."}
+    {name: Drake scale, kind: part, value: 30, rarity: rare, component: {kind: scale, grade: 2, traits: [ember, lasting]}, blurb: "A red scale the size of a palm."}
   clockwork_gear:
     {name: Clockwork gears, kind: part, value: 15, rarity: uncommon, blurb: "Bronze teeth and springs, finely cut."}
   kobold_scale:
@@ -242,9 +242,9 @@ goods:
   orc_tusk:
     {name: Orc tusk, kind: part, value: 5, rarity: common, component: {kind: bone, grade: 1}, blurb: "Yellow and chipped."}
   giant_blood:
-    {name: Fire giant blood, kind: part, value: 45, rarity: rare, component: {kind: blood, grade: 2, trait: ember}, blurb: "It smokes in the cold."}
+    {name: Fire giant blood, kind: part, value: 45, rarity: rare, component: {kind: blood, grade: 2, traits: [ember, potent]}, blurb: "It smokes in the cold."}
   shade_ash:
-    {name: Shade ash, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3, trait: grave}, blurb: "Red ash that drifts upward."}
+    {name: Shade ash, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3, traits: [grave, ember]}, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
   slayer_hilt:
     {name: "Tumbexa's hilt", kind: trinket, value: 80, rarity: rare, text: "A dragon-head hilt, the blade long gone. Eireirewa work.", blurb: "The slayer's hilt from the Silt Halls; the Lodge would know it."}
@@ -285,13 +285,13 @@ goods:
   pay_tag:
     {name: Notched pay-tag, kind: trade, value: 2, rarity: common, blurb: "Bronze, notched for every pay-day missed. An orc without one is shamed."}
   dragon_scale:
-    {name: Dragon scale, kind: part, value: 400, rarity: very rare, component: {kind: scale, grade: 3, trait: lasting}, blurb: "A scale like a black-red shield, warm to the touch."}
+    {name: Dragon scale, kind: part, value: 400, rarity: very rare, component: {kind: scale, grade: 3, traits: [lasting, steady, ember]}, blurb: "A scale like a black-red shield, warm to the touch."}
 
 components:
   # Grades and kinds of spell components (docs/magic/OVERHAUL.md). Spells (M2) ask for a kind at a grade.
   grades: {1: common, 2: moderate, 3: potent}
   # Traits (the user, 2026-12-12: reagents as in Elder Scrolls alchemy, one consistent effect in every spell; never shown
-  # in a menu): a good's `component.trait`. A prep made with it carries the effect, whatever the spell: `afflict` a
+  # in a menu): a good's `component.trait`; a rare or potent one may carry several (`traits: [..]`, the user 2026-12-12). A prep made with it carries the effect, whatever the spell: `afflict` a
   # condition on whoever the spell's blow hits, `mag` added, `beatsMult` on its beats, `range` added to a ranged reach,
   # `ticksMult` on its ticks, `contest` added to the caster's side, `backlash` added to the backlash number, `mend`
   # stamina back to the caster as it is cast. A prep's traits count once each.

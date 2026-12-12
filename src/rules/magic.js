@@ -119,9 +119,8 @@
   function reagentTraits(goods) {
     const out = { mag: 0, beatsMult: 1, range: 0, ticksMult: 1, contest: 0, backlash: 0, mend: 0, afflicts: [] };
     const seen = new Set();
-    for (const g of goods || []) {
-      const t = Items().traitOf(g);
-      if (!t || seen.has(t.id)) continue;
+    for (const g of goods || []) for (const t of Items().traitsOf(g)) {
+      if (seen.has(t.id)) continue;
       seen.add(t.id);
       out.mag += t.mag || 0; out.range += t.range || 0; out.contest += t.contest || 0; out.backlash += t.backlash || 0; out.mend += t.mend || 0;
       if (t.beatsMult) out.beatsMult *= t.beatsMult;

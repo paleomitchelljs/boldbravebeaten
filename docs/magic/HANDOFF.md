@@ -27,7 +27,8 @@ Plan: `PLAN.md`. Full text: `archive/docs/HANDOFF-to-2026-11-29.md`.
 - [ ] M3 defaults to confirm: preps live on their maker (`c.preps`), not the shared pack; a new hero starts with 2 of
   each spell known; Channel now pours stamina into an ally (no pools to fill); Overchannel casts an unprepped known
   spell for 2 harm a tier; feats' old `cost` and gear `prepCut` and Familiar cut prep time; backlash against tier x 2.
-- [ ] Reagent traits (OVERHAUL.md "Reagents", 2026-12-12) to confirm: one trait a good, the table, once a prep, charges and monsters without. Not built: books, an Alchemy read, kind lists following traits.
+- [ ] Spell ranges lengthened (sim/FINDINGS.md "Spell range", 2026-12-12). To rule: level 8 archers still win 100% (a broadhead to the head v a burn wound 1): bolt magnitude by level or Arcane, or aimed spell bolts.
+- [ ] Reagent traits (OVERHAUL.md "Reagents", 2026-12-12) to confirm: the table, once a prep (one a good relaxed for rare ones: the user 2026-12-12), charges and monsters without. Not built: books, an Alchemy read, kind lists following traits.
 - [ ] Ritual components (`CONFIG.ritual.components`: ink, candle, chalk...) are still apart from the spell components
   goods; fold in at M7.
 - [ ] M4 defaults to confirm: Quick Prep and Thrift 2 ranks each from novice, needing the school feat; signatures gated at learning only (prep and cast of a known one need nothing more); monsters exempt; Hexer dropped, Blessing and Cleansing now double durations, Firestorm +2 magnitude; Enchantment's tree has only the school three.

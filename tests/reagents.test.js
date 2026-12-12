@@ -8,7 +8,13 @@ const fresh = () => { Rand.seed(4); return World.create(World.presetParty(), { l
 
 test('reagents: every trait a good names is defined; traits change the prep the same way in any spell', () => {
   const { goods, components } = Content.world.items;
-  for (const [id, g] of Object.entries(goods)) if (g.component && g.component.trait) assert.ok(components.traits[g.component.trait], `${id}: trait ${g.component.trait}`);
+  for (const [id, g] of Object.entries(goods)) if (g.component) for (const t of [].concat(g.component.traits || [], g.component.trait || [])) assert.ok(components.traits[t], `${id}: trait ${t}`);
+  // Several traits only on a rare reagent (the user, 2026-12-12).
+  for (const [id, g] of Object.entries(goods)) if (g.component && [].concat(g.component.traits || []).length > 1) assert.ok(g.component.grade >= 2 && ['rare', 'very rare', 'uncommon'].includes(g.rarity), `${id}: several traits on a common reagent`);
+  assert.deepEqual(Items.traitsOf('dragon_blood').map((t) => t.id), ['ember', 'potent', 'wild']);
+  const db = Magic.reagentTraits(['dragon_blood', 'wood_twig']);
+  assert.equal(db.afflicts.length, 1, 'ember once, though twice in the prep');
+  assert.equal(db.mag, Items.traitsOf('dragon_blood').reduce((n, t) => n + (t.mag || 0), 0));
   const w = fresh();
   const a = World.party(w)[0];
   a.skills.arcane = 3; a.spells = ['fire_bolt', 'frost_bolt', 'stone_shot']; a.preps = {};

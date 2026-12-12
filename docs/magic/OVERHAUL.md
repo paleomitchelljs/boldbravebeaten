@@ -49,7 +49,7 @@ under the effects; never spelled out in a menu; in-game books on it later, not a
 | Part | Rule |
 |---|---|
 | Slot | Unchanged: a spell asks for kinds (`blood`, `stone/2`); any good of the kind at or above the grade fills it |
-| Trait | `items.yaml` `components.traits`; a good's `component.trait`, one each **D**. 49 of 56 carry one; the plainest commons none |
+| Trait | `items.yaml` `components.traits`; a good's `component.trait`, one each; rare and potent reagents several (`traits`, the user 2026-12-12: 16 goods, two or three). 49 of 56 carry one or more; the plainest commons none |
 | Effect | Same in every spell: ember, rime, spark, venom, grave afflict burning, frostbite, shocked, poisoned, withering on whoever the blow hits; potent +1 mag; wild +2 mag, backlash +2; lasting beats x1.5; far +2 range (ranged only); quick ticks x0.8; keen +1 contest; steady backlash -2; mending 3 stamina to the caster on casting **D** |
 | Stacking | Each trait once a prep **D** |
 | Prep | Key `id[+boost]~good.good`: the trait-bearing goods used. Charges, binds, monster preps: none **D** |

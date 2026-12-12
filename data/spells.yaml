@@ -21,27 +21,30 @@ schools:
   mysticism: Mysticism
 
 shapes:
-  bolt: {mag: 6, range: [1, 6]}            # a blow at one target, through the combat engine
-  area: {mag: 4, range: [0, 6], ticks: 10}     # everyone within the radius of a square (aimed at yourself: round you)
-  ground: {mag: 1, range: [1, 8], radius: 1, beats: 3}
-  wall: {mag: 1, range: [1, 6], length: 3, beats: 3, ticks: 10}
-  terrain: {mag: 0, range: [1, 6], length: 1, ticks: 10}
+  # Ranges (the user, 2026-12-12: spells reach too short; archers far outdid casters): bolts and banes 12 (a bow's),
+  # areas, walls and minds 10, ally spells 6. Touch shapes (rune, revive, drain, give, channel) and spells with their own
+  # `range` (Blight Touch) stay at 1. sim/FINDINGS.md "Spell range".
+  bolt: {mag: 6, range: [1, 12]}            # a blow at one target, through the combat engine
+  area: {mag: 4, range: [0, 10], ticks: 10}     # everyone within the radius of a square (aimed at yourself: round you)
+  ground: {mag: 1, range: [1, 12], radius: 1, beats: 3}
+  wall: {mag: 1, range: [1, 10], length: 3, beats: 3, ticks: 10}
+  terrain: {mag: 0, range: [1, 10], length: 1, ticks: 10}
   rune: {mag: 5, range: [0, 1], radius: 0, ticks: 10}  # waits unseen on a square till someone steps on it
-  bane: {mag: 1, range: [1, 8], beats: 3}
-  boon: {mag: 1, range: [0, 2], beats: 3, ticks: 5}
-  mind: {mag: 1, range: [1, 6], beats: 2}
-  restore: {mag: 1, range: [0, 2], ticks: 5}
+  bane: {mag: 1, range: [1, 12], beats: 3}
+  boon: {mag: 1, range: [0, 6], beats: 3, ticks: 5}
+  mind: {mag: 1, range: [1, 10], beats: 2}
+  restore: {mag: 1, range: [0, 6], ticks: 5}
   revive: {mag: 0, range: [0, 1], ticks: 10}
   drain: {mag: 4, range: [1, 1]}
   give: {mag: 4, range: [0, 1]}
-  ward: {mag: 2, range: [0, 2], beats: 3, ticks: 5}
-  blink: {mag: 0, range: [1, 4], ticks: 5}
-  raise: {mag: 0, range: [1, 4], ticks: 15}
-  summon: {mag: 3, range: [1, 4], beats: 4, ticks: 15}
-  dispel: {mag: 0, range: [0, 6], radius: 1, ticks: 5}
-  banish: {mag: 0, range: [1, 6], ticks: 10}
+  ward: {mag: 2, range: [0, 6], beats: 3, ticks: 5}
+  blink: {mag: 0, range: [1, 6], ticks: 5}
+  raise: {mag: 0, range: [1, 6], ticks: 15}
+  summon: {mag: 3, range: [1, 6], beats: 4, ticks: 15}
+  dispel: {mag: 0, range: [0, 10], radius: 1, ticks: 5}
+  banish: {mag: 0, range: [1, 10], ticks: 10}
   channel: {mag: 4, range: [0, 1], ticks: 5}
-  see: {mag: 0, range: [0, 6], radius: 2, ticks: 5}
+  see: {mag: 0, range: [0, 10], radius: 2, ticks: 5}
 
 elements:
   fire: {element: fire, name: Fire, onHit: {cond: burning, beats: 2}}

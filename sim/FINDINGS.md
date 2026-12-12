@@ -3129,3 +3129,19 @@ Jabiku's casts a fight (L1, mines / hall / court2): Heal .52/.24/.75, Mending Ci
   them; Jabiku's Drain Life never cast at them). Not looked into: by design (needs a bane or a ward), or an AI gap.
 - No change made. Open for the user: a healer worth less than a fighter at L1 is fine (preparation over level), or
   give Heal more (the Healing ruling: prevent death, restore CON).
+
+## Spell range (the user, 2026-12-12)
+The user: spells reach too short; archers far outdo casters. `spells.yaml` shapes: bolt, bane, ground 6/8 -> 12; area,
+wall, terrain, mind, dispel, banish 6 -> 10; boon, restore, ward 2 -> 6; blink, raise, summon 4 -> 6. Touch kept.
+`sim/arena.js --keys light/archery,unarmored/mage,unarmored/cleric`, open field 20x12, n 40, archer's wins:
+
+| Level | v fire mage before | after | v life mage before | after |
+|---|---|---|---|---|
+| 1 | 100% | 68% | 85% | 85% |
+| 5 | 100% | 70% | 93% | 93% |
+| 8 | 100% | 100% | 100% | 100% |
+
+n 20 at level 5, the mage against melee (sellsword, two-hander) and every melee pairing: unchanged. Close quarters
+unchanged. Level 8 (`arena-inspect.js unarmored/mage light/archery open 2 --level 8`): Far Shot puts the bow at 16;
+a broadhead to the bare head is vital (stun, bleed), a fire bolt that lands does a burn wound 1. The gap there is what
+a hit does, not range. Not tuned: the user to rule (bolt magnitude by level? bare-head aim for spells?).
