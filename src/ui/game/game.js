@@ -129,7 +129,17 @@
     const from = w.explore ? { place: w.place, x: w.explore.x, y: w.explore.y } : null;
     Explore.enter(w, def.to, def.at || '<', from);
     save();
-    go('explore');
+    // Across the open world from one place to the one beside it: the same view, the party and the trail behind it
+    // moved into the new place's squares, so the walk runs on (no new view, no fresh line-up).
+    const was = from && G.Content.world.places[from.place];
+    if (opts && opts.cross && Game.screen === 'explore' && Game.ui.mv && Game.ui.mv.shift && was && was.world && to.world && w.explore) {
+      const g = Explore.grid(from.place), dx = (was.world[1] - to.world[1]) * g.w, dy = (was.world[0] - to.world[0]) * g.h;
+      Game.ui.mv.shift(dx, dy);
+      if (Game.ui.mv.el.setAttribute) Game.ui.mv.el.setAttribute('aria-label', `Map of ${to.name}`);
+      Game.ui.trail = (Game.ui.trail || []).map((t) => ({ x: t.x + dx, y: t.y + dy }));
+      Game.ui.prompt = null;
+      render();
+    } else go('explore');
     if (opts && opts.cross && UI.toast) UI.toast(to.name);
   }
 

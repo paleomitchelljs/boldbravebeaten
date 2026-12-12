@@ -81,7 +81,10 @@ Plan: `PLAN.md`. Full text and done items: `archive/docs/HANDOFF-to-2026-11-29.m
   Inner ones (stair to stair) still invisible: give sprites per tileset, or accept.
 - [x] World map: the map overlay's World tab (`overlays.js` `worldMap`): regions visited, one pixel a square in
   tileset terrain colours, buildings roof red; party ring; region name on hover. Local map caption dropped.
-- [ ] The outdoor local map (64x64 tiled at scale 2) hangs headless Chrome (old code too); check in a browser.
+- [x] Outdoor local map: the user found it fine in a browser (only headless hangs).
+- [x] Crossing between open-world places keeps the view (`mapview` `shift`: figures, camera, painted chunks moved by a
+  place; `game.js` `takeStairs`), the trail moved with it: no freeze, no reshuffle. Test `tests/ui-cross.test.js`.
+- [ ] User to feel a crossing for any hitch left (headless can't time frames).
 - [ ] User to walk: coasts (sea tint, shoals), mountains (slate tiers), Nombangom's temple, a dark dungeon.
 
 ## Notes (the user, 2026-12-09; "potentially old")

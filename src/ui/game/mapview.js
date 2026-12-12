@@ -589,7 +589,11 @@
     }
     function groundChunks(ctx, sc, ts, env, x0, y0, ox, oy, size) {
       const cache = view.chunks, key = (sc.tileset || '') + '|' + (sc.tileKey != null ? sc.tileKey : '') + '|' + size;
-      if (cache.key !== key) { cache.key = key; cache.map.clear(); }
+      if (cache.key !== key) {
+        cache.key = key; cache.map.clear();
+        // Into the place beside (view.shift): the chunks already painted, past the old edge too, keep, renamed.
+        if (cache.carry) { cache.map = cache.carry; cache.carry = null; }
+      }
       const cx0 = Math.floor((x0 - 1) / CHUNK), cy0 = Math.floor((y0 - 1) / CHUNK);
       const cx1 = Math.floor((x0 + cols) / CHUNK), cy1 = Math.floor((y0 + rows) / CHUNK);
       let painted = false;
@@ -918,6 +922,19 @@
       requestAnimationFrame(loop);
     };
     view.destroy = () => { view.stop = true; };
+    // Into the place beside this one (the open world): every figure and the camera moved by (dx, dy) squares, so the
+    // walk goes on without a jump (the user, 2026-12-12: figures froze and reshuffled at each crossing).
+    view.shift = (dx, dy) => {
+      for (const v of Object.values(view.vis)) { v.x += dx; v.y += dy; }
+      if (view.org) { view.org.x += dx; view.org.y += dy; }
+      view.fx = [];
+      // Painted ground: the next place's squares are the old ones moved by whole chunks (places are multiples of CHUNK).
+      if (dx % CHUNK === 0 && dy % CHUNK === 0) {
+        const m = new Map();
+        for (const [k, ch] of view.chunks.map) { if (ch.loading) continue; const [cx, cy] = k.split(',').map(Number); m.set((cx + dx / CHUNK) + ',' + (cy + dy / CHUNK), ch); }
+        view.chunks.carry = m;
+      }
+    };
     return view;
   }
 
