@@ -11,7 +11,7 @@
 - Serve (`python3 -m http.server`): `index.html` game, `gm.html` GM table, `art.html`, `bench.html`.
 - `node tools/bundle.js`: `data/bundle.js` for opening from disk.
 - `tools/shot.sh out.png "<js>"`: headless Chrome. Cloud: `node tools/shot-pw.js out.png "<js>"` (`SIZE=w,h`).
-- `tools/questbook.sh [pdf | shots names...]`: quest booklets (`docs/world/questbooks/`): shots, crop (`tools/questcrop.py`), `latexmk`. TeX in `/Library/TeX/texbin`.
+- `tools/questbook.sh [pdf | shots names...]`: quest booklets (`notes/questbooks/`, local): shots, crop (`tools/questcrop.py`), `latexmk`. TeX in `/Library/TeX/texbin`.
 
 ## World
 - `node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json]` -> `data/outdoors.yaml`,
@@ -20,7 +20,7 @@
   `notes/bible/gis/preview-ref.json`, local; register from `OVERWORLD.md`). Template `tools/worldpage.html`.
 - `python3 tools/w1cells.py` -> `assets/world/w1-cells.csv` (needs `docs/reference_world/`, local).
 - `node tools/citygen.js`: `assets/world/cities.yaml` -> `data/cities.yaml`, `data/citizens.yaml`. A role's `sprite` may be a list (each head takes the next).
-- `node tools/bestiary.js out.html`: the bestiary page (every art key, who wears it, where; SPRITES.md wanted rows and stock figures with a "?"). Republish to the HANDOFF link.
+- `node tools/bestiary.js notes/bestiary.html`: the bestiary page (local copy in `notes/`) (every art key, who wears it, where; SPRITES.md wanted rows and stock figures with a "?"). Republish to the HANDOFF link.
 - `node tools/sitegaps.js [--min 4]`: town stamps in `w1-layout.yaml` closer than `--min` squares edge to edge.
 - `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`.
 - Python with Pillow: `~/.venvs/worldsim/bin/python` (Homebrew `python3` has none).

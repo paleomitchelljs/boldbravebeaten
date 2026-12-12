@@ -1,5 +1,5 @@
 #!/bin/sh
-# Quest booklets (docs/world/questbooks/README.md): shoot the pictures, crop them, build the PDFs.
+# Quest booklets (notes/questbooks/README.md): shoot the pictures, crop them, build the PDFs.
 #   tools/questbook.sh            (all shots, then all PDFs)
 #   tools/questbook.sh pdf        (PDFs only)       tools/questbook.sh shots c3 g6   (some shots)
 # Each shot: name place x y [battle encounter]. Explore shots: fog off, the party at the square. Battle shots start the
@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")/.."
 PY=~/.venvs/worldsim/bin/python
-book=docs/world/questbooks; raw=tmp/questbook; mkdir -p "$raw" "$book/img"
+book=notes/questbooks; raw=tmp/questbook; mkdir -p "$raw" "$book/img"
 SHOTS='
 cellars-1 bz_8_8 57 51
 cellars-2 mill_cellars 5 6
