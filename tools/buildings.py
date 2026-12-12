@@ -24,6 +24,7 @@ DOOR_A, DOOR_B, FLOOR, FLAT = 36, 37, 0, 44
 ROOF = {'interior': 79, 'N': 60, 'E': 61, 'S': 62, 'W': 63, 'NE': 64, 'SE': 65, 'SW': 66, 'NW': 67,
         'ridgeEW': 72, 'ridgeNS': 73, 'endE': 74, 'endW': 75, 'endN': 76, 'endS': 77, 'peak': 78}
 MX, MY = 24, 200                                 # margins round a footprint while drawing
+SINGLE, JAMB = 46, (38, 30, 24, 255)           # a single doorway's width (a figure is ~44 px), its frame
 DOORS = "assets/wip/cities/doors"             # closed door art (create_map_object, 2026-12-09)
 
 _cache = {}
@@ -143,6 +144,13 @@ def building(kit, w, d, door, variant=0, storeys=1):
             for xx in range(x0, x1):
                 if out.getpixel((xx, yy))[3] < 255: hole.putpixel((xx, yy), 255)
         bb = hole.getbbox()
+        if bb and len(cols) == 1 and bb[2] - bb[0] < SINGLE:
+            # The kit's single doorway is 28 px, under half a figure (the user, 2026-12-12): widened to SINGLE,
+            # centred, a dark jamb round it.
+            cx = (bb[0] + bb[2]) // 2
+            bb = (cx - SINGLE // 2, bb[1], cx + SINGLE // 2, bb[3])
+            ImageDraw.Draw(out).rectangle([bb[0] - 3, bb[1] - 3, bb[2] + 2, bb[3] - 1], fill=JAMB)
+            hole = Image.new('L', out.size); ImageDraw.Draw(hole).rectangle([bb[0], bb[1], bb[2] - 1, bb[3] - 1], fill=255)
         art = os.path.join(DOORS, 'double.png' if len(cols) == 2 else 'single.png')
         if bb and os.path.exists(art):
             dimg = Image.open(art).convert('RGBA'); dimg = dimg.crop(dimg.getbbox())
