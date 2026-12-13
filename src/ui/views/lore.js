@@ -60,7 +60,7 @@
         ui.kind === 'prepare' && spell && spell.spell.shape !== 'rune' ? field('On', 'r-target', select('r-target', ui.target || c.id, party(app).map((x) => [x.id, x.name]), set('target'))) : null,
         K.needsName ? field('True name', 'r-name', h('input', { id: 'r-name', value: ui.trueName, oninput: (e) => { ui.trueName = e.target.value; } })) : null,
         field('Difficulty (GM)', 'r-tier', select('r-tier', ui.tier, Object.entries(CONFIG.ritual.tiers).map(([id, tn]) => [id, `${id.replace(/([A-Z])/g, ' $1').toLowerCase()} (${tn})`]), set('tier')))),
-      h('p', { class: 'small' }, `${k.minutes} minutes · ${Object.entries(k.components).map(([id, n]) => `${n} ${CONFIG.ritual.components[id].name.toLowerCase()} (have ${(c.inventory.components || {})[id] || 0})`).join(', ') || 'no components'}`),
+      h('p', { class: 'small' }, `${k.minutes} minutes · ${k.units.map(R.unitText).join(', ') || 'no components'}`),
       h('div', { class: 'row' },
         h('button', { class: 'primary', disabled: !!why || ui.busy, title: why || '', onclick: async () => {
           ui.busy = true;

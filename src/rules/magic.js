@@ -147,7 +147,7 @@
   // A spell's components: [{kind, grade}].
   function unitsOf(id, form) {
     const D = SPELLS()[id];
-    const one = ((D && D.components) || []).map((u) => { const [kind, g] = String(u).split('/'); return { kind, grade: g ? +g : 1 }; });
+    const one = parseUnits(D && D.components);
     const k = form ? (FORMS()[form] || {}).cost || 1 : 1;
     return [].concat(...Array.from({ length: k }, () => one.map((u) => Object.assign({}, u))));
   }
@@ -227,6 +227,23 @@
   // (CONFIG.magic.prep.monster).
   function stockPreps(c, n) {
     for (const id of known(c)) addPrep(c, id, 0, n == null ? PREP().monster[SPELLS()[id].tier || 1] || 1 : n);
+  }
+  // Units as `kind` or `kind/grade` strings (spells.yaml, CONFIG.magic.lay, CONFIG.ritual) to [{kind, grade}].
+  function parseUnits(list) {
+    return (list || []).map((u) => { const [kind, g] = String(u).split('/'); return { kind, grade: g ? +g : 1 }; });
+  }
+  // Goods from `stock` ({goodId: n}) for each unit, the least that serves (an exact grade first). Returns { use: [goodId],
+  // short: [kind] }; `stock` untouched.
+  function pickUnits(stock, units) {
+    const left = Object.assign({}, stock || {});
+    const use = [], short = [];
+    for (const u of units) {
+      const ok = (x, exact) => left[x] > 0 && (exact ? Items().componentServes(x, u.kind, u.grade) === 0 : Items().componentServes(x, u.kind, u.grade) != null);
+      const g = Object.keys(left).find((x) => ok(x, true)) || Object.keys(left).find((x) => ok(x, false));
+      if (!g) { const grades = (((G.Content && G.Content.world.items) || {}).components || {}).grades || {}; short.push(`${u.kind}${u.grade > 1 ? ` (${grades[u.grade] || u.grade})` : ''}`); continue; }
+      left[g]--; use.push(g);
+    }
+    return { use, short };
   }
   // A good that serves a component unit at its asked grade, the least (lowest grade, then cheapest): a pouch's find.
   function leastGood(u) {
@@ -1208,5 +1225,5 @@
     return lines;
   }
 
-  G.Magic = { reagentTraits, spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, formFits, cannotForm, chargeOnHit, chargedHit, chargeRoom, boundConstant, applyBound, bindGem, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
+  G.Magic = { reagentTraits, spellDef, known, elemsKnown, spellBonus, fits, undead, outsider, summon, dispelOn, dispellable, namedOutsiders, revivable, revive, callsBack, giveLife, breakDelayed, raise, join, corrode, chainOn, powerOptions, castableOptions, usePower, rechargeAll, chargesLeft, mend, restore, curesOf, knowsName, wardAgainst, prepKey, parseKey, unitsOf, parseUnits, pickUnits, prepMinutes, prepPlan, addPrep, prepCount, spendPrep, prepsOf, stockPreps, leastGood, formFits, cannotForm, chargeOnHit, chargedHit, chargeRoom, boundConstant, applyBound, bindGem, schoolFeat, cannotLearn, isCaster, overchannelRoom, overchannelCost, backlashTN, spellOptions, knows, backlash, makeOption, contest, afflict, onHit, elementBlow, afterHit, springRune, resolveCast, lineAcross, beat, push };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

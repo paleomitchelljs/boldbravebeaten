@@ -34,7 +34,7 @@
       wield: null,
       sidearm: null,
       offhand: null, // a parrying dagger held in the off hand
-      inventory: { bandages: 2, gold: 10, arrows: 0, bodkins: 0, items: [], components: {} },
+      inventory: { bandages: 2, gold: 10, arrows: 0, bodkins: 0, items: [], components: {}, potions: {} },
       prepared: [], // rituals laid in advance (Ritual.applyPrepared at the next fight)
       spells: [], // spells known (spells.yaml ids)
       preps: {}, // castings made ready, by key (Magic.addPrep): only their maker casts them
@@ -95,11 +95,11 @@
     c.weapons = c.weapons || [];
     if (!Array.isArray(c.pieces)) c.pieces = [];
     for (const it of [c.armor, c.shield].concat(c.pieces, c.weapons)) if (it) Items.normalizeItem(it);
-    c.inventory = Object.assign({ bandages: 0, gold: 0, arrows: 0, bodkins: 0, items: [], components: {} }, c.inventory || {});
+    c.inventory = Object.assign({ bandages: 0, gold: 0, arrows: 0, bodkins: 0, items: [], components: {}, potions: {} }, c.inventory || {});
     normalizePieces(c);
     if (!Array.isArray(c.wounds)) c.wounds = [];
     if (c.offhand === undefined) c.offhand = null;
-    c.inventory = Object.assign({ bandages: 0, gold: 0, arrows: 0, bodkins: 0, items: [], components: {} }, c.inventory || {});
+    c.inventory = Object.assign({ bandages: 0, gold: 0, arrows: 0, bodkins: 0, items: [], components: {}, potions: {} }, c.inventory || {});
     if (!c.inventory.components) c.inventory.components = {};
     if (!c.prepared) c.prepared = [];
     c.spells = c.spells || [];
@@ -1285,6 +1285,29 @@
     for (const w of wounds(c)) w.bleed = 0;
     return n;
   }
+  // A potion's `use` (items.yaml goods) on a body: what it would do, or why it does nothing. `apply` does it.
+  const POISONS = ['venom', 'plague', 'poisoned', 'diseased'];
+  function potionUse(c, use, apply) {
+    const u = use || {};
+    const conds = (c.status && c.status.conds) || [];
+    if (u.heal) {
+      if (!woundLoad(c)) return { ok: false, reason: `${c.name} is unhurt.` };
+      if (!apply) return { ok: true };
+      const n = mendWounds(c, 1, u.heal);
+      return { ok: true, line: `${c.name}'s wounds mend ${n} step${n === 1 ? '' : 's'}` };
+    }
+    if (u.cure === 'bleeding') {
+      if (!bleeding(c)) return { ok: false, reason: 'Not bleeding.' };
+      if (apply) bindWounds(c);
+      return { ok: true, line: `${c.name}'s bleeding stops` };
+    }
+    if (u.cure === 'poison') {
+      if (!conds.some((x) => POISONS.includes(x.key))) return { ok: false, reason: 'Not poisoned.' };
+      if (apply) c.status.conds = conds.filter((x) => !POISONS.includes(x.key));
+      return { ok: true, line: `${c.name} is cleansed` };
+    }
+    return { ok: false, reason: 'Nothing to drink it for.' };
+  }
   function healAll(c) {
     c.wounds = [];
   }
@@ -1372,7 +1395,7 @@
     conditioning, attr, attrMax, combatAttr, armorInfo, armorPieces, armorAt, armorUniform, shieldInfo, shieldReady, wieldedWeapon, offhandWeapon,
     maxStamina, clampStamina, freshStamina, wearyBeat, wearyTime, regen, fatigueShare, spdFactor, armorTicks, quickTicks, tempo, ticksFor, leadOf, moveTicks, squaresIn, pace, exposesMotion, handsBusy, castingHands, weaponStrain, inRange, optionKey, strOffset, staminaCost, effectiveWeight, isLightWeapon,
     strBonus, weaponDamage, mainIndex, attackOptions, actionCost, ammoLeft, gearWarnings, tireless, webTax,
-    sizeOf, wounds, boxes, woundLoad, mortalSev, destroySev, maxSevFrom, isDying, dyingBeats, severityOf, bleeding, bleedLoss, grit, painAt, woundEffect, worstAt, cannotStand, isDown, addWound, harm, mendWounds, bindWounds, healAll, describeWounds,
+    sizeOf, wounds, boxes, woundLoad, mortalSev, destroySev, maxSevFrom, isDying, dyingBeats, severityOf, bleeding, bleedLoss, grit, painAt, woundEffect, worstAt, cannotStand, isDown, addWound, harm, mendWounds, bindWounds, potionUse, healAll, describeWounds,
     updateCondition, isActive, collapsed, comeRound, beatRegen,
     grapple, holding, isHeld, isPinned, inClinch,
     gearSources, gearSum, damageMult, weaponStrike, weaponTicksLess,

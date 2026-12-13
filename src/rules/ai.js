@@ -849,10 +849,16 @@
   const RALLY_STEP = 8, RALLY_BREATH = 0.1, RALLY_MIN = 10;
   // One fighter's own fatigue step is under the minimum on purpose: Rally is for a side (two tired friends, or one down),
   // and alone it lost duels (sim/aicheck.js rally).
+  // A foe already baited gains nothing from another (it lasts to the beat either way). Only blows I can pay for with
+  // breath count: a bait that leaves no breath for a blow is a loop of baits (sim/FINDINGS.md, mystic).
   function baitPays(enc, chars, c, t, bait, blows, horizon) {
-    if (!t || !blows.length) return false;
+    if (!t || (G.Conditions && G.Conditions.has(t, 'baited'))) return false;
+    blows = blows.filter((b) => b.affordable && !b.spent);
+    if (!blows.length) return false;
     const o = blows.reduce((a, b) => (b.ticks < a.ticks ? b : a));
-    const n0 = horizon / o.ticks, n1 = Math.floor((horizon - bait.ticks) / o.ticks);
+    const breath = (c.stamina != null ? c.stamina : C.maxStamina(c)) - (bait.stamina || 0);
+    const paid = o.stamina > 0 ? Math.floor(breath / o.stamina) : Infinity;
+    const n0 = horizon / o.ticks, n1 = Math.min(paid, Math.floor((horizon - bait.ticks) / o.ticks));
     if (n1 < 1) return false;
     const off = -((G.CONFIG.conditions.baited || {}).defense || 0);
     const kinds = ['parry', 'dodge'].concat(C.shieldReady(t) ? ['block'] : []);
@@ -1267,6 +1273,19 @@
     const friendIn = (t) => t.id !== id && chars[t.id] && chars[t.id].side === c.side;
     const fallen = band && (band.targets.find((t) => friendIn(t) && !chars[t.id].hero && dying(t)) || band.targets.find((t) => friendIn(t) && C.isDown(chars[t.id]) && C.bleeding(chars[t.id]) > 0));
     if (fallen && !foes.some((f) => enc.pos[f] && Combat.dist(enc.pos[f], enc.pos[id]) <= Math.max(1, meleeReach(chars[f])))) return { actor: id, type: 'bandage', target: fallen.id };
+    // A potion (items.yaml use): an antidote whenever poisoned; a tonic for bleeding with no bandage; a
+    // salve at half my boxes, or into a dying friend beside me.
+    for (const dr of la.other.filter((o) => o.type === 'drink' && o.affordable)) {
+      const u = ((((G.Content && G.Content.world.items) || {}).goods || {})[dr.option.good] || {}).use || {};
+      const me = dr.targets.some((t) => t.id === id);
+      if (me && u.cure === 'poison') return { actor: id, type: 'drink', option: dr.option, target: id };
+      if (me && u.cure === 'bleeding' && !band && C.bleedLoss(c) >= 1) return { actor: id, type: 'drink', option: dr.option, target: id };
+      if (u.heal) {
+        if (me && C.woundLoad(c) * 2 >= C.boxes(c)) return { actor: id, type: 'drink', option: dr.option, target: id };
+        const f = dr.targets.find((t) => friendIn(t) && dying(t));
+        if (f) return { actor: id, type: 'drink', option: dr.option, target: f.id };
+      }
+    }
     // Cauterize when there is no bandage to be had and the bleeding costs more than the burn.
     const burn = la.other.find((o) => o.type === 'cauterize' && o.affordable && o.targets.some((t) => t.id === id));
     if (burn && !band && C.bleedLoss(c) >= 2) return { actor: id, type: 'cauterize', target: id };
@@ -1344,12 +1363,14 @@
     const usable = la.attacks.filter((o) => !o.why && !(o.spell && overDebt(c, o) === Infinity));
     // A ranged loadout kites only if its ranged blows are worth at least as much as its blade:
     // a knight with a bolt spell still closes in; a bowman or a mage backs away.
-    const rangedOpts = planBase.filter((o) => o.ranged && !o.unarmed);
+    // A bolt spell reaching past a blade counts as ranged while I can still cast it.
+    const far = (o) => !o.unarmed && (o.ranged || (o.spell && (o.reach || 0) >= 3 && overDebt(c, o) !== Infinity));
+    const rangedOpts = planBase.filter(far);
     const meleeOpts = planBase.filter((o) => !o.ranged && !o.unarmed);
     const bestOver = (opts, ds) => Math.max(0, ...ds.map((d) => bestRate(c, target, opts, d)));
     const rangedLoadout = rangedOpts.length > 0 && (!meleeOpts.length || bestOver(rangedOpts, [2, 3, 4, 5, 6]) >= bestOver(meleeOpts, [1, 2, 3]));
     // A kiting loadout plans its distance around its ranged options only.
-    const planOpts = rangedLoadout && P.kite ? planBase.filter((o) => o.ranged) : planBase.filter((o) => !o.unarmed).length ? planBase.filter((o) => !o.unarmed) : planBase;
+    const planOpts = rangedLoadout && P.kite ? planBase.filter(far) : planBase.filter((o) => !o.unarmed).length ? planBase.filter((o) => !o.unarmed) : planBase;
     const pref = preferredDistance(c, target, planOpts, near.d, wariness(enc, chars));
 
     // 7. Ranged characters step out of melee reach before shooting.

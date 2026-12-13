@@ -1468,6 +1468,17 @@ test('phase 3: rituals spend components and points, reveal secrets the roll can 
   assert.strictEqual(m.inventory.components.salt, 0);
 });
 
+test('rituals take component units as spells do (F7): kind and grade, any good that serves', () => {
+  const R = B.Ritual;
+  const m = mage('M', ['death']);
+  m.feats.ritualist = 1;
+  m.inventory.components = { bone_shard: 1 };
+  assert.match(R.missing(m, 'speak', { elem: 'death' }), /Short of herb/);
+  m.inventory.components.moonpetal = 1; // a moderate herb serves a common one
+  assert.ok(!R.missing(m, 'speak', { elem: 'death' }));
+  assert.match(R.missing(m, 'divine', {}), /Short of wax, silver \(moderate\)/);
+});
+
 test('phase 3: mend heals far better than in a fight; prepared wards take hold when the fight starts', async () => {
   const R = B.Ritual;
   const m = mage('M', ['force', 'life']);
@@ -2162,4 +2173,24 @@ test('a successful parry opens a riposte: anyone may answer for its ticks, the R
   asked = null;
   await defended('longsword', () => {}, (req) => (req.kind === 'defend' ? 'dodge' : react(req)));
   assert.strictEqual(asked, null, 'a dodge opens nothing');
+});
+
+test('a fight in the dark (F8): a foe on an unlit square beyond arm\'s reach is unseen; a light or darksight shows it', () => {
+  const a = armed('A', 'club'), f = armed('F', 'club', { side: 'enemy' });
+  const chars = { [a.id]: a, [f.id]: f };
+  const enc = Combat.createEncounter('t', [a.id, f.id], chars, 10, 3);
+  enc.pos[a.id] = { x: 0, y: 1 }; enc.pos[f.id] = { x: 4, y: 1 };
+  assert.ok(!Combat.unseenBy(enc, chars, f, a), 'lit everywhere without enc.dark');
+  enc.dark = { lit: {}, carry: { party: 1 } };
+  assert.ok(Combat.unseenBy(enc, chars, f, a), 'beyond the party\'s light');
+  assert.ok(!Combat.unseenBy(enc, chars, a, f), 'the party stands in its own light');
+  enc.dark.carry.party = 5;
+  assert.ok(!Combat.unseenBy(enc, chars, f, a), 'inside the torch\'s reach');
+  enc.dark = { lit: { '4,1': 1 }, carry: {} };
+  assert.ok(!Combat.unseenBy(enc, chars, f, a), 'a place light');
+  enc.dark = { lit: {}, carry: {} };
+  f.traits = { darksight: true };
+  assert.ok(!Combat.unseenBy(enc, chars, a, f) && Combat.unseenBy(enc, chars, f, a), 'darksight sees; the party does not');
+  enc.pos[f.id] = { x: 1, y: 1 };
+  assert.ok(!Combat.unseenBy(enc, chars, f, a), 'beside you, seen in any dark');
 });

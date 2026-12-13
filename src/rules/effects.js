@@ -28,6 +28,7 @@
       regrow: '{mend, stamina}: wounds mended (severity steps) and stamina back each beat unless burned; a downed regrower can rise',
       resist: '{keyword: ×}: damage keywords (P, S, B, a spell element, magic for every spell); 0 immune, 1.5 weak',
       flying: 'ignores ground, can\'t be tripped',
+      darksight: 'sees in the dark: a fight\'s darkness (Combat.litAt) hides no foe from it',
       incorporeal: 'only magic and magic weapons touch it',
       displacement: '[ranged, melee]: chance a blow strikes an illusion',
       element: 'a spell element: its melee blows carry it',

@@ -445,25 +445,18 @@
       heals: { partial: 1, full: 2, exceptional: 4 }, // Mend: severity steps (+ Wound Tending on full+)
       backlashAt: -5, // a failure this bad turns on the caster (2 stamina per point short)
       trueNameBonus: 3, // with True Naming, a true name used in the ritual
-      // Components (inventory.components): rituals spend them, success or not.
-      components: {
-        chalk: { name: 'Chalk', rarity: 'common' }, salt: { name: 'Salt', rarity: 'common' },
-        candle: { name: 'Candles', rarity: 'common' }, ink: { name: 'Ink', rarity: 'common' },
-        herbs: { name: 'Herbs', rarity: 'common' }, incense: { name: 'Incense', rarity: 'uncommon' },
-        silverDust: { name: 'Silver dust', rarity: 'uncommon' }, graveDirt: { name: 'Grave dirt', rarity: 'uncommon' },
-        gem: { name: 'Gem', rarity: 'rare' },
-      },
-      // The rituals: time (minutes, shortened by Ritualist), components, the feat it needs, the elements it takes (true: any the caster's spells use), and which
+      // The rituals: time (minutes, shortened by Ritualist), component units (spells.yaml syntax: `kind` or `kind/grade`,
+      // served by goods as a spell's are; spent win or lose), the feat it needs, the elements it takes (true: any the caster's spells use), and which
       // secrets it reveals.
       kinds: {
-        read: { name: 'Read', minutes: 60, components: { ink: 1, candle: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'read', subject: 'a tome or writing' },
-        seek: { name: 'Seek', minutes: 10, components: { salt: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: true, reveals: 'seek', subject: 'the place you stand' },
-        divine: { name: 'Divine', minutes: 60, components: { candle: 1, silverDust: 1 }, feat: 'ritualist', needs: 'Ritualist', reveals: 'divine', subject: 'a person, place or thing' },
-        speak: { name: 'Speak', minutes: 30, components: { graveDirt: 1, incense: 1 }, feat: 'ritualist', needs: 'Ritualist', elems: ['death', 'outsider', 'mind'], reveals: 'speak', subject: 'the dead (Death), an outsider (Outsider) or a beast (Mind)' },
-        mend: { name: 'Mend', minutes: 60, components: { herbs: 2 }, feat: 'rite_of_healing', needs: 'Rite of Healing', subject: 'a patient' },
-        prepare: { name: 'Prepare', minutes: 30, components: { chalk: 1 }, feat: 'warding', needs: 'Warding', subject: 'a ward, boon or rune laid in advance' },
-        summon: { name: 'Summon', minutes: 60, components: { gem: 1, chalk: 2 }, feat: 'binding_circle', spell: 'call_by_name', needs: 'Binding Circle and the spell Call by Name', needsName: true, subject: 'a creature, by its true name' },
-        raise: { name: 'Raise', minutes: 120, components: { graveDirt: 3, candle: 2 }, feat: 'necromancy', needs: 'Necromancy', evil: true, subject: 'a body' },
+        read: { name: 'Read', minutes: 60, units: ['ink', 'wax'], feat: 'ritualist', needs: 'Ritualist', reveals: 'read', subject: 'a tome or writing' },
+        seek: { name: 'Seek', minutes: 10, units: ['salt'], feat: 'ritualist', needs: 'Ritualist', elems: true, reveals: 'seek', subject: 'the place you stand' },
+        divine: { name: 'Divine', minutes: 60, units: ['wax', 'silver/2'], feat: 'ritualist', needs: 'Ritualist', reveals: 'divine', subject: 'a person, place or thing' },
+        speak: { name: 'Speak', minutes: 30, units: ['bone', 'herb'], feat: 'ritualist', needs: 'Ritualist', elems: ['death', 'outsider', 'mind'], reveals: 'speak', subject: 'the dead (Death), an outsider (Outsider) or a beast (Mind)' },
+        mend: { name: 'Mend', minutes: 60, units: ['herb', 'herb'], feat: 'rite_of_healing', needs: 'Rite of Healing', subject: 'a patient' },
+        prepare: { name: 'Prepare', minutes: 30, units: ['stone'], feat: 'warding', needs: 'Warding', subject: 'a ward, boon or rune laid in advance' },
+        summon: { name: 'Summon', minutes: 60, units: ['gem/2', 'stone', 'stone'], feat: 'binding_circle', spell: 'call_by_name', needs: 'Binding Circle and the spell Call by Name', needsName: true, subject: 'a creature, by its true name' },
+        raise: { name: 'Raise', minutes: 120, units: ['bone', 'bone', 'bone', 'wax', 'wax'], feat: 'necromancy', needs: 'Necromancy', evil: true, subject: 'a body' },
       },
     },
 

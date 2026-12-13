@@ -154,9 +154,7 @@
     const lines = [];
     if (g.kind === 'potion' || (g.kind === 'supply' && g.use)) {
       const u = g.use || {};
-      if (u.heal) { if (!C.woundLoad(c)) return { ok: false, reason: `${c.name} is unhurt.` }; const n = C.mendWounds(c, 1, u.heal); lines.push(`${c.name}'s wounds mend ${n} step${n === 1 ? '' : 's'}.`); }
-      if (u.cure === 'bleeding') { if (!C.bleeding(c)) return { ok: false, reason: 'Not bleeding.' }; C.bindWounds(c); lines.push(`${c.name}'s bleeding stops.`); }
-      if (u.cure === 'poison') { c.status.conds = (c.status.conds || []).filter((x) => !['venom', 'plague', 'poisoned', 'diseased'].includes(x.key)); lines.push(`${c.name} is cleansed.`); }
+      if (u.heal || u.cure) { const r = C.potionUse(c, u, true); if (!r.ok) return r; lines.push(r.line + '.'); }
       if (u.repair) {
         const items = [c.shield].filter(Boolean).concat(G.Character.armorPieces(c)).concat(c.weapons.filter((x) => G.Items.weaponMaxDurability(x) && !G.Items.weaponBroken(x)));
         if (!items.length) return { ok: false, reason: 'Nothing to repair.' };
@@ -252,14 +250,7 @@
   // Spend component units ([{kind, grade}]) from the party's stock, each the least good that serves it (an exact grade
   // first). Nothing spent if any is short: returns why, else null.
   function spendUnits(world, units) {
-    const stock = componentStock(world);
-    const use = [], short = [];
-    for (const u of units) {
-      const ok = (x, exact) => stock[x] > 0 && (exact ? G.Items.componentServes(x, u.kind, u.grade) === 0 : G.Items.componentServes(x, u.kind, u.grade) != null);
-      const g = Object.keys(stock).find((x) => ok(x, true)) || Object.keys(stock).find((x) => ok(x, false));
-      if (!g) { short.push(u.kind); continue; }
-      stock[g]--; use.push(g);
-    }
+    const { use, short } = G.Magic.pickUnits(componentStock(world), units);
     if (short.length) return `Short of ${[...new Set(short)].join(', ')}.`;
     for (const g of use) W.removeGood(world, g, 1);
     return null;
@@ -281,7 +272,7 @@
       if (!M.spendPrep(c, key)) return { ok: false, reason: `${c.name} has none prepped.` };
       spell = p.id; boost = p.boost;
     } else {
-      const why = spendUnits(world, K.units.map((u) => { const [k, g] = u.split('/'); return { kind: k, grade: g ? +g : 1 }; }));
+      const why = spendUnits(world, G.Magic.parseUnits(K.units));
       if (why) return { ok: false, reason: why };
     }
     W.advance(world, K.minutes);

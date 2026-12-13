@@ -27,6 +27,8 @@
 
   const GRAPPLE_STEPS = ['clinch', 'grapple', 'pin', 'throw', 'break'];
   const FEAT_OTHER = ['vanish', 'feign', 'rally', 'command', 'rouse', 'cauterize'];
+  // A good's record (items.yaml goods), through Content.
+  const goodDef = (id) => (((G.Content && G.Content.world.items) || {}).goods || {})[id];
   const ATTACK_TYPES = ['strike', 'trip', 'disarm', 'shove'].concat(GRAPPLE_STEPS);
   // Defences are reactions: taken when a blow comes, paid from the defender's AP.
   const DEFENSE_TYPES = ['block', 'parry', 'dodge', 'offParry'];
@@ -851,6 +853,14 @@
       const patients = enc.ids.filter((o) => C.wounds(chars[o]).some((w) => w.bleed > 0 || !w.tended) && !chars[o].status.dead && (o === id || dist(me, enc.pos[o]) <= 1));
       if (patients.length) addOther('bandage', { targets: patients.map((o) => ({ id: o, inReach: true })) });
     }
+    // A potion in hand (dealt from the pack at the fight's start): drunk, or poured into a friend beside; one entry a
+    // kind, aimed at whoever it would help.
+    for (const [gid, n] of Object.entries(c.inventory.potions || {})) {
+      const g = goodDef(gid);
+      if (!(n > 0) || !g) continue;
+      const patients = enc.ids.filter((o) => !chars[o].status.dead && chars[o].side === c.side && (o === id || dist(me, enc.pos[o]) <= 1) && C.potionUse(chars[o], g.use).ok);
+      if (patients.length) addOther('drink', { option: { label: gid, good: gid }, note: `${g.name}, ${n}`, targets: patients.map((o) => ({ id: o, inReach: true })) });
+    }
     // Cauterize (Fire): no bandage needed; the burn is a small wound of its own at the torso.
     if (C.rank(c, 'cauterize') && G.Magic && G.Magic.elemsKnown(c).includes('fire')) {
       const patients = enc.ids.filter((o) => C.bleeding(chars[o]) > 0 && !chars[o].status.dead && (o === id || dist(me, enc.pos[o]) <= 1));
@@ -970,10 +980,26 @@
 
   // An unseen character (Bless + Veil, a veiling circlet) can't be picked out by a foe farther than arm's reach.
   function unseenBy(enc, chars, t, viewer) {
-    if (!G.Conditions || !t || !viewer || t.side === viewer.side || !G.Effects.has(t, 'unseen')) return false;
-    if (!enc.pos[t.id] || !enc.pos[viewer.id]) return false;
+    if (!t || !viewer || t.side === viewer.side || !enc.pos[t.id] || !enc.pos[viewer.id]) return false;
+    const near = dist(enc.pos[t.id], enc.pos[viewer.id]) <= 1;
+    if (!near && enc.dark && !G.Effects.has(viewer, 'darksight') && !litAt(enc, chars, enc.pos[t.id])) return true;
+    if (!G.Conditions || !G.Effects.has(t, 'unseen')) return false;
     if (G.Effects.has(t, 'feign')) return true;
-    return dist(enc.pos[t.id], enc.pos[viewer.id]) > 1;
+    return !near;
+  }
+  // A fight in the dark (enc.dark, set by the game: { lit: {"x,y": 1} the place's lights, carry: {side: r} }): a square is
+  // lit by a place light, or within `r` of a standing fighter of a side carrying a light (in their line of sight).
+  // Darkness hides a foe beyond arm's reach (unseenBy). Lit everywhere when enc.dark is unset.
+  function litAt(enc, chars, q) {
+    const D = enc.dark;
+    if (!D || (D.lit && D.lit[q.x + ',' + q.y])) return true;
+    for (const id of enc.ids) {
+      const c = chars[id], p = enc.pos[id], r = (D.carry || {})[c && c.side];
+      if (!r || !p || !C.isActive(c)) continue;
+      if ((p.x - q.x) ** 2 + (p.y - q.y) ** 2 > r * r + 1) continue;
+      if (!(G.Terrain && enc.tiles && dist(p, q) >= 2 && G.Terrain.lineCheck(enc, p, q, 'sight').blocked)) return true;
+    }
+    return false;
   }
 
   // Check an action and work out its cost. Returns { err } or { ticks, lead, stamina }; fills in decl.option.
@@ -1049,6 +1075,11 @@
       if (ATTACK_TYPES.includes(decl.type) || decl.type === 'bait' || decl.type === 'readIntent' || decl.type === 'demoralize' || decl.type === 'nameWeakness') {
         const m = legalActions(enc, chars, id).maneuvers.find((x) => x.type === decl.type);
         if (!m || !m.targets.some((t) => t.id === decl.target && t.inReach)) return { err: 'Not possible from here' };
+      }
+      if (decl.type === 'drink') {
+        const o = legalActions(enc, chars, id).other.find((x) => x.type === 'drink' && decl.option && x.option.good === decl.option.good);
+        if (!o) return { err: 'None to drink' };
+        if (!o.targets.some((t) => t.id === decl.target)) return { err: 'Choose a target' };
       }
       if (FEAT_OTHER.includes(decl.type)) {
         const o = legalActions(enc, chars, id).other.find((x) => x.type === decl.type);
@@ -2829,6 +2860,16 @@
           log(enc, `${a.name} sears ${t === a ? 'their own' : t.name + "'s"} wounds shut; the bleeding stops (a burn).`, 'defend');
         }
         break;
+      case 'drink': {
+        const gid = d.option && d.option.good, g = goodDef(gid), P = a.inventory.potions || {};
+        if (!t || !g || !(P[gid] > 0) || t.status.dead) { log(enc, `${a.name} has nothing to drink.`, 'fizzle'); break; }
+        P[gid] -= 1;
+        if (!P[gid]) delete P[gid];
+        const r = C.potionUse(t, g.use, true);
+        C.updateCondition(t);
+        log(enc, `${a.name} ${t === a ? 'drinks' : `gives ${t.name}`} a ${g.name.toLowerCase()}${r.ok ? `; ${r.line}` : ''}.`, 'defend');
+        break;
+      }
       case 'bandage':
         if (t && a.inventory.bandages > 0) {
           a.inventory.bandages -= 1;
@@ -3622,7 +3663,7 @@
   G.Combat = {
     foresee, hitOutcomes, sumOutcomes, outcomeDown,
     foeSquares, fearSource, fleeSteps, mustFlee,
-    unseenBy, strikeEffects, conditionForbids, ATTACK_TYPES, DEFENSE_TYPES, shoveReach, log, rollDie, castSpell, knockDown, stability, releaseAll: clearGrapple,
+    unseenBy, litAt, strikeEffects, conditionForbids, ATTACK_TYPES, DEFENSE_TYPES, shoveReach, log, rollDie, castSpell, knockDown, stability, releaseAll: clearGrapple,
     createEncounter, autoPlace, begin, enter, upAgain, currentActor, legalActions, act, validate, submit, describeDecl, describeAction, defenseOptions, coverOptions, opportunityOptions,
     readyAt, ahead, canReact, pushClock, spoil, beat, nextChooser, byClock, waitEnd,
     vitalLower, vitalThreshold, pierceNeed, marginDist, marginsUndefended, passiveNumber, passiveKey, worstBeside, woundOutcome, downChance, needsShock, settleFallen, projectedPos, dist, steps, flanked, flankerAt, flankedAt, threatens, comesRoundAt, collapseBeats, isSpent, canPay, defenseOdds, parryCarryShare, leverage, skillEdge, feintScore, readScore, blowForce, aimPenalty, aimGuarded, aimOpen, knockdownOdds, opposedOdds, shoveOdds, defenseUnavailable, computeHit, passesThrough, sweeps, sweepTarget, sweepForce, applyHit, resolveAction, beatBodies, cleanup, linkOf, grappleScore, breakScore, GRAPPLE_STEPS,

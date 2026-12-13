@@ -99,8 +99,8 @@ of it, or items spelled out: `armorItem: {type: plate, material: steel, origin: 
 `weaponItems: [{type: longsword, name: Soulreaver, enchantments: [drinking]}]`, `shieldItem: {size: heater, material: adamant}`.
 
 **An item** (`items.yaml` goods): `kind` is `supply | potion | oil | key | book | trinket | trade | component | part | light` (`light: r`, carried).
-`component: {kind, grade}` (grade 1-3; on a component or part) makes it a spell component (`Items.componentServes`).
-Potions have `use: {heal: 1}`, `{cure: bleeding}`, `{cure: poison}` or `{repair: 0.3}`. An oil is worked into the
+`component: {kind, grade}` (grade 1-3; on a component or part) makes it a spell or ritual component (`Items.componentServes`; rituals: `CONFIG.ritual.kinds[k].units`).
+Potions have `use: {heal: 1}`, `{cure: bleeding}`, `{cure: poison}` or `{repair: 0.3}`; a potion is dealt from the pack to hands for a fight (Drink, 5 ticks, self or a friend beside). An oil is worked into the
 weapon in hand from the pack: `coat: {slay: [{trait: golem, damage: 4}], hits: 5}` adds the damage against foes with
 that trait for the next `hits` blows that land, then is spent. Books have `teaches: {spells: [ids]}` or `reveals: [flag]`
 (used up when read), or `text:` (read as often as you like; `sets: [flag]`). Something lying on a map is a

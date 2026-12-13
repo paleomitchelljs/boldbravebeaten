@@ -3081,7 +3081,7 @@ Pair = knight + caster against knight + sellsword, open. Sellsword = the fighter
 - Spawnee: sword + buckler fills both hands; casts nothing until Battle Casting (8th feat, L8). Arena "Spellsword" =
   a sword-and-buckler fighter below L8. Ruling: plan order, or a hand freed to cast (drop/sheathe).
 - Jabiku: weak alone and adds less to a pair than a sellsword. Healing worth is a crawl measure (PLAN 3.3), not a duel.
-- Mystic: no bolts left after 3, then baits in a loop (AI: bait with no blow worth following). Not fixed.
+- Mystic: no bolts left after 3, then baits in a loop (AI: bait with no blow worth following). Fixed 2026-12-13 (below).
 - Staff swing at STR 3: 69 ticks, 56 stamina (physics). Casters' melee is a thrust only.
 - No change made.
 
@@ -3145,3 +3145,29 @@ n 20 at level 5, the mage against melee (sellsword, two-hander) and every melee 
 unchanged. Level 8 (`arena-inspect.js unarmored/mage light/archery open 2 --level 8`): Far Shot puts the bow at 16;
 a broadhead to the bare head is vital (stun, bleed), a fire bolt that lands does a burn wound 1. The gap there is what
 a hit does, not range. Not tuned: the user to rule (bolt magnitude by level? bare-head aim for spells?).
+
+## AI F5: bait loop, casters kiting (2026-12-13, `sim/casters.js --n 10 --levels 1,5 --casters mage,mystic --no-pairs`)
+- Bait: never on a foe already baited; follow-up blows counted only as breath pays for them (`AI.baitPays`). Mystic
+  vs brute seed 1: 31 baits -> 6.
+- Kiting: a bolt spell (reach >= 3, castable) counts as ranged in the loadout test. Mage moves away from the foe
+  (20 x 12, 10 seeds): vs knight 0 -> 10 of 20 moves, vs militia 5 -> 14 of 24. Mystic closes once out of bolts (3), as
+  before.
+
+| Caster | L1 mean before / after | L5 mean |
+|---|---|---|
+| mage | 88 / 89 | 90 / 90 |
+| mystic | 52 / 55 | 55 / 58 |
+
+## F8: fights in the dark (2026-12-13, `sim/crawl.js <place> --n 12 --level 3`, before / after)
+Rule: under a roof or ground a foe beyond arm's reach on an unlit square is unseen (`Combat.litAt`): place lights,
+and the party's best carried light around each standing member (PROVISIONAL: every member carries it; foes carry
+none; `traits.darksight` sees all, no monster has it yet).
+
+| Place | Cleared | Heroes dead a fight |
+|---|---|---|
+| karvar_breach | 12 / 12 -> 12 / 12 | 0.00 -> 0.00 |
+| temple_deep | 8 / 12 -> 11 / 12 | 0.30 -> 0.13 |
+| ember_citadel | 0 / 12 -> 0 / 12 | 0.69 -> 0.60 |
+
+- The dark helps the party: its AI holds in its own light (no known foe: wait) and foes walk into it. n 12: noisy.
+- Unsettled: which monsters see in the dark; foes with lanterns (wrecker); party AI with no known foe only waits.

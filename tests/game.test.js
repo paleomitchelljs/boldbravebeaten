@@ -446,6 +446,27 @@ test('supplies: bandages and arrows are dealt to members for a fight and collect
   assert.equal(brenna.inventory.bandages, 0);
 });
 
+test('potions: dealt from the pack for a fight, drunk as an action, the rest collected (F6)', async () => {
+  const w = fresh();
+  World.addGood(w, 'tonic', 2);
+  World.loadSupplies(w);
+  const [brenna] = World.party(w);
+  assert.equal(World.goodCount(w, 'tonic'), 0, 'out of the pack');
+  assert.equal(World.party(w).reduce((t, c) => t + ((c.inventory.potions || {}).tonic || 0), 0), 2);
+  const holder = World.party(w).find((c) => (c.inventory.potions || {}).tonic);
+  holder.wounds = [{ place: 'torso', kind: 'cut', sev: 1, pts: 1, bleed: 2 }];
+  const chars = { [holder.id]: holder };
+  const enc = B.Combat.createEncounter('t', [holder.id], chars, 4, 4);
+  enc.pos[holder.id] = { x: 1, y: 1 };
+  const drink = B.Combat.legalActions(enc, chars, holder.id).other.find((o) => o.type === 'drink');
+  assert.ok(drink && drink.option.good === 'tonic', 'a drink entry for the tonic');
+  assert.ok(B.Character.potionUse(holder, { cure: 'bleeding' }, true).ok);
+  assert.equal(B.Character.bleeding(holder), 0);
+  World.collectSupplies(w);
+  assert.equal(World.goodCount(w, 'tonic'), 2, 'back in the pack');
+  assert.deepEqual(brenna.inventory.potions, {});
+});
+
 // ---- Training, rest, healing --------------------------------------------------------------------------------------
 test('town: training spends a feat and gold; only implemented feats are taught', () => {
   const w = fresh();
@@ -568,7 +589,8 @@ test('save: a world survives a round trip, even in the middle of a fight', () =>
   assert.ok(!text.includes('_table'));
   const back = Save.deserialize(text);
   assert.equal(back.standing.town_watch, w.standing.town_watch);
-  assert.equal(back.pack.goods.salve, 1);
+  // Mid-fight the salve is in a member's hands (World.loadSupplies), and survives there.
+  assert.equal(Object.values(back.chars).reduce((t, c) => t + ((c.inventory.potions || {}).salve || 0), 0), 1);
   assert.deepEqual(back.explore, w.explore);
   assert.ok(back.battle && Battle.table(back).characters[Object.keys(back.battle.foes)[0]]);
   const store = { m: {}, getItem(k) { return this.m[k] || null; }, setItem(k, v) { this.m[k] = v; }, removeItem(k) { delete this.m[k]; } };

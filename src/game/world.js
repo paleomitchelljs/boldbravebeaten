@@ -256,6 +256,13 @@
       for (let k = 0; k < n; k++) { const c = holders[k % holders.length]; c.inventory.components[id] = (c.inventory.components[id] || 0) + 1; }
     }
     S.bandages = 0; S.arrows = 0; S.bodkins = 0; S.components = {};
+    // Potions out of the pack, round the members, to drink in the fight (Combat 'drink').
+    let k = 0;
+    for (const [id, n] of Object.entries(world.pack.goods)) {
+      if ((goodDef(id) || {}).kind !== 'potion') continue;
+      for (let j = 0; j < n; j++, k++) { const P = members[k % members.length].inventory; P.potions = P.potions || {}; P.potions[id] = (P.potions[id] || 0) + 1; }
+      delete world.pack.goods[id];
+    }
   }
 
   // Everything in members' hands back to the pool, added to whatever the pool gained meanwhile.
@@ -267,6 +274,8 @@
       S.bodkins += c.inventory.bodkins || 0;
       for (const [id, n] of Object.entries(c.inventory.components || {})) if (n > 0) S.components[id] = (S.components[id] || 0) + n;
       c.inventory.bandages = 0; c.inventory.arrows = 0; c.inventory.bodkins = 0; c.inventory.components = {};
+      for (const [id, n] of Object.entries(c.inventory.potions || {})) if (n > 0) addGood(world, id, n);
+      c.inventory.potions = {};
       // Loose items picked up in a fight go to the pack.
       for (const it of c.inventory.items || []) world.pack.gear.push(it);
       c.inventory.items = [];

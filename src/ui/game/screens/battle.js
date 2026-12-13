@@ -92,7 +92,7 @@
     strike: { color: '#ff6b5e', icon: 'sword' }, spell: { color: '#c79bff', icon: 'star' }, maneuver: { color: '#ffb35c', icon: 'hand' },
     other: { color: '#8fe3a8', icon: 'hand' }, guard: { color: '#8ab4ff', icon: 'shield' }, move: { color: '#7fdcff' }, far: { color: '#d9b055' },
   };
-  const SELF_ICON = { standUp: 'up', bandage: 'heart', cauterize: 'heart', drawSidearm: 'hand', pickUp: 'hand', drop: 'hand', vanish: 'eye', feign: 'eye', rally: 'up', command: 'up', rouse: 'heart' };
+  const SELF_ICON = { standUp: 'up', bandage: 'heart', drink: 'heart', cauterize: 'heart', drawSidearm: 'hand', pickUp: 'hand', drop: 'hand', vanish: 'eye', feign: 'eye', rally: 'up', command: 'up', rouse: 'heart' };
   // The battlefield view's size in squares: the window's, as the explore view's is (rules.yaml game.view, via
   // UI.ExploreActions.viewShape); without a window (tests), rules.yaml game.arena's 15 × 10.
   // The pane takes 330 px beside the map and the timeline a row above it; below 1000 px (css) the pane sits under
@@ -141,9 +141,12 @@
     // shown whole.
     const whole = arena && (arena.w > VIEW().w || arena.h > VIEW().h);
     const ms = whole ? World.mapState(w, arena.place) : null;
+    // A foe none of the party's standing fighters can see (the dark, Combat.litAt; Vanish) is not drawn.
+    const eyes = enc.ids.filter((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]);
+    const hidden = (id) => chars[id] && chars[id].side !== 'party' && eyes.length > 0 && eyes.every((e) => Combat.unseenBy(enc, chars, chars[id], chars[e]));
     let focusId = (map && map.actor) || Combat.currentActor(enc) || enc.ids.find((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]);
     // A foe acting where the party cannot see is not followed: the camera stays on the party.
-    if (whole && focusId && chars[focusId] && chars[focusId].side !== 'party' && enc.pos[focusId] && !ms.seen[(enc.pos[focusId].x + ox) + ',' + (enc.pos[focusId].y + oy)]) focusId = enc.ids.find((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]) || focusId;
+    if (whole && focusId && chars[focusId] && chars[focusId].side !== 'party' && enc.pos[focusId] && (!ms.seen[(enc.pos[focusId].x + ox) + ',' + (enc.pos[focusId].y + oy)] || hidden(focusId))) focusId = enc.ids.find((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]) || focusId;
     const pan = game.ui.pan || { x: 0, y: 0 };
     const at0 = focusId && enc.pos[focusId] ? enc.pos[focusId] : { x: 0, y: 0 };
     const focus = { x: at0.x + pan.x, y: at0.y + pan.y };
@@ -172,7 +175,7 @@
       actors: [], marks: [], lines: [], reticles: [], badges: [],
       describe: (x, y) => {
         const id = occupant(enc, chars, x - ox, y - oy);
-        if (!id || (sc.seen && !sc.seen(x, y))) return '';
+        if (!id || (sc.seen && !sc.seen(x, y)) || hidden(id)) return '';
         const c = chars[id];
         const e = bs.sync && bs.sync.entry;
         const t = e && e.targets ? e.targets.find((q) => q.id === id) : null;
@@ -188,7 +191,7 @@
     for (const id of live) {
       const c = chars[id];
       const p = enc.pos[id];
-      if (whole && c.side !== 'party' && !sc.seen(p.x + ox, p.y + oy)) continue;
+      if ((whole && c.side !== 'party' && !sc.seen(p.x + ox, p.y + oy)) || hidden(id)) continue;
       const L = Sprites.look(c);
       const foesOf = live.filter((o) => (chars[o].side === 'party') !== (c.side === 'party') && C.isActive(chars[o]));
       let near = null, nd = 99;

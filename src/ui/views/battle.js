@@ -184,7 +184,7 @@
     const p = ui.pending;
     if (p.kind === 'strike') declare(app, enc, { actor, type: 'strike', option: p.option, target: targetId });
     else if (p.kind === 'cast') declare(app, enc, { actor, type: 'cast', option: p.option, target: targetId });
-    else declare(app, enc, { actor, type: p.type, target: targetId });
+    else declare(app, enc, Object.assign({ actor, type: p.type, target: targetId }, p.option ? { option: p.option } : {}));
   }
 
   // What the engine needs from the screen: dice, and a reaction from whoever is attacked or
@@ -829,7 +829,7 @@
     }
     if (e.kind === 'strike' || e.kind === 'cast') return declare(app, enc, { actor: id, type: e.kind, option: e.option, target: t });
     if (e.kind === 'guard') return declare(app, enc, { actor: id, type: e.type, against: cmd.vs || null });
-    return declare(app, enc, e.targets ? { actor: id, type: e.type, target: t } : { actor: id, type: e.type, option: e.option });
+    return declare(app, enc, e.targets ? Object.assign({ actor: id, type: e.type, target: t }, e.option ? { option: e.option } : {}) : { actor: id, type: e.type, option: e.option });
   }
 
   // Fatigue (CONFIG.fatigueSteps) adds a share to every action's ticks: shown when this action would leave the fighter

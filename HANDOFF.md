@@ -15,9 +15,11 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
-1. ISSUES §3 fixes (S done 2026-12-12; M next: F5 caster bait loop and kiting, F6 shop potions in a fight, F7 ritual components), in order (C: no ruling needed). Tick by deleting the row.
+1. ISSUES §3 fixes, in order (C: no ruling needed; F5-F8 done 2026-12-13). Next: F9 (`plaingrounds.py`/`grade.py` vs the
+   committed w1 sheets: `assets/wip/w1/README.md` "Fault found"; diff one sheet first), then F10 on. Tick by deleting the row.
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
-3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first), §2 play notes.
+3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness new), §2 play notes (P8: Drink,
+   dark fights unclicked).
 
 ## Tracks
 | Track | Build | State |

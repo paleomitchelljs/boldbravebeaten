@@ -95,6 +95,7 @@
     bait: { name: 'Bait', ticks: 2.5, stamina: 3 },
     readIntent: { name: 'Read intent', ticks: 1.25, stamina: 0 }, // cheap: a glance
     bandage: { name: 'Bandage', ticks: 10, lead: 0.5, stamina: 0 },
+    drink: { name: 'Drink', ticks: 5, lead: 0.5, stamina: 0 }, // a potion from the pack (items.yaml goods kind: potion), self or a friend beside
     cauterize: { name: 'Cauterize', ticks: 5, lead: 0.5, stamina: 0 }, // Fire's feat (feats.yaml): no bandage; the burn is a small wound (CONFIG.wounds.cauterize)
     // Feat actions (feats.yaml): Shadow, Leadership, Lore, Deception.
     vanish: { name: 'Vanish', ticks: 5, stamina: 3 },

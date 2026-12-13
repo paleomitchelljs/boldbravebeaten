@@ -237,6 +237,19 @@
     partyIds.forEach((id, i) => { enc.pos[id] = partySq[i] || { x: 0, y: 0 }; });
   }
 
+  // Under a roof or ground (not lit throughout: Explore.litThroughout) the fight is in the dark (Combat.litAt): the
+  // place's lit squares inside the arena, and the party's best carried light (Explore.lightRadius) around each of its
+  // standing fighters. PROVISIONAL: every member carries the party's light; foes carry none.
+  function darken(world, enc, arena) {
+    if (!G.Explore || G.Explore.litThroughout(world)) return;
+    const lit = {};
+    for (const k of Object.keys(G.Explore.litSquares(world))) {
+      const [x, y] = k.split(',').map(Number);
+      if (x >= arena.ox && y >= arena.oy && x < arena.ox + arena.w && y < arena.oy + arena.h) lit[(x - arena.ox) + ',' + (y - arena.oy)] = 1;
+    }
+    enc.dark = { lit, carry: { party: G.Explore.lightRadius(world) } };
+  }
+
   // opts: { surprise: the side caught off guard ('party' | 'enemy': it starts late on the clock), factor (ambushFactor), ctx: {x, y}, canFlee (false: no getting away) }
   function start(world, spec, opts) {
     opts = opts || {};
@@ -264,6 +277,7 @@
       placeOnArena(enc, arena, members.map((c) => c.id), foes.filter((f) => !joinIds.has(f.id)).map((f) => f.id), joined);
       layTraps(world, enc, arena, foes);
       layLaid(world, enc, arena, members, foes);
+      darken(world, enc, arena);
     }
     // The side caught off guard starts late: CONFIG.clock.surprise ticks, more against an ambusher (factor: what it
     // keeps, ambushFactor: 0.5 → ×1, 0.25 → ×1.5, 0 → ×2).

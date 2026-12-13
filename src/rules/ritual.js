@@ -53,10 +53,17 @@
     return G.Magic.castableOptions(c).filter((o) => o.kind === 'cast' && !o.unprepped && ['ward', 'boon', 'rune'].includes(o.spell.shape));
   }
 
-  // Components and minutes a ritual needs.
+  // Component units ([{kind, grade}], as a spell's) and minutes a ritual needs.
   function cost(c, kind) {
     const K = R().kinds[kind];
-    return { components: Object.assign({}, K.components), minutes: Math.max(5, Math.round(K.minutes / (1 + 0.25 * C().rank(c, 'ritualist')))) };
+    return { units: G.Magic.parseUnits(K.units), minutes: Math.max(5, Math.round(K.minutes / (1 + 0.25 * C().rank(c, 'ritualist')))) };
+  }
+  // The goods it draws on (spent from it): opts.stock ({goodId: n}), else what the caster carries.
+  const stockOf = (c, opts) => (opts && opts.stock) || (c.inventory && c.inventory.components) || {};
+  // A unit's words: "silver (moderate)".
+  function unitText(u) {
+    const grades = (((G.Content && G.Content.world.items) || {}).components || {}).grades || {};
+    return `${u.kind}${u.grade > 1 ? ` (${grades[u.grade] || u.grade})` : ''}`;
   }
 
   // What's missing to perform it now (null if nothing).
@@ -69,8 +76,7 @@
     if (kind === 'prepare' && !(opts && opts.spell)) return 'Choose a spell to prepare';
     const k = cost(c, kind);
     if (kind === 'prepare' && (opts.spell.unprepped || !G.Magic.prepCount(c, opts.spell.prep))) return 'No prep of that spell';
-    const inv = (c.inventory && c.inventory.components) || {};
-    const short = Object.entries(k.components).filter(([id, n]) => (inv[id] || 0) < n).map(([id]) => R().components[id].name.toLowerCase());
+    const { short } = G.Magic.pickUnits(stockOf(c, opts), k.units);
     if (short.length) return `Short of ${short.join(', ')}`;
     return null;
   }
@@ -104,14 +110,16 @@
     const k = cost(c, spec.kind);
     // Pay: components (and a prepared spell's prep), whatever comes of it.
     if (spec.kind === 'prepare') G.Magic.spendPrep(c, spec.spell.prep);
-    const inv = c.inventory.components;
-    for (const [id, n] of Object.entries(k.components)) inv[id] -= n;
+    const stock = stockOf(c, spec);
+    const { use } = G.Magic.pickUnits(stock, k.units);
+    for (const g of use) stock[g] -= 1;
+    const goods = ((G.Content && G.Content.world.items) || {}).goods || {};
     const tn = R().tiers[spec.tier || 'moderate'];
     const bonus = Math.floor(C().attr(c, 'INT') / 2) + C().rank(c, 'ritualist') + (spec.trueName && C().rank(c, 'true_naming') ? R().trueNameBonus : 0);
     const r = (await roller({ actorId: c.id, sides: 10, count: 1, label: `${c.name}: ${K.name}`, detail: `d10 + ${bonus} against ${tn} (${spec.tier || 'moderate'})` }))[0];
     const total = r + bonus, margin = total - tn;
     const outcome = outcomeOf(margin);
-    const lines = [`${c.name} performs ${K.name}${spec.elem ? ` (${G.CONFIG.magic.book.elements[spec.elem].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn} — ${outcome}. ${k.minutes} minutes; ${Object.entries(k.components).map(([id, n]) => `${n} ${R().components[id].name.toLowerCase()}`).join(', ') || 'no components'}.`];
+    const lines = [`${c.name} performs ${K.name}${spec.elem ? ` (${G.CONFIG.magic.book.elements[spec.elem].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn} — ${outcome}. ${k.minutes} minutes; ${use.map((g) => (goods[g] || {}).name || g).join(', ').toLowerCase() || 'no components'}.`];
     const revealed = [];
     if (outcome === 'fail' && margin <= R().backlashAt) {
       const lost = (tn - total) * 2;
@@ -176,5 +184,5 @@
     return lines;
   }
 
-  G.Ritual = { knows, elemsFor, preparable, cost, missing, outcomeOf, candidates, perform, applyPrepared };
+  G.Ritual = { knows, elemsFor, preparable, cost, unitText, missing, outcomeOf, candidates, perform, applyPrepared };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

@@ -37,6 +37,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | R29 | Small: body at stamina 0 has no armor (kept); R7 caps for L1 foes; shield bash breaks bone without its feat; blank hero; padded suit for Cyrus; lost limb heals with its wound; what "slow" means; narrow places | |
 | R30 | Lethal target: ≤ 0.5 dead a fight plus campaign; drop one-go clears? | |
 | R31 | Reach looks too long (spears 2-4 squares): scale or drawing? | |
+| R33 | Fights in the dark (F8): which monsters see in the dark (`traits.darksight`, none yet); foes carrying lights; one torch for the party or one each (now each) | FINDINGS "F8" |
 | R32 | Depth terrain and drowning (Ingouma, Chejeumu C3); ice `slip` terrain | dungeon plans |
 
 ### World and art
@@ -63,17 +64,13 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P5 | Houses: where they still pop in (chunk lag?); "look made from tiles" |
 | P6 | The 14 dungeon rows (`DUNGEONS.md`): each "user to play" |
 | P7 | World preview v12: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z; Zhomelonga walked |
-| P8 | Never clicked in a real browser: wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts |
+| P8 | Never clicked in a real browser: Drink (potions in a fight), foes hidden in a dark fight, wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts |
 | P10 | Still true? (2026-11-11 note, pre-rebuild): "Kalavar's east/west walls flipped" (his walk facings?); kobold den entered walking north, then south |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
 
 ## 3. Fixes (C)
 | # | Item | Size |
 |---|---|---|
-| F5 | AI: a caster out of bolts baits in a loop (mystic); check casters kite now spells reach 10-12 | M |
-| F6 | Shop potions (goods `kind: potion`) not usable in a fight | M |
-| F7 | Ritual components (`CONFIG.ritual.components`) apart from spell components: fold in | M |
-| F8 | Fight view has no fog; the AI's sight ignores light | M |
 | F9 | `tools/plaingrounds.py`, `grade.py` no longer reproduce the committed sheets | M |
 | F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna | M |
 | F11 | Liquid against walls has no rim (needs a wall-foot piece per liquid) | M |

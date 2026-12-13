@@ -163,7 +163,7 @@
         h('label', { class: 'inline', for: 'inv-bodkins' }, h('span', { class: 'label' }, 'Bodkins'), num('inv-bodkins', c.inventory.bodkins || 0, (v) => { c.inventory.bodkins = Math.max(0, Math.round(v)); app.save(); app.render(); }, { min: 0 }))),
       // Ritual components (Lore tab), and anything laid ready by ritual for the next fight.
       h('div', { class: 'row small' }, h('span', { class: 'label' }, 'Components'),
-        Object.entries(G.CONFIG.ritual.components).map(([id, comp]) => h('label', { class: 'inline', for: 'comp-' + id }, comp.name,
+        Object.entries(((G.Content && G.Content.world.items) || {}).goods || {}).filter(([, g]) => g.kind === 'component').map(([id, comp]) => h('label', { class: 'inline', for: 'comp-' + id }, comp.name,
           num('comp-' + id, (c.inventory.components || {})[id] || 0, (v) => { c.inventory.components = c.inventory.components || {}; c.inventory.components[id] = Math.max(0, Math.round(v)); app.save(); app.render(); }, { min: 0 })))),
       (c.prepared || []).length ? h('p', { class: 'small' }, h('b', null, 'Laid ready: '), c.prepared.map((p) => `${p.label} (${p.beats} rd)`).join(', ')) : null,
       items.length ? h('div', { class: 'stack tight' }, h('span', { class: 'label' }, 'Pack'),
