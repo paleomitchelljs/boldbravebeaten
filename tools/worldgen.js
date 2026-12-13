@@ -994,7 +994,7 @@ function stampSite(s) {
     let x0 = s.g[0] - Math.floor(w / 2), y0 = s.g[1] - Math.floor(h / 2);
     const par = s.maze ? 1 : s.parity;
     if (par != null) { if ((x0 - par) % 2) x0 -= 1; if ((y0 - par) % 2) y0 -= 1; }
-    s.origin = [x0, y0];
+    s.origin = [x0, y0]; s.size = [w, h];
     if (s.stub) { s.stubAt = s.stub; s.stubTown = s.record; }
     if (s.stubAt || s.planGate) { const [px, py] = s.stubAt || s.planGate, gx = x0 + px, gy = y0 + py, gz = zoneAt(gx, gy); townStubs[s.stubTown || s.planTown] = { place: gz.id, x: gx - gz.c * N, y: gy - gz.r * N }; }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -1931,6 +1931,19 @@ checkKept();
   }
 }
 
+// Site names: a stamped site's footprint, local to each place it touches, named by the layout's `name:` or its town
+// record; the explore screen names the site the party stands in.
+for (const s of sites) {
+  if (!s.origin || !s.size) continue;
+  const name = s.name || (s.town && s.town.record ? townRecord(s.town.record).name : null);
+  if (!name) continue;
+  const [x0, y0] = s.origin, [w, h] = s.size;
+  for (const z of Object.values(zones)) {
+    if (x0 + w <= z.c * N || x0 >= z.c * N + N || y0 + h <= z.r * N || y0 >= z.r * N + N) continue;
+    (z.sites = z.sites || []).push({ name, box: [x0 - z.c * N, y0 - z.r * N, w, h] });
+  }
+}
+
 // ---- Wanderers and standing foes: by region and level (the layout's `wander`, `standing`) --------------------------------
 // A band (else the biome region) has `wander`: weighted groups, each with `levels: [lo, hi]` (the open-land levels it fits:
 // OVERWORLD §6, tier I 1-3, II 4-5, III 6-7, IV 8-10; a `template` foe is made at the level met). Each place gets the list of
@@ -2028,6 +2041,7 @@ for (const z of order) {
   const onMap = new Set(); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) onMap.add(CH[I(zx0 + x, zy0 + y)]);
   for (const [k, d] of Object.entries(lg)) if (onMap.has(k)) out.push(`    ${q(k)}: ${flow(noFloor(d))}`);
   if (z.pockets) out.push(`  pockets: ${flow(z.pockets)}`);
+  if (z.sites) out.push(`  sites: ${flow(z.sites)}`);
   out.push('  encounters:' + (z.encounters && Object.keys(z.encounters).length ? '' : ' {}'));
   for (const [k, e] of Object.entries(z.encounters || {})) out.push(`    ${k}: ${flow(e)}`);
   if (z.wandering) { out.push('  wandering:'); for (const w of z.wandering) out.push(`    - ${flow(w)}`); }

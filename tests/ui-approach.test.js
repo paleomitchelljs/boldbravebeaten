@@ -38,7 +38,7 @@ test('ui: a strike at a foe out of reach moves into reach and then strikes', asy
           ui.cmd.target = far.id;
           Game.render();
           const go = find('.cmd-go button.primary');
-          assert.match(go.textContent, /Close in/);
+          assert.match(go.textContent, /Close in/); assert.match(go.textContent, /move \d+t/);
           const before = Object.assign({}, enc.pos[id]);
           go.click();
           await new Promise((r) => realTimeout(r, 0));

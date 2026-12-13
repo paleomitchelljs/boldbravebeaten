@@ -671,8 +671,9 @@ sites:
     at: [-88.25, -15.25]
     level: 2
     # The catacombs' temple (2026-12-12): its door the stair down, a dark stone hall drawn over a solid footprint (X).
-    town: {kit: human, side: 12, record: nombangom, marks: {K: [3, 3], X: [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [1, 3], [2, 3], [4, 3], [5, 3]]}}
+    town: {kit: human, side: 12, record: nombangom, marks: {K: [3, 3], X: [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [1, 3], [2, 3], [4, 3], [5, 3]], P: [2, 4]}}
     legend:
+      P: {kind: npc, npc: nb_priest, sprite: {kind: priest, tint: "#6a3a2a"}, label: "A priest of the Bull, at the temple door", on: "·"}
       K: {kind: stairs, to: nb_catacombs, at: U, sprite: nb_temple, label: "The temple of the Bull: the catacombs' barred stair inside", on: "·"}
       X: {kind: prop, sprite: none, label: "The temple of the Bull", on: "·"}
   - id: oumorigo
@@ -1060,6 +1061,7 @@ sites:
   # "The lost temple"); the maze, pyramid, palace, sewers and the deep behind doors. Site moved from [-92.5, -8.5]
   # (bible) 2.5 east, 1.3 south so the court lies inside one place (bz_6_5), not across two edges.
   - id: temple
+    name: "Ntaba, the lost temple"
     at: [-90.0, -9.77]
     level: 2
     parity: 0

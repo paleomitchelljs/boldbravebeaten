@@ -31,7 +31,7 @@
  *   node sim/aicheck.js spd|anticipation|rally [--n 40] [--seed 700] [--jobs 4] [--json file]
  *   node sim/aicheck.js --hero Beren --level 3 --change attr:SPD|skill:anticipation|feat:rally|lab:rally --pin hide|noBareApproach
  *
- * The three named checks are the melee HANDOFF's (docs/melee/HANDOFF.md) step-9 "AI findings": +1 SPD on Beren at level 3 (−9.9 ± 3.5), +1
+ * The three named checks are the melee HANDOFF's (archive/docs/plans-2026-12-12/melee-HANDOFF.md) step-9 "AI findings": +1 SPD on Beren at level 3 (−9.9 ± 3.5), +1
  * Anticipation on Beren at level 3 (−6.8 ± 1.9), Rally held by Cyrus at level 5 (the lab hero, −11.7 ± 4.2).
  */
 'use strict';

@@ -2315,7 +2315,7 @@
       const from = enc.pos[a.id], at = enc.pos[t.id];
       const nx = at.x + Math.sign(at.x - from.x), ny = at.y + Math.sign(at.y - from.y);
       const free = (G.Terrain ? G.Terrain.passable(enc, nx, ny) : nx >= 0 && ny >= 0 && nx < enc.grid.w && ny < enc.grid.h) && !enc.ids.some((id) => id !== t.id && C.isActive(chars[id]) && enc.pos[id].x === nx && enc.pos[id].y === ny);
-      if (free) { enc.pos[t.id] = { x: nx, y: ny }; if (G.Terrain && enc.tiles) await G.Terrain.enter(enc, chars, t, nx, ny, roller, (x) => log(enc, x, 'hit')); }
+      if (free) { enc.pos[t.id] = { x: nx, y: ny }; if (G.Terrain && enc.tiles) await G.Terrain.enter(enc, chars, t, nx, ny, roller, (x) => log(enc, x, 'hit'), 'driven'); }
       knockDown(enc, t);
       log(enc, `${a.name} throws ${t.name} to the ground ${show(o)}.`, 'hit');
       if (o.margin >= big) {

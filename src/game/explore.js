@@ -1024,6 +1024,12 @@
     return Math.round(lv);
   }
 
+  // The named site (town, ruin, village) whose footprint holds (x, y): the place's `sites` (worldgen), else null.
+  function siteAt(p, x, y) {
+    const s = ((p && p.sites) || []).find((k) => x >= k.box[0] && y >= k.box[1] && x < k.box[0] + k.box[2] && y < k.box[1] + k.box[3]);
+    return s ? s.name : null;
+  }
+
   // One draw from the place's wandering table. A group with `levels: [lo, hi]` is drawn only at a level inside it (the
   // square's, by levelAt, if none is given); a `template` foe with no level is made at that level. Null if none fits.
   // Group strength fits the square's level (rules.yaml game.wanderers.groupScale: the share of a group's nominal size at
@@ -1070,6 +1076,6 @@
     trapOf, live, learn, springTrap,
     DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, lights, litSquares, outdoors, litThroughout, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, placeAt,
     enter, leave, townStand, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
-    levelAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
+    levelAt, siteAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
   };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

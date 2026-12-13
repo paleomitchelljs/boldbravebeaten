@@ -1,0 +1,122 @@
+# Issues
+
+Every open item, all tracks (audit 2026-12-12; replaces the track HANDOFFs, archived in
+`archive/docs/plans-2026-12-12/`). Close an item by deleting it; note the fix in the commit.
+
+Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling needed). Size: S small, M medium, L large.
+
+## 1. Rulings wanted (U)
+### Magic
+| # | Item | Ref |
+|---|---|---|
+| R1 | Level-8 spell damage: archers still win 100% at L8 (a broadhead to the head v a burn wound 1). Bolt magnitude by level or Arcane, or aimed spell bolts? | FINDINGS "Spell range" |
+| R2 | Reagent traits: the table, once a prep, charges and monsters without | `magic/OVERHAUL.md` "Reagents" |
+| R3 | Overhaul defaults M3-M8 (marked **D** in OVERHAUL; "Unsure" list): preps on their maker, 2 of each spell at start, Channel pours stamina, Overchannel 2 harm a tier, backlash v tier x2; Quick Prep and Thrift 2 ranks from novice; monster preps I 3, II 2, III-IV 1; pouch 25%; book drops; forms x2; charges never return; laid magic a day; Bind Item 10x and a gem | `magic/OVERHAUL.md` |
+| R4 | Supply: no moderates from foes in tier I-II places (but the sewer); gems scarce. Moderates in early purses, or tier II a market spell? | FINDINGS "Magic M9" |
+| R5 | Arcane worth ~0 a rank in a fight (a pure unlock of seven trees): a fight number, split the unlocks, or leave? | FINDINGS "Magic F11" |
+| R6 | Spawnee (sword + buckler) casts nothing before Battle Casting (L8): plan order, or a hand freed to cast? | |
+| R7 | Healer v archer: an archer in the slot clears more at L1, equal at L5; after-fight call-back ~never fires. Give Heal more? | FINDINGS "Magic 3.3" |
+| R8 | Healing: Heal and Lifegift prevent death and restore CON (the user, 2026-11-11). Now 1 CON, rest stamina: how much? | `CONFIG.magic.heal` |
+| R9 | karvar_shrines ghosts: 40-beat stalemate every crawl (weapons can't hurt them; Drain Life not cast at them). By design or AI gap? | |
+| R10 | Mage wins every pair fight L1-L8 on 8-9 of 13 preps, limited by the day: fine? | FINDINGS "Magic 2.2-2.3" |
+| R11 | Bolts undodgeable; unbound summons a third side; Wall of fire back; Lantern raises only friends | |
+| R12 | Lost with the words: free modifiers (Far, Long, Strong, Wide), area wither, Summon + Bind. Back as spells or school feats? | |
+
+### Melee
+| # | Item | Ref |
+|---|---|---|
+| R20 | "What survives" table, item by item | `archive/docs/melee/combat-enhancement.md` III C |
+| R21 | Step F: words; beat 14; Quick feats a tick a rank; leads, overreach 10, moves ≤ 14 ticks, surprise 10 | |
+| R22 | Collapses: "most get up" unmet (11/54). Rec: keep R3 and finishing, drop the target | |
+| R23 | Half steps round bonuses away (Quick Thrust II, Quick Hands I/III, mail 0.2). Rec: a whole half a rank | |
+| R24 | Feats F1-F13 (F1 Toughness, F3 number feats, F5 capstones, F10 XP, F11 Arcane) | `archive/docs/melee/FEATS-AUDIT.md` §8 |
+| R25 | XP: full amount whatever party size; content tops out at L20 early. Rec: `xpBase` 200, x3/size above three | |
+| R26 | Flanking −2 does nothing measurable; walls behind no help. Stronger rule? | |
+| R27 | Opportunity strikes ignore walls; two plate Berens time out (no grapple finish) | |
+| R28 | Aim table "Suggested" (`bestAim`) contradicts its columns: follow the table or drop it | |
+| R29 | Small: body at stamina 0 has no armor (kept); R7 caps for L1 foes; shield bash breaks bone without its feat; blank hero; padded suit for Cyrus; lost limb heals with its wound; what "slow" means; narrow places | |
+| R30 | Lethal target: ≤ 0.5 dead a fight plus campaign; drop one-go clears? | |
+| R31 | Reach looks too long (spears 2-4 squares): scale or drawing? | |
+| R32 | Depth terrain and drowning (Ingouma, Chejeumu C3); ice `slip` terrain | dungeon plans |
+
+### World and art
+| # | Item | Ref |
+|---|---|---|
+| R40 | Moelra's Clean Wall face (Emagrip civic kit, corrugated white): re-roll the kit or another kit | ART-IMPROVEMENT "Playtest bugs" |
+| R41 | 86 inner dungeon exits have `sprite: none` (stair to stair invisible): sprites per tileset, or accept | |
+| R42 | 6.5 sprites rows 3-4 (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures: rank and budget | SPRITES.md, bestiary |
+| R43 | 6.7 art roll-out: close, or name sets | |
+| R44 | Hero art? `warrior-woman`, `hooded-knight`, `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` | SPRITES.md |
+| R45 | Bible: Benijim read as Beitjiir; "Naarar salt flats" not in the bible; Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit | `notes/bible/QUEUE.md` |
+| R46 | Levels v §6: bz_4_9 4 (§6 3), bz_7_1 3 (§6 2) | |
+| R47 | Exeomo: mine's groups back after testing? Hall's side duct a way in? | |
+| R48 | Arvir no longer in the valley; `arvir_bargain` unreachable: place him, or drop the quest | |
+| R49 | Quest booklets (`notes/questbooks/`, 3 PDFs): review | |
+
+## 2. Play and look (U)
+| # | Item |
+|---|---|
+| P1 | Close in (combat): feel it; name the next clunk (one-click commit? tabs and selects?) |
+| P2 | Crossing between places: any hitch left (headless can't time frames) |
+| P3 | Playtest fixes: coasts (sea tint, shoals), mountains (slate tiers), Nombangom's temple, doors and windows |
+| P4 | Dark dungeons need torches now: which want more lights; which are `lit` (sarnak_fort, orc_castle, orc_mines, temple_maze, temple_court2, temple_palace) |
+| P5 | Houses: where they still pop in (chunk lag?); "look made from tiles" |
+| P6 | The 14 dungeon rows (`DUNGEONS.md`): each "user to play" |
+| P7 | World preview v12: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z; Zhomelonga walked |
+| P8 | Never clicked in a real browser: wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts |
+| P10 | Still true? (2026-11-11 note, pre-rebuild): "Kalavar's east/west walls flipped" (his walk facings?); kobold den entered walking north, then south |
+| P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
+
+## 3. Fixes (C)
+| # | Item | Size |
+|---|---|---|
+| F3 | Followers cluster on exit squares | S |
+| F5 | AI: a caster out of bolts baits in a loop (mystic); check casters kite now spells reach 10-12 | M |
+| F6 | Shop potions (goods `kind: potion`) not usable in a fight | M |
+| F7 | Ritual components (`CONFIG.ritual.components`) apart from spell components: fold in | M |
+| F8 | Fight view has no fog; the AI's sight ignores light | M |
+| F9 | `tools/plaingrounds.py`, `grade.py` no longer reproduce the committed sheets | M |
+| F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna | M |
+| F11 | Liquid against walls has no rim (needs a wall-foot piece per liquid) | M |
+| F12 | Old sets: sewer wall tops light, sewer diagonals, lava blobs on a 3-grid, citadel floor light, grey strip north of south hills, trail ends straight at swamp east exit, Tarnhold overlook low; `lift: false` cliffs, towers small, road won't join paving; ember_hall, ember_warrens edges unreviewed | M |
+| F13 | Sharjavar's Barjiy buildings overhang the 7-wide strip; Moelra Strand shanties only on row 25 | M |
+| F14 | `orc_castle` rooms read empty at bible size; Lost temple interiors not redrawn to the bible's sizes | L |
+| F15 | Town records: 30 drafts (no factions, forges, citizens); start blurbs one-liners; Muawea, Iitanii blurbs contradict the bible | M |
+| F16 | Feat tree prerequisite lines behind cards; phone: tree scrolls sideways, orders selects cut, aim table scrolls, reaction card hits the top | M |
+| F17 | Pixel theme for parley, title, pack, journal, standing, creation | M |
+| F18 | Exploring: D-pad movement; fight camera should follow a move's reach | M |
+| F19 | `tests/ui-node.test.js` times out in the cloud container | S |
+| F20 | Floating figures don't bob; moving water never watched; ford stones and sewer still | S |
+
+## 4. Not built
+| # | Area | Item |
+|---|---|---|
+| N1 | World | Cold rule (BUILD 5.2) |
+| N2 | World | Quests on the built places (BUILD 5.3); factions without standing effects, kos, perks; cities are menu shells; no Lodge faction |
+| N3 | World | Per dungeon (plan "Built" lists): High Road (musk, goat path, toll bridge, duels, Islag's money), Karvar (pen tunnel, ghosts on looting), Lost temple (breath, scald, wall vote, Eater, Rite), Exeomo (heat, eruption, quota bell, strike, Pyre), Ingouma (Choir, hunger clock, Ombeya's pool), Ihizingo (nights clock, layer weapons), Inggomi (song as leash, ash-ghosts), perils (brine sinks, glass, stormy night, dawn clock), Labyrinth (Breathing Walls, charge rule, Horn-Duel, the Making), Ritromgago (Feast riot, strike, Nine at dawn), Ngoumigami (sandstorm, Sink, fever, Kingless gate), Shegambea (day/night hunt, Audience, Pardon, duel), Ice fortress (whiteout, calving, the White's fight) |
+| N4 | World | Monsters don't patrol; no hiring, restocking, hunger; torches don't burn down; no light spell; festivals, weather |
+| N5 | World | Namba's door leads nowhere; Nsouga camp-town, Eirenoumbe not laid; Sharjavar stockade; city walls (`ART.md` 17) beyond `fort`; Thysgnon's home |
+| N6 | World | Web chasm, vestibule statue traps, kobold queen, mine furniture, slave-cabin quest, desert people, inns, Tarnhold |
+| N7 | Melee | BUILD steps 1-10; feats outside a fight (`auto: false`); capstones (Striker, Fencer, Assassin, Technique, Runner, Charmer, Menace, Wilds); running off a fight's edge; cover in the AI's footing; companion-choice screen; hero mode doesn't scale auras, constriction, traps, condition damage; harm as a list |
+| N8 | Magic | Ethereal, Counterspell, Reflect; Mysticism's unlocking and foresight; reagent books, an Alchemy read; kind lists following traits; crafting; epics; foes laying runes; runes seen by Perception |
+
+## 5. Tuning (sims)
+| # | Item |
+|---|---|
+| T1 | First blow wins 75% of mirrors (target 50-60%; Cyrus 100%); SPD wound wins the spear mirror 90%; L1 `knight` beats an L8 hero 11%; two-hander beats sword and shield 61% |
+| T2 | Tiers flat (tiers.js counts fights lost, not heroes dead); court deaths 0.03 -> 0.08; valley deaths 0.53 -> 0.69, rising with party size |
+| T3 | Swarm loses at N 3; head share 21-28% (< ¼); hall kicks 21-25%; heroes wait winded 39% with a blow in reach; party of 4 clears court less |
+| T4 | AI: overvalues Bait and Rally; +1 Anticipation makes Beren worse; Longsword swing never chosen; `foresee` omits AP, wards, oils, knockback… |
+| T5 | Off tier: legionnaire 0.87, slaver 0.86, iceGoblin 0.66, iceGiantWarden 3.0, shrineGuard 1.0, brineWarden 1.0, mujugaziRider 0.28, patientNecromancer 0.20, quxambaKing 1.15 (target 3.5), minotaur soft at L5; golems clay 5, iron > 6 |
+| T6 | Encounters: wolf fights at L2 8-17% (Shegambea); Ingouma raiders 25%; ice raid 0-25%; bone guard 0%; standing groups thin where open ground is scarce; tier III-IV thin |
+| T7 | Unmeasured: Rally, Command, To Your Feet, Demoralize, Name the Weakness, Vanish, Feign Death; Whirlwind; hit-location numbers; strong magic items; Overchannel; prep times |
+| T9 | Labyrinth east patrol (2 raiders) 100% won at L6, west 63%: why soft |
+| T8 | Levels come fast (court left at 3.9); holding a grapple free at steady state |
+
+## Closed by this audit
+Stale or done: jetty tiny (now `fr_barge`); `old_wound` and its Suracayl topic (retired 2026-12-12); "phase 5" doors
+(all built but Namba: N5); slit-window wall grid (casements 2026-12-12); defeat menu (rise at home, 3.5); random
+encounters too frequent (0.08, 3.7); cyan fringe; zone items; repeated coast band (not reproduced); goblin thrown on
+its own trap walks it (fixed: a throw drives); `nb_priest` unplaced (now at the temple door); Close in cost (now shows
+the move); Lost temple court unnamed on screen (Birasah is the GIS lake: kept; sites now named in the title,
+`sites` from worldgen; other dungeon sites take a layout `name:` when wanted).

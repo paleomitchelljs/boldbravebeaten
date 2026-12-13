@@ -5,7 +5,7 @@ Browser party RPG: old first-person CRPG feel, tabletop rules. No dependencies, 
 
 ## Start
 1. `HANDOFF.md`: tracks, next step each, last commit.
-2. Track docs: `PLAN.md` (steps) and `HANDOFF.md` (open items).
+2. `docs/GOALS.md` (what each track is for), `docs/ISSUES.md` (every open item, all tracks), track `BUILD.md` (steps).
    - World `docs/world/`: overworld, towns, followers, dungeons.
    - Melee `docs/melee/`: combat rules, AI, tuning.
    - Magic and items `docs/magic/`: spells, healing, items, crafting, gear art.
@@ -14,7 +14,7 @@ Browser party RPG: old first-person CRPG feel, tabletop rules. No dependencies, 
 
 **"Read handoff and continue"** = do `HANDOFF.md`'s "Next step", then the one after, until done or blocked.
 
-**After every push:** tick the PLAN, update the track HANDOFF, set `HANDOFF.md`'s commit line
+**After every push:** tick the track BUILD, update `docs/ISSUES.md` (delete closed rows, add new ones), set `HANDOFF.md`'s commit line
 (`git log -1 --format=%h`) and rewrite its "Next step" so a fresh session can act on it with no other prompt.
 Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track; add it to `FILES.md`.
 

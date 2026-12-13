@@ -788,9 +788,9 @@
         if (!near || d < near.d || (d === near.d && ticks < near.ticks)) near = { x, y, d, ticks };
       }
     }
-    if (best) return { to: { x: best.x, y: best.y }, there: true };
+    if (best) return { to: { x: best.x, y: best.y }, ticks: best.ticks, there: true };
     const from = Combat.projectedPos(enc, id);
-    return near && near.d < Combat.dist(from, tp) ? { to: { x: near.x, y: near.y }, there: false } : null;
+    return near && near.d < Combat.dist(from, tp) ? { to: { x: near.x, y: near.y }, ticks: near.ticks, there: false } : null;
   }
   function approach(app, enc, id, e, cmd) {
     const ui = bui(app), q = ui.queue || (ui.queue = {});
@@ -986,6 +986,9 @@
         h('span', null, risky ? 'Move here (hazard)' : cmd.hazardOk ? 'Move here anyway' : 'Move here'), h('span', { class: 'cost' }, `${moveAP}t`));
     } else if (entry) {
       const far = approachable(target) && !!model.move;
+      // Closing in: the move's ticks first, then the action's (not yet in reach after one move: said so).
+      const walk = far ? approachSquare(app, enc, id, entry, target.id) : null;
+      const walkText = walk ? `move ${walk.ticks}t${walk.there ? ', then ' : ' (still short)'}` : '';
       const blocked = (!entry.affordable && !far) || (entry.targets && !target);
       const name = entry.label.split(' · ')[0].replace(/\s*\(.*\)$/, '');
       go = entry.square && cmd.castAt
@@ -996,7 +999,7 @@
         : entry.targets && entry.targets.length && !target && app.hooks && app.hooks.choose
         ? h('span', { class: 'tap-hint' }, 'Click a target on the map')
         : h('button', { class: 'primary', disabled: blocked, title: entry.why || 'Enter', onclick: () => declareEntry(app, enc, id, entry, cmd) },
-          h('span', null, target ? `${far ? 'Close in, ' + name.toLowerCase() : name} → ${chars[target.id].name}` : name), h('span', { class: 'cost' }, costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)));
+          h('span', null, target ? `${far ? 'Close in, ' + name.toLowerCase() : name} → ${chars[target.id].name}` : name), h('span', { class: 'cost' }, walk && !walk.there ? walkText : walkText + costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)));
     }
     return pane('', h('div', null, head, tabs), rows, [
       oddsFoot,

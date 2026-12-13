@@ -1,0 +1,30 @@
+# Melee build
+
+Goals: `docs/GOALS.md` "Melee". Open items: `docs/ISSUES.md`. Sources: `archive/docs/melee/OVERHAUL.md` (A-K),
+`archive/docs/melee/combat-enhancement.md` (review; Part III "What survives"), `archive/docs/melee/FEATS-AUDIT.md`
+(F1-F13). Reports: `archive/docs/melee/reports/`.
+
+Each step: one branch, one report, PROVISIONAL numbers with `sim/FINDINGS.md` evidence, tests and validate pass, AI
+taught the new choice.
+
+## Done
+| Step | When |
+|---|---|
+| Overhaul D sims; A contest and locations; B space; C traps; E wounds; F clock | 2026-11-15/16 |
+| Review step 1: mortal/destroyed, dying clock, paralysis gaps, big fists | 2026-11-29 |
+| Combat UI: Close in (an action at a far target queues the move) | 2026-12-12 |
+
+## Open (in order; step 0 waits on the user)
+| # | Step | Sims |
+|---|---|---|
+| 0 | Rulings: ISSUES "Melee rulings" | |
+| 1 | Finish review step 1: §18 quiet phase bounded; §20 fresh CON roll per blow on a held body; scalewards' beak (AI mortal term 0); tiers count heroes dead | `crawl.js temple_court` |
+| 2 | Armor's answers: gaps in plate, plate resists swords, half-swording; STR-ratio grappling; skill in the margin only v unaware-but-standing | `duels.js` knight mirror, brawler, duelist |
+| 3 | Plate costs (helm penalty, weight on legs); giant blow as lead with a way under | `styles.js`, `arena.js` open v choke |
+| 4 | Damage by role: each kind best on its ground; no afterblow, no thrust lead | `duels.js` cut v thrust (first blow 50-60%) |
+| 5 | Attributes, skills, morale: diminishing skill edge (d10 v d10, gaps x½), one skill per defence; morale, yield, XP for the obstacle | `swarm.js`, `duels.js --mirror`, crawl |
+| 6 | Cover: soft cover from bodies, friendly fire adjacent only (with magic) | `party-arena.js` |
+| 7 | Vigor narrowed, one stamina penalty; shield half of locations (experimental) | `locations.js` |
+| 8 | Guards and Vor (experimental): duel-only prototype on `gm.html`; go or no go | `guards.js` |
+| 9 | Feats: apply F1-F13 | `feats.js` L3, L10 |
+| 10 | Step K housekeeping; design docs to rules as built; re-tune on the new world (tiers per encounter, `crawl.js --campaign` per dungeon) | |

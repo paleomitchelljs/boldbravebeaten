@@ -1,0 +1,30 @@
+# World build
+
+Goals: `docs/GOALS.md` "World". Open items: `docs/ISSUES.md`. Full step text to 2026-12-12:
+`archive/docs/plans-2026-12-12/world-PLAN.md`.
+
+## Done
+| Phase | What | When | Reference |
+|---|---|---|---|
+| 1 | Overworld layout: sites, tiers, roads, terrain classes, levels, entrances, followers, keep slots, content audit | 2026-11-29 | `OVERWORLD.md`, `AUDIT.md` |
+| 2 | Overworld art list and budget; ground sets, settlement kits, dungeon doors | 2026-11-29 | `ART.md` |
+| 3 | W1 built: 58+ sites, roads, bands, walked city plans, starts, followers, encounters by region, checks, world finish (3.10) | 2026-11-30 | `CHECKS.md`, `METHOD.md` |
+| 4 | Dungeon plans: 20 drafts, cross-plan rulings; per-plan rulings by default (2026-12-05) | 2026-11-30 | `DUNGEONS.md`, `dungeons/*.md` |
+| 5.0 | Calendar | 2026-11-30 | `CALENDAR.md` |
+| 5.1 | All 14 dungeon rows built (Ingouma 3-4, Labyrinth 3-4 included); flags tidy (`tools/flags.js`) | 2026-12-05 to 12-12 | `DUNGEONS.md` table |
+| 6.1-6.4, 6.6 | Town art: Isdi fixes, walls and roofs, verges on every paving set, art pass pilot | 2026-12-07 to 12-11 | `ART.md` |
+| Art | Art improvement S, A, B, C, R, G; playtest bugs; doors, windows | 2026-12-08 to 12-12 | `ART-IMPROVEMENT.md` |
+| Light | Carried light indoors, map lights, `look.lit`; no circle outdoors | 2026-12-11 | `tests/light.test.js` |
+| Map | World map tab; crossing between open places keeps the view | 2026-12-12 | `tests/ui-cross.test.js` |
+
+## Open
+| # | Step | State |
+|---|---|---|
+| 5.2 | Cold rule (Ice fortress; with melee: `OVERWORLD.md` §6) | next, on defaults |
+| 5.3 | Quests on the built places: the 124 set-never-read flags (`node tools/flags.js`) are the hooks; plans' "Not built" lists | after 5.2 |
+| 6.5 | Sprites (`docs/guide/SPRITES.md`): group 1, rows 1-2 done (258 gens); rows 3-4 wait on the user's ranking and budget | waiting |
+| 6.7 | Art pass roll-out (≤ 1000): mostly done by ART-IMPROVEMENT; close or name sets | waiting |
+
+Per dungeon build pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks
+in 2-thick walls); interiors relinked and repopulated per the bible; maps kept unless broken; NPCs for the court;
+docile groups where a fight is not the point; tiers checked; plan "Built" section; `DUNGEONS.md` row; FINDINGS.

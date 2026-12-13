@@ -21,7 +21,11 @@
   `notes/bible/gis/preview-ref.json`, local; register from `OVERWORLD.md`). Template `tools/worldpage.html`.
 - `python3 tools/w1cells.py` -> `assets/world/w1-cells.csv` (needs `docs/reference_world/`, local).
 - `node tools/citygen.js`: `assets/world/cities.yaml` -> `data/cities.yaml`, `data/citizens.yaml`. A role's `sprite` may be a list (each head takes the next).
-- `node tools/bestiary.js notes/bestiary.html`: the bestiary page (local copy in `notes/`) (every art key, who wears it, where; SPRITES.md wanted rows and stock figures with a "?"). Republish to the HANDOFF link.
+- `node tools/bestiary.js notes/bestiary.html`: the bestiary page (local copy in `notes/`) (every art key, who wears it, where; SPRITES.md wanted rows and stock figures with a "?"). Republish to its link (HANDOFF.md).
+- After editing `assets/world/cities.yaml`: full `node tools/citygen.js` (not `--only`: names shift), `buildings.py` per
+  town (`for t in moelra muulautlu edhavab insoma ixiumu sozhozengo zhomelonga iitanii isdi; do ~/.venvs/worldsim/bin/python
+  tools/buildings.py assets/wip/cities/$t-buildings.json; done`), worldgen, `node tools/bundle.js`.
+- Don't run `plaingrounds.py`/`grade.py` over the whole w1 set (they no longer reproduce the committed sheets).
 - `node tools/sitegaps.js [--min 4]`: town stamps in `w1-layout.yaml` closer than `--min` squares edge to edge.
 - `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`.
 - Python with Pillow: `~/.venvs/worldsim/bin/python` (Homebrew `python3` has none).
@@ -37,6 +41,7 @@
 - `node sim/components.js <place>…` (`--n`): foes' spell-component drops a clear, preps bought.
 - `node sim/casters.js` (`--n`, `--levels`, `--casters`): casters against each fighter archetype, and in a pair.
 - `node tools/encounters.js --n 300` (~7 min).
+- `node sim/arena.js --n N --level L --keys light/archery,unarmored/mage --out dir` (matchups.csv); `node sim/arena-inspect.js a b open seed --level L` (one fight).
 - `sim/`: duels, styles, swarm, spiral, arena, gauntlet, run, feats (`--attrs`, `--skills`, `--level`), partysize,
   aicheck, sweep, locations, party-arena, probe-blows, probe-defence.
 - `World.grantXP` raises level, not power.

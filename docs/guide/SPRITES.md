@@ -70,7 +70,7 @@ ranking: 6 western townsfolk, 6 recurring monsters; ledger). `tools/bestiary.js`
 | archive | Giant rat | giant rat (was `rat` sheet) | stock |
 | archive | Ogre | ogre (was `ogre` sheet, cut off) | `hill-giant` small |
 
-## For the user to make (world HANDOFF)
+## For the user to make (ISSUES P9)
 | Plan | Who | Want | Stand-in |
 |---|---|---|---|
 | user | Vampire | a vampire (no monster yet) | none |

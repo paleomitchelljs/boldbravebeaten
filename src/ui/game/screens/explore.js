@@ -518,7 +518,7 @@
       else if (pr.type === 'service') prompt = servicePrompt(game, pr);
     }
     return h('div', { class: 'explore' },
-      Bits.topBar(game, { title: p.name, mapToggle: true }),
+      Bits.topBar(game, { title: (Explore.siteAt(p, ex.x, ex.y) ? Explore.siteAt(p, ex.x, ex.y) + ' · ' : '') + p.name, mapToggle: true }),
       h('div', { class: 'stage' + (UI.cleanMap ? ' clean' : '') },
         game.ui.mv.el,
         dock(game),

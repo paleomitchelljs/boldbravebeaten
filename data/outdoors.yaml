@@ -625,6 +625,7 @@ bz_2_4:
     "S": {kind: stairs, to: bz_3_4, at: "N", edge: true, sprite: none, label: "South, to Mulua", "on": "⋍"}
     "Š": {kind: stairs, to: bz_3_4, at: "N", edge: true, sprite: none, label: "South, to Mulua", "on": "░"}
     "Ṡ": {kind: stairs, to: bz_3_4, at: "Ň", edge: true, sprite: none, label: "South, to Mulua", "on": "∷"}
+  sites: [{name: Nambawia, box: [60, 9, 14, 14]}, {name: Muawea, box: [41, 21, 14, 14]}]
   encounters: {}
   wandering:
     - {w: 3, levels: [1, 3], foes: [{monster: chokidaiPack}], text: "Chokidai break from the cover, the big one first, hissing."}
@@ -746,6 +747,7 @@ bz_2_5:
     "Ṅ": {kind: stairs, to: bz_1_5, at: "Ș", edge: true, sprite: none, label: "North, to Lake Shezedzendze", "on": "≈"}
     "Ṇ": {kind: stairs, to: bz_1_5, at: S, edge: true, sprite: none, label: "North, to Lake Shezedzendze", "on": "░"}
     "α": {kind: monster, encounter: stand1, label: Suracayl, "on": "∷"}
+  sites: [{name: Nambawia, box: [-4, 9, 14, 14]}]
   encounters:
     stand1: {foes: [{monster: scaleward, "n": 1}], text: "Two scaled sentries come up out of the grass, spears level."}
   wandering:
@@ -885,6 +887,7 @@ bz_2_6:
     "Ṅ": {kind: stairs, to: bz_1_6, at: "Š", edge: true, sprite: none, label: "North, to Lake Shezeshee", "on": "≈"}
     "Ṇ": {kind: stairs, to: bz_1_6, at: "Ș", edge: true, sprite: none, label: "North, to Lake Shezeshee", "on": "≡"}
   pockets: [{at: [72, 48], level: 4, r: 12, fade: 24}, {at: [65, 30], level: 2, r: 12, fade: 24}]
+  sites: [{name: Yumbazhane, box: [21, 28, 14, 14]}, {name: Mozhimonyo, box: [43, 11, 10, 10]}]
   encounters:
     rm_patrol: {foes: [{monster: shrineGuard}, {monster: shrineGuard}], docile: true, text: "\"Pilgrims keep to the road.\" The Guard does not lower its spears."}
     rm_barracks: {foes: [{monster: shrineGuard, sprite: {art: "lizardfolk-knight"}}, {monster: shrineGuard}, {monster: shrineGuard}], docile: true, parley: thawazhome, text: "Captain Thawazhome looks up from the duty roll."}
@@ -1067,6 +1070,7 @@ bz_2_7:
     "N": {kind: stairs, to: bz_1_7, at: S, edge: true, sprite: none, label: "North, to Zhomelonga Coast", "on": "∷"}
     "Ň": {kind: stairs, to: bz_1_7, at: "Š", edge: true, sprite: none, label: "North, to Zhomelonga Coast", "on": "⊡"}
   pockets: [{at: [8, 48], level: 4, r: 12, fade: 24}, {at: [1, 30], level: 2, r: 12, fade: 24}]
+  sites: [{name: Numbagagu, box: [48, 16, 24, 24]}, {name: Shezheua, box: [3, 16, 12, 12]}]
   encounters:
     rm_patrol: {foes: [{monster: shrineGuard}, {monster: shrineGuard}], docile: true, text: "\"Pilgrims keep to the road.\" The Guard does not lower its spears."}
     rm_barracks: {foes: [{monster: shrineGuard, sprite: {art: "lizardfolk-knight"}}, {monster: shrineGuard}, {monster: shrineGuard}], docile: true, parley: thawazhome, text: "Captain Thawazhome looks up from the duty roll."}
@@ -1224,6 +1228,7 @@ bz_2_8:
     "Ș": {kind: stairs, to: bz_3_8, at: "Ň", edge: true, sprite: none, label: "South, to Umueshe", "on": "░"}
     "Ś": {kind: stairs, to: bz_3_8, at: "Ṇ", edge: true, sprite: none, label: "South, to Umueshe", "on": "⋍"}
   pockets: [{at: [46, 33], level: 6, r: 12, fade: 24}]
+  sites: [{name: Numbagagu, box: [-16, 16, 24, 24]}, {name: Ighumu, box: [9, 34, 14, 14]}]
   encounters:
     sg_runs: {foes: [{monster: werewolf}, {monster: werewolf}, {monster: werewolf}], text: "The pack comes through the houses, low and fast."}
     sg_garrison: {foes: [{monster: werewolf, sprite: {scale: 1.25, tint: "#8a6a3a"}}, {monster: werewolf}, {monster: werewolf}], asleep: true, parley: ishamar, peaceFlags: [sg_moon_night], text: "The pack sleeps by day in the Garrison. A big one with a bronze sun at its throat lifts its head."}
@@ -2089,6 +2094,7 @@ bz_3_9:
     "Ẃ": {kind: stairs, to: bz_3_8, at: "Ē", edge: true, sprite: none, label: "West, to Umueshe", "on": "∷"}
     "Ẅ": {kind: stairs, to: bz_3_8, at: "Ę", edge: true, sprite: none, label: "West, to Umueshe", "on": "≈"}
     "ψ": {kind: monster, encounter: stand1, label: "An alligator", "on": "∷"}
+  sites: [{name: Muzhelula, box: [10, 3, 12, 12]}]
   encounters:
     stand1: {foes: [{monster: alligator, "n": 1}], text: "The water by the track bursts open: an alligator, jaws wide."}
   wandering:
@@ -2353,6 +2359,7 @@ bz_4_2:
     "Ṣ": {kind: stairs, to: bz_5_2, at: "Ŋ", edge: true, sprite: none, label: "South, to Iitanii", "on": "≡"}
     "Ṥ": {kind: stairs, to: bz_5_2, at: "Ṉ", edge: true, sprite: none, label: "South, to Iitanii", "on": "⊠"}
   pockets: [{at: [20, 60], level: 2, r: 12, fade: 24}, {at: [-16, 73], level: 2, r: 12, fade: 24}]
+  sites: [{name: Kherba, box: [53, 9, 14, 14]}]
   encounters:
     garrison: {foes: [{monster: scaleward, sprite: {art: "lizardfolk-warrior"}}, {monster: scaleward, sprite: {art: "lizardfolk-warrior"}}], docile: true, text: "The garrison lowers its spears. \"Little Crown is ours. Mind your manners.\""}
     ramp: {foes: [{monster: skeleton}], text: "A spearman of the first sack stands up out of the trench mud."}
@@ -2506,6 +2513,7 @@ bz_4_3:
     "Ŋ": {kind: stairs, to: bz_3_3, at: "Ṡ", edge: true, sprite: none, label: "North, to Paanemulefu", "on": "✿"}
     "ψ": {kind: monster, encounter: stand1, label: Bandits, "on": "∵"}
   pockets: [{at: [70, 48], level: 2, r: 12, fade: 24}]
+  sites: [{name: Kherba, box: [-11, 9, 14, 14]}, {name: Biyiniy, box: [23, 62, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
@@ -3716,6 +3724,7 @@ bz_5_1:
     "Ṡ": {kind: stairs, to: bz_6_1, at: "Ň", edge: true, sprite: none, label: "South, to Muulangmuuel", "on": ","}
     "Ș": {kind: stairs, to: bz_6_1, at: "Ṅ", edge: true, sprite: none, label: "South, to Muulangmuuel"}
   pockets: [{at: [84, 28], level: 4, r: 12, fade: 24}, {at: [84, -4], level: 2, r: 12, fade: 24}, {at: [48, 9], level: 2, r: 12, fade: 24}]
+  sites: [{name: Oumorigo, box: [3, 29, 12, 12]}]
   encounters:
     lampmen: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "Knives and gaffs. The Lamp-Men do not like being seen by day."}
     lampmen2: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "On the narrow footing, the wreckers come at you one at a time."}
@@ -4139,6 +4148,7 @@ bz_5_3:
     "Ś": {kind: stairs, to: bz_6_3, at: "Ŋ", edge: true, sprite: none, label: "South, to Naarar", "on": "∵"}
     "κ": {kind: monster, encounter: stand1, label: Smugglers, "on": ","}
   pockets: [{at: [70, -16], level: 2, r: 12, fade: 24}]
+  sites: [{name: Chirtavi, box: [9, 47, 14, 14]}, {name: Biyiniy, box: [23, -2, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
@@ -5589,6 +5599,7 @@ bz_6_2:
     "Ś": {kind: stairs, to: bz_7_2, at: "Ṇ", edge: true, sprite: none, label: "South, to Meitour"}
     "Ṣ": {kind: stairs, to: bz_7_2, at: "Ṅ", edge: true, sprite: none, label: "South, to Meitour", "on": "∵"}
     "ν": {kind: monster, encounter: stand1, label: Raptors, "on": "∵"}
+  sites: [{name: Esana, box: [62, 62, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
@@ -5727,6 +5738,7 @@ bz_6_3:
     "Ṅ": {kind: stairs, to: bz_5_3, at: "Ṡ", edge: true, sprite: none, label: "North, to Nira"}
     "Ṇ": {kind: stairs, to: bz_5_3, at: "Ș", edge: true, sprite: none, label: "North, to Nira", "on": "✿"}
     "Ŋ": {kind: stairs, to: bz_5_3, at: "Ș", edge: true, sprite: none, label: "North, to Nira", "on": "∵"}
+  sites: [{name: Jisrau, box: [9, 2, 14, 14]}, {name: Sutan, box: [48, 35, 12, 12]}, {name: Esana, box: [-2, 62, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
   wandering:
@@ -5982,6 +5994,7 @@ bz_6_5:
     "ε": {kind: monster, encounter: stand1, label: "Cinder goblins", "on": ","}
     "ζ": {kind: monster, encounter: stand2, label: Bandits, "on": ","}
   pockets: [{at: [32, 29], level: 2, r: 12, fade: 24}]
+  sites: [{name: "Ntaba, the lost temple", box: [2, 6, 60, 46]}]
   encounters:
     watch: {foes: [{monster: scaleward, sprite: {art: "lizardfolk-alt"}}], docile: true, text: "The watch drops from the wall with obsidian spear levelled. Ntaba does not forgive a raid."}
     raiders: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], peaceFlags: [thaarnou_water], text: "Thaarnou's raiders come out of the thorn, whooping, for the pools."}
@@ -7089,6 +7102,7 @@ bz_7_2:
     "S": {kind: stairs, to: bz_8_2, at: "N", edge: true, sprite: none, label: "South, to Varmoanda", "on": "⫶"}
     "Š": {kind: stairs, to: bz_8_2, at: "Ň", edge: true, sprite: none, label: "South, to Varmoanda", "on": "∵"}
     "Ṡ": {kind: stairs, to: bz_8_2, at: "Ṅ", edge: true, sprite: none, label: "South, to Varmoanda"}
+  sites: [{name: Esana, box: [62, -2, 10, 10]}]
   encounters:
     ng_watch: {foes: [{monster: muulauSpear}, {monster: muulauSpear}], docile: true, parley: sambuuz, peaceFlags: [ng_watch_pass], text: "\"The seal of Silvenggaawu, or turn round.\""}
     ng_nest: {foes: [{monster: skorpikis}, {monster: skorpikis}], text: "Skorpikis come up out of the buried house, tails high."}
@@ -7210,6 +7224,7 @@ bz_7_3:
     "Š": {kind: stairs, to: bz_8_3, at: "Ň", edge: true, sprite: none, label: "South, to Ale'aat", "on": "⫶"}
     "Ṡ": {kind: stairs, to: bz_8_3, at: "Ṅ", edge: true, sprite: none, label: "South, to Ale'aat", "on": "∵"}
     "ε": {kind: monster, encounter: stand1, label: Raptors, "on": "∵"}
+  sites: [{name: Esana, box: [-2, -2, 10, 10]}, {name: Udhavab, box: [1, 23, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
     herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
@@ -7381,7 +7396,7 @@ bz_7_5:
     - "Ẃ⫶∵ʀ∵∵∵∵∵✿✿✿✿ƨǥ,,,,,∵∵∵∵∵∵⫶⫶,,,,,,,,,,,,,,,,,,,,,,,......,,,,,,E"
     - "Ẃ⫶∵∵∵ǿ∵∵∵✿✿✿✿,,,,,,,∵ʀǿ∵⫶⫶⫶⫶,,,,,,,,,,,,ƥ,,,,,,,,,,,հ..XXXXX,,,E"
     - "Ẃ⫶∵∵∵∵∵∵∵✿✿✿✿,,ƨ,,,,∵∵∵∵⫶⫶⫶,,,,,,,,,,,,,,,,,,,,,ա,,ա倓..XXKXX,,ƨE"
-    - "Ẃ⫶∵∵∵∵∵∵∵∵✿✿✿,,,,,,,,∵∵ζ⫶⫶,,,,,,,,,,,,,,,,,ƨƨ,,,.......倒....,,ƨE"
+    - "Ẃ⫶∵∵∵∵∵∵∵∵✿✿✿,,,,,,,,∵∵ζ⫶⫶,,,,,,,,,,,,,,,,,ƨƨ,,,.......倒P...,,ƨE"
     - "W∵∵∵∵∵∵∵∵∵✿✿✿,,,ƨ,,,,,,,,,,,,,,,,,ε,,,,,,,,,,,,,խ,,խ,..,,,,,,ǥ,E"
     - "Wǿ∵∵∵∵∵∵∵∵✿✿✿,,,,,,,,,,,ƙ,,ƥ✿,,,,,ƨ,,,,,,,,,,,,,,,,,,..,,,,,,,,E"
     - "W∵∵∵∵∵ǿ∵∵∵✿✿✿,,,,,,,,,,,,ƨǥ✿✿✿,,,,,,,,,,η∻∻,,,,,,ƨ,,,,,,ƨ,,,,,,E"
@@ -7421,6 +7436,7 @@ bz_7_5:
     "倓": {kind: enter, location: nombangom_yard, town: nombangom, label: "The Nombangom Yard", sprite: hu_hay_bale, "on": ","}
     "K": {kind: stairs, to: nb_catacombs, at: U, sprite: nb_temple, label: "The temple of the Bull: the catacombs' barred stair inside", "on": ","}
     "倒": {kind: enter, location: nombangom_temple, town: nombangom, label: "Temple of Nombangom", sprite: hu_shrine, "on": ","}
+    "P": {kind: npc, npc: nb_priest, sprite: {kind: priest, tint: "#6a3a2a"}, label: "A priest of the Bull, at the temple door", "on": ","}
     "ճ": {kind: prop, sprite: cabin, label: "A house", "on": "∷"}
     "մ": {kind: prop, sprite: tavern, label: "A tavern", "on": "∷"}
     "ղ": {kind: prop, sprite: longhut, label: "A house", "on": "∷"}
@@ -7482,6 +7498,7 @@ bz_7_5:
     "Ș": {kind: stairs, to: bz_8_5, at: "Ṇ", edge: true, sprite: none, label: "South, to Naaherwer", "on": "∷"}
     "ϒ": {kind: monster, encounter: stand1, label: Bandits, "on": ","}
   pockets: [{at: [54, 35], level: 2, r: 12, fade: 24}]
+  sites: [{name: Nombangom, box: [47, 28, 14, 14]}, {name: Molagago, box: [43, 49, 10, 10]}, {name: Teten, box: [62, 4, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     herd2: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
@@ -7624,6 +7641,7 @@ bz_7_6:
     "Ṥ": {kind: stairs, to: bz_8_6, at: "Ṉ", edge: true, sprite: none, label: "South, to Chiboli", "on": "⸙"}
     "ϑ": {kind: monster, encounter: stand1, label: Kobolds, "on": "∵"}
   pockets: [{at: [-10, 35], level: 2, r: 12, fade: 24}]
+  sites: [{name: Teten, box: [-2, 4, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: eolambia, "n": 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
     stand1: {foes: [{monster: kobold, "n": 3}], text: "Kobolds swarm from behind the rocks, yipping."}
@@ -8911,6 +8929,7 @@ bz_8_5:
     "Ẅ": {kind: stairs, to: bz_8_4, at: "Ě", edge: true, sprite: none, label: "West, to Kagongo", "on": "✿"}
     "Ẉ": {kind: stairs, to: bz_8_4, at: "Ẹ", edge: true, sprite: none, label: "West, to Kagongo", "on": "♧"}
     "ϙ": {kind: monster, encounter: stand1, label: "Gnome miners", "on": ","}
+  sites: [{name: Numbazimu, box: [17, 4, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
     stand1: {foes: [{monster: gnomeWarrior, "n": 1}], text: "Two gnomes with picks block the way, scowling."}
@@ -9198,6 +9217,7 @@ bz_8_7:
     "Ẉ": {kind: stairs, to: bz_8_6, at: "Ẹ", edge: true, sprite: none, label: "West, to Chiboli", "on": "✿"}
     "Ẇ": {kind: stairs, to: bz_8_6, at: "Ẹ", edge: true, sprite: none, label: "West, to Chiboli", "on": "⋍"}
   pockets: [{at: [42, 0], level: 6, r: 12, fade: 24}]
+  sites: [{name: Tsitnii, box: [36, 49, 10, 10]}]
   encounters:
     wolfwood: {foes: [{monster: frostBeast}, {monster: frostBeast}, {monster: frostBeast}], text: "Pale lizard-hounds come out of the rime, low and fast, white as the snow."}
     den: {foes: [{monster: frostBeast}, {monster: frostBeast}], asleep: true, text: "The den wakes."}
@@ -9568,6 +9588,7 @@ bz_8_9:
     "Ẅ": {kind: stairs, to: bz_8_8, at: "Ę", edge: true, sprite: none, label: "West, to Isdi", "on": "░"}
     "Ẉ": {kind: stairs, to: bz_8_8, at: "Ě", edge: true, sprite: none, label: "West, to Isdi", "on": "⋍"}
   pockets: [{at: [-10, 48], level: 1, r: 12, fade: 24}, {at: [52, -8], level: 2, r: 12, fade: 24}, {at: [78, -14], level: 2, r: 12, fade: 24}]
+  sites: [{name: Umu, box: [22, 3, 12, 12]}, {name: Beshwes, box: [4, 23, 10, 10]}]
   encounters:
     toll: {foes: [{monster: assayTough}, {monster: assayTough}, {monster: assayTough}], peaceFlags: [toll_paid, receipt_forged], text: "Three of the toughs come off the bench, cudgels out. \"Receipt, or pay twice.\""}
     narrows: {foes: [{monster: tollBreaker}, {monster: tollBreaker}, {monster: tollBreaker}], peaceFlags: [toll_breakers_wave], text: "A rock bounces down the cliff, then arrows. They took you for the Assay's wagon."}
@@ -9679,6 +9700,7 @@ bz_9_1:
     "Ē": {kind: stairs, to: bz_9_2, at: W, edge: true, sprite: none, label: "East, to Mayomo", "on": ","}
     "Ė": {kind: stairs, to: bz_9_2, at: "Ŵ", edge: true, sprite: none, label: "East, to Mayomo"}
     "Ę": {kind: stairs, to: bz_9_2, at: "Ẁ", edge: true, sprite: none, label: "East, to Mayomo", "on": "░"}
+  sites: [{name: Migbo, box: [52, 8, 16, 16]}]
   encounters: {}
   wandering:
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
@@ -9800,6 +9822,7 @@ bz_9_2:
     "W": {kind: stairs, to: bz_9_1, at: E, edge: true, sprite: none, label: "West, to Migbo", "on": ","}
     "Ŵ": {kind: stairs, to: bz_9_1, at: "Ė", edge: true, sprite: none, label: "West, to Migbo"}
     "Ẁ": {kind: stairs, to: bz_9_1, at: "Ę", edge: true, sprite: none, label: "West, to Migbo", "on": "░"}
+  sites: [{name: Migbo, box: [-12, 8, 16, 16]}, {name: Kajam, box: [10, 10, 12, 12]}]
   encounters: {}
   wandering:
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
@@ -10405,6 +10428,7 @@ bz_9_6:
     "W": {kind: stairs, to: bz_9_5, at: E, edge: true, sprite: none, label: "West, to Iyinumi", "on": ","}
     "Ŵ": {kind: stairs, to: bz_9_5, at: "Ē", edge: true, sprite: none, label: "West, to Iyinumi", "on": "⊕"}
     "Ẁ": {kind: stairs, to: bz_9_5, at: "Ė", edge: true, sprite: none, label: "West, to Iyinumi", "on": "░"}
+  sites: [{name: Eimouch, box: [21, 12, 14, 14]}]
   encounters: {}
   wandering:
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
