@@ -136,7 +136,7 @@
       const g = Explore.grid(from.place), dx = (was.world[1] - to.world[1]) * g.w, dy = (was.world[0] - to.world[0]) * g.h;
       Game.ui.mv.shift(dx, dy);
       if (Game.ui.mv.el.setAttribute) Game.ui.mv.el.setAttribute('aria-label', `Map of ${to.name}`);
-      Game.ui.trail = (Game.ui.trail || []).map((t) => ({ x: t.x + dx, y: t.y + dy }));
+      Game.ui.trail = (Game.ui.trail || []).map((t) => ({ x: t.x + dx, y: t.y + dy })); Game.ui.trailAt = w.place;
       Game.ui.prompt = null;
       render();
     } else go('explore');

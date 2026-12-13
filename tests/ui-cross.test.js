@@ -31,3 +31,19 @@ test('ui: crossing into the next open-world place keeps the view; the party and 
   assert.deepEqual(Game.ui.trail, [{ x: -2, y }, { x: -3, y }], 'the trail one place west');
   assert.equal(w.explore.x, 0);
 });
+
+test('ui: through a door into another place the line starts again (no followers at the old place\'s squares)', () => {
+  Rand.seed(3);
+  Game.newGame(World.presetParty());
+  const w = Game.world;
+  const g = Explore.grid('bz_7_5');
+  Explore.enter(w, 'bz_7_5', { x: 10, y: 10 });
+  Game.go('explore');
+  Game.ui.trail = [{ x: 9, y: 10 }, { x: 8, y: 10 }];
+  const def = Object.values(g.legend).find((d) => d.kind === 'stairs' && d.to === 'nb_catacombs');
+  Game.error = null;
+  Game.takeStairs(def);
+  assert.equal(Game.error, null);
+  assert.equal(w.place, 'nb_catacombs');
+  assert.deepEqual(Game.ui.trail, [], 'a fresh line');
+});

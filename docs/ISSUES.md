@@ -70,7 +70,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ## 3. Fixes (C)
 | # | Item | Size |
 |---|---|---|
-| F3 | Followers cluster on exit squares | S |
 | F5 | AI: a caster out of bolts baits in a loop (mystic); check casters kite now spells reach 10-12 | M |
 | F6 | Shop potions (goods `kind: potion`) not usable in a fight | M |
 | F7 | Ritual components (`CONFIG.ritual.components`) apart from spell components: fold in | M |
@@ -85,7 +84,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | F16 | Feat tree prerequisite lines behind cards; phone: tree scrolls sideways, orders selects cut, aim table scrolls, reaction card hits the top | M |
 | F17 | Pixel theme for parley, title, pack, journal, standing, creation | M |
 | F18 | Exploring: D-pad movement; fight camera should follow a move's reach | M |
-| F19 | `tests/ui-node.test.js` times out in the cloud container | S |
 | F20 | Floating figures don't bob; moving water never watched; ford stones and sewer still | S |
 
 ## 4. Not built
@@ -119,4 +117,6 @@ Stale or done: jetty tiny (now `fr_barge`); `old_wound` and its Suracayl topic (
 encounters too frequent (0.08, 3.7); cyan fringe; zone items; repeated coast band (not reproduced); goblin thrown on
 its own trap walks it (fixed: a throw drives); `nb_priest` unplaced (now at the temple door); Close in cost (now shows
 the move); Lost temple court unnamed on screen (Birasah is the GIS lake: kept; sites now named in the title,
-`sites` from worldgen; other dungeon sites take a layout `name:` when wanted).
+`sites` from worldgen; other dungeon sites take a layout `name:` when wanted). Followers on exit squares (the trail kept the old place's
+squares through a door: now reset per place). `ui-node` cloud timeout (one test sampled open places every 3rd square, 17 min:
+now every 7th).

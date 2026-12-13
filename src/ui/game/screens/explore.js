@@ -66,9 +66,10 @@
   const locked = (game) => game.ui.prompt && game.ui.prompt.type === 'encounter' && game.ui.prompt.aware;
 
   // The party walks in a line: each follower stands where the one ahead stood a step ago.
+  // The trail belongs to its place: through a door or stair it starts again (else followers stood at the old place's
+  // squares, by the exit just taken); a crossing between open places moves it instead (game.js takeStairs).
   function trail(game) {
-    const ex = game.world.explore;
-    if (!game.ui.trail) game.ui.trail = [];
+    if (!game.ui.trail || game.ui.trailAt !== game.world.place) { game.ui.trail = []; game.ui.trailAt = game.world.place; }
     return game.ui.trail;
   }
 

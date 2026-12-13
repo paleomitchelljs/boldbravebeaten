@@ -161,7 +161,8 @@ test('ui: every overlay, and every slot picker on the sheet', () => {
 test('ui: exploring: every square of every map renders from every direction', () => {
   const w = Game.world;
   for (const id of Object.keys(Content.world.places).filter((k) => Content.world.places[k].map)) {
-    const step = Content.world.places[id].world ? 3 : 1;
+    // Open-world places (64 x 64) every 7th square: both edges (0, 63) and every residue of the 8-square chunks; was 3 (17 min).
+    const step = Content.world.places[id].world ? 7 : 1;
     Game.travel({ to: id, arrive: '<' });
     check('enter ' + id);
     const g = Explore.grid(id);
