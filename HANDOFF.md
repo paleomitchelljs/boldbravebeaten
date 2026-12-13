@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 6c364bab
+Last updated at commit: 4ebad03d
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
@@ -15,7 +15,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
-1. ISSUES §3 fixes marked S, then M, in order (C: no ruling needed). Tick by deleting the row.
+1. ISSUES §3 fixes (S done 2026-12-12; M next: F5 caster bait loop and kiting, F6 shop potions in a fight, F7 ritual components), in order (C: no ruling needed). Tick by deleting the row.
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
 3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first), §2 play notes.
 
