@@ -2340,11 +2340,11 @@ w1:
     crag: {like: forest, alwaysCut: true, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
     cledge: {like: forest, alwaysCut: true, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
     csummit: {like: forest, alwaysCut: true, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    wall: {color: "#808078", as: scree, massif: {pieces: [mfoot3, mfoot3, mcrag3], scale: [0.7, 1.0], density: 0.55}}
+    wall: {color: "#6a6660", wang: ov/mtn-foot.png, cut: ov/mtn-foot-cut.png, over: grass, alwaysCut: true, massif: {pieces: [mfoot3], scale: [0.7, 0.95], density: 0.1}, decor: [{density: 2.4, clump: 2, spread: 18, pieces: [[mtn-decor.png, 0, 0, 64, 40], [mtn-decor.png, 66, 0, 64, 40], [mtn-decor.png, 132, 0, 42, 64], [mtn-decor.png, 176, 0, 44, 64], [mtn-decor.png, 222, 0, 40, 40], [mtn-decor.png, 264, 0, 44, 38]]}]}
     # The open mountain's tiers (2026-12-12; were gledge/gsummit, boulder sheets on a tan ground that boxed the slate):
     # slate cliffs stacked on the rock as the canyon's (worldgen lays them in whole blocks).
-    ledge: {color: "#838c96", as: scree, massif: {pieces: [mcrag1, mcrag3, mfoot3], scale: [0.9, 1.3], density: 0.7}}
-    summit: {color: "#9a9a92", as: scree, massif: {pieces: [mpeak1, mpeak2, mcrag1], scale: [1.2, 1.7], density: 0.55}}
+    ledge: {color: "#7a7068", wang: ov/mtn-slope.png, cut: ov/mtn-slope-cut.png, over: wall, alwaysCut: true, massif: {pieces: [mcrag1, mcrag3], scale: [0.85, 1.1], density: 0.12}}
+    summit: {color: "#c8ccd0", wang: ov/mtn-snow.png, cut: ov/mtn-snow-cut.png, over: ledge, alwaysCut: true, massif: {pieces: [mpeak1, mpeak2], scale: [1.0, 1.3], density: 0.22}}
     jslope: {like: forest, alwaysCut: true, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
     jring: {color: "#8a9a7a", wang: plain/jring.png, over: jslope, cut: plain/jring-cut.png}
     basalt: {color: "#2a2a30", wang: plain/basalt.png, over: grass, cut: plain/basalt-cut.png}

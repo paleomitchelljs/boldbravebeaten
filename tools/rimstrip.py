@@ -3,7 +3,7 @@
 # within --band px of transparency, go transparent, repeated --passes times. --drop=TILE.png,...: those tiles' colours go
 # transparent anywhere (leftover lower ground). --sat=S: instead of the ratio, every pixel within the band whose
 # saturation is >= S (a grey rock's rim of tan or green). --lower: the sheet's own all-lower tile (64 px at 128,192)
-# gives the old ground: its colours dropped anywhere, and band pixels within --dist (RGB) of them cleared.
+# (--lowerat=X,Y: elsewhere, e.g. 128,64 in an ov/ sheet) gives the old ground: its colours dropped anywhere, and band pixels within --dist (RGB) of them cleared.
 # Sheets changed in place; --dry reports only.
 #   python3 tools/rimstrip.py CUT.png ... [--band=4] [--ratio=0.85 | --sat=0.18] [--passes=2] [--drop=a.png,b.png] [--dry]
 import sys, colorsys
@@ -14,7 +14,8 @@ drop = set()
 for t in filter(None, o.get('--drop', '').split(',')): drop |= set(Image.open(t).convert('RGB').get_flattened_data())
 for f in [a for a in sys.argv[1:] if not a.startswith('--')]:
     im = Image.open(f).convert('RGBA'); W, H = im.size; px = im.load(); n = 0
-    low = set(p[:3] for p in im.crop((128, 192, 192, 256)).get_flattened_data() if p[3]) if '--lower' in sys.argv else set()
+    lx, ly = map(int, o.get('--lowerat', '128,192').split(','))
+    low = set(p[:3] for p in im.crop((lx, ly, lx + 64, ly + 64)).get_flattened_data() if p[3]) if '--lower' in sys.argv else set()
     dist = float(o.get('--dist', 40))
     near_low = lambda c: any(abs(c[0] - l[0]) + abs(c[1] - l[1]) + abs(c[2] - l[2]) < dist for l in low)
     drop_f = drop | low
