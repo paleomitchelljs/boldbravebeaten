@@ -14,6 +14,7 @@ taught the new choice.
 | Review step 1: mortal/destroyed, dying clock, paralysis gaps, big fists | 2026-11-29 |
 | Combat UI: Close in (an action at a far target queues the move) | 2026-12-12 |
 | Combat UI: action bar (8 fixed buttons, 1-8, second press does it; target strip, Tab; aim folded); lead mode (`settings.command`, `Battle.lead`; Q, timeline, Take over); no aim picker (hero blows take `bestAim`) | 2026-12-14 |
+| Combat UI, phone pass: two-column pane (actions left), wound bars on map and timeline, short wound chip, prone figures lie + Stand up preselected and kept as a button (U), green heal popups, pane keeps its scroll | 2026-12-15 |
 
 ## Open (in order; step 0 waits on the user)
 | # | Step | Sims |

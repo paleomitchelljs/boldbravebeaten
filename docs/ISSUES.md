@@ -58,7 +58,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | # | Item |
 |---|---|
 | P1 | Close in (combat): feel it; name the next clunk (one-click commit? tabs and selects?) |
-| P11 | Action bar and lead mode (2026-12-14): play both. Is a real-time (action RPG) mode still wanted? Bar labels (Maneuver holds punch/kick/bash; Gear = draw, ready, pick up, drop, drink, bandage) |
+| P11 | Action bar and lead mode (2026-12-14): play both. Is a real-time (action RPG) mode still wanted? Bar labels (Maneuver holds punch/kick/bash; Gear = draw, ready, pick up, drop, drink, bandage). 2026-12-15 pass: phone two columns, wound bars (map, timeline), wound chip, prone lies down + Stand up button, heal glow: play on the phone |
 | P2 | Crossing between places: any hitch left (headless can't time frames) |
 | P3 | Playtest fixes: coasts (sea tint, shoals), mountains (slate tiers), Nombangom's temple, doors and windows |
 | P4 | Dark dungeons need torches now: which want more lights; which are `lit` (sarnak_fort, orc_castle, orc_mines, temple_maze, temple_court2, temple_palace) |
@@ -79,9 +79,10 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | F13 | Sharjavar's Barjiy buildings overhang the 7-wide strip; Moelra Strand shanties only on row 25 | M |
 | F14 | `orc_castle` rooms read empty at bible size; Lost temple interiors not redrawn to the bible's sizes | L |
 | F15 | Town records: 30 drafts (no factions, forges, citizens); start blurbs one-liners; Muawea, Iitanii blurbs contradict the bible | M |
-| F16 | Feat tree prerequisite lines behind cards; phone: tree scrolls sideways, orders selects cut, aim table scrolls, reaction card hits the top | M |
+| F16 | Feat tree prerequisite lines behind cards; phone: tree scrolls sideways, orders selects cut, reaction card hits the top | M |
 | F17 | Pixel theme for parley, title, pack, journal, standing, creation | M |
 | F18 | Exploring: D-pad movement; fight camera should follow a move's reach | M |
+| F21 | `tests/ui-approach.test.js` failed once under the full suite (2026-12-15), passed alone 3/3 and on the rerun: timing flake, find it | S |
 | F20 | Floating figures don't bob; moving water never watched; ford stones and sewer still | S |
 
 ## 4. Not built

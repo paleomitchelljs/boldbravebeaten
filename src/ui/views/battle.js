@@ -657,6 +657,9 @@
       // A fighter's turn opens on the tab they last used; a caster's first turn on Magic.
       const last = ui.lastType && ui.lastType[id];
       ui.cmd = { for: id, type: last || null, act: null, target: null, vs: '' };
+      // Knocked down: the turn opens on Stand up (the user, 2026-12-15).
+      const up = c.status.prone && model.by.other.find((e) => e.type === 'standUp');
+      if (up) { ui.cmd.type = 'other'; ui.cmd.act = up.key; }
       if (!aiControlled(app, c)) runQueue(app, enc, id, model);
     }
     const cmd = ui.cmd;
@@ -833,7 +836,18 @@
           sp != null ? h('span', { class: 'small num muted', title: `${sp} preps carried` }, ` · ${sp} preps`) : null)),
       legal ? h('div', { class: 'cmd-ap', title: `Tick ${enc.now}: beat ${enc.beat + 1}, the next beat at ${enc.nextBeat}` }, clockMeter(enc, id, plan)) : null,
       gearWarn(c),
-      woundText(c) ? h('span', { class: 'chip wound-chip num', title: `Wounds: ${woundText(c)} (attributes lost until healed)` }, woundText(c)) : null);
+      c.status.prone ? h('span', { class: 'chip prone-chip', title: 'Knocked down: blows and defences are weaker until you stand up' }, 'Prone') : null,
+      woundChip(c));
+  }
+
+  // Wounds in the pane's head: boxes filled of boxes, coloured by how near down; every wound and what it does on hover
+  // or a tap.
+  function woundChip(c) {
+    const text = woundText(c);
+    if (!text) return null;
+    const load = C.woundLoad(c), max = C.boxes(c), share = max ? load / max : 0;
+    return h('button', { type: 'button', class: 'chip wound-chip num' + (share >= 0.66 ? ' bad' : share >= 0.33 ? ' mid' : ''), title: `Wounds: ${text} (attributes lost until healed)`,
+      onclick: () => toast(`Wounds: ${text}`) }, `Wounds ${load}/${max}`);
   }
 
   // A worn or broken weapon, or arrows running out: a chip in the pane's head, the details on hover.
@@ -844,8 +858,8 @@
     return h('span', { class: 'chip gear-warn' + (bad ? ' bad' : ''), title: ws.map((x) => x.text).join('; '), 'aria-label': ws.map((x) => x.text).join('; ') }, '⚠ ' + (ws.length === 1 ? ws[0].kind === 'arrows' ? ws[0].text : ws[0].kind : ws.length + ' gear'));
   }
 
-  function pane(cls, head, body, foot) {
-    return h('section', { class: 'panel cmd' + (cls ? ' ' + cls : '') }, head, h('div', { class: 'cmd-body' }, body), foot ? h('div', { class: 'cmd-foot' }, foot) : null);
+  function pane(cls, head, body, foot, bar) {
+    return h('section', { class: 'panel cmd' + (cls ? ' ' + cls : '') + (bar ? ' has-bar' : '') }, head, bar || null, h('div', { class: 'cmd-body' }, body), foot ? h('div', { class: 'cmd-foot' }, foot) : null);
   }
 
   // What the chosen target would take if the blow lands, for the pane and the map's hover card.
@@ -901,6 +915,10 @@
         } },
       UI.icon ? UI.icon(ic, 16) : null, h('span', null, label), h('kbd', null, String(i + 1)))));
     const rows = [];
+    // Down on the ground: Stand up as a button of its own, whatever else is chosen (U).
+    const upE = c.status.prone && model.by.other.find((e) => e.type === 'standUp');
+    if (upE && entry !== upE) rows.push(h('button', { class: 'stand-up primary', title: 'You are prone: stand up (U)', onclick: () => declareEntry(app, enc, id, upE, cmd) },
+      h('span', null, 'Stand up'), h('span', { class: 'cost' }, costText(upE.ticks, upE.stamina, upE.sp, upE.spent, upE.lead))));
     const field = (label, el, extra, cls) => h('label', { class: 'pick' + (cls ? ' ' + cls : '') }, h('span', { class: 'label' }, label), el, extra || null);
     const info = entry ? infoButton(entry.label, () => entryInfo(app, enc, c, entry)) : null;
     if (cmd.type === 'move') rows.push(h('p', { class: 'muted small tap-hint' }, `Click a square on the map, up to ${model.move.move.maxSquares} squares; again to go.`));
@@ -930,14 +948,6 @@
       const f = prev ? foreseeBlow(enc, chars, id, cmd.target, loc ? Object.assign({}, entry.option, { aim: loc }) : entry.option) : null;
       if (f) oddsFoot = oddsRow(f, chars[cmd.target]);
       else if (prev) rows.push(h('div', { class: 'cmd-preview hit' }, h('span', { class: 'label', 'data-hint': `If it lands, through their armor: ${prev.text}` }, 'On hit'), hitBoxes(prev)));
-      // After a choice (every render follows a click), bring the target into view: the action list is a scroll up. The
-      // DOM is rebuilt on each render, so this is set again each time.
-      if (f && typeof document !== 'undefined' && typeof setTimeout === 'function') {
-        setTimeout(() => {
-          const body = document.querySelector('.battle-screen .cmd-body'), at = body && body.querySelector('.pick.target-pick');
-          if (body && at && at.getBoundingClientRect && body.scrollHeight > body.clientHeight) body.scrollTop = Math.max(0, body.scrollTop + at.getBoundingClientRect().top - body.getBoundingClientRect().top - 4);
-        }, 0);
-      }
       const arm = prev ? armorLine(enc, chars, id, entry.option, cmd.target, loc) : null;
       if (arm) rows.push(h('div', { class: 'cmd-preview nil' }, h('span', { class: 'label' }, 'Armor'), h('span', null, loc ? `${G.CONFIG.locations.names[loc] || loc}: ${arm}` : arm)));
     } else if (entry && (entry.kind === 'guard' || entry.kind === 'ready')) {
@@ -974,7 +984,17 @@
           h('span', null, target ? `${far ? 'Close in, ' + name.toLowerCase() : name} → ${chars[target.id].name}` : name), h('span', { class: 'cost' }, walk && !walk.there ? walkText : walkText + costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)));
     }
     if (go && go.tagName === 'BUTTON' && !go.disabled) goNow = () => go.click();
-    return pane('', h('div', null, head, tabs), rows, [
+    // The pane's list keeps its scroll through re-renders (a new target, a new spell); a new button starts it at the top.
+    const scrollKey = id + '|' + cmd.type;
+    if (typeof document !== 'undefined' && typeof setTimeout === 'function') {
+      setTimeout(() => {
+        const body = document.querySelector('.cmd.has-bar .cmd-body');
+        if (!body) return;
+        body.scrollTop = ui.scroll && ui.scroll.key === scrollKey ? ui.scroll.top : 0;
+        body.onscroll = () => { ui.scroll = { key: scrollKey, top: body.scrollTop }; };
+      }, 0);
+    }
+    return pane('', head, rows, [
       oddsFoot,
       go ? h('div', { class: 'cmd-go' }, go) : null,
       h('div', { class: 'cmd-end' },
@@ -985,7 +1005,7 @@
           h('p', null, 'Every fighter has a clock. Whoever\'s clock is lowest acts next, one action at a time; its ticks go on your clock. A heavy action (a two-handed or power blow, a drawn bow, a gathered spell) lands only when its lead is up, and others act in between.'),
           h('p', null, `A reaction (a block, parry or dodge when a blow comes, a strike at a foe entering your reach, leaving it or stepping twice in it) puts its ticks on your clock too. More than ${G.CONFIG.clock.overreach} ticks ahead of now, you can't react at all.`),
           h('p', null, 'Wait lets time pass until the next thing happens (another\'s action, a blow landing, a beat); R repeats your last action.')])),
-    ]);
+    ], tabs);
   }
 
   // Repeat the fighter's last action (the R key), if it can still be taken as it was.

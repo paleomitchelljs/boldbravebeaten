@@ -333,7 +333,7 @@
     view.burst = (x, y, el, delay) => view.fx.push({ k: 'burst', x, y, colour: fxColour(el), t0: clock() + (delay || 0), dur: 860 });
     view.shudder = (id, delay) => view.fx.push({ k: 'shudder', id, t0: clock() + (delay || 0), dur: 300 });
     // A hit: the figure washes red and fades back (longer for a wound).
-    view.hurt = (id, delay, wound) => view.fx.push({ k: 'hurt', id, t0: clock() + (delay || 0), dur: wound ? 520 : 360 });
+    view.hurt = (id, delay, wound, color) => view.fx.push({ k: 'hurt', id, t0: clock() + (delay || 0), dur: wound ? 520 : 360, color });
     const scene = () => opts.scene();
 
     function cellAt(ev) {
@@ -879,7 +879,8 @@
       const lunging = !!lunge, progress = lunge ? (clock() - lunge.t0) / (lunge.dur + 140) : null;  // how far through the blow
       // A fallen figure lies on its side, unless its art has a death picture.
       const dead = a.down && a.art && Sprites.hasClip(a.art, 'death');
-      const rot = a.down && !dead ? (v.flip ? -1.45 : 1.45) : 0;
+      // Knocked down (prone, still fighting) lies on the ground too, but keeps its bars.
+      const rot = (a.down || a.prone) && !dead ? (v.flip ? -1.45 : 1.45) : 0;
       if (a.art) { Sprites.warm(a.art); if (a.bar != null) Sprites.warm(a.art, true); }
       const art = a.art && Sprites.drawArt(ctx, a.art, dead ? 'death' : lunging ? lunge.clip : anim, frame, x, y, size, { flip: v.flip, dir: v.dir, tint: a.artTint, alpha: a.alpha, artScale: a.artScale, rot, progress, travel: v.run ? v.travel : null, shadow: !a.down, hold: view.vis[a.id] });
       if (art) a = Object.assign({}, a, { size: a.artSize || a.size });
@@ -892,8 +893,9 @@
       if (hit && ok) {
         const fade = (1 - (now - hit.t0) / hit.dur) * 0.85 * (a.alpha == null ? 1 : a.alpha);
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
-        if (art) Sprites.drawArt(ctx, a.art, lunging ? lunge.clip : anim, frame, x, y, size, { flip: v.flip, dir: v.dir, tint: '#ff2a1a', alpha: fade, artScale: a.artScale, rot, progress });
-        else Sprites.draw(ctx, a.kind, anim, frame, x, y, SS, { flip: v.flip, tint: '#ff2a1a', alpha: fade, size: a.size || 1, rot });
+        const wash = hit.color || '#ff2a1a';
+        if (art) Sprites.drawArt(ctx, a.art, lunging ? lunge.clip : anim, frame, x, y, size, { flip: v.flip, dir: v.dir, tint: wash, alpha: fade, artScale: a.artScale, rot, progress });
+        else Sprites.draw(ctx, a.kind, anim, frame, x, y, SS, { flip: v.flip, tint: wash, alpha: fade, size: a.size || 1, rot });
         ctx.restore();
       }
       if (!ok) { ctx.fillStyle = a.tag === 'enemy' ? '#c0504a' : '#5aa0d0'; ctx.fillRect(x - 5 * S, y - 20 * S, 10 * S, 20 * S); }
@@ -902,6 +904,12 @@
         ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(bx - S * 0.5, by - S * 0.5, w + S, S * 2.6);
         ctx.fillStyle = a.tag === 'enemy' ? '#d2584c' : '#66c27c';
         ctx.fillRect(bx, by, w * Math.max(0, Math.min(1, a.bar)), S * 1.6);
+        // Wounds: boxes filled, a red bar under it (a full one is down).
+        if (a.hurt > 0) {
+          ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(bx - S * 0.5, by + S * 2, w + S, S * 2.1);
+          ctx.fillStyle = a.hurt >= 0.66 ? '#ff3b30' : a.hurt >= 0.33 ? '#ff8a3d' : '#ffc857';
+          ctx.fillRect(bx, by + S * 2.5, w * Math.min(1, a.hurt), S * 1.1);
+        }
       }
       if (a.label) {
         ctx.fillStyle = '#fff'; ctx.font = `${S * 4.5}px "Pixelify Sans", monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';

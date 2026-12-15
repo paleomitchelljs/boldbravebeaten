@@ -104,3 +104,26 @@ test('ui: lead mode — the player is asked only for the lead; the AI acts for t
   assert.ok(never.length && enc.decls.some((d) => never.includes(d.actor)), 'a hero who never led acted (by the AI)');
   for (const id of never) assert.ok(!asked.has(id), 'and was never the player\'s');
 });
+
+test('ui: a prone hero\'s turn opens on Stand up, which stays a button of its own; wounds are one short chip', async () => {
+  Rand.seed(9);
+  Game.newGame(World.presetParty());
+  const w = Game.world;
+  w.settings.command = 'party';
+  for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; B.Character.addWound(c, { place: 'arms', sev: 2 }); }
+  let seen = false;
+  await fight((ww) => { for (const c of World.party(ww)) c.status.prone = true; UI.Views.battleParts.bui(Game.ui.bs.app).cmd = null; }, (app, enc, id, c, ui) => {
+    if (!c.status.prone) { find('.cmd-foot .end').click(); return; }
+    assert.equal(Game.ui.bs.sync.entry.type, 'standUp', 'Stand up chosen');
+    assert.match(find('.cmd-go .primary').textContent, /Stand up/);
+    const chip = find('.cmd-head .wound-chip');
+    assert.ok(chip && /^Wounds \d+\/\d+$/.test(chip.textContent), 'the wound chip is short');
+    assert.ok(find('.cmd-head .prone-chip'), 'prone marked');
+    all('.cmd-bar .cmd-tab')[0].click();
+    Game.render();
+    assert.ok(find('.stand-up'), 'Stand up stays on offer under another button');
+    seen = true;
+    return 'stop';
+  }, 3000);
+  assert.ok(seen);
+});

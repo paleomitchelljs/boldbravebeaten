@@ -205,6 +205,8 @@
         id, x: p.x + ox, y: p.y + oy, kind: L.kind, tint: L.tint, size: L.size, art: L.art, artTint: L.artTint, artScale: L.artScale, artSize: L.artSize, tag: c.side === 'party' ? 'party' : 'enemy',
         flip: near ? near.x < p.x : c.side !== 'party', face: near ? { x: near.x + ox, y: near.y + oy } : null, down, alpha: c.status.dead ? 0.6 : down ? 0.8 : 1, speed: 9, phase: id.length, fight: true,
         bar: C.maxStamina(c) ? c.stamina / C.maxStamina(c) : 0,
+        // Wounds at a glance: boxes filled, a red bar under the stamina bar; knocked down, the figure lies on the ground.
+        hurt: C.boxes(c) ? Math.min(1, C.woundLoad(c) / C.boxes(c)) : 0, prone: !down && !!c.status.prone,
         ring: id === actor ? 'rgba(255,224,130,0.95)' : candidate ? 'rgba(255,110,95,0.4)' : null,
         // A dying body's clock (wounds.mortal), on the map: beats left.
         label: C.isDying(c) && c.status.dying != null && !c.hero ? `✝${c.status.dying}` : null,
@@ -366,11 +368,12 @@
   const DEFEND = { blocks: 'Blocked', parries: 'Parried', dodges: 'Dodged', slips: 'Dodged', catches: 'Caught', deflects: 'Deflected' };
 
   function snapshot(enc, chars) {
-    const s = { enc, log: enc.log.length, done: new Set(enc.decls.filter((d) => d.done)), st: {}, dmg: {}, down: {}, dead: {} };
+    const s = { enc, log: enc.log.length, done: new Set(enc.decls.filter((d) => d.done)), st: {}, dmg: {}, down: {}, dead: {}, load: {}, bleed: {} };
     for (const id of enc.ids) {
       const c = chars[id];
       if (!c) continue;
       s.st[id] = c.stamina; s.dmg[id] = C.wounds(c).length; s.down[id] = !C.isActive(c); s.dead[id] = !!c.status.dead;
+      s.load[id] = C.woundLoad(c); s.bleed[id] = C.bleeding(c);
     }
     return s;
   }
@@ -384,6 +387,9 @@
     const delay = {}; // when each struck figure's numbers should appear, so a pass plays out in order
     let i = 0;
     const struck = new Set();
+    // Whoever a friend's action was aimed at this pass (a spell, a potion, a bandage): their gains are shown as healing.
+    const healed = new Set();
+    for (const d of enc.decls) if (d.done && !prev.done.has(d) && d.target && chars[d.target] && chars[d.actor] && chars[d.target].side === chars[d.actor].side) healed.add(d.target);
     for (const d of enc.decls) {
       // An area spell: a burst over the square it was aimed at.
       if (d.done && !prev.done.has(d) && d.type === 'cast' && d.at && !d.target && d.option && mv.burst) {
@@ -433,6 +439,14 @@
         if (!(w.sev > 0)) continue;
         mv.popup(id, `${names[w.place] || w.place} ${w.sev}`, '#ff6b6b', t + 260); mv.shudder(id, t); if (mv.hurt) mv.hurt(id, t, true);
       }
+      // Healing (the user, 2026-12-15: it did not register): wounds mended, bleeding bound, stamina given by a friend's
+      // action, each a green number and a green glow.
+      if (healed.has(id)) {
+        const mended = (prev.load[id] || 0) - C.woundLoad(chars[id]), gain = chars[id].stamina - prev.st[id];
+        const bound = (prev.bleed[id] || 0) > 0 && !C.bleeding(chars[id]);
+        const what = [mended > 0 ? `Mended ${mended}` : null, bound ? 'Bound' : null, gain > 0 ? '+' + gain : null].filter(Boolean);
+        if (what.length) { mv.popup(id, what.join(' '), '#7dff9a', t); if (mv.hurt) mv.hurt(id, t, true, '#2aff6a'); }
+      }
       if (chars[id].status.dead && !prev.dead[id]) mv.popup(id, 'Dead', '#ff4d4d', t + 520);
       else if (!C.isActive(chars[id]) && !prev.down[id]) mv.popup(id, 'Down', '#c8c8c8', t + 520);
     }
@@ -476,6 +490,7 @@
         title: `${n > 1 ? `${n} × ${c.name.replace(/\s+\d+$/, '')}` : c.name} · ${id === actor ? 'acts now' : `ready in ${it.ahead} ticks`}${it.ahead > G.CONFIG.clock.overreach ? ' (too far ahead to react)' : ''}${what ? ` · ${what} lands in ${lands}` : ''}${waits ? ' · waiting' : ''} · stamina ${c.stamina}/${max}${state ? ` · ${state}` : ''}${wounds ? ` · wounds ${wounds}` : ''}`,
         onclick: () => (game.world.settings.command === 'lead' && it.mine && c.control !== 'auto' && up && n === 1 ? takeOver(game, id) : game.openOverlay('sheet', { id })) },
       Sprites.portrait(c, 28), UI.bar(c.stamina, max),
+      C.woundLoad(c) ? h('span', { class: 'tl-hurt', title: `Wounds ${C.woundLoad(c)}/${C.boxes(c)}` }, h('i', { style: { width: `${Math.min(100, Math.round(100 * C.woundLoad(c) / C.boxes(c)))}%` } })) : null,
       h('span', { class: 'init-ap num' }, (n > 1 ? `×${n} ` : '') + (id === actor ? 'now' : `+${it.ahead}`)),
       it.d ? h('span', { class: 'tl-lands num', title: `${what} lands in ${lands}` }, `in ${lands}`) : null,
       waits ? h('span', { class: 'tl-wait', title: 'Waiting' }, '…') : null,
@@ -693,6 +708,7 @@
       if (arrow) { e.preventDefault(); panBy(game, arrow[0], arrow[1]); return; }
       if (e.key === 'c' || e.key === 'C') { e.preventDefault(); recentre(game); return; }
       if (e.key === 'q' || e.key === 'Q') { e.preventDefault(); nextLead(game); return; }
+      if (e.key === 'u' || e.key === 'U') { const b = document.querySelector('.battle-screen .stand-up'); if (b) { e.preventDefault(); b.click(); return; } }
       if (e.key === 'Tab') { const b = document.querySelector(e.shiftKey ? '.battle-screen .tgt-prev' : '.battle-screen .tgt-next'); if (b) { e.preventDefault(); b.click(); return; } }
       if (e.key === 'e' || e.key === 'E') { const b = document.querySelector('.battle-screen .cmd-end .end'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
       if (e.key === 'r' || e.key === 'R') { const b = document.querySelector('.battle-screen .cmd-end .repeat'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
