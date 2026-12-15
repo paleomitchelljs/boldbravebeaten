@@ -599,9 +599,10 @@ const walk = (gx, gy) => { const z = zoneAt(gx, gy); if (!z) return false; const
 // steps, no one-square spurs or strips. So a block is all one cliff letter or none: a block mostly cliff over plain
 // ground is filled, the rest cleared. Every later cut clears whole blocks (layPath), and nothing later lays a cliff
 // letter.
-// The open mountains are cliff sets too (the rock rises as a face): their higher tiers count as the rock they stand on
-// (CG), and a canyon's sealed walls are left as they are (a canyon's floor is its own shape).
-const cliffLetters = new Set(['}', ']', '▧', '@', '#', '▵']);
+// The open mountains (`#` and its tiers) are not (2026-12-15, ART-IMPROVEMENT.md F4): flat rock under rock-mass sprites,
+// so their outline follows the land, not the 2x2 grid. Tiers count as the rock they stand on (CG); a canyon's sealed
+// walls are left as they are (a canyon's floor is its own shape).
+const cliffLetters = new Set(['}', ']', '▧', '@', '▵']);
 const TIERS = { '(': '#', '?': '#', '▴': '▵' };
 const CG = (ch) => TIERS[ch] || ch;
 const isCliff = (i) => cliffLetters.has(CG(CH[i])) && !SEAL[i];

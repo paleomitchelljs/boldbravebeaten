@@ -43,6 +43,7 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-12-09 | ART-IMPROVEMENT C8: 3 kits, 2 doors | 32 | 1350 |
 | 2026-12-15 | EQ biome pass E1-E3 (cap 600, stop 479): jungle floor 2 tries, 10 map objects | 60 | 1019 |
 | 2026-12-15 | EQ biome pass E7-E8: 6 map objects | 6 | 1013 |
+| 2026-12-15 | Structure F4: 9 mountain sprites (5 kept) | 9 | 1004 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
@@ -60,4 +61,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **Town figures (the user, 2026-12-11):** SPRITES.md group 1, new characters allowed for it; measure, then rank the rest. Spent 112 (balance 1238). Ledger "Cycle of 2026-12-11".
 **Rows 1-2 (the user, 2026-12-11):** western townsfolk and recurring dungeon monsters. Spent 146 (balance 1092).
 **Dried keeper remade (2026-12-11):** 13 (balance 1079).
-**EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 66 (balance 1013).
+**EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 75 (balance 1004).

@@ -2340,11 +2340,11 @@ w1:
     crag: {like: forest, alwaysCut: true, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
     cledge: {like: forest, alwaysCut: true, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
     csummit: {like: forest, alwaysCut: true, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    wall: {like: forest, alwaysCut: true, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
+    wall: {color: "#808078", as: scree, massif: {pieces: [mfoot3, mfoot3, mcrag3], scale: [0.7, 1.0], density: 0.55}}
     # The open mountain's tiers (2026-12-12; were gledge/gsummit, boulder sheets on a tan ground that boxed the slate):
     # slate cliffs stacked on the rock as the canyon's (worldgen lays them in whole blocks).
-    ledge: {like: forest, alwaysCut: true, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: wall, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    summit: {like: forest, alwaysCut: true, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: ledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    ledge: {color: "#838c96", as: scree, massif: {pieces: [mcrag1, mcrag3, mfoot3], scale: [0.9, 1.3], density: 0.7}}
+    summit: {color: "#9a9a92", as: scree, massif: {pieces: [mpeak1, mpeak2, mcrag1], scale: [1.2, 1.7], density: 0.55}}
     jslope: {like: forest, alwaysCut: true, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
     jring: {color: "#8a9a7a", wang: plain/jring.png, over: jslope, cut: plain/jring-cut.png}
     basalt: {color: "#2a2a30", wang: plain/basalt.png, over: grass, cut: plain/basalt-cut.png}
@@ -2727,6 +2727,11 @@ w1:
     rathe_spire: [eq-props.png, 934, 0, 64, 110]
     hp_pine: [eq-props.png, 1002, 0, 44, 102]
     scree_pile: [eq-props.png, 1050, 0, 48, 33]
+    mfoot3: [eq-mountains.png, 0, 0, 103, 70]
+    mcrag1: [eq-mountains.png, 107, 0, 122, 135]
+    mcrag3: [eq-mountains.png, 233, 0, 100, 112]
+    mpeak1: [eq-mountains.png, 337, 0, 121, 147]
+    mpeak2: [eq-mountains.png, 462, 0, 128, 153]
     mangrove: [../jungle/props.png, 113, 0, 91, 113]
     tower: ["../desert/props.png", 4441, 0, 220, 229]
     palm: ["../desert/props.png", 3621, 109, 83, 120]

@@ -766,5 +766,5 @@
     return null;
   }
 
-  UI.Tilemap = { animAt, plan, paint, canon, geometry, solid, doorLike, tileset, planTiles, paintTiles, terrainAt: (sc, ts, x, y) => terrainOf(sc, ts, x, y).t, PIXELLAB16, bits: { N, NE, E, SE, S, SW, W, NW } };
+  UI.Tilemap = { animAt, plan, paint, canon, geometry, solid, doorLike, tileset, planTiles, paintTiles, terrainAt: (sc, ts, x, y) => terrainOf(sc, ts, x, y).t, terrainOwn: (sc, ts, x, y) => { const r = terrainOf(sc, ts, x, y); return r.d || r.t; }, PIXELLAB16, bits: { N, NE, E, SE, S, SW, W, NW } };
 })(globalThis.BBB);

@@ -14,3 +14,12 @@ rathe_rock d407a62e-329f-4086-b177-dfe1036f2831
 rathe_spire 515d56ed-def4-4b40-bbaf-e93a84f7f7ae
 hp_pine a83e0d4e-77a8-426e-8be2-965dba1f9c4a
 scree_pile ff40cdac-edbd-42f3-bacd-355a467afc9b
+mfoot1 80079319-a3b3-45d6-8588-d34ae113ef24
+mfoot2 06213ed7-9c95-4cb9-8d10-fc53d094ec3e
+mfoot3 2c392b56-b35b-4236-ba0c-e15733f6e7e8
+mcrag1 d09e2f05-71a9-4873-b663-9c812f668dde
+mcrag2 ed4e61c3-65a5-4845-b1fd-0c46099bf6cc
+mcrag3 56d899fe-f10a-448b-bf4e-a6d8d08253a1
+mpeak1 df7449e0-d68b-494d-9686-5c4d7da16887
+mpeak2 ebb7c603-29dd-44e5-a429-bbbefc39db5b
+mpeak3 ae75ce7b-6282-4438-94ff-53af4c054136

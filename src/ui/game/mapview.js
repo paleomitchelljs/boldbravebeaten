@@ -728,6 +728,15 @@
       for (const a of sc.actors || []) if (a.sleep && view.vis[a.id]) drawSleep(ctx, view.vis[a.id], ox, oy, S, view.tick);
       // Layer 5: furniture and figures, back to front by their feet.
       const list = [], overhead = [];
+      // Mountains as rock masses (the user, 2026-12-15: cliff blocks read as walls with flat tops): a terrain with
+      // `massif: {pieces: [sprite, ...], scale: [lo, hi], density}` stands a sprite on each of its squares, chosen,
+      // sized and set off-centre by a per-square hash, back to front with everything else, so the masses overlap.
+      const massifAt = (x, y, into) => {
+        const t = ts.terrains[Tilemap.terrainOwn(sc, ts, x, y)], m = t && t.massif;
+        if (!m || (hash(x, y, 31) % 1000) / 1000 >= (m.density ?? 1)) return;
+        const r = (k) => (hash(x, y, k) % 1000) / 1000, [lo, hi] = m.scale || [1, 1];
+        into.push({ y: y + 0.98, massif: { x, y, key: m.pieces[hash(x, y, 37) % m.pieces.length], k: lo + (hi - lo) * r(41), jx: (r(43) - 0.5) * 0.5, jy: (r(47) - 0.5) * 0.3, flip: r(53) < 0.5 } });
+      };
       for (const c of plan.ground) {
         const cc = sc.cell(c.x, c.y);
         // A prop with `over: true` hangs overhead (a bridge between two towers): drawn after everyone, who walk beneath.
@@ -747,9 +756,14 @@
         const cc = sc.outside(x, y);
         if (cc && cc.kind === 'prop') list.push({ y: y + 0.99, prop: { c: cc, x, y } });
       }
+      if (ts) for (let y = y0 - 1; y <= y0 + rows + PROP_MARGIN.y; y++) for (let x = x0 - 1 - PROP_MARGIN.x; x <= x0 + cols + PROP_MARGIN.x; x++) {
+        if (x < 0 || y < 0 || x >= sc.w || y >= sc.h || (sc.seen && !sc.seen(x, y))) continue;
+        massifAt(x, y, list);
+      }
       for (const a of sc.actors || []) { const v = view.vis[a.id]; list.push({ y: v.y + 1, fig: { a, v } }); }
       list.sort((p, q) => p.y - q.y);
       for (const it of list) {
+        if (it.massif) { const m = it.massif, mx = ox + m.x * size + size / 2 + m.jx * size; ctx.save(); if (m.flip) { ctx.translate(mx, 0); ctx.scale(-1, 1); ctx.translate(-mx, 0); } prop(ctx, m.key, mx, oy + (m.y + 1) * size + m.jy * size, S, { scale: m.k }); ctx.restore(); continue; }
         if (it.prop) {
           const i = it.prop;
           // A double door is two squares of one location: one sign, on the west square (the critique of 2026-12-07).

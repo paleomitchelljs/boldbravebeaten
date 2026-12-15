@@ -20,9 +20,11 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
 3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness new), §2 play notes (P8: Drink,
    dark fights unclicked).
-4. EQ biome pass (`docs/world/ART-IMPROVEMENT.md` E; the user's budget ≤ 600, stop at balance 479; 66 spent): E1-E3,
-   E7, E8 done. Wait on P12; without an answer, E6 (badlands, mud: `eqramp.py` + `relift --to --keep` from Dreadlands,
-   free) then E9 (Lavastorm), E5. Synopses must be available offline in Dropbox.
+4. Art (`docs/world/ART-IMPROVEMENT.md` E, F; the user's budget ≤ 600, stop at balance 479; 75 spent). F4 next:
+   mountains as rock masses (prototype in): more `massif` sprites (`create_map_object`, no baked ground; mute purple),
+   then canyons (`crag` tiers off the cliff sheet: their walls are sealed shapes, check the Orc Valley views), jungle
+   (`▵`) and desert mountains, then F5 mesa re-roll (cut edges, scrub as props). Rule (F): flat grounds plus decor,
+   clean cut edges. Then E6, E9, E5 (recolours). Synopses offline in Dropbox.
 5. Action grid, lead mode, auto aim, phone pass, compact pane (a tap acts, no odds/Do-it) are built (2026-12-14/15; R28 now asks if `bestAim` is good enough; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),
    then N7's companion AI pass; a real-time driver only if P11 says so.
 
@@ -38,4 +40,4 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 ## Links
 - Bestiary: https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`tools/bestiary.js`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`).
-- PixelLab balance 1013 (refill 2026-12-24); ledger `docs/guide/ANIMATION-LEDGER.md`.
+- PixelLab balance 1004 (refill 2026-12-24); ledger `docs/guide/ANIMATION-LEDGER.md`.
