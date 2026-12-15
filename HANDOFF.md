@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: b7dcb347
+Last updated at commit: 8e05fc12
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
@@ -20,7 +20,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
 3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness new), §2 play notes (P8: Drink,
    dark fights unclicked).
-4. Action bar, lead mode, auto aim are built (2026-12-14; R28 now asks if `bestAim` is good enough; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),
+4. Action bar, lead mode, auto aim, phone pass are built (2026-12-14/15; R28 now asks if `bestAim` is good enough; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),
    then N7's companion AI pass; a real-time driver only if P11 says so.
 
 ## Tracks
