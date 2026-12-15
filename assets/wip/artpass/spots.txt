@@ -40,3 +40,11 @@ jungle2 bz_4_7 50 35
 swamp bz_2_6 22 11
 swamp2 bz_5_1 54 23
 erg bz_6_1 22 51
+# EQ pass: grassland (Karana), mountain (Rathe, Highpass)
+grass bz_8_5 24 33
+grass2 bz_5_3 30 24
+mtn bz_8_7 45 45
+mtn2 bz_7_6 48 33
+mtn3 bz_8_6 39 12
+crag bz_7_9 45 27
+hills bz_5_7 21 9

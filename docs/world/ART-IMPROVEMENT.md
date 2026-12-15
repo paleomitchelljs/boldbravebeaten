@@ -116,8 +116,9 @@ A recolour alone (`relift --to`) is free: try it before a re-roll when only the 
 | E4 | Swamp ground: marsh already matches SoNH `swgd03`; no re-roll. Peat, mangrove, bog: check against SoNH, Innothule | open |
 | E5 | Jungle: moss, jhill (orange laterite, not in Trakanon), canopy (`plain/jungle-canopy`) against EQ `jnt3` canopy; Kurn ruin floor (`jkurfloor`) as a paving set | open |
 | E6 | Badlands, mud from Dreadlands `dreddirt`, `dredmud` (crack plates over 12 px repeat: try `relift --to` first) | open |
-| E7 | Grassland (Karanas): root grass; a re-roll re-seams every chain: recolour first | open |
-| E8 | Mountain (Rathe, Highpass), volcanic (Lavastorm): ash, crust, obsidian, basalt, slate | open |
+| E7 | Grassland (Karanas): grass fill to North Karana `pgrass2` olive (`relift --to --keep` over the 58 sheets holding it; grass tufts in `plain/decor.png` rehued); road (`west-road`) to South Karana `grydirt2` dirt; objects: granite slabs, granite boulder (G ground, hill) | done |
+| E8 | Mountain: slate cliffs to East Karana/Highpass `hhdrock` granite (lifted x1.18); hill to Rathe `rgrass` hue (sat x0.5, x0.92); objects: dark Rathe crag, rock pillar, mountain pine, scree heap (H ground, woods, hill). Rock stays a recolour: the slate blocks' boxy shape is worldgen's, not the sheet's | done |
+| E9 | Volcanic (Lavastorm): ash, crust, obsidian, basalt | open |
 
 ### R: renderer and pipeline (free; interleave)
 | # | Item | State |
@@ -237,3 +238,4 @@ The user's overworld shots, described by Gemini with proposed fixes (fixes taken
 | 2026-12-12 | Doors | 0 | The user: house doors half a figure wide. The kits' single doorway is 28 px (door art 60 squeezed in); `buildings.py` widens it to 46 (figure ~44) with a dark jamb. Doubles (92) kept. All kit towns rebuilt |
 | 2026-12-12 | Windows | 0 | The user: windows black slits, one on the front. `buildings.py`: glazed casements (frame, four panes, lintel, sill) on every kit but arches (kept) and doorless 2-wide towers (slits); Barjiy `none` kits now get them. A window each side of the door under 4 wide; 2-in-3 rule kept at 4+. Variant 1, 3 shutters, 2 flower boxes |
 | 2026-12-15 | E1-E3 | 60 | Archive; synopsis tools; jungle floor (50, 1 of 2 kept), sand recolour (free), 10 objects (10, 9 kept). Lessons: style image from an EQ texture carries its look (roots, litter) but darkens: lift after; a recolour's darkest EQ shades flatten ripples: map to the zone's lighter half. Shots `shots/eq6`. Tests 443/443 |
+| 2026-12-15 | E7, E8 | 6 | Grass, road, hill, slate recoloured to Karana, Rathe, Highpass ramps (free; `eqramp.py`, `relift --keep`); 6 objects, all kept, muted. Views `grass`, `grass2`, `mtn`-`mtn3`, `crag`, `hills` added; before `shots/eqm0`, after `eqm5`. Old-vs-new sheet sent to the user. Tests 443/443 |

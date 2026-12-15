@@ -67,7 +67,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P7 | World preview v12: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z; Zhomelonga walked |
 | P8 | Never clicked in a real browser: Drink (potions in a fight), foes hidden in a dark fight, wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts |
 | P10 | Still true? (2026-11-11 note, pre-rebuild): "Kalavar's east/west walls flipped" (his walk facings?); kobold den entered walking north, then south |
-| P12 | EQ biome pass pilot (2026-12-15, `ART-IMPROVEMENT.md` E): jungle floor now dark leaf litter (was rust-red), desert sand Ro tan, new trees and rocks. Keep the direction? Which biome next (E4-E8)? Kurn wall: place where (unscattered)? |
+| P12 | EQ biome pass (2026-12-15, `ART-IMPROVEMENT.md` E): jungle, desert, grassland, mountain done; old-vs-new sheet sent. Keep grass olive and slate pale granite? Mountains need a real re-roll (texture, shape) or is the recolour enough? Next: volcanic (E9) or swamp/jungle leftovers (E4-E6)? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
 
 ## 3. Fixes (C)

@@ -8,3 +8,9 @@ swampstump d572e42d-a4f5-4bd7-adc6-9e31b50e9515
 spire c061a03f-9899-4885-9586-a43dc54200d4
 ropalm 6f4acbfe-3ca6-49c0-abee-daeceebcb762
 rusttree 3a6aff29-032a-4f08-8c66-f9e6304b1718
+karana_outcrop 9426a14b-9328-48d8-8554-f28f7feca134
+granite 37ea99ee-23b8-46e9-bb87-dff8c8ddcbc4
+rathe_rock d407a62e-329f-4086-b177-dfe1036f2831
+rathe_spire 515d56ed-def4-4b40-bbaf-e93a84f7f7ae
+hp_pine a83e0d4e-77a8-426e-8be2-965dba1f9c4a
+scree_pile ff40cdac-edbd-42f3-bacd-355a467afc9b
