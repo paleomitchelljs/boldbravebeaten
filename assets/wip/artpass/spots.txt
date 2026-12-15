@@ -34,3 +34,9 @@ town-in bz_5_1 58 58
 town-mu bz_6_1 45 53
 town-ix bz_6_9 59 59
 town-mo bz_9_5 58 25
+# EQ biome pass (ART-IMPROVEMENT.md E, 2026-12-15): jungle, swamp, desert
+jungle bz_2_4 38 39
+jungle2 bz_4_7 50 35
+swamp bz_2_6 22 11
+swamp2 bz_5_1 54 23
+erg bz_6_1 22 51

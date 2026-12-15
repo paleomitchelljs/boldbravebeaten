@@ -24,6 +24,7 @@ Goals: `docs/GOALS.md` "World". Open items: `docs/ISSUES.md`. Full step text to 
 | 5.3 | Quests on the built places: the 124 set-never-read flags (`node tools/flags.js`) are the hooks; plans' "Not built" lists | after 5.2 |
 | 6.5 | Sprites (`docs/guide/SPRITES.md`): group 1, rows 1-2 done (258 gens); rows 3-4 wait on the user's ranking and budget | waiting |
 | 6.7 | Art pass roll-out (≤ 1000): mostly done by ART-IMPROVEMENT; close or name sets | waiting |
+| 6.8 | EQ biome pass (`ART-IMPROVEMENT.md` E, ≤ 600): E1-E3 done (jungle floor, desert sand, 9 objects); E4-E8 open | doing |
 
 Per dungeon build pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks
 in 2-thick walls); interiors relinked and repopulated per the bible; maps kept unless broken; NPCs for the court;

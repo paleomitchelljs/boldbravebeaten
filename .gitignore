@@ -42,3 +42,7 @@ docs/reference-adventures/
 # The art pass: round shots and the grade's originals (the originals are in git at c2b9695d)
 assets/wip/artpass/shots/
 assets/wip/artpass/orig/
+# EQ biome pass: derived from the user's local EverQuest synopses (third-party textures): local only
+assets/wip/eqbiome/style/
+assets/wip/eqbiome/*.json
+assets/wip/eqbiome/*-board.png

@@ -1,0 +1,3103 @@
+# Tilesets for the map (src/ui/game/tilemap.js). A place draws from one with look: {tileset: <id>}; without one it
+# has the 3/4 dungeon walls of art/worldtiles/tiles.png. A terrain with no sheet yet is drawn in its colour.
+#   cell      pixels per square in the art (64 for PixelLab). The map is drawn at cell/16 times the 16-px grid, so
+#             one art pixel is one screen pixel before the page scales the canvas.
+#   dir       the folder of the sheets
+#   floor     the terrain plain floor ('.'), doors and legend squares are drawn as (default: the first terrain)
+#   wall      the terrain of walls and rock (default: wall)
+#   strict    (a tileset of many grounds, the open world's) a flat ground draws a corner only where one of its four
+#             squares is that ground, so a ground ranked between two others draws no edge where they meet
+#   doorsInWall  doorways (and legend squares with `wall: true`) are drawn as wall, with the door prop for the side
+#             they open on laid over them: door_south (a door in the face), door_east, door_west, door_north (a way
+#             through the wall top seen from above), else door; a locked door takes door_locked_south... first
+#   terrains  name -> how it is drawn, from the bottom up. Ground letters (rules.yaml game.ground) name these by `tile`.
+#     color     flat colour while there is no art; alpha (0-1) lays it over the floor instead (a patch of rubble)
+#     tile      an image of one square (a list: variants, picked by position)
+#     wang      a 16-tile corner sheet of this terrain (upper) over the terrain named by `over` (lower). Each tile sits
+#               on a corner between four squares and is chosen by which of them are this terrain (or one listed after
+#               it, except the wall unless this is the wall), so edges and corners join up. Its all-lower tile also serves as the plain `over` ground.
+#     cols      tiles across the sheet (default 4)
+#     corners   the sheet's tiles in reading order, each four letters NW NE SW SE (U upper, L lower). Default: the
+#               PixelLab layout, [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL,
+#               ULLU, LUUU]. PixelLab's tileset tool reports each tile's corners; copy them here if they differ.
+#               A code listed again is a variant of the first tile with those corners (a mosaic in a wall face).
+#     vary      the share of corners with variants that draw one (default 0.25), picked by position
+#     flip      h or hv: plain inside corners (and plain squares) mirrored by position, so the tile doesn't read as a
+#               grid; only where the neighbours on that axis are plain too (no seam against an edge tile). h for relief
+#     tops      (a flat ground) cliff sets it is the top of (a cenote's limestone): where one lies in a lower quarter, the
+#               corner takes the cut sheet, so the cliff's top shows
+#     apart     flat ground listed before this one doesn't count it as its own: it draws its own edge where it meets
+#               this (a plank deck over water, its sheet's lower ground transparent, lies over the walkway's lip).
+#               A bridge (ground with `under`) whose terrain has a wang sheet is drawn as that terrain, not laid over
+#     also      more sheets of this terrain over other lower grounds: [{over, wang, cut, corners}, ...]. Each corner
+#               draws with the sheet whose `over` most of its lower squares are (grass over water, a river, sand, the
+#               jungle floor); a cliff set's alternative sheets share its cliff list
+#     like      another terrain to copy every field from (its cliff list, decor); fields given here win. It keeps its
+#               own rank, so a pyramid's tiers can share one layout and each draw over the last
+#     cliff     instead of corners: a PixelLab cliff set (transition_size 1, 25 tiles) as [col, row, pattern], the
+#               pattern 16 letters, row by row, of the 4x4 squares around the tile's corner: 0 lower, 1 upper, 2 the
+#               wall's last row (its face), . any (from the metadata's pattern_4x4). Each corner takes the best-scoring
+#               tile; tiles that tie are variants, picked by position.
+#     solo      (a cliff set) counts only its own squares (and cliff sets built on it, by `over`) as its upper ground,
+#               not the other cliff sets ranked above it
+#     builtOnly (a cliff set) counts only its own squares and the terrains built on it (`over`, a ledge, a summit) as
+#               its upper ground: not flat ground listed after it (a caldera's basalt beside a mountain's cliff)
+#     paints    (a cliff set stacked on another) the ground its sheet lays under its face (grass): over anything else, the
+#               cut sheet, so the cliff below shows
+#     deck      {sheet, tile, start, end: [x, y, w, h]} a bridge drawn as one deck along its run: `tile` repeated
+#               (laid north-south; turned for east-west), `start` capping its north/west end, `end` its south/east
+#     lift      (a cliff set) false: its face is not raised half a square as walls' faces are (a low ledge)
+#     underWalls  (a cliff set) runs on under a wall beside it, east or west: a pyramid built into a wall; `all`, on any side (a built
+#               wall running into natural rock at its ends)
+#     cut       (the wall) its sheet with the ground cut away, drawn where it meets an underWalls terrain; (a flat
+#               corner set) its sheet with the lower ground cut away (python3 tools/cutsheet.py sheet.png), drawn
+#               over a moving terrain so it shows through, and wherever a third ground lies in a lower quarter
+#               (grass meeting water beside sand) so that ground shows and not the sheet's own. node tools/joins.js
+#               lists the corners that need one and have none
+#     anim      a moving terrain (lava, water: assets/wip/water/build.py makes a river or a lake), drawn every frame under the rest: {sheet, size, frames, cols, fps}, one
+#               seamless surface `size` art pixels a side, `frames` of them, `cols` to a row; each square draws the
+#               part of it under its position. spurt: [sheet, w, h, frames, fps] and every (seconds): a jet now and
+#               then from one square in five whose four neighbours are this terrain too
+#     decor     pieces scattered on plain squares of this terrain: {density, pieces: [[image, x, y, w, h], ...], clump,
+#               spread, margin, edge}. density: pieces per square (above 1, more than one try); clump: squares per
+#               swell of a noise that gathers them in drifts; spread: art pixels a piece may hang over its square;
+#               edge: also on squares bordering a terrain drawn under this one (default: only where all eight
+#               neighbours are the same); flip: pieces may mirror left to right; gap: art pixels kept between pieces'
+#               centres (earlier squares' pieces win). A square never takes the piece its
+#               west and north neighbours would take first, so identical sprites don't stand side by side. A list of
+#               these is layers, each laid over the one before everywhere (w1: soft patches of shade, then tufts cut
+#               from the ground's own tile, then flowers or ferns); tools/plaingrounds.py makes the plain grounds and
+#               the pieces
+#     faces     (a wall) pieces on its south face where it runs straight: {density, band: [top, height], pieces, drop},
+#               drop: art pixels a piece may hang lower than its set height
+#               band and a piece's optional sixth number (its height) are measured from the top of the square in front
+#   props     name -> [image, x, y, w, h], in the art's pixels: map objects (a well, a statue) for legend props and
+#             drops by `sprite`, drawn with their feet at the square's bottom and one cell to one square. With two
+#             more numbers [.., dx, dy] it is laid at that offset from the square's top-left instead (a doorway or a
+#             stair cut to fit the wall around it, which may reach into the next square).
+#             Two more [.., dx, dy, frames, fps] (dx, dy may be null) play an animation: `frames` pictures side by side
+#             from x, each w wide, at fps (a waterfall, grass in the wind).
+
+# The temple's open courts, built in layers: plain ground and plain wall tops from PixelLab sets, with the variety in
+# small pieces scattered over them (decor) and on the wall faces (faces). Prompts: assets/wip/temple-court/.
+temple_court:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/temple/
+  floor: grass
+  terrains:
+    grass:
+      color: "#5f7d42"
+      tile: court-grass.png
+      # tuft, fern, broken bricks, pebbles, flowers, feathery fern, ground cover
+      decor: {density: 1.1, clump: 5, flip: true, pieces: [[court-decor.png, 0, 0, 22, 23], [court-decor.png, 64, 0, 26, 24], [court-decor.png, 128, 0, 28, 24], [court-decor.png, 192, 0, 16, 10], [court-decor.png, 256, 0, 10, 11], [court-decor.png, 896, 0, 38, 36], [court-decor.png, 1024, 0, 34, 27]]}
+    ferns:
+      color: "#4a4030"
+      wang: court-loam.png
+      over: grass
+      # large and small fern, feathery fern, broad-leaf plant, palm seedling, ground cover, fern tuft
+      decor: {density: 0.9, edge: true, spread: 14, flip: true, pieces: [[court-decor.png, 704, 0, 58, 56], [court-decor.png, 768, 0, 43, 44], [court-decor.png, 896, 0, 38, 36], [court-decor.png, 832, 0, 36, 38], [court-decor.png, 960, 0, 26, 32], [court-decor.png, 1024, 0, 34, 27], [court-decor.png, 64, 0, 26, 24]]}
+    rubble:
+      color: "#bba57a"
+      wang: court-paving.png
+      cut: court-paving-cut.png
+      over: grass
+      decor: {density: 1, edge: true, spread: 6, pieces: [[court-decor.png, 128, 0, 28, 24], [court-decor.png, 192, 0, 16, 10], [court-decor.png, 0, 0, 22, 23], [court-decor.png, 448, 0, 17, 32], [court-decor.png, 128, 0, 28, 24]]}
+    water: {color: "#1f4450"}
+    shallows: {color: "#3b6a70"}
+    bridge: {color: "#7a5a36"}
+    # The pyramid's tiers (court 2), each a cliff set over the one below, ranked in order so each draws over the last:
+    # the first rises from the grass, the rest from the terrace below (assets/wip/temple-pyramid/). Risers (`^`) are
+    # drawn as the tier they hold up. Same 25-tile layout as the wall.
+    tier1:
+      color: "#bab286"
+      wang: pyramid-tier1.png
+      over: grass
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      decor: {density: 0.3, clump: 4, pieces: [[court-decor.png, 384, 0, 24, 20], [court-decor.png, 512, 0, 20, 22], [court-decor.png, 448, 0, 17, 32]]}
+    tier2: {like: tier1, wang: pyramid-tier2.png, over: tier1}
+    tier3: {like: tier1, wang: pyramid-tier3.png, over: tier1}
+    tier4: {like: tier1, wang: pyramid-tier4.png, over: tier1}
+    wall:
+      color: "#d4b67e"
+      wang: court-wall.png
+      over: grass
+      # A cliff set: 25 tiles picked by the 4x4 pattern around each corner (col, row, pattern). Row 8: the plain top
+      # redrawn as large blocks (joints drawn by hand, assets/wip/temple-court/v2/), standing in for the sheet's [0, 6].
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 8, ".....11..11....."]
+        - [1, 8, ".....11..11....."]
+        - [2, 8, ".....11..11....."]
+        - [3, 8, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      # Wall tops: moss, a vine sprig, a crack.
+      decor: {density: 0.4, clump: 4, pieces: [[court-decor.png, 384, 0, 24, 20], [court-decor.png, 512, 0, 20, 22], [court-decor.png, 448, 0, 17, 32], [court-decor.png, 384, 0, 24, 20]]}
+      # Faces: five kinds of vine from the lip, a snake mosaic in the face.
+      faces: {density: 0.4, drop: 2, band: [-32, 56], pieces: [[court-decor.png, 576, 0, 30, 44, -32], [court-decor.png, 640, 0, 40, 40, -26], [court-decor.png, 576, 0, 30, 30, -32], [court-decor.png, 1088, 0, 9, 34, -32], [court-decor.png, 1152, 0, 48, 35, -32], [court-decor.png, 1216, 0, 17, 41, -32]]}
+  # court-props.png: door, steps up the wall, well, a large and a small clump of ferns (PixelLab map objects).
+  # Doorways and the steps were inpainted into renders of the walls around them (assets/wip/temple-doors/), so they
+  # join the wall; each is laid at its offset from its square.
+  props:
+    door: [court-props.png, 0, 0, 64, 61]
+    door_locked: [court-props.png, 0, 0, 64, 61]
+    door_east: [temple-doors.png, 662, 0, 122, 52, -64, 6]
+    door_west: [temple-doors.png, 784, 0, 122, 52, 6, 6]
+    door_north: [temple-doors.png, 210, 0, 48, 112, 8, 16]
+    wall_steps: [temple-doors.png, 110, 0, 100, 56, -58, 4]
+    well: [court-props.png, 128, 0, 64, 61]
+    fern_large: [court-props.png, 192, 0, 64, 60]
+    fern_small: [court-props.png, 256, 0, 64, 56]
+    # The pyramid (court 2): one stair, inpainted into a render of the top tier, its join to the face repainted on the
+    # top tier and the first (assets/wip/temple-pyramid/); a copy per tier, in halves for its two squares. The altar.
+    altar: [pyramid-props.png, 0, 0, 64, 64]
+    pyr_stair_l1: [pyramid-props.png, 68, 0, 64, 124, 0, -24]
+    pyr_stair_r1: [pyramid-props.png, 136, 0, 67, 124, 0, -24]
+    pyr_stair_l2: [pyramid-props.png, 207, 0, 64, 124, 0, -24]
+    pyr_stair_r2: [pyramid-props.png, 275, 0, 67, 124, 0, -24]
+    pyr_stair_l3: [pyramid-props.png, 346, 0, 64, 124, 0, -24]
+    pyr_stair_r3: [pyramid-props.png, 414, 0, 67, 124, 0, -24]
+    pyr_stair_l4: [pyramid-props.png, 485, 0, 64, 124, 0, -24]
+    pyr_stair_r4: [pyramid-props.png, 553, 0, 67, 124, 0, -24]
+    # Lizardfolk huts and clutter (assets/wip/front/).
+    hut_round: [../front.png, 0, 149, 104, 109]
+    hut_stilts: [../front.png, 106, 149, 100, 113]
+    liz_totem: [../front.png, 208, 149, 42, 92]
+    liz_urns: [../front.png, 252, 149, 52, 38]
+    liz_fishrack: [../front.png, 306, 149, 88, 85]
+    liz_nest: [../front.png, 396, 149, 60, 59]
+    liz_idol: [../front.png, 458, 149, 58, 58]
+    liz_bones: [../front.png, 518, 149, 60, 49]
+
+
+# The walk along the top of the gate wall: plain paving, the same walls (chained from the court's), the same pieces.
+temple_walltop:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/temple/
+  floor: paving
+  terrains:
+    paving:
+      color: "#bba57a"
+      tile: walltop-paving.png
+      # broken bricks, pebbles, a crack, a vine sprig, a tuft
+      decor: {density: 0.7, clump: 3, pieces: [[court-decor.png, 128, 0, 28, 24], [court-decor.png, 192, 0, 16, 10], [court-decor.png, 448, 0, 17, 32], [court-decor.png, 512, 0, 20, 22], [court-decor.png, 0, 0, 22, 23]]}
+    wall:
+      color: "#d4b67e"
+      wang: walltop-wall.png
+      over: paving
+      # The court wall's layout (the same 25 patterns); row 8 the plain top as large blocks.
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 8, ".....11..11....."]
+        - [1, 8, ".....11..11....."]
+        - [2, 8, ".....11..11....."]
+        - [3, 8, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      decor: {density: 0.25, clump: 4, pieces: [[court-decor.png, 384, 0, 24, 20], [court-decor.png, 512, 0, 20, 22], [court-decor.png, 448, 0, 17, 32]]}
+      faces: {density: 0.3, band: [-32, 56], pieces: [[court-decor.png, 576, 0, 30, 44, -32]]}
+  props:
+    door: [court-props.png, 0, 0, 64, 61]
+    door_locked: [court-props.png, 0, 0, 64, 61]
+    well: [court-props.png, 128, 0, 64, 61]
+    stairs_down_1: [temple-doors.png, 558, 0, 52, 58, 6, 2]
+    stairs_down_2: [temple-doors.png, 610, 0, 52, 58, 6, 2]
+    door_south: [temple-doors.png, 514, 0, 44, 94, 10, -8]
+    door_east: [temple-doors.png, 1196, 0, 80, 52, -8, 6]
+    door_north: [temple-doors.png, 210, 0, 48, 112, 8, 16]
+
+# The labyrinth: worked, damp sandstone, a little darker than the court's (PixelLab, 64 px; prompts in
+# assets/wip/temple-maze/README.md). Built like the court: a plain floor and a cliff set, the variety in pieces.
+temple_maze:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/temple/
+  floor: stone
+  terrains:
+    stone:
+      color: "#8a7656"
+      tile: maze-floor.png
+      # a puddle, bones, a fallen stone, a broken urn, pebbles, broken bricks, moss, a crack
+      decor: {density: 0.45, clump: 4, flip: true, pieces: [[maze-decor.png, 0, 0, 26, 18], [maze-decor.png, 64, 0, 33, 21], [maze-decor.png, 128, 0, 29, 25], [maze-decor.png, 192, 0, 32, 25], [maze-decor.png, 448, 0, 16, 10], [maze-decor.png, 512, 0, 28, 24], [maze-decor.png, 256, 0, 24, 20], [maze-decor.png, 320, 0, 17, 32]]}
+    rubble: {color: "#9a8a68", alpha: 0.45}
+    water: {color: "#1f4450"}
+    shallows: {color: "#3b6a70"}
+    bridge: {color: "#7a5a36"}
+    wall:
+      color: "#a8926c"
+      wang: maze-wall.png
+      over: stone
+      # The court wall's layout (the same 25 patterns); row 8 the plain top as large blocks.
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 8, ".....11..11....."]
+        - [1, 8, ".....11..11....."]
+        - [2, 8, ".....11..11....."]
+        - [3, 8, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      decor: {density: 0.35, clump: 4, pieces: [[maze-decor.png, 256, 0, 24, 20], [maze-decor.png, 384, 0, 20, 22], [maze-decor.png, 320, 0, 17, 32], [maze-decor.png, 640, 0, 34, 27]]}
+      faces: {density: 0.25, drop: 2, band: [-32, 56], pieces: [[maze-decor.png, 576, 0, 30, 44, -32], [maze-decor.png, 704, 0, 9, 34, -32], [maze-decor.png, 768, 0, 48, 35, -32], [maze-decor.png, 576, 0, 30, 26, -32]]}
+  props:
+    door: [court-props.png, 0, 0, 64, 61]
+    door_locked: [court-props.png, 0, 0, 64, 61]
+    well: [court-props.png, 128, 0, 64, 61]
+    door_south: [temple-doors.png, 364, 0, 44, 84, 10, 2]
+    door_west: [temple-doors.png, 906, 0, 70, 52, -6, 6]
+
+# The sewers (assets/wip/temple-sewer/): rank green water with the walkway raised over it on a slimy lip, walls of
+# dark stone streaked with slime. The wall sheet's lower ground is transparent, so a wall stands in water as well as on
+# the walkway. Bridges are planks laid over the water.
+temple_sewer:
+  cell: 64
+  dir: art/worldtiles/temple/
+  floor: stone
+  terrains:
+    water:
+      color: "#18301b"
+      # scum, floating rubbish, an old post
+      decor: {density: 0.35, clump: 3, flip: true, pieces: [[sewer-decor.png, 0, 0, 34, 28], [sewer-decor.png, 64, 0, 30, 16], [sewer-decor.png, 128, 0, 11, 23], [sewer-decor.png, 0, 0, 34, 28]]}
+    shallows:
+      color: "#2f5a2c"
+      tile: sewer-shallows.png
+    stone:
+      color: "#3a4436"
+      wang: sewer-water.png
+      cut: sewer-water-cut.png
+      over: water
+      # grime, a grate, bones
+      decor: {density: 0.3, clump: 4, flip: true, pieces: [[sewer-decor.png, 192, 0, 26, 27], [sewer-decor.png, 256, 0, 24, 24], [maze-decor.png, 64, 0, 33, 21]]}
+    # Bridges and the ring round the drain: a plank deck on posts, drawn as its own corner set.
+    bridge: {color: "#5c4a32", wang: sewer-deck.png, over: water, apart: true}
+    wall:
+      color: "#46503f"
+      wang: sewer-wall.png
+      over: stone
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      # Faces: slime oozing from the lip, a drain pipe.
+      faces: {density: 0.35, drop: 3, band: [-32, 56], pieces: [[sewer-decor.png, 320, 0, 34, 51, -32], [sewer-decor.png, 384, 0, 30, 41, -22], [sewer-decor.png, 320, 0, 34, 40, -32]]}
+  props:
+    shaft: [sewer-props.png, 0, 0, 64, 64]
+    drain: [sewer-props.png, 68, 0, 64, 64]
+
+# The ritual chamber: dark teal marble round a shallow pool, walls of dusky rose stone with niches (the user's
+# reference, assets/ideas/refs/ritual-chamber-reference.png).
+temple_ritual:
+  cell: 64
+  dir: art/worldtiles/temple/
+  floor: marble
+  terrains:
+    shallows:
+      color: "#a8d8d8"
+      tile: ritual-shallows.png
+    marble:
+      color: "#244440"
+      wang: ritual-pool.png
+      over: shallows
+    wall:
+      color: "#806062"
+      wang: ritual-wall.png
+      over: marble
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      # Faces: a pointed niche carved with green tracery.
+      faces: {density: 0.3, band: [-32, 56], pieces: [[ritual-props.png, 258, 0, 40, 83, -64]]}
+  props:
+    orb: [ritual-props.png, 0, 0, 112, 118, -24, -44]
+    pyramid: [ritual-props.png, 116, 0, 60, 87]
+    stair_up: [ritual-props.png, 180, 0, 74, 117]
+
+# The palace: dark slate floors, smooth sandy plastered walls hung with masks and banners, a raised dais for the
+# throne (the user's references, assets/ideas/refs/palace-*.png).
+temple_palace:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/temple/
+  floor: slab
+  terrains:
+    slab:
+      color: "#433d34"
+    dais:
+      color: "#c8b67a"
+      wang: palace-dais.png
+      over: slab
+    wall:
+      color: "#b4a26a"
+      wang: palace-wall.png
+      over: slab
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      # Faces: a carved stone mask, a green banner with a gold serpent.
+      faces: {density: 0.3, band: [-32, 56], pieces: [[palace-props.png, 606, 0, 48, 89, -82], [palace-props.png, 658, 0, 40, 87, -80]]}
+  props:
+    throne: [palace-props.png, 0, 0, 68, 104]
+    statue: [palace-props.png, 72, 0, 64, 176]
+    brazier: [palace-props.png, 140, 0, 54, 70]
+    column: [palace-props.png, 198, 0, 58, 120]
+    stair_up: [palace-props.png, 260, 0, 92, 102]
+    bed: [palace-props.png, 356, 0, 56, 98]
+    cot: [palace-props.png, 416, 0, 34, 80]
+    table: [palace-props.png, 454, 0, 90, 56]
+    barrels: [palace-props.png, 548, 0, 54, 35]
+    door: [court-props.png, 0, 0, 64, 61]
+    door_locked: [court-props.png, 0, 0, 64, 61]
+    # Doorways and the stairwell, inpainted into renders of their own spots (assets/wip/temple-doors/): a door in a
+    # narrow north-south wall (seen from above, edge-on across the passage), the way out through the thick west wall,
+    # the stair down in the great hall's niche.
+    door_east: [temple-doors.png, 1116, 0, 80, 52, -8, 6]
+    door_west: [temple-doors.png, 1116, 0, 80, 52, -8, 6]
+    palace_gate: [temple-doors.png, 976, 0, 140, 52, -64, 6]
+    stair_down: [temple-doors.png, 1276, 0, 88, 104, -12, -16]
+
+# Outside (the user, 2026-11-01; assets/wip/outside/): the village and the swamp before the temple share the temple
+# court's jungle grass, each with a PixelLab corner set chained to it (a dirt path, swamp water) and a jungle edge
+# round the map. Props: one strip of PixelLab objects (buildings, landmarks, village things).
+outside_village:
+  cell: 64
+  dir: art/worldtiles/outside/
+  floor: path
+  terrains:
+    path: {color: "#7a5a3a", tile: path.png}
+    grass:
+      color: "#5f7d42"
+      tile: grass.png
+      wang: village-path.png
+      over: path
+      decor: {density: 1.2, clump: 5, flip: true, spread: 10, pieces: [[../temple/court-decor.png, 704, 0, 58, 56], [../temple/court-decor.png, 768, 0, 43, 44], [../temple/court-decor.png, 832, 0, 36, 38], [../temple/court-decor.png, 960, 0, 26, 32], [../temple/court-decor.png, 0, 0, 22, 23], [../temple/court-decor.png, 64, 0, 26, 24], [../temple/court-decor.png, 128, 0, 28, 24], [../temple/court-decor.png, 192, 0, 16, 10], [../temple/court-decor.png, 256, 0, 10, 11], [../temple/court-decor.png, 896, 0, 38, 36], [../temple/court-decor.png, 1024, 0, 34, 27]]}
+    # The map's edge: jungle, a cliff set of trunks and undergrowth under a canopy (chained from the grass).
+    wall:
+      color: "#24381f"
+      wang: jungle-edge.png
+      over: grass
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    cottage: [../front.png, 0, 0, 136, 121]
+    inn: [../front.png, 253, 0, 147, 146]
+    smithy: [../front.png, 402, 0, 121, 119]
+    shop: [../front.png, 525, 0, 117, 142]
+    arch: [../front.png, 1571, 0, 128, 126]
+    minemouth: [../front.png, 1387, 0, 122, 147]
+    pyramid: [props.png, 776, 0, 140, 106]
+    totem: [../front.png, 1511, 0, 58, 121]
+    well: [../front.png, 2019, 0, 67, 85]
+    stall: [../front.png, 2088, 0, 84, 66]
+    fence: [../front.png, 2174, 0, 117, 85]
+    signpost: [../front.png, 2293, 0, 71, 84]
+    haystack: [props.png, 1265, 0, 52, 49]
+    woodpile: [../front.png, 2366, 0, 92, 73]
+    trough: [../front.png, 2460, 0, 78, 60]
+    handcart: [../front.png, 2540, 0, 76, 54]
+    barrels: [props.png, 1514, 0, 58, 49]
+    crates: [../front.png, 2618, 0, 74, 68]
+    bench: [../front.png, 2694, 0, 85, 44]
+    garden: [props.png, 1702, 0, 56, 44]
+    bush: [props.png, 1762, 0, 56, 48]
+    tree: [props.png, 1822, 0, 48, 61]
+    scarecrow: [props.png, 1874, 0, 47, 61]
+    lamppost: [../front.png, 2781, 0, 57, 92]
+
+outside_swamp:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/outside/
+  floor: grass
+  terrains:
+    water: {color: "#2a3824", tile: water.png, anim: {sheet: water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
+    grass:
+      color: "#5f7d42"
+      tile: grass.png
+      wang: swamp-water.png
+      cut: swamp-water-cut.png
+      over: water
+      decor: {density: 1.2, clump: 5, flip: true, spread: 10, pieces: [[../temple/court-decor.png, 704, 0, 58, 56], [../temple/court-decor.png, 768, 0, 43, 44], [../temple/court-decor.png, 832, 0, 36, 38], [../temple/court-decor.png, 960, 0, 26, 32], [../temple/court-decor.png, 0, 0, 22, 23], [../temple/court-decor.png, 64, 0, 26, 24], [../temple/court-decor.png, 128, 0, 28, 24], [../temple/court-decor.png, 192, 0, 16, 10], [../temple/court-decor.png, 256, 0, 10, 11], [../temple/court-decor.png, 896, 0, 38, 36], [../temple/court-decor.png, 1024, 0, 34, 27]]}
+    ferns:
+      color: "#4a4030"
+      wang: ../temple/court-loam.png
+      over: grass
+      # large and small fern, feathery fern, broad-leaf plant, palm seedling, ground cover, fern tuft
+      decor: {density: 0.9, edge: true, spread: 14, flip: true, pieces: [[../temple/court-decor.png, 704, 0, 58, 56], [../temple/court-decor.png, 768, 0, 43, 44], [../temple/court-decor.png, 896, 0, 38, 36], [../temple/court-decor.png, 832, 0, 36, 38], [../temple/court-decor.png, 960, 0, 26, 32], [../temple/court-decor.png, 1024, 0, 34, 27], [../temple/court-decor.png, 64, 0, 26, 24]]}
+    rubble:
+      color: "#bba57a"
+      wang: ../temple/court-paving.png
+      over: grass
+      decor: {density: 1, edge: true, spread: 6, pieces: [[../temple/court-decor.png, 128, 0, 28, 24], [../temple/court-decor.png, 192, 0, 16, 10], [../temple/court-decor.png, 0, 0, 22, 23], [../temple/court-decor.png, 448, 0, 17, 32], [../temple/court-decor.png, 128, 0, 28, 24]]}
+    tier1:
+      color: "#bab286"
+      wang: ../temple/pyramid-tier1.png
+      over: grass
+      # The pyramids are built into the wall: their tiers run on under its edge.
+      underWalls: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      decor: {density: 0.3, clump: 4, pieces: [[../temple/court-decor.png, 384, 0, 24, 20], [../temple/court-decor.png, 512, 0, 20, 22], [../temple/court-decor.png, 448, 0, 17, 32]]}
+    tier2: {like: tier1, wang: ../temple/pyramid-tier2.png, over: tier1}
+    # The temple's outer wall: the court's own (# on this map), so its gate is drawn in it as inside.
+    wall:
+      color: "#d4b67e"
+      wang: ../temple/court-wall.png
+      over: grass
+      # Its edge over the pyramids: the same sheet with the grass cut away (assets/wip/outside/build.py).
+      cut: ../temple/court-wall-cut.png
+      # A cliff set: 25 tiles picked by the 4x4 pattern around each corner (col, row, pattern). Row 8: the plain top
+      # redrawn as large blocks (joints drawn by hand, assets/wip/temple-court/v2/), standing in for the sheet's [0, 6].
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 8, ".....11..11....."]
+        - [1, 8, ".....11..11....."]
+        - [2, 8, ".....11..11....."]
+        - [3, 8, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      # Wall tops: moss, a vine sprig, a crack.
+      decor: {density: 0.4, clump: 4, pieces: [[../temple/court-decor.png, 384, 0, 24, 20], [../temple/court-decor.png, 512, 0, 20, 22], [../temple/court-decor.png, 448, 0, 17, 32], [../temple/court-decor.png, 384, 0, 24, 20]]}
+      # Faces: five kinds of vine from the lip, a snake mosaic in the face.
+      faces: {density: 0.4, drop: 2, band: [-32, 56], pieces: [[../temple/court-decor.png, 576, 0, 30, 44, -32], [../temple/court-decor.png, 640, 0, 40, 40, -26], [../temple/court-decor.png, 576, 0, 30, 30, -32], [../temple/court-decor.png, 1088, 0, 9, 34, -32], [../temple/court-decor.png, 1152, 0, 48, 35, -32], [../temple/court-decor.png, 1216, 0, 17, 41, -32]]}
+    # The map's edge: jungle, a cliff set of trunks and undergrowth under a canopy (chained from the grass).
+    jungle:
+      color: "#24381f"
+      wang: jungle-edge.png
+      over: grass
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    cottage: [../front.png, 0, 0, 136, 121]
+    inn: [../front.png, 253, 0, 147, 146]
+    smithy: [../front.png, 402, 0, 121, 119]
+    shop: [../front.png, 525, 0, 117, 142]
+    arch: [../front.png, 1571, 0, 128, 126]
+    minemouth: [../front.png, 1387, 0, 122, 147]
+    pyramid: [props.png, 776, 0, 140, 106]
+    totem: [../front.png, 1511, 0, 58, 121]
+    well: [../front.png, 2019, 0, 67, 85]
+    stall: [../front.png, 2088, 0, 84, 66]
+    fence: [../front.png, 2174, 0, 117, 85]
+    signpost: [../front.png, 2293, 0, 71, 84]
+    haystack: [props.png, 1265, 0, 52, 49]
+    woodpile: [../front.png, 2366, 0, 92, 73]
+    trough: [../front.png, 2460, 0, 78, 60]
+    handcart: [../front.png, 2540, 0, 76, 54]
+    barrels: [props.png, 1514, 0, 58, 49]
+    crates: [../front.png, 2618, 0, 74, 68]
+    bench: [../front.png, 2694, 0, 85, 44]
+    garden: [props.png, 1702, 0, 56, 44]
+    bush: [props.png, 1762, 0, 56, 48]
+    tree: [props.png, 1822, 0, 48, 61]
+    scarecrow: [props.png, 1874, 0, 47, 61]
+    lamppost: [../front.png, 2781, 0, 57, 92]
+    fern_large: [../temple/court-props.png, 192, 0, 64, 60]
+    # The court's gate and its pyramid stairs (assets/wip/temple-doors/, assets/wip/temple-pyramid/).
+    door: [../temple/court-props.png, 0, 0, 64, 61]
+    door_south: [../temple/temple-doors.png, 514, 0, 44, 94, 10, -8]
+    door_west: [../temple/temple-doors.png, 784, 0, 122, 52, 6, 6]
+    pyr_stair_l1: [../temple/pyramid-props.png, 68, 0, 64, 124, 0, -24]
+    pyr_stair_r1: [../temple/pyramid-props.png, 136, 0, 67, 124, 0, -24]
+    pyr_stair_l2: [../temple/pyramid-props.png, 207, 0, 64, 124, 0, -24]
+    pyr_stair_r2: [../temple/pyramid-props.png, 275, 0, 67, 124, 0, -24]
+    fern_small: [../temple/court-props.png, 256, 0, 64, 56]
+
+# The fire-goblin mine (archive/docs/world/exeomo-build-notes.md; prompts and build in assets/wip/ember/): black basalt tunnels and
+# lava; grey goblin masonry (the castle, the barracks, the jail); the gnomes' dark mottled stone. Each wall is a
+# PixelLab cliff set over its own plain floor (the same 25-tile layout as the temple's), its tops toned down.
+ember_basalt:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/ember/
+  floor: rock
+  terrains:
+    # Lava moves (assets/wip/lava/build.py): one seamless surface eight squares a side, 24 frames, bubbling and roiling;
+    # now and then a spurt from a square well inside a pool.
+    lava: {color: "#d0461a", anim: {sheet: lava-anim.png, size: 512, frames: 24, cols: 4, fps: 6, spurt: [lava-spurt.png, 48, 96, 16, 12], every: 10}}
+    # The floor is the upper ground of a corner set over the lava, so its edge breaks off round any lava beside it;
+    # `cut` is that sheet with the lava cut away, drawn over the moving lava. Second pass (the user, 2026-11-07;
+    # assets/wip/cinder/): the warm umber caves of the old goblin-cave screenshots, with cave clutter scattered over it.
+    rock:
+      color: "#6a4e34"
+      wang: ../cinder/lava-floor.png
+      over: lava
+      cut: ../cinder/lava-floor-cut.png
+      # rocks, cracks aglow, rubble, pebbles, ore, stalagmites, embers, crystals, coal, fungus, bones, a skull, a vent
+      decor: {density: 0.55, clump: 5, flip: true, spread: 8, pieces: [["../cinder/cave-decor.png", 0, 0, 29, 23], ["../cinder/cave-decor.png", 64, 0, 35, 30], ["../cinder/cave-decor.png", 128, 0, 36, 31], ["../cinder/cave-decor.png", 192, 0, 32, 27], ["../cinder/cave-decor.png", 256, 0, 32, 30], ["../cinder/cave-decor.png", 320, 0, 23, 33], ["../cinder/cave-decor.png", 384, 0, 34, 22], ["../cinder/cave-decor.png", 448, 0, 30, 29], ["../cinder/cave-decor.png", 512, 0, 26, 34], ["../cinder/cave-decor.png", 576, 0, 36, 36], ["../cinder/cave-decor.png", 640, 0, 29, 26], ["../cinder/cave-decor.png", 704, 0, 27, 26], ["../cinder/cave-decor.png", 768, 0, 30, 28], ["../cinder/cave-decor.png", 832, 0, 26, 20], ["../cinder/cave-decor.png", 896, 0, 34, 36], ["../cinder/cave-decor.png", 960, 0, 30, 27], ["../cinder/cave-decor.png", 1088, 0, 35, 29], ["../cinder/cave-decor.png", 1152, 0, 20, 20], ["../cinder/cave-decor.png", 0, 0, 29, 23], ["../cinder/cave-decor.png", 192, 0, 32, 27]]}
+    rubble: {color: "#5a4430", alpha: 0.4, decor: {density: 1.2, edge: true, spread: 10, pieces: [["../cinder/cave-decor.png", 128, 0, 36, 31], ["../cinder/cave-decor.png", 0, 0, 29, 23], ["../cinder/cave-decor.png", 192, 0, 32, 27], ["../cinder/cave-decor.png", 768, 0, 30, 28]]}}
+    steps: {color: "#6a5038", alpha: 0.5}
+    bridge: {color: "#5e4a3a"}
+    murderhole: {color: "#181210"}
+    wall:
+      color: "#2a1e16"
+      wang: ../cinder/mine-wall.png
+      over: rock
+      # on the faces: torches, the goblins' red banners and swags, carved gold glyphs and runes, a lava seep, mine
+      # timbers, a shelf of pots, a skull shield, chains, painted hands, a hanging lantern
+      faces: {density: 0.3, drop: 2, band: [-60, 56], pieces: [["../cinder/cave-wall.png", 0, 0, 18, 58, -60], ["../cinder/cave-wall.png", 64, 0, 50, 62, -64], ["../cinder/cave-wall.png", 128, 0, 60, 51, -64], ["../cinder/cave-wall.png", 192, 0, 48, 49, -56], ["../cinder/cave-wall.png", 320, 0, 42, 64, -64], ["../cinder/cave-wall.png", 384, 0, 58, 53, -54], ["../cinder/cave-wall.png", 448, 0, 54, 28, -40], ["../cinder/cave-wall.png", 512, 0, 36, 52, -56], ["../cinder/cave-wall.png", 576, 0, 26, 56, -62], ["../cinder/cave-wall.png", 640, 0, 49, 55, -58], ["../cinder/cave-wall.png", 704, 0, 24, 59, -60], ["../cinder/cave-wall.png", 768, 0, 18, 59, -60], ["../cinder/cave-wall.png", 832, 0, 26, 55, -62], ["../cinder/cave-wall.png", 896, 0, 40, 58, -62], ["../cinder/cave-wall.png", 0, 0, 18, 58, -60], ["../cinder/cave-wall.png", 704, 0, 24, 59, -60]]}
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    # The kobold dens (assets/wip/ember/kobolds/build.py): pools, mats, trophies, the obsidian throne and workings.
+    k_pool: ["kobold-props.png", 6, 14, 52, 50]
+    k_pool_long: ["kobold-props.png", 65, 18, 62, 46]
+    k_mat: ["kobold-props.png", 131, 22, 58, 42]
+    k_refuse: ["kobold-props.png", 196, 12, 56, 52]
+    k_statue: ["kobold-props.png", 268, 5, 40, 59]
+    k_mandibles: ["kobold-props.png", 322, 10, 60, 54]
+    k_skulls: ["kobold-props.png", 387, 3, 58, 61]
+    k_throne: ["kobold-props.png", 457, 12, 46, 52]
+    k_brazier: ["kobold-props.png", 520, 14, 48, 50]
+    k_bench: ["kobold-props.png", 579, 18, 58, 46]
+    k_shards: ["kobold-props.png", 643, 21, 58, 43]
+    k_crate: ["kobold-props.png", 711, 23, 50, 41]
+    k_trough: ["kobold-props.png", 772, 32, 56, 32]
+    k_chain: ["kobold-props.png", 841, 15, 46, 49]
+    k_box: ["kobold-props.png", 902, 21, 52, 43]
+    k_mobile: ["kobold-props.png", 964, 17, 56, 47]
+    portcullis: [props.png, 0, 0, 64, 64]
+    throne: [props.png, 64, 0, 64, 64]
+    brazier: [props.png, 128, 0, 64, 64]
+    bar: [props.png, 192, 0, 64, 64]
+    bunk: [props.png, 256, 0, 64, 64]
+    table: [props.png, 320, 0, 64, 64]
+    maptable: [props.png, 384, 0, 64, 64]
+    cart: [props.png, 448, 0, 64, 64]
+    ore: [props.png, 512, 0, 64, 64]
+    barrel: [props.png, 576, 0, 64, 64]
+    crates: [props.png, 640, 0, 64, 64]
+    winch: [props.png, 704, 0, 64, 64]
+    forge: [props.png, 768, 0, 64, 64]
+    rack: [props.png, 832, 0, 64, 64]
+    cage: [props.png, 896, 0, 64, 64]
+    rubble: [props.png, 960, 0, 64, 64]
+    door_locked: [props.png, 0, 0, 64, 64]
+    # Doors cut to fit this wall, one for each side a doorway opens on, plain and locked (assets/wip/doors/).
+    door_south: [doors.png, 0, 0, 52, 104, 6, -8]
+    door_east: [doors.png, 54, 0, 76, 72, -6, -4]
+    door_west: [doors.png, 132, 0, 76, 72, -6, -4]
+    door_north: [doors.png, 210, 0, 76, 72, -6, -8]
+    door_locked_south: [doors.png, 288, 0, 52, 104, 6, -8]
+    door_locked_east: [doors.png, 342, 0, 76, 72, -6, -4]
+    door_locked_west: [doors.png, 420, 0, 76, 72, -6, -4]
+    door_locked_north: [doors.png, 498, 0, 76, 72, -6, -8]
+    portcullis_east: [doors.png, 576, 0, 76, 72, -6, -4]
+    portcullis_west: [doors.png, 654, 0, 76, 72, -6, -4]
+    portcullis_north: [doors.png, 732, 0, 76, 72, -6, -8]
+    # Traps (assets/wip/traps/build.py), found by every tileset through the props fallback: a trap's `sprite` names
+    # one; `_still` is it sprung or disarmed, `_hint` a found pit not yet sprung.
+    blade: [../traps.png, 0, 0, 172, 98, -54, -34, 16, 12]
+    blade_still: [../traps.png, 2756, 0, 172, 98, -54, -34]
+    spiketrap: [../traps.png, 2932, 0, 46, 68, null, null, 16, 8]
+    spiketrap_still: [../traps.png, 3672, 0, 46, 68]
+    vent: [../traps.png, 3722, 0, 46, 99, null, null, 16, 10]
+    vent_still: [../traps.png, 4462, 0, 46, 99]
+    pit: [../traps.png, 4512, 0, 46, 46]
+    pit_still: [../traps.png, 4562, 0, 46, 46]
+    pit_hint: [../traps.png, 4612, 0, 46, 46]
+    # Outside the mine (the Black Hills): the mine mouth and a goblin totem, from the outdoor strip.
+    minemouth: [../front.png, 1387, 0, 122, 147]
+    totem: [../front.png, 1511, 0, 58, 121]
+    # Goblin mine clutter (assets/wip/front/).
+    gob_cart: [../front.png, 580, 149, 56, 49]
+    gob_tools: [../front.png, 638, 149, 58, 59]
+    gob_ore: [../front.png, 698, 149, 56, 56]
+    gob_powder: [../front.png, 756, 149, 56, 50]
+    gob_junk: [../front.png, 814, 149, 59, 53]
+    gob_mushrooms: [../front.png, 875, 149, 44, 41]
+    gob_sacks: [../front.png, 921, 149, 62, 58]
+    gob_timber: [../front.png, 985, 149, 64, 88]
+    gob_pot: [../front.png, 1051, 149, 59, 44]
+    # Second pass (assets/wip/cinder/): cave clutter and a brazier with its flames.
+    fire_brazier: [../cinder/cave-wall.png, 256, 0, 43, 59]
+    cl_pickaxe: [../cinder/cave-clutter.png, 0, 0, 34, 34]
+    cl_coins: [../cinder/cave-clutter.png, 64, 0, 31, 22]
+    cl_pot: [../cinder/cave-clutter.png, 128, 0, 30, 33]
+    cl_helm: [../cinder/cave-clutter.png, 192, 0, 31, 30]
+    cl_sack: [../cinder/cave-clutter.png, 256, 0, 29, 35]
+    cl_wheel: [../cinder/cave-clutter.png, 320, 0, 34, 33]
+    cl_crate: [../cinder/cave-clutter.png, 384, 0, 34, 32]
+    cl_ladder: [../cinder/cave-clutter.png, 448, 0, 36, 37]
+    cl_lantern: [../cinder/cave-clutter.png, 512, 0, 22, 37]
+    cl_anvil: [../cinder/cave-clutter.png, 576, 0, 36, 32]
+    cl_rope: [../cinder/cave-clutter.png, 640, 0, 36, 28]
+    cl_spears: [../cinder/cave-clutter.png, 704, 0, 36, 37]
+    cl_hammer: [../cinder/cave-clutter.png, 768, 0, 34, 34]
+    cl_bucket: [../cinder/cave-clutter.png, 832, 0, 29, 32]
+    cl_boots: [../cinder/cave-clutter.png, 896, 0, 34, 33]
+    cl_junk: [../cinder/cave-clutter.png, 960, 0, 36, 35]
+# The Black Hills outside the mine (the user, 2026-11-07: rocky hills and mounds of basalt and old flows; prompts and
+# build in assets/wip/cinder/): grey-brown ash, cooled black flows you can walk over, the mine's own brown floor as the
+# trodden way to its mouth, lava under a crusted bank, and basalt hills climbing in two rings (hill, crag; the summit
+# repeats the crag).
+cinder_hills:
+  cell: 64
+  dir: art/worldtiles/cinder/
+  floor: ash
+  terrains:
+    lava: {color: "#d0461a", anim: {sheet: ../ember/lava-anim.png, size: 512, frames: 24, cols: 4, fps: 6, spurt: [../ember/lava-spurt.png, 48, 96, 16, 12], every: 10}}
+    ash:
+      color: "#5e5352"
+      wang: lava-ash.png
+      over: lava
+      cut: lava-ash-cut.png
+      # small rocks, pebbles, coal, a stone, bones, crust, low boulders, scree, a cracked lava rock
+      decor: {density: 0.35, clump: 6, flip: true, spread: 10, pieces: [[cave-decor.png, 0, 0, 29, 23], [cave-decor.png, 192, 0, 32, 27], [cave-decor.png, 640, 0, 29, 26], [cave-decor.png, 768, 0, 30, 28], [cave-decor.png, 960, 0, 30, 27], [cave-decor.png, 1216, 0, 36, 35], [hills-props.png, 640, 0, 52, 27], [hills-props.png, 384, 0, 61, 38], [cave-decor.png, 1024, 0, 32, 34], [cave-decor.png, 0, 0, 29, 23]]}
+    trail: {color: "#7a5a3a", wang: path.png, over: ash, cut: path-cut.png}
+    rubble: {color: "#5e5352", alpha: 0.3, decor: {density: 1.2, edge: true, spread: 10, pieces: [[hills-props.png, 384, 0, 61, 38], [cave-decor.png, 128, 0, 36, 31], [cave-decor.png, 0, 0, 29, 23]]}}
+    # Old flows: low raised lobes of ropy black basalt you can walk over (ground `{`).
+    hill: {color: "#2a2426", wang: flow.png, over: ash, decor: {density: 0.2, clump: 4, spread: 6, pieces: [[cave-decor.png, 1216, 0, 36, 35], [cave-decor.png, 64, 0, 35, 30], [cave-decor.png, 1152, 0, 20, 20]]}, cut: flow-cut.png}
+    bridge: {color: "#4a4440"}
+    wall:
+      color: "#3a3234"
+      wang: hill.png
+      over: ash
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # The rings (assets/wip/south/tiers.py): the crag over the hill, and the summit drawn as the crag again over it.
+    ledge: {like: wall, color: "#4a3430", wang: crag.png, over: wall}
+    summit: {like: wall, color: "#4a3430", wang: crag.png, over: ledge}
+  props:
+    minemouth: [../front.png, 1387, 0, 122, 147]
+    totem: [../front.png, 1511, 0, 58, 121]
+    boulder: [hills-props.png, 0, 0, 55, 54]
+    spire: [hills-props.png, 64, 0, 36, 61]
+    columns: [hills-props.png, 128, 0, 56, 61]
+    flowmound: [hills-props.png, 192, 0, 60, 34]
+    deadtree: [hills-props.png, 256, 0, 46, 60]
+    fumarole: [hills-props.png, 320, 0, 56, 57]
+    scree: [hills-props.png, 384, 0, 61, 38]
+    obsidian: [hills-props.png, 448, 0, 37, 45]
+    lavarock: [hills-props.png, 512, 0, 48, 43]
+    cairn: [hills-props.png, 576, 0, 47, 57]
+    boulders: [hills-props.png, 640, 0, 52, 27]
+    stump: [hills-props.png, 704, 0, 46, 47]
+    lavapool: [hills-props.png, 768, 0, 61, 38]
+    spire2: [hills-props.png, 832, 0, 43, 61]
+    ribs: [hills-props.png, 896, 0, 61, 35]
+    signpost: [hills-props.png, 960, 0, 38, 60]
+ember_citadel:
+  # The fire giants' citadel at the bottom of the mine (assets/wip/ember/deep/build.py, the user, 2026-11-08): one floor
+  # of giant-cut basalt flagstones, the cavern's black glassy rock (`#`) and the giants' dressed basalt walls veined
+  # with violet and ember quartz (`@`). The doors are the mine's, cut for its wall.
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/citadel/
+  floor: flags
+  terrains:
+    flags: {color: "#57515f", tile: flags.png}
+    steps: {color: "#45404d", alpha: 0.5}
+    wall:
+      color: "#16141a"
+      wang: citadel-cave.png
+      over: flags
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    fort:
+      color: "#2b2731"
+      wang: citadel-wall.png
+      over: flags
+      underWalls: all
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    c_brazier: ["props.png", 14, 3, 36, 61]
+    c_statue: ["props.png", 81, 2, 29, 62]
+    c_table: ["props.png", 129, 20, 62, 44]
+    c_chair: ["props.png", 204, 4, 40, 60]
+    c_anvil: ["props.png", 257, 14, 62, 50]
+    c_forge: ["props.png", 323, 1, 58, 63]
+    c_dragon: ["props.png", 395, 2, 41, 62]
+    c_whitedragon: ["props.png", 463, 3, 34, 61]
+    c_coffin: ["props.png", 513, 25, 62, 39]
+    c_sphere: ["props.png", 581, 6, 53, 58]
+    c_banner: ["props.png", 645, 2, 53, 62]
+    c_rack: ["props.png", 705, 3, 62, 61]
+    c_bed: ["props.png", 769, 4, 61, 60]
+    c_cauldron: ["props.png", 835, 1, 57, 63]
+    c_bench: ["props.png", 896, 16, 64, 48]
+    c_hoard: ["props.png", 961, 16, 62, 48]
+    throne: [../ember/props.png, 64, 0, 64, 64]
+    door_locked: [../ember/props.png, 0, 0, 64, 64]
+    door_south: [../ember/doors.png, 0, 0, 52, 104, 6, -8]
+    door_east: [../ember/doors.png, 54, 0, 76, 72, -6, -4]
+    door_west: [../ember/doors.png, 132, 0, 76, 72, -6, -4]
+    door_north: [../ember/doors.png, 210, 0, 76, 72, -6, -8]
+    door_locked_south: [../ember/doors.png, 288, 0, 52, 104, 6, -8]
+    door_locked_east: [../ember/doors.png, 342, 0, 76, 72, -6, -4]
+    door_locked_west: [../ember/doors.png, 420, 0, 76, 72, -6, -4]
+    door_locked_north: [../ember/doors.png, 498, 0, 76, 72, -6, -8]
+    pit_still: [../traps.png, 4562, 0, 46, 46]
+
+ember_masonry:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/ember/
+  floor: flags
+  terrains:
+    flags: {color: "#5a5652", tile: masonry-floor.png}
+    dais: {color: "#7a6a4a", alpha: 0.6}
+    steps: {color: "#6a6660", alpha: 0.5}
+    wall:
+      color: "#2e2c2a"
+      wang: masonry-wall.png
+      over: flags
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    portcullis: [props.png, 0, 0, 64, 64]
+    throne: [props.png, 64, 0, 64, 64]
+    brazier: [props.png, 128, 0, 64, 64]
+    bar: [props.png, 192, 0, 64, 64]
+    bunk: [props.png, 256, 0, 64, 64]
+    table: [props.png, 320, 0, 64, 64]
+    maptable: [props.png, 384, 0, 64, 64]
+    cart: [props.png, 448, 0, 64, 64]
+    ore: [props.png, 512, 0, 64, 64]
+    barrel: [props.png, 576, 0, 64, 64]
+    crates: [props.png, 640, 0, 64, 64]
+    winch: [props.png, 704, 0, 64, 64]
+    forge: [props.png, 768, 0, 64, 64]
+    rack: [props.png, 832, 0, 64, 64]
+    cage: [props.png, 896, 0, 64, 64]
+    rubble: [props.png, 960, 0, 64, 64]
+    door_locked: [props.png, 0, 0, 64, 64]
+    # Doors cut to fit this wall, one for each side a doorway opens on, plain and locked (assets/wip/doors/).
+    door_south: [doors.png, 810, 0, 52, 104, 6, -8]
+    door_east: [doors.png, 864, 0, 76, 72, -6, -4]
+    door_west: [doors.png, 942, 0, 76, 72, -6, -4]
+    door_north: [doors.png, 1020, 0, 76, 72, -6, -8]
+    door_locked_south: [doors.png, 1098, 0, 52, 104, 6, -8]
+    door_locked_east: [doors.png, 1152, 0, 76, 72, -6, -4]
+    door_locked_west: [doors.png, 1230, 0, 76, 72, -6, -4]
+    door_locked_north: [doors.png, 1308, 0, 76, 72, -6, -8]
+ember_gnome:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/ember/
+  floor: flags
+  terrains:
+    flags: {color: "#4a4a4e", tile: gnome-floor.png}
+    wall:
+      color: "#26262c"
+      wang: gnome-wall.png
+      over: flags
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    portcullis: [props.png, 0, 0, 64, 64]
+    throne: [props.png, 64, 0, 64, 64]
+    brazier: [props.png, 128, 0, 64, 64]
+    bar: [props.png, 192, 0, 64, 64]
+    bunk: [props.png, 256, 0, 64, 64]
+    table: [props.png, 320, 0, 64, 64]
+    maptable: [props.png, 384, 0, 64, 64]
+    cart: [props.png, 448, 0, 64, 64]
+    ore: [props.png, 512, 0, 64, 64]
+    barrel: [props.png, 576, 0, 64, 64]
+    crates: [props.png, 640, 0, 64, 64]
+    winch: [props.png, 704, 0, 64, 64]
+    forge: [props.png, 768, 0, 64, 64]
+    rack: [props.png, 832, 0, 64, 64]
+    cage: [props.png, 896, 0, 64, 64]
+    rubble: [props.png, 960, 0, 64, 64]
+    door_locked: [props.png, 0, 0, 64, 64]
+    # Doors cut to fit this wall, one for each side a doorway opens on, plain and locked (assets/wip/doors/).
+    door_south: [doors.png, 1386, 0, 52, 104, 6, -8]
+    door_east: [doors.png, 1440, 0, 76, 72, -6, -4]
+    door_west: [doors.png, 1518, 0, 76, 72, -6, -4]
+    door_north: [doors.png, 1596, 0, 76, 72, -6, -8]
+    door_locked_south: [doors.png, 1674, 0, 52, 104, 6, -8]
+    door_locked_east: [doors.png, 1728, 0, 76, 72, -6, -4]
+    door_locked_west: [doors.png, 1806, 0, 76, 72, -6, -4]
+    door_locked_north: [doors.png, 1884, 0, 76, 72, -6, -8]
+
+# The country south of the village (the user, 2026-11-01; assets/wip/south/): one temperate meadow grass (PixelLab base
+# 2674f472) with every set chained to it: a dirt road, low hills, scree, a forest edge, grey granite mountains, the
+# fortress wall, a cobbled road. Props: one strip (trees, rocks, road things; the inns, the keep, towers, a gatehouse).
+south_hills:
+  cell: 64
+  dir: art/worldtiles/south/
+  floor: path
+  # Restyled 2026-11-10 to the lake country (assets/wip/restyle/, extra-south.sh): its grass over its road, its rise,
+  # the vale's scree, forest and granite slopes.
+  terrains:
+    path: {color: "#9a6a44", tile: [../vale/dirt-road.png, ../vale/dirt-road-1.png, ../vale/dirt-road-2.png, ../vale/dirt-road-3.png, ../vale/dirt-road-4.png, ../vale/dirt-road-5.png, ../vale/dirt-road-6.png, ../vale/dirt-road-7.png, ../vale/dirt-road-8.png]}
+    # The lake country's road sheet, its grass upper; the variant rows hold the eight grass variants.
+    grass:
+      color: "#4f9a3c"
+      tile: ../west/grass.png
+      wang: ../vale/grass-road.png
+      over: path
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.85
+    hill: {color: "#7ac052", wang: ../west/rise.png, over: grass, cut: ../west/rise-cut.png}
+    scree: {color: "#a3a6ac", wang: ../vale/scree.png, over: grass, cut: ../vale/scree-cut.png, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
+    # Forest groves and the edge of the map: a cliff set of trunks and undergrowth under a canopy.
+    forest:
+      color: "#1c5923"
+      wang: ../vale/forest.png
+      over: grass
+      # Trunks, not a rock face: raising the face would draw each trunk twice.
+      lift: false
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # The mountains: granite slopes (a corner set, not a cliff). The slope's sheet stands on gravel, so its cut sheet
+    # (the gravel cut away) is laid over the grass drawn beneath. Two rings above it, each over the last.
+    wall: {color: "#778695", wang: ../vale/slope-cut.png, over: grass, cut: ../vale/slope-cut.png}
+    ledge: {color: "#a1a6ae", wang: ../vale/ring1.png, over: wall, cut: ../vale/ring1-cut.png}
+    summit: {color: "#a7acb4", wang: ../vale/ring2.png, over: ledge, cut: ../vale/ring2-cut.png}
+  props:
+    # The trees and the loose rocks are Tarnhold's: this set's own came as 64-px frames that cut the pines' trunks off
+    # and kept a pine's skirt for the rocks (the user, 2026-11-10).
+    pine: [../tarn/props.png, 1688, 0, 69, 118]
+    fir: [../tarn/props.png, 1761, 0, 118, 118]
+    oak: [../tarn/props.png, 1883, 0, 117, 112]
+    birch: [../tarn/props.png, 2004, 0, 66, 116]
+    boulder: [props.png, 219, 0, 50, 41]
+    rocks: [../tarn/props.png, 1161, 0, 58, 38]
+    stump: [props.png, 329, 0, 42, 35]
+    log: [props.png, 375, 0, 54, 35]
+    cairn: [props.png, 433, 0, 33, 43]
+    milestone: [props.png, 470, 0, 24, 42]
+    roadsign: [props.png, 498, 0, 31, 49]
+    hitch: [props.png, 533, 0, 48, 48]
+    table: [../front.png, 2840, 0, 86, 53]
+    campfire: [../fires.png, 460, 0, 88, 73, null, null, 8, 10]
+    banner: [props.png, 696, 0, 48, 60]
+    wildflowers: [props.png, 748, 0, 59, 47]
+    roadinn: [../front.png, 644, 0, 144, 134]
+    tavern: [../front.png, 790, 0, 123, 127]
+    stable: [../front.png, 915, 0, 140, 131]
+    keep: [../front.png, 1057, 0, 116, 134]
+    watchtower: [props.png, 1348, 0, 62, 129]
+    gatetower: [../front.png, 1175, 0, 64, 120]
+    gatehouse: [../front.png, 1241, 0, 144, 136]
+    crag: [props.png, 1650, 0, 115, 113]
+    well: [../front.png, 2019, 0, 67, 85]
+    barrels: [../outside/props.png, 1514, 0, 58, 49]
+    crates: [../front.png, 2618, 0, 74, 68]
+    # The gatehouse astride two squares (the gap in Tarnhold's north wall), from the left square's top-left.
+    gatehouse_wide: [props.png, 1512, 0, 134, 119, -3, -55]
+
+tarnvale:
+  cell: 64
+  dir: art/worldtiles/south/
+  floor: cobbles
+  # Restyled 2026-11-10 as south_hills is. No sheet lays the new grass over cobbles, so the road is the lake country's
+  # dirt road; the gate walls are the old ones on the new grass (extra-south.sh). No place uses this set now.
+  terrains:
+    cobbles: {color: "#9a6a44", tile: [../vale/dirt-road.png, ../vale/dirt-road-1.png, ../vale/dirt-road-2.png, ../vale/dirt-road-3.png, ../vale/dirt-road-4.png, ../vale/dirt-road-5.png, ../vale/dirt-road-6.png, ../vale/dirt-road-7.png, ../vale/dirt-road-8.png]}
+    grass:
+      color: "#4f9a3c"
+      tile: ../west/grass.png
+      wang: ../vale/grass-road.png
+      over: cobbles
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.85
+    scree: {color: "#a3a6ac", wang: ../vale/scree.png, over: grass, cut: ../vale/scree-cut.png, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
+    # Tarnhold's walls and the vales' gate walls: dressed grey stone with a battlemented walk.
+    fort:
+      color: "#6a6862"
+      wang: ../vale/vale-fort.png
+      over: grass
+      # Where a gate wall meets the rock it runs on under it; the rock's edge (its sheet with the grass cut away) lies over.
+      underWalls: all
+      # The rock's ledge and summit are not part of it.
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # The mountains: granite slopes over the grass, as south_hills has them; the cut sheet lies over the gate walls too.
+    wall: {color: "#778695", wang: ../vale/slope-cut.png, over: grass, cut: ../vale/slope-cut.png}
+    ledge: {color: "#a1a6ae", wang: ../vale/ring1.png, over: wall, cut: ../vale/ring1-cut.png}
+    summit: {color: "#a7acb4", wang: ../vale/ring2.png, over: ledge, cut: ../vale/ring2-cut.png}
+  props:
+    # The trees and the loose rocks are Tarnhold's: this set's own came as 64-px frames that cut the pines' trunks off
+    # and kept a pine's skirt for the rocks (the user, 2026-11-10).
+    pine: [../tarn/props.png, 1688, 0, 69, 118]
+    fir: [../tarn/props.png, 1761, 0, 118, 118]
+    oak: [../tarn/props.png, 1883, 0, 117, 112]
+    birch: [../tarn/props.png, 2004, 0, 66, 116]
+    boulder: [props.png, 219, 0, 50, 41]
+    rocks: [../tarn/props.png, 1161, 0, 58, 38]
+    stump: [props.png, 329, 0, 42, 35]
+    log: [props.png, 375, 0, 54, 35]
+    cairn: [props.png, 433, 0, 33, 43]
+    milestone: [props.png, 470, 0, 24, 42]
+    roadsign: [props.png, 498, 0, 31, 49]
+    hitch: [props.png, 533, 0, 48, 48]
+    table: [../front.png, 2840, 0, 86, 53]
+    campfire: [../fires.png, 460, 0, 88, 73, null, null, 8, 10]
+    banner: [props.png, 696, 0, 48, 60]
+    wildflowers: [props.png, 748, 0, 59, 47]
+    roadinn: [../front.png, 644, 0, 144, 134]
+    tavern: [../front.png, 790, 0, 123, 127]
+    stable: [../front.png, 915, 0, 140, 131]
+    keep: [../front.png, 1057, 0, 116, 134]
+    watchtower: [props.png, 1348, 0, 62, 129]
+    gatetower: [../front.png, 1175, 0, 64, 120]
+    gatehouse: [../front.png, 1241, 0, 144, 136]
+    crag: [props.png, 1650, 0, 115, 113]
+    well: [../front.png, 2019, 0, 67, 85]
+    barrels: [../outside/props.png, 1514, 0, 58, 49]
+    crates: [../front.png, 2618, 0, 74, 68]
+    # The gatehouse astride two squares (the gap in Tarnhold's north wall), from the left square's top-left.
+    gatehouse_wide: [props.png, 1512, 0, 134, 119, -3, -55]
+
+# Tarnhold and the Tarnvales, second pass (the user, 2026-11-08: match the sprites and the redrawn Black Hills; the
+# mountains another colour than the lava hills; sloped walls so the tops read as peaks; plateaus and passes that vary in
+# height). Restyled 2026-11-10 in the lake country's flat colour (assets/wip/restyle/): the vale's river, gravel, road,
+# granite slope and rings; the overlook's shelf and the fortress keep their older rock, laid on the vale's gravel.
+tarnhold:
+  cell: 64
+  dir: art/worldtiles/tarn/
+  floor: cobbles
+  terrains:
+    water: {color: "#094e51", tile: ../vale/water.png, anim: {sheet: ../vale/water-anim.png, size: 512, frames: 16, cols: 4, fps: 6}}
+    # The gravel is the river's upper ground (the vale's: assets/wip/restyle/); everything else is laid over the gravel.
+    # Its sheet's last two rows are eight more all-gravel tiles, so the floor is not a grid.
+    grass:
+      color: "#806d59"
+      tile: [../vale/gravel.png, ../vale/gravel-1.png, ../vale/gravel-2.png, ../vale/gravel-3.png, ../vale/gravel-4.png, ../vale/gravel-5.png, ../vale/gravel-6.png, ../vale/gravel-7.png, ../vale/gravel-8.png]
+      wang: ../vale/river.png
+      cut: ../vale/river-cut.png
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.85
+      over: water
+    cobbles: {color: "#b1aba2", wang: ../vale/road.png, over: grass, cut: ../vale/road-cut.png}
+    bridge: {color: "#6a5a44", wang: ropebridge.png, over: water, apart: true}
+    # The older shelf and fortress sheets, their gravel laid anew with the vale's (assets/wip/restyle/extra-tarn.sh).
+    shelf:
+      color: "#716251"
+      wang: ../vale/tarn-shelf.png
+      over: grass
+      # Only its own squares count as its ground (not the fort or the rock ranked above it); it runs on under the
+      # mountain's edge east and west, the rock's cut sheet laid over, so its face meets the slope's foot.
+      solo: true
+      underWalls: true
+      # A low ledge of the floor's own gravel: its face stays short.
+      lift: false
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    fort:
+      color: "#746d62"
+      wang: ../vale/tarn-fort.png
+      over: grass
+      # Gate walls run on under the rock at their ends; towers built on the wall count as the wall's own.
+      underWalls: all
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # (solo: the mountain's rings, ranked after it, are not its ground)
+    tower: {like: fort, color: "#4e4e4c", wang: ../highland/tower.png, over: fort, underWalls: null, solo: true}
+    # The mountains: sloped banks up to a granite top (a corner set, not a cliff: the user, 2026-11-08, "tiles
+    # that work as walls but appear as steep slopes instead of truly vertical walls"); its cut sheet (the gravel cut
+    # away) lies over the fortress walls that run under it.
+    wall: {color: "#778695", wang: ../vale/slope.png, over: grass, cut: ../vale/slope-cut.png}
+    # The rings above (one a square): a higher granite shelf again and again, each ring paler, so the mountains climb
+    # in slopes up to seven squares high.
+    ledge: {color: "#a1a6ae", wang: ../vale/ring1.png, over: wall, cut: ../vale/ring1-cut.png}
+    summit: {color: "#a7acb4", wang: ../vale/ring2.png, over: ledge, cut: ../vale/ring2-cut.png}
+    ridge3: {color: "#acb2b9", wang: ../vale/ring3.png, over: summit, cut: ../vale/ring3-cut.png}
+    ridge4: {color: "#b1b7bf", wang: ../vale/ring4.png, over: ridge3, cut: ../vale/ring4-cut.png}
+    ridge5: {color: "#b6bdc5", wang: ../vale/ring5.png, over: ridge4, cut: ../vale/ring5-cut.png}
+    ridge6: {color: "#bcc2ca", wang: ../vale/ring6.png, over: ridge5, cut: ../vale/ring6-cut.png}
+  props:
+    barricade: [../front.png, 2928, 0, 79, 58]
+    palisade: [props.png, 64, 0, 50, 52]
+    cheval: [props.png, 118, 0, 61, 54]
+    stakes: [props.png, 183, 0, 59, 50]
+    burnedcart: [props.png, 246, 0, 59, 55]
+    rubble: [props.png, 309, 0, 60, 51]
+    spearrack: [props.png, 373, 0, 57, 61]
+    shields: [props.png, 434, 0, 59, 50]
+    arrows: [props.png, 497, 0, 55, 43]
+    pavise: [props.png, 556, 0, 43, 53]
+    brazier: [props.png, 603, 0, 34, 43]
+    supplies: [props.png, 641, 0, 60, 48]
+    fallenbanner: [props.png, 705, 0, 61, 53]
+    scorch: [props.png, 770, 0, 60, 33]
+    ladders: [props.png, 834, 0, 60, 51]
+    earthwork: [props.png, 898, 0, 62, 49]
+    steps_rough: [props.png, 964, 0, 63, 63]
+    steps_stone: [props.png, 1031, 0, 62, 62]
+    boulder: [props.png, 1097, 0, 60, 50]
+    rocks: [props.png, 1161, 0, 58, 38]
+    lantern: [props.png, 1223, 0, 32, 61]
+    signpost: [../front.png, 2293, 0, 71, 84]
+    deadstump: [props.png, 1305, 0, 58, 61]
+    sapling: [props.png, 1367, 0, 44, 61]
+    ropepost: [props.png, 1415, 0, 27, 61]
+    drystone: [props.png, 1446, 0, 62, 52]
+    haybale: [props.png, 1512, 0, 60, 56]
+    shrine: [props.png, 1576, 0, 44, 63]
+    trough: [../front.png, 2460, 0, 78, 60]
+    pine: [props.png, 1688, 0, 69, 118]
+    fir: [props.png, 1761, 0, 118, 118]
+    oak: [props.png, 1883, 0, 117, 112]
+    birch: [props.png, 2004, 0, 66, 116]
+    tent: [../front.png, 3009, 0, 100, 114]
+    watchplatform: [../front.png, 1701, 0, 80, 106]
+    catapult: [../front.png, 1921, 0, 96, 103]
+    palisadegate: [../front.png, 1783, 0, 136, 84]
+    # Drawn from the river's colours (assets/wip/orc2/drawn.py): a cascade down the mountain's rings into the river's
+    # head, centred on the river's two squares; eight frames.
+    waterfall: [../highland/waterfall.png, 0, 0, 96, 222, 16, -163, 8, 8]
+    # The overlook's steps, cut into its face across the two squares S and T (drawn.py).
+    steps_ledge: [../highland/steps.png, 0, 0, 128, 41, 0, 11]
+    tallgrass_gold: [props.png, 3513, 0, 61, 61, null, null, 8, 5]
+    tallgrass_seed: [props.png, 4005, 0, 58, 60, null, null, 8, 5]
+    tallgrass_flower: [props.png, 4473, 0, 59, 60, null, null, 8, 5]
+    roadinn: [../front.png, 644, 0, 144, 134]
+    tavern: [../front.png, 790, 0, 123, 127]
+    stable: [../front.png, 915, 0, 140, 131]
+    table: [../front.png, 2840, 0, 86, 53]
+    banner: [../south/props.png, 696, 0, 48, 60]
+    hitch: [../south/props.png, 533, 0, 48, 48]
+    well: [../front.png, 2019, 0, 67, 85]
+
+# The grassland beyond the vales' gates, in the lake country's style (2026-11-10): its grass (eight variants of the
+# one tile) and its road, and a low rise made to match (PixelLab 4a1cb538). The props are still the older ones.
+grassland:
+  cell: 64
+  dir: art/worldtiles/tarn/
+  floor: path
+  wall: grass
+  terrains:
+    grass: {color: "#4f9a3c", tile: [../west/grass.png, ../west/grass-1.png, ../west/grass-2.png, ../west/grass-3.png, ../west/grass-4.png, ../west/grass-5.png, ../west/grass-6.png, ../west/grass-7.png, ../west/grass-8.png]}
+    path: {color: "#9a6a44", wang: ../west/road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: ../west/road-cut.png}
+    hill: {color: "#7ac052", wang: ../west/rise.png, over: grass, cut: ../west/rise-cut.png}
+  props:
+    barricade: [../front.png, 2928, 0, 79, 58]
+    palisade: [props.png, 64, 0, 50, 52]
+    cheval: [props.png, 118, 0, 61, 54]
+    stakes: [props.png, 183, 0, 59, 50]
+    burnedcart: [props.png, 246, 0, 59, 55]
+    rubble: [props.png, 309, 0, 60, 51]
+    spearrack: [props.png, 373, 0, 57, 61]
+    shields: [props.png, 434, 0, 59, 50]
+    arrows: [props.png, 497, 0, 55, 43]
+    pavise: [props.png, 556, 0, 43, 53]
+    brazier: [props.png, 603, 0, 34, 43]
+    supplies: [props.png, 641, 0, 60, 48]
+    fallenbanner: [props.png, 705, 0, 61, 53]
+    scorch: [props.png, 770, 0, 60, 33]
+    ladders: [props.png, 834, 0, 60, 51]
+    earthwork: [props.png, 898, 0, 62, 49]
+    steps_rough: [props.png, 964, 0, 63, 63]
+    steps_stone: [props.png, 1031, 0, 62, 62]
+    boulder: [props.png, 1097, 0, 60, 50]
+    rocks: [props.png, 1161, 0, 58, 38]
+    lantern: [props.png, 1223, 0, 32, 61]
+    signpost: [../front.png, 2293, 0, 71, 84]
+    deadstump: [props.png, 1305, 0, 58, 61]
+    sapling: [props.png, 1367, 0, 44, 61]
+    ropepost: [props.png, 1415, 0, 27, 61]
+    drystone: [props.png, 1446, 0, 62, 52]
+    haybale: [props.png, 1512, 0, 60, 56]
+    shrine: [props.png, 1576, 0, 44, 63]
+    trough: [../front.png, 2460, 0, 78, 60]
+    pine: [props.png, 1688, 0, 69, 118]
+    fir: [props.png, 1761, 0, 118, 118]
+    oak: [props.png, 1883, 0, 117, 112]
+    birch: [props.png, 2004, 0, 66, 116]
+    tent: [../front.png, 3009, 0, 100, 114]
+    watchplatform: [../front.png, 1701, 0, 80, 106]
+    catapult: [../front.png, 1921, 0, 96, 103]
+    palisadegate: [../front.png, 1783, 0, 136, 84]
+    waterfall: [props.png, 2629, 0, 110, 115, null, null, 8, 8]
+    tallgrass_gold: [props.png, 3513, 0, 61, 61, null, null, 8, 5]
+    tallgrass_seed: [props.png, 4005, 0, 58, 60, null, null, 8, 5]
+    tallgrass_flower: [props.png, 4473, 0, 59, 60, null, null, 8, 5]
+    # Camps (assets/wip/front/, assets/wip/fire/): tents for orc, gnoll, minotaur and bandit camps; campfires that burn.
+    tent_orc: [../front.png, 3229, 0, 122, 117]
+    tent_orc_small: [../front.png, 3353, 0, 85, 80]
+    tent_gnoll: [../front.png, 3440, 0, 123, 113]
+    tent_minotaur: [../front.png, 3565, 0, 143, 136]
+    tent_bandit: [../front.png, 3710, 0, 116, 116]
+    tent_bandit_chief: [../front.png, 3828, 0, 102, 116]
+    tent_canvas: [../front.png, 3111, 0, 116, 116]
+    campfire_small: [../fires.png, 0, 0, 57, 48, null, null, 8, 10]
+    campfire: [../fires.png, 460, 0, 88, 73, null, null, 8, 10]
+    bonfire: [../fires.png, 1168, 0, 110, 111, null, null, 8, 10]
+    cookfire: [../fires.png, 2052, 0, 72, 82, null, null, 8, 10]
+    cottage_stone: [../front.png, 138, 0, 113, 120]
+    lamppost: [../front.png, 2781, 0, 57, 92]
+
+# The jungle west of the grassland (assets/wip/jungle/): forest floor over marsh, marsh over swamp water, a trail read
+# the other way up (trail over floor), and a canopy wall over the floor (the temple jungle edge's canopy). Gnarled
+# trees; the moss on five of them sways.
+jungle:
+  cell: 64
+  dir: art/worldtiles/jungle/
+  floor: floor
+  wall: jungle
+  terrains:
+    water:
+      color: "#2a3824"
+      tile: water.png
+      anim: {sheet: water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}
+      decor: {density: 0.25, flip: true, spread: 6, pieces: [[decor.png, 318, 0, 46, 32]]}
+    shallows:
+      color: "#2a3824"
+      tile: water.png
+      anim: {sheet: water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}
+      decor: {density: 0.25, flip: true, spread: 6, edge: true, pieces: [[decor.png, 318, 0, 46, 32]]}
+    marsh:
+      color: "#3a3a26"
+      tile: marsh.png
+      wang: jungle-swamp.png
+      cut: jungle-swamp-cut.png
+      over: water
+      decor: {density: 0.45, clump: 4, flip: true, spread: 10, edge: true, pieces: [[decor.png, 494, 0, 58, 60], [decor.png, 65, 0, 39, 60], [decor.png, 686, 0, 62, 53], [decor.png, 686, 0, 62, 53]]}
+    floor:
+      color: "#4a3a28"
+      tile: floor.png
+      wang: jungle-marsh.png
+      over: marsh
+      # ferns, toadstools, a mossy rock, a log, roots, a stump (assets/wip/jungle/decor/)
+      decor: {density: 0.3, clump: 5, flip: true, spread: 10, pieces: [[decor.png, 108, 0, 62, 60], [decor.png, 174, 0, 29, 30], [decor.png, 0, 0, 61, 60], [decor.png, 752, 0, 49, 51], [decor.png, 433, 0, 57, 53], [decor.png, 368, 0, 61, 43], [decor.png, 556, 0, 61, 53], [decor.png, 870, 0, 51, 44], [decor.png, 621, 0, 61, 60], [decor.png, 254, 0, 60, 36], [decor.png, 805, 0, 61, 49], [decor.png, 207, 0, 43, 45], [decor.png, 108, 0, 62, 60], [decor.png, 174, 0, 29, 30], [decor.png, 254, 0, 60, 36]]}
+    trail:
+      color: "#5a4030"
+      tile: trail.png
+      wang: jungle-trail.png
+      cut: jungle-trail-cut.png
+      over: floor
+      corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL]
+    jungle:
+      color: "#24381f"
+      wang: jungle-canopy.png
+      over: floor
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    kapok: [props.png, 0, 0, 109, 113]
+    mangrove: [props.png, 113, 0, 91, 113]
+    strangler: [props.png, 208, 0, 111, 113]
+    cypress: [props.png, 323, 0, 93, 109]
+    mossoak: [props.png, 533, 0, 115, 110, null, null, 8, 5]
+    mossdead: [props.png, 1457, 0, 97, 110, null, null, 8, 5]
+    mossleaning: [props.png, 420, 0, 109, 111]
+    mossbranch: [props.png, 2237, 0, 109, 109, null, null, 14, 5]
+
+# The orc valley off the East Tarnvale, its castle and the slaver caves (the user, 2026-11-08: their map of the classic
+# orc valley and its key; screenshots of the castle outside and its throne room, and of grey hills being quarried).
+# assets/wip/orc/ (build.py, README.md). The valley: mossy grass (PixelLab base 14483f03) chained to Tarnhold's granite
+# (the same rock top, so its shoulder and peak rings go on it), a moat, trampled mud paths, the castle's grey-blue
+# stone, a quarried hill, the trainer hill's slope.
+orc_valley:
+  cell: 64
+  dir: art/worldtiles/orc/
+  floor: path
+  terrains:
+    # The lake country's ground (art/worldtiles/west/, as lakeland's), the moat its lake water.
+    water: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
+    grass: {color: "#4f9a3c", tile: ../west/grass.png, wang: ../west/shore.png, over: water, cut: ../west/shore-cut.png, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
+    path: {color: "#9a6a44", wang: ../west/road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: ../west/road-cut.png}
+    # The slave pits' mud (art/worldtiles/vale/), its grass cut away where it lies over the path's edges. Ranked after
+    # the path (which takes it as its own ground) and before the bridge.
+    rubble: {color: "#3d2418", wang: ../vale/mud.png, over: grass, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: ../vale/mud-cut.png}
+    bridge: {color: "#6a5a44", wang: ../tarn/ropebridge.png, over: water, apart: true}
+    hill: {color: "#7ac052", wang: ../west/rise.png, over: grass, cut: ../west/rise-cut.png}
+    # The castle's outer wall: banners, torches, shields and arrow slits on its face.
+    fort:
+      color: "#3a4650"
+      wang: ../vale/orc-fort.png
+      over: grass
+      solo: true
+      faces: {density: 0.45, drop: 2, band: [-60, 56], pieces: [[wall-decor.png, 0, 0, 46, 62, -64], [wall-decor.png, 66, 0, 16, 61, -63], [wall-decor.png, 132, 0, 52, 52, -54], [window.png, 0, 0, 18, 30, -50], [wall-decor.png, 0, 0, 46, 62, -64], [wall-decor.png, 66, 0, 16, 61, -63], [window.png, 0, 0, 18, 30, -50], [wall-decor.png, 924, 0, 48, 53, -55]]}
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # The slaver caves' hill, cut in blocky steps; torches and chains where the slaves work.
+    quarry:
+      color: "#4e5154"
+      wang: ../vale/orc-quarry.png
+      over: grass
+      solo: true
+      faces: {density: 0.3, drop: 2, band: [-60, 56], pieces: [[wall-decor.png, 66, 0, 16, 61, -63], [wall-decor.png, 330, 0, 59, 49, -51], [wall-decor.png, 858, 0, 32, 55, -57], [wall-decor.png, 66, 0, 16, 61, -63], ["../cinder/cave-wall.png", 384, 0, 58, 53, -54]]}
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # The valley's mountains: the vale's granite slope laid on the lake country's grass (orc-slope.png, regrounded:
+    # its cut sheet as the wang would show the path, mud and hill that run under the walls), then its rings.
+    wall: {color: "#778695", wang: ../vale/orc-slope.png, over: grass, cut: ../vale/slope-cut.png}
+    ledge: {color: "#a1a6ae", wang: ../vale/ring1.png, over: wall, cut: ../vale/ring1-cut.png}
+    summit: {color: "#a7acb4", wang: ../vale/ring2.png, over: ledge, cut: ../vale/ring2-cut.png}
+    ridge3: {color: "#acb2b9", wang: ../vale/ring3.png, over: summit, cut: ../vale/ring3-cut.png}
+    ridge4: {color: "#b1b7bf", wang: ../vale/ring4.png, over: ridge3, cut: ../vale/ring4-cut.png}
+    ridge5: {color: "#b6bdc5", wang: ../vale/ring5.png, over: ridge4, cut: ../vale/ring5-cut.png}
+    ridge6: {color: "#bcc2ca", wang: ../vale/ring6.png, over: ridge5, cut: ../vale/ring6-cut.png}
+  props:
+    banner: [valley-props.png, 0, 0, 37, 62]
+    tent: [valley-props.png, 66, 0, 62, 62]
+    campfire: [valley-props.png, 132, 0, 54, 46]
+    torchpost: [valley-props.png, 198, 0, 14, 55]
+    skullpike: [valley-props.png, 264, 0, 29, 60]
+    weaponrack: [valley-props.png, 330, 0, 60, 58]
+    dummy: [valley-props.png, 396, 0, 43, 59]
+    minecart: [valley-props.png, 462, 0, 54, 51]
+    stoneblocks: [valley-props.png, 528, 0, 60, 50]
+    rubble: [valley-props.png, 594, 0, 60, 47]
+    cage: [props2.png, 616, 0, 89, 83]
+    chainpost: [valley-props.png, 726, 0, 32, 58]
+    palisade: [valley-props.png, 792, 0, 60, 51]
+    totem: [valley-props.png, 858, 0, 37, 61]
+    scaffold: [valley-props.png, 924, 0, 62, 62]
+    woodpile: [valley-props.png, 990, 0, 60, 46]
+    gate: [props2.png, 0, 0, 98, 110, 15, -74]
+    longhut: [props2.png, 308, 0, 150, 140]
+    cabin: [props2.png, 462, 0, 138, 149]
+    bigtent: [buildings.png, 508, 0, 123, 120]
+    watchtower: [buildings.png, 635, 0, 88, 125]
+    pine: [../tarn/props.png, 1688, 0, 69, 118]
+    fir: [../tarn/props.png, 1761, 0, 118, 118]
+    boulder: [../tarn/props.png, 1097, 0, 60, 50]
+    rocks: [../tarn/props.png, 1161, 0, 58, 38]
+    waterfall: [../highland/waterfall.png, 0, 0, 96, 222, -16, -163, 8, 8]
+    gibbet: [props2.png, 770, 0, 45, 81]
+
+# The castle inside: green marble floors, grey-blue and slate-green block walls hung with the orcs' banners.
+orc_castle:
+  cell: 64
+  dir: art/worldtiles/orc/
+  floor: floor
+  terrains:
+    floor: {color: "#24402f", tile: castle-floor.png}
+    dais: {color: "#0e1614", alpha: 0.3}
+    wall:
+      color: "#283438"
+      wang: castle.png
+      over: floor
+      faces: {density: 0.4, drop: 2, band: [-60, 56], pieces: [[wall-decor.png, 0, 0, 46, 62, -64], [wall-decor.png, 66, 0, 16, 61, -63], [wall-decor.png, 132, 0, 52, 52, -54], [wall-decor.png, 264, 0, 62, 44, -46], [wall-decor.png, 330, 0, 59, 49, -51], [wall-decor.png, 396, 0, 45, 53, -55], [wall-decor.png, 528, 0, 58, 50, -52], [window.png, 0, 0, 18, 30, -50], [wall-decor.png, 660, 0, 60, 33, -35], [wall-decor.png, 792, 0, 62, 47, -49], [wall-decor.png, 858, 0, 32, 55, -57], [wall-decor.png, 924, 0, 48, 53, -55], [wall-decor.png, 990, 0, 61, 44, -46], [wall-decor.png, 0, 0, 46, 62, -64], [wall-decor.png, 66, 0, 16, 61, -63], [wall-decor.png, 66, 0, 16, 61, -63]]}
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    pillar: [furniture.png, 0, 0, 32, 62]
+    brazier: [furniture.png, 66, 0, 32, 55]
+    feast: [props2.png, 924, 0, 80, 61]
+    bench: [props2.png, 1694, 0, 80, 43]
+    bed: [props2.png, 1078, 0, 84, 86]
+    chest: [props2.png, 1232, 0, 40, 38]
+    rack: [props2.png, 1540, 0, 74, 81]
+    barrels: [props2.png, 2002, 0, 70, 55]
+    bones: [furniture.png, 528, 0, 60, 37]
+    maptable: [props2.png, 1386, 0, 42, 43]
+    altar: [props2.png, 1848, 0, 66, 92]
+    hoard: [furniture.png, 726, 0, 59, 38]
+    pallet: [furniture.png, 792, 0, 62, 39]
+    celldoor: [furniture.png, 858, 0, 51, 62]
+    cauldron: [furniture.png, 924, 0, 38, 47]
+    furs: [furniture.png, 990, 0, 61, 40]
+    throne: [props2.png, 154, 0, 70, 81]
+    cage: [props2.png, 616, 0, 89, 83]
+    banner: [valley-props.png, 0, 0, 37, 62]
+    totem: [valley-props.png, 858, 0, 37, 61]
+
+# The slaver caves: galleries hacked out of the grey stone.
+orc_mine:
+  cell: 64
+  dir: art/worldtiles/orc/
+  floor: floor
+  terrains:
+    floor:
+      color: "#3a3c3e"
+      tile: mine-floor.png
+      decor: {density: 0.35, clump: 4, flip: true, spread: 8, pieces: [["../cinder/cave-decor.png", 0, 0, 29, 23], ["../cinder/cave-decor.png", 128, 0, 36, 31], ["../cinder/cave-decor.png", 192, 0, 32, 27], ["../cinder/cave-decor.png", 1088, 0, 35, 29], ["../cinder/cave-decor.png", 704, 0, 27, 26]]}
+    wall:
+      color: "#222426"
+      wang: mine.png
+      over: floor
+      faces: {density: 0.3, drop: 2, band: [-60, 56], pieces: [[wall-decor.png, 66, 0, 16, 61, -63], [wall-decor.png, 330, 0, 59, 49, -51], [wall-decor.png, 858, 0, 32, 55, -57], [wall-decor.png, 66, 0, 16, 61, -63], [wall-decor.png, 990, 0, 61, 44, -46], ["../cinder/cave-wall.png", 384, 0, 58, 53, -54], ["../cinder/cave-wall.png", 384, 0, 58, 53, -54]]}
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    minecart: [valley-props.png, 462, 0, 54, 51]
+    stoneblocks: [valley-props.png, 528, 0, 60, 50]
+    rubble: [valley-props.png, 594, 0, 60, 47]
+    cage: [props2.png, 616, 0, 89, 83]
+    chainpost: [valley-props.png, 726, 0, 32, 58]
+    torchpost: [valley-props.png, 198, 0, 14, 55]
+    scaffold: [valley-props.png, 924, 0, 62, 62]
+    woodpile: [valley-props.png, 990, 0, 60, 46]
+    palisade: [valley-props.png, 792, 0, 60, 51]
+    bed: [props2.png, 1078, 0, 84, 86]
+    chest: [props2.png, 1232, 0, 40, 38]
+    barrels: [props2.png, 2002, 0, 70, 55]
+    pallet: [furniture.png, 792, 0, 62, 39]
+    maptable: [props2.png, 1386, 0, 42, 43]
+    bones: [furniture.png, 528, 0, 60, 37]
+    brazier: [furniture.png, 66, 0, 32, 55]
+    feast: [props2.png, 924, 0, 80, 61]
+    rack: [props2.png, 1540, 0, 74, 81]
+    furs: [furniture.png, 990, 0, 61, 40]
+    hoard: [furniture.png, 726, 0, 59, 38]
+    cauldron: [furniture.png, 924, 0, 38, 47]
+    pickaxe: [../cinder/cave-clutter.png, 0, 0, 34, 34]
+    ladder: [../cinder/cave-clutter.png, 448, 0, 36, 37]
+    lantern: [../cinder/cave-clutter.png, 512, 0, 22, 37]
+    rope: [../cinder/cave-clutter.png, 640, 0, 36, 28]
+    bucket: [../cinder/cave-clutter.png, 832, 0, 29, 32]
+    crate: [../cinder/cave-clutter.png, 384, 0, 34, 32]
+    wheel: [../cinder/cave-clutter.png, 320, 0, 34, 33]
+    hammer: [../cinder/cave-clutter.png, 768, 0, 34, 34]
+desert:
+  # The desert south of the western grassland (assets/wip/desert/build.py; the user, 2026-11-08). Sand over the Tarnhold
+  # river's own water, an oasis grass and a gravel foot over the sand, sandstone outcrops (cliffs), and Tarnhold's
+  # mountains (its slope and rings) over the gravel on the east.
+  cell: 64
+  dir: art/worldtiles/desert/
+  floor: sand
+  terrains:
+    water: {color: "#094e51", tile: ../vale/water.png, anim: {sheet: ../vale/water-anim.png, size: 512, frames: 16, cols: 4, fps: 6}}
+    # The fords: stepping stones in shallow water.
+    shallows: {color: "#4f7a70", wang: ford.png, cut: ford-cut.png, over: water}
+    sand:
+      color: "#d8b878"
+      tile: sand.png
+      wang: shore.png
+      cut: shore-cut.png
+      # Eight more all-sand tiles, its marks moved about (assets/wip/ground/build.py), so the sand is not a grid.
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.85
+      over: water
+      decor: {density: 0.08, clump: 3, flip: true, spread: 8, pieces: [["props.png", 753, 192, 48, 37], ["props.png", 308, 181, 49, 48], ["props.png", 3417, 186, 48, 43]]}
+    grass:
+      color: "#3e8a3a"
+      tile: grass.png
+      wang: oasis.png
+      cut: oasis-cut.png
+      over: sand
+    # The vale's gravel (foot.png's own gravel laid anew, eight all-gravel tiles below: assets/wip/restyle/extra-tarn.sh).
+    scree:
+      color: "#806d59"
+      tile: [../vale/gravel.png, ../vale/gravel-1.png, ../vale/gravel-2.png, ../vale/gravel-3.png, ../vale/gravel-4.png, ../vale/gravel-5.png, ../vale/gravel-6.png, ../vale/gravel-7.png, ../vale/gravel-8.png]
+      wang: ../vale/desert-foot.png
+      cut: ../vale/desert-foot-cut.png
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.85
+      over: sand
+    rubble: {color: "#b09060", alpha: 0.25, decor: {density: 1.0, edge: true, spread: 10, pieces: [["props.png", 753, 192, 48, 37], ["props.png", 1634, 179, 61, 50], ["props.png", 753, 192, 48, 37]]}}
+    mesa:
+      color: "#8a4a2a"
+      wang: mesa.png
+      over: sand
+      # Its face is drawn in the wall's last row, not below it: raising it would lay the sand in front over the face.
+      lift: false
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # Tarnhold's mountains on the east, as there: a sloped bank over the gravel, then a ring a square.
+    wall: {color: "#778695", wang: ../vale/slope.png, over: scree, cut: ../vale/slope-cut.png}
+    ledge: {color: "#a1a6ae", wang: ../vale/ring1.png, over: wall, cut: ../vale/ring1-cut.png}
+    summit: {color: "#a7acb4", wang: ../vale/ring2.png, over: ledge, cut: ../vale/ring2-cut.png}
+    ridge3: {color: "#acb2b9", wang: ../vale/ring3.png, over: summit, cut: ../vale/ring3-cut.png}
+    ridge4: {color: "#b1b7bf", wang: ../vale/ring4.png, over: ridge3, cut: ../vale/ring4-cut.png}
+    ridge5: {color: "#b6bdc5", wang: ../vale/ring5.png, over: ridge4, cut: ../vale/ring5-cut.png}
+    ridge6: {color: "#bcc2ca", wang: ../vale/ring6.png, over: ridge5, cut: ../vale/ring6-cut.png}
+  props:
+    waterfall: [../highland/waterfall.png, 0, 0, 96, 222, 16, -163, 8, 8]
+    thornbush: ["props.png", 85, 183, 51, 46]
+    drygrass: ["props.png", 308, 181, 49, 48]
+    aloe: ["props.png", 525, 174, 60, 55]
+    pebbles: ["props.png", 753, 192, 48, 37]
+    boulder: ["props.png", 969, 175, 60, 54]
+    skull: ["props.png", 1195, 188, 52, 41]
+    column: ["props.png", 1414, 173, 58, 56]
+    rubble: ["props.png", 1634, 179, 61, 50]
+    deadtree: ["props.png", 1861, 166, 51, 63]
+    reeds: ["props.png", 2081, 168, 55, 61]
+    papyrus: ["props.png", 2304, 167, 53, 62]
+    blossom: ["props.png", 2523, 172, 59, 57]
+    bush: ["props.png", 2744, 183, 61, 46]
+    ruinwall: ["props.png", 2968, 175, 57, 54]
+    cairn: ["props.png", 3197, 177, 44, 52]
+    tumbleweed: ["props.png", 3417, 186, 48, 43]
+    palm: ["props.png", 3621, 109, 83, 120]
+    palms: ["props.png", 3825, 114, 120, 115]
+    youngpalm: ["props.png", 4060, 129, 94, 100]
+    deadpalm: ["props.png", 4289, 122, 79, 107]
+    tower: ["props.png", 4441, 0, 220, 229]
+
+# ---- The lake country and the clay canyon (assets/wip/west/build.py; the user, 2026-11-10). A new key style, nearer
+# the characters': clean flat colour, bold shapes, no speckle. All pro, 64 px, chained from one water and one grass.
+lakeland:
+  cell: 64
+  dir: art/worldtiles/west/
+  floor: floor
+  wall: fort
+  doorsInWall: true
+  terrains:
+    water: {color: "#2a8a9a", tile: water.png, anim: {sheet: water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
+    grass: {color: "#4f9a3c", tile: grass.png, wang: shore.png, over: water, cut: shore-cut.png, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
+    trail: {color: "#9a6a44", wang: road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: road-cut.png}
+    floor: {color: "#7a8a78", wang: flag.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL], cut: flag-cut.png}
+    bridge: {color: "#6a5a44", wang: ../tarn/ropebridge.png, over: water, apart: true}
+    # The fortress: pale slab tops, a face of small mossy blocks under a band of glyphs.
+    fort:
+      color: "#c8d4bc"
+      wang: fort.png
+      over: floor
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    standing_stone: [props.png, 32, 83, 58, 90]
+    tusk_standard: [props.png, 164, 82, 38, 91]
+    brazier: [props.png, 286, 115, 38, 58]
+    reeds: [props.png, 399, 120, 55, 53]
+    egg_nest: [props.png, 518, 129, 61, 44]
+    tusk_tower: [props.png, 1099, 0, 120, 173]
+    door_south: ['props.png', 1261, 124, 39, 49, 12, 28]
+    # One square of rope bridge running east-west: walked on upstairs, hung overhead (a prop with over: true) below.
+    ropebridge_deck: ['props.png', 1371, 127, 64, 46, 0, 9]
+    ropebridge_over: ['props.png', 1371, 127, 64, 46, 0, 9]
+    passage_below: [props.png, 1493, 109, 64, 64, 0, 0]
+    ropebridge_span: [props.png, 1615, 109, 64, 64, 0, 0]
+    tallgrass_gold: [../tarn/props.png, 3513, 0, 61, 61, null, null, 8, 5]
+    tallgrass_seed: [../tarn/props.png, 4005, 0, 58, 60, null, null, 8, 5]
+    tallgrass_flower: [../tarn/props.png, 4473, 0, 59, 60, null, null, 8, 5]
+    oak: [../tarn/props.png, 1883, 0, 117, 112]
+    birch: [../tarn/props.png, 2004, 0, 66, 116]
+    boulder: [../tarn/props.png, 1097, 0, 60, 50]
+
+clay_canyon:
+  cell: 64
+  dir: art/worldtiles/west/
+  floor: floor
+  terrains:
+    grass: {color: "#4f9a3c", tile: [grass.png, grass-1.png, grass-2.png, grass-3.png, grass-4.png, grass-5.png, grass-6.png, grass-7.png, grass-8.png]}
+    trail: {color: "#9a6a44", wang: road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
+    floor: {color: "#c8a878", wang: soil.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: soil-cut.png}
+    # The labyrinth's walls: steep slopes of banded clay up from the soil, then shelf on shelf (build.py's rings),
+    # each paler and tanner than the last.
+    wall: {color: "#b8542c", wang: slope.png, over: floor, cut: slope-cut.png}
+    ledge: {color: "#c0603a", wang: ring1.png, over: wall, cut: ring1-cut.png}
+    summit: {color: "#c87048", wang: ring2.png, over: ledge, cut: ring2-cut.png}
+    ridge3: {color: "#cf8058", wang: ring3.png, over: summit, cut: ring3-cut.png}
+    ridge4: {color: "#d69068", wang: ring4.png, over: ridge3, cut: ring4-cut.png}
+    ridge5: {color: "#dca078", wang: ring5.png, over: ridge4, cut: ring5-cut.png}
+    ridge6: {color: "#e2b088", wang: ring6.png, over: ridge5, cut: ring6-cut.png}
+  props:
+    clay_boulder: [props.png, 641, 119, 59, 54]
+    dead_tree: [props.png, 759, 62, 68, 111]
+    bone_heap: [props.png, 887, 133, 56, 40]
+    horn_totem: [props.png, 1014, 82, 46, 91]
+    tent_minotaur: [../front.png, 3565, 0, 143, 136]
+    campfire_small: [../fires.png, 0, 0, 57, 48, null, null, 8, 10]
+    bonfire: [../fires.png, 1168, 0, 110, 111, null, null, 8, 10]
+    tallgrass_gold: [../tarn/props.png, 3513, 0, 61, 61, null, null, 8, 5]
+    tallgrass_seed: [../tarn/props.png, 4005, 0, 58, 60, null, null, 8, 5]
+    tallgrass_flower: [../tarn/props.png, 4473, 0, 59, 60, null, null, 8, 5]
+    oak: [../tarn/props.png, 1883, 0, 117, 112]
+    birch: [../tarn/props.png, 2004, 0, 66, 116]
+    boulder: [../tarn/props.png, 1097, 0, 60, 50]
+
+# ---- The open world of the first continent (assets/world/w1-layout.yaml, tools/worldgen.js; 2026-11-24). Composites of
+# the sheets above, one per family of places: no new art. What each family cannot draw is in assets/world/w1-gaps.md.
+# The open world (tools/worldgen.js, assets/world/w1-layout.yaml): one tileset for every outdoor place, so grassland,
+# jungle and desert run into each other inside a place and across its edges (the 17 sets of assets/wip/w1/README.md).
+# A terrain's `also` sheets draw it over other grounds: grass over water (a shore), a river (reeds), sand (a dune), the
+# jungle floor and bog; the forest over grass or the jungle floor; the jungle canopy over the floor or grass.
+w1:
+  cell: 64
+  dir: art/worldtiles/w1/
+  floor: path
+  strict: true
+  # `foam` (ART-IMPROVEMENT.md B3, R4: a wet band and a broken foam line where a cliff meets water; src/ui/game/mapview.js
+  # baseShadows) is off: a straight line beside the sheets' ragged lips read as drawn. To try again:
+  # foam: {on: [water, river, swampwater, sea, shallows], color: [214, 230, 228], wet: 0.3, out: 0.27}
+  # Trees drawn larger than their sheet (the critique of 2026-12-07: trees no taller than a person); each still stands
+  # on its one square, its crown spreading over the next.
+  propScale: {pine: 1.45, fir: 1.35, oak: 1.45, birch: 1.45, dead_tree: 1.35, deadtree: 1.35, kapok: 1.45, mangrove: 1.35, palm: 1.4, palms: 1.4, cypress: 1.4, mossoak: 1.45, broadleaf: 1.5, acacia: 1.45, frost_tree: 1.4, youngpalm: 1.25}
+  terrains:
+    water: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
+    river: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
+    # 2026-12-12: the lake's moving water under it (`animUnder`) and the sea a soft dark tint over that (tools/seatint.py
+    # from sea-water-cut), so deep and shallow water move together and meet in a gradient, not a static hard edge.
+    # Ranked under the shores (sand, grass) so they lie over the tint, not under it.
+    sea: {color: "#1f3a5a", wang: ov/sea-tint.png, cut: ov/sea-tint.png, over: water, animUnder: water}
+    swampwater:
+      color: "#2a3824"
+      tile: ../jungle/water.png
+      anim: {sheet: ../jungle/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}
+      # Where it meets the lakes' blue water (a jungle river into a lake): a blend, not a cut (swamplake: PixelLab's
+      # lower is the swamp water, so the corners are read the other way up).
+      wang: ov/swampwater-water.png
+      cut: ov/swampwater-water-cut.png
+      over: water
+      also: [{over: river, wang: swamplake.png, cut: swamplake-cut.png, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL]}]
+      decor: {density: 0.25, flip: true, spread: 6, pieces: [[../jungle/decor.png, 318, 0, 46, 32]]}
+    # A shallow stream (2026-11-25: its own PixelLab sets, chained to the grass, the jungle floor and both waters): its
+    # banks are the grass's and the floor's sheets over it; it runs into the blue water and the swamp water through a
+    # blend. Its stones and ripples are scattered (plaingrounds took them out of the tile).
+    shallows:
+      color: "#6ab0a8"
+      wang: plain/streamlake.png
+      cut: plain/streamlake-cut.png
+      over: river
+      also: [{over: water, wang: plain/streamlake.png, cut: plain/streamlake-cut.png}, {over: swampwater, wang: plain/streamswamp.png, cut: plain/streamswamp-cut.png}]
+      decor:
+        - {density: 0.6, clump: 5, spread: 20, flip: true, pieces: [[plain/decor.png, 90, 657, 71, 68], [plain/decor.png, 163, 657, 72, 70], [plain/decor.png, 237, 657, 65, 51]]}
+        - {density: 2, clump: 3, margin: 10, flip: true, pieces: [[plain/decor.png, 0, 657, 12, 7], [plain/decor.png, 14, 657, 7, 7], [plain/decor.png, 23, 657, 6, 6], [plain/decor.png, 31, 657, 11, 3], [plain/decor.png, 44, 657, 10, 3], [plain/decor.png, 56, 657, 10, 3], [plain/decor.png, 68, 657, 9, 3], [plain/decor.png, 79, 657, 9, 3]]}
+    # A plank deck over any water (a road's bridge or footbridge): bridge.png, cut from a PixelLab bridge (run
+    # north-south; turned for east-west), a cap landing on each bank.
+    bridge: {color: "#6a5a44", deck: {sheet: bridge.png, tile: [0, 0, 67, 64], start: [70, 0, 67, 35], end: [140, 0, 67, 16]}}
+    marsh:
+      flip: h
+      color: "#3a3a26"
+      tile: ov/marsh-swampwater-tile.png
+      wang: ov/marsh-swampwater.png
+      cut: ov/marsh-swampwater-cut.png
+      over: swampwater
+      decor:
+        - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 86, 155, 75, 65], [plain/decor.png, 163, 155, 77, 60], [plain/decor.png, 242, 155, 61, 56]]}
+        - {density: 3, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 155, 16, 14], [plain/decor.png, 18, 155, 13, 16], [plain/decor.png, 33, 155, 7, 8], [plain/decor.png, 42, 155, 9, 6], [plain/decor.png, 53, 155, 8, 6], [plain/decor.png, 63, 155, 5, 8], [plain/decor.png, 70, 155, 6, 6], [plain/decor.png, 78, 155, 6, 6]]}
+        - {gap: 40, density: 0.45, clump: 4, flip: true, spread: 10, edge: true, pieces: [[../jungle/decor.png, 494, 0, 58, 60], [../jungle/decor.png, 65, 0, 39, 60], [../jungle/decor.png, 686, 0, 62, 53], [../jungle/decor.png, 686, 0, 62, 53]]}
+    bog: {color: "#4a5a3a"}
+    sand: {color: "#e0c890", wang: ov/sand-water.png, cut: ov/sand-water-cut.png, over: water, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, also: [{over: swampwater, wang: plain/jbeach.png, cut: plain/jbeach-cut.png}], decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 27, 368, 68, 51], [plain/decor.png, 97, 368, 74, 69], [plain/decor.png, 173, 368, 68, 54]]}, {density: 0.6, clump: 4, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 368, 6, 6], [plain/decor.png, 8, 368, 6, 4], [plain/decor.png, 16, 368, 4, 3], [plain/decor.png, 22, 368, 3, 2]]}]}
+    floor:
+      flip: h
+      color: "#4a3a28"
+      tile: ov/grass-floor-tile.png
+      wang: plain/jungle-marsh.png
+      cut: plain/jungle-marsh-cut.png
+      over: marsh
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.35
+      also: [{over: sand, wang: plain/jdune.png, cut: plain/jdune-cut.png}, {over: shallows, wang: plain/streamfloor.png, cut: plain/streamfloor-cut.png}]
+      decor:
+        - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 112, 76, 83, 61], [plain/decor.png, 197, 76, 77, 77], [plain/decor.png, 276, 76, 73, 50]]}
+        - {density: 4, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 76, 28, 16], [plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}
+        - {gap: 40, density: 0.3, clump: 5, flip: true, spread: 10, pieces: [[../jungle/decor.png, 108, 0, 62, 60], [../jungle/decor.png, 174, 0, 29, 30], [../jungle/decor.png, 0, 0, 61, 60], [../jungle/decor.png, 752, 0, 49, 51], [../jungle/decor.png, 433, 0, 57, 53], [../jungle/decor.png, 368, 0, 61, 43], [../jungle/decor.png, 556, 0, 61, 53], [../jungle/decor.png, 870, 0, 51, 44], [../jungle/decor.png, 621, 0, 61, 60], [../jungle/decor.png, 254, 0, 60, 36], [../jungle/decor.png, 805, 0, 61, 49], [../jungle/decor.png, 207, 0, 43, 45]]}
+    trail: {color: "#5a4030", tile: plain/jungle-trail-tile.png, wang: plain/jungle-jungle-trail.png, cut: plain/jungle-jungle-trail-cut.png, over: floor, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL], decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 60, 439, 62, 58], [plain/decor.png, 124, 439, 77, 71], [plain/decor.png, 203, 439, 59, 53]]}, {density: 1, clump: 4, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 439, 7, 6], [plain/decor.png, 9, 439, 6, 6], [plain/decor.png, 17, 439, 6, 5], [plain/decor.png, 25, 439, 6, 4], [plain/decor.png, 33, 439, 6, 4], [plain/decor.png, 41, 439, 4, 6], [plain/decor.png, 47, 439, 5, 4], [plain/decor.png, 54, 439, 4, 4]]}]}
+    # Between the jungle floor and the grassland: shady mossy grass (over the floor; the meadow grass over it).
+    moss: {flip: h, color: "#4a6a2a", wang: ov/moss-floor.png, cut: ov/moss-floor-cut.png, over: floor, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 87, 222, 73, 59], [plain/decor.png, 162, 222, 76, 67], [plain/decor.png, 240, 222, 76, 52]]}, {density: 3, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 222, 14, 7], [plain/decor.png, 16, 222, 10, 8], [plain/decor.png, 28, 222, 9, 8], [plain/decor.png, 39, 222, 8, 8], [plain/decor.png, 49, 222, 8, 7], [plain/decor.png, 59, 222, 9, 6], [plain/decor.png, 70, 222, 6, 8], [plain/decor.png, 78, 222, 7, 6]]}]}
+    grass:
+      flip: h
+      color: "#4f9a3c"
+      # Ground overhaul (docs/world/ART.md): ov/ sheets, one family (root-b).
+      tile: ov/grass-water-tile.png
+      wang: ov/grass-water.png
+      over: water
+      cut: ov/grass-water-cut.png
+      # Plain variants (ART-IMPROVEMENT.md S2, tools/plainvar.py): the fifth row, all-upper.
+      corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU]
+      vary: 0.35
+      also:
+        - {over: sand, wang: plain/dune.png, cut: plain/dune-cut.png}
+        - {over: floor, wang: ov/grass-floor.png, cut: ov/grass-floor-cut.png}
+        - {over: bog, wang: plain/marsh.png, cut: plain/marsh-cut.png}
+        - {over: moss, wang: plain/grassmoss.png, cut: plain/grassmoss-cut.png}
+        - {over: shallows, wang: ov/grass-shallows.png, cut: ov/grass-shallows-cut.png}
+      decor:
+        - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 186, 0, 70, 57], [plain/decor.png, 258, 0, 82, 74], [plain/decor.png, 342, 0, 76, 49]]}
+        - {density: 2.5, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}
+        - {density: 1.5, clump: 1.5, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 86, 0, 4, 6], [plain/decor.png, 92, 0, 5, 5], [plain/decor.png, 99, 0, 7, 6], [plain/decor.png, 108, 0, 3, 2], [plain/decor.png, 113, 0, 4, 4], [plain/decor.png, 119, 0, 6, 6], [plain/decor.png, 127, 0, 4, 3], [plain/decor.png, 133, 0, 7, 6], [plain/decor.png, 142, 0, 4, 5], [plain/decor.png, 148, 0, 6, 6], [plain/decor.png, 156, 0, 2, 3], [plain/decor.png, 160, 0, 6, 6], [plain/decor.png, 168, 0, 4, 5], [plain/decor.png, 174, 0, 10, 11]]}
+    savanna: {flip: h, color: "#b8a848", wang: ov/savanna-grass.png, cut: ov/savanna-grass-cut.png, over: grass, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 80, 291, 73, 62], [plain/decor.png, 155, 291, 76, 75], [plain/decor.png, 233, 291, 81, 50]]}, {density: 2.5, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 291, 8, 4], [plain/decor.png, 10, 291, 8, 4], [plain/decor.png, 20, 291, 8, 4], [plain/decor.png, 30, 291, 8, 4], [plain/decor.png, 40, 291, 8, 3], [plain/decor.png, 50, 291, 8, 3], [plain/decor.png, 60, 291, 8, 3], [plain/decor.png, 70, 291, 8, 3]]}]}
+    # World phase 2 (2026-11-29; assets/wip/w1/README.md): thornscrub over the dry grass (Barjiy, the High Road), snow
+    # over the grass and a glacier's ice wall over the snow (the Southern Range above the Frost Line). Not laid until 3.2.
+    thorn: {color: "#8a7a48", wang: thorn.png, cut: thorn-cut.png, over: savanna}
+    snow: {color: "#e8eef2", wang: ov/snow-grass.png, cut: ov/snow-grass-cut.png, over: grass, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35}
+    glacier: {color: "#a8c8e0", wang: snowcliff.png, cut: snowcliff-cut.png, over: snow}
+    # B and C (2026-11-29): fused green glass (Ibrati tomb stamp), lake ice (the Frost Line), dune ridges (coasts).
+    glass: {color: "#2f7a4a", wang: glass.png, cut: glass-cut.png, over: grass}
+    ice: {color: "#cfe0ee", wang: ice.png, cut: ice-cut.png, over: water}
+    dunes: {color: "#d8b060", wang: ov/dunes-sand.png, cut: ov/dunes-sand-cut.png, over: sand}
+    # 3.2 (2026-11-30; assets/wip/w1/README.md): salt crust over sand (a recolour of dunes' upper). (The deep sea, laid
+    # then, is now a tint beside the water, above.)
+    salt: {color: "#ece8dc", wang: ov/salt-sand.png, cut: ov/salt-sand-cut.png, over: sand}
+    # 3.10c (2026-11-30; tile pass 2, tools/w1sheet.py): heather moor (highland), wildflower meadow, tall dry grass,
+    # cracked mud and high dunes (desert inland), mangrove (jungle coast).
+    heath: {flip: h, color: "#7a5a7a", wang: ov/heath-grass.png, cut: ov/heath-grass-cut.png, over: grass}
+    # Wildflower meadow and tall dry grass (ART-IMPROVEMENT.md C5): drawn `as` the grass and the savanna, with flowers
+    # and grass clumps scattered over them, spilling onto the ground round (`edge`); were wang sheets (flowers.png,
+    # tallgrass.png) that read as slabs.
+    flowers:
+      color: "#6aa04a"
+      as: grass
+      decor:
+        - {gap: 32, density: 1.2, clump: 4, spread: 18, edge: true, margin: 6, flip: true, pieces: [[props.png, 644, 0, 41, 36], [props.png, 644, 0, 41, 36], [props.png, 234, 0, 41, 38]]}
+        - {density: 5, clump: 3, edge: true, margin: 4, flip: true, pieces: [[plain/decor.png, 86, 0, 4, 6], [plain/decor.png, 92, 0, 5, 5], [plain/decor.png, 99, 0, 7, 6], [plain/decor.png, 113, 0, 4, 4], [plain/decor.png, 119, 0, 6, 6], [plain/decor.png, 133, 0, 7, 6], [plain/decor.png, 142, 0, 4, 5], [plain/decor.png, 148, 0, 6, 6], [plain/decor.png, 160, 0, 6, 6], [plain/decor.png, 168, 0, 4, 5], [plain/decor.png, 174, 0, 10, 11]]}
+    tallgrass:
+      color: "#b0983a"
+      as: savanna
+      decor:
+        - {gap: 40, density: 0.8, clump: 5, spread: 16, edge: true, margin: 4, flip: true, pieces: [[../tarn/props.png, 3513, 0, 61, 61], [../tarn/props.png, 4005, 0, 58, 60], [../tarn/props.png, 4473, 0, 59, 60], ["../desert/props.png", 308, 181, 49, 48]]}
+    mud: {color: "#8a6a48", wang: mud.png, cut: mud-cut.png, over: sand}
+    erg: {color: "#d8a850", wang: erg.png, cut: erg-cut.png, over: sand}
+    mangrove: {color: "#3a4a30", wang: mangrove.png, cut: mangrove-cut.png, over: swampwater}
+    # Exeomo's flanks (3.10c): volcanic ash over the grass (scorched: PixelLab's lower is the ash, so the corners are
+    # read the other way up, as sea), cooled lava crust and obsidian over the ash; tundra over the snow; shore rocks over
+    # the sand; deep swamp water over the swamp water.
+    ash: {color: "#6a625a", wang: ash.png, cut: ash-cut.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU], vary: 0.2}
+    crust: {color: "#2a2420", wang: crust.png, cut: crust-cut.png, over: ash}
+    obsidian: {color: "#1a1820", wang: obsidian.png, cut: obsidian-cut.png, over: ash}
+    tundra: {flip: h, color: "#8a7a5a", wang: ov/tundra-snow.png, cut: ov/tundra-snow-cut.png, over: snow}
+    rocks: {color: "#4a4a48", wang: rocks.png, cut: rocks-cut.png, over: sand}
+    deep: {color: "#142018", wang: deep.png, cut: deep-cut.png, over: swampwater}
+    # Woods (3.10c): oak in the lowlands, pine in the highlands, snow pines above the Frost Line; badlands in the
+    # Goblin Wastes; peat in the grassland bogs.
+    oakwood: {color: "#2a5a22", wang: oakwood.png, cut: oakwood-cut.png, over: grass}
+    pinewood: {color: "#1a4a2a", wang: pinewood.png, cut: pinewood-cut.png, over: grass}
+    snowwood: {color: "#3a5a4a", wang: snowwood.png, cut: snowwood-cut.png, over: snow}
+    badlands: {flip: h, color: "#9a6a40", wang: ov/badlands-savanna.png, cut: ov/badlands-savanna-cut.png, over: savanna}
+    peat: {color: "#3a3020", wang: peat.png, cut: peat-cut.png, over: marsh}
+    # Cliffs (3.10c; 25-tile, the forest's layout): scrub-topped red mesas over the savanna (dry hills of the Goblin
+    # Wastes and the high road), chalk cliffs over the sand (the highland coast).
+    mesa: {like: forest, color: "#a04a2a", wang: mesa.png, cut: mesa-cut.png, over: savanna, also: [], lift: true}
+    chalk: {like: forest, color: "#c8c0a8", wang: plain/chalk2.png, cut: plain/chalk2-cut.png, over: sand, also: [], lift: true}
+    # Reed beds along the lake margins (3.10c): shallow water (the stream's set over the lake) and reed clumps scattered
+    # on it (ART-IMPROVEMENT.md B5; was a flat reed sheet, reedbed.png, that read as a slab).
+    reedbed:
+      color: "#8a8a3a"
+      wang: plain/streamlake.png
+      cut: plain/streamlake-cut.png
+      over: water
+      decor:
+        - {gap: 36, density: 1.6, clump: 4, spread: 14, edge: true, margin: 6, flip: true, pieces: [[../west/props.png, 399, 120, 55, 53], ["../desert/props.png", 2081, 168, 55, 61]]}
+    # Town streets per culture (3.10d; a town's `stamp.street` letter): paving over the road (sandstone over the sand).
+    pave-saurian: {color: "#5a8a6a", wang: plain/pave-saurian.png, cut: plain/pave-saurian-cut.png, over: grass, decor: [{seam: true, density: 6, depth: 14, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}, {seam: true, density: 0.6, depth: 8, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
+    # Isdi's streets: worn cobble over the grass (ART-IMPROVEMENT.md C2; was pave-granite.png, hard blue-grey brick).
+    pave-granite: {color: "#6c6862", wang: plain/cobble.png, cut: plain/cobble-cut.png, over: grass, decor: [{seam: true, density: 6, depth: 14, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}, {seam: true, density: 0.6, depth: 8, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
+    # Packed dirt and gravel lane (C2; G7 back lanes). Both: a verge (6.3), tufts and stones along a side that meets grass.
+    lane: {color: "#7a6248", wang: plain/lane.png, cut: plain/lane-cut.png, over: grass, decor: [{seam: true, density: 6, depth: 14, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}, {seam: true, density: 0.6, depth: 8, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
+    # C6 (2026-12-09): brick, limestone and saurian re-rolled flat over grass (`plain/pave-*.png`).
+    pave-brick: {color: "#9a3a2a", wang: plain/pave-brick.png, cut: plain/pave-brick-cut.png, over: grass, decor: [{seam: true, density: 6, depth: 14, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}, {seam: true, density: 0.6, depth: 8, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
+    pave-limestone: {color: "#d8d4c8", wang: plain/pave-limestone.png, cut: plain/pave-limestone-cut.png, over: grass, decor: [{seam: true, density: 6, depth: 14, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}, {seam: true, density: 0.6, depth: 8, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
+    pave-sandstone: {color: "#c89a4a", wang: pave-sandstone.png, cut: pave-sandstone-cut.png, over: sand, decor: [{seam: true, density: 1, depth: 10, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
+    pave-basalt: {color: "#2a2a2a", wang: pave-basalt.png, cut: pave-basalt-cut.png, over: path, decor: [{seam: true, density: 1, depth: 10, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
+    # Cenote rim (2.3 retry, 2026-11-29): white limestone over lake water, a sheer wall (tall). Its top needs a join to the jungle floor.
+    cenote: {like: forest, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
+    # A cenote's limestone top round its rim (3.10e; pass-2 cenotetop): flat, ranked above the rim so the rim counts it as
+    # its own top (no cliff, no water edge outward); joins the jungle floor; cut over other ground.
+    limestone: {color: "#d8d0b8", wang: ov/limestone-floor.png, cut: ov/limestone-floor-cut.png, over: floor, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, also: [{over: grass, wang: ov/limestone-grass.png, cut: ov/limestone-grass-cut.png}, {over: savanna, wang: ov/limestone-savanna.png, cut: ov/limestone-savanna-cut.png}], tops: [cenote]}
+    path: {color: "#9a6a44", wang: plain/west-road.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-road-cut.png}
+    soil: {color: "#c8a878", wang: plain/west-soil.png, over: grass, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85, cut: plain/west-soil-cut.png}
+    hill: {flip: h, color: "#7ac052", wang: ov/hill-grass.png, over: grass, cut: ov/hill-grass-cut.png, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 70, 512, 64, 61], [plain/decor.png, 136, 512, 74, 66], [plain/decor.png, 212, 512, 64, 53]]}, {density: 2, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 512, 7, 6], [plain/decor.png, 9, 512, 7, 6], [plain/decor.png, 18, 512, 7, 6], [plain/decor.png, 27, 512, 7, 6], [plain/decor.png, 36, 512, 7, 6], [plain/decor.png, 45, 512, 7, 6], [plain/decor.png, 54, 512, 6, 6], [plain/decor.png, 62, 512, 6, 5]]}]}
+    jhill: {flip: h, color: "#a06a3a", wang: ov/jhill-floor.png, over: floor, cut: ov/jhill-floor-cut.png, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 90, 580, 64, 47], [plain/decor.png, 156, 580, 77, 75], [plain/decor.png, 235, 580, 69, 46]]}, {density: 3, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 580, 10, 8], [plain/decor.png, 12, 580, 10, 7], [plain/decor.png, 24, 580, 10, 7], [plain/decor.png, 36, 580, 9, 7], [plain/decor.png, 47, 580, 9, 7], [plain/decor.png, 58, 580, 9, 7], [plain/decor.png, 69, 580, 9, 7], [plain/decor.png, 80, 580, 8, 7]]}]}
+    scree: {color: "#a3a6ac", wang: plain/vale-scree.png, over: grass, cut: plain/vale-scree-cut.png, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
+    # The grassland's mountains in three tiers (the art pass, 2026-11-24): rough granite, boulder crags, a snowy summit.
+    # The open mountains' outer rock rises as a tall granite cliff (gcliff, 2026-11-25: taller than the figures beside it);
+    # a canyon's walls (crag) keep the low slope, so a pass's and a gorge's floors keep their own shapes.
+    # A canyon's wall: the tall granite cliff three times over, each tier stacked on the one below (its sheet's grass
+    # cut away where it stands on rock), so the wall rises a face a tier.
+    # Where the slate stands in water (ART-IMPROVEMENT.md B3): its sea sheet, a wet base and broken foam.
+    crag: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
+    cledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    csummit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    wall: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
+    # The open mountain's tiers (2026-12-12; were gledge/gsummit, boulder sheets on a tan ground that boxed the slate):
+    # slate cliffs stacked on the rock as the canyon's (worldgen lays them in whole blocks).
+    ledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: wall, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    summit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: ledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    jslope: {like: forest, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
+    jring: {color: "#8a9a7a", wang: plain/jring.png, over: jslope, cut: plain/jring-cut.png}
+    basalt: {color: "#2a2a30", wang: plain/basalt.png, over: grass, cut: plain/basalt-cut.png}
+    # The labyrinth's walls and the desert's outcrops: a tall cliff of red sandstone over the beach's sand.
+    redcliff: {like: forest, color: "#b0502a", wang: plain/redcliff.png, cut: plain/redcliff-cut.png, over: sand, also: [], lift: true}
+    forest:
+      color: "#1c5923"
+      wang: plain/forest.png
+      cut: plain/forest-cut.png
+      over: grass
+      also: [{over: floor, wang: plain/jforest.png, cut: plain/jforest-cut.png}]
+      # Its own ground only: the canopies after it (jungle) and the red cliff (like: forest) are not built on one another,
+      # so none draws its cliff under another's squares (the red cliff's face showed at the canopy's corners).
+      solo: true
+      # Trunks, not a rock face: raising the face would draw each trunk twice.
+      lift: false
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    jungle: {like: forest, color: "#24381f", wang: plain/jungle-canopy.png, cut: plain/jungle-canopy-cut.png, over: floor, also: [{over: grass, wang: plain/jcanopy.png, cut: plain/jcanopy-cut.png}]}
+    # City walls: Barjiy grey granite (assets/wip/w1/sheets/citywall, 2026-11-29; ART.md 12). Was the orc fort's.
+    fort:
+      color: "#8a8a88"
+      wang: plain/citywall.png
+      cut: plain/citywall-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # City wall: Hegemony limestone (assets/wip/w1/sheets/wall_zhomelonga, 2026-11-30; ART.md 17).
+    wall_zhomelonga:
+      color: "#9a9c98"
+      wang: plain/wall_zhomelonga.png
+      cut: plain/wall_zhomelonga-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # City wall: Iitanii brick (assets/wip/w1/sheets/wall_iitanii, 2026-11-30; ART.md 17).
+    wall_iitanii:
+      color: "#8a4a3a"
+      wang: plain/wall_iitanii.png
+      cut: plain/wall_iitanii-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # City wall: Free Cities basalt (assets/wip/w1/sheets/wall_edhavab, 2026-11-30; ART.md 17).
+    wall_edhavab:
+      color: "#2e2e34"
+      wang: plain/wall_edhavab.png
+      cut: plain/wall_edhavab-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # City wall: froglok reed palisade (assets/wip/w1/sheets/wall_insoma, 2026-11-30; ART.md 17).
+    wall_insoma:
+      color: "#a8823a"
+      wang: plain/wall_insoma.png
+      cut: plain/wall_insoma-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # City wall: sarnak Long Shield sandstone (assets/wip/w1/sheets/wall_muulautlu, 2026-11-30; ART.md 17).
+    wall_muulautlu:
+      color: "#c49a5a"
+      wang: plain/wall_muulautlu.png
+      cut: plain/wall_muulautlu-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # City wall: Ixiu basalt and copper (assets/wip/w1/sheets/wall_ixiumu, 2026-11-30; ART.md 17).
+    wall_ixiumu:
+      color: "#22242c"
+      wang: plain/wall_ixiumu.png
+      cut: plain/wall_ixiumu-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+    # City wall: Emagrip Clean Wall (assets/wip/w1/sheets/wall_moelra, 2026-11-30; ART.md 17).
+    wall_moelra:
+      color: "#e0dccf"
+      wang: plain/wall_moelra.png
+      cut: plain/wall_moelra-cut.png
+      over: grass
+      solo: true
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    pit: [../traps.png, 4512, 0, 46, 46]
+    pine: [props.png, 111, 0, 62, 115]
+    fir: [../tarn/props.png, 1761, 0, 118, 118]
+    oak: [props.png, 0, 0, 107, 106]
+    birch: [../tarn/props.png, 2004, 0, 66, 116]
+    rocks: [../tarn/props.png, 1161, 0, 58, 38]
+    stump: [../south/props.png, 329, 0, 42, 35]
+    log: [../south/props.png, 375, 0, 54, 35]
+    cairn: [../south/props.png, 433, 0, 33, 43]
+    # Falls where a river drops over the upland's rim (the highland set's, an 8-frame cascade hung from the square).
+    waterfall: [../highland/waterfall.png, 0, 0, 96, 222, -16, -163, 8, 8]
+    milestone: [../south/props.png, 470, 0, 24, 42]
+    roadsign: [../south/props.png, 498, 0, 31, 49]
+    campfire: [../fires.png, 460, 0, 88, 73, null, null, 8, 10]
+    roadinn: [../front.png, 644, 0, 144, 134]
+    tavern: [../front.png, 790, 0, 123, 127]
+    keep: [../front.png, 1057, 0, 116, 134]
+    watchtower: [../south/props.png, 1348, 0, 62, 129]
+    gatetower: [../front.png, 1175, 0, 64, 120]
+    gatehouse: [../front.png, 1241, 0, 144, 136]
+    crag: [../south/props.png, 1650, 0, 115, 113]
+    cottage: [../front.png, 0, 0, 136, 121]
+    inn: [../front.png, 253, 0, 147, 146]
+    smithy: [../front.png, 402, 0, 121, 119]
+    shop: [../front.png, 525, 0, 117, 142]
+    arch: [../front.png, 1571, 0, 128, 126]
+    minemouth: [../front.png, 1387, 0, 122, 147]
+    pyramid: [../outside/props.png, 776, 0, 140, 106]
+    totem: [../front.png, 1511, 0, 58, 121]
+    well: [../front.png, 2019, 0, 67, 85]
+    stall: [../front.png, 2088, 0, 84, 66]
+    fence: [../front.png, 2174, 0, 117, 85]
+    signpost: [../front.png, 2293, 0, 71, 84]
+    woodpile: [../front.png, 2366, 0, 92, 73]
+    handcart: [../front.png, 2540, 0, 76, 54]
+    barrels: [../outside/props.png, 1514, 0, 58, 49]
+    crates: [../front.png, 2618, 0, 74, 68]
+    bench: [../front.png, 2694, 0, 85, 44]
+    lamppost: [../front.png, 2781, 0, 57, 92]
+    banner: [../orc/valley-props.png, 0, 0, 37, 62]
+    tent: [../orc/valley-props.png, 66, 0, 62, 62]
+    torchpost: [../orc/valley-props.png, 198, 0, 14, 55]
+    cage: [../orc/props2.png, 616, 0, 89, 83]
+    gate: [../orc/props2.png, 0, 0, 98, 110, 15, -74]
+    longhut: [../orc/props2.png, 308, 0, 150, 140]
+    cabin: [../orc/props2.png, 462, 0, 138, 149]
+    boulder: [../tarn/props.png, 1097, 0, 60, 50]
+    standing_stone: [../west/props.png, 32, 83, 58, 90]
+    reeds: [../west/props.png, 399, 120, 55, 53]
+    egg_nest: [../west/props.png, 518, 129, 61, 44]
+    door_south: ['../west/props.png', 1261, 124, 39, 49, 12, 28]
+    tallgrass_gold: [../tarn/props.png, 3513, 0, 61, 61, null, null, 8, 5]
+    tallgrass_seed: [../tarn/props.png, 4005, 0, 58, 60, null, null, 8, 5]
+    tallgrass_flower: [../tarn/props.png, 4473, 0, 59, 60, null, null, 8, 5]
+    tent_minotaur: [../front.png, 3565, 0, 143, 136]
+    horn_totem: [../west/props.png, 1014, 82, 46, 91]
+    dead_tree: [../west/props.png, 759, 62, 68, 111]
+    kapok: [../jungle/props.png, 0, 0, 109, 113]
+    mangrove: [../jungle/props.png, 113, 0, 91, 113]
+    tower: ["../desert/props.png", 4441, 0, 220, 229]
+    palm: ["../desert/props.png", 3621, 109, 83, 120]
+
+    strangler: [../jungle/props.png, 208, 0, 111, 113]
+    cypress: [../jungle/props.png, 323, 0, 93, 109]
+    mossoak: [../jungle/props.png, 533, 0, 115, 110, null, null, 8, 5]
+    mossdead: [../jungle/props.png, 1457, 0, 97, 110, null, null, 8, 5]
+    mossleaning: [../jungle/props.png, 420, 0, 109, 111]
+    # the desert's
+    thornbush: ["../desert/props.png", 85, 183, 51, 46]
+    drygrass: ["../desert/props.png", 308, 181, 49, 48]
+    aloe: ["../desert/props.png", 525, 174, 60, 55]
+    pebbles: ["../desert/props.png", 753, 192, 48, 37]
+    skull: ["../desert/props.png", 1195, 188, 52, 41]
+    column: ["../desert/props.png", 1414, 173, 58, 56]
+    rubble: ["../desert/props.png", 1634, 179, 61, 50]
+    deadtree: ["../desert/props.png", 1861, 166, 51, 63]
+    desert_reeds: ["../desert/props.png", 2081, 168, 55, 61]
+    bush: ["../desert/props.png", 2744, 183, 61, 46]
+    ruinwall: ["../desert/props.png", 2968, 175, 57, 54]
+    palms: ["../desert/props.png", 3825, 114, 120, 115]
+    youngpalm: ["../desert/props.png", 4060, 129, 94, 100]
+    # the open world's own (assets/wip/w1/objects, PixelLab map objects, 2026-11-24)
+    gbush: [props.png, 177, 0, 53, 52]
+    meadow: [props.png, 234, 0, 41, 38]
+    broadleaf: [props.png, 279, 0, 88, 90]
+    acacia: [props.png, 371, 0, 88, 80]
+    ferns: [props.png, 463, 0, 54, 51]
+    bones: [props.png, 521, 0, 41, 35]
+    grass_tuft: [props.png, 566, 0, 26, 25]
+    flowerbush: [props.png, 596, 0, 44, 40]
+    wildflowers: [props.png, 644, 0, 41, 36]
+    frost_tree: [props.png, 693, 0, 52, 116]
+    # Rocks in the sea or a lake off the coast, their own surf ring (ART-IMPROVEMENT.md B4; assets/wip/artpass/b4, muted).
+    searocks: [props.png, 749, 0, 74, 72]
+    seastack: [props.png, 827, 0, 56, 72]
+    seastones: [props.png, 887, 0, 71, 62]
+    # A hitching rail (C4, 2026-12-09).
+    hitching_post: [props.png, 966, 0, 58, 56]
+    # Human (Barjiy) villages and menu towns (assets/wip/w1/objects/human, 2026-11-29; ART.md 14, 15).
+    hu_well: [human.png, 0, 0, 52, 57]
+    hu_inn_sign: [human.png, 56, 0, 48, 62]
+    hu_stall_red: [human.png, 108, 0, 62, 62]
+    hu_stall_blue: [human.png, 174, 0, 61, 62]
+    hu_lantern_post: [human.png, 239, 0, 35, 62]
+    hu_spout: [human.png, 278, 0, 56, 62]
+    hu_hand_cart: [human.png, 338, 0, 61, 48]
+    hu_barrels: [human.png, 403, 0, 60, 61]
+    hu_crates: [human.png, 467, 0, 60, 57]
+    hu_firewood: [human.png, 531, 0, 54, 48]
+    hu_bench: [human.png, 589, 0, 55, 54]
+    hu_hay_bale: [human.png, 648, 0, 54, 48]
+    # Nombangom's temple over the catacombs (2026-12-12): Edhavab's dark stone shrine, its door centred on the stair square.
+    nb_temple: [../../towns/edhavab/ed_shrine.png, 0, 0, 294, 226, -115, -162]
+    hu_shrine: [human.png, 706, 0, 44, 61]
+    hu_milestone: [human.png, 754, 0, 26, 41]
+    hu_trough: [human.png, 784, 0, 62, 44]
+    hu_fish_rack: [human.png, 850, 0, 60, 62]
+    hu_green: [human.png, 914, 0, 111, 112]
+    hu_inn: [human.png, 1029, 0, 119, 113]
+    hu_market_hall: [human.png, 1152, 0, 116, 103]
+    hu_toll_house: [human.png, 1272, 0, 101, 108]
+    hu_gate: [human.png, 1377, 0, 247, 245]
+    # Froglok (assets/wip/w1/objects/froglok) and lizard (objects/lizard) villages and menu towns (2026-11-29).
+    fr_well: [froglok.png, 0, 0, 55, 50]
+    fr_inn_sign: [froglok.png, 59, 0, 45, 59]
+    fr_stall_fish: [froglok.png, 108, 0, 60, 61]
+    fr_stall_jars: [froglok.png, 172, 0, 60, 61]
+    fr_lantern_post: [froglok.png, 236, 0, 16, 59]
+    fr_jetty: [froglok.png, 256, 0, 61, 52]
+    fr_barge: [ferry.png, 0, 0, 224, 186]       # the ferry landing (assets/wip/w1/objects/jetty_barge_landing.png, 256 px object, cropped)
+    fr_reed_bundles: [froglok.png, 321, 0, 60, 49]
+    fr_pots: [froglok.png, 385, 0, 57, 45]
+    fr_nets: [froglok.png, 446, 0, 62, 57]
+    fr_eel_basket: [froglok.png, 512, 0, 46, 45]
+    fr_bench: [froglok.png, 562, 0, 62, 27]
+    fr_offering_bowl: [froglok.png, 628, 0, 34, 55]
+    fr_frog_idol: [froglok.png, 666, 0, 30, 53]
+    fr_fish_trap: [froglok.png, 700, 0, 52, 43]
+    fr_crates: [froglok.png, 756, 0, 60, 59]
+    fr_rope_oars: [froglok.png, 820, 0, 61, 54]
+    fr_gate: [froglok.png, 885, 0, 249, 233]
+    lz_well: [lizard.png, 0, 0, 59, 61]
+    lz_inn_sign: [lizard.png, 63, 0, 46, 61]
+    lz_stall_fruit: [lizard.png, 113, 0, 62, 62]
+    lz_stall_cloth: [lizard.png, 179, 0, 62, 62]
+    lz_brazier: [lizard.png, 245, 0, 24, 57]
+    lz_basin: [lizard.png, 273, 0, 54, 60]
+    lz_salt_cart: [lizard.png, 331, 0, 61, 54]
+    lz_jars: [lizard.png, 396, 0, 60, 46]
+    lz_crates: [lizard.png, 460, 0, 62, 61]
+    lz_bamboo: [lizard.png, 526, 0, 61, 49]
+    lz_bench: [lizard.png, 591, 0, 62, 42]
+    lz_shrine: [lizard.png, 657, 0, 44, 62]
+    lz_serpent_statue: [lizard.png, 705, 0, 38, 62]
+    lz_stele: [lizard.png, 747, 0, 35, 61]
+    lz_chilli_mat: [lizard.png, 786, 0, 62, 38]
+    lz_potted_palm: [lizard.png, 852, 0, 52, 62]
+    lz_gate: [lizard.png, 908, 0, 245, 225]
+    # Sarnak (objects/sarnak, 2026-11-29; Muulautlu look).
+    sa_well: [sarnak.png, 0, 0, 60, 59]
+    sa_inn_sign: [sarnak.png, 64, 0, 43, 58]
+    sa_scribe_booth: [sarnak.png, 111, 0, 55, 62]
+    sa_stall_spice: [sarnak.png, 170, 0, 62, 62]
+    sa_ink_banner: [sarnak.png, 236, 0, 28, 62]
+    sa_stele: [sarnak.png, 268, 0, 32, 59]
+    sa_amphora_cart: [sarnak.png, 304, 0, 62, 57]
+    sa_amphorae: [sarnak.png, 370, 0, 53, 53]
+    sa_crates: [sarnak.png, 427, 0, 61, 56]
+    sa_scrolls: [sarnak.png, 492, 0, 46, 50]
+    sa_bench: [sarnak.png, 542, 0, 62, 56]
+    sa_shrine: [sarnak.png, 608, 0, 50, 61]
+    sa_war_horn: [sarnak.png, 662, 0, 56, 56]
+    sa_spear_rack: [sarnak.png, 722, 0, 55, 62]
+    sa_water_jar: [sarnak.png, 781, 0, 31, 60]
+    sa_date_palm: [sarnak.png, 816, 0, 42, 62]
+    sa_gate: [sarnak.png, 862, 0, 237, 240]
+    # Dungeon doors seen outside (assets/wip/w1/doors, 2026-11-29; ART.md doors, plus Namba). Laid from 3.1.
+    entry_gnoll_burrows: [doors.png, 0, 0, 117, 112]
+    entry_ice_snout: [doors.png, 121, 0, 117, 112]
+    entry_labyrinth: [doors.png, 242, 0, 120, 115]
+    entry_ritromgago: [doors.png, 484, 0, 118, 113]
+    entry_salt_caves: [doors.png, 851, 0, 120, 95]
+    entry_library: [doors.png, 975, 0, 119, 110]
+    entry_namba: [doors.png, 1345, 0, 118, 117]
+
+    # Zhomelonga laid into the land (tools/citygen.js stamp, assets/world/towns/): its buildings, and the props its plan asks for.
+    zh_elf_hall: [../../towns/zhomelonga/zh_elf_hall.png, 0, 0, 320, 280, 0, -205]
+    zh_elf_m: [../../towns/zhomelonga/zh_elf_m.png, 0, 0, 256, 280, 0, -205]
+    zh_elf_m_1: [../../towns/zhomelonga/zh_elf_m_1.png, 0, 0, 256, 280, 0, -205]
+    zh_elf_m_2: [../../towns/zhomelonga/zh_elf_m_2.png, 0, 0, 256, 280, 0, -205]
+    zh_elf_s: [../../towns/zhomelonga/zh_elf_s.png, 0, 0, 192, 280, 0, -205]
+    zh_hall: [../../towns/zhomelonga/zh_hall.png, 0, 0, 384, 280, 0, -205]
+    zh_hall_l: [../../towns/zhomelonga/zh_hall_l.png, 0, 0, 448, 344, 0, -269]
+    zh_house_l: [../../towns/zhomelonga/zh_house_l.png, 0, 0, 320, 290, 0, -215]
+    zh_house_l_1: [../../towns/zhomelonga/zh_house_l_1.png, 0, 0, 320, 290, 0, -215]
+    zh_house_m: [../../towns/zhomelonga/zh_house_m.png, 0, 0, 256, 290, 0, -215]
+    zh_house_m_1: [../../towns/zhomelonga/zh_house_m_1.png, 0, 0, 256, 290, 0, -215]
+    zh_house_m_2: [../../towns/zhomelonga/zh_house_m_2.png, 0, 0, 256, 290, 0, -215]
+    zh_house_s: [../../towns/zhomelonga/zh_house_s.png, 0, 0, 192, 290, 0, -215]
+    zh_house_s_1: [../../towns/zhomelonga/zh_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    zh_house_s_2: [../../towns/zhomelonga/zh_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    zh_inn: [../../towns/zhomelonga/zh_inn.png, 0, 0, 384, 290, 0, -215]
+    zh_office: [../../towns/zhomelonga/zh_office.png, 0, 0, 256, 280, 0, -205]
+    zh_shed_2: [../../towns/zhomelonga/zh_shed_2.png, 0, 0, 294, 226, -19, -151]
+    zh_shrine: [../../towns/zhomelonga/zh_shrine.png, 0, 0, 294, 216, -19, -141]
+    zh_tower: [../../towns/zhomelonga/zh_tower.png, 0, 0, 128, 280, 0, -205]
+    zh_wall_h_l: [../../towns/zhomelonga/zh_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_h_m: [../../towns/zhomelonga/zh_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_h_r: [../../towns/zhomelonga/zh_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_v_m: [../../towns/zhomelonga/zh_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    zh_wall_v_n: [../../towns/zhomelonga/zh_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    zh_workshop: [../../towns/zhomelonga/zh_workshop.png, 0, 0, 320, 354, 0, -279]
+    liz_totem: [../front.png, 208, 149, 42, 92]
+    liz_urns: [../front.png, 252, 149, 52, 38]
+    liz_fishrack: [../front.png, 306, 149, 88, 85]
+    fire_brazier: [../cinder/cave-wall.png, 256, 0, 43, 59]
+    stakes: [../tarn/props.png, 183, 0, 59, 50]
+    statue: [../temple/palace-props.png, 72, 0, 64, 176]
+    cauldron: [../orc/furniture.png, 924, 0, 38, 47]
+    forge: [../ember/props.png, 768, 0, 64, 64]
+    ore: [../ember/props.png, 512, 0, 64, 64]
+    ropepost: [../tarn/props.png, 1415, 0, 27, 61]
+    # Isdi and Iitanii laid into the land (tools/buildings.py writes between the marks).
+    # >>> tools/buildings.py isdi
+    is_cathedral: [../../towns/isdi/is_cathedral.png, 0, 0, 512, 271, 0, -196]
+    is_hall: [../../towns/isdi/is_hall.png, 0, 0, 384, 271, 0, -196]
+    is_house_l_1: [../../towns/isdi/is_house_l_1.png, 0, 0, 320, 271, 0, -196]
+    is_house_l_2: [../../towns/isdi/is_house_l_2.png, 0, 0, 320, 271, 0, -196]
+    is_house_m: [../../towns/isdi/is_house_m.png, 0, 0, 256, 280, 0, -205]
+    is_house_m_1: [../../towns/isdi/is_house_m_1.png, 0, 0, 256, 280, 0, -205]
+    is_house_m_2: [../../towns/isdi/is_house_m_2.png, 0, 0, 256, 280, 0, -205]
+    is_house_s: [../../towns/isdi/is_house_s.png, 0, 0, 192, 280, 0, -205]
+    is_house_s_1: [../../towns/isdi/is_house_s_1.png, 0, 0, 192, 280, 0, -205]
+    is_house_s_2: [../../towns/isdi/is_house_s_2.png, 0, 0, 192, 280, 0, -205]
+    is_inn: [../../towns/isdi/is_inn.png, 0, 0, 384, 271, 0, -196]
+    is_keep: [../../towns/isdi/is_keep.png, 0, 0, 448, 333, 0, -258]
+    is_office: [../../towns/isdi/is_office.png, 0, 0, 256, 271, 0, -196]
+    is_shed_1: [../../towns/isdi/is_shed_1.png, 0, 0, 294, 216, -19, -141]
+    is_shed_l: [../../towns/isdi/is_shed_l.png, 0, 0, 422, 216, -19, -141]
+    is_smithy: [../../towns/isdi/is_smithy.png, 0, 0, 320, 280, 0, -205]
+    is_tower: [../../towns/isdi/is_tower.png, 0, 0, 128, 271, 0, -196]
+    is_wall_h_l: [../../towns/isdi/is_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    is_wall_h_m: [../../towns/isdi/is_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    is_wall_h_r: [../../towns/isdi/is_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    is_wall_v_m: [../../towns/isdi/is_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    is_wall_v_n: [../../towns/isdi/is_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py iitanii
+    ii_chapel: [../../towns/iitanii/ii_chapel.png, 0, 0, 256, 280, 0, -205]
+    ii_dyeworks: [../../towns/iitanii/ii_dyeworks.png, 0, 0, 384, 280, 0, -205]
+    ii_hall: [../../towns/iitanii/ii_hall.png, 0, 0, 384, 280, 0, -205]
+    ii_house_l: [../../towns/iitanii/ii_house_l.png, 0, 0, 320, 280, 0, -205]
+    ii_house_l_1: [../../towns/iitanii/ii_house_l_1.png, 0, 0, 320, 280, 0, -205]
+    ii_house_m: [../../towns/iitanii/ii_house_m.png, 0, 0, 256, 280, 0, -205]
+    ii_house_m_1: [../../towns/iitanii/ii_house_m_1.png, 0, 0, 256, 280, 0, -205]
+    ii_house_m_2: [../../towns/iitanii/ii_house_m_2.png, 0, 0, 256, 280, 0, -205]
+    ii_house_s: [../../towns/iitanii/ii_house_s.png, 0, 0, 192, 280, 0, -205]
+    ii_house_s_2: [../../towns/iitanii/ii_house_s_2.png, 0, 0, 192, 280, 0, -205]
+    ii_inn: [../../towns/iitanii/ii_inn.png, 0, 0, 384, 280, 0, -205]
+    ii_keep: [../../towns/iitanii/ii_keep.png, 0, 0, 448, 344, 0, -269]
+    ii_office: [../../towns/iitanii/ii_office.png, 0, 0, 256, 280, 0, -205]
+    ii_smithy: [../../towns/iitanii/ii_smithy.png, 0, 0, 320, 280, 0, -205]
+    ii_tower: [../../towns/iitanii/ii_tower.png, 0, 0, 128, 280, 0, -205]
+    ii_wall_h_l: [../../towns/iitanii/ii_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_h_m: [../../towns/iitanii/ii_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_h_r: [../../towns/iitanii/ii_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_v_m: [../../towns/iitanii/ii_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    ii_wall_v_n: [../../towns/iitanii/ii_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py sozhozengo
+    sz_arcade: [../../towns/sozhozengo/sz_arcade.png, 0, 0, 294, 226, -19, -151]
+    sz_arcade_1: [../../towns/sozhozengo/sz_arcade_1.png, 0, 0, 294, 226, -19, -151]
+    sz_fort: [../../towns/sozhozengo/sz_fort.png, 0, 0, 384, 344, 0, -269]
+    sz_hall: [../../towns/sozhozengo/sz_hall.png, 0, 0, 384, 280, 0, -205]
+    sz_house_m: [../../towns/sozhozengo/sz_house_m.png, 0, 0, 256, 290, 0, -215]
+    sz_house_m_1: [../../towns/sozhozengo/sz_house_m_1.png, 0, 0, 256, 290, 0, -215]
+    sz_house_m_2: [../../towns/sozhozengo/sz_house_m_2.png, 0, 0, 256, 290, 0, -215]
+    sz_house_s: [../../towns/sozhozengo/sz_house_s.png, 0, 0, 192, 290, 0, -215]
+    sz_house_s_1: [../../towns/sozhozengo/sz_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    sz_inn: [../../towns/sozhozengo/sz_inn.png, 0, 0, 384, 290, 0, -215]
+    sz_keep: [../../towns/sozhozengo/sz_keep.png, 0, 0, 448, 354, 0, -279]
+    sz_office: [../../towns/sozhozengo/sz_office.png, 0, 0, 256, 280, 0, -205]
+    sz_shrine: [../../towns/sozhozengo/sz_shrine.png, 0, 0, 294, 216, -19, -141]
+    sz_tower: [../../towns/sozhozengo/sz_tower.png, 0, 0, 128, 280, 0, -205]
+    sz_wall_h_l: [../../towns/sozhozengo/sz_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_h_m: [../../towns/sozhozengo/sz_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_h_r: [../../towns/sozhozengo/sz_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_v_m: [../../towns/sozhozengo/sz_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    sz_wall_v_n: [../../towns/sozhozengo/sz_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py edhavab
+    ed_hall: [../../towns/edhavab/ed_hall.png, 0, 0, 384, 290, 0, -215]
+    ed_house_m: [../../towns/edhavab/ed_house_m.png, 0, 0, 256, 290, 0, -215]
+    ed_house_m_2: [../../towns/edhavab/ed_house_m_2.png, 0, 0, 256, 290, 0, -215]
+    ed_house_s: [../../towns/edhavab/ed_house_s.png, 0, 0, 192, 290, 0, -215]
+    ed_house_s_1: [../../towns/edhavab/ed_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    ed_house_s_2: [../../towns/edhavab/ed_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    ed_inn: [../../towns/edhavab/ed_inn.png, 0, 0, 384, 290, 0, -215]
+    ed_office: [../../towns/edhavab/ed_office.png, 0, 0, 256, 290, 0, -215]
+    ed_shrine: [../../towns/edhavab/ed_shrine.png, 0, 0, 294, 226, -19, -151]
+    ed_tower: [../../towns/edhavab/ed_tower.png, 0, 0, 128, 290, 0, -215]
+    ed_wall_h_l: [../../towns/edhavab/ed_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_m: [../../towns/edhavab/ed_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_r: [../../towns/edhavab/ed_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_v_m: [../../towns/edhavab/ed_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    ed_wall_v_n: [../../towns/edhavab/ed_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py insoma
+    in_hall: [../../towns/insoma/in_hall.png, 0, 0, 384, 290, 0, -215]
+    in_house_s: [../../towns/insoma/in_house_s.png, 0, 0, 192, 290, 0, -215]
+    in_house_s_1: [../../towns/insoma/in_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    in_house_s_2: [../../towns/insoma/in_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    in_hut: [../../towns/insoma/in_hut.png, 0, 0, 230, 226, -19, -151]
+    in_inn: [../../towns/insoma/in_inn.png, 0, 0, 384, 290, 0, -215]
+    in_office: [../../towns/insoma/in_office.png, 0, 0, 256, 290, 0, -215]
+    in_shrine: [../../towns/insoma/in_shrine.png, 0, 0, 294, 226, -19, -151]
+    in_throne: [../../towns/insoma/in_throne.png, 0, 0, 512, 354, 0, -279]
+    in_tower: [../../towns/insoma/in_tower.png, 0, 0, 128, 290, 0, -215]
+    in_wall_h_l: [../../towns/insoma/in_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_m: [../../towns/insoma/in_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_r: [../../towns/insoma/in_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    in_wall_v_m: [../../towns/insoma/in_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    in_wall_v_n: [../../towns/insoma/in_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py muulautlu
+    mu_hall: [../../towns/muulautlu/mu_hall.png, 0, 0, 384, 280, 0, -205]
+    mu_hall_l: [../../towns/muulautlu/mu_hall_l.png, 0, 0, 448, 344, 0, -269]
+    mu_house_s: [../../towns/muulautlu/mu_house_s.png, 0, 0, 192, 290, 0, -215]
+    mu_house_s_2: [../../towns/muulautlu/mu_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    mu_inn: [../../towns/muulautlu/mu_inn.png, 0, 0, 384, 290, 0, -215]
+    mu_office: [../../towns/muulautlu/mu_office.png, 0, 0, 256, 280, 0, -205]
+    mu_wall_v_m: [../../towns/muulautlu/mu_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    mu_wall_v_n: [../../towns/muulautlu/mu_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py ixiumu
+    ix_hall: [../../towns/ixiumu/ix_hall.png, 0, 0, 384, 290, 0, -215]
+    ix_hall_l: [../../towns/ixiumu/ix_hall_l.png, 0, 0, 448, 354, 0, -279]
+    ix_house_s: [../../towns/ixiumu/ix_house_s.png, 0, 0, 192, 290, 0, -215]
+    ix_house_s_1: [../../towns/ixiumu/ix_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    ix_house_s_2: [../../towns/ixiumu/ix_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    ix_inn: [../../towns/ixiumu/ix_inn.png, 0, 0, 384, 290, 0, -215]
+    ix_office: [../../towns/ixiumu/ix_office.png, 0, 0, 256, 290, 0, -215]
+    ix_shrine: [../../towns/ixiumu/ix_shrine.png, 0, 0, 294, 226, -19, -151]
+    ix_tower: [../../towns/ixiumu/ix_tower.png, 0, 0, 128, 290, 0, -215]
+    ix_wall_h_l: [../../towns/ixiumu/ix_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_m: [../../towns/ixiumu/ix_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_r: [../../towns/ixiumu/ix_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_v_m: [../../towns/ixiumu/ix_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    ix_wall_v_n: [../../towns/ixiumu/ix_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+    # >>> tools/buildings.py moelra
+    mo_belltower: [../../towns/moelra/mo_belltower.png, 0, 0, 192, 344, 0, -269]
+    mo_hall: [../../towns/moelra/mo_hall.png, 0, 0, 320, 344, 0, -269]
+    mo_hall_s: [../../towns/moelra/mo_hall_s.png, 0, 0, 320, 280, 0, -205]
+    mo_house_m: [../../towns/moelra/mo_house_m.png, 0, 0, 256, 280, 0, -205]
+    mo_house_m_1: [../../towns/moelra/mo_house_m_1.png, 0, 0, 256, 280, 0, -205]
+    mo_house_s_1: [../../towns/moelra/mo_house_s_1.png, 0, 0, 230, 216, -19, -141]
+    mo_house_s_2: [../../towns/moelra/mo_house_s_2.png, 0, 0, 230, 216, -19, -141]
+    mo_inn: [../../towns/moelra/mo_inn.png, 0, 0, 320, 280, 0, -205]
+    mo_office: [../../towns/moelra/mo_office.png, 0, 0, 256, 280, 0, -205]
+    mo_shanty: [../../towns/moelra/mo_shanty.png, 0, 0, 230, 226, -19, -151]
+    mo_shanty_1: [../../towns/moelra/mo_shanty_1.png, 0, 0, 230, 226, -19, -151]
+    mo_tower: [../../towns/moelra/mo_tower.png, 0, 0, 128, 280, 0, -205]
+    mo_wall_h_l: [../../towns/moelra/mo_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_m: [../../towns/moelra/mo_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_r: [../../towns/moelra/mo_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_v_m: [../../towns/moelra/mo_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    mo_wall_v_n: [../../towns/moelra/mo_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    # <<< tools/buildings.py
+# The towns' streets (tools/citygen.js, assets/world/cities.yaml). Zhomelonga: paving and planks are the building
+# kits' floors; the lawn and the pyramid's tiers are the temple court's; water is the open world's. The buildings are
+# drawn by tools/buildings.py, which rewrites the props between its marks.
+zhomelonga:
+  cell: 64
+  dir: art/towns/zhomelonga/
+  floor: paving
+  terrains:
+    paving: {color: "#7a7468", tile: paving.png, decor: {density: 0.35, clump: 3, flip: true, pieces: [[../../worldtiles/temple/court-decor.png, 128, 0, 28, 24], [../../worldtiles/temple/court-decor.png, 192, 0, 16, 10], [../../worldtiles/temple/court-decor.png, 0, 0, 22, 23]]}}
+    grass:
+      color: "#5f7d42"
+      tile: ../../worldtiles/temple/court-grass.png
+      # tuft, fern, broken bricks, pebbles, flowers, feathery fern, ground cover
+      decor: {density: 1.1, clump: 5, flip: true, pieces: [[../../worldtiles/temple/court-decor.png, 0, 0, 22, 23], [../../worldtiles/temple/court-decor.png, 64, 0, 26, 24], [../../worldtiles/temple/court-decor.png, 256, 0, 10, 11], [../../worldtiles/temple/court-decor.png, 896, 0, 38, 36], [../../worldtiles/temple/court-decor.png, 1024, 0, 34, 27]]}
+    water: {color: "#2a8a9a", tile: ../../worldtiles/west/water.png, anim: {sheet: ../../worldtiles/west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
+    bridge: {color: "#8a7a5a", tile: planks.png}
+    tier1:
+      color: "#bab286"
+      wang: ../../worldtiles/temple/pyramid-tier1.png
+      over: grass
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      decor: {density: 0.3, clump: 4, pieces: [[../../worldtiles/temple/court-decor.png, 384, 0, 24, 20], [../../worldtiles/temple/court-decor.png, 512, 0, 20, 22], [../../worldtiles/temple/court-decor.png, 448, 0, 17, 32]]}
+    tier2: {like: tier1, wang: ../../worldtiles/temple/pyramid-tier2.png, over: tier1}
+    tier3: {like: tier1, wang: ../../worldtiles/temple/pyramid-tier3.png, over: tier1}
+    tier4: {like: tier1, wang: ../../worldtiles/temple/pyramid-tier4.png, over: tier1}
+  props:
+    # >>> tools/buildings.py zhomelonga
+    zh_elf_hall: [zh_elf_hall.png, 0, 0, 320, 280, 0, -205]
+    zh_elf_m: [zh_elf_m.png, 0, 0, 256, 280, 0, -205]
+    zh_elf_m_1: [zh_elf_m_1.png, 0, 0, 256, 280, 0, -205]
+    zh_elf_m_2: [zh_elf_m_2.png, 0, 0, 256, 280, 0, -205]
+    zh_elf_s: [zh_elf_s.png, 0, 0, 192, 280, 0, -205]
+    zh_hall: [zh_hall.png, 0, 0, 384, 280, 0, -205]
+    zh_hall_l: [zh_hall_l.png, 0, 0, 448, 344, 0, -269]
+    zh_house_l: [zh_house_l.png, 0, 0, 320, 290, 0, -215]
+    zh_house_l_1: [zh_house_l_1.png, 0, 0, 320, 290, 0, -215]
+    zh_house_m: [zh_house_m.png, 0, 0, 256, 290, 0, -215]
+    zh_house_m_1: [zh_house_m_1.png, 0, 0, 256, 290, 0, -215]
+    zh_house_m_2: [zh_house_m_2.png, 0, 0, 256, 290, 0, -215]
+    zh_house_s: [zh_house_s.png, 0, 0, 192, 290, 0, -215]
+    zh_house_s_1: [zh_house_s_1.png, 0, 0, 192, 290, 0, -215]
+    zh_house_s_2: [zh_house_s_2.png, 0, 0, 192, 290, 0, -215]
+    zh_inn: [zh_inn.png, 0, 0, 384, 290, 0, -215]
+    zh_office: [zh_office.png, 0, 0, 256, 280, 0, -205]
+    zh_shed_2: [zh_shed_2.png, 0, 0, 294, 226, -19, -151]
+    zh_shrine: [zh_shrine.png, 0, 0, 294, 216, -19, -141]
+    zh_tower: [zh_tower.png, 0, 0, 128, 280, 0, -205]
+    zh_wall_h_l: [zh_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_h_m: [zh_wall_h_m.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_h_r: [zh_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_v_m: [zh_wall_v_m.png, 0, 0, 64, 64, 0, 4]
+    zh_wall_v_n: [zh_wall_v_n.png, 0, 0, 64, 64, 0, 4]
+    zh_workshop: [zh_workshop.png, 0, 0, 320, 354, 0, -279]
+    # <<< tools/buildings.py
