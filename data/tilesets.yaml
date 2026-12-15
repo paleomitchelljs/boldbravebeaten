@@ -2300,7 +2300,7 @@ w1:
     # Cliffs (3.10c; 25-tile, the forest's layout): scrub-topped red mesas over the savanna (dry hills of the Goblin
     # Wastes and the high road), chalk cliffs over the sand (the highland coast).
     mesa: {like: forest, color: "#a04a2a", wang: mesa.png, cut: mesa-cut.png, over: savanna, also: [], lift: true}
-    chalk: {like: forest, color: "#c8c0a8", wang: plain/chalk2.png, cut: plain/chalk2-cut.png, over: sand, also: [], lift: true}
+    chalk: {like: forest, alwaysCut: true, color: "#c8c0a8", wang: plain/chalk2.png, cut: plain/chalk2-cut.png, over: sand, also: [], lift: true}
     # Reed beds along the lake margins (3.10c): shallow water (the stream's set over the lake) and reed clumps scattered
     # on it (ART-IMPROVEMENT.md B5; was a flat reed sheet, reedbed.png, that read as a slab).
     reedbed:
@@ -2337,19 +2337,19 @@ w1:
     # A canyon's wall: the tall granite cliff three times over, each tier stacked on the one below (its sheet's grass
     # cut away where it stands on rock), so the wall rises a face a tier.
     # Where the slate stands in water (ART-IMPROVEMENT.md B3): its sea sheet, a wet base and broken foam.
-    crag: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
-    cledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    csummit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    wall: {like: forest, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
+    crag: {like: forest, alwaysCut: true, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
+    cledge: {like: forest, alwaysCut: true, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    csummit: {like: forest, alwaysCut: true, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    wall: {like: forest, alwaysCut: true, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
     # The open mountain's tiers (2026-12-12; were gledge/gsummit, boulder sheets on a tan ground that boxed the slate):
     # slate cliffs stacked on the rock as the canyon's (worldgen lays them in whole blocks).
-    ledge: {like: forest, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: wall, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    summit: {like: forest, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: ledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    jslope: {like: forest, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
+    ledge: {like: forest, alwaysCut: true, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: wall, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    summit: {like: forest, alwaysCut: true, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: ledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    jslope: {like: forest, alwaysCut: true, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
     jring: {color: "#8a9a7a", wang: plain/jring.png, over: jslope, cut: plain/jring-cut.png}
     basalt: {color: "#2a2a30", wang: plain/basalt.png, over: grass, cut: plain/basalt-cut.png}
     # The labyrinth's walls and the desert's outcrops: a tall cliff of red sandstone over the beach's sand.
-    redcliff: {like: forest, color: "#b0502a", wang: plain/redcliff.png, cut: plain/redcliff-cut.png, over: sand, also: [], lift: true}
+    redcliff: {like: forest, alwaysCut: true, color: "#b0502a", wang: plain/redcliff.png, cut: plain/redcliff-cut.png, over: sand, also: [], lift: true}
     forest:
       color: "#1c5923"
       wang: plain/forest.png

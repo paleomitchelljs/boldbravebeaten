@@ -333,8 +333,8 @@ props:
   standing_stone: {sprite: standing_stone, label: "A standing stone, lichened and leaning"}
   tallgrass_seed: {sprite: tallgrass_seed, solid: false, label: "Seeding grass"}
   broadleaf: {sprite: broadleaf, label: "A spreading tree"}
-  gbush: {sprite: gbush, label: "A thicket"}
-  bush: {sprite: bush, label: "A dry thicket"}
+  gbush: {sprite: gbush, solid: false, label: "A thicket"}
+  bush: {sprite: bush, solid: false, label: "A dry thicket"}
   acacia: {sprite: acacia, label: "A thorn tree"}
   meadow: {sprite: meadow, solid: false, label: "Long grass and flowers"}
   flowerbush: {sprite: flowerbush, solid: false, label: "A flowering shrub"}
@@ -348,28 +348,28 @@ props:
   ferns: {sprite: ferns, solid: false, label: "Ferns"}
   pebbles: {sprite: pebbles, solid: false, label: "Stones"}
   skull: {sprite: skull, solid: false, label: "A skull, bleached"}
-  thornbush: {sprite: thornbush, label: "A thornbush"}
+  thornbush: {sprite: thornbush, solid: false, label: "A thornbush"}
   aloe: {sprite: aloe, solid: false, label: "Aloes"}
   deadtree: {sprite: deadtree, label: "A dead tree"}
   palm: {sprite: palm, label: "A palm"}
   palms: {sprite: palms, label: "Palms"}
-  youngpalm: {sprite: youngpalm, label: "A young palm"}
+  youngpalm: {sprite: youngpalm, solid: false, label: "A young palm"}
   kapok: {sprite: kapok, label: "A kapok tree"}
   rainforest: {sprite: rainforest, label: "A tall rainforest tree, hung with vines"}
   mossrock: {sprite: mossrock, label: "A mossy boulder"}
   kurn_pillar: {sprite: kurn_pillar, label: "A broken pillar, wrapped in vines"}
   kurn_wall: {sprite: kurn_wall, label: "A fallen wall, overgrown"}
   willow: {sprite: willow, label: "A swamp willow"}
-  swampstump: {sprite: swampstump, label: "A rotting stump"}
+  swampstump: {sprite: swampstump, solid: false, label: "A rotting stump"}
   ropalm: {sprite: ropalm, label: "A date palm"}
   spire: {sprite: spire, label: "A sandstone spire"}
   rusttree: {sprite: rusttree, label: "A twisted tree, its leaves rust-red"}
-  karana_outcrop: {sprite: karana_outcrop, label: "Pale granite slabs, cracked, half sunk in the grass"}
+  karana_outcrop: {sprite: karana_outcrop, solid: false, label: "Pale granite slabs, cracked, half sunk in the grass"}
   granite: {sprite: granite, label: "A lichened granite boulder"}
   rathe_rock: {sprite: rathe_rock, label: "A dark crag, moss in its cracks"}
   rathe_spire: {sprite: rathe_spire, label: "A weathered rock pillar"}
   hp_pine: {sprite: hp_pine, label: "A tall mountain pine"}
-  scree_pile: {sprite: scree_pile, label: "A heap of broken granite"}
+  scree_pile: {sprite: scree_pile, solid: false, label: "A heap of broken granite"}
   strangler: {sprite: strangler, label: "A strangler fig"}
   mossoak: {sprite: mossoak, label: "A mossy oak"}
   mossleaning: {sprite: mossleaning, label: "A leaning tree, hung with moss"}

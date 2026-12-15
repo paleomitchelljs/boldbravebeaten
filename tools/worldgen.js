@@ -1835,7 +1835,7 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
       const lg = (legendOf[z.key] = legendOf[z.key] || {}), used = (propsUsed[z.key] = propsUsed[z.key] || {}), key = p + '|' + c;
       if (!used[key]) {
         const ch = POOL.find((x) => !lg[x]); if (!ch) { console.warn(`${z.id}: out of prop letters`); break; }
-        used[key] = ch; lg[ch] = Object.assign({ kind: 'prop' }, def, { on: c });
+        used[key] = ch; lg[ch] = Object.assign({ kind: 'prop', scatter: true }, def, { on: c });
       }
       CH[i] = used[key]; FIX[i] = 2;
       break;
@@ -1857,19 +1857,24 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
   for (let dy = -1; dy <= 1 && open; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const j = I(gx + dx, gy + dy); if (FIX[j] || isLegend(gx + dx, gy + dy)) { open = false; break; } if (walkCh(CH[j])) nWalk++; }
   // Nor right below a canopy or a cliff: the tree would stand in front of its face, hiding it.
   if (open) open = nWalk >= 5 && [-1, 0, 1].every((dx) => walkCh(CH[I(gx + dx, gy - 1)])) && locallyOne(gx, gy);
+  // Groves (the user, 2026-12-15: trees stood in even grids that walled paths): a solid prop's chance is scaled by a
+  // smooth noise, so trees and rocks gather in groves and outcrop fields with open glades between (none where it is
+  // low); in a wood (`woods`) the scale only thins and thickens. Walk-through plants keep their even rate.
+  const g01 = Math.min(1, Math.max(0, (fbm(gx / 7, gy / 7, 401, 2) - 0.38) / 0.24));
+  const grove = cl === 'woods' ? 0.4 + 0.8 * g01 : 2 * g01 ** 1.5;
   for (const [t, table] of tables.entries()) {
     const r = hash(gx, gy, 77 + t * 13);
     let acc = 0, placed = false;
     for (const [p, w] of Object.entries(table)) {
-      acc += w; if (r >= acc) continue;
       const def = L.props[p]; if (!def) throw new Error(`scatter: no prop ${p}`);
+      acc += def.solid !== false ? w * grove : w; if (r >= acc) continue;
       if (def.solid !== false && !open) break;
       // A letter for each prop on each ground it stands on (a legend entry has one ground under it).
       const lg = (legendOf[z.key] = legendOf[z.key] || {}), used = (propsUsed[z.key] = propsUsed[z.key] || {}), key = p + '|' + c;
       if (!used[key]) {
         const ch = POOL.find((x) => !lg[x]); if (!ch) { console.warn(`${z.id}: out of prop letters`); break; }
         used[key] = ch;
-        lg[ch] = Object.assign({ kind: 'prop' }, def); if (c !== '.') lg[ch].on = c;
+        lg[ch] = Object.assign({ kind: 'prop', scatter: true }, def); if (c !== '.') lg[ch].on = c;
       }
       CH[i] = used[key]; FIX[i] = 2; placed = true;
       break;

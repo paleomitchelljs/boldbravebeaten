@@ -120,6 +120,19 @@ A recolour alone (`relift --to`) is free: try it before a re-roll when only the 
 | E8 | Mountain: slate cliffs to East Karana/Highpass `hhdrock` granite (lifted x1.18); hill to Rathe `rgrass` hue (sat x0.5, x0.92); objects: dark Rathe crag, rock pillar, mountain pine, scree heap (H ground, woods, hill). Rock stays a recolour: the slate blocks' boxy shape is worldgen's, not the sheet's | done |
 | E9 | Volcanic (Lavastorm): ash, crust, obsidian, basalt | open |
 
+### F: structure (the user, 2026-12-15: colour mostly better; shape, spacing, edges, style still wrong)
+Rule: flat ground colours with decor on top; every set that stands on another ground (cliffs, mesas, outcrops) has
+clean cut edges (transparent outside it), never a baked rim of one ground. A change must show in a side-by-side.
+
+| # | Item | State |
+|---|---|---|
+| F1 | Trees: solid props' chance scaled by grove noise (`worldgen.js` scatter: groves, glades; `woods` only thinned); bush, thicket, thornbush, stump, young palm, scree, granite slabs walk-through; scattered props stand off-centre by a per-square jitter (`mapview.js`, legend `scatter`) | done |
+| F2 | Clean edges: `tools/rimstrip.py` on slate, red cliff, jungle cliff, chalk cuts; those cliffs `alwaysCut` | done |
+| F3 | Buildings: `tools/bldgrade.py` (sat x0.6, value 0.1-0.8, grain) over `art/towns/`; facades still flat-on: re-roll kits that still stand out after the user looks | done (judge) |
+| F4 | Mountains: worldgen massifs with irregular outlines stepping in to a peak, scree and boulder aprons at the foot; new broken-rock cliff sheet (sloped faces, rocky uneven tops, cut edges); rocks and pines on ledges | open |
+| F5 | Mesa: shrubs baked on its top in a grid (repeat, spill, blend); re-roll as bare rock top with cut edges, scrub as props | open |
+| F6 | Desert view: a straight vertical seam through the dunes (in `eq0` too) | open |
+
 ### R: renderer and pipeline (free; interleave)
 | # | Item | State |
 |---|---|---|
@@ -239,3 +252,4 @@ The user's overworld shots, described by Gemini with proposed fixes (fixes taken
 | 2026-12-12 | Windows | 0 | The user: windows black slits, one on the front. `buildings.py`: glazed casements (frame, four panes, lintel, sill) on every kit but arches (kept) and doorless 2-wide towers (slits); Barjiy `none` kits now get them. A window each side of the door under 4 wide; 2-in-3 rule kept at 4+. Variant 1, 3 shutters, 2 flower boxes |
 | 2026-12-15 | E1-E3 | 60 | Archive; synopsis tools; jungle floor (50, 1 of 2 kept), sand recolour (free), 10 objects (10, 9 kept). Lessons: style image from an EQ texture carries its look (roots, litter) but darkens: lift after; a recolour's darkest EQ shades flatten ripples: map to the zone's lighter half. Shots `shots/eq6`. Tests 443/443 |
 | 2026-12-15 | E7, E8 | 6 | Grass, road, hill, slate recoloured to Karana, Rathe, Highpass ramps (free; `eqramp.py`, `relift --keep`); 6 objects, all kept, muted. Views `grass`, `grass2`, `mtn`-`mtn3`, `crag`, `hills` added; before `shots/eqm0`, after `eqm5`. Old-vs-new sheet sent to the user. Tests 443/443 |
+| 2026-12-15 | F1-F3 | 0 | Groves, walk-through plants, jitter; rims stripped, cliffs always cut; building grade. Fixed: slate, slatesea, hill sheets had lost the grass recolour (restored from git to redo their own). Shots `eqt1`, `eqc1`, `eqb2`. Tests 443/443 |
