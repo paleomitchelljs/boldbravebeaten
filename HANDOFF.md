@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 77227f21
+Last updated at commit: b64db671
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
@@ -20,12 +20,14 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
 3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness new), §2 play notes (P8: Drink,
    dark fights unclicked).
+4. Action bar and lead mode are built (2026-12-14; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),
+   then N7's companion AI pass; a real-time driver only if P11 says so.
 
 ## Tracks
 | Track | Build | State |
 |---|---|---|
 | World | `docs/world/BUILD.md` | Phases 1-5.1 done; 5.2 cold rule next; 6.5, 6.7 wait on the user |
-| Melee | `docs/melee/BUILD.md` | Close in built; step 0 rulings wait on the user |
+| Melee | `docs/melee/BUILD.md` | Close in, action bar, lead mode built; step 0 rulings wait on the user |
 | Magic | `docs/magic/BUILD.md` | Overhaul, reagents, ranges done; rulings wait (R1-R12) |
 
 Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objectives) serves sneaking and talking.
