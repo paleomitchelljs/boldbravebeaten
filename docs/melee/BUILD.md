@@ -15,6 +15,7 @@ taught the new choice.
 | Combat UI: Close in (an action at a far target queues the move) | 2026-12-12 |
 | Combat UI: action bar (8 fixed buttons, 1-8, second press does it; target strip, Tab; aim folded); lead mode (`settings.command`, `Battle.lead`; Q, timeline, Take over); no aim picker (hero blows take `bestAim`) | 2026-12-14 |
 | Combat UI, phone pass: two-column pane (actions left), wound bars on map and timeline, short wound chip, prone figures lie + Stand up preselected and kept as a button (U), green heal popups, pane keeps its scroll | 2026-12-15 |
+| Compact pane: weapon chips at top, target strip, 2-column action grid (a tap does it; ▸ opens a list), no odds, armor or Do-it button; pane ≤46vh on a phone | 2026-12-15 |
 
 ## Open (in order; step 0 waits on the user)
 | # | Step | Sims |

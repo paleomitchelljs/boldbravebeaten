@@ -329,9 +329,11 @@ button.linkish { background: none; border: 0; padding: 0; text-align: left; text
 }
 .ap-meter i.part { background: linear-gradient(90deg, var(--brass) 50%, var(--surface-2) 50%); }
 /* Action bar (GM table; the game's look is in pixel.css). */
-.cmd-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
-.cmd-bar .cmd-tab { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.75rem; padding: 4px 2px; }
-.cmd-bar .cmd-tab.on { outline: 2px solid var(--accent, #c90); }
-.cmd-bar .cmd-tab kbd { font-size: 0.6rem; opacity: 0.6; }
+.cmd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.cmd-grid .cmd-tab { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; padding: 4px 6px; }
+.cmd-grid .cmd-tab .nm { flex: 1 1 auto; text-align: left; }
+.cmd-grid .cmd-tab.on, .wpn-chip.on { outline: 2px solid var(--accent, #c90); }
+.cmd-grid .cmd-tab kbd { font-size: 0.6rem; opacity: 0.6; }
+.cmd-weapons { display: flex; gap: 4px; }
 .tgt-strip { display: flex; align-items: center; gap: 4px; }
 .tgt-strip .tgt-name { flex: 1 1 auto; }

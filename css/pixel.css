@@ -178,14 +178,8 @@ canvas.portrait { width: auto; max-width: 100%; height: auto; image-rendering: p
 .cmd-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmd-tab.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset var(--px) var(--px) 0 #0e151a; border-bottom-color: var(--accent); }
 .cmd-tab.dim:not(.on) { opacity: 0.45; }
-/* The action bar: eight fixed buttons, 4 × 2, number keys 1-8. */
-.cmd-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 8px; }
-.cmd-bar .cmd-tab { position: relative; flex-direction: row; justify-content: center; gap: 3px; padding: 6px 1px; font-size: 0.64rem; letter-spacing: -0.02em; }
-.cmd-bar .cmd-tab svg { flex: none; }
-.cmd-bar .cmd-tab kbd { position: absolute; top: 1px; right: 2px; padding: 0 2px; font-size: 0.52rem; border: 0; background: none; opacity: 0.7; }
-.cmd-bar .cmd-tab:disabled { opacity: 0.25; cursor: default; }
 .battle-screen .cmd-one { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.82rem; color: var(--muted); }
-.battle-screen .tgt-strip { display: flex; align-items: center; gap: 4px; min-width: 0; grid-column: 2 / -1; }
+.battle-screen .tgt-strip { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .battle-screen .tgt-strip .tgt-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.86rem; }
 .battle-screen .tgt-strip button { padding: 2px 6px; min-height: 0; }
 .battle-screen .take-over { align-self: start; }
@@ -222,16 +216,9 @@ canvas.portrait { width: auto; max-width: 100%; height: auto; image-rendering: p
 @media (max-width: 1000px) {
   .battle-body { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .battle-side { position: sticky; top: auto; bottom: 0; z-index: 10; max-height: none; gap: 4px; background: var(--bg); }
-  .battle-screen .cmd { max-height: 56vh; }
+  .battle-screen .cmd { max-height: 46vh; padding: 8px; gap: 6px; }
   .battle-log { height: 5.4em; font-size: 0.8rem; }
-  .battle-screen canvas.mapcanvas { max-height: calc(100vh - 56vh - 5.4em - 120px); }
-  /* Two columns (the user, 2026-12-15): the actions down the left, big; what the chosen one needs on the right. */
-  .battle-screen .cmd.has-bar { display: grid; grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px 8px; }
-  .battle-screen .cmd.has-bar > .cmd-head { grid-column: 1 / -1; }
-  .battle-screen .cmd.has-bar > .cmd-bar { grid-column: 1; grid-row: 2 / 4; grid-template-columns: minmax(0, 1fr); align-content: start; margin-top: 0; gap: 4px; overflow-y: auto; min-height: 0; }
-  .battle-screen .cmd.has-bar > .cmd-body { grid-column: 2; grid-row: 2; }
-  .battle-screen .cmd.has-bar > .cmd-foot { grid-column: 2; grid-row: 3; }
-  .battle-screen .cmd-bar .cmd-tab { justify-content: flex-start; gap: 6px; padding: 8px 8px; min-height: 40px; font-size: 0.8rem; letter-spacing: 0; }
+  .battle-screen canvas.mapcanvas { max-height: calc(100vh - 46vh - 5.4em - 120px); }
 }
 button.linkish { color: var(--ink); text-decoration: none; background: none; box-shadow: none; border: 0; padding: 0; font-family: var(--font-ui); cursor: pointer; }
 button.linkish:hover:not(:disabled) { color: var(--brass); background: none; }
@@ -506,3 +493,22 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 /* The timeline: wounds as a red bar under the stamina bar. */
 .initbar .tl-hurt { display: block; height: 3px; background: #1a0d0d; margin-top: 1px; }
 .initbar .tl-hurt i { display: block; height: 100%; background: #ff5a4a; }
+
+/* The pane (2026-12-15): weapon chips, the target, the actions two by two (a tap does it), or one button's list. */
+.battle-screen .cmd-weapons { display: flex; gap: 4px; }
+.battle-screen .wpn-chip { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 6px; font-size: 0.74rem; color: var(--muted); }
+.battle-screen .wpn-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.battle-screen .wpn-chip.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.battle-screen .cmd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.battle-screen .cmd-grid .cmd-tab { position: relative; flex-direction: row; justify-content: flex-start; gap: 6px; padding: 6px 8px; min-height: 38px; font-size: 0.8rem; color: var(--ink); }
+.battle-screen .cmd-grid .cmd-tab svg { flex: none; }
+.battle-screen .cmd-grid .cmd-tab .nm { flex: 1 1 auto; text-align: left; }
+.battle-screen .cmd-grid .cmd-tab .cost { flex: none; font-size: 0.68rem; color: var(--muted); }
+.battle-screen .cmd-grid .cmd-tab.on .cost { color: var(--accent); }
+.battle-screen .cmd-grid .cmd-tab kbd, .battle-screen .act-line kbd { position: absolute; top: 0; right: 2px; padding: 0; font-size: 0.5rem; border: 0; background: none; opacity: 0.55; }
+.battle-screen .cmd-grid .cmd-tab:disabled { opacity: 0.25; cursor: default; }
+.battle-screen .cmd-list { display: flex; flex-direction: column; gap: 3px; }
+.battle-screen .cmd-list-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.battle-screen .cmd-back { padding: 4px 10px; font-size: 0.78rem; }
+.battle-screen .cmd-list .act-line { position: relative; grid-template-columns: minmax(0, 1fr) auto 0; min-height: 36px; }
+.battle-screen .tap-hint { margin: 0; padding: 5px 8px; font-size: 0.8rem; }

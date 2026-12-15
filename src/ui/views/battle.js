@@ -262,40 +262,8 @@
     return { wound, stamina, wear: Math.round(h.durLoss || 0), hit: h, text: (wound >= 0.1 || stamina ? `${wound >= 0.1 ? `wound ~${wound}` : ''}${wound >= 0.1 && stamina ? ', ' : ''}${stamina ? `~${stamina} stamina` : ''}` : 'armor stops it') + down + point };
   }
 
-  // The armor where a blow would land, in plain words: the piece, the odds a point gets through it (by the margin a
-  // blow nobody defends gets), and its state (Fine, Damaged, Broken by the share of durability left).
-  function armorLine(enc, chars, id, option, targetId, loc) {
-    const a = chars[id], t = chars[targetId];
-    if (!a || !t || !option) return null;
-    const L = G.CONFIG.locations;
-    const at = loc || (L && L.order.includes('torso') ? 'torso' : null);
-    const piece = at ? C.armorAt(t, at) : t.armor;
-    const nat = !piece && t.armor && t.armor.durability > 0 ? t.armor : null;
-    const p = piece || nat;
-    if (!p) return 'None';
-    const h = Combat.computeHit(a, t, Object.assign({}, option, at ? { aim: at } : {}), { distance: Combat.dist(enc.pos[id], enc.pos[targetId]) });
-    const name = (() => { try { return Items.itemName(p); } catch (e) { return p.name || p.type; } })() || 'Armor';
-    const max = (() => { try { return Items.armorMaxDurability(p); } catch (e) { return 0; } })();
-    const frac = max ? p.durability / max : 1;
-    const state = p.durability <= 0 ? 'Broken' : frac >= 2 / 3 ? 'Fine' : 'Damaged';
-    const gap = h.throughP == null ? '' : h.throughP >= 1 ? ' (pierced)' : ` (${Math.round(h.throughP * 100)}% through)`;
-    return `${name}${gap}, ${state}`;
-  }
 
-  // On hit as three numbers: what reaches the body (a wound to attributes), stamina, and wear on the armor.
-  function hitBoxes(prev) {
-    const box = (n, label, hint) => h('span', { class: 'hit-box' + (n ? '' : ' nil'), 'data-hint': hint }, h('b', { class: 'num' }, n ? `~${n}` : '–'), h('small', null, label));
-    return h('span', { class: 'hit-boxes' },
-      box(prev.wound, 'wound', 'The severity of the wound that gets past the armor (expected, 0 to 3)'),
-      box(prev.stamina, 'stam', 'Stamina the blow knocks out of them (expected)'),
-      box(prev.wear, 'wear', 'Durability the armor loses (expected)'));
-  }
 
-  // A blow's preview in a few words: what lands, and a gap's odds when the point needs one.
-  function shortHit(p) {
-    const gap = / gap: (\d+%)/.exec(p.text);
-    return `${p.wound >= 0.1 ? `wound ~${p.wound}` : p.stamina ? `~${p.stamina} stamina` : 'stopped'}${gap ? ` · gap ${gap[1]}` : / bursts/.test(p.text) ? ' · bursts' : ''}`;
-  }
 
   // ---- The odds (archive/docs/melee/history/PLAN-tuning.md step 7): Combat.foresee in words ------------------------------------------------
   const pct = (x) => `${Math.round(Math.max(0, Math.min(1, x)) * 100)}%`;
@@ -358,14 +326,6 @@
     return rows;
   }
 
-  // The odds as a row of the command panel: the line, the breakdown on hover (or tap the (i)).
-  function oddsRow(f, t) {
-    const rows = oddsBreakdown(f, t);
-    return h('div', { class: 'cmd-preview odds' + (f.drop >= 0.5 ? ' good' : '') },
-      h('span', { class: 'label' }, 'Odds'),
-      h('span', { class: 'odds-line', 'data-hint': rows.join(' ') }, oddsText(f)),
-      infoButton('The odds', () => rows.map((r) => h('p', null, r))));
-  }
 
   // A wounded fighter's wounds, e.g. "torso 2, bleeding 2 (−4 stamina a beat); arms 1" (null when unhurt).
   function woundText(c) {
@@ -500,12 +460,6 @@
   // A spent action (CONFIG.stamina.spent): more stamina than the fighter has; taken anyway, weaker.
   const SPENT_HINT = 'Spent: you haven\'t the stamina. Taken anyway, it leaves you at 1, and a blow lands softer and is easier to meet (a defence is harder to make).';
 
-  // A select with option groups: groups = [[label|null, [[value, label, disabled]]]].
-  function selectGroups(id, value, groups, onchange, attrs) {
-    const opt = ([v, label, disabled]) => h('option', { value: v, selected: String(v) === String(value), disabled: !!disabled }, label);
-    return h('select', Object.assign({ id, onchange: (e) => onchange(e.target.value) }, attrs || {}),
-      groups.filter((g) => g[1].length).map(([label, opts]) => (label ? h('optgroup', { label }, opts.map(opt)) : opts.map(opt))));
-  }
 
   function openInfo(title, body) {
     const box = h('div', { class: 'modal info-pop', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'info-title', onclick: (e) => e.stopPropagation() },
@@ -636,6 +590,19 @@
   const BAR = [['thrust', 'Thrust', 'sword'], ['swing', 'Swing', 'sword'], ['shoot', 'Shoot', 'eye'], ['cast', 'Cast', 'star'],
     ['maneuver', 'Maneuver', 'hand'], ['gear', 'Gear', 'pack'], ['other', 'Other', 'dots'], ['move', 'Move', 'boot']];
   const GEAR_ACTS = ['drawSidearm', 'readyPrimary', 'pickUp', 'dropWeapon', 'release', 'drink', 'bandage', 'cauterize'];
+  // The weapons with blows (not fists), for the chips at the pane's top; a blow's weapon key.
+  const MARTIAL = ['thrust', 'swing', 'shoot'];
+  const wkey = (e) => (e.weapon ? e.weapon.id : null);
+  function weaponsOf(model) {
+    const seen = new Map();
+    for (const k of MARTIAL) for (const e of model.by[k]) if (e.weapon && !seen.has(wkey(e))) seen.set(wkey(e), { key: wkey(e), name: Items.itemName(e.weapon), w: e.weapon });
+    return [...seen.values()];
+  }
+  // A button's ways: a blow's, only the chosen weapon's.
+  function bucket(model, k, weapon) {
+    const list = model.by[k] || [];
+    return MARTIAL.includes(k) && weapon ? list.filter((e) => !e.weapon || wkey(e) === weapon) : list;
+  }
   // A turn with no button chosen yet: a caster's on Cast, else the button of their first blow.
   function defaultType(model, c) {
     if (model.by.cast.length && C.skill(c, 'arcane')) return 'cast';
@@ -656,13 +623,15 @@
     if (!ui.cmd || ui.cmd.for !== id) {
       // A fighter's turn opens on the tab they last used; a caster's first turn on Magic.
       const last = ui.lastType && ui.lastType[id];
-      ui.cmd = { for: id, type: last || null, act: null, target: null, vs: '' };
-      // Knocked down: the turn opens on Stand up (the user, 2026-12-15).
-      const up = c.status.prone && model.by.other.find((e) => e.type === 'standUp');
-      if (up) { ui.cmd.type = 'other'; ui.cmd.act = up.key; }
+      ui.cmd = { for: id, type: last || null, act: null, target: null, vs: '', weapon: (ui.lastWeapon && ui.lastWeapon[id]) || null };
       if (!aiControlled(app, c)) runQueue(app, enc, id, model);
     }
     const cmd = ui.cmd;
+    // The weapon in use (the chips at the pane's top): Thrust, Swing and Shoot are its blows.
+    model.weapons = weaponsOf(model);
+    if (!model.weapons.some((w) => w.key === cmd.weapon)) cmd.weapon = model.weapons[0] ? model.weapons[0].key : null;
+    if (cmd.weapon) (ui.lastWeapon || (ui.lastWeapon = {}))[id] = cmd.weapon;
+    model.list = (k) => bucket(model, k, cmd.weapon);
     const has = (k) => (k === 'move' ? !!model.move : !!(model.by[k] && model.by[k].length));
     if (!cmd.type || !has(cmd.type)) cmd.type = defaultType(model, c);
     // Move is not kept: the next turn opens on the last kind of action.
@@ -670,7 +639,7 @@
     let entry = null;
     if (cmd.type && cmd.type !== 'move') {
       // The way last used under this button, if it can be taken; else the first that can.
-      const list = model.by[cmd.type];
+      const list = model.list(cmd.type).length ? model.list(cmd.type) : model.by[cmd.type];
       const mem = (ui.lastAct || (ui.lastAct = {}))[id] || (ui.lastAct[id] = {});
       entry = list.find((e) => e.key === cmd.act) || list.find((e) => e.key === mem[cmd.type] && e.affordable) || list.find((e) => e.affordable) || list[0] || null;
       cmd.act = entry ? entry.key : null;
@@ -791,6 +760,7 @@
     if (!e || !t || !tc || !C.isActive(tc)) return;
     const cmd = ui.cmd;
     Object.assign(cmd, { act: e.key, target: q.target });
+    if (e.weapon) cmd.weapon = wkey(e);
     cmd.type = Object.keys(model.by).find((k) => model.by[k].includes(e)) || cmd.type;
     if (t.inReach) { if (e.affordable !== false || e.kind === 'maneuver') setTimeout(() => declareEntry(app, enc, id, e, cmd), 0); return; }
     if (approachable(t) && q.tries < APPROACH_TRIES) { ui.queue[id] = q; setTimeout(() => approach(app, enc, id, e, cmd), 0); }
@@ -809,18 +779,6 @@
     return declare(app, enc, e.targets ? Object.assign({ actor: id, type: e.type, target: t }, e.option ? { option: e.option } : {}) : { actor: id, type: e.type, option: e.option });
   }
 
-  // Fatigue (CONFIG.fatigueSteps) adds a share to every action's ticks: shown when this action would leave the fighter
-  // tired, or more tired than they are.
-  function fatigueRow(c, stamina) {
-    if (!stamina || C.maxStamina(c) <= 0 || C.tireless(c)) return null;
-    const share = (st) => G.CONFIG.fatigueSteps.reduce((n, x) => (st / C.maxStamina(c) < x.below ? Math.max(n, x.share) : n), 0);
-    const now = share(c.stamina), after = share(Math.max(0, c.stamina - stamina));
-    if (!after) return null;
-    const steps = G.CONFIG.fatigueSteps.map((x) => `below ${Math.round(x.below * 100)}% stamina +${Math.round(x.share * 100)}%`).join(', ');
-    return h('div', { class: 'cmd-preview' + (after > now ? ' warn' : ''), title: `Tired, every action takes longer: ${steps}.` },
-      h('span', { class: 'label' }, 'Tired'),
-      h('span', null, `every action +${Math.round(after * 100)}% ticks${after > now ? ' (this makes it worse)' : ''}`));
-  }
 
   // The pane's head: who, their clock (the chosen action's ticks on it), stamina and preps carried.
   function paneHead(app, enc, id, legal, plan) {
@@ -858,34 +816,16 @@
     return h('span', { class: 'chip gear-warn' + (bad ? ' bad' : ''), title: ws.map((x) => x.text).join('; '), 'aria-label': ws.map((x) => x.text).join('; ') }, '⚠ ' + (ws.length === 1 ? ws[0].kind === 'arrows' ? ws[0].text : ws[0].kind : ws.length + ' gear'));
   }
 
-  function pane(cls, head, body, foot, bar) {
-    return h('section', { class: 'panel cmd' + (cls ? ' ' + cls : '') + (bar ? ' has-bar' : '') }, head, bar || null, h('div', { class: 'cmd-body' }, body), foot ? h('div', { class: 'cmd-foot' }, foot) : null);
+  function pane(cls, head, body, foot) {
+    return h('section', { class: 'panel cmd' + (cls ? ' ' + cls : '') }, head, h('div', { class: 'cmd-body' }, body), foot ? h('div', { class: 'cmd-foot' }, foot) : null);
   }
 
-  // What the chosen target would take if the blow lands, for the pane and the map's hover card.
-  function strikePreview(enc, chars, id, entry, targetId, loc) {
-    if (!entry || entry.kind !== 'strike' || !entry.option || entry.option.spell || !targetId) return null;
-    return blowPreview(enc, chars, { decl: { actor: id, target: targetId, type: 'strike', option: loc ? Object.assign({}, entry.option, { aim: loc }) : entry.option } });
-  }
+  const costShort = (e) => `${e.ticks}t${e.stamina ? ` ${e.stamina}${e.spent ? '!' : ''}st` : ''}`;
 
-  // The actions of a tab as a table, a block per group (a weapon, Maneuvers): the short name, then ticks and stamina in
-  // their own columns. One that can't be taken now is dimmed, with why on hover. A click picks it; the Do-it button at
-  // the foot takes it.
-  function actionButtons(list, cmd, rerender, info) {
-    const groups = [...new Set(list.map((e) => e.group))];
-    const named = groups.length > 1 || list.length > 4;
-    return h('div', { class: 'acts' },
-      h('div', { class: 'act-head' }, h('span', null, info || ''), h('span', null, 'Ticks'), h('span', null, 'St')),
-      groups.map((g) => [
-        named && g ? h('div', { class: 'act-group label' }, g) : null,
-        list.filter((e) => e.group === g).map((e) =>
-          h('button', { class: 'act-line' + (e.key === cmd.act ? ' on' : '') + (e.affordable ? '' : ' dim') + (e.spent ? ' spent' : ''), 'data-hint': !e.affordable ? `${e.label}: ${e.why}` : e.spent ? `${e.label}. ${SPENT_HINT}` : e.label, 'aria-pressed': e.key === cmd.act ? 'true' : 'false',
-            onmouseenter: () => hoverCost(e), onmouseleave: () => hoverCost(null), onfocus: () => hoverCost(e), onblur: () => hoverCost(null),
-            onclick: () => { cmd.act = e.key; cmd.castAt = null; rerender(); } },
-          h('span', { class: 'nm' }, e.short || e.label), h('span', { class: 'num', title: e.lead ? `lands after ${e.lead}` : null }, e.lead ? `${e.ticks}·${e.lead}` : String(e.ticks)), h('span', { class: 'num' + (e.spent ? ' spent' : ''), title: e.spent ? SPENT_HINT : null }, e.stamina ? `${e.stamina}${e.spent ? '!' : ''}` : '–'))),
-      ]));
-  }
-
+  // The pane (the user, 2026-12-15: smaller than the map; no odds, no Do-it): the weapon chips, the target, then the
+  // actions in two columns (1-8). A button with one way does it at once; with several (Cast, Maneuver, Gear, Other, a
+  // weapon's two thrusts) it opens their list in its place, and a line there does it. A way whose target is not the one
+  // chosen picks its first target instead, and the next tap does it.
   function declarePanel(app, enc, legal, sync) {
     const chars = app.state.characters;
     const ui = bui(app);
@@ -899,113 +839,121 @@
     }
     const { model, entry } = sync;
     const cmd = ui.cmd;
-    // The cost on the clock: a square picked to move to, else the chosen action.
-    const planAP = cmd.moveTo && app.ui.lastReach && app.ui.lastReach[cmd.moveTo.x + ',' + cmd.moveTo.y] != null ? { ticks: app.ui.lastReach[cmd.moveTo.x + ',' + cmd.moveTo.y], lead: 0 } : entry && entry.affordable ? { ticks: entry.ticks, lead: entry.lead } : null;
+    const moveAP = cmd.moveTo && app.ui.lastReach ? app.ui.lastReach[cmd.moveTo.x + ',' + cmd.moveTo.y] : null;
+    const planAP = moveAP != null ? { ticks: moveAP, lead: 0 } : entry && entry.affordable ? { ticks: entry.ticks, lead: entry.lead } : null;
     const head = paneHead(app, enc, id, legal, planAP);
     const rerender = () => app.render();
-    // The bar: the same buttons in the same places every turn (1-8). A second press of the chosen button does it.
-    let goNow = null;
-    const tabs = h('div', { class: 'cmd-bar', role: 'toolbar', 'aria-label': 'Actions' }, model.types.map(([k, label, ic, can, n], i) =>
-      h('button', { class: 'cmd-tab' + (cmd.type === k ? ' on' : '') + (can ? '' : ' dim'), disabled: !n, 'aria-pressed': cmd.type === k ? 'true' : 'false',
-        title: `${label} (${i + 1})${n > 1 ? `: ${n} ways` : ''}${cmd.type === k && k !== 'move' ? '. Again to do it' : ''}`,
-        onclick: () => {
-          if (!n) return;
-          if (cmd.type === k && goNow) { goNow(); return; }
-          cmd.type = k; cmd.act = null; cmd.moveTo = null; cmd.castAt = null; rerender();
-        } },
-      UI.icon ? UI.icon(ic, 16) : null, h('span', null, label), h('kbd', null, String(i + 1)))));
+    const list = (k) => (model.list ? model.list(k) : model.by[k] || []);
+    // Do a way, or (its target not chosen) choose its first target and wait for the next tap.
+    const doEntry = (e) => {
+      cmd.act = e.key; cmd.castAt = null; cmd.moveTo = null;
+      if (e.square) { rerender(); return; }
+      // A blow never goes to a friend unasked: one chosen for a spell is dropped for the foe a blow would pick.
+      const tc = cmd.target && chars[cmd.target];
+      if (e.targets && (!e.targets.some((t) => t.id === cmd.target) || (e.kind === 'strike' && !e.option.spell && tc && tc.side === c.side))) {
+        cmd.target = null; cmd.armed = e.key; rerender();
+        if (!e.targets.length) toast('No one in sight');
+        return;
+      }
+      const tt = e.targets && e.targets.find((t) => t.id === cmd.target);
+      if (!e.affordable && !(approachable(tt) && model.move)) { toast(e.why || 'Not possible now'); rerender(); return; }
+      cmd.armed = null;
+      declareEntry(app, enc, id, e, cmd);
+    };
+    const press = (k) => {
+      cmd.moveTo = null; cmd.castAt = null;
+      if (k === 'move') { cmd.type = 'move'; cmd.open = null; rerender(); return; }
+      const ways = list(k);
+      if (!ways.length) return;
+      cmd.type = k;
+      if (ways.length > 1) { cmd.open = k; cmd.act = null; rerender(); return; }
+      doEntry(ways[0]);
+    };
     const rows = [];
-    // Down on the ground: Stand up as a button of its own, whatever else is chosen (U).
+    // Down on the ground: Stand up first, whatever else (U).
     const upE = c.status.prone && model.by.other.find((e) => e.type === 'standUp');
-    if (upE && entry !== upE) rows.push(h('button', { class: 'stand-up primary', title: 'You are prone: stand up (U)', onclick: () => declareEntry(app, enc, id, upE, cmd) },
-      h('span', null, 'Stand up'), h('span', { class: 'cost' }, costText(upE.ticks, upE.stamina, upE.sp, upE.spent, upE.lead))));
-    const field = (label, el, extra, cls) => h('label', { class: 'pick' + (cls ? ' ' + cls : '') }, h('span', { class: 'label' }, label), el, extra || null);
-    const info = entry ? infoButton(entry.label, () => entryInfo(app, enc, c, entry)) : null;
-    if (cmd.type === 'move') rows.push(h('p', { class: 'muted small tap-hint' }, `Click a square on the map, up to ${model.move.move.maxSquares} squares; again to go.`));
-    else if (cmd.type) {
-      const list = model.by[cmd.type];
-      // One way: its name and cost on the button at the foot. Several: a list to pick from.
-      rows.push(list.length > 1 ? actionButtons(list, cmd, rerender, info) : h('div', { class: 'cmd-one' }, h('span', null, entry ? entry.label : ''), info));
-    }
-    // What the action is aimed at.
+    if (upE) rows.push(h('button', { class: 'stand-up primary', title: 'You are prone: stand up (U)', onclick: () => declareEntry(app, enc, id, upE, cmd) },
+      h('span', null, 'Stand up'), h('span', { class: 'cost' }, costShort(upE))));
+    // The weapons in hand: the blows under Thrust, Swing and Shoot are the chosen one's.
+    if (model.weapons && model.weapons.length) rows.push(h('div', { class: 'cmd-weapons', role: 'group', 'aria-label': 'Weapon' }, model.weapons.map((w) =>
+      h('button', { class: 'wpn-chip' + (w.key === cmd.weapon ? ' on' : ''), 'aria-pressed': w.key === cmd.weapon ? 'true' : 'false', title: w.name,
+        onclick: () => { if (cmd.weapon === w.key) return; cmd.weapon = w.key; cmd.act = null; if (MARTIAL.includes(cmd.open)) cmd.open = null; rerender(); } },
+      UI.icon ? UI.icon('sword', 14) : null, h('span', null, w.name)))));
+    // The target: a tap on the map, or stepped through here (Tab).
     let target = null;
-    let oddsFoot = null; // the odds line, at the foot over the button that does it (always in view, a phone too)
-    if (entry && entry.targets) {
+    if (entry && entry.targets && cmd.type !== 'move') {
       target = entry.targets.find((t) => t.id === cmd.target) || null;
-      // The target: a click on the map, or stepped through here (Tab).
       const ts = entry.targets, at = ts.indexOf(target);
       const step = (d) => { cmd.target = ts[at < 0 ? 0 : (at + d + ts.length) % ts.length].id; cmd.moveTo = null; rerender(); };
-      const tname = target ? `${chars[target.id].name}${target.distance != null ? ` · ${target.distance} sq` : ''}${target.inReach ? '' : target.tooClose ? ' · too close' : ' · far'}` : 'Click a figure on the map';
-      rows.push(h('div', { class: 'pick target-pick' }, h('span', { class: 'label' }, 'Target'),
-        h('div', { id: 'cmd-target', class: 'tgt-strip' },
-          ts.length > 1 ? h('button', { class: 'tgt-prev small', type: 'button', title: 'Previous target (Shift+Tab)', 'aria-label': 'Previous target', onclick: () => step(-1) }, '◀') : null,
-          h('span', { class: 'tgt-name' + (ts.length ? '' : ' muted') }, ts.length ? tname : 'No one in sight'),
-          ts.length > 1 ? h('button', { class: 'tgt-next small', type: 'button', title: 'Next target (Tab)', 'aria-label': 'Next target', onclick: () => step(1) }, '▶') : null)));
-      // Where it goes: the AI's pick (autoAim); the odds and the armor line are for that place.
-      const loc = autoAim(enc, chars, id, entry, cmd.target);
-      const prev = strikePreview(enc, chars, id, entry, cmd.target, loc);
-      // The odds (step 7): lands, what a hit takes, drops them; the breakdown on hover or the (i). Shown at the foot.
-      const f = prev ? foreseeBlow(enc, chars, id, cmd.target, loc ? Object.assign({}, entry.option, { aim: loc }) : entry.option) : null;
-      if (f) oddsFoot = oddsRow(f, chars[cmd.target]);
-      else if (prev) rows.push(h('div', { class: 'cmd-preview hit' }, h('span', { class: 'label', 'data-hint': `If it lands, through their armor: ${prev.text}` }, 'On hit'), hitBoxes(prev)));
-      const arm = prev ? armorLine(enc, chars, id, entry.option, cmd.target, loc) : null;
-      if (arm) rows.push(h('div', { class: 'cmd-preview nil' }, h('span', { class: 'label' }, 'Armor'), h('span', null, loc ? `${G.CONFIG.locations.names[loc] || loc}: ${arm}` : arm)));
-    } else if (entry && (entry.kind === 'guard' || entry.kind === 'ready')) {
-      const vs = legal.guardAgainst.includes(cmd.vs) ? cmd.vs : '';
-      rows.push(field('Against', UI.select('cmd-vs', vs, [['', 'The next attack']].concat(legal.guardAgainst.map((o) => [o, chars[o].name])), (v) => { cmd.vs = v; rerender(); })));
+      const tname = target ? `${chars[target.id].name}${target.distance != null ? ` · ${target.distance} sq` : ''}${target.inReach ? '' : target.tooClose ? ' · too close' : ' · far'}` : 'Tap a figure on the map';
+      rows.push(h('div', { id: 'cmd-target', class: 'tgt-strip' },
+        ts.length > 1 ? h('button', { class: 'tgt-prev small', type: 'button', title: 'Previous target (Shift+Tab)', 'aria-label': 'Previous target', onclick: () => step(-1) }, '◀') : null,
+        h('span', { class: 'tgt-name' + (ts.length ? '' : ' muted') }, ts.length ? tname : 'No one in sight'),
+        ts.length > 1 ? h('button', { class: 'tgt-next small', type: 'button', title: 'Next target (Tab)', 'aria-label': 'Next target', onclick: () => step(1) }, '▶') : null));
     }
-    const tired = entry ? fatigueRow(c, entry.stamina) : null;
-    if (tired) rows.push(tired);
-    if (entry && cmd.type === 'cast') rows.push(h('div', { class: 'cmd-preview' }, h('span', { class: 'label' }, 'Cost'), h('span', null, costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)), info));
-
-    // The button that does it, and Wait: always at the foot of the pane.
-    // Moving: a square clicked on the map (a second click there, or this button, confirms).
-    let go = null;
-    const moveAP = cmd.moveTo && app.ui.lastReach ? app.ui.lastReach[cmd.moveTo.x + ',' + cmd.moveTo.y] : null;
+    const open = cmd.open && list(cmd.open).length > 1 ? cmd.open : null;
+    if (!open) {
+      cmd.open = null;
+      rows.push(h('div', { class: 'cmd-grid', role: 'toolbar', 'aria-label': 'Actions' }, model.types.map(([k, label, ic], i) => {
+        const ways = k === 'move' ? (model.move ? [model.move] : []) : list(k);
+        const one = k !== 'move' && ways.length === 1 ? ways[0] : null;
+        const can = k === 'move' ? !!model.move : ways.some((e) => e.affordable || (e.targets && e.targets.some(approachable)));
+        return h('button', { class: 'cmd-tab pick-btn' + (cmd.type === k ? ' on' : '') + (can ? '' : ' dim'), disabled: !ways.length, 'aria-pressed': cmd.type === k ? 'true' : 'false',
+          title: `${one ? one.label : label} (${i + 1})${one && one.why ? `: ${one.why}` : ways.length > 1 ? `: ${ways.length} ways` : ''}`,
+          onmouseenter: () => hoverCost(one), onmouseleave: () => hoverCost(null),
+          onclick: () => press(k) },
+        UI.icon ? UI.icon(ic, 16) : null, h('span', { class: 'nm' }, label), h('span', { class: 'cost num' }, one ? costShort(one) : ways.length > 1 ? '▸' : ''), h('kbd', null, String(i + 1)));
+      })));
+    } else {
+      const ways = list(open), label = (model.types.find((t) => t[0] === open) || [])[1];
+      const groups = [...new Set(ways.map((e) => e.group))];
+      let n = 0;
+      rows.push(h('div', { class: 'cmd-list' },
+        h('div', { class: 'cmd-list-head' },
+          h('button', { class: 'cmd-back', title: 'Back (Esc)', onclick: () => { cmd.open = null; rerender(); } }, '◀ ' + label),
+          entry && ways.includes(entry) ? infoButton(entry.label, () => entryInfo(app, enc, c, entry)) : null),
+        groups.map((g) => [
+          groups.length > 1 && g ? h('div', { class: 'act-group label' }, g) : null,
+          ways.filter((e) => e.group === g).map((e) => {
+            n += 1;
+            return h('button', { class: 'act-line pick-btn' + (e.key === cmd.act ? ' on' : '') + (e.affordable ? '' : ' dim') + (e.spent ? ' spent' : ''), 'data-hint': !e.affordable ? `${e.label}: ${e.why}` : e.spent ? `${e.label}. ${SPENT_HINT}` : e.label,
+              title: e.sp ? `${e.label}: ${e.sp}` : null,
+              onmouseenter: () => hoverCost(e), onmouseleave: () => hoverCost(null),
+              onclick: () => doEntry(e) },
+            h('span', { class: 'nm' }, e.short || e.label), h('span', { class: 'num' }, costShort(e)), n <= 9 ? h('kbd', null, String(n)) : h('span'));
+          }),
+        ])));
+    }
+    // What the map waits for.
+    let hint = null;
     if (cmd.moveTo && moveAP != null) {
       const risky = moveHazards(app, enc, id, cmd.moveTo).length && cmd.hazardOk !== cmd.moveTo.x + ',' + cmd.moveTo.y;
-      go = h('button', { class: 'primary', onclick: () => declareMove(app, enc, id, cmd.moveTo, cmd, rerender) },
-        h('span', null, risky ? 'Move here (hazard)' : cmd.hazardOk ? 'Move here anyway' : 'Move here'), h('span', { class: 'cost' }, `${moveAP}t`));
-    } else if (entry) {
-      const far = approachable(target) && !!model.move;
-      // Closing in: the move's ticks first, then the action's (not yet in reach after one move: said so).
-      const walk = far ? approachSquare(app, enc, id, entry, target.id) : null;
-      const walkText = walk ? `move ${walk.ticks}t${walk.there ? ', then ' : ' (still short)'}` : '';
-      const blocked = (!entry.affordable && !far) || (entry.targets && !target);
-      const name = entry.label.split(' · ')[0].replace(/\s*\(.*\)$/, '');
-      go = entry.square && cmd.castAt
-        ? h('button', { class: 'primary', onclick: () => declare(app, enc, { actor: id, type: 'cast', option: entry.option, at: cmd.castAt }) },
-          h('span', null, `${name} here`), h('span', { class: 'cost' }, costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)))
-        : entry.square
-        ? h('span', { class: 'tap-hint' }, 'Click a square on the map')
-        : entry.targets && entry.targets.length && !target && app.hooks && app.hooks.choose
-        ? h('span', { class: 'tap-hint' }, 'Click a target on the map')
-        : h('button', { class: 'primary', disabled: blocked, title: entry.why || 'Enter', onclick: () => declareEntry(app, enc, id, entry, cmd) },
-          h('span', null, target ? `${far ? 'Close in, ' + name.toLowerCase() : name} → ${chars[target.id].name}` : name), h('span', { class: 'cost' }, walk && !walk.there ? walkText : walkText + costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)));
-    }
-    if (go && go.tagName === 'BUTTON' && !go.disabled) goNow = () => go.click();
-    // The pane's list keeps its scroll through re-renders (a new target, a new spell); a new button starts it at the top.
-    const scrollKey = id + '|' + cmd.type;
+      hint = `${risky ? 'Hazard on the way. ' : ''}Tap the square again to move · ${moveAP}t`;
+    } else if (cmd.type === 'move' && model.move) hint = `Tap a square on the map, up to ${model.move.move.maxSquares} squares; again to go.`;
+    else if (entry && entry.square && (open || cmd.act === entry.key)) hint = cmd.castAt ? `Tap the square again: ${entry.short || entry.label}` : `Tap a square on the map: ${entry.short || entry.label}`;
+    else if (entry && cmd.armed === entry.key && entry.targets && entry.targets.length) hint = `${entry.short || entry.label}: ${target ? `${chars[target.id].name}, tap it again` : 'tap a target'}`;
+    if (hint) rows.push(h('p', { class: 'tap-hint' }, hint));
+    // The list keeps its scroll through re-renders (a new target); a new button starts it at the top.
+    const scrollKey = id + '|' + (open || cmd.type);
     if (typeof document !== 'undefined' && typeof setTimeout === 'function') {
       setTimeout(() => {
-        const body = document.querySelector('.cmd.has-bar .cmd-body');
+        const body = document.querySelector('.cmd .cmd-body');
         if (!body) return;
         body.scrollTop = ui.scroll && ui.scroll.key === scrollKey ? ui.scroll.top : 0;
         body.onscroll = () => { ui.scroll = { key: scrollKey, top: body.scrollTop }; };
       }, 0);
     }
     return pane('', head, rows, [
-      oddsFoot,
-      go ? h('div', { class: 'cmd-go' }, go) : null,
       h('div', { class: 'cmd-end' },
         h('button', { class: 'end', title: 'Let time pass until the next thing happens; you can still react (E)', onclick: () => finishTurn(app, enc, id) }, 'Wait'),
         repeatButton(app, enc, id),
         infoButton('The clock', () => [
-          model.move ? h('p', null, `To move, click a square on the map (up to ${model.move.move.maxSquares} squares in one move): a silhouette shows where you would stand and the ticks it takes; click it again to go. Walls are walked around; rough ground costs more. Stepping into a foe's reach, out of it, or twice within it lets them strike at you; one step within it is free.`) : null,
+          model.move ? h('p', null, `To move, tap a square on the map (up to ${model.move.move.maxSquares} squares in one move): a silhouette shows where you would stand and the ticks it takes; tap it again to go. Walls are walked around; rough ground costs more. Stepping into a foe's reach, out of it, or twice within it lets them strike at you; one step within it is free.`) : null,
+          h('p', null, 'A button does its action at once, on the target shown; tapping a figure on the map picks it, and tapping it again does the chosen action. A button with ▸ opens its list.'),
           h('p', null, 'Every fighter has a clock. Whoever\'s clock is lowest acts next, one action at a time; its ticks go on your clock. A heavy action (a two-handed or power blow, a drawn bow, a gathered spell) lands only when its lead is up, and others act in between.'),
           h('p', null, `A reaction (a block, parry or dodge when a blow comes, a strike at a foe entering your reach, leaving it or stepping twice in it) puts its ticks on your clock too. More than ${G.CONFIG.clock.overreach} ticks ahead of now, you can't react at all.`),
           h('p', null, 'Wait lets time pass until the next thing happens (another\'s action, a blow landing, a beat); R repeats your last action.')])),
-    ], tabs);
+    ]);
   }
 
   // Repeat the fighter's last action (the R key), if it can still be taken as it was.

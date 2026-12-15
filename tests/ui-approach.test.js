@@ -9,6 +9,7 @@ for (const f of ['ui/dom', 'ui/dice', 'ui/views/roster', 'ui/views/battle', 'ui/
 const { UI, World, Rand, Combat } = B;
 const Game = UI.Game;
 const find = (sel) => fake.doc.getElementById('app').querySelector(sel);
+const all = (sel) => fake.doc.getElementById('app').querySelectorAll(sel);
 
 test('ui: a strike at a foe out of reach moves into reach and then strikes', async () => {
   Rand.seed(11);
@@ -37,10 +38,11 @@ test('ui: a strike at a foe out of reach moves into reach and then strikes', asy
         if (far) {
           ui.cmd.target = far.id;
           Game.render();
-          const go = find('.cmd-go button.primary');
-          assert.match(go.textContent, /Close in/); assert.match(go.textContent, /move \d+t/);
+          // The button of this blow (a tap does it), or its line in the button's list.
+          const model = sync.model, k = model.types.findIndex(([x]) => x !== 'move' && model.list(x).includes(e));
           const before = Object.assign({}, enc.pos[id]);
-          go.click();
+          if (model.list(model.types[k][0]).length === 1) all('.cmd-grid .cmd-tab')[k].click();
+          else { all('.cmd-grid .cmd-tab')[k].click(); Game.render(); all('.act-line').find((b) => b.querySelector('.nm').textContent === (e.short || e.label)).click(); }
           await new Promise((r) => realTimeout(r, 0));
           assert.notDeepEqual(enc.pos[id], before, 'moved');
           closed = id;
@@ -50,6 +52,10 @@ test('ui: a strike at a foe out of reach moves into reach and then strikes', asy
       if (closed !== id) find('.cmd-foot .end') && find('.cmd-foot .end').click();
     }
     assert.ok(closed, 'a hero closed in on a far foe');
+    // The blow may end the fight before the loop sees the turn: the fight's record says.
+    const enc = w.battle ? w.battle.enc : Game.ui.fight && Game.ui.fight.enc;
+    const mine = enc ? enc.decls.filter((d) => d.actor === closed) : [];
+    if (!struck) struck = mine.findIndex((d) => d.type === 'strike') > mine.findIndex((d) => d.type === 'move');
     assert.ok(struck, 'and struck when its clock came up');
   } finally { globalThis.setTimeout = realTimeout; }
 });

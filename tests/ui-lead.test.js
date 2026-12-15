@@ -1,4 +1,4 @@
-// The action bar (fixed buttons, 1-8) and lead mode: the player runs one hero, the AI the rest (the user, 2026-12-14).
+// The action grid (fixed buttons, 1-8; a tap does it) and lead mode: the player runs one hero, the AI the rest (the user, 2026-12-14).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fake = require('./fakedom.js');
@@ -51,30 +51,26 @@ async function fight(setup, onHuman, max) {
   } finally { globalThis.setTimeout = realTimeout; }
 }
 
-test('ui: the action bar has eight fixed buttons; a second press of the chosen one does it', async () => {
+test('ui: the pane has weapon chips and eight fixed buttons; one tap of a blow does it', async () => {
   Rand.seed(5);
   Game.newGame(World.presetParty());
   for (const c of World.party(Game.world)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
   let pressed = false;
   await fight(null, (app, enc, id, c, ui) => {
-    const bar = all('.cmd-bar .cmd-tab');
+    const bar = all('.cmd-grid .cmd-tab');
     assert.equal(bar.length, 8, 'eight buttons');
-    assert.deepEqual(bar.map((b) => b.textContent.replace(/\d$/, '')), ['Thrust', 'Swing', 'Shoot', 'Cast', 'Maneuver', 'Gear', 'Other', 'Move']);
-    assert.ok(!find('.cmd-body select'), 'no dropdown in the pane');
+    assert.deepEqual(bar.map((b) => b.querySelector('.nm').textContent), ['Thrust', 'Swing', 'Shoot', 'Cast', 'Maneuver', 'Gear', 'Other', 'Move']);
+    assert.ok(!find('.cmd-body select') && !find('.cmd-go') && !find('.odds'), 'no dropdown, no Do-it, no odds');
+    assert.ok(all('.cmd-weapons .wpn-chip').length >= 1, 'the weapons at the top');
     const model = Game.ui.bs.sync.model;
-    const k = ['swing', 'thrust'].find((x) => model.by[x].some((e) => e.affordable));
+    const k = ['thrust', 'swing'].find((x) => model.list(x).length === 1 && model.list(x)[0].affordable);
     if (!k) { find('.cmd-foot .end').click(); return; }
-    const btn = bar[k === 'swing' ? 1 : 0];
-    btn.click();
-    assert.equal(ui.cmd.type, k);
-    Game.render();
-    assert.ok(Game.ui.bs.sync.model.by[k].includes(Game.ui.bs.sync.entry), 'the chosen way is one of the button\'s');
     const before = enc.decls.length + (ui.lastDecl ? Object.keys(ui.lastDecl).length : 0);
-    all('.cmd-bar .cmd-tab')[k === 'swing' ? 1 : 0].click();
+    bar[k === 'swing' ? 1 : 0].click();
     pressed = (ui.busy || enc.decls.length + (ui.lastDecl ? Object.keys(ui.lastDecl).length : 0) > before || Combat.currentActor(enc) !== id);
     return 'stop';
   }, 3000);
-  assert.ok(pressed, 'the second press took the action');
+  assert.ok(pressed, 'one press took the action');
 });
 
 test('ui: lead mode — the player is asked only for the lead; the AI acts for the others; taking over switches', async () => {
@@ -105,7 +101,7 @@ test('ui: lead mode — the player is asked only for the lead; the AI acts for t
   for (const id of never) assert.ok(!asked.has(id), 'and was never the player\'s');
 });
 
-test('ui: a prone hero\'s turn opens on Stand up, which stays a button of its own; wounds are one short chip', async () => {
+test('ui: a prone hero has Stand up at the pane\'s top; wounds are one short chip', async () => {
   Rand.seed(9);
   Game.newGame(World.presetParty());
   const w = Game.world;
@@ -114,14 +110,11 @@ test('ui: a prone hero\'s turn opens on Stand up, which stays a button of its ow
   let seen = false;
   await fight((ww) => { for (const c of World.party(ww)) c.status.prone = true; UI.Views.battleParts.bui(Game.ui.bs.app).cmd = null; }, (app, enc, id, c, ui) => {
     if (!c.status.prone) { find('.cmd-foot .end').click(); return; }
-    assert.equal(Game.ui.bs.sync.entry.type, 'standUp', 'Stand up chosen');
-    assert.match(find('.cmd-go .primary').textContent, /Stand up/);
+    assert.match(find('.stand-up').textContent, /Stand up/);
     const chip = find('.cmd-head .wound-chip');
     assert.ok(chip && /^Wounds \d+\/\d+$/.test(chip.textContent), 'the wound chip is short');
     assert.ok(find('.cmd-head .prone-chip'), 'prone marked');
-    all('.cmd-bar .cmd-tab')[0].click();
-    Game.render();
-    assert.ok(find('.stand-up'), 'Stand up stays on offer under another button');
+    find('.stand-up').click();
     seen = true;
     return 'stop';
   }, 3000);

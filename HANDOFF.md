@@ -20,7 +20,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
 3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness new), §2 play notes (P8: Drink,
    dark fights unclicked).
-4. Action bar, lead mode, auto aim, phone pass are built (2026-12-14/15; R28 now asks if `bestAim` is good enough; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),
+4. Action grid, lead mode, auto aim, phone pass, compact pane (a tap acts, no odds/Do-it) are built (2026-12-14/15; R28 now asks if `bestAim` is good enough; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),
    then N7's companion AI pass; a real-time driver only if P11 says so.
 
 ## Tracks

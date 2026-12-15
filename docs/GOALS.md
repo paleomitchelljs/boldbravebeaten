@@ -29,7 +29,7 @@ What each track is for. Game aims: `CLAUDE.md` "Aims". Steps: each track's `BUIL
 - Targets: first blow wins 50-60% of mirrors; ≤ 0.5 heroes dead a fight; a lone hero falls to 3-4 foes; ≥ ⅓ of
   humanoid fights end by break or yield; each damage kind best on its own ground.
 - Combat UI as Baldur's Gate 3 (the user, 2026-12-12): choose the action; the move to make it is queued for you.
-- One ruleset, two ways to command (the user, 2026-12-14): run the whole party, or lead one hero with the rest by the AI and switch at will. A fixed action bar, menus only under the button that needs one. No aim to pick: a hero's blow goes where the AI would aim it. Real-time mode: decide after play (ISSUES P11).
+- One ruleset, two ways to command (the user, 2026-12-14): run the whole party, or lead one hero with the rest by the AI and switch at will. A small fixed pane: the weapons on top, eight buttons two by two, a tap does it; a list only under a button with several ways. No aim to pick: a hero's blow goes where the AI would aim it. Real-time mode: decide after play (ISSUES P11).
 
 ## Magic and items (`docs/magic/`)
 - Prepared spells (`OVERHAUL.md`, the user 2026-12-09): spells known, prepped out of a fight from components, cast
