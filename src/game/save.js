@@ -185,7 +185,7 @@
     upgrade(w);
     for (const id of Object.keys(w.chars)) G.Character.normalize(w.chars[id]);
     if (w.battle) for (const id of Object.keys(w.battle.foes || {})) G.Character.normalize(w.battle.foes[id]);
-    w.settings = Object.assign({ autoRoll: 'all', aiEnemies: true, gmView: false }, w.settings || {});
+    w.settings = Object.assign({ autoRoll: 'all', aiEnemies: true, gmView: false, command: 'party' }, w.settings || {});
     w.secrets = w.secrets || [];
     w.npcs = w.npcs || {};
     w.maps = w.maps || {};

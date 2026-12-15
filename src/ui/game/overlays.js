@@ -142,7 +142,12 @@
         h('div', { class: 'row' }, h('button', { onclick: () => download(`bbb-day${w.day}.json`, G.Save.serialize(w)) }, 'Export save file'))),
       h('section', { class: 'stack tight' }, h('h3', null, 'Play'),
         h('label', { class: 'inline', for: 'hero-mode', title: 'The party hits harder, takes less from each blow and gets its breath back faster. No one in it can die: a blow that would kill knocks them out instead.' },
-          h('input', { id: 'hero-mode', type: 'checkbox', checked: !!w.hero, onchange: (e) => { w.hero = e.target.checked; World.syncHero(w); game.save(); toast(w.hero ? 'Hero mode on' : 'Hero mode off'); } }), 'Hero mode (easier: no one in the party can die)')),
+          h('input', { id: 'hero-mode', type: 'checkbox', checked: !!w.hero, onchange: (e) => { w.hero = e.target.checked; World.syncHero(w); game.save(); toast(w.hero ? 'Hero mode on' : 'Hero mode off'); } }), 'Hero mode (easier: no one in the party can die)'),
+        // Who you run in a fight (Battle.lead): every hero, or one with the rest by the AI.
+        h('label', { class: 'pick' }, h('span', { class: 'label' }, 'In a fight'),
+          UI.select('set-command', w.settings.command || 'party', [['party', 'Run the whole party'], ['lead', 'Lead one hero, the AI runs the rest']], (v) => { w.settings.command = v; game.save(); game.openOverlay('menu'); })),
+        w.settings.command === 'lead' ? h('label', { class: 'pick' }, h('span', { class: 'label' }, 'Lead'),
+          UI.select('set-lead', w.settings.lead || '', [['', 'The first on their feet']].concat(World.party(w).map((c) => [c.id, c.name])), (v) => { w.settings.lead = v || null; game.save(); })) : null),
       h('section', { class: 'stack tight' }, h('h3', null, 'Other'),
         h('div', { class: 'row' },
           h('button', { onclick: () => game.openOverlay('orders') }, 'Reaction orders'),

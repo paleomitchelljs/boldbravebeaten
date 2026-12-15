@@ -15,8 +15,10 @@
     return app.ui.battle || (app.ui.battle = { mode: null, pending: null, placeSel: null, lootTo: '', removeDefeated: true });
   }
 
+  // The AI runs a fighter set to auto, and in lead mode every hero but the one the player leads (Battle.aiRuns).
   function aiControlled(app, c) {
-    return app.state.settings.aiEnemies && c.control === 'auto';
+    if (!app.state.settings.aiEnemies) return false;
+    return c.control === 'auto' || !!(G.Battle && G.Battle.aiRuns && G.Battle.aiRuns(app.state, c));
   }
 
   function occupantAt(enc, chars, x, y) {
@@ -615,14 +617,33 @@
       }
     }
     const move = legal.move ? { key: 'move', kind: 'move', label: 'Move', ticks: C.moveTicks(c, 1), lead: 0, stamina: legal.move.stamina, spent: !!legal.move.spent, affordable: true, move: legal.move } : null;
-    // The tabs: [key, label, icon, any affordable].
-    const types = [];
+    // The bar (the user, 2026-12-14): fixed buttons in a fixed order, a kind of action each. A button with several ways
+    // (two weapons' thrusts, the spells by school) lists them under the bar when chosen.
+    const schools = G.CONFIG.magic.book.schools || {};
+    for (const e of magic) e.group = schools[e.option.spell.school || ''] || 'Other';
+    const by = { thrust: [], swing: [], shoot: [], cast: magic, maneuver: [], gear: [], other: [] };
+    for (const e of martial) {
+      const m = e.option.motion;
+      (e.option.unarmed ? by.maneuver : m === 'thrust' ? by.thrust : m === 'shoot' ? by.shoot : by.swing).push(e);
+    }
+    by.maneuver.push(...maneuver);
+    for (const e of other) (GEAR_ACTS.includes(e.type) ? by.gear : by.other).push(e);
     const ok = (list) => list.some((e) => e.affordable);
-    if (martial.length) types.push(['martial', 'Attack', 'sword', ok(martial)]);
-    if (maneuver.length) types.push(['maneuver', 'Maneuver', 'hand', ok(maneuver)]);
-    if (magic.length) types.push(['magic', 'Magic', 'star', ok(magic)]);
-    if (other.length) types.push(['other', 'Other', 'dots', ok(other)]);
-    return { martial, maneuver, magic, other, move, types };
+    // [key, label, icon, any affordable, how many]
+    const types = BAR.map(([k, label, ic]) => (k === 'move' ? [k, label, ic, !!move, move ? 1 : 0] : [k, label, ic, ok(by[k]), by[k].length]));
+    return { martial, maneuver, magic, other, move, by, types };
+  }
+  const BAR = [['thrust', 'Thrust', 'sword'], ['swing', 'Swing', 'sword'], ['shoot', 'Shoot', 'eye'], ['cast', 'Cast', 'star'],
+    ['maneuver', 'Maneuver', 'hand'], ['gear', 'Gear', 'pack'], ['other', 'Other', 'dots'], ['move', 'Move', 'boot']];
+  const GEAR_ACTS = ['drawSidearm', 'readyPrimary', 'pickUp', 'dropWeapon', 'release', 'drink', 'bandage', 'cauterize'];
+  // A turn with no button chosen yet: a caster's on Cast, else the button of their first blow.
+  function defaultType(model, c) {
+    if (model.by.cast.length && C.skill(c, 'arcane')) return 'cast';
+    const first = model.martial.find((e) => e.affordable && !e.option.unarmed) || model.martial.find((e) => e.affordable);
+    const k = first && ['thrust', 'swing', 'shoot', 'maneuver'].find((x) => model.by[x].includes(first));
+    if (k) return k;
+    const any = model.types.find((t) => t[3] && t[0] !== 'move') || model.types.find((t) => t[4] && t[0] !== 'move');
+    return any ? any[0] : model.move ? 'move' : null;
   }
 
   // Keep the chosen type and action valid, and set the map's highlighting to match: targets to
@@ -635,18 +656,22 @@
     if (!ui.cmd || ui.cmd.for !== id) {
       // A fighter's turn opens on the tab they last used; a caster's first turn on Magic.
       const last = ui.lastType && ui.lastType[id];
-      ui.cmd = { for: id, type: last || (model.magic.length && C.skill(c, 'arcane') ? 'magic' : null), act: null, target: null, vs: '' };
+      ui.cmd = { for: id, type: last || null, act: null, target: null, vs: '' };
       if (!aiControlled(app, c)) runQueue(app, enc, id, model);
     }
     const cmd = ui.cmd;
-    if (!model.types.some((t) => t[0] === cmd.type)) cmd.type = model.types[0] ? model.types[0][0] : null;
-    if (cmd.type) (ui.lastType || (ui.lastType = {}))[id] = cmd.type;
+    const has = (k) => (k === 'move' ? !!model.move : !!(model.by[k] && model.by[k].length));
+    if (!cmd.type || !has(cmd.type)) cmd.type = defaultType(model, c);
+    // Move is not kept: the next turn opens on the last kind of action.
+    if (cmd.type && cmd.type !== 'move') (ui.lastType || (ui.lastType = {}))[id] = cmd.type;
     let entry = null;
-    if (cmd.type === 'magic') entry = pickMagic(model.magic, cmd);
-    else if (cmd.type) {
-      const list = model[cmd.type];
-      entry = list.find((e) => e.key === cmd.act) || list.find((e) => e.affordable) || list[0] || null;
+    if (cmd.type && cmd.type !== 'move') {
+      // The way last used under this button, if it can be taken; else the first that can.
+      const list = model.by[cmd.type];
+      const mem = (ui.lastAct || (ui.lastAct = {}))[id] || (ui.lastAct[id] = {});
+      entry = list.find((e) => e.key === cmd.act) || list.find((e) => e.key === mem[cmd.type] && e.affordable) || list.find((e) => e.affordable) || list[0] || null;
       cmd.act = entry ? entry.key : null;
+      if (entry) mem[cmd.type] = entry.key;
     }
     if (entry && entry.targets && !entry.targets.some((t) => t.id === cmd.target)) {
       // The default: the foe this fighter last went for, if they are still a target here; else the first of the
@@ -666,29 +691,6 @@
       }
     }
     return { model, entry };
-  }
-
-  // Magic: school, then spell (spells.yaml schools; a power under its spell's school).
-  function pickMagic(list, cmd) {
-    const school = (e) => e.option.spell.school || '';
-    const firstGood = (xs) => xs.find((e) => e.affordable) || xs[0];
-    if (!list.some((e) => school(e) === cmd.mSchool)) cmd.mSchool = school(firstGood(list));
-    const inSchool = list.filter((e) => school(e) === cmd.mSchool);
-    if (!inSchool.some((e) => e.key === cmd.mSpell)) cmd.mSpell = firstGood(inSchool).key;
-    const entry = inSchool.find((e) => e.key === cmd.mSpell);
-    cmd.act = entry.key;
-    return entry;
-  }
-
-  function magicPicker(app, model, cmd) {
-    const names = G.CONFIG.magic.book.schools || {};
-    const set = (k) => (v) => { cmd[k] = v; app.render(); };
-    const schools = [...new Set(model.magic.map((e) => e.option.spell.school || ''))].map((k) => [k, names[k] || 'Other']);
-    const inSchool = model.magic.filter((e) => (e.option.spell.school || '') === cmd.mSchool);
-    const field = (label, el) => h('label', { class: 'pick' }, h('span', { class: 'label' }, label), el);
-    return h('div', { class: 'spell-pick' },
-      field('School', UI.select('cmd-school', cmd.mSchool, schools, set('mSchool'))),
-      field('Spell', UI.select('cmd-spell', cmd.mSpell, inSchool.map((e) => [e.key, e.option.label]), set('mSpell'))));
   }
 
   function entryInfo(app, enc, c, e) {
@@ -812,8 +814,7 @@
     if (!e || !t || !tc || !C.isActive(tc)) return;
     const cmd = ui.cmd;
     Object.assign(cmd, { act: e.key, target: q.target, location: q.location });
-    if (e.kind === 'cast') { cmd.type = 'magic'; cmd.mSchool = e.option.spell.school || ''; cmd.mSpell = e.key; }
-    else cmd.type = model.martial.includes(e) ? 'martial' : model.maneuver.includes(e) ? 'maneuver' : 'other';
+    cmd.type = Object.keys(model.by).find((k) => model.by[k].includes(e)) || cmd.type;
     if (t.inReach) { if (e.affordable !== false || e.kind === 'maneuver') setTimeout(() => declareEntry(app, enc, id, e, cmd), 0); return; }
     if (approachable(t) && q.tries < APPROACH_TRIES) { ui.queue[id] = q; setTimeout(() => approach(app, enc, id, e, cmd), 0); }
   }
@@ -905,7 +906,7 @@
       h('span', { class: 'nm' }, label || c.name), h('span', { class: 'num' }, c ? c.lands : ''), h('span', { class: 'hm' }, c ? c.harm : ''), h('span', { class: 'num' }, c ? c.drop : ''));
     const bestKey = ac.best || 'unaimed';
     const best = ac.cells[bestKey];
-    return h('div', { class: 'pick aim-pick' }, h('span', { class: 'label' }, 'Aim'),
+    return h('div', { class: 'pick aim-pick open' },
       h('div', { id: 'cmd-location', class: 'aim-table', role: 'group', 'aria-label': 'Where to aim' },
         h('div', { class: 'aim-row head' }, h('span', null, 'Place'), h('span', null, 'Lands'), h('span', null, 'On a hit'), h('span', null, ac.down ? 'Kills' : 'Drops')),
         h('div', { 'data-hint': 'The place the computer would pick: it also weighs a dropped weapon, a fall or a stun, which these columns leave out.' }, pickRow('best', best, ac.rows[0][1])),
@@ -917,32 +918,52 @@
     const ui = bui(app);
     const id = Combat.currentActor(enc);
     const c = chars[id];
-    if (aiControlled(app, c)) return pane('waiting ' + (c.side === 'party' ? 'party' : 'enemy'), paneHead(app, enc, id, c.side === 'party' || app.state.settings.gmView ? legal : null), h('p', { class: 'muted small' }, c.side === 'party' ? 'Deciding…' : 'Their move. You will be asked if one of yours can react.'));
+    if (aiControlled(app, c)) {
+      const mine = c.side === 'party' && c.control !== 'auto';
+      return pane('waiting ' + (c.side === 'party' ? 'party' : 'enemy'), paneHead(app, enc, id, c.side === 'party' || app.state.settings.gmView ? legal : null),
+        [h('p', { class: 'muted small' }, c.side === 'party' ? 'Deciding…' : 'Their move. You will be asked if one of yours can react.'),
+          mine ? h('button', { class: 'take-over', title: `Lead ${c.name} from now on (Q steps through the party)`, onclick: () => { app.state.settings.lead = id; app.save(); app.render(); } }, `Take over ${c.name}`) : null]);
+    }
     const { model, entry } = sync;
     const cmd = ui.cmd;
     // The cost on the clock: a square picked to move to, else the chosen action.
     const planAP = cmd.moveTo && app.ui.lastReach && app.ui.lastReach[cmd.moveTo.x + ',' + cmd.moveTo.y] != null ? { ticks: app.ui.lastReach[cmd.moveTo.x + ',' + cmd.moveTo.y], lead: 0 } : entry && entry.affordable ? { ticks: entry.ticks, lead: entry.lead } : null;
     const head = paneHead(app, enc, id, legal, planAP);
     const rerender = () => app.render();
-    const tabs = model.types.length > 1 ? h('div', { class: 'cmd-tabs', role: 'tablist' }, model.types.map(([k, label, ic, can], i) =>
-      h('button', { class: 'cmd-tab' + (cmd.type === k ? ' on' : '') + (can ? '' : ' dim'), role: 'tab', 'aria-selected': cmd.type === k ? 'true' : 'false', title: `${label} (${i + 1})`,
-        onclick: () => { cmd.type = k; cmd.act = null; cmd.moveTo = null; cmd.castAt = null; rerender(); } },
-      UI.icon ? UI.icon(ic, 16) : null, h('span', null, label)))) : null;
+    // The bar: the same buttons in the same places every turn (1-8). A second press of the chosen button does it.
+    let goNow = null;
+    const tabs = h('div', { class: 'cmd-bar', role: 'toolbar', 'aria-label': 'Actions' }, model.types.map(([k, label, ic, can, n], i) =>
+      h('button', { class: 'cmd-tab' + (cmd.type === k ? ' on' : '') + (can ? '' : ' dim'), disabled: !n, 'aria-pressed': cmd.type === k ? 'true' : 'false',
+        title: `${label} (${i + 1})${n > 1 ? `: ${n} ways` : ''}${cmd.type === k && k !== 'move' ? '. Again to do it' : ''}`,
+        onclick: () => {
+          if (!n) return;
+          if (cmd.type === k && goNow) { goNow(); return; }
+          cmd.type = k; cmd.act = null; cmd.moveTo = null; cmd.castAt = null; rerender();
+        } },
+      UI.icon ? UI.icon(ic, 16) : null, h('span', null, label), h('kbd', null, String(i + 1)))));
     const rows = [];
     const field = (label, el, extra, cls) => h('label', { class: 'pick' + (cls ? ' ' + cls : '') }, h('span', { class: 'label' }, label), el, extra || null);
     const info = entry ? infoButton(entry.label, () => entryInfo(app, enc, c, entry)) : null;
-    if (cmd.type === 'magic') rows.push(magicPicker(app, model, cmd));
+    if (cmd.type === 'move') rows.push(h('p', { class: 'muted small tap-hint' }, `Click a square on the map, up to ${model.move.move.maxSquares} squares; again to go.`));
     else if (cmd.type) {
-      rows.push(actionButtons(model[cmd.type], cmd, rerender, info));
+      const list = model.by[cmd.type];
+      // One way: its name and cost on the button at the foot. Several: a list to pick from.
+      rows.push(list.length > 1 ? actionButtons(list, cmd, rerender, info) : h('div', { class: 'cmd-one' }, h('span', null, entry ? entry.label : ''), info));
     }
     // What the action is aimed at.
     let target = null;
     let oddsFoot = null; // the odds line, at the foot over the button that does it (always in view, a phone too)
     if (entry && entry.targets) {
       target = entry.targets.find((t) => t.id === cmd.target) || null;
-      rows.push(field('Target', entry.targets.length
-        ? UI.select('cmd-target', cmd.target || '', (cmd.target ? [] : [['', 'Choose a target…']]).concat(entry.targets.map((t) => [t.id, `${chars[t.id].name}${t.distance != null ? ` · ${t.distance}` : ''}${t.inReach ? '' : t.tooClose ? ' · close' : ' · far'}`])), (v) => { cmd.target = v || null; rerender(); })
-        : h('span', { class: 'muted small' }, 'No one in sight'), null, 'target-pick'));
+      // The target: a click on the map, or stepped through here (Tab).
+      const ts = entry.targets, at = ts.indexOf(target);
+      const step = (d) => { cmd.target = ts[at < 0 ? 0 : (at + d + ts.length) % ts.length].id; cmd.moveTo = null; rerender(); };
+      const tname = target ? `${chars[target.id].name}${target.distance != null ? ` · ${target.distance} sq` : ''}${target.inReach ? '' : target.tooClose ? ' · too close' : ' · far'}` : 'Click a figure on the map';
+      rows.push(h('div', { class: 'pick target-pick' }, h('span', { class: 'label' }, 'Target'),
+        h('div', { id: 'cmd-target', class: 'tgt-strip' },
+          ts.length > 1 ? h('button', { class: 'tgt-prev small', type: 'button', title: 'Previous target (Shift+Tab)', 'aria-label': 'Previous target', onclick: () => step(-1) }, '◀') : null,
+          h('span', { class: 'tgt-name' + (ts.length ? '' : ' muted') }, ts.length ? tname : 'No one in sight'),
+          ts.length > 1 ? h('button', { class: 'tgt-next small', type: 'button', title: 'Next target (Tab)', 'aria-label': 'Next target', onclick: () => step(1) }, '▶') : null)));
       // Where to aim it (armor by location): the expected-best place by default.
       const ac = aimChoices(enc, chars, id, entry, cmd.target);
       if (ac && !ac.rows.some((r) => r[0] === cmd.location)) cmd.location = 'best';
@@ -961,7 +982,13 @@
         }, 0);
       }
       if (ac) {
-        rows.push(aimTable(ac, cmd, rerender));
+        // Aim folded to one line (the suggested place by default); the table of places opens under it.
+        const L = G.CONFIG.locations;
+        const aimName = loc ? L.names[loc] || loc : 'Unaimed';
+        rows.push(h('div', { class: 'pick aim-pick' }, h('span', { class: 'label' }, 'Aim'),
+          h('button', { class: 'aim-toggle small', type: 'button', 'aria-expanded': ui.aimOpen ? 'true' : 'false', title: 'Where to aim: the places compared', onclick: () => { ui.aimOpen = !ui.aimOpen; rerender(); } },
+            `${cmd.location === 'best' ? 'Suggested: ' : ''}${aimName} ${ui.aimOpen ? '▴' : '▾'}`)));
+        if (ui.aimOpen) rows.push(aimTable(ac, cmd, rerender));
         const at = loc;
         const cost = !at ? 'Unaimed: no cost.' : ac.pen(at) ? `${G.CONFIG.locations.names[at] || at}: −${ac.pen(at)} to beat a defence.` : `${G.CONFIG.locations.names[at] || at}: no cost.`;
         rows.push(h('div', { class: 'cmd-preview nil aim-why' }, h('span', { class: 'label' }, 'Why'), h('span', null, `${cost} ${ac.why}.`)));
@@ -974,7 +1001,7 @@
     }
     const tired = entry ? fatigueRow(c, entry.stamina) : null;
     if (tired) rows.push(tired);
-    if (entry && cmd.type === 'magic') rows.push(h('div', { class: 'cmd-preview' }, h('span', { class: 'label' }, 'Cost'), h('span', null, costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)), info));
+    if (entry && cmd.type === 'cast') rows.push(h('div', { class: 'cmd-preview' }, h('span', { class: 'label' }, 'Cost'), h('span', null, costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)), info));
 
     // The button that does it, and Wait: always at the foot of the pane.
     // Moving: a square clicked on the map (a second click there, or this button, confirms).
@@ -1001,6 +1028,7 @@
         : h('button', { class: 'primary', disabled: blocked, title: entry.why || 'Enter', onclick: () => declareEntry(app, enc, id, entry, cmd) },
           h('span', null, target ? `${far ? 'Close in, ' + name.toLowerCase() : name} → ${chars[target.id].name}` : name), h('span', { class: 'cost' }, walk && !walk.there ? walkText : walkText + costText(entry.ticks, entry.stamina, entry.sp, entry.spent, entry.lead)));
     }
+    if (go && go.tagName === 'BUTTON' && !go.disabled) goNow = () => go.click();
     return pane('', h('div', null, head, tabs), rows, [
       oddsFoot,
       go ? h('div', { class: 'cmd-go' }, go) : null,
@@ -1244,7 +1272,8 @@
     const first = app.ui.aiTurn !== id;
     app.ui.aiTurn = id;
     setTimeout(async () => {
-      if (app.state.encounter !== enc || enc.phase !== 'act' || Combat.currentActor(enc) !== id) { app.ui.aiPending = false; return; }
+      // The player may have taken this hero over meanwhile (lead mode).
+      if (app.state.encounter !== enc || enc.phase !== 'act' || Combat.currentActor(enc) !== id || !aiControlled(app, chars[id])) { app.ui.aiPending = false; app.render(); return; }
       try { await Combat.submit(enc, chars, G.AI.choose(enc, chars, id), ioFor(app)); } finally { app.ui.aiPending = false; }
       app.save();
       app.render();

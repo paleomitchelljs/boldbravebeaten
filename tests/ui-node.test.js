@@ -351,6 +351,9 @@ test('ui: a strike at someone in mixed armor offers a Location, defaulting to th
         // The game waits for the player to pick a target on the map: pick the foe.
         bu.cmd.target = foe;
         Game.render();
+        // Aim is one folded line; the table of places opens under it.
+        const fold = find('.aim-toggle');
+        if (fold) { assert.match(fold.textContent, /Suggested: /, 'the suggested place by default'); fold.click(); }
         const sel = find('#cmd-location');
         if (sel) {
           seen = true;

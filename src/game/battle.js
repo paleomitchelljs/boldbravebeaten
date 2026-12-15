@@ -561,5 +561,18 @@
     };
   }
 
-  G.Battle = { dungeonArena, joiners, reinforce, onBeat, buildFoes, table, start, ambushFactor, disengaged, getAway, finish, snapshot, watch, summary };
+  // ---- Who the player runs (world.settings.command) -------------------------------------------------------------
+  // 'party': every hero. 'lead': one hero (settings.lead), the rest of the party by the AI, as companions are; the
+  // player may take over any hero at any time. A lead who is down passes control to the next hero on their feet.
+  // `t`: a table (Battle.table): { characters, order, settings }.
+  function lead(t) {
+    const s = t.settings || {}, chars = t.characters;
+    const ok = (id) => !!(chars[id] && chars[id].side === 'party' && chars[id].control !== 'auto' && C.isActive(chars[id]));
+    return ok(s.lead) ? s.lead : (t.order || []).find(ok) || null;
+  }
+  function aiRuns(t, c) {
+    return !!(t.settings && t.settings.command === 'lead' && c.side === 'party' && c.control !== 'auto' && c.id !== lead(t));
+  }
+
+  G.Battle = { lead, aiRuns, dungeonArena, joiners, reinforce, onBeat, buildFoes, table, start, ambushFactor, disengaged, getAway, finish, snapshot, watch, summary };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

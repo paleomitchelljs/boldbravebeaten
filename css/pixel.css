@@ -178,6 +178,20 @@ canvas.portrait { width: auto; max-width: 100%; height: auto; image-rendering: p
 .cmd-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmd-tab.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset var(--px) var(--px) 0 #0e151a; border-bottom-color: var(--accent); }
 .cmd-tab.dim:not(.on) { opacity: 0.45; }
+/* The action bar: eight fixed buttons, 4 × 2, number keys 1-8. */
+.cmd-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 8px; }
+.cmd-bar .cmd-tab { position: relative; flex-direction: row; justify-content: center; gap: 3px; padding: 6px 1px; font-size: 0.64rem; letter-spacing: -0.02em; }
+.cmd-bar .cmd-tab svg { flex: none; }
+.cmd-bar .cmd-tab kbd { position: absolute; top: 1px; right: 2px; padding: 0 2px; font-size: 0.52rem; border: 0; background: none; opacity: 0.7; }
+.cmd-bar .cmd-tab:disabled { opacity: 0.25; cursor: default; }
+.battle-screen .cmd-one { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+.battle-screen .tgt-strip { display: flex; align-items: center; gap: 4px; min-width: 0; grid-column: 2 / -1; }
+.battle-screen .tgt-strip .tgt-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.86rem; }
+.battle-screen .tgt-strip button { padding: 2px 6px; min-height: 0; }
+.battle-screen .aim-toggle { justify-self: start; padding: 2px 8px; min-height: 0; font-size: 0.78rem; }
+.battle-screen .pick.aim-pick.open { grid-template-columns: minmax(0, 1fr); }
+.battle-screen .take-over { align-self: start; }
+.command-chip.on { color: var(--accent); border-color: var(--accent); }
 .battle-screen .cmd-body { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
 .battle-screen .pick, .battle-screen .cmd-preview { display: grid; grid-template-columns: 44px minmax(0, 1fr) 17px; align-items: center; gap: 6px; }
 .battle-screen .pick .label, .battle-screen .cmd-preview .label { font-size: 0.6rem; }

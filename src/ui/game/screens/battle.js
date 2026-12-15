@@ -474,7 +474,7 @@
       const n = it.ids.length;
       out.push(h('button', { class: `init tl ${it.mine ? 'party' : 'enemy'} ${it.up ? '' : 'down'} ${id === actor ? 'current' : ''} ${it.d ? 'committed' : ''}`,
         title: `${n > 1 ? `${n} × ${c.name.replace(/\s+\d+$/, '')}` : c.name} · ${id === actor ? 'acts now' : `ready in ${it.ahead} ticks`}${it.ahead > G.CONFIG.clock.overreach ? ' (too far ahead to react)' : ''}${what ? ` · ${what} lands in ${lands}` : ''}${waits ? ' · waiting' : ''} · stamina ${c.stamina}/${max}${state ? ` · ${state}` : ''}${wounds ? ` · wounds ${wounds}` : ''}`,
-        onclick: () => game.openOverlay('sheet', { id }) },
+        onclick: () => (game.world.settings.command === 'lead' && it.mine && c.control !== 'auto' && up && n === 1 ? takeOver(game, id) : game.openOverlay('sheet', { id })) },
       Sprites.portrait(c, 28), UI.bar(c.stamina, max),
       h('span', { class: 'init-ap num' }, (n > 1 ? `×${n} ` : '') + (id === actor ? 'now' : `+${it.ahead}`)),
       it.d ? h('span', { class: 'tl-lands num', title: `${what} lands in ${lands}` }, `in ${lands}`) : null,
@@ -571,7 +571,40 @@
     const c = chars[id];
     return h('div', { class: 'turn-banner ' + (c.side === 'party' ? 'party' : 'enemy'), style: { animationDelay: `-${gone}ms` }, 'aria-live': 'polite' },
       cur.round ? h('span', { class: 'tb-round' }, `Beat ${cur.round}`) : null,
-      h('span', { class: 'tb-who' }, c.name), h('span', { class: 'tb-sub' }, c.side === 'party' ? 'you act' : 'they act'));
+      h('span', { class: 'tb-who' }, c.name), h('span', { class: 'tb-sub' }, c.side !== 'party' ? 'they act' : game.ui.battleApp && P().aiControlled(game.ui.battleApp, c) ? 'the AI acts' : 'you act'));
+  }
+
+  // ---- Who the player runs: the whole party, or one hero with the rest by the AI (Battle.lead) -----------------------------
+  function setCommand(game, mode) {
+    const s = game.world.settings;
+    s.command = mode;
+    const t = game.ui.bs && game.ui.bs.app && game.ui.bs.app.state;
+    if (mode === 'lead' && t) s.lead = Battle.lead(t);
+    game.save();
+    toast(mode === 'lead' ? 'You lead one hero; the AI runs the rest. Q or a portrait to switch.' : 'You run the whole party.');
+    game.render();
+  }
+  function takeOver(game, id) {
+    game.world.settings.lead = id;
+    game.render();
+  }
+  // Q: lead the next hero on their feet.
+  function nextLead(game) {
+    const t = game.ui.bs && game.ui.bs.app && game.ui.bs.app.state;
+    if (!t || game.world.settings.command !== 'lead') return;
+    const heroes = t.order.filter((id) => t.characters[id] && t.characters[id].side === 'party' && t.characters[id].control !== 'auto' && C.isActive(t.characters[id]));
+    if (heroes.length < 2) return;
+    const cur = heroes.indexOf(Battle.lead(t));
+    takeOver(game, heroes[(cur + 1) % heroes.length]);
+    toast(`You lead ${t.characters[game.world.settings.lead].name}.`);
+  }
+  function commandChip(game, app) {
+    const s = game.world.settings;
+    const leading = s.command === 'lead';
+    const who = leading && app ? app.state.characters[Battle.lead(app.state)] : null;
+    return h('button', { class: 'chip command-chip' + (leading ? ' on' : ''), 'aria-pressed': leading ? 'true' : 'false',
+      title: leading ? 'Lead mode: you run one hero, the AI the rest (Q, or click a hero on the timeline, to switch). Click for the whole party.' : 'Party mode: you run every hero. Click to lead one and let the AI run the rest.',
+      onclick: () => setCommand(game, leading ? 'party' : 'lead') }, leading ? `Lead: ${who ? who.name.split(' ')[0] : '—'}` : 'Party');
   }
 
   // ---- The screen ------------------------------------------------------------------------------------------------------
@@ -621,6 +654,7 @@
     const spec = game.ui.spec || {};
     const topExtra = live ? [
       h('span', { class: 'chip num', title: `Tick ${enc.now}; the next beat at ${enc.nextBeat}` }, enc.phase !== 'setup' ? `Beat ${enc.beat + 1} · t${enc.now}` : 'Ready'),
+      commandChip(game, app),
       ibtn('shield', 'Reaction orders: what each hero does when a blow comes', () => game.openOverlay('orders')),
       declaredPop(game, app, enc),
     ] : null;
@@ -658,6 +692,8 @@
       const arrow = { ArrowLeft: [-PAN_STEP, 0], ArrowRight: [PAN_STEP, 0], ArrowUp: [0, -PAN_STEP], ArrowDown: [0, PAN_STEP] }[e.key];
       if (arrow) { e.preventDefault(); panBy(game, arrow[0], arrow[1]); return; }
       if (e.key === 'c' || e.key === 'C') { e.preventDefault(); recentre(game); return; }
+      if (e.key === 'q' || e.key === 'Q') { e.preventDefault(); nextLead(game); return; }
+      if (e.key === 'Tab') { const b = document.querySelector(e.shiftKey ? '.battle-screen .tgt-prev' : '.battle-screen .tgt-next'); if (b) { e.preventDefault(); b.click(); return; } }
       if (e.key === 'e' || e.key === 'E') { const b = document.querySelector('.battle-screen .cmd-end .end'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
       if (e.key === 'r' || e.key === 'R') { const b = document.querySelector('.battle-screen .cmd-end .repeat'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
       const n = Number(e.key);

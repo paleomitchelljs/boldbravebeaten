@@ -143,7 +143,7 @@
       flags: {}, quests: {}, standing: {}, rep: { renown: 0, notoriety: 0 },
       home: (startOf(opts.start) || {}).town, place: (startOf(opts.start) || {}).town, location: null, explore: null, maps: {}, npcs: {},
       battle: null, log: [], stats: { kills: 0, fights: 0, rests: 0, deaths: 0 },
-      secrets: [], settings: { autoRoll: 'all', aiEnemies: true, gmView: false },
+      secrets: [], settings: { autoRoll: 'all', aiEnemies: true, gmView: false, command: 'party' },
     };
     for (const f of S.flags || []) world.flags[f] = true;
     for (const [id, n] of Object.entries(S.goods || {})) addGood(world, id, n);

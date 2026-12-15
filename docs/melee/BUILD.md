@@ -13,6 +13,7 @@ taught the new choice.
 | Overhaul D sims; A contest and locations; B space; C traps; E wounds; F clock | 2026-11-15/16 |
 | Review step 1: mortal/destroyed, dying clock, paralysis gaps, big fists | 2026-11-29 |
 | Combat UI: Close in (an action at a far target queues the move) | 2026-12-12 |
+| Combat UI: action bar (8 fixed buttons, 1-8, second press does it; target strip, Tab; aim folded); lead mode (`settings.command`, `Battle.lead`; Q, timeline, Take over) | 2026-12-14 |
 
 ## Open (in order; step 0 waits on the user)
 | # | Step | Sims |

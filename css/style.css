@@ -328,3 +328,10 @@ button.linkish { background: none; border: 0; padding: 0; text-align: left; text
   .brand-name { font-size: 1.15rem; }
 }
 .ap-meter i.part { background: linear-gradient(90deg, var(--brass) 50%, var(--surface-2) 50%); }
+/* Action bar (GM table; the game's look is in pixel.css). */
+.cmd-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.cmd-bar .cmd-tab { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.75rem; padding: 4px 2px; }
+.cmd-bar .cmd-tab.on { outline: 2px solid var(--accent, #c90); }
+.cmd-bar .cmd-tab kbd { font-size: 0.6rem; opacity: 0.6; }
+.tgt-strip { display: flex; align-items: center; gap: 4px; }
+.tgt-strip .tgt-name { flex: 1 1 auto; }
