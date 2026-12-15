@@ -20,8 +20,8 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
 3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness new), §2 play notes (P8: Drink,
    dark fights unclicked).
-4. Art: ON HOLD (the user, 2026-12-15) until the user's new art guidelines land; launch nothing. Then fold them into
-   `ART-IMPROVEMENT.md` Standards (rewritten 2026-12-15: biasing prompt strings dropped, open questions listed) and
+4. Art: ON HOLD (the user, 2026-12-15) until the user's new art guidelines land; launch nothing. Mountain rules are in (slope / ledge / taper,
+   Standards "Mountains"); fold the rest into `ART-IMPROVEMENT.md` Standards (rewritten 2026-12-15: biasing prompt strings dropped, open questions listed) and
    resume F4 (stacked mountain tiers `ov/mtn-foot`, `mtn-slope`, `mtn-snow`: canyons, rugged slope fill, jungle and
    desert mountains), F5, E6, E9, E5. Budget ≤ 600, stop at balance 479; 175 spent.
 5. Action grid, lead mode, auto aim, phone pass, compact pane (a tap acts, no odds/Do-it) are built (2026-12-14/15; R28 now asks if `bestAim` is good enough; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),

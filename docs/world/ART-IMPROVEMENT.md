@@ -41,6 +41,17 @@ Dropped 2026-12-15 (biased every set one way): the fixed strings "crisp dark top
 pixels" (no large rock forms), "muted earthy mid-tones" (all grounds one mud; recolours unseen), root-grass base for
 every set, one of three style images only.
 
+Mountains (the user, 2026-12-15; target picture `assets/wip/artpass/target/mountains-terraces.png`, local):
+
+| Piece | Rule |
+|---|---|
+| Slope | Unwalkable face. Several art options per material (height, steepness, colour), stackable into complex structures |
+| Ledge | Walkable band. A slope above and below it, neither crossable |
+| Taper | Some mountains walkable lower down; toward the tip, ledges give out: the top is unwalkable |
+| Look | Terraces with built-stone faces (columnar granite, stacked sandstone), lip on top, talus at the foot; curved outlines; faces on the south side only; one light |
+
+Open: how a ledge is reached (stairs, ramps, caves, a pass from open ground?).
+
 Open questions (not settled): the 2x2 cliff block rule (`cliffLetters`, `worldgen.js`; boxy outlines); `flip` on
 shaded grounds (hill, jhill: mirrors their light); `terrain.minPatch` 8 (no small outcrops); real elevation in the
 renderer.
