@@ -713,40 +713,14 @@
     return [facts(rows), notes.filter(Boolean).map((n) => h('p', null, n))];
   }
 
-  // Where a blow may be aimed (CONFIG.locations.aim): anywhere once wounds differ by location, else only at someone
-  // whose armor differs. Returns null, or
-  // { best, rows: [[value, label]] } with 'best' (the expected-best place, the default), 'unaimed', each location.
-  function aimChoices(enc, chars, id, e, targetId) {
+  // Where a hero's blow goes (the user, 2026-12-14: picking a place was too fiddly): always where the AI would aim it
+  // (AI.bestAim), as foes' blows do. Null: unaimed (no aim rule, a spell, a fist, or armor the same all over).
+  function autoAim(enc, chars, id, e, targetId) {
     const L = G.CONFIG.locations;
     const a = chars[id], t = targetId ? chars[targetId] : null;
     if (!L || !L.aim || !t || e.kind !== 'strike' || !e.option || e.option.spell || e.option.unarmed || (!L.wounds && C.armorUniform(t))) return null;
-    const d = Combat.dist(enc.pos[id], enc.pos[targetId]);
-    const best = G.AI.bestAim(a, t, e.option, d, enc);
-    // R6: a small target costs more against someone who can still cover it (rules.yaml locations.aim.guarded).
-    const open = Combat.aimOpen(t, a, enc);
-    const pen = (loc) => (loc ? Combat.aimPenalty(Object.assign({}, e.option, { aim: loc }), loc, !open) : 0);
-    // Each place as a line to compare (step 7): lands, what a hit there takes, drops them.
-    const cell = (loc) => {
-      const o = Object.assign({}, e.option, loc ? { aim: loc } : {});
-      const f = foreseeBlow(enc, chars, id, targetId, o);
-      const p = f ? null : blowPreview(enc, chars, { decl: { actor: id, target: targetId, type: 'strike', option: o } });
-      const piece = loc ? C.armorAt(t, loc) : null;
-      const name = `${loc ? L.names[loc] || loc : 'Unaimed'}${pen(loc) ? ` −${pen(loc)}` : ''}${loc && !piece ? ' (bare)' : ''}`;
-      return f ? { name, lands: pct(f.lands), harm: harmWords(f.hit, 2), drop: pct(f.down ? f.kill : f.drop), f }
-        : { name, lands: '', harm: !p ? '' : p.wound ? `~${p.wound} wound` : p.stamina ? `~${p.stamina} st` : 'stopped', drop: '' };
-    };
-    const cells = {};
-    const show = (loc) => {
-      const c = cells[loc || 'unaimed'] || (cells[loc || 'unaimed'] = cell(loc));
-      return [c.name, c.lands, c.harm, c.drop].filter(Boolean).join(' · ');
-    };
-    const bestLabel = best && best.loc ? `${L.names[best.loc] || best.loc}${pen(best.loc) ? ` −${pen(best.loc)}` : ''}` : 'unaimed';
-    // Why the aim costs what it does, shown under the menu (no hover): they can still cover a small target, or can't.
-    const why = open ? `${t.name} is ${open}: can't cover a small target (head −${pen('head')})`
-      : best && best.drained ? `${t.name} looks spent: no defence left to beat`
-      : `${t.name} can still cover a small target: ` + L.order.filter((l) => pen(l)).map((l) => `${(L.names[l] || l).toLowerCase()} −${pen(l)}`).join(', ');
-    const rows = [['best', `Suggested (${bestLabel})`], ['unaimed', show(null)]].concat(L.order.map((l) => [l, show(l)]));
-    return { best: best ? best.loc : null, why, pen, rows, cells, down: !C.isActive(t) };
+    const best = G.AI.bestAim(a, t, e.option, Combat.dist(enc.pos[id], enc.pos[targetId]), enc);
+    return best && best.loc ? best.loc : null;
   }
 
   // A move onto or across ground that hurts (lava, a pit, fire) takes one more confirmation: the first go names the
@@ -799,7 +773,7 @@
     const prev = q[id];
     const sq = approachSquare(app, enc, id, e, cmd.target);
     if (!sq) { delete q[id]; toast(`No way to get ${G.Character && app.state.characters[cmd.target] ? app.state.characters[cmd.target].name : 'them'} in reach from here.`); return; }
-    q[id] = { key: e.key, target: cmd.target, location: cmd.location, tries: prev && prev.key === e.key && prev.target === cmd.target ? prev.tries + 1 : 1 };
+    q[id] = { key: e.key, target: cmd.target, tries: prev && prev.key === e.key && prev.target === cmd.target ? prev.tries + 1 : 1 };
     if (!sq.there) toast('Closing in: too far for one move.');
     declare(app, enc, { actor: id, type: 'move', to: sq.to });
   }
@@ -813,7 +787,7 @@
     const tc = app.state.characters[q.target];
     if (!e || !t || !tc || !C.isActive(tc)) return;
     const cmd = ui.cmd;
-    Object.assign(cmd, { act: e.key, target: q.target, location: q.location });
+    Object.assign(cmd, { act: e.key, target: q.target });
     cmd.type = Object.keys(model.by).find((k) => model.by[k].includes(e)) || cmd.type;
     if (t.inReach) { if (e.affordable !== false || e.kind === 'maneuver') setTimeout(() => declareEntry(app, enc, id, e, cmd), 0); return; }
     if (approachable(t) && q.tries < APPROACH_TRIES) { ui.queue[id] = q; setTimeout(() => approach(app, enc, id, e, cmd), 0); }
@@ -824,8 +798,7 @@
     const tt = e.targets && e.targets.find((x) => x.id === t);
     if (approachable(tt) && app.state.characters[id] && !(G.Effects && G.Effects.has(app.state.characters[id], 'noAct'))) return approach(app, enc, id, e, cmd);
     if (e.kind === 'strike') {
-      const ac = aimChoices(enc, app.state.characters, id, e, t);
-      const pick = !ac || !cmd.location || cmd.location === 'unaimed' ? null : cmd.location === 'best' ? ac.best : cmd.location;
+      const pick = autoAim(enc, app.state.characters, id, e, t);
       return declare(app, enc, Object.assign({ actor: id, type: 'strike', option: e.option, target: t }, pick ? { location: pick } : {}));
     }
     if (e.kind === 'strike' || e.kind === 'cast') return declare(app, enc, { actor: id, type: e.kind, option: e.option, target: t });
@@ -899,20 +872,6 @@
       ]));
   }
 
-  // The aim picker as a table (step 7): a row a place (lands, what a hit there takes, drops them), so where to strike is
-  // a comparison of lines. 'Suggested' is the AI's pick for this blow (it weighs a dropped weapon, a fall or a stun too).
-  function aimTable(ac, cmd, rerender) {
-    const pickRow = (value, c, label) => h('button', { type: 'button', class: 'aim-row' + (cmd.location === value ? ' on' : ''), 'aria-pressed': cmd.location === value ? 'true' : 'false', 'data-hint': c && c.f ? oddsText(c.f) : null, onclick: () => { cmd.location = value; rerender(); } },
-      h('span', { class: 'nm' }, label || c.name), h('span', { class: 'num' }, c ? c.lands : ''), h('span', { class: 'hm' }, c ? c.harm : ''), h('span', { class: 'num' }, c ? c.drop : ''));
-    const bestKey = ac.best || 'unaimed';
-    const best = ac.cells[bestKey];
-    return h('div', { class: 'pick aim-pick open' },
-      h('div', { id: 'cmd-location', class: 'aim-table', role: 'group', 'aria-label': 'Where to aim' },
-        h('div', { class: 'aim-row head' }, h('span', null, 'Place'), h('span', null, 'Lands'), h('span', null, 'On a hit'), h('span', null, ac.down ? 'Kills' : 'Drops')),
-        h('div', { 'data-hint': 'The place the computer would pick: it also weighs a dropped weapon, a fall or a stun, which these columns leave out.' }, pickRow('best', best, ac.rows[0][1])),
-        ac.rows.slice(1).map(([v]) => pickRow(v, ac.cells[v]))));
-  }
-
   function declarePanel(app, enc, legal, sync) {
     const chars = app.state.characters;
     const ui = bui(app);
@@ -964,37 +923,23 @@
           ts.length > 1 ? h('button', { class: 'tgt-prev small', type: 'button', title: 'Previous target (Shift+Tab)', 'aria-label': 'Previous target', onclick: () => step(-1) }, '◀') : null,
           h('span', { class: 'tgt-name' + (ts.length ? '' : ' muted') }, ts.length ? tname : 'No one in sight'),
           ts.length > 1 ? h('button', { class: 'tgt-next small', type: 'button', title: 'Next target (Tab)', 'aria-label': 'Next target', onclick: () => step(1) }, '▶') : null)));
-      // Where to aim it (armor by location): the expected-best place by default.
-      const ac = aimChoices(enc, chars, id, entry, cmd.target);
-      if (ac && !ac.rows.some((r) => r[0] === cmd.location)) cmd.location = 'best';
-      const loc = ac ? (cmd.location === 'best' ? ac.best : cmd.location === 'unaimed' ? null : cmd.location) : null;
+      // Where it goes: the AI's pick (autoAim); the odds and the armor line are for that place.
+      const loc = autoAim(enc, chars, id, entry, cmd.target);
       const prev = strikePreview(enc, chars, id, entry, cmd.target, loc);
       // The odds (step 7): lands, what a hit takes, drops them; the breakdown on hover or the (i). Shown at the foot.
       const f = prev ? foreseeBlow(enc, chars, id, cmd.target, loc ? Object.assign({}, entry.option, { aim: loc }) : entry.option) : null;
       if (f) oddsFoot = oddsRow(f, chars[cmd.target]);
       else if (prev) rows.push(h('div', { class: 'cmd-preview hit' }, h('span', { class: 'label', 'data-hint': `If it lands, through their armor: ${prev.text}` }, 'On hit'), hitBoxes(prev)));
-      // After a choice (every render follows a click), bring the target and the aim table into view: the action list is
-      // a scroll up. The DOM is rebuilt on each render, so this is set again each time.
-      if (f && ac && typeof document !== 'undefined' && typeof setTimeout === 'function') {
+      // After a choice (every render follows a click), bring the target into view: the action list is a scroll up. The
+      // DOM is rebuilt on each render, so this is set again each time.
+      if (f && typeof document !== 'undefined' && typeof setTimeout === 'function') {
         setTimeout(() => {
           const body = document.querySelector('.battle-screen .cmd-body'), at = body && body.querySelector('.pick.target-pick');
           if (body && at && at.getBoundingClientRect && body.scrollHeight > body.clientHeight) body.scrollTop = Math.max(0, body.scrollTop + at.getBoundingClientRect().top - body.getBoundingClientRect().top - 4);
         }, 0);
       }
-      if (ac) {
-        // Aim folded to one line (the suggested place by default); the table of places opens under it.
-        const L = G.CONFIG.locations;
-        const aimName = loc ? L.names[loc] || loc : 'Unaimed';
-        rows.push(h('div', { class: 'pick aim-pick' }, h('span', { class: 'label' }, 'Aim'),
-          h('button', { class: 'aim-toggle small', type: 'button', 'aria-expanded': ui.aimOpen ? 'true' : 'false', title: 'Where to aim: the places compared', onclick: () => { ui.aimOpen = !ui.aimOpen; rerender(); } },
-            `${cmd.location === 'best' ? 'Suggested: ' : ''}${aimName} ${ui.aimOpen ? '▴' : '▾'}`)));
-        if (ui.aimOpen) rows.push(aimTable(ac, cmd, rerender));
-        const at = loc;
-        const cost = !at ? 'Unaimed: no cost.' : ac.pen(at) ? `${G.CONFIG.locations.names[at] || at}: −${ac.pen(at)} to beat a defence.` : `${G.CONFIG.locations.names[at] || at}: no cost.`;
-        rows.push(h('div', { class: 'cmd-preview nil aim-why' }, h('span', { class: 'label' }, 'Why'), h('span', null, `${cost} ${ac.why}.`)));
-      }
       const arm = prev ? armorLine(enc, chars, id, entry.option, cmd.target, loc) : null;
-      if (arm) rows.push(h('div', { class: 'cmd-preview nil' }, h('span', { class: 'label' }, 'Armor'), h('span', null, arm)));
+      if (arm) rows.push(h('div', { class: 'cmd-preview nil' }, h('span', { class: 'label' }, 'Armor'), h('span', null, loc ? `${G.CONFIG.locations.names[loc] || loc}: ${arm}` : arm)));
     } else if (entry && (entry.kind === 'guard' || entry.kind === 'ready')) {
       const vs = legal.guardAgainst.includes(cmd.vs) ? cmd.vs : '';
       rows.push(field('Against', UI.select('cmd-vs', vs, [['', 'The next attack']].concat(legal.guardAgainst.map((o) => [o, chars[o].name])), (v) => { cmd.vs = v; rerender(); })));
@@ -1050,6 +995,8 @@
     if (!d || d.type === 'move') return null;
     const copy = Object.assign({}, d);
     delete copy.ticks; delete copy.lead; delete copy.n; delete copy.tick; delete copy.beat; delete copy.done; delete copy.stamina;
+    // A blow again goes where it is best now (autoAim), not where the last one went.
+    if (copy.type === 'strike') { delete copy.location; const at = autoAim(enc, app.state.characters, id, { kind: 'strike', option: copy.option }, copy.target); if (at) copy.location = at; }
     return Combat.validate(enc, app.state.characters, Object.assign({}, copy)).err ? null : copy;
   }
   function repeatButton(app, enc, id) {
@@ -1308,5 +1255,5 @@
 
   UI.Views.battle = view;
   // The pieces the game's own battle screen (src/ui/game/screens/battle.js) reuses.
-  UI.Views.battleParts = { bui, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, aimChoices, foreseeBlow, oddsText, woundText, downText, TILE_GLYPH };
+  UI.Views.battleParts = { bui, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, autoAim, foreseeBlow, oddsText, woundText, downText, TILE_GLYPH };
 })(globalThis.BBB);

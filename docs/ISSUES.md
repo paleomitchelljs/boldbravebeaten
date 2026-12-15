@@ -33,7 +33,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | R25 | XP: full amount whatever party size; content tops out at L20 early. Rec: `xpBase` 200, x3/size above three | |
 | R26 | Flanking −2 does nothing measurable; walls behind no help. Stronger rule? | |
 | R27 | Opportunity strikes ignore walls; two plate Berens time out (no grapple finish) | |
-| R28 | Aim table "Suggested" (`bestAim`) contradicts its columns: follow the table or drop it | |
+| R28 | Heroes no longer pick an aim (2026-12-14): every hero blow takes `bestAim`. Is `bestAim` good enough to be the only aim (it once contradicted the aim table's columns)? Drop aiming from the rules too? | |
 | R29 | Small: body at stamina 0 has no armor (kept); R7 caps for L1 foes; shield bash breaks bone without its feat; blank hero; padded suit for Cyrus; lost limb heals with its wound; what "slow" means; narrow places | |
 | R30 | Lethal target: ≤ 0.5 dead a fight plus campaign; drop one-go clears? | |
 | R31 | Reach looks too long (spears 2-4 squares): scale or drawing? | |

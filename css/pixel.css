@@ -188,8 +188,6 @@ canvas.portrait { width: auto; max-width: 100%; height: auto; image-rendering: p
 .battle-screen .tgt-strip { display: flex; align-items: center; gap: 4px; min-width: 0; grid-column: 2 / -1; }
 .battle-screen .tgt-strip .tgt-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.86rem; }
 .battle-screen .tgt-strip button { padding: 2px 6px; min-height: 0; }
-.battle-screen .aim-toggle { justify-self: start; padding: 2px 8px; min-height: 0; font-size: 0.78rem; }
-.battle-screen .pick.aim-pick.open { grid-template-columns: minmax(0, 1fr); }
 .battle-screen .take-over { align-self: start; }
 .command-chip.on { color: var(--accent); border-color: var(--accent); }
 .battle-screen .cmd-body { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
@@ -442,15 +440,6 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 /* A spent action (CONFIG.stamina.spent): the stamina it costs is more than the fighter has. */
 .battle-screen .act-line .num.spent { color: var(--warn); font-weight: bold; }
 
-/* ---- Step 7: the aim picker as a table of places (lands · on a hit · drops) ---- */
-.battle-screen .pick.aim-pick { grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
-.aim-table { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.aim-row { display: grid; grid-template-columns: minmax(78px, 1.3fr) 32px minmax(0, 1.5fr) 30px; gap: 4px; align-items: center; text-align: left; padding: 2px 4px; font-size: 0.72rem; line-height: 1.2; min-height: 0; background: #0e151a; border: 1px solid transparent; }
-.aim-row .num { text-align: right; }
-.aim-row .hm { color: #ffb3a8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.aim-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.aim-row.on { border-color: var(--brass); background: #2a2614; }
-.aim-row.head { background: none; font-size: 0.58rem; color: var(--muted); padding-top: 0; padding-bottom: 0; }
 .battle-screen .cmd-foot .cmd-preview.odds { padding: 0 0 2px; }
 @media (max-width: 760px) {
   .popcard.react { max-height: calc(100vh - 16px); overflow-y: auto; }

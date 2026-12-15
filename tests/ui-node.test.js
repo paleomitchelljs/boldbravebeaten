@@ -325,7 +325,7 @@ test('ui: a player-run party is asked to react when a foe attacks, on the map, a
   } finally { globalThis.setTimeout = realTimeout; }
 });
 
-test('ui: a strike at someone in mixed armor offers a Location, defaulting to the best place', async () => {
+test('ui: no aim to pick: a strike at someone in mixed armor goes where the AI would aim it', async () => {
   const w = Game.world;
   for (const c of World.party(w)) { c.control = 'manual'; c.status = G.Character.freshStatus(); c.stamina = G.Character.maxStamina(c); c.wounds = []; }
   const realTimeout = globalThis.setTimeout;
@@ -334,43 +334,35 @@ test('ui: a strike at someone in mixed armor offers a Location, defaulting to th
     Game.startBattle({ name: 'Aim', foes: [{ template: 'bandit', level: 1, n: 1 }] });
     const enc = w.battle.enc, chars = G.Battle.table(w).characters;
     for (const id of enc.ids) if (chars[id].side !== 'party') { chars[id].armor = G.Items.makeArmor('plate', null, 'average', { covers: ['torso'] }); chars[id].pieces = []; }
-    let seen = false;
-    for (let i = 0; i < 3000 && Game.screen === 'battle' && !Game.ui.result && !seen; i++) {
+    let struck = null, sent = null;
+    for (let i = 0; i < 3000 && Game.screen === 'battle' && !Game.ui.result && !struck; i++) {
       await new Promise((r) => realTimeout(r, 0));
       if (Game.error) break;
+      // The strike is not awaited: a reaction it draws is answered here.
       if (Game.ui.reacting) { find('.popcard.react button.act.none').click(); continue; }
+      if (sent) { const d = UI.Views.battleParts.bui(Game.ui.bs.app).lastDecl; if (d && d[sent.cur]) struck = { want: sent.want, got: d[sent.cur].location }; continue; }
       const cur = enc.phase === 'act' && G.Combat.currentActor(enc);
-      if (cur && chars[cur].side === 'party') {
-        // Bring the foe next to whoever's turn it is, and render the command panel.
-        const foe = enc.ids.find((id) => chars[id].side !== 'party' && G.Character.isActive(chars[id]));
-        if (!foe) break;
-        enc.pos[foe] = { x: enc.pos[cur].x + 1, y: enc.pos[cur].y };
-        const bu = UI.Views.battleParts.bui(Game.ui.bs.app);
-        bu.cmd = null;
-        Game.render();
-        // The game waits for the player to pick a target on the map: pick the foe.
-        bu.cmd.target = foe;
-        Game.render();
-        // Aim is one folded line; the table of places opens under it.
-        const fold = find('.aim-toggle');
-        if (fold) { assert.match(fold.textContent, /Suggested: /, 'the suggested place by default'); fold.click(); }
-        const sel = find('#cmd-location');
-        if (sel) {
-          seen = true;
-          assert.match(sel.textContent, /Suggested \(/, 'a suggested choice');
-          assert.match(sel.textContent, /Lands/, 'each place with its odds');
-          assert.match(sel.textContent, /Legs/);
-          assert.match(sel.textContent, /bare/);
-          // R6: the chosen place, its cost and why, without a hover.
-          const why = find('.aim-why');
-          assert.ok(why, 'the aim line');
-          assert.match(why.textContent, /no cost|−\d/);
-          assert.match(why.textContent, /cover a small target|spent|prone|collapsed|held|unseen|off guard|down/);
-        } else { const end = find('.cmd-foot .end'); if (end) end.click(); }
-      }
+      if (!cur || chars[cur].side !== 'party') continue;
+      const foe = enc.ids.find((id) => chars[id].side !== 'party' && G.Character.isActive(chars[id]));
+      if (!foe) break;
+      enc.pos[foe] = { x: enc.pos[cur].x + 1, y: enc.pos[cur].y };
+      const app = Game.ui.bs.app, bu = UI.Views.battleParts.bui(app);
+      bu.cmd = null;
+      Game.render();
+      const e = Game.ui.bs.sync.entry;
+      if (!e || e.kind !== 'strike' || e.option.unarmed || !e.affordable) { const end = find('.cmd-foot .end'); if (end) end.click(); continue; }
+      bu.cmd.target = foe;
+      Game.render();
+      assert.ok(!find('#cmd-location') && !find('.aim-toggle'), 'no aim control in the pane');
+      const want = UI.Views.battleParts.autoAim(enc, chars, cur, e, foe);
+      assert.ok(want, 'mixed armor: there is a best place');
+      if (bu.lastDecl) delete bu.lastDecl[cur];
+      sent = { cur, want };
+      UI.Views.battleParts.declareEntry(app, enc, cur, e, bu.cmd);
     }
     check('aim battle');
-    assert.ok(seen, 'the Location menu appeared');
+    assert.ok(struck, 'a hero struck');
+    assert.equal(struck.got, struck.want, 'at the AI\'s place');
   } finally { globalThis.setTimeout = realTimeout; }
 });
 
