@@ -120,7 +120,7 @@ side (`tools/artsheet.py out.png before r1 ...`). Pilot re-rolls in the views; r
 
 | Step | What | State |
 |---|---|---|
-| Grade | `tools/earthgrade.py`: one colour function over every w1 ground sheet and the vegetation prop sheets; greens to darker olive, yellows to ochre, saturated colours down. Originals in `assets/wip/artpass/orig/`; `--undo` | r2 kept |
+| Grade | (superseded; not a target for new work) `tools/earthgrade.py`: one colour function over every w1 ground sheet and the vegetation prop sheets; greens to darker olive, yellows to ochre, saturated colours down. Originals in `assets/wip/artpass/orig/`; `--undo` | r2 kept |
 | Light | calendar parts' `tint` (dawn, day, dusk, night) as one multiply over the whole map; slate fog; warm torch glow when dim | done |
 | Patches | worldgen: a band patch under `terrain.minPatch` (8) squares goes back (not beside a cliff block) | done, 3765 squares |
 | gcliff | re-roll (gcliff2), style image of the graded game: brown-grey slabs, broad strata. Wired for crag, cledge, csummit, wall | kept |
@@ -178,7 +178,8 @@ seams free. Don't re-run `earthgrade.py` on the branch: it restores from `orig/`
 
 Lessons:
 - Swatch: flat colour. A textured swatch copies the old texture (snow diamonds, lumpy heath).
-- Features under ~12 px. Larger ones (crack plates, slabs, dune crests) snap to the 64 grid and repeat.
+- Large repeated features (crack plates, slabs, dune crests) snap to the 64 grid and repeat. Not a size rule
+  (dropped 2026-12-15): large forms are fine when they don't tile on the grid.
 - Near-same grounds (flowers, tallgrass on grass/savanna) come out as the base: make them decor, not sets.
 
 Open: cenote rim tops still old limestone (ring); reed band (grass over river), grass/sand dune, grass/bog, grass/moss,
@@ -197,4 +198,4 @@ From the Gemini plan (2026-12-07, critiqued in session; its text not kept) and t
 | `flip` (h, hv): plain inside corners mirrored by position, only beside plain corners on that axis (no seam against edge tiles); also plain non-wang squares clear of other ground | done 2026-12-08: h on grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill. Not snow, sand, dunes, sea, salt, limestone: grained textures mirror to chevrons. hv makes X marks where tufts meet. Gain small; `shots/flip`, `overhaul-flip.jpg` |
 | Third ground at a corner: which sheet wins (`pickSheet`) | open: check busy views for corners drawing the wrong pair |
 | Wet cliff base, foam where cliffs meet water | open: needs an overlay strip (art) |
-| Cliff elevation pass (east/west embankments) | not planned: re-roll weak cliff sets first |
+| Cliff elevation pass (east/west embankments) | open question (2026-12-15; `ART-IMPROVEMENT.md` Standards) |

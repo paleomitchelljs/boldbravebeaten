@@ -7,8 +7,8 @@ overhaul's wave 3 and phase 2 tail (`ART.md` "Ground overhaul") and the town art
 **Session use:** take the first open item in "Order"; do it; set its State; add a Log line (date, item, spend, result,
 issue). One phase merged at a time, after QA. Rejections and changes to the brief: "Decisions" (don't re-open).
 
-**Aim:** grounded, muted earthy mid-tones, chunky hand-painted clusters, clear elevation; figures read over the
-ground. Anchors: the 8-direction figures, map-object trees and props, the Jiynaash kit.
+**Aim:** figures read over the ground; clear elevation. Anchors: the 8-direction figures, map-object trees and props.
+The user is writing new art guidelines (2026-12-15): no new art work until they land.
 
 ## Budget
 Balance 2161 generations (2026-12-08); refill 2026-12-24. The brief's budget (~2000 now plus the refill) replaces
@@ -22,18 +22,28 @@ the overhaul's floor (1981).
 
 Check `get_balance` before each batch. Never `create_character`. Map objects and kits are allowed (`PIXELLAB.md`).
 
-## Standards (every new ground, cliff or edge request)
+## Standards (every new ground, cliff or edge request; rewritten 2026-12-15)
+Looks (palette, texture, edge shape) are set per biome from its references (E), not by fixed prompt strings.
+
 | Rule | Detail |
 |---|---|
-| Base | Chain from `assets/wip/overhaul/bases.txt` (root B grass `7999edc0`, lake `c304e3b3`); pro, 64, high top-down; `boundary_amplitude` 0.15, `raggedness` 0.3, `roundness` 1 |
-| Style image | One of three (S1). Never `family.png` (a shore) for dry/dry joins |
-| Swatch | Flat colour, never a textured tile |
-| Scale | "chunky 2x2 and 3x3 hand-painted pixel clusters, all features under 12 pixels, no single-pixel noise, no grid-aligned slabs" |
-| Palette | "muted earthy mid-tones, low-frequency ground texture"; `max_colors` 32 |
-| Flat edge | `transition_description`: "soft organic feathered blend, no dark outline, no ditch, no bank" |
-| Cliff edge | "crisp dark top lip, layered horizontal rock strata, soft shadow at the base" |
+| Light | One light, from the upper left. No mirroring of anything with baked shading |
+| Edges | A set standing on another ground: clean cut edges (transparent outside), no baked rim of one ground |
+| Walkability | Unwalkable ground must look unwalkable; walkable must look walkable |
+| Visible | A change must show in a side-by-side |
+| Chaining | Chain a set to the ground it really meets; not to root grass by default (that tints rock green) |
+| Swatch | Flat colour, never a textured tile (a textured swatch copies its texture) |
 | Near-same grounds | Flowers, tallgrass, clover: decor (C5), not sets |
 | Replace whole chains | A half-replaced chain seams; old sheets stay until their chain is done |
+
+Dropped 2026-12-15 (biased every set one way): the fixed strings "crisp dark top lip, layered horizontal rock strata"
+(cliffs: sheer walls, flat tops), "soft organic feathered blend, no bank" (no raised ground), "all features under 12
+pixels" (no large rock forms), "muted earthy mid-tones" (all grounds one mud; recolours unseen), root-grass base for
+every set, one of three style images only.
+
+Open questions (not settled): the 2x2 cliff block rule (`cliffLetters`, `worldgen.js`; boxy outlines); `flip` on
+shaded grounds (hill, jhill: mirrors their light); `terrain.minPatch` 8 (no small outcrops); real elevation in the
+renderer.
 
 ## QA (before merging a phase)
 1. Test shore: each new sheet on `tools/testshore.py` (S3) beside a dark and a light neighbour. Reject a dry set with a
