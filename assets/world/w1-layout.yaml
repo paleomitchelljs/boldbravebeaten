@@ -652,83 +652,85 @@ props:
   bamboo: {sprite: bamboo, label: "A stand of bamboo"}
 
 # Each place's name and blurb, by [row, col]; a place with no name here is named by its neighbour, and listed in the gap
-# report. Names are the land's own words (the reference world's story bible: its rivers, lakes and the tongue spoken
-# there), glossed in the blurb.
+# report. `name` is what the game shows: the English of the land's own word (the story bible's gloss; the smaller of two
+# alike takes "Little"), or the native kept where notable and succinct. `native` the land's word, `short` its clipped
+# everyday form (the specific word; natives of 4+ syllables only), `means` its literal gloss where `name` differs,
+# `people` whose tongue. Bible: notes/bible/drafts/lexicon.md "Region names".
 slots:
-  "1,5": {name: "Lake Shezedzendze", blurb: "Jungle round Shezedzendze, the Deep Lake of the lizardfolk, and the Mulozhaze, the Blood River, running out of it."}
-  "1,6": {name: "Lake Shezeshee", blurb: "The Fish Lake in the jungle west of Zhomelonga, and the Rain and Snake rivers that feed it."}
+  "1,5": {name: "Deep Lake", native: "Shezedzendze", short: "Dzendze", people: lizardfolk, blurb: "Jungle round the Deep Lake of the lizardfolk, and the Blood River (Mulozhaze) running out of it."}
+  "1,6": {name: "Fish Lake", native: "Shezeshee", people: lizardfolk, blurb: "The Fish Lake in the jungle west of Zhomelonga, and the Rain and Snake rivers that feed it."}
   "1,7": {name: "Zhomelonga Coast", blurb: "Jungle down to the sea north of Zhomelonga."}
   "2,4": {name: "Muawea", blurb: "Jungle coast round the lizardfolk city of Muawea."}
-  "2,5": {name: "Muloewu", blurb: "Jungle along the Muloewu, the Rock River, east of Muawea."}
-  "2,6": {name: "Lake Sheze", blurb: "The Moon Lake in the jungle, and the Tomb Water flowing out of it past old graves."}
-  "2,7": {name: "Mulomule", blurb: "Jungle along the Mulomule, the Honey River, round Zhomelonga, the capital of the Hegemony."}
-  "2,8": {name: "Muruvure", blurb: "The basin of the Muruvure, the Jungle River, southeast of Zhomelonga."}
-  "3,3": {name: "Paanemulefu", blurb: "The Long Coast: jungle down to the western sea."}
-  "3,4": {name: "Mulua", blurb: "Jungle where the Mulua, the Flower River, meets the Nihirsus, the Horse River of the plains folk."}
-  "3,5": {name: "Iyenovo", blurb: "Jungle round Iyenovo, the Iron Sea of the frogloks, a lake so wide its far shore is lost in haze."}
-  "3,6": {name: "Mulomuwole", blurb: "Deep jungle along the Mulomuwole, a jungle river."}
-  "3,7": {name: "Umuenggem", blurb: "Jungle along the Umuenggem, the Bull River of the frogloks."}
-  "3,8": {name: "Umueshe", blurb: "Jungle and the Umueshe, the frogloks' Jungle River, with the Rain River joining it."}
-  "3,9": {name: "Umxisi", blurb: "Jungle along the Umxisi and the dark Jungle Water."}
-  "3,10": {name: "Oumleilo", blurb: "The frogloks' Forest: jungle at the head of the Spring River."}
-  "4,2": {name: "Siufa Downs", blurb: "The Yellow Plain north of Iitanii: open grass to the sky."}
-  "4,3": {name: "Ni'isi", blurb: "Grassland along the Ni'isi, the Grass River."}
-  "4,4": {name: "Muluwule", blurb: "Grassland where the jungle's Muluwule runs out onto the plains."}
-  "4,5": {name: "Nashri", blurb: "Grassland along the Nashri, the Eagle River."}
-  "4,6": {name: "Lake Eseumbu", blurb: "The Rain Lake, between the plains and the jungle, and the Yellow Water running into it."}
-  "4,7": {name: "Omoishi", blurb: "Jungle edge along the Omoishi, the Frog River."}
-  "4,8": {name: "Omonyoga", blurb: "Grassland north of the caldera, along the Omonyoga, the Snake River."}
-  "4,9": {name: "Omxongoma", blurb: "Jungle along the Omxongoma, the Flower River."}
-  "4,10": {name: "Eilleioumlei", blurb: "Jungle round Eilleioumlei, the Old Lake, and the Rain Lake beside it."}
-  "4,11": {name: "Iisiina Wood", blurb: "Forest round Iisiina, the Snake Lake, and the Frog River out of it."}
-  "5,1": {name: "Oumaiinyo", blurb: "Jungle along the Oumaiinyo, the Bird Water, west of Iitanii."}
+  "2,5": {name: "Rock River", native: "Muloewu", people: lizardfolk, blurb: "Jungle along the Rock River, east of Muawea."}
+  "2,6": {name: "Moon Lake", native: "Sheze", people: lizardfolk, blurb: "The Moon Lake in the jungle, and the Tomb Water flowing out of it past old graves."}
+  "2,7": {name: "Honey River", native: "Mulomule", people: lizardfolk, blurb: "Jungle along the Honey River, round Zhomelonga, the capital of the Hegemony."}
+  "2,8": {name: "Jungle River", native: "Muruvure", short: "Vure", means: "Jungle River", people: lizardfolk, blurb: "The basin of the Jungle River, the longest in the north, southeast of Zhomelonga."}
+  "3,3": {name: "Long Coast", native: "Paanemulefu", short: "Mulefu", people: lizardfolk, blurb: "Jungle down to the western sea."}
+  "3,4": {name: "Flower River", native: "Mulua", people: lizardfolk, blurb: "Jungle where the Flower River meets the Horse River (Nihirsus) of the plains folk."}
+  "3,5": {name: "Iron Sea", native: "Iyenovo", short: "Novo", people: frogloks, blurb: "Jungle round the Iron Sea of the frogloks, a lake so wide its far shore is lost in haze."}
+  "3,6": {name: "Little Jungle River", native: "Mulomuwole", short: "Muwole", means: "Jungle River", people: lizardfolk, blurb: "Deep jungle along a short jungle river."}
+  "3,7": {name: "Bull River", native: "Umuenggem", short: "Enggem", people: frogloks, blurb: "Jungle along the frogloks' Bull River."}
+  "3,8": {name: "Jungle Water", native: "Umueshe", short: "Eshe", means: "Jungle River", people: frogloks, blurb: "Jungle along the frogloks' Jungle Water, with the Rain River joining it."}
+  "3,9": {name: "East Jungle River", native: "Umxisi", means: "Jungle River", people: frogloks, blurb: "Dark jungle along the easternmost of the jungle rivers."}
+  "3,10": {name: "Froglok Forest", native: "Oumleilo", means: "Forest", people: frogloks, blurb: "Jungle at the head of the Spring River."}
+  "4,2": {name: "Yellow Downs", native: "Siufa", means: "Yellow", people: humans, blurb: "Open grass to the sky, north of Iitanii."}
+  "4,3": {name: "Little Grass River", native: "Ni'isi", means: "Grass River", people: humans, blurb: "Grassland along the lesser of the two Grass Rivers."}
+  "4,4": {name: "West Jungle River", native: "Muluwule", short: "Wule", means: "Jungle River", people: lizardfolk, blurb: "Grassland where a jungle river runs out onto the plains and sinks into them."}
+  "4,5": {name: "Eagle River", native: "Nashri", people: humans, blurb: "Grassland along the Eagle River."}
+  "4,6": {name: "Rain Lake", native: "Eseumbu", people: frogloks, blurb: "The Rain Lake, between the plains and the jungle, and the Yellow Water running into it."}
+  "4,7": {name: "Little Frog River", native: "Omoishi", means: "Frog River", people: frogloks, blurb: "Jungle edge along the lesser Frog River."}
+  "4,8": {name: "Little Snake River", native: "Omonyoga", short: "Nyoga", means: "Snake River", people: frogloks, blurb: "Grassland north of the caldera, along a short Snake River."}
+  "4,9": {name: "Little Flower River", native: "Omxongoma", means: "Flower River", people: frogloks, blurb: "Jungle along a short Flower River."}
+  "4,10": {name: "Old Lake", native: "Eilleioumlei", short: "Oumlei", people: frogloks, blurb: "Jungle round the Old Lake, and a small rain lake beside it."}
+  "4,11": {name: "Snake Lake Wood", native: "Iisiina", means: "Snake Lake", people: frogloks, blurb: "Forest round the Snake Lake, and the Frog Water out of it."}
+  "5,1": {name: "Bird Water", native: "Oumaiinyo", short: "Iinyo", people: frogloks, blurb: "Jungle along the Bird Water, west of Iitanii."}
   "5,2": {name: "Iitanii", blurb: "The Naalda's grassland round Iitanii, the oldest city of the plain."}
-  "5,3": {name: "Nira", blurb: "Grassland along the Nira, the Grass River, and the Morngamonru, the lizardfolk's Human River."}
-  "5,4": {name: "Saubiqae", blurb: "The Yellow Plain east of Iitanii."}
-  "5,5": {name: "Langaba", blurb: "Grassland along the Langaba, the goblins' Yellow River."}
-  "5,6": {name: "Longava", blurb: "Grassland at the head of the Longava, another Yellow River."}
-  "5,7": {name: "Zhuwenda", blurb: "The frogloks' Yellow Plain, west of the caldera."}
-  "5,8": {name: "Exeomo", blurb: "High grassland round the caldera of Exeomo: a ring of black peaks, jungle in the crater, a mine cut into the rim."}
-  "5,9": {name: "Uumaumbu", blurb: "Jungle along the Uumaumbu, the Rain Water, north of the temple."}
-  "5,10": {name: "Eyenome", blurb: "Jungle down to Eyenome, the Ruin Sea, the greatest lake of the frogloks."}
-  "5,11": {name: "Iisiuuma", blurb: "Jungle round Iisiuuma, the Flower Lake, and Eshenyo, the Bird Lake."}
+  "5,3": {name: "Grass River", native: "Nira", people: humans, blurb: "Grassland where the Grass River meets the lizardfolk's Human River (Morngamonru)."}
+  "5,4": {name: "Yellow Plain", native: "Saubiqae", people: humans, blurb: "Open grass east of Iitanii."}
+  "5,5": {name: "Yellow River", native: "Langaba", people: goblins, blurb: "Grassland along the goblins' Yellow River."}
+  "5,6": {name: "Little Yellow River", native: "Longava", means: "Yellow River", people: goblins, blurb: "Grassland at the head of the lesser Yellow River."}
+  "5,7": {name: "Yellow Fields", native: "Zhuwenda", means: "Yellow Plain", people: frogloks, blurb: "The frogloks' grassland, west of the caldera."}
+  "5,8": {name: "Exeomo", native: "Exeomo", means: "God-Valley", people: frogloks, blurb: "God-Valley: high grassland round the caldera, a ring of black peaks, jungle in the crater, a mine cut into the rim."}
+  "5,9": {name: "Rain Water", native: "Uumaumbu", short: "Umbu", people: frogloks, blurb: "Jungle along the Rain Water, north of the temple."}
+  "5,10": {name: "Eyenome", native: "Eyenome", means: "Ruin Sea", people: frogloks, blurb: "Jungle down to the Ruin Sea, the greatest lake of the frogloks."}
+  "5,11": {name: "Flower Lake", native: "Iisiuuma", short: "Uuma", people: frogloks, blurb: "Jungle round the Flower Lake and the Bird Lake (Eshenyo)."}
   "6,0": {name: "The Western Desert", blurb: "Sand and red rock on the western coast, and an oasis lake."}
-  "6,1": {name: "Muulangmuuel", blurb: "Grassland along the Muulangmuuel, the War River, at the desert's edge."}
-  "6,2": {name: "Lake Birkelib", blurb: "Grassland round Birkelib, the Lion Lake, south of Iitanii."}
-  "6,3": {name: "Naarar", blurb: "Grassland where the Naarar, the Sword River, and the Naalda, the Blood River, meet."}
-  "6,4": {name: "Naershen", blurb: "Grassland along the Naershen, the Ivory River."}
-  "6,5": {name: "Lake Birasah", blurb: "Grassland round Birasah, the Yellow Lake."}
-  "6,6": {name: "Bii'isaah", blurb: "The Yellow Plain, running south to the range's foot."}
-  "6,7": {name: "Umuisi", blurb: "Grassland along the Umuisi, the Frog River."}
-  "6,8": {name: "Oumombo", blurb: "Grassland and jungle edge along the Oumombo, north of the range."}
+  "6,1": {name: "War River", native: "Muulangmuuel", short: "Muuel", people: lizardfolk, blurb: "Grassland along the War River, at the desert's edge."}
+  "6,2": {name: "Lion Lake", native: "Birkelib", people: humans, blurb: "Grassland round the Lion Lake, south of Iitanii."}
+  "6,3": {name: "Sword River", native: "Naarar", people: humans, blurb: "Grassland where the Sword River and the Blood River (Naalda) meet."}
+  "6,4": {name: "Ivory River", native: "Naershen", people: humans, blurb: "Grassland along the Ivory River."}
+  "6,5": {name: "Yellow Lake", native: "Birasah", people: humans, blurb: "Grassland round the Yellow Lake."}
+  "6,6": {name: "Yellow Flats", native: "Bii'isaah", means: "Yellow Plain", people: humans, blurb: "Open grass running south to the range's foot."}
+  "6,7": {name: "Frog River", native: "Umuisi", people: frogloks, blurb: "Grassland along the Frog River."}
+  "6,8": {name: "Rain River", native: "Oumombo", people: frogloks, blurb: "Grassland and jungle edge along the Rain River, north of the range."}
   "6,9": {name: "The Swamp", blurb: "Jungle and swamp, an old dam across a stream in it."}
-  "6,10": {name: "Lake Eyenuma", blurb: "Forest down to a great lake, and Ixiumu, the frogloks' black city, on its shore."}
-  "7,0": {name: "Muusang", blurb: "The Sand: desert down to the southwestern sea."}
-  "7,1": {name: "Muuzmaand", blurb: "The Old Plain, between the desert and the grass."}
-  "7,2": {name: "Meitour", blurb: "Grassland along the Meitour, the Bull Water."}
-  "7,3": {name: "Beqaat", blurb: "The Plain: grass as far as the eye goes."}
-  "7,4": {name: "Mojowanda", blurb: "The lizardfolk's Yellow Plain."}
-  "7,5": {name: "Molodigo", blurb: "Grassland along the Molodigo, the Oak River, and the Naahernes, the Eagle River."}
+  "6,10": {name: "Eyenuma", native: "Eyenuma", means: "Ruin Sea", people: frogloks, blurb: "Forest down to the other Ruin Sea, and Ixiumu, the frogloks' black city, on its shore."}
+  "7,0": {name: "The Sand", native: "Muusang", means: "Sand", people: lizardfolk, blurb: "Desert down to the southwestern sea."}
+  "7,1": {name: "Old Plain", native: "Muuzmaand", people: lizardfolk, blurb: "Old grass between the desert and the plain."}
+  "7,2": {name: "Bull Water", native: "Meitour", people: humans, blurb: "Grassland along the Bull Water."}
+  "7,3": {name: "The Plain", native: "Beqaat", means: "Plain", people: humans, blurb: "Grass as far as the eye goes."}
+  "7,4": {name: "Yellow Grass", native: "Mojowanda", means: "Yellow Plain", people: lizardfolk, blurb: "The lizardfolk's yellow plain."}
+  "7,5": {name: "Oak River", native: "Molodigo", short: "Digo", people: lizardfolk, blurb: "Grassland along the Oak River and the Eagle River (Naahernes)."}
   "7,6": {name: "The Range's Foot", blurb: "Grassland at the foot of the southern range."}
   "7,7": {name: "The Frost Line", blurb: "The southern range's high blocks, cold and bare above the trees."}
-  "7,8": {name: "Oumiina", blurb: "Jungle along the Oumiina, the Snake Water, and the Honey River."}
+  "7,8": {name: "Snake Water", native: "Oumiina", people: frogloks, blurb: "Jungle along the Snake Water and the Honey River."}
   "7,9": {name: "The Orc Valley", blurb: "Forested highlands north of the Rain Sea, where the High Road comes out of its pass, and the orc legion keeps its castle and works its slaves in a quarry."}
-  "7,10": {name: "Meije", blurb: "Forest along the Meije, the Forest Water."}
-  "8,1": {name: "Arimoanda", blurb: "The Old Plain north of Migbo."}
-  "8,2": {name: "Varmoanda", blurb: "The Green Plain northeast of Migbo."}
-  "8,3": {name: "Ale'aat", blurb: "The High Plain east of Migbo."}
-  "8,4": {name: "Kagongo", blurb: "The Hills: grassland broken by rises."}
-  "8,5": {name: "Naaherwer", blurb: "Jungle along the Naaherwer, the Green River, and the Dark River."}
-  "8,6": {name: "Chiboli", blurb: "The Jungle, south of the plains."}
-  "8,7": {name: "Jiynaash", blurb: "The southern range above the Jiynaash, the Snake River, west of Isdi."}
+  "7,10": {name: "Forest Water", native: "Meije", people: humans, blurb: "Forest along the Forest Water."}
+  "8,1": {name: "Old Fields", native: "Arimoanda", short: "Arim", means: "Old Plain", people: humans, blurb: "Old grass north of Migbo."}
+  "8,2": {name: "Green Plain", native: "Varmoanda", people: humans, blurb: "Green grass northeast of Migbo."}
+  "8,3": {name: "High Plain", native: "Ale'aat", people: humans, blurb: "Upland grass east of Migbo."}
+  "8,4": {name: "The Hills", native: "Kagongo", means: "Hill", people: lizardfolk, blurb: "Grassland broken by rises."}
+  "8,5": {name: "Green River", native: "Naaherwer", people: humans, blurb: "Jungle along the Green River, the great river of the south, and the Dark River."}
+  "8,6": {name: "South Jungle", native: "Chiboli", means: "Jungle", people: lizardfolk, blurb: "Jungle south of the plains."}
+  "8,7": {name: "Snake River", native: "Jiynaash", people: humans, blurb: "The southern range above the Snake River, west of Isdi."}
   "8,8": {name: "Isdi", blurb: "Forest and coast round Isdi, the seat of Barjiy."}
-  "8,9": {name: "Iyinumbu", blurb: "Forest down to Iyinumbu, the Rain Sea, and the High Road climbing from Umu round its eastern shore."}
+  "8,9": {name: "Rain Sea", native: "Iyinumbu", people: frogloks, blurb: "Forest down to the Rain Sea, and the High Road climbing from Umu round its eastern shore."}
   "9,1": {name: "Migbo", blurb: "The dry southwestern tip, west of Migbo."}
-  "9,2": {name: "Mayomo", blurb: "Grassland along the Mayomo, the Field Water, round the port of Migbo."}
-  "9,3": {name: "Mojovenda", blurb: "The Yellow Plain on the southern coast."}
-  "9,4": {name: "Chizinshimba", blurb: "Grassland round Chizinshimba, the Lion Lake."}
-  "9,5": {name: "Iyinumi", blurb: "Jungle down to Iyinumi, the Old Sea."}
-  "9,6": {name: "Umiinda", blurb: "The frogloks' Plain, on the southern coast."}
+  "9,2": {name: "Field Water", native: "Mayomo", people: humans, blurb: "Grassland along the Field Water, round the port of Migbo."}
+  "9,3": {name: "Yellow Meadows", native: "Mojovenda", means: "Yellow Plain", people: lizardfolk, blurb: "Yellow grass on the southern coast."}
+  "9,4": {name: "Little Lion Lake", native: "Chizinshimba", short: "Shimba", means: "Lion Lake", people: lizardfolk, blurb: "Grassland round the lesser Lion Lake."}
+  "9,5": {name: "Old Sea", native: "Iyinumi", people: frogloks, blurb: "Jungle down to the Old Sea."}
+  "9,6": {name: "Froglok Plain", native: "Umiinda", means: "Plain", people: frogloks, blurb: "The frogloks' grass on the southern coast."}
 
 # Sites: a stamp laid with its centre at `at` (lon, lat). In a stamp, a letter in its `legend` is that entry; a ground
 # letter is that ground; `·` is the region's plain ground, `+` its road, a space leaves the terrain as it is; digits

@@ -1051,6 +1051,8 @@ function stampSite(s) {
 // walkable and given the matching exit letters. `overlays`: hand edits laid over a place before diagonals and joins.
 const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' };
 const DIRN = { N: 'North', S: 'South', E: 'East', W: 'West' };
+// A slot's naming beside its `name` (the layout's slots comment): copied to the place as is.
+const NAMING = ['native', 'short', 'means', 'people'];
 const DIR4 = { W: [-1, 0], E: [1, 0], N: [0, -1], S: [0, 1] };
 const setCls = (i) => { const c = CH[i]; if (CLS[i] === 'road' && walkCh(c)) return; CLS[i] = walkCh(c) ? 'ground' : wetCh(c) ? 'lake' : 'mountain'; RIM[i] = 0; SEAL[i] = 0; };
 function keepPlaces() {
@@ -1062,7 +1064,7 @@ function keepPlaces() {
     if (!z) { console.warn(`keep ${id}: not a place of this layout; dropped`); continue; }
     if (!p || !Array.isArray(p.map)) { console.warn(`keep ${id}: not in ${path.relative(repo, oldPath)}; dropped`); continue; }
     if (p.map.length !== N || p.map.some((r) => [...r].length !== N)) { console.warn(`keep ${id}: grid is ${p.map.length} rows, not ${N}; dropped`); continue; }
-    z.kept = p; z.over.name = p.name; z.over.blurb = p.blurb;
+    z.kept = p; for (const f of ['name', ...NAMING, 'blurb']) if (p[f] != null) z.over[f] = p[f];
     legendOf[z.key] = JSON.parse(JSON.stringify(p.legend || {}));
     z.encounters = JSON.parse(JSON.stringify(p.encounters || {}));
     z.wandering = p.wandering ? JSON.parse(JSON.stringify(p.wandering)) : undefined;
@@ -2061,7 +2063,7 @@ const order = Object.values(zones).sort((a, b) => a.r - b.r || a.c - b.c);
 const noFloor = (d) => { if (d.on !== '.') return d; const e = Object.assign({}, d); delete e.on; return e; };
 for (const z of order) {
   const zx0 = z.c * N, zy0 = z.r * N;
-  out.push(`${z.id}:`, `  name: ${q(z.name)}`, '  kind: dungeon', '  open: true', `  world: [${z.r}, ${z.c}]`, `  blurb: ${q(z.blurb)}`, `  level: ${z.level}`,
+  out.push(`${z.id}:`, `  name: ${q(z.name)}`, ...NAMING.filter((f) => z.over[f] != null).map((f) => `  ${f}: ${q(z.over[f])}`), '  kind: dungeon', '  open: true', `  world: [${z.r}, ${z.c}]`, `  blurb: ${q(z.blurb)}`, `  level: ${z.level}`,
     `  look: ${flow(z.kept && z.kept.look ? z.kept.look : Object.assign({}, RG[z.reg].look, { tileset: L.tileset }))}`, '  map:');
   for (let y = 0; y < N; y++) { let row = ''; for (let x = 0; x < N; x++) row += CH[I(zx0 + x, zy0 + y)]; out.push(`    - ${q(row)}`); }
   out.push('  legend:');
@@ -2121,7 +2123,7 @@ if (js) {
   const palette = {}; const zonesOut = {};
   for (const z of order) { const zx0 = z.c * N, zy0 = z.r * N, rowsOut = []; for (let y = 0; y < N; y++) { let row = ''; for (let x = 0; x < N; x++) { const ch = CH[I(zx0 + x, zy0 + y)]; palette[z.key + ch] = palette[z.key + ch] || colour(ch, z); row += ch; } rowsOut.push(row); }
     const lg = {}; for (const [k, d] of Object.entries(legendOf[z.key] || {})) if (rowsOut.some((r) => r.includes(k))) lg[k] = [d.kind, d.label || d.sprite || ''];
-    zonesOut[z.id] = { r: z.r, c: z.c, name: z.name, level: z.level, region: z.reg, rows: rowsOut, blurb: z.blurb, legend: lg, sites: sites.filter((s) => zoneAt(...s.g) === z).map((s) => s.id) }; }
+    zonesOut[z.id] = { r: z.r, c: z.c, name: z.name, native: z.over.native, short: z.over.short, means: z.over.means, level: z.level, region: z.reg, rows: rowsOut, blurb: z.blurb, legend: lg, sites: sites.filter((s) => zoneAt(...s.g) === z).map((s) => s.id) }; }
   fs.writeFileSync(js, JSON.stringify({ N, cols, rows, lon0, lat0, step, palette, zones: zonesOut, sites: sites.map((s) => ({ id: s.id, at: s.at, g: s.g })) }));
 }
 console.log(`${order.length} places (${Object.entries(regCount).map(([r, n]) => n + ' ' + r).join(', ')}); ${roadsLaid} roads, ${carved} ways cut, ${filled} squares flooded, settled in ${settle} rounds, ${misfitLeft} cliff corners no tile fits${unnamed.length ? `, ${unnamed.length} places unnamed` : ''}`);

@@ -140,7 +140,7 @@
       Game.ui.prompt = null;
       render();
     } else go('explore');
-    if (opts && opts.cross && UI.toast) UI.toast(to.name);
+    if (opts && opts.cross && UI.toast) { const sub = UI.Bits.placeWords(to).sub; UI.toast(sub ? `${to.name} · ${sub}` : to.name); }
   }
 
   // Through a door in a town's streets: the location's people and services, the party still standing in the doorway.

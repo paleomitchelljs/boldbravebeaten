@@ -11,6 +11,17 @@
     return `${r.name} · ${skill}: d10 ${r.roll} ${r.mod >= 0 ? '+' : '−'} ${Math.abs(r.mod)}${r.bonus ? (r.bonus > 0 ? ' + ' : ' − ') + Math.abs(r.bonus) : ''} = ${r.total} vs ${r.tn}: ${r.ok ? 'success' : 'failure'}${r.fumble ? ' (fumble)' : r.crit ? ' (a clean 10)' : ''}`;
   }
 
+  // A region's own word beside its shown name (assets/world/w1-layout.yaml `slots`): the native and its short form, or,
+  // where the native is the name, what it means. `sub` for a line, `title` for a hover.
+  function placeWords(p) {
+    if (!p || (!p.native && !p.means)) return { sub: '', title: '' };
+    const own = p.native && p.native !== p.name;
+    const sub = own ? p.native + (p.short ? ` (${p.short})` : '') : p.means ? `"${p.means}"` : '';
+    const title = [p.native ? `${p.people ? p.people[0].toUpperCase() + p.people.slice(1) + ': ' : ''}${p.native}` : null,
+      p.short ? `short ${p.short}` : null, p.means ? `literally "${p.means}"` : null].filter(Boolean).join(', ');
+    return { sub, title };
+  }
+
   // The slim bar over every game screen: where and when, gold, and icon buttons for the pop-ups.
   function topBar(game, opts) {
     opts = opts || {};
@@ -19,7 +30,8 @@
     const ib = UI.ibtn;
     return h('header', { class: 'gamebar' },
       h('div', { class: 'gamebar-title' },
-        h('h2', null, opts.title || (p && p.name) || ''),
+        h('h2', { title: opts.title ? null : placeWords(p).title || null }, opts.title || (p && p.name) || ''),
+        !opts.title && placeWords(p).sub ? h('span', { class: 'label', title: placeWords(p).title }, placeWords(p).sub) : null,
         h('span', { class: 'label', title: G.Calendar.describe(w) }, `${G.World.clockText(w)} · ${G.Calendar.dateText(w)}`),
         // The lead hero's square (the user, 2026-12-07: for screenshots in testing): place id and x,y as the map's rows
         // count them, so a shot names the exact square.
@@ -85,5 +97,5 @@
     return out.map((e) => e.sum ? `${e.n} ${e.text}` : e.n > 1 ? `${e.text} ×${e.n}` : e.text);
   }
 
-  UI.Bits = { checkText, topBar, partyStrip, logPanel, itemLine, goodLine, tally, toggleCleanMap };
+  UI.Bits = { checkText, placeWords, topBar, partyStrip, logPanel, itemLine, goodLine, tally, toggleCleanMap };
 })(globalThis.BBB);

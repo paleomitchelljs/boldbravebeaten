@@ -223,7 +223,7 @@ its edge wandering by noise; `chars` the
 letter for each terrain class, `look` a place's light by the region most of it is, `scatter` props by class, `shore` and
 `edge` by what lies near, `moss`/`mossBand` the band between jungle floor and grass, `murky` rivers drawn as pools with marsh banks, `herds`
 grazing beasts laid `per` place, `gap` apart and `clear` of roads and sites, from a weighted `list` of encounters), the `props` the scatter lays, the
-slots' names and blurbs (`slots`, the land's own words from the story bible), and the sites stamped on the terrain
+slots' names and blurbs (`slots`: `name` shown, the English of the land's word or the native kept; `native`, `short`, `means` (literal gloss), `people`, copied to the place; the layout's slots comment has the rule), and the sites stamped on the terrain
 (`sites`: a `stamp` or a `maze` at `at` [lon, lat], with its `legend`, `encounters`, `road: [site...]`, a caldera `ring`,
 door `marks`, `parity` for a stamp with cliff letters, a legend `sealed: true` for scenery nobody reaches (a city's
 buildings behind its wall: not walked by the generator's joins nor the reachability test); in a stamp `·` is the region's ground, `+` its road, a space keeps
