@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 6a85a256
+Last updated at commit: 8b81092f
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
@@ -24,9 +24,12 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
    Standards "Mountains"); fold the rest into `ART-IMPROVEMENT.md` Standards (rewritten 2026-12-15: biasing prompt strings dropped, open questions listed) and
    resume F4 (stacked mountain tiers `ov/mtn-foot`, `mtn-slope`, `mtn-snow`: canyons, rugged slope fill, jungle and
    desert mountains), F5, E6, E9, E5. Budget ≤ 600, stop at balance 479; 175 spent.
-5. Action grid, lead mode, auto aim, phone pass, compact pane (a tap acts, no odds/Do-it) are built (2026-12-14/15; R28 now asks if `bestAim` is good enough; menu "In a fight", top-bar chip). Wait on P11 (the user plays them),
-   then N7's companion AI pass; a real-time driver only if P11 says so.
-
+5. Action grid, autopilot (replaced lead mode 2026-12-15: one hero the player's by default, the rest on autopilot,
+   toggle per hero; `settings.manual`, `Battle.manual`), auto aim, phone pass, compact pane are built. Wait on P11 (the
+   user plays them), then N7's companion AI pass; a real-time driver only if P11 says so.
+6. Tiling fixes of 2026-12-15 (ISSUES P13) wait on the user's look. Uncommitted granite crag WIP (`ov/granite-cliff*`,
+   `data/tilesets.yaml` crag/cledge/csummit lines, `assets/wip/w1/ids.txt`) is not mine to commit: ask the user; if kept,
+   run `tools/cutclean.py art/worldtiles/w1/ov/granite-cliff-cut.png` and shoot bz_9_5 28,26.
 ## Tracks
 | Track | Build | State |
 |---|---|---|
