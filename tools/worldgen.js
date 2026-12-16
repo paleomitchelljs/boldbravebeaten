@@ -1740,6 +1740,21 @@ if (settle === 30) console.warn('the map did not settle: some corners or pieces 
   }
 }
 
+// A bridge the settling left with no water beside it (banks made of the water it crossed) is road again: no deck over
+// dry land between two ponds (the user, 2026-12-15).
+{
+  const WATERY = new Set(['river', 'lake', 'ocean', 'stream', 'shoal', 'pool']);
+  const wetAt = (j) => WATERY.has(CLS[j]) || wetCh(CH[j]);
+  let n = 0;
+  for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+    const i = I(gx, gy);
+    if (CLS[i] !== 'bridge' || FIX[i]) continue;
+    if (NEAR4.some(([dx, dy]) => wetAt(I(gx + dx, gy + dy)))) continue;
+    CH[i] = chOf(i, 'road'); CLS[i] = 'road'; n++;
+  }
+  if (n) console.log(`${n} dry bridges made road`);
+}
+
 // ---- Looks: a place's light and colours by the region most of it is ----------------------------------------------------
 for (const z of Object.values(zones)) {
   const v = {};

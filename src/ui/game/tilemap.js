@@ -438,7 +438,9 @@
       if (o) {
         // Water to the east or west: the bridge runs north-south. `start`, `end`: the run's first and last squares
         // (north or west first), where a deck lands on the bank.
-        const wet = (xx, yy) => { const n = T_(xx, yy); return !n.over && n.t === T_(x, y).t; };
+        // Any water counts (the tileset's `wet` list): a bridge over shallows between two pools of deep water runs across them.
+        const liquid = ts.raw.wet || (ts.raw.foam && ts.raw.foam.on) || [];
+        const wet = (xx, yy) => { const n = T_(xx, yy); return !n.over && (n.t === T_(x, y).t || liquid.includes(n.t)); };
         const vertical = wet(x - 1, y) || wet(x + 1, y), [dx, dy] = vertical ? [0, 1] : [1, 0];
         out.over.push({ x, y, g: o, vertical, start: !T_(x - dx, y - dy).over, end: !T_(x + dx, y + dy).over });
       }
@@ -483,7 +485,10 @@
       if (d.rank < w.rank) return false;
       // A deck (`apart`) is only its own squares and the wall it runs under: it is not the ground under what is listed later.
       if (w.apart && !w.cliffTiles) return t === w.name || (t === ts.wall && !!d.cliffTiles);
-      if (t === w.name || !w.cliffTiles) return t === w.name || t === ts.wall || !(d.cliffTiles || d.apart);
+      // An `alwaysCut` cliff draws none of its own lower ground: flat ground runs on under it (in a strict tileset only
+      // beside a square of that ground), so its cut edge shows the ground beside it, not that ground's bank (the user,
+      // 2026-12-15: a dark bank and black water along a chalk cliff's top).
+      if (t === w.name || !w.cliffTiles) return t === w.name || t === ts.wall || !(d.cliffTiles || d.apart) || (!w.cliffTiles && !w.apart && !!d.alwaysCut && !!ts.raw.strict);
       // `builtOnly` (a mountain's outer cliff): only the tiers built on it count as its upper ground, not every flat
       // ground listed after it (a caldera's basalt beside the granite).
       if (w.builtOnly) return builtOn(d, w);

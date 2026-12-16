@@ -58,7 +58,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | # | Item |
 |---|---|
 | P1 | Close in (combat): feel it; name the next clunk (one-click commit? tabs and selects?) |
-| P11 | Action bar and lead mode (2026-12-14): play both. Is a real-time (action RPG) mode still wanted? Bar labels (Maneuver holds punch/kick/bash; Gear = draw, ready, pick up, drop, drink, bandage). 2026-12-15: wound bars (map, timeline), wound chip, prone lies down + Stand up button, heal glow; compact pane (weapon chips, 2-column grid, a tap acts, no odds or Do-it): play on the phone. Odds now nowhere in the pane: wanted back (hover, the (i))? |
+| P11 | Action bar and autopilot (2026-12-14/15; autopilot replaced lead mode): play both. Autopilot by default for all but one hero: right default? Is a real-time (action RPG) mode still wanted? Bar labels (Maneuver holds punch/kick/bash; Gear = draw, ready, pick up, drop, drink, bandage). 2026-12-15: wound bars (map, timeline), wound chip, prone lies down + Stand up button, heal glow; compact pane (weapon chips, 2-column grid, a tap acts, no odds or Do-it): play on the phone. Odds now nowhere in the pane: wanted back (hover, the (i))? |
 | P2 | Crossing between places: any hitch left (headless can't time frames) |
 | P3 | Playtest fixes: coasts (sea tint, shoals), mountains (slate tiers), Nombangom's temple, doors and windows |
 | P4 | Dark dungeons need torches now: which want more lights; which are `lit` (sarnak_fort, orc_castle, orc_mines, temple_maze, temple_court2, temple_palace) |
@@ -67,6 +67,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P7 | World preview v12: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z; Zhomelonga walked |
 | P8 | Never clicked in a real browser: Drink (potions in a fight), foes hidden in a dark fight, wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts |
 | P10 | Still true? (2026-11-11 note, pre-rebuild): "Kalavar's east/west walls flipped" (his walk facings?); kobold den entered walking north, then south |
+| P13 | Tiling fixes (2026-12-15, the user's shots): chalk lip (cut sheet pinholes, grass bank under alwaysCut cliffs), no dry shadow on water, dry bridges made road, bridges run across any water, dark crag (`rathe_rock`) out of the scatter. Look at bz_9_5 24,25 and bz_8_9 29,18; the granite crag sheet (uncommitted WIP) not cleaned |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
 
@@ -94,7 +95,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | N4 | World | Monsters don't patrol; no hiring, restocking, hunger; torches don't burn down; no light spell; festivals, weather |
 | N5 | World | Namba's door leads nowhere; Nsouga camp-town, Eirenoumbe not laid; Sharjavar stockade; city walls (`ART.md` 17) beyond `fort`; Thysgnon's home |
 | N6 | World | Web chasm, vestibule statue traps, kobold queen, mine furniture, slave-cabin quest, desert people, inns, Tarnhold |
-| N7 | Melee | Lead mode: companion AI pass (follow the lead, roles, no kiting into the dark; sim companion-run v player-run); real-time driver if P11 wants it. BUILD steps 1-10; feats outside a fight (`auto: false`); capstones (Striker, Fencer, Assassin, Technique, Runner, Charmer, Menace, Wilds); running off a fight's edge; cover in the AI's footing; companion-choice screen; hero mode doesn't scale auras, constriction, traps, condition damage; harm as a list |
+| N7 | Melee | Autopilot: companion AI pass (follow the lead, roles, no kiting into the dark; sim companion-run v player-run); real-time driver if P11 wants it. BUILD steps 1-10; feats outside a fight (`auto: false`); capstones (Striker, Fencer, Assassin, Technique, Runner, Charmer, Menace, Wilds); running off a fight's edge; cover in the AI's footing; companion-choice screen; hero mode doesn't scale auras, constriction, traps, condition damage; harm as a list |
 | N8 | Magic | Ethereal, Counterspell, Reflect; Mysticism's unlocking and foresight; reagent books, an Alchemy read; kind lists following traits; crafting; epics; foes laying runes; runes seen by Perception |
 
 ## 5. Tuning (sims)

@@ -488,7 +488,7 @@
       const n = it.ids.length;
       out.push(h('button', { class: `init tl ${it.mine ? 'party' : 'enemy'} ${it.up ? '' : 'down'} ${id === actor ? 'current' : ''} ${it.d ? 'committed' : ''}`,
         title: `${n > 1 ? `${n} × ${c.name.replace(/\s+\d+$/, '')}` : c.name} · ${id === actor ? 'acts now' : `ready in ${it.ahead} ticks`}${it.ahead > G.CONFIG.clock.overreach ? ' (too far ahead to react)' : ''}${what ? ` · ${what} lands in ${lands}` : ''}${waits ? ' · waiting' : ''} · stamina ${c.stamina}/${max}${state ? ` · ${state}` : ''}${wounds ? ` · wounds ${wounds}` : ''}`,
-        onclick: () => (game.world.settings.command === 'lead' && it.mine && c.control !== 'auto' && up && n === 1 ? takeOver(game, id) : game.openOverlay('sheet', { id })) },
+        onclick: () => (it.mine && c.control !== 'auto' && up && n === 1 && Battle.aiRuns(app.state, c) ? takeOver(game, id) : game.openOverlay('sheet', { id })) },
       Sprites.portrait(c, 28), UI.bar(c.stamina, max),
       C.woundLoad(c) ? h('span', { class: 'tl-hurt', title: `Wounds ${C.woundLoad(c)}/${C.boxes(c)}` }, h('i', { style: { width: `${Math.min(100, Math.round(100 * C.woundLoad(c) / C.boxes(c)))}%` } })) : null,
       h('span', { class: 'init-ap num' }, (n > 1 ? `×${n} ` : '') + (id === actor ? 'now' : `+${it.ahead}`)),
@@ -589,37 +589,30 @@
       h('span', { class: 'tb-who' }, c.name), h('span', { class: 'tb-sub' }, c.side !== 'party' ? 'they act' : game.ui.battleApp && P().aiControlled(game.ui.battleApp, c) ? 'the AI acts' : 'you act'));
   }
 
-  // ---- Who the player runs: the whole party, or one hero with the rest by the AI (Battle.lead) -----------------------------
-  function setCommand(game, mode) {
-    const s = game.world.settings;
-    s.command = mode;
-    const t = game.ui.bs && game.ui.bs.app && game.ui.bs.app.state;
-    if (mode === 'lead' && t) s.lead = Battle.lead(t);
-    game.save();
-    toast(mode === 'lead' ? 'You lead one hero; the AI runs the rest. Q or a portrait to switch.' : 'You run the whole party.');
-    game.render();
-  }
+  // ---- Who the player runs: one hero, the rest on autopilot (Battle.manual; the user, 2026-12-15) ----------------------
+  const table = (game) => game.ui.bs && game.ui.bs.app && game.ui.bs.app.state;
+  // Run only this hero; the rest go on autopilot.
   function takeOver(game, id) {
-    game.world.settings.lead = id;
+    const t = table(game) || game.world;
+    Battle.runOnly(t, id);
+    game.save();
     game.render();
   }
-  // Q: lead the next hero on their feet.
+  // Q: run only the next hero on their feet.
   function nextLead(game) {
-    const t = game.ui.bs && game.ui.bs.app && game.ui.bs.app.state;
-    if (!t || game.world.settings.command !== 'lead') return;
+    const t = table(game);
+    if (!t) return;
     const heroes = t.order.filter((id) => t.characters[id] && t.characters[id].side === 'party' && t.characters[id].control !== 'auto' && C.isActive(t.characters[id]));
     if (heroes.length < 2) return;
     const cur = heroes.indexOf(Battle.lead(t));
     takeOver(game, heroes[(cur + 1) % heroes.length]);
-    toast(`You lead ${t.characters[game.world.settings.lead].name}.`);
+    toast(`You run ${t.characters[Battle.lead(t)].name}; the rest on autopilot.`);
   }
   function commandChip(game, app) {
-    const s = game.world.settings;
-    const leading = s.command === 'lead';
-    const who = leading && app ? app.state.characters[Battle.lead(app.state)] : null;
-    return h('button', { class: 'chip command-chip' + (leading ? ' on' : ''), 'aria-pressed': leading ? 'true' : 'false',
-      title: leading ? 'Lead mode: you run one hero, the AI the rest (Q, or click a hero on the timeline, to switch). Click for the whole party.' : 'Party mode: you run every hero. Click to lead one and let the AI run the rest.',
-      onclick: () => setCommand(game, leading ? 'party' : 'lead') }, leading ? `Lead: ${who ? who.name.split(' ')[0] : '—'}` : 'Party');
+    const t = app && app.state;
+    const mine = t ? Battle.manual(t).map((id) => t.characters[id].name.split(' ')[0]) : [];
+    return h('button', { class: 'chip command-chip on', title: 'Who you run; the rest are on autopilot. Q runs only the next hero; click to set each hero.',
+      onclick: () => game.openOverlay('orders') }, mine.length ? `You: ${mine.join(', ')}` : 'Autopilot');
   }
 
   // ---- The screen ------------------------------------------------------------------------------------------------------

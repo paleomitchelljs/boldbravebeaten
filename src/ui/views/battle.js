@@ -15,7 +15,7 @@
     return app.ui.battle || (app.ui.battle = { mode: null, pending: null, placeSel: null, lootTo: '', removeDefeated: true });
   }
 
-  // The AI runs a fighter set to auto, and in lead mode every hero but the one the player leads (Battle.aiRuns).
+  // The AI runs a fighter set to auto, and every hero on autopilot (Battle.aiRuns).
   function aiControlled(app, c) {
     if (!app.state.settings.aiEnemies) return false;
     return c.control === 'auto' || !!(G.Battle && G.Battle.aiRuns && G.Battle.aiRuns(app.state, c));
@@ -794,8 +794,17 @@
           sp != null ? h('span', { class: 'small num muted', title: `${sp} preps carried` }, ` · ${sp} preps`) : null)),
       legal ? h('div', { class: 'cmd-ap', title: `Tick ${enc.now}: beat ${enc.beat + 1}, the next beat at ${enc.nextBeat}` }, clockMeter(enc, id, plan)) : null,
       gearWarn(c),
+      autopilotBtn(app, c),
       c.status.prone ? h('span', { class: 'chip prone-chip', title: 'Knocked down: blows and defences are weaker until you stand up' }, 'Prone') : null,
       woundChip(c));
+  }
+
+  // Hand a hero the player runs to the AI; not the last one.
+  function autopilotBtn(app, c) {
+    const B = G.Battle;
+    if (!B || !B.manual || c.side !== 'party' || c.control === 'auto' || B.aiRuns(app.state, c) || B.manual(app.state).length < 2) return null;
+    return h('button', { type: 'button', class: 'chip autopilot-chip', title: `Put ${c.name} on autopilot: the AI runs them until you take over`,
+      onclick: () => { if (B.setAutopilot(app.state, c.id, true)) { app.save(); app.render(); } } }, 'Autopilot');
   }
 
   // Wounds in the pane's head: boxes filled of boxes, coloured by how near down; every wound and what it does on hover
@@ -835,7 +844,7 @@
       const mine = c.side === 'party' && c.control !== 'auto';
       return pane('waiting ' + (c.side === 'party' ? 'party' : 'enemy'), paneHead(app, enc, id, c.side === 'party' || app.state.settings.gmView ? legal : null),
         [h('p', { class: 'muted small' }, c.side === 'party' ? 'Deciding…' : 'Their move. You will be asked if one of yours can react.'),
-          mine ? h('button', { class: 'take-over', title: `Lead ${c.name} from now on (Q steps through the party)`, onclick: () => { app.state.settings.lead = id; app.save(); app.render(); } }, `Take over ${c.name}`) : null]);
+          mine ? h('button', { class: 'take-over', title: `Take ${c.name} off autopilot: you run them too (Q runs only the next hero)`, onclick: () => { G.Battle.setAutopilot(app.state, id, false); app.save(); app.render(); } }, `Take over ${c.name}`) : null]);
     }
     const { model, entry } = sync;
     const cmd = ui.cmd;

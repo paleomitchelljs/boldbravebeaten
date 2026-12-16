@@ -1,4 +1,4 @@
-// The action grid (fixed buttons, 1-8; a tap does it) and lead mode: the player runs one hero, the AI the rest (the user, 2026-12-14).
+// The action grid (fixed buttons, 1-8; a tap does it) and autopilot: the player runs one hero, the AI the rest (the user, 2026-12-14/15).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fake = require('./fakedom.js');
@@ -11,22 +11,26 @@ const Game = UI.Game;
 const all = (sel) => fake.doc.getElementById('app').querySelectorAll(sel);
 const find = (sel) => fake.doc.getElementById('app').querySelector(sel);
 
-test('lead: the lead is settings.lead while on their feet, else the first hero up; the AI runs the others', () => {
-  const chars = { a: { id: 'a', side: 'party', control: 'manual', status: {} }, b: { id: 'b', side: 'party', control: 'manual', status: {} }, pet: { id: 'pet', side: 'party', control: 'auto', status: {} }, f: { id: 'f', side: 'enemy', control: 'auto', status: {} } };
+test('autopilot: one hero is the player\'s by default, the rest the AI\'s; toggles; the last stays the player\'s', () => {
+  const chars = { a: { id: 'a', side: 'party', control: 'manual', status: {} }, b: { id: 'b', side: 'party', control: 'manual', status: {} }, c: { id: 'c', side: 'party', control: 'manual', status: {} }, pet: { id: 'pet', side: 'party', control: 'auto', status: {} }, f: { id: 'f', side: 'enemy', control: 'auto', status: {} } };
   for (const c of Object.values(chars)) Object.assign(c, { stamina: 10, wounds: [] });
-  const t = { characters: chars, order: ['a', 'b', 'pet', 'f'], settings: { command: 'party' } };
-  assert.equal(Battle.aiRuns(t, chars.b), false, 'party mode: every hero is the player\'s');
-  t.settings.command = 'lead';
-  assert.equal(Battle.lead(t), 'a');
+  const t = { characters: chars, order: ['a', 'b', 'c', 'pet', 'f'], settings: {} };
+  assert.deepEqual(Battle.manual(t), ['a'], 'default: the first hero');
   assert.equal(Battle.aiRuns(t, chars.a), false);
   assert.equal(Battle.aiRuns(t, chars.b), true);
-  assert.equal(Battle.aiRuns(t, chars.f), false, 'foes are not the lead rule\'s');
-  t.settings.lead = 'b';
+  assert.equal(Battle.aiRuns(t, chars.pet), false, 'companions are control: auto, not autopilot\'s');
+  assert.equal(Battle.aiRuns(t, chars.f), false, 'foes are not the rule\'s');
+  assert.equal(Battle.setAutopilot(t, 'c', false), true);
+  assert.deepEqual(Battle.manual(t), ['a', 'c']);
+  assert.equal(Battle.setAutopilot(t, 'a', true), true);
+  assert.equal(Battle.setAutopilot(t, 'c', true), false, 'the last one stays');
+  assert.deepEqual(Battle.manual(t), ['c']);
+  Battle.runOnly(t, 'b');
   assert.equal(Battle.lead(t), 'b');
-  assert.equal(Battle.aiRuns(t, chars.a), true);
+  assert.equal(Battle.aiRuns(t, chars.c), true);
   const was = B.Character.isActive;
   B.Character.isActive = (c) => (c.id === 'b' ? false : was(c));
-  try { assert.equal(Battle.lead(t), 'a', 'a lead who is down passes control on'); } finally { B.Character.isActive = was; }
+  try { assert.deepEqual(Battle.manual(t), ['a'], 'a hero down passes control to the first up'); } finally { B.Character.isActive = was; }
 });
 
 async function fight(setup, onHuman, max) {
@@ -73,21 +77,20 @@ test('ui: the pane has weapon chips and eight fixed buttons; one tap of a blow d
   assert.ok(pressed, 'one press took the action');
 });
 
-test('ui: lead mode — the player is asked only for the lead; the AI acts for the others; taking over switches', async () => {
+test('ui: autopilot — the player is asked only for their hero; the AI acts for the others; taking over switches', async () => {
   Rand.seed(7);
   Game.newGame(World.presetParty());
   const w = Game.world;
   for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
-  w.settings.command = 'lead';
   const heroes = World.party(w).map((c) => c.id);
-  w.settings.lead = heroes[0];
+  assert.deepEqual(Battle.manual(w), [heroes[0]], 'a new game: one hero the player\'s');
   const asked = new Set();
   let switched = false;
   await fight(null, (app, enc, id) => {
     asked.add(id);
     assert.equal(id, Battle.lead(app.state), 'only the lead is the player\'s');
     if (!switched && heroes[1] && World.party(w).find((c) => c.id === heroes[1])) {
-      w.settings.lead = heroes[1];
+      Battle.runOnly(w, heroes[1]);
       switched = true;
       assert.equal(UI.Views.battleParts.aiControlled(app, app.state.characters[heroes[0]]), true, 'the old lead goes to the AI');
     }
@@ -105,7 +108,7 @@ test('ui: a prone hero has Stand up at the pane\'s top; wounds are one short chi
   Rand.seed(9);
   Game.newGame(World.presetParty());
   const w = Game.world;
-  w.settings.command = 'party';
+  w.settings.manual = World.party(w).map((c) => c.id);
   for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; B.Character.addWound(c, { place: 'arms', sev: 2 }); }
   let seen = false;
   await fight((ww) => { for (const c of World.party(ww)) c.status.prone = true; UI.Views.battleParts.bui(Game.ui.bs.app).cmd = null; }, (app, enc, id, c, ui) => {

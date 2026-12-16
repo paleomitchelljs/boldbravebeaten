@@ -127,10 +127,10 @@ regions:
       - {w: 2, levels: [1, 6], label: "Bandits", foes: [{template: bandit, n: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
       - {w: 1, levels: [8, 10], label: "An ogre", foes: [{monster: ogre}], text: "An ogre looks up from its kill, club already moving."}
     scatter:
-      ground: {pine: 0.002, hp_pine: 0.006, birch: 0.003, boulder: 0.002, rathe_rock: 0.006, granite: 0.003, rocks: 0.003, grass_tuft: 0.03, meadow: 0.012, wildflowers: 0.006, standing_stone: 0.0004}
+      ground: {pine: 0.002, hp_pine: 0.006, birch: 0.003, boulder: 0.008, granite: 0.003, rocks: 0.003, grass_tuft: 0.03, meadow: 0.012, wildflowers: 0.006, standing_stone: 0.0004}
       dry: {tallgrass_seed: 0.03, drygrass: 0.02, boulder: 0.008, rocks: 0.006, pine: 0.002}
-      woods: {pine: 0.07, hp_pine: 0.07, fir: 0.07, birch: 0.04, mossoak: 0.03, boulder: 0.005, rathe_rock: 0.006, ferns: 0.02}
-      hill: {boulder: 0.012, rathe_rock: 0.01, rathe_spire: 0.003, hp_pine: 0.012, pine: 0.006, rocks: 0.006, scree_pile: 0.006, grass_tuft: 0.03}
+      woods: {pine: 0.07, hp_pine: 0.07, fir: 0.07, birch: 0.04, mossoak: 0.03, boulder: 0.011, ferns: 0.02}
+      hill: {boulder: 0.022, rathe_spire: 0.003, hp_pine: 0.012, pine: 0.006, rocks: 0.006, scree_pile: 0.006, grass_tuft: 0.03}
       thorn: {thornbush: 0.04, drygrass: 0.03, boulder: 0.008, rocks: 0.004}
       snow: {frost_tree: 0.03, boulder: 0.008, rocks: 0.006}
       sand: {pebbles: 0.01}

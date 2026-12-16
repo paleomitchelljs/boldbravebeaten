@@ -16,6 +16,7 @@ test('ui: a strike at a foe out of reach moves into reach and then strikes', asy
   Game.newGame(World.presetParty());
   const w = Game.world;
   for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
+  w.settings.manual = World.party(w).map((c) => c.id);   // the player runs every hero
   const realTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (f) => realTimeout(f, 0);
   let closed = null, struck = false;

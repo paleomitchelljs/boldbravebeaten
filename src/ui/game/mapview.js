@@ -140,6 +140,7 @@
     // Water at a cliff's edge (the tileset's `foam`): a wet dark band at the foot of a face over water and a broken foam
     // line along every side of the cliff that water touches, in place of the dry shadow.
     const fm = ts.raw.foam, wet = (x, y) => !!fm && !solid(x, y) && fm.on.includes(Tilemap.terrainAt(sc, ts, x, y));
+    const wetList = ts.raw.wet || (fm && fm.on) || [];
     const fw = Math.max(1, Math.round(size / 32)), seg = Math.max(2, Math.round(size / 16));
     const foam = (X, Y, len, vertical, k) => {
       ctx.fillStyle = `rgba(${fm.color[0]},${fm.color[1]},${fm.color[2]},0.75)`;
@@ -160,6 +161,8 @@
         if (wet(x, y - 1)) foam(X, Y0 - o, size, false, k + 2);
       }
       if (solid(x, y + 1)) continue;
+      // No foam: no dry shadow on water either (its hard top edge, half a square below the face, read as a line).
+      if (!fm && wetList.includes(Tilemap.terrainAt(sc, ts, x, y + 1))) continue;
       if (fm && wet(x, y + 1)) {
         const b = Math.round(size * 0.08);
         ctx.fillStyle = `rgba(10,14,18,${fm.wet})`; ctx.fillRect(X, Y - b, size, b);

@@ -296,6 +296,7 @@ test('ui: a player-run party is asked to react when a foe attacks, on the map, a
   const w = Game.world;
   // Orders to be asked every time (the default asks only for a blow that could drop the hero: the next test).
   for (const c of World.party(w)) { c.orders = { ask: 'every' }; c.control = 'manual'; c.status = G.Character.freshStatus(); c.stamina = G.Character.maxStamina(c); c.wounds = []; }
+  w.settings.manual = World.party(w).map((c) => c.id);   // the player runs every hero
   const realTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (f) => realTimeout(f, 0);
   let asked = 0, turns = 0;
@@ -328,6 +329,7 @@ test('ui: a player-run party is asked to react when a foe attacks, on the map, a
 test('ui: no aim to pick: a strike at someone in mixed armor goes where the AI would aim it', async () => {
   const w = Game.world;
   for (const c of World.party(w)) { c.control = 'manual'; c.status = G.Character.freshStatus(); c.stamina = G.Character.maxStamina(c); c.wounds = []; }
+  w.settings.manual = World.party(w).map((c) => c.id);   // the player runs every hero
   const realTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (f) => realTimeout(f, 0);
   try {
@@ -486,6 +488,7 @@ test('feat trees: every feat of every tree has a place on the graph, and no two 
 test('ui: standing orders answer for a hero, the clock meter and the timeline show, and the view pans', async () => {
   const w = Game.world;
   for (const c of World.party(w)) { c.orders = null; c.control = 'manual'; c.status = G.Character.freshStatus(); c.stamina = G.Character.maxStamina(c); c.wounds = []; }
+  w.settings.manual = World.party(w).map((c) => c.id);   // the player runs every hero
   const realTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (f) => realTimeout(f, 0);
   try {
@@ -513,7 +516,8 @@ test('ui: standing orders answer for a hero, the clock meter and the timeline sh
     // The overlay lists each hero's orders and sets them.
     overlay('orders');
     const root = fake.doc.getElementById('modal-root');
-    assert.match(root.textContent, /Reaction orders/);
+    assert.match(root.textContent, /Autopilot and orders/);
+    assert.ok(root.querySelectorAll('button[aria-pressed]').length >= World.party(w).length, 'an autopilot toggle a hero');
     assert.ok(root.querySelectorAll('select').length >= 5 * World.party(w).length - 5, 'a select an order a hero (the "ask every time" hero has none)');
     G.Orders.set(World.party(w)[0], 'parry', 'all');
     assert.equal(G.Orders.of(World.party(w)[0]).parry, 'all');

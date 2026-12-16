@@ -561,18 +561,40 @@
     };
   }
 
-  // ---- Who the player runs (world.settings.command) -------------------------------------------------------------
-  // 'party': every hero. 'lead': one hero (settings.lead), the rest of the party by the AI, as companions are; the
-  // player may take over any hero at any time. A lead who is down passes control to the next hero on their feet.
-  // `t`: a table (Battle.table): { characters, order, settings }.
-  function lead(t) {
-    const s = t.settings || {}, chars = t.characters;
-    const ok = (id) => !!(chars[id] && chars[id].side === 'party' && chars[id].control !== 'auto' && C.isActive(chars[id]));
-    return ok(s.lead) ? s.lead : (t.order || []).find(ok) || null;
+  // ---- Who the player runs: autopilot (the user, 2026-12-15) -----------------------------------------------------
+  // settings.manual: the heroes the player runs; every other hero is on autopilot (the AI, as companions are). Unset:
+  // one hero, the first in the order. If none of the player's is on their feet, the first hero up passes to the player,
+  // so one hero is always the player's. `t`: a table (Battle.table) or a world: { characters|chars, order, settings }.
+  function heroIds(t) {
+    const chars = t.characters || t.chars || {};
+    const order = t.partyIds || t.order || Object.keys(chars);
+    return order.filter((id) => chars[id] && chars[id].side === 'party' && chars[id].control !== 'auto');
   }
+  function manual(t) {
+    const s = t.settings || {}, chars = t.characters || t.chars || {};
+    const heroes = heroIds(t);
+    const ok = (id) => heroes.includes(id) && C.isActive(chars[id]);
+    const mine = (s.manual || heroes.slice(0, 1)).filter(ok);
+    if (mine.length) return mine;
+    const up = heroes.find(ok);
+    return up ? [up] : [];
+  }
+  function lead(t) { return manual(t)[0] || null; }
   function aiRuns(t, c) {
-    return !!(t.settings && t.settings.command === 'lead' && c.side === 'party' && c.control !== 'auto' && c.id !== lead(t));
+    return !!(c.side === 'party' && c.control !== 'auto' && heroIds(t).includes(c.id) && !manual(t).includes(c.id));
   }
+  // Flip one hero's autopilot; the last hero the player runs stays theirs. Returns false when refused.
+  function setAutopilot(t, id, on) {
+    const s = t.settings;
+    const heroes = heroIds(t);
+    const cur = (s.manual || heroes.slice(0, 1)).filter((x) => heroes.includes(x));
+    const next = on ? cur.filter((x) => x !== id) : cur.includes(id) ? cur : cur.concat(id);
+    if (!next.length) return false;
+    s.manual = next;
+    return true;
+  }
+  // Run only this hero: everyone else on autopilot (Q, a portrait on the timeline).
+  function runOnly(t, id) { t.settings.manual = [id]; }
 
-  G.Battle = { lead, aiRuns, dungeonArena, joiners, reinforce, onBeat, buildFoes, table, start, ambushFactor, disengaged, getAway, finish, snapshot, watch, summary };
+  G.Battle = { lead, manual, aiRuns, setAutopilot, runOnly, dungeonArena, joiners, reinforce, onBeat, buildFoes, table, start, ambushFactor, disengaged, getAway, finish, snapshot, watch, summary };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

@@ -143,14 +143,9 @@
       h('section', { class: 'stack tight' }, h('h3', null, 'Play'),
         h('label', { class: 'inline', for: 'hero-mode', title: 'The party hits harder, takes less from each blow and gets its breath back faster. No one in it can die: a blow that would kill knocks them out instead.' },
           h('input', { id: 'hero-mode', type: 'checkbox', checked: !!w.hero, onchange: (e) => { w.hero = e.target.checked; World.syncHero(w); game.save(); toast(w.hero ? 'Hero mode on' : 'Hero mode off'); } }), 'Hero mode (easier: no one in the party can die)'),
-        // Who you run in a fight (Battle.lead): every hero, or one with the rest by the AI.
-        h('label', { class: 'pick' }, h('span', { class: 'label' }, 'In a fight'),
-          UI.select('set-command', w.settings.command || 'party', [['party', 'Run the whole party'], ['lead', 'Lead one hero, the AI runs the rest']], (v) => { w.settings.command = v; game.save(); game.openOverlay('menu'); })),
-        w.settings.command === 'lead' ? h('label', { class: 'pick' }, h('span', { class: 'label' }, 'Lead'),
-          UI.select('set-lead', w.settings.lead || '', [['', 'The first on their feet']].concat(World.party(w).map((c) => [c.id, c.name])), (v) => { w.settings.lead = v || null; game.save(); })) : null),
+        h('button', { onclick: () => game.openOverlay('orders'), title: 'Which heroes the AI runs in a fight' }, 'Autopilot and reaction orders')),
       h('section', { class: 'stack tight' }, h('h3', null, 'Other'),
         h('div', { class: 'row' },
-          h('button', { onclick: () => game.openOverlay('orders') }, 'Reaction orders'),
           h('button', { onclick: () => { game.save(); game.closeOverlay(); game.go('title'); } }, 'Save and go to title'),
           h('a', { class: 'button', href: 'bench.html' }, 'Test bench'),
           h('button', { class: game.debug ? 'selected' : '', onclick: () => { game.debug = !game.debug; try { localStorage.setItem('bbb-debug', game.debug ? '1' : ''); } catch (e) { /* none */ } game.openOverlay('menu'); toast(game.debug ? 'Debug tools on' : 'Debug tools off'); } }, game.debug ? 'Debug tools: on' : 'Debug tools: off')),
@@ -279,6 +274,14 @@
     const O = G.Orders;
     const close = () => game.closeOverlay();
     const heroes = World.party(w).filter((c) => !c.status.dead);
+    // Autopilot (Battle.manual): the AI runs the hero in a fight. One hero always stays the player's.
+    const t = (game.ui.bs && game.ui.bs.app && game.ui.bs.app.state) || w;
+    const autoBtn = (c) => {
+      if (c.control === 'auto') return null;
+      const on = G.Battle.aiRuns(t, c);
+      return h('button', { class: 'small' + (on ? ' selected' : ''), 'aria-pressed': on ? 'true' : 'false', title: on ? 'The AI runs this hero in a fight. Click to run them yourself.' : 'You run this hero in a fight. Click to hand them to the AI.',
+        onclick: () => { if (!G.Battle.setAutopilot(t, c.id, !on)) toast('One hero stays yours.'); game.save(); game.render(); game.openOverlay('orders', o); } }, 'Autopilot');
+    };
     const card = (c) => {
       const cur = O.of(c);
       const pick = (key) => h('label', { class: 'pick' }, h('span', { class: 'label' }, O.LABELS[key]),
@@ -287,12 +290,14 @@
       return h('section', { class: 'panel stack tight orders-card' },
         h('div', { class: 'row spread' }, h('h3', null, c.name),
           h('span', { class: 'row' },
+            autoBtn(c),
             h('button', { class: 'small' + (every ? ' selected' : ''), 'aria-pressed': every ? 'true' : 'false', title: 'A prompt for every blow, every foe that passes', onclick: () => { O.set(c, 'ask', every ? 'matters' : 'every'); game.save(); game.openOverlay('orders', o); } }, 'Ask every time'),
             h('button', { class: 'small', title: 'Back to the party\'s starting orders', onclick: () => { O.reset(c, false); game.save(); game.openOverlay('orders', o); } }, 'Defaults'))),
         h('p', { class: 'small muted' }, O.describe(c) + '.'),
         every ? null : h('div', { class: 'orders-grid' }, ['block', 'parry', 'dodge', 'opportunity', 'ask'].map(pick), cur.ask === 'matters' ? pick('drop') : null));
     };
-    return shell('Reaction orders', h('div', { class: 'stack' },
+    return shell('Autopilot and orders', h('div', { class: 'stack' },
+      h('p', { class: 'small muted' }, 'Autopilot: the AI runs the hero in a fight. You run at least one; Q in a fight runs only the next.'),
       h('p', { class: 'small muted' }, 'What each hero does when a blow comes, so a fight does not stop at every swing. When more than one order fits, the best odds win. A blow that could drop the hero (the odds the party panel shows) still asks, unless set to never ask. A reaction\'s ticks go on the hero\'s clock.'),
       heroes.map(card)), close, 'wide');
   };

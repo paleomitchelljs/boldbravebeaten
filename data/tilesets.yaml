@@ -7,6 +7,7 @@
 #   wall      the terrain of walls and rock (default: wall)
 #   strict    (a tileset of many grounds, the open world's) a flat ground draws a corner only where one of its four
 #             squares is that ground, so a ground ranked between two others draws no edge where they meet
+#   wet       the water grounds: a bridge runs across any of them; no dry shadow at a cliff's foot on them
 #   doorsInWall  doorways (and legend squares with `wall: true`) are drawn as wall, with the door prop for the side
 #             they open on laid over them: door_south (a door in the face), door_east, door_west, door_north (a way
 #             through the wall top seen from above), else door; a locked door takes door_locked_south... first
@@ -2158,6 +2159,8 @@ w1:
   dir: art/worldtiles/w1/
   floor: path
   strict: true
+  # Water grounds: a bridge runs across any of them; no dry shadow at a cliff's foot on them.
+  wet: [water, river, swampwater, sea, shallows]
   # `foam` (ART-IMPROVEMENT.md B3, R4: a wet band and a broken foam line where a cliff meets water; src/ui/game/mapview.js
   # baseShadows) is off: a straight line beside the sheets' ragged lips read as drawn. To try again:
   # foam: {on: [water, river, swampwater, sea, shallows], color: [214, 230, 228], wet: 0.3, out: 0.27}
