@@ -39,7 +39,7 @@
   const doorLike = (c) => !!c && (c.kind === 'door' || c.kind === 'locked' || (c.kind === 'floor' && (c.ch === '+' || (c.def && (c.def.kind === 'secret' || c.def.kind === 'locked')))));
 
   // Integer multiplies (Math.imul): a float product past 2^53 loses the low bits, and picks by `% n` then repeat.
-  // Per-square picks are keyed on open-world squares (sc.origin), so a square looks the same from either side of an
+  // Per-square picks are keyed on open-world squares (sc.worldAt), so a square looks the same from either side of an
   // edge between places. Set at each entry from the scene (plan, planTiles, animAt) or env (paintTiles).
   let HX = 0, HY = 0;
   const at0 = (o) => { HX = o ? o.x : 0; HY = o ? o.y : 0; };
@@ -75,7 +75,7 @@
 
   // The five layers' commands for the squares x0..x1, y0..y1 (inclusive), in grid squares.
   function plan(sc, x0, y0, x1, y1) {
-    at0(sc.origin);
+    at0(sc.worldAt);
     const g = geometry(sc);
     const known = (x, y) => g.inGrid(x, y) && (sc.seen ? sc.seen(x, y) : true);
     const out = { ground: [], low: [], high: [], decor: [], shown: {} };
@@ -422,7 +422,7 @@
   // Commands for squares x0..x1, y0..y1: `base` per square, `corner` per dual-grid corner and wang terrain, `over` for
   // bridges. Pure, like plan().
   function planTiles(sc, ts, x0, y0, x1, y1) {
-    at0(sc.origin);
+    at0(sc.worldAt);
     const at = {};
     const T_ = (x, y) => { const k = x + ',' + y; return at[k] || (at[k] = terrainOf(sc, ts, x, y)); };
     const out = { base: [], corner: [], decor: [], over: [], misfit: sc.misfits ? [] : null };
@@ -688,7 +688,7 @@
 
   // env: as paint(), plus imgAt(path) -> {ok, el}.
   function paintTiles(ctx, p, ts, env, kind) {
-    at0(env.origin);
+    at0(env.worldAt);
     const S = env.S, size = T * S, cell = ts.cell;
     if (kind === 'base') {
       const t = tdef(ts, p.t), X = env.ox + p.x * size, Y = env.oy + p.y * size;
@@ -771,7 +771,7 @@
   // The moving terrain (one with `anim`, lava) to draw under square x, y: its own, or a neighbour's whose edge reaches
   // into it (the corner tiles straddle squares). `own` says the square is that terrain itself.
   function animAt(sc, ts, x, y) {
-    at0(sc.origin);
+    at0(sc.worldAt);
     // `animUnder`: a terrain drawn as a tint over another's moving ground (the sea over the lake's water).
     const of = (xx, yy) => { let t = ts.terrains[terrainOf(sc, ts, xx, yy).t]; if (t && !t.anim && t.animUnder) t = ts.terrains[t.animUnder]; return t && t.anim ? t : null; };
     const me = of(x, y);

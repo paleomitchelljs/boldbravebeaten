@@ -297,7 +297,7 @@
       tileKey: Explore.tileKey(w, w.place),
       cell: (x, y) => Explore.peek(w, x, y),
       // The open world's square of this place's 0,0: per-square picks are keyed on it, so nothing shifts at an edge.
-      origin: p.world ? Explore.origin(w.place) : null,
+      worldAt: p.world ? Explore.origin(w.place) : null,
       // Past a way out on the map's edge, its ground runs on a few squares, so the road visibly leaves the map.
       // Elsewhere outdoors the edge's own wall runs on (the swamp's jungle, not the temple wall the tileset is named for).
       outside: (x, y) => {

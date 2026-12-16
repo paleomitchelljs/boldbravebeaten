@@ -102,7 +102,7 @@ test('the open world: a square past the edge is drawn as the place beside draws 
     const w = World.create(World.presetParty(), { log: false });
     Explore.enter(w, id, Object.keys(Content.world.places[id].legend).find((k) => Content.world.places[id].legend[k].kind === 'stairs'));
     const g = Explore.here(w);
-    return { g, sc: { w: g.w, h: g.h, origin: Explore.origin(id), cell: (x, y) => Explore.peek(w, x, y), outside: (x, y) => Explore.across(id, x, y) } };
+    return { g, sc: { w: g.w, h: g.h, worldAt: Explore.origin(id), cell: (x, y) => Explore.peek(w, x, y), outside: (x, y) => Explore.across(id, x, y) } };
   };
   const a = scene(home), b = scene(east), ts = Tm.tileset(p.look.tileset), W = a.g.w;
   assert.equal(Explore.origin(east).x - Explore.origin(home).x, W);

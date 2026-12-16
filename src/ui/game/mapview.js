@@ -6,7 +6,7 @@
  *   { cell(x, y) -> Explore.cell-like info, w, h,          the dungeon grid
  *     seen(x, y) -> bool | null (null = show everything), light: {x, y, r} (the party's; null: no fog),
  *     lights: [{x, y, r, ground}] (the place's own), glow: {x, y, r} (the party's flame),
- *     cam: {x, y} (tile the camera centres on) | origin: {x, y} (fixed top-left tile),
+ *     cam: {x, y} (tile the camera centres on) | origin: {x, y} (fixed top-left tile), worldAt: {x, y} (open-world square of 0,0: per-square picks),
  *     actors: [{id, x, y, kind, tint, size, anim, flip, face: {x, y}, alpha, down, bar, ring, tag, label}],
  *     marks: [{x, y, type: 'move'|'late'|'target'|'cast'|'ghost'|'select', text}],
  *     describe(x, y) -> string }
@@ -175,7 +175,7 @@
     }
   }
 
-  // Per-square picks keyed on open-world squares (sc.origin, set each frame), as Tilemap's are.
+  // Per-square picks keyed on open-world squares (sc.worldAt, set each frame), as Tilemap's are.
   let HX = 0, HY = 0;
   const hash = (x, y, k) => rawHash(x + HX, y + HY, k);
   const rawHash = (x, y, k) => { let n = (x * 374761393 + y * 668265263 + (k || 0) * 2147483647) | 0; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0); };
@@ -679,7 +679,7 @@
     function draw(now) {
       const sc = scene();
       if (!sc) return;
-      HX = sc.origin ? sc.origin.x : 0; HY = sc.origin ? sc.origin.y : 0;
+      HX = sc.worldAt ? sc.worldAt.x : 0; HY = sc.worldAt ? sc.worldAt.y : 0;
       const ctx = canvas.getContext('2d');
       const dt = Math.min(0.1, view.last ? (now - view.last) / 1000 : 0.016);
       view.last = now;
@@ -693,7 +693,7 @@
       const x0 = Math.floor(org.x), y0 = Math.floor(org.y);
       const ox = Math.round(-org.x * size), oy = Math.round(-org.y * size);
       placeTs = sc.tileset || null;
-      const env = { origin: sc.origin, S, ox, oy, tick: view.tick, img, imgAt: img, animGround: HAS_IMG, prop, hasProp: (k) => !!propDef(k), twinkle, flat: !!sc.tileset, tileProp: (k) => !!(placeTs && (Tilemap.tileset(placeTs) || { props: {} }).props[k]) };
+      const env = { worldAt: sc.worldAt, S, ox, oy, tick: view.tick, img, imgAt: img, animGround: HAS_IMG, prop, hasProp: (k) => !!propDef(k), twinkle, flat: !!sc.tileset, tileProp: (k) => !!(placeTs && (Tilemap.tileset(placeTs) || { props: {} }).props[k]) };
       const plan = Tilemap.plan(sc, x0 - 1, y0 - 1, x0 + cols, y0 + rows);
       const ts = sc.tileset ? Tilemap.tileset(sc.tileset) : null;
       if (ts) {
@@ -767,7 +767,7 @@
       }
       if (ts) for (let y = y0 - 1; y <= y0 + rows + PROP_MARGIN.y; y++) for (let x = x0 - 1 - PROP_MARGIN.x; x <= x0 + cols + PROP_MARGIN.x; x++) {
         // In the open world the next place's mountains stand past the edge too (sc.outside gives their terrain).
-        if ((!sc.origin && (x < 0 || y < 0 || x >= sc.w || y >= sc.h)) || (sc.seen && !sc.seen(x, y))) continue;
+        if ((!sc.worldAt && (x < 0 || y < 0 || x >= sc.w || y >= sc.h)) || (sc.seen && !sc.seen(x, y))) continue;
         massifAt(x, y, list);
       }
       for (const a of sc.actors || []) { const v = view.vis[a.id]; list.push({ y: v.y + 1, fig: { a, v } }); }
