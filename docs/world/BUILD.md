@@ -17,6 +17,7 @@ Goals: `docs/GOALS.md` "World". Open items: `docs/ISSUES.md`. Full step text to 
 | Light | Carried light indoors, map lights, `look.lit`; no circle outdoors | 2026-12-11 | `tests/light.test.js` |
 | Map | World map tab; crossing between open places keeps the view | 2026-12-12 | `tests/ui-cross.test.js` |
 | Mountains | Granite mountains: the draft's cliff on every tier and the canyon, bare rock tops (`bedrock`), `#` laid in 2x2 blocks again (replaces F4's rock masses) | 2026-12-16 | ISSUES P14 |
+| Edges | Walking along an edge between places: per-square picks keyed on open-world squares (`Explore.origin`), so ground, scatter and prop jitter don't shift at a crossing; next place's mountains, building signs and tall props drawn past the edge at the inside margin | 2026-12-16 | `tests/open-places.test.js`, ISSUES P2 |
 | Editors | `tools/editor.js`, `editor.html`: map (overworld cell, dungeon) and character editors, saving into data/ | 2026-12-16 | `tests/yamledit.test.js`, ISSUES P15 |
 
 ## Open

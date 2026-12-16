@@ -59,7 +59,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 |---|---|
 | P1 | Close in (combat): feel it; name the next clunk (one-click commit? tabs and selects?) |
 | P11 | Action bar and autopilot (2026-12-14/15; autopilot replaced lead mode): play both. Autopilot by default for all but one hero: right default? Is a real-time (action RPG) mode still wanted? Bar labels (Maneuver holds punch/kick/bash; Gear = draw, ready, pick up, drop, drink, bandage). 2026-12-15: wound bars (map, timeline), wound chip, prone lies down + Stand up button, heal glow; compact pane (weapon chips, 2-column grid, a tap acts, no odds or Do-it): play on the phone. Odds now nowhere in the pane: wanted back (hover, the (i))? |
-| P2 | Crossing between places: any hitch left (headless can't time frames) |
+| P2 | Crossing between places: any hitch left (headless can't time frames). 2026-12-16 edge fix (no shift, fewer pops): walk an edge; monsters and people past the edge still not drawn (they appear on crossing) |
 | P3 | Playtest fixes: coasts (sea tint, shoals), mountains (slate tiers), Nombangom's temple, doors and windows |
 | P4 | Dark dungeons need torches now: which want more lights; which are `lit` (sarnak_fort, orc_castle, orc_mines, temple_maze, temple_court2, temple_palace) |
 | P5 | Houses: where they still pop in (chunk lag?); "look made from tiles" |

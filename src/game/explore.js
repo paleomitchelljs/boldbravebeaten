@@ -487,6 +487,12 @@
     if (worldFor !== all) { worldIndex = {}; worldFor = all; for (const [id, p] of Object.entries(all)) if (p.world) worldIndex[p.world[0] + ',' + p.world[1]] = id; }
     return worldIndex[r + ',' + c] || null;
   }
+  // Where a place's square 0,0 lies in the open world's squares ({x, y}; places are one size): what the map's per-square
+  // picks (ground variants, scatter, jitter) are keyed on, so they stay put across an edge. Null outside the open world.
+  function origin(placeId) {
+    const p = places()[placeId], g = p && p.world && grid(placeId);
+    return g ? { x: p.world[1] * g.w, y: p.world[0] * g.h } : null;
+  }
   function across(placeId, x, y) {
     const p = places()[placeId];
     if (!p || !p.world) return null;
@@ -503,8 +509,9 @@
     if (gr) return { ch, kind: gr.wall ? 'wall' : gr.walk === false ? 'water' : 'floor', ground: gr };
     const def = o.legend[ch];
     const on = def && def.on ? groundOf(def.on) : o.under;
-    // A tree or a boulder there is drawn too (not monsters, people or doors: only what stands still in the land).
+    // A tree or a boulder there is drawn too, and a building's sign (not monsters or people: only what stands still).
     if (def && def.kind === 'prop' && def.sprite && def.sprite !== 'none') return { ch, kind: 'prop', def, ground: on || null, st: {} };
+    if (def && def.kind === 'enter') return { ch, kind: 'enter', def, ground: on || null, st: {} };
     return { ch: '.', kind: 'floor', ground: on || null };
   }
 
@@ -1074,7 +1081,7 @@
   G.Explore = {
     serviceList,
     trapOf, live, learn, springTrap,
-    DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, lights, litSquares, outdoors, litThroughout, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, placeAt,
+    DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, lights, litSquares, outdoors, litThroughout, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, origin, placeAt,
     enter, leave, townStand, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
     levelAt, siteAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
   };

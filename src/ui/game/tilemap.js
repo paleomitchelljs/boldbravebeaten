@@ -39,7 +39,12 @@
   const doorLike = (c) => !!c && (c.kind === 'door' || c.kind === 'locked' || (c.kind === 'floor' && (c.ch === '+' || (c.def && (c.def.kind === 'secret' || c.def.kind === 'locked')))));
 
   // Integer multiplies (Math.imul): a float product past 2^53 loses the low bits, and picks by `% n` then repeat.
-  const hash = (x, y, k) => { let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(k || 0, 2147483647)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0); };
+  // Per-square picks are keyed on open-world squares (sc.origin), so a square looks the same from either side of an
+  // edge between places. Set at each entry from the scene (plan, planTiles, animAt) or env (paintTiles).
+  let HX = 0, HY = 0;
+  const at0 = (o) => { HX = o ? o.x : 0; HY = o ? o.y : 0; };
+  const hash = (x, y, k) => rawHash(x + HX, y + HY, k);
+  const rawHash = (x, y, k) => { let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(k || 0, 2147483647)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0); };
 
   // The wall geometry of a grid: which squares show face, which show cap.
   function geometry(sc) {
@@ -70,6 +75,7 @@
 
   // The five layers' commands for the squares x0..x1, y0..y1 (inclusive), in grid squares.
   function plan(sc, x0, y0, x1, y1) {
+    at0(sc.origin);
     const g = geometry(sc);
     const known = (x, y) => g.inGrid(x, y) && (sc.seen ? sc.seen(x, y) : true);
     const out = { ground: [], low: [], high: [], decor: [], shown: {} };
@@ -416,6 +422,7 @@
   // Commands for squares x0..x1, y0..y1: `base` per square, `corner` per dual-grid corner and wang terrain, `over` for
   // bridges. Pure, like plan().
   function planTiles(sc, ts, x0, y0, x1, y1) {
+    at0(sc.origin);
     const at = {};
     const T_ = (x, y) => { const k = x + ',' + y; return at[k] || (at[k] = terrainOf(sc, ts, x, y)); };
     const out = { base: [], corner: [], decor: [], over: [], misfit: sc.misfits ? [] : null };
@@ -581,7 +588,7 @@
   // Value noise in 0..1, smooth between whole coordinates.
   function noise(x, y) {
     const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
-    const at = (i, j) => (hash(i, j, 71) % 1000) / 999, s = (t) => t * t * (3 - 2 * t);
+    const at = (i, j) => (rawHash(i, j, 71) % 1000) / 999, s = (t) => t * t * (3 - 2 * t);
     const a = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * s(fx), b = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * s(fx);
     return a + (b - a) * s(fy);
   }
@@ -650,7 +657,7 @@
     const out = [];
     const pieces = d.pieces || [], tries = Math.max(1, Math.ceil(d.density == null ? 0.4 : d.density));
     if (!pieces.length) return out;
-    const dens = (d.density == null ? 0.4 : d.density) * (d.clump ? 3 * Math.max(0, noise(x / d.clump + salt * 0.37, y / d.clump) - 0.35) : 1);
+    const dens = (d.density == null ? 0.4 : d.density) * (d.clump ? 3 * Math.max(0, noise((x + HX) / d.clump + salt * 0.37, (y + HY) / d.clump) - 0.35) : 1);
     for (let i = salt; i < salt + tries; i++) {
       if (hash(x, y, 31 + i) % 1000 >= (dens / tries) * 1000) continue;
       // Not the piece the squares to the west and north took first, so the same sprite doesn't stand side by side.
@@ -681,6 +688,7 @@
 
   // env: as paint(), plus imgAt(path) -> {ok, el}.
   function paintTiles(ctx, p, ts, env, kind) {
+    at0(env.origin);
     const S = env.S, size = T * S, cell = ts.cell;
     if (kind === 'base') {
       const t = tdef(ts, p.t), X = env.ox + p.x * size, Y = env.oy + p.y * size;
@@ -763,6 +771,7 @@
   // The moving terrain (one with `anim`, lava) to draw under square x, y: its own, or a neighbour's whose edge reaches
   // into it (the corner tiles straddle squares). `own` says the square is that terrain itself.
   function animAt(sc, ts, x, y) {
+    at0(sc.origin);
     // `animUnder`: a terrain drawn as a tint over another's moving ground (the sea over the lake's water).
     const of = (xx, yy) => { let t = ts.terrains[terrainOf(sc, ts, xx, yy).t]; if (t && !t.anim && t.animUnder) t = ts.terrains[t.animUnder]; return t && t.anim ? t : null; };
     const me = of(x, y);

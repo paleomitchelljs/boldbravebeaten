@@ -145,14 +145,14 @@
     const foam = (X, Y, len, vertical, k) => {
       ctx.fillStyle = `rgba(${fm.color[0]},${fm.color[1]},${fm.color[2]},0.75)`;
       for (let i = 0; i < len; i += seg) {
-        if (hash(k, i, 23) % 5 === 0) continue;   // gaps, so it reads as foam, not a drawn line
-        const n = Math.min(seg, len - i), j = (hash(k, i, 29) % 3) - 1;   // a pixel in or out
+        if (rawHash(k, i, 23) % 5 === 0) continue;   // gaps, so it reads as foam, not a drawn line
+        const n = Math.min(seg, len - i), j = (rawHash(k, i, 29) % 3) - 1;   // a pixel in or out
         if (vertical) ctx.fillRect(X - fw / 2 + j * fw, Y + i, fw, n); else ctx.fillRect(X + i, Y - fw / 2 + j * fw, n, fw);
       }
     };
     for (let y = y0 - 1; y <= y0 + 1 + Math.ceil(ctx.canvas.height / size); y++) for (let x = x0 - 1; x <= x0 + 1 + Math.ceil(ctx.canvas.width / size); x++) {
       if (!solid(x, y) || !cliff(x, y)) continue;
-      const X = ox + x * size, Y0 = oy + y * size, Y = oy + (y + 1) * size + half, k = x * 7919 + y;
+      const X = ox + x * size, Y0 = oy + y * size, Y = oy + (y + 1) * size + half, k = (x + HX) * 7919 + y + HY;
       if (X + size < 0 || Y0 + 2 * size < 0 || X > ctx.canvas.width || Y0 - size > ctx.canvas.height) continue;
       if (fm) {
         const o = Math.round((fm.out || 0) * size);   // the drawn edge lies outside the square's (the sheet's lip)
@@ -175,7 +175,10 @@
     }
   }
 
-  const hash = (x, y, k) => { let n = (x * 374761393 + y * 668265263 + (k || 0) * 2147483647) | 0; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0); };
+  // Per-square picks keyed on open-world squares (sc.origin, set each frame), as Tilemap's are.
+  let HX = 0, HY = 0;
+  const hash = (x, y, k) => rawHash(x + HX, y + HY, k);
+  const rawHash = (x, y, k) => { let n = (x * 374761393 + y * 668265263 + (k || 0) * 2147483647) | 0; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0); };
 
   // Draw part of a named image; false if it has not loaded yet.
   function blit(ctx, name, sx, sy, sw, sh, dx, dy, dw, dh) {
@@ -676,6 +679,7 @@
     function draw(now) {
       const sc = scene();
       if (!sc) return;
+      HX = sc.origin ? sc.origin.x : 0; HY = sc.origin ? sc.origin.y : 0;
       const ctx = canvas.getContext('2d');
       const dt = Math.min(0.1, view.last ? (now - view.last) / 1000 : 0.016);
       view.last = now;
@@ -689,7 +693,7 @@
       const x0 = Math.floor(org.x), y0 = Math.floor(org.y);
       const ox = Math.round(-org.x * size), oy = Math.round(-org.y * size);
       placeTs = sc.tileset || null;
-      const env = { S, ox, oy, tick: view.tick, img, imgAt: img, animGround: HAS_IMG, prop, hasProp: (k) => !!propDef(k), twinkle, flat: !!sc.tileset, tileProp: (k) => !!(placeTs && (Tilemap.tileset(placeTs) || { props: {} }).props[k]) };
+      const env = { origin: sc.origin, S, ox, oy, tick: view.tick, img, imgAt: img, animGround: HAS_IMG, prop, hasProp: (k) => !!propDef(k), twinkle, flat: !!sc.tileset, tileProp: (k) => !!(placeTs && (Tilemap.tileset(placeTs) || { props: {} }).props[k]) };
       const plan = Tilemap.plan(sc, x0 - 1, y0 - 1, x0 + cols, y0 + rows);
       const ts = sc.tileset ? Tilemap.tileset(sc.tileset) : null;
       if (ts) {
@@ -755,13 +759,15 @@
         if (cc && ['prop', 'enter'].includes(cc.kind)) (cc.def && cc.def.over ? overhead : list).push({ y: y + 0.99, prop: { c: cc, x, y } });
       }
       // Past the map's edge in the open world: the next place's trees and rocks (sc.outside gives its squares).
-      if (sc.outside && ts) for (let y = y0 - 1; y <= y0 + rows + 2; y++) for (let x = x0 - 1; x <= x0 + cols + 1; x++) {
+      // Same reach as the props inside, so a tall one past the edge slides in rather than popping in.
+      if (sc.outside && ts) for (let y = y0 - 1; y <= y0 + rows + PROP_MARGIN.y; y++) for (let x = x0 - 1 - PROP_MARGIN.x; x <= x0 + cols + PROP_MARGIN.x; x++) {
         if (x >= 0 && y >= 0 && x < sc.w && y < sc.h) continue;
         const cc = sc.outside(x, y);
-        if (cc && cc.kind === 'prop') list.push({ y: y + 0.99, prop: { c: cc, x, y } });
+        if (cc && (cc.kind === 'prop' || cc.kind === 'enter')) list.push({ y: y + 0.99, prop: { c: cc, x, y } });
       }
       if (ts) for (let y = y0 - 1; y <= y0 + rows + PROP_MARGIN.y; y++) for (let x = x0 - 1 - PROP_MARGIN.x; x <= x0 + cols + PROP_MARGIN.x; x++) {
-        if (x < 0 || y < 0 || x >= sc.w || y >= sc.h || (sc.seen && !sc.seen(x, y))) continue;
+        // In the open world the next place's mountains stand past the edge too (sc.outside gives their terrain).
+        if ((!sc.origin && (x < 0 || y < 0 || x >= sc.w || y >= sc.h)) || (sc.seen && !sc.seen(x, y))) continue;
         massifAt(x, y, list);
       }
       for (const a of sc.actors || []) { const v = view.vis[a.id]; list.push({ y: v.y + 1, fig: { a, v } }); }
@@ -771,7 +777,7 @@
         if (it.prop) {
           const i = it.prop;
           // A double door is two squares of one location: one sign, on the west square (the critique of 2026-12-07).
-          if (i.c.kind === 'enter' && i.c.def && i.c.def.location) { const wc = sc.cell(i.x - 1, i.y); if (wc && wc.kind === 'enter' && wc.def && wc.def.location === i.c.def.location) continue; }
+          if (i.c.kind === 'enter' && i.c.def && i.c.def.location) { const wx = i.x - 1, wc = wx >= 0 && i.y >= 0 && wx < sc.w && i.y < sc.h ? sc.cell(wx, i.y) : sc.outside && sc.outside(wx, i.y); if (wc && wc.kind === 'enter' && wc.def && wc.def.location === i.c.def.location) continue; }
           drawObject(ctx, i.c, ox + i.x * size, oy + i.y * size, S, i.x, i.y); continue;
         }
         const [dx, dy] = offsetOf(it.fig.a.id, clock());

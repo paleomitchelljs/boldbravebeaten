@@ -93,6 +93,27 @@ test('the open world: past a place\'s edge lies the next place\'s land, as that 
   assert.equal(Explore.across(home, -1000, 0).kind, 'water');
 });
 
+test('the open world: a square past the edge is drawn as the place beside draws it (no shift on crossing)', () => {
+  // Per-square picks (ground variants, scatter, jitter) are keyed on open-world squares (Explore.origin), not the
+  // place's own: walking along an edge, ground and props neither moved nor re-rolled at each crossing (the user, 2026-12-16).
+  const G = globalThis.BBB; G.UI = G.UI || {}; require('../src/ui/game/tilemap.js');
+  const Tm = G.UI.Tilemap, p = Content.world.places[home], east = Explore.placeAt(p.world[0], p.world[1] + 1);
+  const scene = (id) => {
+    const w = World.create(World.presetParty(), { log: false });
+    Explore.enter(w, id, Object.keys(Content.world.places[id].legend).find((k) => Content.world.places[id].legend[k].kind === 'stairs'));
+    const g = Explore.here(w);
+    return { g, sc: { w: g.w, h: g.h, origin: Explore.origin(id), cell: (x, y) => Explore.peek(w, x, y), outside: (x, y) => Explore.across(id, x, y) } };
+  };
+  const a = scene(home), b = scene(east), ts = Tm.tileset(p.look.tileset), W = a.g.w;
+  assert.equal(Explore.origin(east).x - Explore.origin(home).x, W);
+  // Columns 3..8 of the east place, planned with a margin either side, from each place.
+  const strip = (tp, dx) => ['base', 'decor'].map((k) => tp[k].filter((c) => c.x + dx >= 3 && c.x + dx <= 8 && c.y >= 3 && c.y <= 20)
+    .map((c) => JSON.stringify(Object.assign({}, c, { x: c.x + dx }))).sort().join('\n'));
+  const fromHome = strip(Tm.planTiles(a.sc, ts, W, 0, W + 11, 23), -W), fromEast = strip(Tm.planTiles(b.sc, ts, 0, 0, 11, 23), 0);
+  assert.equal(fromHome[0], fromEast[0], 'ground');
+  assert.equal(fromHome[1], fromEast[1], 'decor');
+});
+
 test('the open world: no cliff set (a canopy, the red cliff) is drawn under another terrain\'s squares', () => {
   // A cliff set counts the squares of terrains ranked after it as its own upper ground (so stacked tiers run under one
   // another). Unrelated ones must not: the red cliff drew its face under the jungle canopy, showing at its corners.
