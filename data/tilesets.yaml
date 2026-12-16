@@ -2334,20 +2334,23 @@ w1:
     hill: {flip: h, color: "#7ac052", wang: ov/hill-grass.png, over: grass, cut: ov/hill-grass-cut.png, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 70, 512, 64, 61], [plain/decor.png, 136, 512, 74, 66], [plain/decor.png, 212, 512, 64, 53]]}, {density: 2, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 512, 7, 6], [plain/decor.png, 9, 512, 7, 6], [plain/decor.png, 18, 512, 7, 6], [plain/decor.png, 27, 512, 7, 6], [plain/decor.png, 36, 512, 7, 6], [plain/decor.png, 45, 512, 7, 6], [plain/decor.png, 54, 512, 6, 6], [plain/decor.png, 62, 512, 6, 5]]}]}
     jhill: {flip: h, color: "#a06a3a", wang: ov/jhill-floor.png, over: floor, cut: ov/jhill-floor-cut.png, decor: [{density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 90, 580, 64, 47], [plain/decor.png, 156, 580, 77, 75], [plain/decor.png, 235, 580, 69, 46]]}, {density: 3, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 580, 10, 8], [plain/decor.png, 12, 580, 10, 7], [plain/decor.png, 24, 580, 10, 7], [plain/decor.png, 36, 580, 9, 7], [plain/decor.png, 47, 580, 9, 7], [plain/decor.png, 58, 580, 9, 7], [plain/decor.png, 69, 580, 9, 7], [plain/decor.png, 80, 580, 8, 7]]}]}
     scree: {color: "#a3a6ac", wang: plain/vale-scree.png, over: grass, cut: plain/vale-scree-cut.png, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
+    # Bare cracked granite over grass (PixelLab 8971a2a9, 2026-12-16): mountain tops, rock outcrops.
+    bedrock: {color: "#8a8a88", wang: ov/rock-grass.png, cut: ov/rock-grass-cut.png, over: grass}
     # The grassland's mountains in three tiers (the art pass, 2026-11-24): rough granite, boulder crags, a snowy summit.
     # The open mountains' outer rock rises as a tall granite cliff (gcliff, 2026-11-25: taller than the figures beside it);
     # a canyon's walls (crag) keep the low slope, so a pass's and a gorge's floors keep their own shapes.
     # A canyon's wall: the tall granite cliff three times over, each tier stacked on the one below (its sheet's grass
     # cut away where it stands on rock), so the wall rises a face a tier.
-    # Where the slate stands in water (ART-IMPROVEMENT.md B3): its sea sheet, a wet base and broken foam.
-    crag: {like: forest, alwaysCut: true, color: "#808078", wang: plain/slate.png, cut: plain/slate-cut.png, over: grass, also: [{over: sea, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: water, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}, {over: river, wang: plain/slatesea.png, cut: plain/slatesea-cut.png, alwaysCut: true}], lift: true, solo: false, builtOnly: true}
-    cledge: {like: forest, alwaysCut: true, color: "#838c96", wang: plain/slate.png, cut: plain/slate-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    csummit: {like: forest, alwaysCut: true, color: "#9a9a92", wang: plain/slate.png, cut: plain/slate-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
-    wall: {color: "#6a6660", wang: ov/mtn-foot.png, cut: ov/mtn-foot-cut.png, over: grass, alwaysCut: true, massif: {pieces: [mfoot3], scale: [0.7, 0.95], density: 0.1}, decor: [{density: 2.4, clump: 2, spread: 18, pieces: [[mtn-decor.png, 0, 0, 64, 40], [mtn-decor.png, 66, 0, 64, 40], [mtn-decor.png, 132, 0, 42, 64], [mtn-decor.png, 176, 0, 44, 64], [mtn-decor.png, 222, 0, 40, 40], [mtn-decor.png, 264, 0, 44, 38]]}]}
-    # The open mountain's tiers (2026-12-12; were gledge/gsummit, boulder sheets on a tan ground that boxed the slate):
-    # slate cliffs stacked on the rock as the canyon's (worldgen lays them in whole blocks).
-    ledge: {color: "#7a7068", wang: ov/mtn-slope.png, cut: ov/mtn-slope-cut.png, over: wall, alwaysCut: true, massif: {pieces: [mcrag1, mcrag3], scale: [0.85, 1.1], density: 0.12}}
-    summit: {color: "#c8ccd0", wang: ov/mtn-snow.png, cut: ov/mtn-snow-cut.png, over: ledge, alwaysCut: true, massif: {pieces: [mpeak1, mpeak2], scale: [1.0, 1.3], density: 0.22}}
+    # In water too the granite's cut sheet (was the slate's sea sheet, ART-IMPROVEMENT.md B3; 2026-12-16).
+    crag: {like: forest, alwaysCut: true, flip: hv, color: "#808078", wang: ov/granite-cliff.png, cut: ov/granite-cliff-cut.png, over: grass, also: [], lift: true, solo: false, builtOnly: true}
+    cledge: {like: forest, alwaysCut: true, flip: hv, color: "#838c96", wang: ov/granite-cliff.png, cut: ov/granite-cliff-cut.png, over: crag, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    csummit: {like: forest, alwaysCut: true, flip: hv, color: "#9a9a92", wang: ov/granite-cliff.png, cut: ov/granite-cliff-cut.png, over: cledge, paints: grass, also: [], lift: true, solo: false, builtOnly: true}
+    # The open mountains (the user, 2026-12-16): the granite draft for every tier, as the canyon's; tops bare cracked
+    # rock (ov/granite-cliff.png's flat fill replaced by ov/rock-grass.png's rock). Were mtn-foot, mtn-slope, mtn-snow
+    # with massif sprites.
+    wall: {like: crag, color: "#6a6660"}
+    ledge: {like: cledge, color: "#7a7068", over: wall}
+    summit: {like: csummit, color: "#9a9a92", over: ledge}
     jslope: {like: forest, alwaysCut: true, color: "#5a6a4a", wang: plain/jcliff.png, cut: plain/jcliff-cut.png, over: floor, also: [], lift: true, solo: false, builtOnly: true}
     jring: {color: "#8a9a7a", wang: plain/jring.png, over: jslope, cut: plain/jring-cut.png}
     basalt: {color: "#2a2a30", wang: plain/basalt.png, over: grass, cut: plain/basalt-cut.png}

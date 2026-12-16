@@ -125,3 +125,7 @@ mtn-foot 6e4d8479-27bb-41c1-9847-95c31cc6ce7f
 mtn-slope 41373f1d-c063-43d3-9502-d3095d424dcb
 mtn-slope2 a0a59f6a-710e-4074-a90e-aed96f39123d
 mtn-snow ff251541-5c05-47ae-b19f-f5e31ec14aac
+granite-cliff c175f566-219c-49a9-b0b9-d09de120a119
+granite-ledge 25ed917f-f489-4846-8ed5-5ea5dde30de2
+granite-rock 5aeecf04-e3d8-4370-8471-935bb8e23a5c
+granite-rock2 8971a2a9-98b8-4029-8469-41ad5cd57fc8

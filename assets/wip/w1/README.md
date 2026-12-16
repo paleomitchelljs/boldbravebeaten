@@ -193,3 +193,13 @@ plaingrounds or grade). Terrains `wall_<city>` in w1, letters ◧◨◩◪◰◱
 | `wall_moelra` | Moelra | white bastioned, cut corners | 25 |
 
 Seen in game (headless shots): Iitanii, Sozhozengo, Insoma, Ixiumu, Edhavab, Moelra clean. Muulautlu not shot.
+
+## Granite mountains (2026-12-16; the user; 50, balance 744)
+
+| Sheet | Id | Kept |
+|---|---|---|
+| `granite-rock` | 5aeecf04 | no (reads as flagstones) |
+| `granite-rock2` | 8971a2a9 | yes: `ov/rock-grass.png` (terrain `bedrock`); its all-rock tile replaces `ov/granite-cliff.png`'s flat tan tops |
+
+`ov/granite-cliff.png` (c175f566, the draft) now draws every mountain tier (wall, ledge, summit) and the canyon (crag,
+cledge, csummit), over water too. Worldgen lays `#` in whole 2x2 blocks again.

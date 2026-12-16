@@ -45,6 +45,7 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-12-15 | EQ biome pass E7-E8: 6 map objects | 6 | 1013 |
 | 2026-12-15 | Structure F4: 9 mountain sprites (5 kept) | 9 | 1004 |
 | 2026-12-15 | F4 mountain tiers: foot, slope x2, snow (pro sets) | 100 | 904 |
+| 2026-12-16 | Granite mountains (the user): bare rock over grass x2 (`granite-rock`, `granite-rock2`, kept); 110 more since 904 not this session's (the granite cliff, ledge, stairs WIP) | 50 | 744 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
