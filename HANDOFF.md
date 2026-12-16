@@ -30,11 +30,12 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 6. Tiling fixes of 2026-12-15 (ISSUES P13) wait on the user's look. Uncommitted granite crag WIP (`ov/granite-cliff*`,
    `data/tilesets.yaml` crag/cledge/csummit lines, `assets/wip/w1/ids.txt`) is not mine to commit: ask the user; if kept,
    run `tools/cutclean.py art/worldtiles/w1/ov/granite-cliff-cut.png` and shoot bz_9_5 28,26.
+
 ## Tracks
 | Track | Build | State |
 |---|---|---|
 | World | `docs/world/BUILD.md` | Phases 1-5.1 done; 5.2 cold rule next; 6.5, 6.7 wait on the user |
-| Melee | `docs/melee/BUILD.md` | Close in, action bar, lead mode built; step 0 rulings wait on the user |
+| Melee | `docs/melee/BUILD.md` | Close in, action bar, autopilot built; step 0 rulings wait on the user |
 | Magic | `docs/magic/BUILD.md` | Overhaul, reagents, ranges done; rulings wait (R1-R12) |
 
 Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objectives) serves sneaking and talking.
