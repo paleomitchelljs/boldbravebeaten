@@ -20,16 +20,14 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
 3. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness new), §2 play notes (P8: Drink,
    dark fights unclicked).
-4. Art: ON HOLD (the user, 2026-12-15) until the user's new art guidelines land; launch nothing. Mountain rules are in (slope / ledge / taper,
-   Standards "Mountains"); fold the rest into `ART-IMPROVEMENT.md` Standards (rewritten 2026-12-15: biasing prompt strings dropped, open questions listed) and
-   resume F4 (stacked mountain tiers `ov/mtn-foot`, `mtn-slope`, `mtn-snow`: canyons, rugged slope fill, jungle and
-   desert mountains), F5, E6, E9, E5. Budget ≤ 600, stop at balance 479; 175 spent.
+4. Art: ON HOLD (the user, 2026-12-15) until the user's new art guidelines land; launch nothing unasked. 2026-12-16 the user
+   asked for granite mountains (the draft `ov/granite-cliff.png` on every tier; tops bare rock): done, 50 spent (P14).
+   The F4 stacked tiers (`ov/mtn-foot`, `mtn-slope`, `mtn-snow`, massif sprites) are retired from w1. Budget ≤ 600,
+   stop at balance 479; 225 spent; balance 744.
 5. Action grid, autopilot (replaced lead mode 2026-12-15: one hero the player's by default, the rest on autopilot,
    toggle per hero; `settings.manual`, `Battle.manual`), auto aim, phone pass, compact pane are built. Wait on P11 (the
    user plays them), then N7's companion AI pass; a real-time driver only if P11 says so.
-6. Tiling fixes of 2026-12-15 (ISSUES P13) wait on the user's look. Uncommitted granite crag WIP (`ov/granite-cliff*`,
-   `data/tilesets.yaml` crag/cledge/csummit lines, `assets/wip/w1/ids.txt`) is not mine to commit: ask the user; if kept,
-   run `tools/cutclean.py art/worldtiles/w1/ov/granite-cliff-cut.png` and shoot bz_9_5 28,26.
+6. Wait on the user's look: ISSUES P13 (tiling), P14 (granite mountains, rock top), P15 (editors: `node tools/editor.js`).
 
 ## Tracks
 | Track | Build | State |

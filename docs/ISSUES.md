@@ -67,7 +67,9 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P7 | World preview v12: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z; Zhomelonga walked |
 | P8 | Never clicked in a real browser: Drink (potions in a fight), foes hidden in a dark fight, wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts |
 | P10 | Still true? (2026-11-11 note, pre-rebuild): "Kalavar's east/west walls flipped" (his walk facings?); kobold den entered walking north, then south |
-| P13 | Tiling fixes (2026-12-15, the user's shots): chalk lip (cut sheet pinholes, grass bank under alwaysCut cliffs), no dry shadow on water, dry bridges made road, bridges run across any water, dark crag (`rathe_rock`) out of the scatter. Look at bz_9_5 24,25 and bz_8_9 29,18; the granite crag sheet (uncommitted WIP) not cleaned |
+| P13 | Tiling fixes (2026-12-15, the user's shots): chalk lip, no dry shadow on water, dry bridges made road, bridges across any water, `rathe_rock` out of the scatter. Look at bz_9_5 24,25 and bz_8_9 29,18 |
+| P14 | Granite mountains (2026-12-16): the draft's cliffs on every tier and the canyon, over water too; tops `ov/rock-grass.png`'s bare rock (`bedrock` ground). The rock still reads somewhat as flagstones at scale (shots: bz_8_7 12,30): keep, re-roll, or a rockfill? Snow summits and mountain sprites gone |
+| P15 | Editors (2026-12-16, `node tools/editor.js`): try the map and character editors; wanted: tile thumbnails in the palette, monsters placed from the map, a region (rect) copy/paste? |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
 

@@ -249,7 +249,8 @@
     if (/^[A-Za-z_][A-Za-z0-9_ .'()\/+-]*$/.test(s) && !/^(true|false|null|~)$/i.test(s) && !/\s$/.test(s) && !/: /.test(s) && !/ #/.test(s)) return s;
     return JSON.stringify(s);
   }
-  function key(k) { return /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) ? k : JSON.stringify(k); }
+  // YAML 1.1 readers take a bare on, off, yes or no for a boolean: quoted, as the generated files have them.
+  function key(k) { return /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) && !/^(on|off|yes|no|y|n|true|false|null)$/i.test(k) ? k : JSON.stringify(k); }
   function sc(v) {
     if (v === null || v === undefined) return 'null';
     if (typeof v === 'number') return v === Infinity ? '.inf' : v === -Infinity ? '-.inf' : String(v);
