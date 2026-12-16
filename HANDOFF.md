@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: acbe1356
+Last updated at commit: dfd2e9fd
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
@@ -28,7 +28,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 5. Action grid, autopilot (replaced lead mode 2026-12-15: one hero the player's by default, the rest on autopilot,
    toggle per hero; `settings.manual`, `Battle.manual`), auto aim, phone pass, compact pane are built. Wait on P11 (the
    user plays them), then N7's companion AI pass; a real-time driver only if P11 says so.
-6. Wait on the user's look: ISSUES P13 (tiling), P14 (granite mountains, rock top), P15 (editors: `node tools/editor.js`), P16 (zones: `assets/wip/zones/ab-*.jpg`).
+6. Wait on the user's look: ISSUES P13 (tiling), P14 (granite mountains, rock top), P15 (editors: `node tools/editor.js`), P16 (zones: `assets/wip/zones/ab-*.jpg`). P17 (region names, 2026-12-16: English shown, native and short beside; rule in the layout's `slots` comment and bible `drafts/lexicon.md` "Region names"; renames go in `assets/world/w1-layout.yaml` then worldgen).
 
 ## Tracks
 | Track | Build | State |
