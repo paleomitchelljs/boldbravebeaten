@@ -57,7 +57,7 @@ regions:
     look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28}
     mossBand: 1
     dryBand: 2          # squares of dry grass where the grassland meets the desert
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≃", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼", charred: "⊛", leafmold: "⋇", wakemoss: "⊹", dreaddirt: "⊜", lavarock: "⌬", swampgrass: "⋮", snowwoods: "⍊"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -76,7 +76,8 @@ regions:
       thorn: {thornbush: 0.04, drygrass: 0.03, acacia: 0.004, boulder: 0.004}
       snow: {frost_tree: 0.03, boulder: 0.006, rocks: 0.004}
       sand: {pebbles: 0.01, drygrass: 0.01}
-      gorge: {grass_tuft: 0.05, boulder: 0.02, rocks: 0.012, gbush: 0.008, dead_tree: 0.004}   # a ravine's floor (a gorge, a pass)
+      gorge: {gorge_rock: 0.012, grass_tuft: 0.03, boulder: 0.008, rocks: 0.01, mushrooms: 0.003, dead_tree: 0.003}   # a ravine's floor (a gorge, a pass): Gorge of King Xorbb (ZONES.md)
+      snowwoods: {snow_pine: 0.22, ice_boulder: 0.01}
       shore: {reeds: 0.2}
       coast: {searocks: 0.012, seastack: 0.006, seastones: 0.012}   # sea or lake one square off the land (B4)
       edge: {J: {kapok: 0.025, gbush: 0.04, ferns: 0.04}, D: {drygrass: 0.05, thornbush: 0.01}}
@@ -94,7 +95,7 @@ regions:
     look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24}
     mossBand: 2
     murky: true         # its rivers run as swamp water, ringed with marsh
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: "≈", pool: "≋", ground: "∷", moss: "∻", dry: "∷", woods: "∷", forest: "]", hill: "∩", mountain: "▵", ledge: "▴", summit: "▴", sand: "░", road: "≡", bridge: "=", ford: "≠", rim: "▪", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼", charred: "⊛", leafmold: "⋇", wakemoss: "⊹", dreaddirt: "⊜", lavarock: "⌬", swampgrass: "⋮", snowwoods: "⍊"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 8, gap: 10, clear: 5}
     wander:
@@ -110,6 +111,7 @@ regions:
       swamp: {mangrove: 0.05, cypress: 0.03, willow: 0.025, swampstump: 0.012}
       thorn: {thornbush: 0.03, bush: 0.02, ferns: 0.02}
       snow: {frost_tree: 0.03, boulder: 0.006, rocks: 0.004}
+      snowwoods: {snow_pine: 0.22, ice_boulder: 0.01}
       hill: {mossoak: 0.02, ferns: 0.03}
       sand: {palm: 0.03, youngpalm: 0.02}
       shore: {reeds: 0.12}
@@ -117,7 +119,7 @@ regions:
   H:
     look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28}
     mossBand: 1
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: ",", moss: "∻", dry: "∵", woods: ",", forest: "}", hill: "{", mountain: "#", ledge: "(", summit: "?", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▪", gorge: ",", crag: "▨", cledge: "◫", csummit: "⊞", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼", charred: "⊛", leafmold: "⋇", wakemoss: "⊹", dreaddirt: "⊜", lavarock: "⌬", swampgrass: "⋮", snowwoods: "⍊"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -134,13 +136,14 @@ regions:
       thorn: {thornbush: 0.04, drygrass: 0.03, boulder: 0.008, rocks: 0.004}
       snow: {frost_tree: 0.03, boulder: 0.008, rocks: 0.006}
       sand: {pebbles: 0.01}
-      gorge: {grass_tuft: 0.05, boulder: 0.02, rocks: 0.012, gbush: 0.008, dead_tree: 0.004}
+      gorge: {gorge_rock: 0.012, grass_tuft: 0.03, boulder: 0.008, rocks: 0.01, mushrooms: 0.003, dead_tree: 0.003}
+      snowwoods: {snow_pine: 0.22, ice_boulder: 0.01}
       shore: {rocks: 0.05, reeds: 0.04}                                 # stony shores: a highland lake has no marsh
       coast: {searocks: 0.02, seastack: 0.01, seastones: 0.02}          # boulders in the water, not on the beach (B4)
       edge: {J: {mossoak: 0.03, ferns: 0.04}, G: {oak: 0.01, grass_tuft: 0.03}}
   D:
     look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28}
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼", charred: "⊛", leafmold: "⋇", wakemoss: "⊹", dreaddirt: "⊜", lavarock: "⌬", swampgrass: "⋮", snowwoods: "⍊"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -311,8 +314,10 @@ bands:
       - {set: erg, from: [ground, sand], reg: [D], inland: 12, share: 0.45}
       - {set: mangrove, from: [swamp], reg: [J], coast: 4, share: 0.8}
       - {set: rocks, from: [sand], reg: [G, H], coast: 2, share: 0.3}
-      - {set: oakwood, from: [forest], reg: [G], rim: 2, share: 0.5}
-      - {set: pinewood, from: [forest], reg: [H], rim: 2, share: 0.7}
+      # No impassable groves (the user, 2026-12-16): every canopy (forest, oak, pine, snow pines) is walkable woods, its
+      # trees solid props a square apart (the scatter's `woods` and `snowwoods` tables).
+      - {set: woods, from: [forest, oakwood, pinewood]}
+      - {set: snowwoods, from: [snowwood]}
       - {set: peat, from: [swamp], reg: [G], share: 0.5}
       - {set: reedbed, from: [lake], reg: [G, H], shore: true, share: 0.4}
       - {set: chalk, from: [ground, heath, flowers], reg: [G, H], coast: 4, rim: 2, block: true, apart: [hill, mountain, ledge, summit, forest, oakwood, pinewood, mesa, cenote, crag, cledge, csummit, glacier, lake, river, swamp], share: 0.5}
@@ -324,6 +329,229 @@ bands:
       - {set: ash, from: [ground, dry, woods, flowers, tallgrass], reg: [G, H], share: 0.75}
       - {set: crust, from: [ash], share: 0.3}
       - {set: obsidian, from: [ash], share: 0.2}
+  # ---- Zones (docs/world/ZONES.md; the user, 2026-12-16): EverQuest zones' look over the nearest slots. Each sets ground
+  # (rules, after every band above) and its own props (`scatter`, by class, over the region's tables; solid props a square
+  # apart, so no grove walls a way). Rates follow each zone's object density (placements per area) relative to the Karanas.
+  - id: z_west_karana          # farmland, lone oaks, fences: bz_5_3, bz_5_4
+    box: [-102.5, -92.5, -7.5, -2.5]
+    edge: 3
+    scatter:
+      ground: {karana_tree: 0.004, hill_tree: 0.002, haystack: 0.0015, scarecrow: 0.0008, fence_rail: 0.0015, grass_tuft: 0.02, wildflowers: 0.006}
+      flowers: {karana_tree: 0.002, wildflowers: 0.015, grass_tuft: 0.01}
+      dry: {tallgrass_gold: 0.03, drygrass: 0.01, karana_tree: 0.002}
+      tallgrass: {karana_tree: 0.002, haystack: 0.001}
+      woods: {karana_tree: 0.08, oak: 0.06, hill_tree: 0.04, gbush: 0.03}
+  - id: z_north_karana         # open rolling grass, a lone tree, granite: bz_6_3, bz_6_4
+    box: [-102.5, -92.5, -12.5, -7.5]
+    edge: 3
+    scatter:
+      ground: {karana_tree: 0.003, granite: 0.002, karana_outcrop: 0.003, grass_tuft: 0.02, tallgrass_seed: 0.008}
+      flowers: {karana_tree: 0.0015, wildflowers: 0.012}
+      dry: {tallgrass_gold: 0.03, drygrass: 0.015, karana_tree: 0.002}
+      woods: {karana_tree: 0.08, oak: 0.05, gbush: 0.03}
+  - id: z_south_karana         # plains under rock spires: bz_7_3, bz_7_4
+    box: [-102.5, -92.5, -17.5, -12.5]
+    edge: 3
+    scatter:
+      ground: {rathe_spire: 0.002, karana_outcrop: 0.004, granite: 0.003, karana_tree: 0.002, grass_tuft: 0.02}
+      dry: {tallgrass_gold: 0.03, rathe_spire: 0.0015, drygrass: 0.02, commons_tree: 0.002}
+      tallgrass: {rathe_spire: 0.0015, commons_tree: 0.0015}
+      woods: {karana_tree: 0.06, commons_tree: 0.05, gbush: 0.03}
+  - id: z_east_karana          # rocky grass toward the highlands: bz_8_4, bz_7_5
+    boxes: [[-97.5, -92.5, -22.5, -17.5], [-92.5, -87.5, -17.5, -12.5]]
+    edge: 3
+    scatter:
+      ground: {granite: 0.004, karana_outcrop: 0.004, boulder: 0.002, karana_tree: 0.0015, grass_tuft: 0.025}
+      flowers: {granite: 0.002, wildflowers: 0.01}
+      dry: {granite: 0.003, tallgrass_seed: 0.02}
+      woods: {karana_tree: 0.06, pine: 0.04, oak: 0.03, gbush: 0.03}
+  - id: z_west_commons         # grass and sand, scrubby trees: bz_6_2, bz_7_2
+    box: [-107.5, -102.5, -17.5, -7.5]
+    edge: 3
+    rules:
+      - {set: sand, from: [ground, dry], share: 0.22}
+    scatter:
+      ground: {commons_tree: 0.012, karana_tree: 0.004, sandrock: 0.004, boulder: 0.002, grass_tuft: 0.03, drygrass: 0.01}
+      dry: {commons_tree: 0.008, tallgrass_gold: 0.03, drygrass: 0.02}
+      tallgrass: {commons_tree: 0.006}
+      sand: {sandrock: 0.006, drygrass: 0.02, pebbles: 0.01, commons_tree: 0.003}
+      woods: {commons_tree: 0.1, karana_tree: 0.04, gbush: 0.04}
+  - id: z_east_commons         # drier: more sand, sandstone: bz_6_1
+    box: [-112.5, -107.5, -12.5, -7.5]
+    edge: 3
+    rules:
+      - {set: sand, from: [ground, dry], share: 0.35}
+    scatter:
+      ground: {commons_tree: 0.008, sandrock: 0.006, acacia: 0.003, grass_tuft: 0.025, drygrass: 0.015}
+      dry: {commons_tree: 0.006, sandrock: 0.004, drygrass: 0.025}
+      tallgrass: {commons_tree: 0.004, sandrock: 0.003}
+      sand: {sandrock: 0.008, drygrass: 0.02, pebbles: 0.01}
+      woods: {commons_tree: 0.1, acacia: 0.04, bush: 0.04}
+  - id: z_innothule            # willow swamp: bz_3_8, bz_2_8
+    box: [-77.5, -72.5, 2.5, 12.5]
+    edge: 3
+    rules:
+      - {set: swampgrass, from: [swamp], share: 0.4}
+    scatter:
+      swamp: {willow: 0.03, mossdead: 0.015, sonh_mosstree: 0.01, swampstump: 0.01, reeds: 0.06}
+      swampgrass: {reeds: 0.04, willow: 0.02, swampstump: 0.008}
+      ground: {willow: 0.015, mossoak: 0.02, mossleaning: 0.015, ferns: 0.03}
+      woods: {willow: 0.06, mossoak: 0.06, mossleaning: 0.05, mossdead: 0.03, ferns: 0.04}
+  - id: z_swamp_of_no_hope     # tall flat-crowned trees over matted swamp grass: bz_2_6, bz_3_7
+    boxes: [[-87.5, -82.5, 7.5, 12.5], [-82.5, -77.5, 2.5, 7.5]]
+    edge: 3
+    rules:
+      - {set: swampgrass, from: [swamp], share: 0.55}
+    scatter:
+      ground: {sonh_tree: 0.02, sonh_mosstree: 0.008, ferns: 0.02, bush: 0.01}
+      swamp: {sonh_tree: 0.015, reeds: 0.05, swampstump: 0.01, mossdead: 0.006}
+      swampgrass: {sonh_tree: 0.02, reeds: 0.03, grass_tuft: 0.03}
+      woods: {sonh_tree: 0.12, sonh_mosstree: 0.06, strangler: 0.03, ferns: 0.04}
+  - id: z_feerrott             # vine-smothered jungle, ogre totems: bz_4_6, bz_4_7, bz_3_4
+    boxes: [[-87.5, -77.5, -2.5, 2.5], [-97.5, -92.5, 2.5, 7.5]]
+    edge: 3
+    rules:
+      - {set: leafmold, from: [ground], reg: [J], share: 0.5}
+    scatter:
+      ground: {feer_tree: 0.02, kapok: 0.006, mossrock: 0.004, ogre_totem: 0.0006, ferns: 0.03}
+      leafmold: {feer_tree: 0.03, ogre_totem: 0.0006, ferns: 0.03, bush: 0.01}
+      woods: {feer_tree: 0.14, kapok: 0.05, strangler: 0.05, ferns: 0.05}
+  - id: z_emerald_jungle       # the densest: giants, vines, ruins: bz_3_5, bz_3_6, bz_2_5
+    boxes: [[-92.5, -82.5, 2.5, 7.5], [-92.5, -87.5, 7.5, 12.5]]
+    edge: 3
+    scatter:
+      ground: {ej_giant: 0.012, rainforest: 0.03, kapok: 0.03, strangler: 0.03, vine_ruin: 0.002, kurn_pillar: 0.001, mossrock: 0.006, ferns: 0.06, bush: 0.04}
+      woods: {ej_giant: 0.05, rainforest: 0.1, kapok: 0.08, strangler: 0.06, ferns: 0.06}
+      swamp: {cypress: 0.03, mangrove: 0.02, reeds: 0.04}
+      moss: {ej_giant: 0.01, rainforest: 0.02, ferns: 0.05}
+  - id: z_lavastorm            # lava scree, spires, vents: bz_5_8
+    box: [-77.5, -72.5, -7.5, -2.5]
+    edge: 3
+    rules:
+      - {set: lavarock, from: [ground, heath, dry, tallgrass, flowers, ash], share: 0.5}
+    scatter:
+      lavarock: {lava_spire: 0.006, steam_vent: 0.003, ember_mound: 0.002, rocks: 0.01}
+      ash: {lava_spire: 0.004, steam_vent: 0.004, burnt_tree: 0.003, ember_mound: 0.003}
+      ground: {lava_spire: 0.002, burnt_tree: 0.002, rocks: 0.006, grass_tuft: 0.02}
+      heath: {lava_spire: 0.002, rocks: 0.006}
+      woods: {bw_tree: 0.08, burnt_tree: 0.06}
+  - id: z_burning_woods        # charred floor, dark trees, embers: bz_6_7, bz_6_8
+    box: [-82.5, -72.5, -12.5, -7.5]
+    edge: 3
+    rules:
+      - {set: charred, from: [ground, heath, dry, tallgrass, flowers], share: 0.5}
+    scatter:
+      charred: {bw_tree: 0.03, burnt_tree: 0.015, ember_mound: 0.003, rocks: 0.004}
+      ground: {bw_tree: 0.02, burnt_tree: 0.005, gorge_rock: 0.003, grass_tuft: 0.02}
+      heath: {bw_tree: 0.015, burnt_tree: 0.004}
+      hill: {bw_tree: 0.01, gorge_rock: 0.006, boulder: 0.006}
+      woods: {bw_tree: 0.16, burnt_tree: 0.04, pine: 0.03}
+  - id: z_dreadlands           # cold cracked waste, rust-leaved trees: bz_5_6, bz_5_7, bz_6_6
+    boxes: [[-87.5, -77.5, -7.5, -2.5], [-87.5, -82.5, -12.5, -7.5]]
+    edge: 3
+    rules:
+      - {set: dreaddirt, from: [ground, dry, tallgrass, flowers], share: 0.5}
+    scatter:
+      dreaddirt: {dread_rock: 0.008, rusttree: 0.004, drygrass: 0.01, bonepile: 0.001}
+      ground: {rusttree: 0.005, dread_rock: 0.004, drygrass: 0.015, grass_tuft: 0.01}
+      badlands: {dread_rock: 0.006, rusttree: 0.003, drygrass: 0.01}
+      dry: {rusttree: 0.004, dread_rock: 0.003, drygrass: 0.03}
+      hill: {dread_rock: 0.01, rusttree: 0.004}
+      woods: {rusttree: 0.1, dead_tree: 0.03, pine: 0.03}
+  - id: z_field_of_bone        # sand, yuccas, bones: bz_4_4, bz_4_5, bz_5_5
+    boxes: [[-97.5, -87.5, -2.5, 2.5], [-92.5, -87.5, -7.5, -2.5]]
+    edge: 3
+    rules:
+      - {set: sand, from: [dry, tallgrass, ground], share: 0.4}
+      - {set: badlands, from: [ground, flowers], share: 0.3}
+    scatter:
+      sand: {bone_tree: 0.006, bonepile: 0.003, ribcage: 0.0008, drygrass: 0.015, pebbles: 0.008}
+      dry: {bone_tree: 0.006, bonepile: 0.002, drygrass: 0.02}
+      ground: {bone_tree: 0.004, ribcage: 0.0005, grass_tuft: 0.02, drygrass: 0.01}
+      badlands: {bone_tree: 0.004, bonepile: 0.003, skull: 0.002}
+      tallgrass: {bone_tree: 0.003}
+      woods: {bone_tree: 0.08, acacia: 0.04, bush: 0.04}
+  - id: z_everfrost            # snow, live spruce, iced boulders: bz_7_7, bz_8_7
+    box: [-82.5, -77.5, -22.5, -12.5]
+    edge: 3
+    scatter:
+      snow: {snow_pine: 0.012, ice_boulder: 0.004, frost_tree: 0.003}
+      snowwoods: {snow_pine: 0.25, ice_boulder: 0.01}
+      tundra: {snow_pine: 0.006, ice_boulder: 0.004, drygrass: 0.01}
+      ground: {snow_pine: 0.004, hp_pine: 0.004, boulder: 0.004, grass_tuft: 0.02}
+      woods: {snow_pine: 0.1, hp_pine: 0.1, fir: 0.05}
+  - id: z_cobalt_scar          # bare dark coast: bz_9_2, bz_9_3
+    box: [-107.5, -97.5, -27.5, -22.5]
+    edge: 3
+    rules:
+      - {set: rocks, from: [sand], coast: 2, share: 0.5}
+    scatter:
+      coast: {searocks: 0.02, seastack: 0.01, seastones: 0.02, scar_rock: 0.015}
+      sand: {scar_rock: 0.006, shipwreck: 0.0015}
+      ground: {scar_rock: 0.003, grass_tuft: 0.015}
+      hill: {scar_rock: 0.006}
+      woods: {coast_pine: 0.06, snow_pine: 0.04}
+  - id: z_wakening_lands       # moss, purple blooms, living spires: bz_7_8, bz_8_6
+    boxes: [[-77.5, -72.5, -17.5, -12.5], [-87.5, -82.5, -22.5, -17.5]]
+    edge: 3
+    rules:
+      - {set: ground, from: [thorn]}
+      - {set: wakemoss, from: [ground], share: 0.5}
+    scatter:
+      wakemoss: {bloom_tree: 0.03, lichen_tree: 0.03, wood_spire: 0.002, mushrooms: 0.01, ferns: 0.02}
+      ground: {bloom_tree: 0.02, lichen_tree: 0.025, mossoak: 0.01, wood_spire: 0.001, ferns: 0.03}
+      woods: {lichen_tree: 0.12, bloom_tree: 0.08, mossoak: 0.05, ferns: 0.05}
+      hill: {lichen_tree: 0.02, mossrock: 0.01}
+  - id: z_greater_faydark      # giant trees, platforms: bz_8_5
+    box: [-92.5, -87.5, -22.5, -17.5]
+    edge: 3
+    scatter:
+      ground: {fay_giant: 0.012, fay_platform: 0.003, mossoak: 0.01, mushrooms: 0.008, ferns: 0.03, gbush: 0.015}
+      woods: {fay_giant: 0.07, fay_platform: 0.015, mossoak: 0.05, ferns: 0.05, mushrooms: 0.01}
+      moss: {fay_giant: 0.02, mushrooms: 0.01, ferns: 0.03}
+  - id: z_warsliks_woods       # open grass, slender conifers, huts: bz_5_9, bz_6_9
+    box: [-72.5, -67.5, -12.5, -2.5]
+    edge: 3
+    scatter:
+      ground: {kunark_pine: 0.012, pine: 0.004, gorge_rock: 0.003, stilt_hut: 0.0004, grass_tuft: 0.03}
+      heath: {kunark_pine: 0.008, boulder: 0.004}
+      hill: {kunark_pine: 0.01, gorge_rock: 0.008}
+      woods: {kunark_pine: 0.15, pine: 0.05, fir: 0.04}
+  - id: z_firiona_vie          # coast grass, bent pines, obelisks: bz_6_10, bz_7_10
+    box: [-67.5, -62.5, -17.5, -7.5]
+    edge: 3
+    scatter:
+      ground: {coast_pine: 0.005, obelisk: 0.0008, fallen_ruin: 0.0008, gbush: 0.006, grass_tuft: 0.025}
+      heath: {coast_pine: 0.004, obelisk: 0.0005}
+      sand: {coast_pine: 0.004, sandrock: 0.003}
+      woods: {coast_pine: 0.1, kunark_pine: 0.05}
+  - id: z_highhold_pass        # mountain pines, granite: bz_7_9, bz_8_9
+    box: [-72.5, -67.5, -22.5, -12.5]
+    edge: 3
+    rules:
+      - {set: ground, from: [thorn], share: 0.6}
+    scatter:
+      ground: {hp_pine: 0.012, granite: 0.005, boulder: 0.004, grass_tuft: 0.03}
+      heath: {hp_pine: 0.008, granite: 0.004}
+      hill: {hp_pine: 0.02, granite: 0.01, scree_pile: 0.006}
+      woods: {hp_pine: 0.15, pine: 0.06}
+  - id: z_mountains_of_rathe   # green hills, dark crags: bz_8_2, bz_8_3
+    box: [-107.5, -97.5, -22.5, -17.5]
+    edge: 3
+    rules:
+      - {set: ground, from: [dry, tallgrass], share: 0.5}
+    scatter:
+      hill: {hill_tree: 0.008, rathe_rock: 0.006, rathe_spire: 0.002, boulder: 0.006, grass_tuft: 0.03}
+      ground: {hill_tree: 0.006, rathe_rock: 0.003, grass_tuft: 0.025}
+      dry: {hill_tree: 0.003, rathe_rock: 0.002, tallgrass_seed: 0.02}
+      woods: {hill_tree: 0.1, oak: 0.05, pine: 0.04}
+  - id: z_stonebrunt           # jungle mountains, bamboo (no synopsis): bz_3_9, bz_3_10
+    box: [-72.5, -62.5, 2.5, 7.5]
+    edge: 3
+    scatter:
+      ground: {bamboo: 0.01, kapok: 0.01, rainforest: 0.01, mossrock: 0.006, ferns: 0.03}
+      hill: {bamboo: 0.01, mossrock: 0.01}
+      woods: {bamboo: 0.06, rainforest: 0.08, kapok: 0.05, ferns: 0.05}
 # Props the scatter lays (each a legend entry in the places it stands in).
 props:
   oak: {sprite: oak, label: "An oak"}
@@ -382,6 +610,46 @@ props:
   seastones: {sprite: seastones, label: "Stones awash"}
   dead_tree: {sprite: dead_tree, label: "A dead tree, split by frost"}
   frost_tree: {sprite: frost_tree, label: "A frost-killed pine"}
+  # Zone redesign (docs/world/ZONES.md, 2026-12-16): create_map_object, muted; assets/wip/zones/objects/
+  karana_tree: {sprite: karana_tree, label: "A broad plains oak, alone in the grass"}
+  fence_rail: {sprite: fence_rail, label: "An old rail fence, half fallen"}
+  scarecrow: {sprite: scarecrow, label: "A ragged scarecrow"}
+  haystack: {sprite: haystack, label: "A haystack"}
+  hill_tree: {sprite: hill_tree, label: "A round hillside tree"}
+  commons_tree: {sprite: commons_tree, label: "A thin, scraggly tree"}
+  sandrock: {sprite: sandrock, label: "A sandstone boulder, wind-worn"}
+  sonh_tree: {sprite: sonh_tree, label: "A tall swamp tree, its crown flat and high"}
+  sonh_mosstree: {sprite: sonh_mosstree, label: "A squat tree, smothered in moss"}
+  feer_tree: {sprite: feer_tree, label: "A jungle tree hung with vines"}
+  ogre_totem: {sprite: ogre_totem, label: "A crude totem, a skull on top"}
+  ej_giant: {sprite: ej_giant, label: "A giant of the jungle, its roots like walls"}
+  vine_ruin: {sprite: vine_ruin, label: "A ruined wall, strangled by vines"}
+  bw_tree: {sprite: bw_tree, label: "A dark tree, its needles black-green"}
+  burnt_tree: {sprite: burnt_tree, label: "A burnt trunk, still warm"}
+  ember_mound: {sprite: ember_mound, label: "A mound of embers, smouldering"}
+  lava_spire: {sprite: lava_spire, label: "A spire of black rock, red in its cracks"}
+  steam_vent: {sprite: steam_vent, label: "A vent, hissing steam"}
+  dread_rock: {sprite: dread_rock, label: "A jagged rock, frost in its cracks"}
+  bone_tree: {sprite: bone_tree, label: "A branching yucca, spiked at every tip"}
+  ribcage: {sprite: ribcage, label: "The bones of something enormous"}
+  bonepile: {sprite: bonepile, solid: false, label: "Bleached bones"}
+  snow_pine: {sprite: snow_pine, label: "A spruce, heavy with snow"}
+  ice_boulder: {sprite: ice_boulder, label: "A boulder under snow and icicles"}
+  scar_rock: {sprite: scar_rock, label: "Black rock, wet and streaked with salt"}
+  shipwreck: {sprite: shipwreck, label: "A wrecked boat, holed and half buried"}
+  bloom_tree: {sprite: bloom_tree, label: "A gnarled tree in purple bloom"}
+  lichen_tree: {sprite: lichen_tree, label: "An old tree, furred with moss and lichen"}
+  wood_spire: {sprite: wood_spire, label: "A spire of living wood, like a thorn"}
+  fay_giant: {sprite: fay_giant, label: "An ancient tree, its crown far overhead"}
+  fay_platform: {sprite: fay_platform, label: "An ancient tree, a platform and rope ladder on its trunk"}
+  mushrooms: {sprite: mushrooms, solid: false, label: "Pale mushrooms"}
+  kunark_pine: {sprite: kunark_pine, label: "A tall, slender conifer"}
+  stilt_hut: {sprite: stilt_hut, label: "A plank hut, empty"}
+  obelisk: {sprite: obelisk, label: "An old obelisk, its glyphs worn smooth"}
+  fallen_ruin: {sprite: fallen_ruin, label: "Fallen columns of an old ruin"}
+  coast_pine: {sprite: coast_pine, label: "A wind-bent pine"}
+  gorge_rock: {sprite: gorge_rock, label: "A dark, mossy boulder"}
+  bamboo: {sprite: bamboo, label: "A stand of bamboo"}
 
 # Each place's name and blurb, by [row, col]; a place with no name here is named by its neighbour, and listed in the gap
 # report. Names are the land's own words (the reference world's story bible: its rivers, lakes and the tongue spoken

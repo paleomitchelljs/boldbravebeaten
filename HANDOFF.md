@@ -22,17 +22,18 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
    dark fights unclicked).
 4. Art: ON HOLD (the user, 2026-12-15) until the user's new art guidelines land; launch nothing unasked. 2026-12-16 the user
    asked for granite mountains (the draft `ov/granite-cliff.png` on every tier; tops bare rock): done, 50 spent (P14).
-   The F4 stacked tiers (`ov/mtn-foot`, `mtn-slope`, `mtn-snow`, massif sprites) are retired from w1. Budget ≤ 600,
-   stop at balance 479; 225 spent; balance 744.
+   The F4 stacked tiers (`ov/mtn-foot`, `mtn-slope`, `mtn-snow`, massif sprites) are retired from w1. 2026-12-16 zones
+   (`docs/world/ZONES.md`, ≤ 500): 23 EQ zones as worldgen bands, canopies walkable, 6 grounds, 40 props; 216 spent,
+   balance 528; 284 of the 500 kept for re-rolls after the user's look (P16). Nothing else unasked.
 5. Action grid, autopilot (replaced lead mode 2026-12-15: one hero the player's by default, the rest on autopilot,
    toggle per hero; `settings.manual`, `Battle.manual`), auto aim, phone pass, compact pane are built. Wait on P11 (the
    user plays them), then N7's companion AI pass; a real-time driver only if P11 says so.
-6. Wait on the user's look: ISSUES P13 (tiling), P14 (granite mountains, rock top), P15 (editors: `node tools/editor.js`).
+6. Wait on the user's look: ISSUES P13 (tiling), P14 (granite mountains, rock top), P15 (editors: `node tools/editor.js`), P16 (zones: `assets/wip/zones/ab-*.jpg`).
 
 ## Tracks
 | Track | Build | State |
 |---|---|---|
-| World | `docs/world/BUILD.md` | Phases 1-5.1 done; 5.2 cold rule next; 6.5, 6.7 wait on the user |
+| World | `docs/world/BUILD.md` | Phases 1-5.1 done; 5.2 cold rule next; 6.5, 6.7, 6.9 wait on the user |
 | Melee | `docs/melee/BUILD.md` | Close in, action bar, autopilot built; step 0 rulings wait on the user |
 | Magic | `docs/magic/BUILD.md` | Overhaul, reagents, ranges done; rulings wait (R1-R12) |
 

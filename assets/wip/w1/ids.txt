@@ -129,3 +129,10 @@ granite-cliff c175f566-219c-49a9-b0b9-d09de120a119
 granite-ledge 25ed917f-f489-4846-8ed5-5ea5dde30de2
 granite-rock 5aeecf04-e3d8-4370-8471-935bb8e23a5c
 granite-rock2 8971a2a9-98b8-4029-8469-41ad5cd57fc8
+z-charred 9c66a642-595c-449a-bc90-4fb5f82dda8c
+z-wakemoss ec48139d-dd70-4b82-99c3-44fbe9440664
+z-dreaddirt f7c3b863-6463-49a4-bb12-e01c8a02045a
+z-lavarock edfec883-781e-40df-83c7-10a6a877badf
+z-leafmold d66aa114-9b82-4136-a052-df04a0bedb04
+z-swampgrass de7fabb9-7a11-4505-8b0a-f513ab4039a1
+z-dreaddirt2 41cdf9f6-3119-4d23-8c4a-079e0447c80c

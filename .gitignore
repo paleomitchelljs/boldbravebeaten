@@ -46,5 +46,8 @@ assets/wip/artpass/orig/
 assets/wip/eqbiome/style/
 assets/wip/eqbiome/*.json
 assets/wip/eqbiome/*-board.png
+# Zones (docs/world/ZONES.md): EQ cutaways and shot sheets, local only
+assets/wip/zones/*.jpg
+assets/wip/zones/*.png
 assets/wip/bldgrade/
 assets/wip/opensets/

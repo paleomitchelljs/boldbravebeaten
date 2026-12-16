@@ -331,6 +331,15 @@ game:
     "▪": {name: Black basalt, wall: true, tile: basalt, color: "#2a2a30"}
     "▧": {name: Red rock, wall: true, tile: redcliff, color: "#b0502a"}
     "∻": {name: Mossy grass, tile: moss, color: "#4a6a2a"}      # between the jungle floor and the grassland
+    # Zone grounds (docs/world/ZONES.md, 2026-12-16): Burning Woods, Feerrott, Wakening Lands, Dreadlands, Lavastorm, Swamp
+    # of No Hope; snowy pines (Everfrost: the old snow-pine canopy, walkable, spruces a square apart).
+    "⊛": {name: Burnt ground, tile: charred, color: "#3e3a34"}
+    "⋇": {name: Vines, tile: leafmold, color: "#2f5a34"}
+    "⊹": {name: Deep moss, tile: wakemoss, color: "#7a782a"}
+    "⊜": {name: Frozen dirt, tile: dreaddirt, color: "#6a5646"}
+    "⌬": {name: Lava scree, tile: lavarock, fight: rough, color: "#4e4452"}
+    "⋮": {name: Swamp grass, tile: swampgrass, color: "#4e4a2a"}
+    "⍊": {name: Snowy pines, tile: snow, fight: rough, color: "#cfdcd8"}
   passivePenalty: 3          # passive perception is this much worse than a deliberate search
   searchBonus: 3             # ...and a search this much better than a plain check
   # ---- Traps (PROVISIONAL, archive/docs/melee/OVERHAUL.md step C; src/rules/traps.js, src/game/explore.js) ---------------------

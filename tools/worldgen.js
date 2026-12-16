@@ -1136,6 +1136,8 @@ const COAST = new Int16Array(GW * GH).fill(99);          // squares (four-way) f
     for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (COAST[j] > COAST[i] + 1) { COAST[j] = COAST[i] + 1; q.push(j); } } }
 }
 const bandSquares = (b, bi) => {
+  // `boxes`: a band over several boxes (a zone of slots not in one rectangle); the union of each box's squares.
+  if (b.boxes) { const all = new Set(); b.boxes.forEach((box) => { for (const i of bandSquares({ ...b, boxes: null, box }, bi)) all.add(i); }); return [...all]; }
   const out = [], [lo0, lo1, la0, la1] = b.box, e = b.edge ?? 3;
   const x0 = Math.max(0, Math.floor((lo0 - lon0) * spd - e)), x1 = Math.min(GW - 1, Math.ceil((lo1 - lon0) * spd + e));
   const y0 = Math.max(0, Math.floor((lat0 - la1) * spd - e)), y1 = Math.min(GH - 1, Math.ceil((lat0 - la0) * spd + e));
@@ -1153,10 +1155,14 @@ const BLOCKPREV = new Map();
 const BANDPREV = new Map();                              // squares a plain `set` rule changed: what they were                             // squares a `block` rule set: what they were, and the set
 const bandLog = [];
 const BANDID = new Int8Array(GW * GH).fill(-1);          // the smallest band (by box) over each square: its wander list and standing foes
-const bandArea = (b) => (b.box[1] - b.box[0]) * (b.box[3] - b.box[2]);
+// Zones (docs/world/ZONES.md): a band with its own `scatter` ({class: {prop: rate}}, over the region's tables) and no
+// `wander` sets the props of the squares it is the smallest such band over, not their foes.
+const ZONEID = new Int8Array(GW * GH).fill(-1);
+const bandArea = (b) => (b.boxes || [b.box]).reduce((a, x) => a + (x[1] - x[0]) * (x[3] - x[2]), 0);
 BANDS.forEach((b, bi) => {
   const sq = bandSquares(b, bi), count = {};
-  for (const i of sq) if (BANDID[i] < 0 || bandArea(b) < bandArea(BANDS[BANDID[i]])) BANDID[i] = bi;
+  if (b.scatter) { for (const i of sq) if (ZONEID[i] < 0 || bandArea(b) < bandArea(BANDS[ZONEID[i]])) ZONEID[i] = bi; }
+  if (b.wander || !b.scatter) for (const i of sq) if (BANDID[i] < 0 || bandArea(b) < bandArea(BANDS[BANDID[i]])) BANDID[i] = bi;
   const bump = (k, n = 1) => { count[k] = (count[k] || 0) + n; };
   (b.rules || []).forEach((r, ri) => {
     const regs = r.reg ? new Set(r.reg) : null;
@@ -1836,7 +1842,8 @@ const byWaterSq = (gx, gy) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy])
 for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
   const z = zoneAt(gx, gy), i = I(gx, gy); if (!z || FIX[i]) continue;
   const ex = gx % N, ey = gy % N; if (ex < 1 || ey < 1 || ex > N - 2 || ey > N - 2) continue;
-  const c = CH[i], cl = CLS[i], reg = REG[i], sc = RG[reg].scatter || {};
+  const c = CH[i], cl = CLS[i], reg = REG[i], zsc = ZONEID[i] >= 0 ? BANDS[ZONEID[i]].scatter : null;
+  const sc = zsc ? Object.assign({}, RG[reg].scatter, zsc) : (RG[reg].scatter || {});
   // `coast`: rocks in the sea or a lake one square off the land (ART-IMPROVEMENT.md B4), nothing stamped round them.
   if ((cl === 'ocean' || cl === 'lake') && sc.coast && !FROST[i]) {
     const land = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => walkCh(CH[I(gx + dx, gy + dy)]) && !['stream', 'ford', 'bridge'].includes(CLS[I(gx + dx, gy + dy)]));
@@ -1903,7 +1910,7 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
 // Each side's squares take a letter by the ground they are on (a legend entry has one ground); each arrives on the
 // letter facing it (Explore.enter puts you on the square across from where you left). A step off the edge from one
 // crosses (`edge: true`).
-const EXIT = { N: [...'NŇṄṆŊṈṊ'], S: [...'SŠṠȘŚṢṤ'], E: [...'EĒĖĘĚẸẺ'], W: [...'WŴẀẂẄẈẆ'] };
+const EXIT = { N: [...'NŇṄṆŊṈṊÑŃŅ'], S: [...'SŠṠȘŚṢṤŞŜŶ'], E: [...'EĒĖĘĚẸẺÈÉÊË'], W: [...'WŴẀẂẄẈẆÙÚÛÜ'] };   // 10-11 grounds a side (the zones' new grounds)
 const zoneOf = (r, c) => zones[slotKey(r, c)];
 const exitsOf = {};
 // An edge square's ground letter (a prop or legend square stands on its `on`).

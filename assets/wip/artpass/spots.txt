@@ -48,3 +48,27 @@ mtn2 bz_7_6 48 33
 mtn3 bz_8_6 39 12
 crag bz_7_9 45 27
 hills bz_5_7 21 9
+# Zone redesign (docs/world/ZONES.md, 2026-12-16): one view per EQ zone
+z-west_karana bz_5_4 12 33
+z-north_karana bz_6_4 10 24
+z-south_karana bz_7_3 38 11
+z-east_karana bz_8_4 48 17
+z-west_commons bz_6_2 40 20
+z-east_commons bz_6_1 32 32
+z-innothule bz_3_8 11 35
+z-sonh bz_2_6 13 10
+z-feerrott bz_4_7 26 15
+z-emerald bz_3_6 23 40
+z-lavastorm bz_5_8 40 52
+z-burning bz_6_8 49 32
+z-dreadlands bz_5_7 12 47
+z-fieldbone bz_4_5 33 15
+z-everfrost bz_7_7 45 28
+z-cobalt bz_9_3 38 8
+z-wakening bz_7_8 46 51
+z-faydark bz_8_5 47 36
+z-warslik bz_6_9 38 19
+z-firiona bz_7_10 36 10
+z-highpass bz_7_9 20 41
+z-rathe bz_8_3 29 46
+z-stonebrunt bz_3_9 31 37

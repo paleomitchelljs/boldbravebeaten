@@ -46,6 +46,7 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-12-15 | Structure F4: 9 mountain sprites (5 kept) | 9 | 1004 |
 | 2026-12-15 | F4 mountain tiers: foot, slope x2, snow (pro sets) | 100 | 904 |
 | 2026-12-16 | Granite mountains (the user): bare rock over grass x2 (`granite-rock`, `granite-rock2`, kept); 110 more since 904 not this session's (the granite cliff, ledge, stairs WIP) | 50 | 744 |
+| 2026-12-16 | Zones: 7 ground sets (6 kept), 41 map objects (39 kept) | 216 | 528 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
@@ -63,4 +64,5 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **Town figures (the user, 2026-12-11):** SPRITES.md group 1, new characters allowed for it; measure, then rank the rest. Spent 112 (balance 1238). Ledger "Cycle of 2026-12-11".
 **Rows 1-2 (the user, 2026-12-11):** western townsfolk and recurring dungeon monsters. Spent 146 (balance 1092).
 **Dried keeper remade (2026-12-11):** 13 (balance 1079).
+**Zones (the user, 2026-12-16):** ≤ 500, `docs/world/ZONES.md`. Spent 216 (balance 528).
 **EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 175 (balance 904).

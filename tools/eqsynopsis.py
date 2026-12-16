@@ -13,6 +13,16 @@ BIOMES = {
     'desert': ['classic/nro', 'classic/sro', 'classic/oasis', 'kunark/dreadlands'],
     'mountain': ['classic/rathemtn', 'classic/highpass'],
     'volcanic': ['classic/lavastorm'],
+    # Zone redesign (the user, 2026-12-16): docs/world/ZONES.md
+    'commons': ['classic/commons', 'classic/ecommons'],
+    'gorge': ['classic/beholder'],
+    'feerrott': ['classic/feerrott'],
+    'burning': ['kunark/burningwood', 'classic/lavastorm'],
+    'cold': ['classic/everfrost', 'velious/wakening', 'velious/cobaltscar'],
+    'faydark': ['classic/gfaydark'],
+    'steppe': ['kunark/dreadlands', 'kunark/fieldofbone'],
+    'woods': ['kunark/warslikswood', 'kunark/firiona'],
+    'jungle2': ['kunark/emeraldjungle', 'kunark/swampofnohope', 'classic/innothule'],
 }
 SW = re.compile(r'\\swatch\{([0-9A-F]{6})\}')
 

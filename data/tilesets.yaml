@@ -2166,7 +2166,7 @@ w1:
   # foam: {on: [water, river, swampwater, sea, shallows], color: [214, 230, 228], wet: 0.3, out: 0.27}
   # Trees drawn larger than their sheet (the critique of 2026-12-07: trees no taller than a person); each still stands
   # on its one square, its crown spreading over the next.
-  propScale: {pine: 1.45, fir: 1.35, oak: 1.45, birch: 1.45, dead_tree: 1.35, deadtree: 1.35, kapok: 1.45, mangrove: 1.35, palm: 1.4, palms: 1.4, cypress: 1.4, mossoak: 1.45, broadleaf: 1.5, acacia: 1.45, frost_tree: 1.4, youngpalm: 1.25, rainforest: 1.45, willow: 1.4, ropalm: 1.35, rusttree: 1.35, spire: 1.2, kurn_pillar: 1.1, hp_pine: 1.45, rathe_spire: 1.2, rathe_rock: 1.1}
+  propScale: {pine: 1.45, fir: 1.35, oak: 1.45, birch: 1.45, dead_tree: 1.35, deadtree: 1.35, kapok: 1.45, mangrove: 1.35, palm: 1.4, palms: 1.4, cypress: 1.4, mossoak: 1.45, broadleaf: 1.5, acacia: 1.45, frost_tree: 1.4, youngpalm: 1.25, rainforest: 1.45, willow: 1.4, ropalm: 1.35, rusttree: 1.35, spire: 1.2, kurn_pillar: 1.1, hp_pine: 1.45, rathe_spire: 1.2, rathe_rock: 1.1, snow_pine: 1.3, commons_tree: 1.3, hill_tree: 1.25, kunark_pine: 1.15, coast_pine: 1.25, burnt_tree: 1.15, bone_tree: 1.1}
   terrains:
     water: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
     river: {color: "#2a8a9a", tile: ../west/water.png, anim: {sheet: ../west/water-anim.png, size: 512, frames: 16, cols: 4, fps: 4}}
@@ -2336,6 +2336,14 @@ w1:
     scree: {color: "#a3a6ac", wang: plain/vale-scree.png, over: grass, cut: plain/vale-scree-cut.png, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.85}
     # Bare cracked granite over grass (PixelLab 8971a2a9, 2026-12-16): mountain tops, rock outcrops.
     bedrock: {color: "#8a8a88", wang: ov/rock-grass.png, cut: ov/rock-grass-cut.png, over: grass}
+    # Zone grounds (docs/world/ZONES.md, 2026-12-16): pro sets chained to grass, floor, marsh; fills regrounded, rims
+    # recoloured (tools/rimfix.py).
+    charred: {color: "#3e3a34", wang: ov/charred-grass.png, cut: ov/charred-grass-cut.png, over: grass}
+    wakemoss: {color: "#7a782a", wang: ov/wakemoss-grass.png, cut: ov/wakemoss-grass-cut.png, over: grass}
+    dreaddirt: {color: "#6a5646", wang: ov/dreaddirt-grass.png, cut: ov/dreaddirt-grass-cut.png, over: grass}
+    lavarock: {color: "#4e4452", wang: ov/lavarock-grass.png, cut: ov/lavarock-grass-cut.png, over: grass}
+    leafmold: {color: "#2f5a34", wang: ov/leafmold-floor.png, cut: ov/leafmold-floor-cut.png, over: floor}
+    swampgrass: {color: "#4e4a2a", wang: ov/swampgrass-marsh.png, cut: ov/swampgrass-marsh-cut.png, over: marsh}
     # The grassland's mountains in three tiers (the art pass, 2026-11-24): rough granite, boulder crags, a snowy summit.
     # The open mountains' outer rock rises as a tall granite cliff (gcliff, 2026-11-25: taller than the figures beside it);
     # a canyon's walls (crag) keep the low slope, so a pass's and a gorge's floors keep their own shapes.
@@ -2733,6 +2741,46 @@ w1:
     rathe_spire: [eq-props.png, 934, 0, 64, 110]
     hp_pine: [eq-props.png, 1002, 0, 44, 102]
     scree_pile: [eq-props.png, 1050, 0, 48, 33]
+    # Zone redesign (docs/world/ZONES.md, 2026-12-16): assets/wip/zones/objects/pack.py
+    karana_tree: [zone-props.png, 0, 0, 96, 108]
+    fence_rail: [zone-props.png, 100, 0, 85, 41]
+    scarecrow: [zone-props.png, 189, 0, 56, 90]
+    commons_tree: [zone-props.png, 249, 0, 69, 70]
+    sandrock: [zone-props.png, 322, 0, 57, 39]
+    sonh_tree: [zone-props.png, 383, 0, 82, 130]
+    sonh_mosstree: [zone-props.png, 469, 0, 77, 101]
+    feer_tree: [zone-props.png, 550, 0, 115, 134]
+    ogre_totem: [zone-props.png, 669, 0, 40, 102]
+    ej_giant: [zone-props.png, 713, 0, 160, 163]
+    vine_ruin: [zone-props.png, 877, 0, 90, 77]
+    bw_tree: [zone-props.png, 971, 0, 82, 133]
+    burnt_tree: [zone-props.png, 1057, 0, 54, 117]
+    ember_mound: [zone-props.png, 1115, 0, 70, 38]
+    lava_spire: [zone-props.png, 1189, 0, 74, 137]
+    steam_vent: [zone-props.png, 1267, 0, 58, 85]
+    dread_rock: [zone-props.png, 1329, 0, 95, 75]
+    bone_tree: [zone-props.png, 1428, 0, 64, 115]
+    ribcage: [zone-props.png, 1496, 0, 110, 73]
+    snow_pine: [zone-props.png, 1610, 0, 56, 100]
+    ice_boulder: [zone-props.png, 1670, 0, 48, 43]
+    scar_rock: [zone-props.png, 1722, 0, 54, 34]
+    shipwreck: [zone-props.png, 1780, 0, 138, 82]
+    bloom_tree: [zone-props.png, 1922, 0, 114, 112]
+    lichen_tree: [zone-props.png, 2040, 0, 112, 118]
+    wood_spire: [zone-props.png, 2156, 0, 60, 140]
+    fay_platform: [zone-props.png, 2220, 0, 152, 182]
+    fay_giant: [zone-props.png, 2376, 0, 140, 163]
+    mushrooms: [zone-props.png, 2520, 0, 52, 48]
+    kunark_pine: [zone-props.png, 2576, 0, 49, 130]
+    stilt_hut: [zone-props.png, 2629, 0, 107, 109]
+    obelisk: [zone-props.png, 2740, 0, 48, 143]
+    fallen_ruin: [zone-props.png, 2792, 0, 98, 73]
+    coast_pine: [zone-props.png, 2894, 0, 59, 104]
+    gorge_rock: [zone-props.png, 2957, 0, 73, 62]
+    hill_tree: [zone-props.png, 3034, 0, 57, 79]
+    haystack: [zone-props.png, 3095, 0, 73, 45]
+    bonepile: [zone-props.png, 3172, 0, 66, 53]
+    bamboo: [zone-props.png, 3242, 0, 52, 103]
     mfoot3: [eq-mountains.png, 0, 0, 103, 70]
     mcrag1: [eq-mountains.png, 107, 0, 122, 135]
     mcrag3: [eq-mountains.png, 233, 0, 100, 112]

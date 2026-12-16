@@ -203,3 +203,15 @@ Seen in game (headless shots): Iitanii, Sozhozengo, Insoma, Ixiumu, Edhavab, Moe
 
 `ov/granite-cliff.png` (c175f566, the draft) now draws every mountain tier (wall, ledge, summit) and the canyon (crag,
 cledge, csummit), over water too. Worldgen lays `#` in whole 2x2 blocks again.
+
+## Zones (2026-12-16; the user; 175 of 216, `docs/world/ZONES.md`)
+
+| Sheet | Id | Kept |
+|---|---|---|
+| `z-charred` | 9c66a642 | `ov/charred-grass.png` (lifted, rim recoloured) |
+| `z-wakemoss` | ec48139d | `ov/wakemoss-grass.png` (teal band recoloured) |
+| `z-dreaddirt` | f7c3b863 | no (crazy paving) |
+| `z-dreaddirt2` | 41cdf9f6 | `ov/dreaddirt-grass.png` |
+| `z-lavarock` | edfec883 | `ov/lavarock-grass.png` |
+| `z-leafmold` | d66aa114 | `ov/leafmold-floor.png` (sat x0.62, orange rim recoloured) |
+| `z-swampgrass` | de7fabb9 | `ov/swampgrass-marsh.png` |
