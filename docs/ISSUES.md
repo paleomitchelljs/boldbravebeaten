@@ -79,6 +79,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ## 3. Fixes (C)
 | # | Item | Size |
 |---|---|---|
+| F-EQ4 | Ice doors (bz_7_7 `ᚠ`, `ᚡ`): the open-world glacier (`◇`, `snowcliff.png`) is a flat top with a low lip, no face, so a door's wall appears only inside its decal; the ice hole came out a third of a hero's height. Tried 2026-12-18: glacier as the Ice fortress wall cliff set (free) reads as grey quarry rock, reverted. Fix: a glacier face cliff set chained on the current glacier top (pro, 25), then both doors repainted into it at hero scale (2 × 6). No credits until 2026-12-24 |
 | F-EQ3 | Quarry Scar drain door (`blend_drain`, bz_2_8 `ᛕ`): an upright arch painted on flat paving reads as both vertical and horizontal. Move `ᛕ` to the foot of a wall or the scar's cut face and repaint (6 credits; none left until 2026-12-24) |
 | F-EQ2 | Worldgen scatter lands on door decals (a fallen column across Omomi's pavilion, bz_5_1): keep scatter off the 3 × 3 squares round any `blend_*` stairs |
 | F-EQ1 | Full `node --test` now ~38 min: `tests/ui-node.test.js` fights whole-map arenas (`arena.whole`) on the EQ-sized maps (`ember_warrens` 68×100, `temple_sewer` 76×64). Point those UI tests at small fixture maps (`tests/fixtures/legacy.yaml`) or a sliced arena |

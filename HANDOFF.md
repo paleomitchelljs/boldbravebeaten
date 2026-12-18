@@ -17,7 +17,8 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 ## Next step
 0. EQ dungeons (the user, 2026-12-17; `docs/world/EQ-DUNGEONS.md`, World BUILD 6.10): 16 places redrawn after seven EQ zones (Permafrost → Ice fortress 2026-12-18),
    5 new tilesets + Sol regrade, 91 props, ten quests (7 zone, 3 linking), zone book (Links); doors built
-   into landmarks on the open world; diary notes replaced (rule in EQ-DUNGEONS.md "Clues"). Wait on the user's look (P18).
+   into landmarks on the open world, painted into their ground (12 decals); open: ISSUES F-EQ2-F-EQ4 (scatter on decals,
+   the drain, the ice doors need a glacier face), all waiting on the 2026-12-24 refill; diary notes replaced (rule in EQ-DUNGEONS.md "Clues"). Wait on the user's look (P18).
    Open: the user's sprite ruling for monster cards. Re-run a
    map: `tools/eqmap.py` spec, then `assets/wip/eqdungeons/square.sh`. PixelLab left for re-rolls: see PIXELLAB.md.
 1. ISSUES §3 fixes, in order (C: no ruling needed; F5-F8 done 2026-12-13). Next: F9 (`plaingrounds.py`/`grade.py` vs the
