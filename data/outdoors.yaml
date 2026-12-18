@@ -1237,14 +1237,14 @@ bz_2_8:
     "ᛖ": {kind: npc, npc: zhaneyumba, label: "The Governor's House: Zhaneyumba", "on": "⊕"}
     "ᛚ": {kind: monster, encounter: sg_street, label: "A street of the dead, going about their hours", "on": "⊕"}
     "ᛗ": {kind: monster, encounter: sg_marshal, label: "The First Wall gate: Marshal Kazhoewu", "on": "⊕"}
-    "ᛘ": {kind: stairs, to: sg_hall, at: U, sprite: door_gatehouse, label: "The stair up to the Green Hall", "on": "⊕"}
+    "ᛘ": {kind: stairs, to: sg_hall, at: U, sprite: blend_gatehouse, shadow: false, label: "The stair up to the Green Hall", "on": "⊕"}
     "ᛓ": {kind: npc, npc: sg_trader, label: "The Market of Nothing: a dead trader at an empty stall", "on": "⊕"}
     "ᛔ": {kind: monster, encounter: sg_terraces, label: "The Ossuary Terraces: the dead visiting their bones", "on": "⊕"}
     "ᚹ": {kind: note, label: "The river landing", text: "Below the River Gate. Mooring-rings worn bright, and one old enough to be Mujumbua's.", "on": "∷"}
     "ᛛ": {kind: note, label: "The 9725 breach", text: "Where Emagrip's rams broke the Ninth Wall. Never repaired. Nobody watches it.", "on": ";"}
     "ᛙ": {kind: note, label: "Dead households keeping their day", text: "A family of dead lizardfolk sweeping rainwater from their court, setting a table with nothing on it. The eldest nods to you. You nod back, if you know the custom.", "on": "⊕"}
     "ᛜ": {kind: note, label: "Hunters' bones", text: "Muzhelula bounty hunters, by their gear: silver-tipped spears, Emagad's bounty chit. They came inside the wall at night.", "on": "⊝"}
-    "ᛕ": {kind: stairs, to: sg_gardens, at: x, sprite: door_drain, label: "The Quarry Scar: a drain mouth under cut ossuary stone", "on": "⊕"}
+    "ᛕ": {kind: stairs, to: sg_gardens, at: x, sprite: blend_drain, shadow: false, label: "The Quarry Scar: a drain mouth under cut ossuary stone", "on": "⊕"}
     "ᛒ": {kind: note, sets: [sg_customs_known], label: "The Petition Gate", text: "Carved over the arch, in four scripts: ENTER HERE. BIND YOUR WEAPONS. GREET THE DEAD. TAKE NOTHING FROM THE BONES. LEAVE BY DUSK, OR BE THE GOVERNOR'S GUEST.", "on": "⊝"}
     "ᛐ": {kind: monster, encounter: sg_garrison, label: "The Garrison: Emagrip's fort, the pack's den", "on": "⊝"}
     "ᛝ": {kind: monster, encounter: sg_pair, label: "Two of the pack, lying up in the rain", "on": "⊝"}
@@ -3857,7 +3857,7 @@ bz_5_1:
     "ֆ": {kind: prop, sprite: fr_frog_idol, label: "An idol", "on": "∷"}
     "r": {kind: prop, sprite: ruinwall, label: "A broken wall", "on": ","}
     "c": {kind: prop, sprite: column, label: "A fallen column", "on": ","}
-    "O": {kind: stairs, to: omo_market, at: U, sprite: door_pavilion, label: "Omomi's ruin: a stair going down into the drowned market", "on": ","}
+    "O": {kind: stairs, to: omo_market, at: U, sprite: blend_pavilion, shadow: false, label: "Omomi's ruin: a stair going down into the drowned market", "on": ","}
     "l": {kind: monster, encounter: lampmen, label: "Lamp-Men on the mole, lanterns unlit", "on": ","}
     "s": {kind: npc, npc: omomi_smuggler, label: "A smuggler's boat drawn up on the shingle", "on": "∷"}
     "m": {kind: monster, encounter: lampmen2, label: "Wreckers at the mole's end, a false light on a pole", "on": "="}
@@ -4950,8 +4950,8 @@ bz_5_8:
     - "W,⁖⁖⁖⁖⊛⊛⊛⌬⌬⌬♧♧⌬{{{{{{{{{{{{{{⌬⌬⌬⌬⌬⌬⌬⌬⌬⌬⌬,⌬⌬⌬⌬⌬⌬⌬⌬⌬⌬∵♧♧♧♧⌬⌬⌬⌬⌬⌬⌬Ē"
     - ",SŠŠŠŠŠṠṠṠṠṠȘȘSSŚŚŚŚŚŚŚŚŚŚŚŚŚṢṢSṢṢṢṢṢṢṢṢSṢṢṢṢṢṢṢṢṢṢṢȘȘȘȘṢṢṢṢṢṢṢ⌬"
   legend:
-    "M": {kind: stairs, to: ember_hall, at: "<", sprite: door_gobcave, label: "The Cinder Caves: goblin caves in the foot of the rim", "on": ","}
-    "K": {kind: stairs, to: ember_kobolds, at: S, sprite: door_minemouth, label: "The Mine Mouth: giants check every load", "on": ","}
+    "M": {kind: stairs, to: ember_hall, at: "<", sprite: blend_gobcave, shadow: false, label: "The Cinder Caves: goblin caves in the foot of the rim", "on": ","}
+    "K": {kind: stairs, to: ember_kobolds, at: S, sprite: blend_minemouth, shadow: false, label: "The Mine Mouth: giants check every load", "on": ","}
     "ж": {kind: stairs, to: ember_barracks, at: "о", sprite: door, label: "The Counting-House", "on": ","}
     "з": {kind: note, sprite: cairn, sets: [short_freedom_seen], label: "The Short Freedom cairns", text: "Kobold graves, 9513 to 9540, a name scratched on each stone. Under the ninth, a hollow with a lamp-wick knotted in a pattern: someone leaves messages here.", "on": ","}
     "и": {kind: npc, npc: salt_cutters, label: "Salt-cutters at the pens", "on": ","}
@@ -5232,7 +5232,7 @@ bz_5_10:
     - "~~~S~ŠŠ~~~~~~ṠjṠ~~~~~~~~~Ș~~~~~~~~~~~~~~~~~SŚṢṢSSSSṢṢṢṢṢṢṢṢṢṢṢS{"
   legend:
     "α": {kind: note, sprite: shrine, sets: [house_of_sun_seen], label: "The House of the Sun", text: "A domed shrine whose roof still clears the water, a sun-mosaic on its floor. A sealed niche in the wall, the plaster newer than the rest.", "on": "⊕"}
-    "ι": {kind: stairs, to: ingouma_silt, at: U, sprite: door_wellstair, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", "on": _}
+    "ι": {kind: stairs, to: ingouma_silt, at: U, sprite: blend_wellstair, shadow: false, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", "on": _}
     "ζ": {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. No warm lake does that. Somebody's summer froze here.", "on": "⊕"}
     "β": {kind: monster, encounter: salvagers, label: "Salvagers stripping a drowned noble house", "on": ";"}
     "ε": {kind: monster, encounter: nest, label: "The scouts' house: a smell of old meat", "on": ";"}
@@ -6204,7 +6204,7 @@ bz_6_5:
     "ч": {kind: prop, sprite: none, "on": ","}
     "а": {kind: stairs, to: temple_court2, at: G, sprite: pyramid, label: "The great stair up the pyramid", "on": ","}
     "п": {kind: monster, encounter: watch, label: "A watch-post of the youngest clutch", "on": ","}
-    "б": {kind: stairs, to: temple_maze, at: "N", sprite: door_fearface, label: "The maze gate, barred from this side", "on": ","}
+    "б": {kind: stairs, to: temple_maze, at: "N", sprite: blend_fearface, shadow: false, label: "The maze gate, barred from this side", "on": ","}
     "э": {kind: prop, sprite: lz_shrine, label: "The Listener's niche", "on": ","}
     "н": {kind: npc, npc: ijuba, label: "Ijuba, ear to the stone", "on": ","}
     "о": {kind: note, sprite: lz_basin, label: "The water-door", "on": ",", text: "A stone sluice under the pyramid's foot. The dead go down it to the Mother, sung. The water that comes up beside it should steam. This year it barely does."}
@@ -6219,7 +6219,7 @@ bz_6_5:
     "ф": {kind: monster, encounter: gators, label: "Logs on the Eye's shelf", "on": "⊝"}
     "ъ": {kind: prop, sprite: rubble, label: "The breach: a slumped stretch of wall", "on": ","}
     "с": {kind: monster, encounter: raiders, label: "Goblins waiting in the scrub by the breach"}
-    "в": {kind: stairs, to: temple_sewer, at: G, sprite: door_cistern, label: "The sewer grate: rungs down into warm steam", "on": ","}
+    "в": {kind: stairs, to: temple_sewer, at: G, sprite: blend_cistern, shadow: false, label: "The sewer grate: rungs down into warm steam", "on": ","}
     "к": {kind: prop, sprite: campfire, label: "Tuku's fire", "on": ","}
     "ж": {kind: trap, tn: 9, disarm: 7, trigger: wire, knownTo: [ntaba], label: "A sapling bent back by the breach", tell: "a sapling by the breach is bent further than any wind would bend it", how: "A vine across the gap holds back a sapling with a sharpened stake lashed to it.", effect: {blow: {name: "A sharpened sapling", damage: [5, 0, 1], motion: thrust, punch: 1.6, aim: torso, wound: {kind: P, vital: 0.15, bleed: 1}}}, text: "A sapling whips round out of the rubble, a stake lashed to it.", "on": ","}
     "л": {kind: npc, npc: tuku, label: "Tuku, by the fire", "on": ","}
@@ -7165,7 +7165,7 @@ bz_7_1:
     "ᛄ": {kind: monster, encounter: ng_nest, label: "A buried house: a smell of vinegar and something clicking", "on": "⊗"}
     "ᛏ": {kind: note, label: "A street of the twelfth Keeping", text: "Roof-lines under your feet. Coins in the drift: twelve Keepings' worth, if you dig. The bell above you tolls when the wind gets up.", "on": "⊗"}
     "ᛃ": {kind: npc, npc: ng_burynai, label: "The bell tower top: Burynai glass-diggers trading beads for water", "on": "⊗"}
-    "ᛅ": {kind: stairs, to: ng_strata, at: U, sprite: door_colonnade, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", "on": "⊗"}
+    "ᛅ": {kind: stairs, to: ng_strata, at: U, sprite: blend_colonnade, shadow: false, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", "on": "⊗"}
     "ᛎ": {kind: note, label: "The buried market", text: "Stall-frames under the sand, and tracks: many legs, coming and going from the house to the north-west.", "on": "⊗"}
     "ᛆ": {kind: note, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate: 1,390 names, the last ones in a shaking hand.", "on": "⊗"}
     "ᛈ": {kind: monster, encounter: ng_hourglass, label: "The Glass Field: the sand moves under it", "on": "⊙"}
@@ -7173,7 +7173,7 @@ bz_7_1:
     "ᛉ": {kind: note, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. Good footing; the dunes round it are not. Something thirty steps long sleeps under the field.", "on": "⊙"}
     "ᛌ": {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", "on": "░"}
     "ᛇ": {kind: note, label: "The tide steps", text: "Steps cut down to the beach. At low tide, a cave mouth opens in the bluff east of them.", "on": "░"}
-    "ᛍ": {kind: stairs, to: ng_strata, at: C, sprite: door_seacave, label: "The Sea Cave, open at low tide", "on": "░"}
+    "ᛍ": {kind: stairs, to: ng_strata, at: C, sprite: blend_seacave, shadow: false, label: "The Sea Cave, open at low tide", "on": "░"}
     "ŧ": {kind: monster, encounter: herd1, label: "Eolambia grazing", "on": "∵"}
     "ɨ": {kind: prop, scatter: true, sprite: aloe, solid: false, label: Aloes, "on": "░"}
     "ƥ": {kind: prop, scatter: true, sprite: drygrass, solid: false, label: "Dry grass", "on": "∿"}
@@ -8041,8 +8041,8 @@ bz_7_7:
     - "Ẁ⸙⸙⸙⸙⸙❄❄❄❄❄❄❄❄❄❄⸙⸙⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋"
     - "⸙SSSSŠŠŠŠŠŠŠŠŠŠŠSS⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋ŠŠṠṠŠŠ∽∽ŠŠ❄Š⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋"
   legend:
-    "ᚠ": {kind: stairs, to: ice_hold, at: U, sprite: door_icegate, label: "The Giants' Stair, cut into the cap"}
-    "ᚡ": {kind: stairs, to: ice_warrens, at: U, sprite: door_icehole, label: "The Blue Warrens: a low mouth in the ice, goblin-sized", "on": "❄"}
+    "ᚠ": {kind: stairs, to: ice_hold, at: U, sprite: blend_icegate, shadow: false, label: "The Giants' Stair, cut into the cap"}
+    "ᚡ": {kind: stairs, to: ice_warrens, at: U, sprite: blend_icehole, shadow: false, label: "The Blue Warrens: a low mouth in the ice, goblin-sized", "on": "❄"}
     "ᚦ": {kind: note, sets: [ice_lodge_found], label: "The Lodge's crevasse", text: "A blue crack in the snow, and at its foot an Ibrati Lodge team, dead and whole: a sketch of the fortress in a frozen hand, a slaying-spear broken across the haft.", "on": "❄"}
     "ᚪ": {kind: monster, encounter: rimers, label: "Ice goblins dragging a sled of lowland goods", "on": "❄"}
     "ᚧ": {kind: monster, encounter: den, label: "A den under the roots, warm breath rising", "on": "⍋"}

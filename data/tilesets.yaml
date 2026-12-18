@@ -2751,6 +2751,19 @@ w1:
     dead_tree: [../west/props.png, 759, 62, 68, 111]
     kapok: [../jungle/props.png, 0, 0, 109, 113]
     # EQ biome pass (ART-IMPROVEMENT.md E, 2026-12-15): create_map_object, muted; assets/wip/eqbiome/objects/
+    # EQ door decals (assets/wip/eqdungeons/blend/): inpainted into their ground
+    blend_icegate: [eq-door-decals.png, 0, 0, 192, 192, -64, -96]
+    blend_icehole: [eq-door-decals.png, 192, 0, 192, 192, -64, -96]
+    blend_minemouth: [eq-door-decals.png, 384, 0, 192, 192, -64, -96]
+    blend_gobcave: [eq-door-decals.png, 576, 0, 192, 192, -64, -96]
+    blend_wellstair: [eq-door-decals.png, 768, 0, 192, 192, -64, -96]
+    blend_colonnade: [eq-door-decals.png, 960, 0, 192, 192, -64, -96]
+    blend_seacave: [eq-door-decals.png, 1152, 0, 192, 192, -64, -64]
+    blend_fearface: [eq-door-decals.png, 1344, 0, 192, 192, -64, -96]
+    blend_cistern: [eq-door-decals.png, 1536, 0, 192, 192, -64, -96]
+    blend_pavilion: [eq-door-decals.png, 1728, 0, 192, 192, -64, -96]
+    blend_gatehouse: [eq-door-decals.png, 1920, 0, 192, 192, -64, -96]
+    blend_drain: [eq-door-decals.png, 2112, 0, 192, 192, -64, -96]
     # EQ dungeon doors (docs/world/EQ-DUNGEONS.md): each built into its landmark
     door_minemouth: [eq-doors.png, 0, 0, 102, 93]
     door_gobcave: [eq-doors.png, 106, 0, 140, 107]

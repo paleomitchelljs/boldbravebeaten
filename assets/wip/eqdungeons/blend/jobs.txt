@@ -1,0 +1,12 @@
+icegate ec6cf198-7dbc-4aa5-a098-5a3581e594fa
+icehole 4e6f3cf8-17ed-4c6a-b5bc-145d03b9b8b8
+minemouth 21c85289-79fd-4a0f-b4ad-bf373b4e3dde
+gobcave ae3ce956-c70d-4f9d-948f-84a155d13c61
+wellstair 6151667d-6734-4018-aa08-1072bbcb5df4
+colonnade f2fd9a97-b031-4b38-ade7-9bf5ee1789b4
+seacave 5883645b-0f16-4b89-9121-44f6129b4c94
+fearface 6f5b06ed-2778-4482-a3fd-29e12cccd6ee
+cistern e26a6736-8d2e-4c9a-acea-49af0727f20e
+pavilion 9d3dc59b-74dd-46a2-842a-7be33a9d8b9c
+gatehouse ac660761-a787-418d-8f84-775ef9b09f91
+drain d9ee21d3-73ed-4e4b-8949-00680cadfa42

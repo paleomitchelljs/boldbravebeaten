@@ -66,4 +66,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **Dried keeper remade (2026-12-11):** 13 (balance 1079).
 **Zones (the user, 2026-12-16):** ≤ 500, `docs/world/ZONES.md`. Spent 216 (balance 528).
 **EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 175 (balance 904).
-**EQ dungeons (the user, 2026-12-17):** ≤ 500, `docs/world/EQ-DUNGEONS.md`. 10 pro sets, 91 objects, 14 doors: 347 spent (balance 528 → 181). Permafrost (2026-12-18, the remainder): 3 sets, 22 objects, 97 (balance 84; 56 left above the stop at 28).
+**EQ dungeons (the user, 2026-12-17):** ≤ 500, `docs/world/EQ-DUNGEONS.md`. 10 pro sets, 91 objects, 14 doors: 347 spent (balance 528 → 181). Permafrost (2026-12-18, the remainder): 3 sets, 22 objects, 97 (balance 84). Door blends: 12 inpaints, 72 (balance 12).

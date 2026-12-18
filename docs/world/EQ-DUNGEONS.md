@@ -54,6 +54,17 @@ Each way in is a door built into a landmark, after the connecting EQ zone: `art/
 | Ice fortress Giants' Stair (`ᚠ`), Blue Warrens (`ᚡ`) | `door_icegate`, `door_icehole` (both already at the head of notches cut into the glacier, bz_7_7) | Everfrost's way into Permafrost |
 | Shegambea Hall stair (`ᛘ`), Quarry Scar drain (`ᛕ`) | `door_gatehouse` (now against the First Wall), `door_drain` | Emerald Jungle's ruined gateways |
 
+### Blended into their ground (the user, 2026-12-18: the first doors read as pasted rectangles)
+Each door is now painted into the real map round it: `assets/wip/eqdungeons/blend/` `capture.sh` (two shots per door:
+sprite none, a marker; the camera centres the party two squares south, so the door square sits at the same screen
+square) → `locate.py` (192 × 192 ground crop: one square either side, 1.5 above, half below; the 576-wide scene for
+context) → `mask.py` (white = paint) → `upload.sh` → `inpaint_image_pro_flash` (6 each; the crop with the scene as
+context; outside the mask byte-for-byte) → `decals.py` (only changed pixels kept; water doors also drop water-coloured
+pixels so the lake still moves) → `art/worldtiles/w1/eq-door-decals.png`, w1 props `blend_*` laid at (-64, -96) from
+the door square (the sea cave -64, -64). Legend `shadow: false` (new, `src/ui/game/tilemap.js`): no ground shadow.
+The `door_*` objects stay in the sheet, unused. Open: worldgen scatter can land on a decal (a fallen column across
+Omomi's pavilion); a crop re-shot after a terrain change needs a new inpaint.
+
 ## Clues
 No diary notes (the user, 2026-12-17): clues are inscriptions, carvings, mosaics, tallies, tomes, or letters on a person or
 in a desk. Replaced: the Strata's dig journal (now the Keeping's quartering roll, a civic register), its journal page
@@ -80,6 +91,8 @@ New flags: `exeomo_vent_taken`, `exeomo_red_asked`, `ig_deep_entered`, `ig_names
 | Total, first allotment (balance 528 → 181) | 347 |
 | Permafrost (the user, 2026-12-18: the remaining ≈157): 3 pro sets (ice floor over stone, ice wall, giants' masonry wall), 22 objects (props, 2 doors, set-pieces, 1 re-roll: `ice_idol`; `ice_cradle`, `ice_roost` unused) | 97 |
 | Total (balance 181 → 84) | 444 |
+| Door blends: 12 `inpaint_image_pro_flash` (the user, 2026-12-18) | 72 |
+| Total (balance 84 → 12) | 516 |
 | Sol palette regrade | 0 |
 
 ## Pace

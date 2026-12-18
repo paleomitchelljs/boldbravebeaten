@@ -79,6 +79,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ## 3. Fixes (C)
 | # | Item | Size |
 |---|---|---|
+| F-EQ2 | Worldgen scatter lands on door decals (a fallen column across Omomi's pavilion, bz_5_1): keep scatter off the 3 × 3 squares round any `blend_*` stairs |
 | F-EQ1 | Full `node --test` now ~38 min: `tests/ui-node.test.js` fights whole-map arenas (`arena.whole`) on the EQ-sized maps (`ember_warrens` 68×100, `temple_sewer` 76×64). Point those UI tests at small fixture maps (`tests/fixtures/legacy.yaml`) or a sliced arena |
 | F9 | `tools/plaingrounds.py`, `grade.py` no longer reproduce the committed sheets | M |
 | F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna | M |
