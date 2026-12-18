@@ -1,7 +1,7 @@
 // Zone book (docs/world/EQ-DUNGEONS.md): a TTRPG-style page per dungeon from a prose file, data/*.yaml and shots.
 //   node tools/zonebook.js notes/zonebook/book.js notes/zonebook/shots out.html
 // Prose (local, it carries the bible's plot): zones [{id, name, eq, tier, levels, swatch, places, quest, lede, place,
-// ways, running, bosses, monsters}], links [{quest, places, note}]. Shots: <place>.jpg (tools/zonebook-shots.sh).
+// ways, doors (captions for shots door-<id>-1.jpg, -2.jpg), running, bosses, monsters}], links [{quest, places, note}]. Shots: <place>.jpg (tools/zonebook-shots.sh).
 // Monster cards from monsters.yaml (tier, level, attributes, skills, natural weapons, traits); people from npcs.yaml;
 // pictures as the bestiary takes them (art.yaml: a PixelLab figure's south rotation, else a creature idle sheet).
 const fs = require('fs'), path = require('path');
@@ -60,6 +60,11 @@ function shot(place) {
   if (!fs.existsSync(f)) return '';
   return `<figure><img src="data:image/jpeg;base64,${fs.readFileSync(f).toString('base64')}" alt="${esc(P[place] ? P[place].name : place)} in the game"><figcaption>${esc(P[place] ? P[place].name : place)}: ${esc(P[place] ? P[place].blurb : '')}</figcaption></figure>`;
 }
+function door(zid, n, cap) {
+  const f = path.join(shotDir, `door-${zid}-${n}.jpg`);
+  if (!fs.existsSync(f)) return '';
+  return `<figure><img src="data:image/jpeg;base64,${fs.readFileSync(f).toString('base64')}" alt="An entrance on the open world"><figcaption>${esc(cap || 'On the open world')}</figcaption></figure>`;
+}
 const zone = (z, i) => `<section class="zone" id="${z.id}">
 <p class="eyebrow">Chapter ${i + 1} · after ${esc(z.eq)}</p><h2>${esc(z.name)}</h2>
 <div class="glance"><div><b>Tier</b>${esc(z.tier)}</div><div><b>Levels</b>${esc(z.levels)}</div><div><b>Areas</b>${z.places.length}</div><div class="sw"><b>Palette</b><span>${z.swatch.map((c) => `<i style="background:#${c}" title="#${c}"></i>`).join('')}</span></div></div>
@@ -67,6 +72,7 @@ const zone = (z, i) => `<section class="zone" id="${z.id}">
 <h3>The place</h3><p>${esc(z.place)}</p>
 <div class="shots">${z.places.map(shot).join('')}</div>
 <h3>Two ways in</h3><div class="ways">${z.ways.map(([h, t]) => `<div><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>
+<div class="shots">${[1, 2].map((n) => door(z.id, n, z.doors && z.doors[n - 1])).join('')}</div>
 <h3>The quest</h3>${quest(z.quest)}
 <h3>Running it</h3><dl class="run">${z.running.map(([h, t]) => `<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
 <h3>Who you meet</h3><div class="cards">${(z.bosses || []).map(npcCard).join('')}${z.monsters.map(monsterCard).join('')}</div>

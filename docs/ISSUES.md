@@ -79,6 +79,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ## 3. Fixes (C)
 | # | Item | Size |
 |---|---|---|
+| F-EQ1 | Full `node --test` now ~38 min: `tests/ui-node.test.js` fights whole-map arenas (`arena.whole`) on the EQ-sized maps (`ember_warrens` 68×100, `temple_sewer` 76×64). Point those UI tests at small fixture maps (`tests/fixtures/legacy.yaml`) or a sliced arena |
 | F9 | `tools/plaingrounds.py`, `grade.py` no longer reproduce the committed sheets | M |
 | F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna | M |
 | F11 | Liquid against walls has no rim (needs a wall-foot piece per liquid) | M |

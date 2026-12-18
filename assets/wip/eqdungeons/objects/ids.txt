@@ -81,3 +81,17 @@ sol_f_banner 7a244d7e-8e6a-47ee-9f10-315a5f1a87e6
 sol_f_skull 656a930a-11c4-4b25-8fff-88c20378cc26
 sol_spire abe40837-5cf9-4dcc-b77f-56ac9228b0b9
 sol_cart 822aba51-dbb3-4195-963e-b44930a5c184
+door_minemouth 1935e1d0-fe48-4c69-ad65-eaa299c20ffd
+# door_minemouth try 1 0253b22d-b7ab-4a8b-b06f-d13cd9e8c471
+door_gobcave 34b2e10e-1ad6-4b6e-a9fe-9dd765c5a98e
+door_wellstair 7f99168f-b865-4743-8829-e3e80af68208
+door_colonnade e07ef1e9-3cc4-4763-8d2d-b314a1b4dd13
+# door_colonnade try 1 2a90cb7a-e860-42e0-8048-8103cf255171
+door_seacave dc9c5311-f0be-47b5-8774-7129e1352220
+# door_seacave try 1 29f4321e-bf83-4ba1-bbf4-3664b9e5b8e2
+door_fearface b38e2431-dec1-4de5-88d8-488868034c34
+# door_fearface try 1 0e2bfd95-bfe3-4acf-8bc2-014f443c5743
+door_cistern a86afc0c-7224-47dc-9a69-5d40fb987778
+door_pavilion 39a3472a-01a1-4f5c-ba61-bb4d6866ac5d
+door_gatehouse 4995fba4-17c0-4bf4-9d5d-6f55e8dd5438
+door_drain a00e84b9-8758-4a27-bbf5-9de2b7b610f2

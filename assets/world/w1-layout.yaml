@@ -1250,8 +1250,8 @@ sites:
     ring: {inner: 8, rim: 13, outer: 18, crest: 1.6}
     marks:
       # entrances on the rim's outer foot, south and east (offsets in squares from the centre)
-      - {at: [0, 19], char: M}
-      - {at: [19, 3], char: K}
+      - {at: [-3, 15], char: M}   # both doors cut into the rim's south face (EQ-DUNGEONS.md: doors in landmarks)
+      - {at: [4, 15], char: K}
       # the caldera floor (bible Area 1): Counting-House, cairns, Salt Pens, the Boil, the Salt Pans, a carter; the
       # goblins' chimney top on the north rim's outer foot
       - {at: [-5, 3], char: ж}
@@ -1264,8 +1264,8 @@ sites:
       - {at: [6, 1], char: н}
       - {at: [2, -19], char: о}
     legend:
-      M: {kind: stairs, to: ember_hall, at: "<", sprite: minemouth, label: "The Cinder Caves: goblin caves in the foot of the rim", on: ","}
-      K: {kind: stairs, to: ember_kobolds, at: S, sprite: minemouth, label: "The Mine Mouth: giants check every load", on: ","}
+      M: {kind: stairs, to: ember_hall, at: "<", sprite: door_gobcave, label: "The Cinder Caves: goblin caves in the foot of the rim", on: ","}
+      K: {kind: stairs, to: ember_kobolds, at: S, sprite: door_minemouth, label: "The Mine Mouth: giants check every load", on: ","}
       ж: {kind: stairs, to: ember_barracks, at: о, sprite: door, label: "The Counting-House", on: ","}
       з: {kind: note, sprite: cairn, sets: [short_freedom_seen], label: "The Short Freedom cairns", text: "Kobold graves, 9513 to 9540, a name scratched on each stone. Under the ninth, a hollow with a lamp-wick knotted in a pattern: someone leaves messages here.", on: ","}
       и: {kind: npc, npc: salt_cutters, label: "Salt-cutters at the pens", on: ","}
@@ -1361,8 +1361,8 @@ sites:
       - "                  ······++······                            "
       - "    ◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰··◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰                  "
       - "    ◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰··◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰◰                  "
-      - "    ◰◰п································п◰◰                  "
-      - "    ◰◰·б···········э·но·················◰◰                  "
+      - "    ◰◰пб·······························п◰◰                  "
+      - "    ◰◰·············э·но·················◰◰                  "
       - "    ◰◰··································◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝"
       - "    ◰◰··································◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝"
       - "    ◰◰····ззз··ззз·······д·м····ззз·ззз·◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
@@ -1400,8 +1400,8 @@ sites:
     legend:
       а: {kind: stairs, to: temple_court2, at: G, sprite: pyramid, label: "The great stair up the pyramid", on: "·"}
       ч: {kind: prop, sprite: none, on: "·"}
-      б: {kind: stairs, to: temple_maze, at: N, sprite: door, label: "The maze gate, barred from this side", on: "·"}
-      в: {kind: stairs, to: temple_sewer, at: G, sprite: well, label: "The sewer grate: rungs down into warm steam", on: "·"}
+      б: {kind: stairs, to: temple_maze, at: N, sprite: door_fearface, label: "The maze gate, barred from this side", on: "·"}
+      в: {kind: stairs, to: temple_sewer, at: G, sprite: door_cistern, label: "The sewer grate: rungs down into warm steam", on: "·"}
       д: {kind: note, sprite: standing_stone, label: "The Long Stone", on: "·", text: "The council stone. Shadow-lines are cut into the paving round it, worn smooth: the hours, and two deeper lines for the solstices. When the pyramid's shadow leaves the stone, those against climb onto the wall."}
       е: {kind: prop, sprite: longhut, label: "A clutch-house: thatch on old foundations", on: "·"}
       з: {kind: prop, sprite: none, on: "·"}
@@ -1533,7 +1533,7 @@ sites:
       ζ: {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. No warm lake does that. Somebody's summer froze here.", on: "⊕"}
       η: {kind: note, sprite: ruinwall, label: "Iyenja's last stand", text: "A drowned house. On the lintel, a blood-mark in the shape of a hand. The sea master fell here; her body went below.", on: ";"}
       θ: {kind: monster, encounter: eels, label: "The eel-pens: fish-pens gone wild", on: "_"}
-      ι: {kind: stairs, to: ingouma_silt, at: U, sprite: rubble, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", on: "_"}
+      ι: {kind: stairs, to: ingouma_silt, at: U, sprite: door_wellstair, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", on: "_"}
       κ: {kind: monster, encounter: sluice, label: "The drowned sluice: an old culvert under the wall", on: "⫼"}
       λ: {kind: npc, npc: umiwia, label: "The Drowned Gate: Settler-captain Umiwia's post", on: "·"}
       μ: {kind: npc, npc: quiwo, label: "A tall ghoul with a green reed, waiting politely outside the settlers' rows", on: "·"}
@@ -1590,7 +1590,7 @@ sites:
       ᛂ: {kind: note, label: "The inland track", text: "Two days' walk to Muulautlu, Hot-Gate. Looters' bones by the track, picked clean and left as a sign.", on: "∾"}
       ᛃ: {kind: npc, npc: ng_burynai, label: "The bell tower top: Burynai glass-diggers trading beads for water", on: "⊗"}
       ᛄ: {kind: monster, encounter: ng_nest, label: "A buried house: a smell of vinegar and something clicking", on: "⊗"}
-      ᛅ: {kind: stairs, to: ng_strata, at: U, sprite: minemouth, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", on: "⊗"}
+      ᛅ: {kind: stairs, to: ng_strata, at: U, sprite: door_colonnade, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", on: "⊗"}
       ᛆ: {kind: note, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate: 1,390 names, the last ones in a shaking hand.", on: "⊗"}
       ᛏ: {kind: note, label: "A street of the twelfth Keeping", text: "Roof-lines under your feet. Coins in the drift: twelve Keepings' worth, if you dig. The bell above you tolls when the wind gets up.", on: "⊗"}
       ᛎ: {kind: note, label: "The buried market", text: "Stall-frames under the sand, and tracks: many legs, coming and going from the house to the north-west.", on: "⊗"}
@@ -1600,7 +1600,7 @@ sites:
       ᛋ: {kind: monster, encounter: ng_looters, label: "The looters' camp", on: "∾"}
       ᛌ: {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", on: "░"}
       ᛇ: {kind: note, label: "The tide steps", text: "Steps cut down to the beach. At low tide, a cave mouth opens in the bluff east of them.", on: "░"}
-      ᛍ: {kind: stairs, to: ng_strata, at: C, sprite: minemouth, label: "The Sea Cave, open at low tide", on: "░"}
+      ᛍ: {kind: stairs, to: ng_strata, at: C, sprite: door_seacave, label: "The Sea Cave, open at low tide", on: "░"}
     encounters:
       ng_watch: {foes: [{monster: muulauSpear}, {monster: muulauSpear}], docile: true, parley: sambuuz, peaceFlags: [ng_watch_pass], text: "\"The seal of Silvenggaawu, or turn round.\""}
       ng_nest: {foes: [{monster: skorpikis}, {monster: skorpikis}], text: "Skorpikis come up out of the buried house, tails high."}
@@ -1631,9 +1631,9 @@ sites:
       - "∷∷@@⊝⊝⊝⊝@@⊕⊕⊕⊕⊕⊕ᛗ⊕⊕⊕⊕⊕⊕⊕⊕⊕@@⊝⊝⊝⊝@@]]"
       - "∷∷@@⊝⊝;⊝@@⊕⊕@@@@⊕⊕@@@@@@⊕⊕@@⊝;;;@@]]"
       - "∷∷@@⊝;;⊝@@⊕;@@@@⊕⊕@@@@@@;⊕@@⊝⊝⊝⊝@@]]"
-      - "∷∷@@⊝⊝⊝⊝@@⊕;@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝⊝⊝⊝@@]]"
+      - "∷∷@@⊝⊝⊝⊝@@⊕;@@⊕⊕⊕⊕⊕ᛘ⊕⊕@@;⊕@@⊝⊝⊝⊝@@]]"
       - "∷∷@@⊝⊝⊝⊝@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@⊕⊕@@⊝⊝⊝⊝@@]]"
-      - "++⊝⊝⊝⊝⊝⊝@@ᛓ;@@⊕⊕⊕ᛘ⊕⊕⊕⊕@@ᛔ⊕@@;⊝⊝⊝@@]]"
+      - "++⊝⊝⊝⊝⊝⊝@@ᛓ;@@⊕⊕⊕⊕⊕⊕⊕⊕@@ᛔ⊕@@;⊝⊝⊝@@]]"
       - "++⊝⊝⊝⊝;⊝@@⊕;@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝⊝⊝⊝@@]]"
       - "ᚹ∷@@⊝⊝⊝;@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝;;⊝@@]]"
       - "∷∷@@⊝⊝⊝⊝@@⊕⊕@@⊕⊕⊕⊕⊕⊕⊕⊕@@;⊕@@⊝⊝⊝⊝@@]]"
@@ -1670,10 +1670,10 @@ sites:
       ᛒ: {kind: note, sets: [sg_customs_known], label: "The Petition Gate", text: "Carved over the arch, in four scripts: ENTER HERE. BIND YOUR WEAPONS. GREET THE DEAD. TAKE NOTHING FROM THE BONES. LEAVE BY DUSK, OR BE THE GOVERNOR'S GUEST.", on: "⊝"}
       ᛓ: {kind: npc, npc: sg_trader, label: "The Market of Nothing: a dead trader at an empty stall", on: "⊕"}
       ᛔ: {kind: monster, encounter: sg_terraces, label: "The Ossuary Terraces: the dead visiting their bones", on: "⊕"}
-      ᛕ: {kind: stairs, to: sg_gardens, at: x, sprite: minemouth, label: "The Quarry Scar: a drain mouth under cut ossuary stone", on: "⊕"}
+      ᛕ: {kind: stairs, to: sg_gardens, at: x, sprite: door_drain, label: "The Quarry Scar: a drain mouth under cut ossuary stone", on: "⊕"}
       ᛖ: {kind: npc, npc: zhaneyumba, label: "The Governor's House: Zhaneyumba", on: "⊕"}
       ᛗ: {kind: monster, encounter: sg_marshal, label: "The First Wall gate: Marshal Kazhoewu", on: "⊕"}
-      ᛘ: {kind: stairs, to: sg_hall, at: U, sprite: none, label: "The stair up to the Green Hall", on: "⊕"}
+      ᛘ: {kind: stairs, to: sg_hall, at: U, sprite: door_gatehouse, label: "The stair up to the Green Hall", on: "⊕"}
       ᛙ: {kind: note, label: "Dead households keeping their day", text: "A family of dead lizardfolk sweeping rainwater from their court, setting a table with nothing on it. The eldest nods to you. You nod back, if you know the custom.", on: "⊕"}
       ᛚ: {kind: monster, encounter: sg_street, label: "A street of the dead, going about their hours", on: "⊕"}
       ᛛ: {kind: note, label: "The 9725 breach", text: "Where Emagrip's rams broke the Ninth Wall. Never repaired. Nobody watches it.", on: ";"}
@@ -1905,7 +1905,7 @@ sites:
     level: 2
     stamp: ["r·c·r··~~~", "··O··l·=~~", "c·r·c··=~~", "·····s·=m~", "~~~~~~~=~~", "~~~~~~~=~~"]
     legend:
-      O: {kind: stairs, to: omo_market, at: U, sprite: rubble, label: "Omomi's ruin: a stair going down into the drowned market", on: "·"}
+      O: {kind: stairs, to: omo_market, at: U, sprite: door_pavilion, label: "Omomi's ruin: a stair going down into the drowned market", on: "·"}
       r: {kind: prop, sprite: ruinwall, label: "A broken wall", on: "·"}
       c: {kind: prop, sprite: column, label: "A fallen column", on: "·"}
       l: {kind: monster, encounter: lampmen, label: "Lamp-Men on the mole, lanterns unlit", on: "·"}

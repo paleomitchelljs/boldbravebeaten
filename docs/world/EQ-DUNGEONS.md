@@ -38,6 +38,25 @@ Dune Town, the temple court, pyramid, palace, ritual chamber, Shegambea's wards 
 | `false_lights` | Omomi | ruin stair (`omomi_smuggler`, note `n`) | sea-arch (note `N`) |
 | `the_audience` | Shegambea | Petition Gate (`lantern_watcher`) | drains up through the Fever Gardens (note `Q`, `sg_gardens`) |
 
+## Doors on the open world (the user, 2026-12-17)
+Each way in is a door built into a landmark, after the connecting EQ zone: `art/worldtiles/w1/eq-doors.png`, w1 props
+`door_*`, sprites set in `assets/world/w1-layout.yaml`. A front-facing door stands on the square south of its rock or wall.
+
+| Entrance | Prop | After |
+|---|---|---|
+| Exeomo Mine Mouth (`K`), Cinder Caves (`M`) | `door_minemouth` (timbered, in the volcanic face), `door_gobcave` (skull-posts) | Lavastorm's way into the volcano. Both now on the rim's south face (`[4, 15]`, `[-3, 15]`): the only face a front-facing door fits; the Mine Mouth was on the east foot |
+| Ingouma Down Stair (`ι`) | `door_wellstair`: a well-stair sinking into the shallows inside a ring of froglok spires | Innothule's spires round the sunken pit |
+| Ngoumigami Colony Shaft (`ᛅ`), Sea Cave (`ᛍ`) | `door_colonnade` (buried colonnade, winch), `door_seacave` | Field of Bone's ruined colonnades |
+| Lost temple maze gate (`б`), sewer grate (`в`) | `door_fearface` (cut into the temple wall, one row north), `door_cistern` | Feerrott's fear monument |
+| Omomi ruin stair (`O`) | `door_pavilion`: a broken octagon pavilion, the stair in its middle | Lake of Ill Omen's sunken pavilion |
+| Shegambea Hall stair (`ᛘ`), Quarry Scar drain (`ᛕ`) | `door_gatehouse` (now against the First Wall), `door_drain` | Emerald Jungle's ruined gateways |
+
+## Clues
+No diary notes (the user, 2026-12-17): clues are inscriptions, carvings, mosaics, tallies, tomes, or letters on a person or
+in a desk. Replaced: the Strata's dig journal (now the Keeping's quartering roll, a civic register), its journal page
+(now the ossuary's plague seal), the Maze's water-stained journal (now a builders' relief of oil poured on a statue's
+joints; good `maze_journal` removed).
+
 ## Linking narratives
 | Quest | Zones | Bible |
 |---|---|---|
@@ -54,7 +73,8 @@ New flags: `exeomo_vent_taken`, `exeomo_red_asked`, `ig_deep_entered`, `ig_names
 |---|---|
 | 10 pro tile sets (floor-over-lower and wall: Guk, Veksar, Kaesora, Mist, CT) | 250 |
 | 91 map objects (Guk 16, Veksar 16, Kaesora 16, Mist 12, CT 8, Sol 12; 3 re-rolls: guk_idol, guk_deadfrog, caz_monument; mist_fern dropped) | 83 |
-| Total (balance 528 → 195) | 333 |
+| Doors: 10 + 4 re-rolls (`door_minemouth`, `door_seacave`, `door_colonnade`, `door_fearface`) | 14 |
+| Total (balance 528 → 181) | 347 |
 | Sol palette regrade | 0 |
 
 ## Pace

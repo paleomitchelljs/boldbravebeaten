@@ -82,8 +82,6 @@ goods:
     {name: Wyrmbane oil, kind: oil, value: 300, rarity: rare, coat: {slay: [{trait: dragon, damage: 6}], hits: 8}, blurb: "Worked into a blade: +6 damage to dragons and drakes for the next 8 blows that land."}
   eater_tooth:
     {name: The Eater's shed tooth, kind: trade, value: 60, rarity: rare, blurb: "As long as a forearm, translucent, faintly warm."}
-  maze_journal:
-    {name: Water-stained journal, kind: book, value: 1, rarity: common, text: "Most pages have run. One line is still clear: \"This oil should help if we lose control of the golem.\"", blurb: "A few pages in a cramped hand."}
   tome_ember:
     {name: "Charred primer: Fire", kind: book, value: 150, rarity: rare, teaches: {spells: [fire_bolt, kindle]}, blurb: "Teaches Fire Bolt and Kindle."}
   tome_roots:
@@ -259,7 +257,7 @@ goods:
   gauge_spoons:
     {name: A string of lowland spoons, kind: trinket, value: 6, rarity: common, blurb: "Pewter, horn, one silver. Every farm the winter takes gives the clan its spoons."}
   colony_journal:
-    {name: A colony dig journal, kind: book, value: 1, rarity: uncommon, sets: [ng_fever_known], text: "9949: three newcomers from the Hegemony's school, quartered by the east cut. 9950, spring: fever in the east cut first. Then everywhere.", blurb: "Xalgoz's colony, in its own words."}
+    {name: A Keeping's quartering roll, kind: book, value: 1, rarity: uncommon, sets: [ng_fever_known], text: "Clay tablets strung on a cord: who was quartered where, year by year. 9949: three newcomers from the Hegemony's school, the east cut. 9950: the east cut's names scored through first, then everyone's.", blurb: "A colony's civic register, kept by the Keeping."}
   last_register:
     {name: A census ledger, kind: book, value: 1, rarity: rare, sets: [ng_register_found], text: "Nine thousand names: the last people of Mujumbua. Between the lines, something reads you back.", blurb: "Warm to the touch. Venril's soul is bound in it."}
   ward_primer:

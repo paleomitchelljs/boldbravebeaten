@@ -103,10 +103,10 @@ test('golem-bane oil: worked into the blade in hand, it bites golems a landed bl
   const blade = C.wieldedWeapon(c);
   assert.equal(blade.coat.hits, 5);
   assert.equal(World.goodCount(w, 'golem_bane_oil'), 0);
-  World.addGood(w, 'maze_journal');
-  const r = Town.useGood(w, 'maze_journal', c);
-  assert.ok(r.ok && /lose control of the golem/.test(r.lines[0]));
-  assert.equal(World.goodCount(w, 'maze_journal'), 1, 'reading does not use it up');
+  World.addGood(w, 'colony_journal');
+  const r = Town.useGood(w, 'colony_journal', c);
+  assert.ok(r.ok && /east cut/.test(r.lines[0]));
+  assert.equal(World.goodCount(w, 'colony_journal'), 1, 'reading does not use it up');
   // Five blows that land, then it is gone. Nobody defends; the golem only ends its turns.
   const [golem] = Enemies.makeMonster('clayGolem');
   golem.side = 'enemy';

@@ -680,7 +680,7 @@ temple_maze:
     W: {kind: drop, to: temple_sewer, at: L, sprite: well, label: "A well, its rope long gone", text: "There is nothing to climb by. You lower yourselves over the edge and let go, and land in a foul shallow pool."}
     C: {kind: chest, label: "A niche with a sealed jar", loot: strongbox, tn: 8}
     o: {kind: pickup, good: golem_bane_oil, text: "A stoppered flask lies against the wall, its wax seal unbroken."}
-    b: {kind: pickup, good: maze_journal, text: "A small book lies face down in the grit."}
+    b: {kind: note, label: "A builders' relief", text: "Cut low in the wall: a kneeling statue, and a builder pouring something from a flask over its joints. The statue's eyes are closed."}
     "1": {kind: monster, encounter: snake, label: "Something in the dead end"}
     "2": {kind: monster, encounter: pair, label: "The youngest clutch at a fire"}
     "3": {kind: monster, encounter: raptors, label: "Something quick in the dark"}
@@ -5012,10 +5012,10 @@ ng_strata:
     - "########################################################################"
     - "########################################################################"
   legend:
-    P: {kind: note, starts: fever_road, label: "A dig journal's last page", text: "The fever of 9950 dated, quarter by quarter, to the rooms of three newcomers \"from the Hegemony's school\". Then the hand changes, and then it stops."}
+    P: {kind: note, starts: fever_road, label: "The plague seal", text: "A seal-stone across an ossuary door, the warning cut in three scripts. Under it, cut later and faster: the east cut sealed first, spring 9950."}
     U: {kind: stairs, to: bz_7_1, at: ᛅ, up: true, sprite: none, label: "Up the ramp to the Colony Shaft"}
     o: {kind: monster, encounter: colony, label: "The colony's dead, hauling baskets under their foreman"}
-    j: {kind: pickup, good: colony_journal, label: "A dig journal", text: "A ledger in a basket nobody will carry up."}
+    j: {kind: pickup, good: colony_journal, label: "A quartering roll", text: "Clay tablets on a cord, hung by the Keeping's door as every Keeping's were."}
     w: {kind: note, sets: [ng_cistern_found], label: "The Drought Layer: a cistern with water in it", text: "Keeping 11's last cistern, still sweet. Burynai footprints round the rim."}
     O: {kind: drop, to: ng_strata, at: F, damage: 3, text: "The rope gives at the eleventh Keeping. You fall the rest, loudly.", label: "The central shaft: a rope down, the fast way"}
     p: {kind: monster, encounter: plague, label: "The Plague Layer: ossuaries sealed with warnings in three scripts"}
