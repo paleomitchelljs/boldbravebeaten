@@ -12,7 +12,7 @@ taught the new choice.
 |---|---|
 | Overhaul D sims; A contest and locations; B space; C traps; E wounds; F clock | 2026-11-15/16 |
 | Review step 1: mortal/destroyed, dying clock, paralysis gaps, big fists | 2026-11-29 |
-| Battle view (the user, 2026-12-18): turn card shows the name only; camera on the player's hero, fixed where panned until ◎ (no jump to whoever acts) | 2026-12-18 |
+| Battle view (the user, 2026-12-18): turn card and the top-bar chip show names only (no "they act", no "You:"); camera on the player's hero, fixed where panned until ◎ (no jump to whoever acts) | 2026-12-18 |
 | Combat UI: Close in (an action at a far target queues the move) | 2026-12-12 |
 | Combat UI: action bar (8 fixed buttons, 1-8, second press does it; target strip, Tab; aim folded); lead mode (`settings.command`, `Battle.lead`; Q, timeline, Take over); no aim picker (hero blows take `bestAim`) | 2026-12-14 |
 | Combat UI, phone pass: two-column pane (actions left), wound bars on map and timeline, short wound chip, prone figures lie + Stand up preselected and kept as a button (U), green heal popups, pane keeps its scroll | 2026-12-15 |

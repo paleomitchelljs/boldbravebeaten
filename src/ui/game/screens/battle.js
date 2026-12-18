@@ -610,7 +610,7 @@
     const t = app && app.state;
     const mine = t ? Battle.manual(t).map((id) => t.characters[id].name.split(' ')[0]) : [];
     return h('button', { class: 'chip command-chip on', title: 'Who you run; the rest are on autopilot. Q runs only the next hero; click to set each hero.',
-      onclick: () => game.openOverlay('orders') }, mine.length ? `You: ${mine.join(', ')}` : 'Autopilot');
+      onclick: () => game.openOverlay('orders') }, mine.length ? mine.join(', ') : 'Autopilot');
   }
 
   // ---- The screen ------------------------------------------------------------------------------------------------------
