@@ -3415,6 +3415,7 @@ ari_naar:
   interests: [the rivers, Barjiy]
   greeting: "Mind the gauge. If you've come to kill the dragon, sit down first and let me show you some numbers."
   topics:
+    - {id: winter, label: "What is wrong with the river?", need: 2, kind: quest, starts: rivers_winter, text: "It is falling, in summer, and the ford froze in harvest month. My gauges say the water is going up onto the cap and not coming down. Something up there is keeping it."}
     - {id: rivers, label: "What are you measuring?", need: 1, kind: info, sets: [ice_reeve_met], text: "The Shield-River, the Deer-River, the Ruin-River, the Dragon-River. All four come out of that ice. Barjiy's western farms drink them, and nobody in the capital thanks the dragon for it."}
     - {id: kill, label: "What if the White dies?", need: 2, kind: info, text: "Kill it and I'll measure the flood for you. Tsitnii's ford goes under in a season. Then I'll measure the drought: the rivers down to a trickle in two years, like 9180. Then there's nobody left to measure for."}
     - {id: line, label: "What do you want, then?", need: 3, kind: info, text: "The winter back where it stood in 9990. I painted the line on the trees. Not ended: held."}
@@ -3436,6 +3437,7 @@ hohima:
   interests: [the Snow-Mother, spoons]
   greeting: "The Snow-Mother is coming down the mountain. We are only walking ahead to set the table."
   topics:
+    - {id: winter, label: "Who rules the ice above you?", need: 3, kind: quest, starts: rivers_winter, text: "The White. Not the giants; they only think so. Beat my champion and the clan shows you the cold road, under the giants' hall, up into its garden."}
     - {id: mother, label: "Who is the Snow-Mother?", need: 1, kind: info, text: "Her in the ice! She makes the farms cold, and the cold farms give us their spoons and their pots and their cows, frozen nice. Every winter she walks further. We walk ahead."}
     - {id: race, label: "I'll race your champion down the sled-run.", need: 4, kind: favor, once: true, sets: [rime_champion], standing: {rime_clan: 20}, text: "Down the run and out onto the snow, and you are first by a sled's length. The clan screams. Hohima throws you a spoon. \"Rime-kin! Go where you like.\""}
     - {id: tunnel, label: "Where do the tunnels go?", need: 6, kind: secret, requires: {any: [{flag: rime_champion}, {flag: ice_white_word}]}, once: true, sets: [ice_tunnel_known], text: "Up! Up under the white one's garden of frozen people. Small folk only. Behind the spoons, where the ice is rimed over."}

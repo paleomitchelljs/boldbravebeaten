@@ -9,7 +9,7 @@ import os, re, subprocess, sys
 from collections import deque
 from PIL import Image
 PY = os.path.expanduser('~/.venvs/worldsim/bin/python')
-WALK = set('._;,=)/|∷⊡⊕')
+WALK = set('._;,=)/|∷⊡⊕⊟')
 
 def trace(args):
     out = subprocess.run([PY, 'tools/eqtrace.py'] + args, capture_output=True, text=True, check=True).stdout
@@ -53,7 +53,7 @@ def undiag(g):
                     if wk(g[p[1]][p[0]]) and wk(g[q[1]][q[0]]) and not wk(g[r[1]][r[0]]) and not wk(g[t[1]][t[0]]):
                         cnt = lambda u: sum(wk(g[u[1] + j][u[0] + i]) for i in (-1, 0, 1) for j in (-1, 0, 1) if 0 <= u[1] + j < H and 0 <= u[0] + i < W)
                         v = min((p, q), key=cnt)
-                        if g[v[1]][v[0]] in '._∷,;⊕': g[v[1]][v[0]] = '#'; n += 1
+                        if g[v[1]][v[0]] in '._∷,;⊕⊟': g[v[1]][v[0]] = '#'; n += 1
                         elif g[r[1]][r[0]] == '#': g[r[1]][r[0]] = '.'; n += 1
         if not n: return
 
@@ -88,7 +88,7 @@ def place(g, letters, wet=(), dais=(), secrets=()):
         tx, ty = (fx, fy) if fx > 1 or fy > 1 else (fx * W, fy * H)   # over 1: a square
         if k in secrets: at[k] = secret(g, k, tx, ty); continue
         cand = [(abs(x - tx) + abs(y - ty), x, y) for y in range(1, H - 1) for x in range(1, W - 1)
-                if g[y][x] in ('_' if k in wet else '|' if k in dais else '.∷⊕') and (x, y) not in used
+                if g[y][x] in ('_' if k in wet else '|' if k in dais else '.∷⊕⊟') and (x, y) not in used
                 and sum(g[y + dy][x + dx] in WALK for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 4]
         _, x, y = min(cand); g[y][x] = k; used |= {(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}; at[k] = (x, y)
     return at
@@ -103,7 +103,7 @@ def props(g, spec, at):
         k = PROPKEYS[i]
         cx, cy = at[where] if isinstance(where, str) else ((where[0], where[1]) if where[0] > 1 else (where[0] * W, where[1] * H))
         def cands(r, need):
-            return [(x, y) for y in range(2, H - 2) for x in range(2, W - 2) if g[y][x] in '.∷⊕,' and (x - cx) ** 2 + (y - cy) ** 2 <= r * r
+            return [(x, y) for y in range(2, H - 2) for x in range(2, W - 2) if g[y][x] in '.∷⊕⊟,' and (x - cx) ** 2 + (y - cy) ** 2 <= r * r
                     and sum(g[y + dy][x + dx] in WALK for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy) >= need]
         cand = cands(rad, 8) or cands(rad, 6) or cands(rad * 2, 6)
         rnd.shuffle(cand); put = 0
@@ -140,6 +140,11 @@ if __name__ == '__main__':
     at = place(g, spec['LETTERS'], spec.get('WET', ()), spec.get('DAIS', ()), spec.get('SECRETS', ()))
     for _ in range(4): undiag(g); join(g, at[spec['START']])
     plines = props(g, spec, at)
+    if spec.get('FORT'):                      # walls round worked floors (⊟) are masonry (@), the rest stay rock
+        H, W = len(g), len(g[0])
+        near = [(x, y) for y in range(H) for x in range(W) if g[y][x] == '#' and any(
+            0 <= y + j < H and 0 <= x + i < W and g[y + j][x + i] == '⊟' for i in (-1, 0, 1) for j in (-1, 0, 1))]
+        for x, y in near: g[y][x] = '@'
     rows = [''.join(r) for r in g]
     print(spec['PLACE'], f'{len(rows[0])} x {len(rows)}', at)
     pv = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--preview=')), None)

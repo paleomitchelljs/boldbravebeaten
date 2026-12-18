@@ -2762,6 +2762,8 @@ w1:
     door_pavilion: [eq-doors.png, 977, 0, 130, 130]
     door_gatehouse: [eq-doors.png, 1111, 0, 114, 138]
     door_drain: [eq-doors.png, 1229, 0, 87, 83]
+    door_icegate: [eq-doors.png, 1320, 0, 140, 117]
+    door_icehole: [eq-doors.png, 1464, 0, 122, 101]
     rainforest: [eq-props.png, 0, 0, 72, 123]
     mossrock: [eq-props.png, 76, 0, 60, 57]
     kurn_pillar: [eq-props.png, 140, 0, 53, 104]
@@ -3653,4 +3655,151 @@ eq_caz:
     door: [../temple/court-props.png, 0, 0, 64, 61]
     well: [../temple/court-props.png, 128, 0, 64, 61]
     stair_up: [../temple/ritual-props.png, 180, 0, 74, 117]
+
+# Ice fortress after Permafrost: ice caves (.), giants' stone floors (⊟), ice walls (#), stone walls (@). Built by assets/wip/eqdungeons/ (README).
+eq_ice:
+  cell: 64
+  dir: art/worldtiles/eq/
+  floor: ice
+  terrains:
+    ice: {color: "#a5cfdb", tile: ice-low.png}
+    shallows: {color: "#96b9ca", tile: ice-shallows.png}
+    pave-granite: {color: "#808e96", wang: ice-floor.png, over: ice}
+    dais: {color: "#808e96", tile: ice-up.png}
+    wall:
+      color: "#cee9f0"
+      wang: ice-wall.png
+      over: ice
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[ice-props.png, 228, 0, 48, 41, -33]]}
+    fort:
+      color: "#6b7e8a"
+      wang: icefort-wall.png
+      over: pave-granite
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[ice-props.png, 192, 0, 32, 66, -56], [ice-props.png, 228, 0, 48, 41, -33]]}
+  props:
+    ice_boulders: [ice-props.png, 0, 0, 88, 62]
+    ice_breathwell: [ice-props.png, 92, 0, 96, 101]
+    ice_forge: [ice-props.png, 280, 0, 74, 69]
+    ice_idol: [ice-props.png, 358, 0, 77, 160]
+    ice_kept: [ice-props.png, 439, 0, 60, 118]
+    ice_library: [ice-props.png, 503, 0, 61, 116]
+    ice_meadtable: [ice-props.png, 568, 0, 130, 71]
+    ice_monument: [ice-props.png, 702, 0, 136, 147]
+    ice_rock: [ice-props.png, 842, 0, 56, 48]
+    ice_scalepillar: [ice-props.png, 902, 0, 59, 108]
+    ice_sled: [ice-props.png, 965, 0, 74, 52]
+    ice_songpillar: [ice-props.png, 1043, 0, 48, 130]
+    ice_statue: [ice-props.png, 1095, 0, 66, 134]
+    ice_throne: [ice-props.png, 1165, 0, 104, 121]
+    ice_torch: [ice-props.png, 1273, 0, 22, 98]
+
+# The Giants' Hold: eq_ice with masonry walls.
+eq_ice_hold:
+  cell: 64
+  dir: art/worldtiles/eq/
+  floor: ice
+  terrains:
+    ice: {color: "#a5cfdb", tile: ice-low.png}
+    shallows: {color: "#96b9ca", tile: ice-shallows.png}
+    pave-granite: {color: "#808e96", wang: ice-floor.png, over: ice}
+    dais: {color: "#808e96", tile: ice-up.png}
+    wall:
+      color: "#cee9f0"
+      wang: icefort-wall.png
+      over: ice
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[ice-props.png, 192, 0, 32, 66, -56], [ice-props.png, 228, 0, 48, 41, -33]]}
+  props:
+    ice_boulders: [ice-props.png, 0, 0, 88, 62]
+    ice_breathwell: [ice-props.png, 92, 0, 96, 101]
+    ice_forge: [ice-props.png, 280, 0, 74, 69]
+    ice_idol: [ice-props.png, 358, 0, 77, 160]
+    ice_kept: [ice-props.png, 439, 0, 60, 118]
+    ice_library: [ice-props.png, 503, 0, 61, 116]
+    ice_meadtable: [ice-props.png, 568, 0, 130, 71]
+    ice_monument: [ice-props.png, 702, 0, 136, 147]
+    ice_rock: [ice-props.png, 842, 0, 56, 48]
+    ice_scalepillar: [ice-props.png, 902, 0, 59, 108]
+    ice_sled: [ice-props.png, 965, 0, 74, 52]
+    ice_songpillar: [ice-props.png, 1043, 0, 48, 130]
+    ice_statue: [ice-props.png, 1095, 0, 66, 134]
+    ice_throne: [ice-props.png, 1165, 0, 104, 121]
+    ice_torch: [ice-props.png, 1273, 0, 22, 98]
 # EQ dungeons: end

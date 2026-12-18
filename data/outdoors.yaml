@@ -8041,8 +8041,8 @@ bz_7_7:
     - "Ẁ⸙⸙⸙⸙⸙❄❄❄❄❄❄❄❄❄❄⸙⸙⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄..❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋"
     - "⸙SSSSŠŠŠŠŠŠŠŠŠŠŠSS⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋ŠŠṠṠŠŠ∽∽ŠŠ❄Š⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄⍋⍋⍋⍋⍋⍋"
   legend:
-    "ᚠ": {kind: stairs, to: ice_hold, at: U, sprite: none, label: "The Giants' Stair, cut into the cap"}
-    "ᚡ": {kind: stairs, to: ice_warrens, at: U, sprite: entry_ice_snout, label: "The Blue Warrens: a low mouth in the ice, goblin-sized", "on": "❄"}
+    "ᚠ": {kind: stairs, to: ice_hold, at: U, sprite: door_icegate, label: "The Giants' Stair, cut into the cap"}
+    "ᚡ": {kind: stairs, to: ice_warrens, at: U, sprite: door_icehole, label: "The Blue Warrens: a low mouth in the ice, goblin-sized", "on": "❄"}
     "ᚦ": {kind: note, sets: [ice_lodge_found], label: "The Lodge's crevasse", text: "A blue crack in the snow, and at its foot an Ibrati Lodge team, dead and whole: a sketch of the fortress in a frozen hand, a slaying-spear broken across the haft.", "on": "❄"}
     "ᚪ": {kind: monster, encounter: rimers, label: "Ice goblins dragging a sled of lowland goods", "on": "❄"}
     "ᚧ": {kind: monster, encounter: den, label: "A den under the roots, warm breath rising", "on": "⍋"}

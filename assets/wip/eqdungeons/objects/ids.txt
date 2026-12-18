@@ -95,3 +95,25 @@ door_cistern a86afc0c-7224-47dc-9a69-5d40fb987778
 door_pavilion 39a3472a-01a1-4f5c-ba61-bb4d6866ac5d
 door_gatehouse 4995fba4-17c0-4bf4-9d5d-6f55e8dd5438
 door_drain a00e84b9-8758-4a27-bbf5-9de2b7b610f2
+ice_boulders d67809f2-8197-43cd-b087-a761df7b9192
+ice_rock c93dee8d-f339-47c8-8702-91bb2fbf9258
+ice_statue 5c586df5-b32f-4c4c-86cc-817b612e1c9a
+ice_torch 7dec3d1c-2e36-44f3-8d49-10a2cbc3ea9a
+ice_monument c81bff56-a9e9-4f8c-adc6-deadc83cdb69
+ice_kept 6950e1b4-b08b-4094-ba63-bf72602cafd0
+ice_meadtable 2eb8ea90-71b7-4071-8eb5-643d2b3aa651
+ice_throne 6f0cea6f-0297-4e2b-b027-ef4a1a59f1e9
+ice_forge d74e5315-d7a6-443a-b85f-f6c2d12e7390
+ice_sled 4c98a888-0580-41dc-a4c1-6ebbb43e3526
+ice_idol 8ff97977-9545-404a-b4a3-d7d0b2063425
+# ice_idol try 1 98656d17-c9e1-4cef-8450-124558008167 (a snowman, not the bible's woman of ice)
+ice_scalepillar 1778ab06-1d20-4dec-80d0-b3d7963f65bf
+ice_f_banner ddbf2118-51ea-48bd-9266-5bbfa31beebc
+ice_f_icicles 94396085-02f2-4d5b-b394-8e0813bb8660
+door_icegate cc5bf359-b635-4111-adab-34e5b5bd7464
+door_icehole 823247dd-4531-4195-9176-14a864f37595
+ice_breathwell 3ec19dbf-2837-4067-8040-1c930b51832c
+ice_roost 714eb4d8-6f3c-48a3-9e8c-ecfc88cfda1d
+ice_library 74f452b4-7d3c-45f0-91ac-8deb228f5184
+ice_cradle 733b10e7-aa96-4988-8e18-0ac9b2ea31c9
+ice_songpillar 5a6e416d-5a2c-46c4-af4b-612188476135

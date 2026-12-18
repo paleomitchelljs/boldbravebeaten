@@ -15,8 +15,8 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
-0. EQ dungeons (the user, 2026-12-17; `docs/world/EQ-DUNGEONS.md`, World BUILD 6.10): 13 places redrawn after six EQ zones,
-   5 new tilesets + Sol regrade, 91 props, nine quests (6 zone, 3 linking), zone book (Links); doors built
+0. EQ dungeons (the user, 2026-12-17; `docs/world/EQ-DUNGEONS.md`, World BUILD 6.10): 16 places redrawn after seven EQ zones (Permafrost → Ice fortress 2026-12-18),
+   5 new tilesets + Sol regrade, 91 props, ten quests (7 zone, 3 linking), zone book (Links); doors built
    into landmarks on the open world; diary notes replaced (rule in EQ-DUNGEONS.md "Clues"). Wait on the user's look (P18).
    Open: the user's sprite ruling for monster cards. Re-run a
    map: `tools/eqmap.py` spec, then `assets/wip/eqdungeons/square.sh`. PixelLab left for re-rolls: see PIXELLAB.md.

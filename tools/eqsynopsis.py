@@ -30,6 +30,7 @@ BIOMES = {
     'veksar': ['kunark/veksar'],
     'cazic': ['classic/cazicthule'],
     'mist': ['kunark/citymist'],
+    'ice': ['classic/permafrost'],
 }
 SW = re.compile(r'\\swatch\{([0-9A-F]{6})\}')
 

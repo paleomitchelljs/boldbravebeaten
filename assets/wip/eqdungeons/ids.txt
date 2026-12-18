@@ -9,3 +9,6 @@ kae_wall 9110f32b-d86d-429f-878e-9b5ca68e7d80 25
 mist_wall 89c893f0-91cf-484d-9b72-9cf0a5d77635 25
 caz_water aef3997c-dade-4f58-a52e-b22a7b8a1488 25
 caz_wall 0f135fb3-7007-4fa7-83d8-04ab16324e34 25
+ice_floor 8fe1ebbe-a808-4d9a-bea6-cf9fabac684e 25
+ice_wall 74b99e46-0a27-4535-87be-944463d0bbb9 25
+icefort_wall c505b6aa-2cc9-4ed2-afd6-a7319fb409e2 25

@@ -10,11 +10,11 @@ from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); OUT = 'art/worldtiles/eq/'
 os.makedirs(OUT, exist_ok=True)
 # wall tops: (value, saturation, hue shift to) - Guk's came out flat tan: darkened to dark cobble brown
-TOP = {'caz': (0.55, 0.7), 'guk': (0.2, 0.7), 'vek': (0.6, 0.6), 'kae': (0.62, 0.7), 'mist': (0.72, 0.7)}
-MUTE = {'guk': (0.62, 0.9), 'vek': (0.55, 0.85), 'kae': (0.6, 0.88), 'mist': (0.6, 0.88), 'caz': (0.68, 0.9),
+TOP = {'ice': (0.85, 0.8), 'icefort': (0.6, 0.6), 'caz': (0.55, 0.7), 'guk': (0.2, 0.7), 'vek': (0.6, 0.6), 'kae': (0.62, 0.7), 'mist': (0.72, 0.7)}
+MUTE = {'ice': (0.62, 0.95), 'guk': (0.62, 0.9), 'vek': (0.55, 0.85), 'kae': (0.6, 0.88), 'mist': (0.6, 0.88), 'caz': (0.68, 0.9),
         'sol': (0.75, 0.9)}
-FLOOR = {'caz': 'caz_water', 'guk': 'guk_water', 'vek': 'vek_water', 'kae': 'kae_floor', 'mist': 'mist_floor'}
-SAT_ONE = {'guk_lilypads': 0.5, 'guk_mushrooms': 0.55, 'vek_lamppole': 0.6}
+FLOOR = {'ice': 'ice_floor', 'caz': 'caz_water', 'guk': 'guk_water', 'vek': 'vek_water', 'kae': 'kae_floor', 'mist': 'mist_floor'}
+SAT_ONE = {'door_icegate': 0.5, 'guk_lilypads': 0.5, 'guk_mushrooms': 0.55, 'vek_lamppole': 0.6}
 
 def wall(z):
     im = Image.open(f'{D}/sheets/{z}_wall.png').convert('RGBA'); px = im.load(); v, s = TOP[z]
@@ -76,14 +76,14 @@ def props(z):
         sheet.paste(im, (x, 0)); lines.append(f'    {n}: [{z}-props.png, {x}, 0, {im.width}, {im.height}]'); x += im.width + 4
     sheet.save(f'{OUT}{z}-props.png'); open(f'{D}/{z}-props.txt', 'w').write('\n'.join(lines) + '\n')
 
-for z in ('guk', 'vek', 'kae', 'mist', 'caz'):
+for z in ('guk', 'vek', 'kae', 'mist', 'caz', 'ice', 'icefort'):
     if os.path.exists(f'{D}/sheets/{z}_wall.png'): wall(z)
-    if os.path.exists(f'{D}/sheets/{FLOOR[z]}.png'): floor(z)
-for z in ('guk', 'vek', 'kae', 'mist', 'caz', 'sol'): props(z)
+    if z in FLOOR and os.path.exists(f'{D}/sheets/{FLOOR[z]}.png'): floor(z)
+for z in ('guk', 'vek', 'kae', 'mist', 'caz', 'sol', 'ice'): props(z)
 print('ok')
 
 # the cliff lists (data/tilesets.yaml `cliff`) from each wall's metadata
-for z in ('guk', 'vek', 'kae', 'mist', 'caz'):
+for z in ('guk', 'vek', 'kae', 'mist', 'caz', 'ice', 'icefort'):
     f = f'{D}/sheets/{z}_wall.meta.json'
     if not os.path.exists(f): continue
     out = []

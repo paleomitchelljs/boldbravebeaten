@@ -13,6 +13,7 @@ zones; a TTRPG write-up a zone (screenshots, monster cards). Budget ≤ 500 Pixe
 | Kaesora | Ngoumigami 2-3 | `ng_strata` (shaft, tunnels), `ng_house` (earth cavern with five octagon rooms; marble hall and apse) | traced + rooms drawn | `eq_kae` (new): earth `∷`, green marble `.`, layered rock |
 | Veksar | Omomi 2 | `omo_market` (30×13 → 60×46: walled lower town under fallen rock, plaza, temple-house steps, black water, sea-arch) | hand-laid (Veksar's top-down is roofed) | `eq_vek` (new): slimed slabs, black water, niche walls |
 | Lost Temple of Cazic-Thule | Lost temple | `temple_sewer` (round cisterns, cross bridges), `temple_maze` (square spiral), `temple_deep` (cave web, pools) | traced; maze generated | `eq_caz` (new): tan sandstone, teal cisterns, sandstone walls; court, pyramid, palace, ritual keep the temple sets (CT props added) |
+| Permafrost (the user, 2026-12-18) | Ice fortress 1b-3 | `ice_warrens` (north: open ice caverns, boulders), `ice_hold` (middle: ice tunnels round the giants' stone halls `⊟`), `ice_court` (south-east: tunnels, the pod corridor as the Garden of the Kept, the emblem octagon as the Court, the U-hall as the Cold Vault and library) | traced | `eq_ice` (new): glacier ice floor and walls, giants' stone floors; `eq_ice_hold` the same with masonry walls (mixing both walls in one map broke the cliff shapes) |
 | City of Mist | Shegambea 3 | `sg_hall` (walled compound: octagon pavilions, central audience hall, moss courts, east gate), `sg_gardens` | hand-laid from the compound plan | `eq_mist` (new): slate halls, moss courts `,`, limestone walls |
 
 Not redrawn (bible or prototype interiors kept): Exeomo's other 11 places, Ingouma's surface (overlay), Ngoumigami's
@@ -36,6 +37,7 @@ Dune Town, the temple court, pyramid, palace, ritual chamber, Shegambea's wards 
 | `the_examination` | Ngoumigami | Colony Shaft (`sambuuz`) | Sea Cave (`ng_burynai`) |
 | `strangers_eye` | Lost temple | the breach (`thaarnou`) | the outfall (note `Q`, `temple_sewer`) |
 | `false_lights` | Omomi | ruin stair (`omomi_smuggler`, note `n`) | sea-arch (note `N`) |
+| `rivers_winter` | Ice fortress | Giants' Stair (`ari_naar`) | Blue Warrens (`hohima`) |
 | `the_audience` | Shegambea | Petition Gate (`lantern_watcher`) | drains up through the Fever Gardens (note `Q`, `sg_gardens`) |
 
 ## Doors on the open world (the user, 2026-12-17)
@@ -49,6 +51,7 @@ Each way in is a door built into a landmark, after the connecting EQ zone: `art/
 | Ngoumigami Colony Shaft (`ᛅ`), Sea Cave (`ᛍ`) | `door_colonnade` (buried colonnade, winch), `door_seacave` | Field of Bone's ruined colonnades |
 | Lost temple maze gate (`б`), sewer grate (`в`) | `door_fearface` (cut into the temple wall, one row north), `door_cistern` | Feerrott's fear monument |
 | Omomi ruin stair (`O`) | `door_pavilion`: a broken octagon pavilion, the stair in its middle | Lake of Ill Omen's sunken pavilion |
+| Ice fortress Giants' Stair (`ᚠ`), Blue Warrens (`ᚡ`) | `door_icegate`, `door_icehole` (both already at the head of notches cut into the glacier, bz_7_7) | Everfrost's way into Permafrost |
 | Shegambea Hall stair (`ᛘ`), Quarry Scar drain (`ᛕ`) | `door_gatehouse` (now against the First Wall), `door_drain` | Emerald Jungle's ruined gateways |
 
 ## Clues
@@ -74,13 +77,15 @@ New flags: `exeomo_vent_taken`, `exeomo_red_asked`, `ig_deep_entered`, `ig_names
 | 10 pro tile sets (floor-over-lower and wall: Guk, Veksar, Kaesora, Mist, CT) | 250 |
 | 91 map objects (Guk 16, Veksar 16, Kaesora 16, Mist 12, CT 8, Sol 12; 3 re-rolls: guk_idol, guk_deadfrog, caz_monument; mist_fern dropped) | 83 |
 | Doors: 10 + 4 re-rolls (`door_minemouth`, `door_seacave`, `door_colonnade`, `door_fearface`) | 14 |
-| Total (balance 528 → 181) | 347 |
+| Total, first allotment (balance 528 → 181) | 347 |
+| Permafrost (the user, 2026-12-18: the remaining ≈157): 3 pro sets (ice floor over stone, ice wall, giants' masonry wall), 22 objects (props, 2 doors, set-pieces, 1 re-roll: `ice_idol`; `ice_cradle`, `ice_roost` unused) | 97 |
+| Total (balance 181 → 84) | 444 |
 | Sol palette regrade | 0 |
 
 ## Pace
 `tools/pace.js` (2026-12-17): every walkable square reached on all 11 checked; steps to see all: Deep Throne 1268,
 maze 1146, Silt Halls 1027, Strata 736, cave web 638, warrens 597, sewers 537, Omomi 368, lake 215, gardens 179,
-lair 140, Far House 1231, Green Hall 629 (at 10 s a step, 0.4-3.5 h: inside a day an area).
+lair 140, Far House 1231, Green Hall 629, Blue Warrens 480, Giants' Hold 665, White's Court 477 (at 10 s a step, 0.4-3.5 h: inside a day an area).
 Walls: `square.sh`, then `square2.sh place:ground` (against lava, water, moss), then `wallfix.sh` (`tools/wallfix.js`:
 pair and triple flips, no cut-offs, no new diagonals); `tools/walls.js`, `tools/diagonals.js` clean.
 

@@ -1324,8 +1324,8 @@ sites:
       - "❄❄❄❄❄❄❄❄❄❄❄❄⍋⍋⍋⍋❄❄++❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄"
       - "❄❄❄❄❄❄❄❄❄❄❄❄⍋⍋⍋⍋❄❄++❄❄∽∽❄❄❄❄⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋⍋❄❄❄❄"
     legend:
-      ᚠ: {kind: stairs, to: ice_hold, at: U, sprite: none, label: "The Giants' Stair, cut into the cap", on: "."}
-      ᚡ: {kind: stairs, to: ice_warrens, at: U, sprite: entry_ice_snout, label: "The Blue Warrens: a low mouth in the ice, goblin-sized", on: "❄"}
+      ᚠ: {kind: stairs, to: ice_hold, at: U, sprite: door_icegate, label: "The Giants' Stair, cut into the cap", on: "."}
+      ᚡ: {kind: stairs, to: ice_warrens, at: U, sprite: door_icehole, label: "The Blue Warrens: a low mouth in the ice, goblin-sized", on: "❄"}
       ᚢ: {kind: npc, npc: ari_naar, label: "The reeve's camp: a gauge-house, a river gauge, two surveyors", on: "❄"}
       ᚣ: {kind: note, label: "The snow-bridge", text: "Over the gorge where the Shield-River leaves the cap. It holds two at a time. The reeve's surveyors cross one by one, roped.", on: "="}
       ᚤ: {kind: note, label: "The frozen travellers", text: "A mule-train standing in ice beside the track, mules and drivers, where the winter caught them last year. One driver's hand is still raised, as if to wave.", on: "."}

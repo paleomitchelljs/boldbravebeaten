@@ -47,9 +47,28 @@ Z = {
                 ldecor=[], udecor=[], faces=['caz_f_mask1', 'caz_f_mask2', 'caz_f_rope'],
                 extra={'shaft': '[../temple/sewer-props.png, 0, 0, 64, 64]', 'drain': '[../temple/sewer-props.png, 68, 0, 64, 64]',
                        'door': '[../temple/court-props.png, 0, 0, 64, 61]', 'well': '[../temple/court-props.png, 128, 0, 64, 61]', 'stair_up': '[../temple/ritual-props.png, 180, 0, 74, 117]'}),
+    'ice': dict(id='eq_ice', note='Ice fortress after Permafrost: ice caves (.), giants\' stone floors (⊟), ice walls (#), stone walls (@).',
+                floor='ice', lower='ice', lcol='#a5cfdb', ucol='#808e96', wcol='#cee9f0', shal='#96b9ca',
+                ldecor=[], udecor=[], faces=['ice_f_banner', 'ice_f_icicles'], ice=True),
 }
 
+def iceblock(z, c):
+    p = props(z); cliff = open(f'{D}/ice-cliff.txt').read(); fcliff = open(f'{D}/icefort-cliff.txt').read()
+    s = f'# {c["note"]} Built by assets/wip/eqdungeons/ (README).\n{c["id"]}:\n  cell: 64\n  dir: art/worldtiles/eq/\n  floor: ice\n  terrains:\n'
+    s += f'    ice: {{color: "{c["lcol"]}", tile: ice-low.png}}\n'
+    s += f'    shallows: {{color: "{c["shal"]}", tile: ice-shallows.png}}\n'
+    s += f'    pave-granite: {{color: "{c["ucol"]}", wang: ice-floor.png, over: ice}}\n'
+    s += f'    dais: {{color: "{c["ucol"]}", tile: ice-up.png}}\n'
+    s += f'    wall:\n      color: "{c["wcol"]}"\n      wang: ice-wall.png\n      over: ice\n      cliff:\n{cliff}' + faces(p, ['ice_f_icicles'])
+    s += f'    fort:\n      color: "#6b7e8a"\n      wang: icefort-wall.png\n      over: pave-granite\n      cliff:\n{fcliff}' + faces(p, ['ice_f_banner', 'ice_f_icicles'])
+    s += '  props:\n' + ''.join(f'    {n}: {piece(p, n)}\n' for n in p if '_f_' not in n)
+    # the Giants' Hold: the same, its walls the giants' masonry
+    h = s.replace(f'{c["id"]}:\n', f'{c["id"]}_hold:\n', 1).replace('wang: ice-wall.png', 'wang: icefort-wall.png').replace(faces(p, ['ice_f_icicles']), faces(p, ['ice_f_banner', 'ice_f_icicles']), 1)
+    h = h[:h.index('    fort:')] + h[h.index('  props:'):]
+    return s + '\n# The Giants\' Hold: eq_ice with masonry walls.\n' + h[h.index(f'{c["id"]}_hold:'):]
+
 def block(z, c):
+    if c.get('ice'): return iceblock(z, c)
     p = props(z); cliff = open(f'{D}/{z}-cliff.txt').read() if os.path.exists(f'{D}/{z}-cliff.txt') else ''
     low_tile = f', tile: {z}-low.png' if c['lower'] != 'water' else ''
     s = f'# {c["note"]} Built by assets/wip/eqdungeons/ (README).\n{c["id"]}:\n  cell: 64\n  dir: art/worldtiles/eq/\n  floor: {c["floor"]}\n  terrains:\n'

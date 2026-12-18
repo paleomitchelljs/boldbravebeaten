@@ -227,3 +227,14 @@ fever_road:
     - {text: "Find the Fever Gardens under Shegambea's Green Hall.", done_when: {flag: sg_gardens_seen}}
     - {text: "Take the mother-culture (a weapon, or the start of a cure), or ask Venril what he sent.", done_when: {any: [{flag: sg_culture_taken}, {flag: fever_venril_asked}]}}
   reward: {xp: 800, renown: 5}
+
+rivers_winter:
+  name: The River's Winter
+  giver: ari_naar
+  summary: "Tsitnii has winter in summer and the Shield-River is falling. The cause sits on the ice cap above the giants' hold. Up the Giants' Stair with the reeve's books, or under the ice through the Rime clan's warrens."
+  stages:
+    - {text: "Get onto the cap: Reeve Ari Naar's gauge-books and the Giants' Stair, or Hohima's champion beaten in the Blue Warrens.", done_when: {any: [{flag: ice_gauge_books}, {flag: rime_champion}]}}
+    - {text: "Be let through: the giants' guest-rite in the Great Hall, or the goblins' ice tunnel up under the Garden of the Kept.", done_when: {any: [{flag: ice_guest_rite}, {flag: ice_tunnel_known}]}}
+    - {text: "Learn what the White keeps: the Cold Vault, the letters in its library, or a thawed courier's word.", done_when: {any: [{flag: ice_vault_seen}, {flag: ice_letters_read}, {flag: kept_thawed}, {flag: shefewule_letter}]}}
+    - {text: "Face the White: a parley, its word, its confession, or the cap held for the rivers.", done_when: {any: [{flag: ice_white_parley}, {flag: ice_white_word}, {flag: white_confession}, {flag: ice_cap_held}]}}
+  reward: {xp: 700, renown: 4}
