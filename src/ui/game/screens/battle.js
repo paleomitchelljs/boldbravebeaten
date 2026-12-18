@@ -102,30 +102,28 @@
     const vs = UI.ExploreActions && UI.ExploreActions.viewShape ? UI.ExploreActions.viewShape(wide ? { w: 342, h: 56 } : { w: 0, h: Math.round(((typeof window !== 'undefined' && window.innerHeight) || 0) * 0.5) + 60 }) : null;
     return vs ? { w: vs.cols, h: vs.rows } : G.CONFIG.game.arena || { w: 15, h: 10 };
   };
-  // The camera panned by hand (the pad over the map, the arrow keys): squares from the one it follows. It goes back to
-  // the follow when the turn passes to someone else.
+  // The camera (the user, 2026-12-18): it stays where the player puts it. By default it is centred on the player's own
+  // hero (Battle.lead) and moves only with that hero; the pad or the arrow keys fix it at a square (game.ui.camAt,
+  // arena squares), where it stays, whoever acts, until ◎ (C) sends it back to the hero. A new fight starts centred.
   const PAN_STEP = 3;
   function panBy(game, dx, dy) {
-    const p = game.ui.pan || (game.ui.pan = { x: 0, y: 0 });
     const bs = game.ui.bs;
     const a = bs && bs.arena;
-    const lim = a ? { x: a.w, y: a.h } : { x: 15, y: 10 };
-    p.x = Math.max(-lim.x, Math.min(lim.x, p.x + dx));
-    p.y = Math.max(-lim.y, Math.min(lim.y, p.y + dy));
-    game.ui.panTouched = true;
+    const at = game.ui.camAt || (bs && bs.focus) || { x: 0, y: 0 };
+    const W = a ? a.w : 15, H = a ? a.h : 10;
+    game.ui.camAt = { x: Math.max(0, Math.min(W - 1, at.x + dx)), y: Math.max(0, Math.min(H - 1, at.y + dy)) };
     game.render();
   }
   function recentre(game) {
-    game.ui.pan = { x: 0, y: 0 };
+    game.ui.camAt = null;
     game.render();
   }
   function panPad(game) {
-    const p = game.ui.pan;
-    const moved = !!(p && (p.x || p.y));
+    const moved = !!game.ui.camAt;
     const b = (label, aria, dx, dy, cls) => h('button', { class: 'pan-btn ' + (cls || ''), type: 'button', 'aria-label': aria, title: aria, onclick: () => (dx || dy ? panBy(game, dx, dy) : recentre(game)) }, label);
     return h('div', { class: 'pan-pad' + (moved ? ' off' : ''), role: 'group', 'aria-label': 'Move the view' },
       b('▲', 'Pan the view up (arrow key)', 0, -PAN_STEP, 'n'), b('◀', 'Pan the view left', -PAN_STEP, 0, 'w'),
-      b('◎', 'Back to the one whose turn it is (C)', 0, 0, 'c'), b('▶', 'Pan the view right', PAN_STEP, 0, 'e'), b('▼', 'Pan the view down', 0, PAN_STEP, 's'));
+      b('◎', 'Back to your hero (C)', 0, 0, 'c'), b('▶', 'Pan the view right', PAN_STEP, 0, 'e'), b('▼', 'Pan the view down', 0, PAN_STEP, 's'));
   }
   const isSpell = (e) => !!(e && e.option && e.option.spell);
   const ranged = (e) => !!(e && e.option && (e.option.maxRange || 1) > 1.5);
@@ -137,19 +135,19 @@
     const ox = arena ? arena.ox : 0, oy = arena ? arena.oy : 0;
     const g = arena ? G.Explore.grid(arena.place) : null;
     const open = (x, y) => ({ kind: x >= 0 && y >= 0 && x < enc.grid.w && y < enc.grid.h ? 'floor' : 'rock', st: {} });
-    // On the whole map the camera follows the one acting (or, between turns, the party's first standing); a window is
+    // On the whole map the camera stays on the player's hero, or where the player has fixed it (panBy); a window is
     // shown whole.
     const whole = arena && (arena.w > VIEW().w || arena.h > VIEW().h);
     const ms = whole ? World.mapState(w, arena.place) : null;
     // A foe none of the party's standing fighters can see (the dark, Combat.litAt; Vanish) is not drawn.
     const eyes = enc.ids.filter((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]);
     const hidden = (id) => chars[id] && chars[id].side !== 'party' && eyes.length > 0 && eyes.every((e) => Combat.unseenBy(enc, chars, chars[id], chars[e]));
-    let focusId = (map && map.actor) || Combat.currentActor(enc) || enc.ids.find((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]);
-    // A foe acting where the party cannot see is not followed: the camera stays on the party.
-    if (whole && focusId && chars[focusId] && chars[focusId].side !== 'party' && enc.pos[focusId] && (!ms.seen[(enc.pos[focusId].x + ox) + ',' + (enc.pos[focusId].y + oy)] || hidden(focusId))) focusId = enc.ids.find((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]) || focusId;
-    const pan = game.ui.pan || { x: 0, y: 0 };
-    const at0 = focusId && enc.pos[focusId] ? enc.pos[focusId] : { x: 0, y: 0 };
-    const focus = { x: at0.x + pan.x, y: at0.y + pan.y };
+    const lead = G.Battle.lead(w);
+    const heroId = lead && chars[lead] && C.isActive(chars[lead]) && enc.pos[lead] ? lead
+      : enc.ids.find((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]);
+    const home = heroId && enc.pos[heroId] ? enc.pos[heroId] : { x: 0, y: 0 };
+    bs.focus = { x: home.x, y: home.y };
+    const focus = game.ui.camAt || home;
     // On the whole map the party sees what its fighters see from where they stand now, after every move, not only at
     // the start of a round (Battle.reinforce); looked again only when one of them has moved.
     const partyAt = whole ? enc.ids.filter((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]) : [];
@@ -586,7 +584,7 @@
     const c = chars[id];
     return h('div', { class: 'turn-banner ' + (c.side === 'party' ? 'party' : 'enemy'), style: { animationDelay: `-${gone}ms` }, 'aria-live': 'polite' },
       cur.round ? h('span', { class: 'tb-round' }, `Beat ${cur.round}`) : null,
-      h('span', { class: 'tb-who' }, c.name), h('span', { class: 'tb-sub' }, c.side !== 'party' ? 'they act' : game.ui.battleApp && P().aiControlled(game.ui.battleApp, c) ? 'the AI acts' : 'you act'));
+      h('span', { class: 'tb-who' }, c.name));   // the name only (the user, 2026-12-18: no "they act" line)
   }
 
   // ---- Who the player runs: one hero, the rest on autopilot (Battle.manual; the user, 2026-12-15) ----------------------
@@ -637,9 +635,8 @@
       game.ui.bs = { app, enc, chars, legal, sync, arena: w.battle.arena, map: legal && human ? P().mapState(app, enc, legal) : null };
       app.ui.lastReach = game.ui.bs.map && game.ui.bs.map.reach;
       game.ui.spec = w.battle.spec;
-      // Another fighter coming up sends the hand-panned view back to whoever acts.
-      const acting = enc.phase === 'act' ? Combat.currentActor(enc) : null;
-      if (game.ui.panFor !== acting) { game.ui.panFor = acting; game.ui.pan = { x: 0, y: 0 }; }
+      // A new fight starts with the camera on the player's hero (a fixed view does not carry over).
+      if (game.ui.camFor !== enc) { game.ui.camFor = enc; game.ui.camAt = null; }
       // The party as the fight found it, and the harm it takes by place, for the account at the end.
       if (!game.ui.fight || game.ui.fight.enc !== enc) game.ui.fight = { enc, snap: Battle.snapshot(w), tally: Battle.watch(enc, chars) };
       if (enc.phase === 'over') {

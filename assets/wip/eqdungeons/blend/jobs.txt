@@ -1,7 +1,7 @@
 icegate ec6cf198-7dbc-4aa5-a098-5a3581e594fa
-icehole 4e6f3cf8-17ed-4c6a-b5bc-145d03b9b8b8
+icehole 18c3376e-f9b2-4397-8bfd-98a5dd37228a
 minemouth 21c85289-79fd-4a0f-b4ad-bf373b4e3dde
-gobcave ae3ce956-c70d-4f9d-948f-84a155d13c61
+gobcave b5f298a9-8200-4a48-86b6-98095589982f
 wellstair 6151667d-6734-4018-aa08-1072bbcb5df4
 colonnade f2fd9a97-b031-4b38-ade7-9bf5ee1789b4
 seacave 5883645b-0f16-4b89-9121-44f6129b4c94

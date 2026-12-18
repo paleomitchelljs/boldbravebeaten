@@ -62,7 +62,9 @@ context) → `mask.py` (white = paint) → `upload.sh` → `inpaint_image_pro_fl
 context; outside the mask byte-for-byte) → `decals.py` (only changed pixels kept; water doors also drop water-coloured
 pixels so the lake still moves) → `art/worldtiles/w1/eq-door-decals.png`, w1 props `blend_*` laid at (-64, -96) from
 the door square (the sea cave -64, -64). Legend `shadow: false` (new, `src/ui/game/tilemap.js`): no ground shadow.
-The `door_*` objects stay in the sheet, unused. Open: worldgen scatter can land on a decal (a fallen column across
+Repainted 2026-12-18 (the user: did not match): `icehole` (now a low ice face with the mouth at its foot; decal trimmed to
+the notch's width, `decals.py` TRIM), `gobcave` (one ash fan, no strip). Shadows: none drawn under any door decal
+(`shadow: false`). The `door_*` objects stay in the sheet, unused. Open: the drain (ISSUES F-EQ3); worldgen scatter can land on a decal (a fallen column across
 Omomi's pavilion); a crop re-shot after a terrain change needs a new inpaint.
 
 ## Clues
@@ -93,6 +95,8 @@ New flags: `exeomo_vent_taken`, `exeomo_red_asked`, `ig_deep_entered`, `ig_names
 | Total (balance 181 → 84) | 444 |
 | Door blends: 12 `inpaint_image_pro_flash` (the user, 2026-12-18) | 72 |
 | Total (balance 84 → 12) | 516 |
+| Repaints: `icehole`, `gobcave` (2 × 6) | 12 |
+| Total (balance 12 → 0) | 528 |
 | Sol palette regrade | 0 |
 
 ## Pace

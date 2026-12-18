@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image
 B = os.path.dirname(os.path.abspath(__file__))
 WATER = {'wellstair', 'seacave'}
+TRIM = {'icehole': (62, 56, 166, 104)}   # the ice face only; the drift where the notch is already snow
 names = [l.split()[0] for l in open(f'{B}/jobs.txt') if l.strip()]
 tiles, lines = [], []
 for i, n in enumerate(names):
@@ -22,6 +23,11 @@ for i, n in enumerate(names):
         pal = np.unique(wpix, axis=0)[:400]
         d = np.min(np.abs(o[:, :, None, :] - pal[None, None, :, :]).sum(3), axis=2)
         keep &= d > 22
+    if n in TRIM:                     # only the structure's band, and where the ground under it is already that ground
+        x0, y0, x1, y1 = TRIM[n]
+        band = np.zeros(keep.shape, bool); band[y0:y1, x0:x1] = True
+        snow = (g.min(2) > 200) & (g.max(2) - g.min(2) < 30)
+        keep &= band | snow
     a = np.zeros(g.shape[:2], np.uint8); a[keep] = 255
     img = np.dstack([o.astype(np.uint8), a])
     tiles.append(Image.fromarray(img, 'RGBA'))

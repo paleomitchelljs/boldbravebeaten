@@ -522,16 +522,16 @@ test('ui: standing orders answer for a hero, the clock meter and the timeline sh
     G.Orders.set(World.party(w)[0], 'parry', 'all');
     assert.equal(G.Orders.of(World.party(w)[0]).parry, 'all');
     Game.closeOverlay();
-    // Panning by hand: the pad's offsets go back to the follow when the turn passes.
-    Game.ui.pan = { x: 3, y: -3 };
+    // The camera stays where the player puts it (the user, 2026-12-18): a fixed view holds across turns.
+    Game.ui.camAt = { x: 3, y: 2 };
     Game.render();
     check('pan');
-    assert.deepEqual(Game.ui.pan, { x: 3, y: -3 }, 'the pan holds while the same one acts');
+    assert.deepEqual(Game.ui.camAt, { x: 3, y: 2 }, 'the fixed view holds');
     const end = find('.cmd-foot .end');
     if (end) end.click();
     for (let i = 0; i < 200 && Game.screen === 'battle' && enc.phase === 'act' && G.Combat.currentActor(enc) === human; i++) await new Promise((r) => realTimeout(r, 0));
     Game.render();
     check('after the turn');
-    if (G.Combat.currentActor(enc) !== human) assert.deepEqual(Game.ui.pan, { x: 0, y: 0 }, 'a new turn recentres');
+    assert.deepEqual(Game.ui.camAt, { x: 3, y: 2 }, 'another turn does not move it');
   } finally { globalThis.setTimeout = realTimeout; }
 });
