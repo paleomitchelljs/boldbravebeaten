@@ -11,6 +11,7 @@
   const World = G.World;
   const Bits = UI.Bits;
   const Sprites = UI.Sprites;
+  const HOVER_KINDS = new Set(['chest', 'locked', 'door', 'shrine', 'trap', 'stairs', 'enter']);
 
   // ---- Turning events into screen state ---------------------------------------------------------------
   function handle(game, events) {
@@ -337,7 +338,8 @@
         if (!sc.seen(x, y)) return '';
         if (c.kind === 'monster' && !(c.st && (c.st.done || c.st.pacified))) return c.def.label || 'Foes';
         if (c.kind === 'npc') return c.def.npc ? G.Content.world.npcs[c.def.npc].name : c.def.label;
-        return c.def && c.def.label ? c.def.label : '';
+        // Only what can be dealt with or gone through; scenery (trees, ferns, rocks) goes unlabelled.
+        return HOVER_KINDS.has(c.kind) && c.def && c.def.label ? c.def.label : '';
       },
     };
     // A follower clustered beside the leader keeps off a wall: in a doorway or a narrow hall it stands behind instead.

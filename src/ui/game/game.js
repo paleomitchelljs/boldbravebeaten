@@ -85,7 +85,16 @@
   // ---- Saving ---------------------------------------------------------------------------------
   // The game saves itself only at a rest (a camp, the inn, Rest and repair), on going to another place, and when the
   // app is put away (the user, 2026-11-01: a save on every step made walking stutter on an iPhone).
+  // A crossing between open places saves once the walk pauses, not on the step (a save is tens of ms: the walk hitched
+  // at every edge).
+  let saveTimer = null;
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { saveTimer = null; save(); }, 1500);
+  }
+
   function save(slot) {
+    if (!slot || slot === 'auto') { clearTimeout(saveTimer); saveTimer = null; }
     if (!Game.world) return false;
     const ok = G.Save.write(slot || 'auto', Game.world);
     if (!ok && !Game.warnedStorage) { Game.warnedStorage = true; toast('This browser is not saving. Use Menu → Export to keep your game.'); }
@@ -128,7 +137,7 @@
     // Off an edge, you come in across from where you left.
     const from = w.explore ? { place: w.place, x: w.explore.x, y: w.explore.y } : null;
     Explore.enter(w, def.to, def.at || '<', from);
-    save();
+    if (opts && opts.cross) saveSoon(); else save();
     // Across the open world from one place to the one beside it: the same view, the party and the trail behind it
     // moved into the new place's squares, so the walk runs on (no new view, no fresh line-up).
     const was = from && G.Content.world.places[from.place];
@@ -140,7 +149,6 @@
       Game.ui.prompt = null;
       render();
     } else go('explore');
-    if (opts && opts.cross && UI.toast) { const sub = UI.Bits.placeWords(to).sub; UI.toast(sub ? `${to.name} · ${sub}` : to.name); }
   }
 
   // Through a door in a town's streets: the location's people and services, the party still standing in the doorway.

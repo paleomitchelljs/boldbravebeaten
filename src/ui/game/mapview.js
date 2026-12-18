@@ -597,13 +597,17 @@
       paintPlan(c2, tp, ts, env2, () => { if (ts.raw.tallFaces !== false) liftFaces(c2, sc, ts, X0, Y0, ox2, oy2, size); baseShadows(c2, sc, ts, X0, Y0, ox2, oy2, size); });
       return { canvas: cv, loading };
     }
+    // A new key (another place, a door opened) drops the painted chunks; into the place beside (view.shift) the chunks
+    // already painted, past the old edge too, keep, renamed, so a crossing repaints nothing.
+    function rekey(key) {
+      const cache = view.chunks;
+      if (cache.key === key) return;
+      cache.key = key;
+      if (cache.carry) { cache.map = cache.carry; cache.carry = null; } else cache.map.clear();
+    }
     function groundChunks(ctx, sc, ts, env, x0, y0, ox, oy, size) {
       const cache = view.chunks, key = (sc.tileset || '') + '|' + (sc.tileKey != null ? sc.tileKey : '') + '|' + size;
-      if (cache.key !== key) {
-        cache.key = key; cache.map.clear();
-        // Into the place beside (view.shift): the chunks already painted, past the old edge too, keep, renamed.
-        if (cache.carry) { cache.map = cache.carry; cache.carry = null; }
-      }
+      rekey(key);
       const cx0 = Math.floor((x0 - 1) / CHUNK), cy0 = Math.floor((y0 - 1) / CHUNK);
       const cx1 = Math.floor((x0 + cols) / CHUNK), cy1 = Math.floor((y0 + rows) / CHUNK);
       let painted = false;
@@ -698,7 +702,7 @@
       const ts = sc.tileset ? Tilemap.tileset(sc.tileset) : null;
       if (ts) {
         // The chunks' key decides when moving terrain is looked up again, so it is settled before either is drawn.
-        if (HAS_IMG) { const key = (sc.tileset || '') + '|' + (sc.tileKey != null ? sc.tileKey : '') + '|' + size; if (view.chunks.key !== key) { view.chunks.key = key; view.chunks.map.clear(); } animGround(ctx, sc, ts, x0, y0, ox, oy, size, now || 0); }
+        if (HAS_IMG) { const key = (sc.tileset || '') + '|' + (sc.tileKey != null ? sc.tileKey : '') + '|' + size; rekey(key); animGround(ctx, sc, ts, x0, y0, ox, oy, size, now || 0); }
         // Layer 1 from the tileset: ground, the corner tiles of each wang terrain, bridges; then what hasn't been seen
         // is put back in the dark (the corner tiles spill half a square past what is known).
         if (HAS_IMG) groundChunks(ctx, sc, ts, env, x0, y0, ox, oy, size);

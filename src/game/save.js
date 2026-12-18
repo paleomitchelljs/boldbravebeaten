@@ -173,8 +173,40 @@
     return w;
   }
 
+  // A place's seen squares ({"x,y": 1}, thousands of keys outdoors) go into a save as a bitset: {w, h, b: base64},
+  // a square a bit, row by row (3 MB of keys to 50 KB once the land is walked).
+  function packSeen(seen) {
+    let w = 0, h = 0;
+    const at = [];
+    for (const k of Object.keys(seen)) {
+      if (!seen[k]) continue;
+      const i = k.indexOf(','), x = +k.slice(0, i), y = +k.slice(i + 1);
+      if (!(x >= 0 && y >= 0)) continue;
+      at.push(x, y); if (x >= w) w = x + 1; if (y >= h) h = y + 1;
+    }
+    const bits = new Uint8Array(Math.ceil(w * h / 8));
+    for (let j = 0; j < at.length; j += 2) { const n = at[j + 1] * w + at[j]; bits[n >> 3] |= 1 << (n & 7); }
+    let str = '';
+    for (let j = 0; j < bits.length; j++) str += String.fromCharCode(bits[j]);
+    return { w, h, b: btoa(str) };
+  }
+  function unpackSeen(p) {
+    if (!p || typeof p.b !== 'string') return p || {};
+    const str = atob(p.b), seen = {};
+    for (let n = 0; n < p.w * p.h; n++) if (str.charCodeAt(n >> 3) & (1 << (n & 7))) seen[(n % p.w) + ',' + Math.floor(n / p.w)] = 1;
+    return seen;
+  }
+
   function serialize(world) {
-    return JSON.stringify({ app: 'bold-brave-beaten', saved: Date.now(), world }, (k, v) => (k[0] === '_' ? undefined : v));
+    return JSON.stringify({ app: 'bold-brave-beaten', saved: Date.now(), world }, function (k, v) {
+      if (k[0] === '_') return undefined;
+      if (k === 'maps' && this === world && v) {
+        const out = {};
+        for (const [id, ms] of Object.entries(v)) out[id] = ms && ms.seen ? Object.assign({}, ms, { seen: packSeen(ms.seen) }) : ms;
+        return out;
+      }
+      return v;
+    });
   }
 
   function deserialize(text) {
@@ -189,6 +221,7 @@
     w.secrets = w.secrets || [];
     w.npcs = w.npcs || {};
     w.maps = w.maps || {};
+    for (const ms of Object.values(w.maps)) if (ms && ms.seen) ms.seen = unpackSeen(ms.seen);
     w.pack = w.pack || { gear: [], goods: {} };
     for (const it of w.pack.gear || []) G.Items.normalizeItem(it);
     w.rep = w.rep || { renown: 0, notoriety: 0 };
