@@ -604,7 +604,7 @@
     if (heroes.length < 2) return;
     const cur = heroes.indexOf(Battle.lead(t));
     takeOver(game, heroes[(cur + 1) % heroes.length]);
-    toast(`You run ${t.characters[Battle.lead(t)].name}; the rest on autopilot.`);
+    toast(t.characters[Battle.lead(t)].name);
   }
   function commandChip(game, app) {
     const t = app && app.state;
