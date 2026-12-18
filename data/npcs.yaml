@@ -1480,6 +1480,8 @@ old_mazi:
   interests: [the count, the Mother, the old ways]
   greeting: "Four hundred and twelve clutches. You want me to be the one who forgets?"
   topics:
+    - {id: rite, label: "What do you sing over the dead?", need: 2, kind: quest, starts: rite_of_rest, text: "The going-song. It gives them to the Mother. There is a last verse, for the dead who will not lie down. We have not needed it in four hundred and twelve clutches."}
+    - {id: verse, label: "Teach us the last verse.", need: 6, kind: favor, requires: {flag: nyumbe_leads, noflag: ntaba_eater_dead}, once: true, sets: [rest_rite_learned], text: "\"Swear your body comes home to the Mother.\" You swear. She sings it once, slowly, and you sing it back on the Song Stone while the Eater feeds below. It turns its blind head toward you only once."}
     - id: count
       label: "What is the count?"
       need: 1
@@ -1623,6 +1625,7 @@ thaarnou:
   interests: [water, iron]
   greeting: "Your god drinks. My children die of thirst. Which is the monster?"
   topics:
+    - {id: eye, label: "What is on the empty dais?", need: 3, kind: quest, starts: strangers_eye, text: "A name no one says, and a seat no one sits in. Ntaba feeds its dead to the thing below and calls it the Mother. Get me water and I will get you over the wall. Or swim the outfall, if you like the dark."}
     - id: water
       label: "Broker water-rights: one night a week at the water stair"
       need: 4
@@ -1682,6 +1685,7 @@ chief_mboa:
   interests: [salt, iron, raids]
   greeting: "Salt or iron. Or a strong arm on the switchbacks. What else is there?"
   topics:
+    - {id: ledger, label: "Does the Red keep accounts?", need: 2, kind: quest, starts: red_ledger, text: "Of everything. Every ingot, every kobold, every goblin it lets live. There is an older count in the rock behind the pens, kept by lizards nobody buried. Climb my chimney and you will come down near it."}
     - id: chimney
       label: "Let us use the chimney (iron or salt)"
       need: 3
@@ -1714,6 +1718,7 @@ factor_bulale:
   interests: [the ledger, the Pyre]
   greeting: "Every ingot here keeps a necromancer poor. Remember that when you feel sorry for the diggers."
   topics:
+    - {id: buyer, label: "Who buys what leaves here?", need: 3, kind: quest, starts: red_ledger, text: "The Ring buys. Who in the Ring, I am paid not to know. The overseers who came before the giants kept their own count, and the dead keep counting. Find their ledger and you will know more than I am allowed to."}
     - id: hire
       label: "Do you have work?"
       need: 2
@@ -1888,6 +1893,7 @@ mutluzhulu:
   interests: [the ledger, the clutch]
   greeting: "You are standing on my floor. That is already a debt."
   topics:
+    - {id: ledger, label: "Your overseers' ledger names your buyer.", need: 4, kind: info, requires: {flag: overseers_ledger_read}, once: true, sets: [exeomo_red_asked], text: "The dragon is still for a long breath. \"Then the Ring has been selling me to itself. Show me the mark.\" It looks at the scale drawn in the margin, and the heat in the Throat rises."}
     - id: debt
       label: "What do we owe?"
       need: 3
@@ -2081,6 +2087,8 @@ umiwia:
   interests: [the wall, the clutches]
   greeting: "My eggs hatch on this hill. Whatever lived here first can take it up with me."
   topics:
+    - {id: names, label: "The Drowned keep names?", need: 2, kind: quest, starts: drowned_names, text: "Every name the lake took, cut in the silt under our feet. Ixiumu's Roll has lost half of them. Go down the Down Stair at low water, carry a reed, and bring me back what they remember."}
+    - {id: names_back, label: "We read the tablet under the throne.", need: 3, kind: info, requires: {flag: ig_tablet_read}, once: true, sets: [ig_names_told], text: "She hears it standing, and does not sit for a long time. \"A tithe of children. And we called him the king who refused.\""}
     - id: wall
       label: "Need a hand on the wall?"
       need: 2
@@ -2613,6 +2621,8 @@ omomi_smuggler:
   interests: [cargo]
   greeting: "Assay boats, Coilship boats. Nobody's boats, at night."
   topics:
+    - {id: lights, label: "We could end the Lamp-Men.", need: 2, kind: quest, starts: false_lights, text: "Their stash is down in the lower town, where the market slid. The stair under the ruin, or the sea-arch at low water if you can hold your breath. Watch the black water."}
+    - {id: told, label: "We found the Lamp-Men's stash.", need: 2, kind: info, requires: {flag: lampmen_stash_found}, once: true, sets: [omo_told], text: "\"Then they hang no more lights.\" The smuggler pays from a boot."}
     - id: lampmen
       label: "The Lamp-Men"
       need: 2
@@ -3058,6 +3068,7 @@ sambuuz:
   interests: [the colony, Muulau]
   greeting: "The seal of Silvenggaawu, or turn round. Nobody goes down without it."
   topics:
+    - {id: exam, label: "What is the Examination?", need: 2, kind: quest, starts: the_examination, text: "Xalgoz asks, and you answer, and the answers are kept. Nobody we sent down has come back with a passing mark. With the seal you may take the Colony Shaft. Without it, the Burynai have their own ways."}
     - {id: why, label: "What's down there?", need: 1, kind: info, text: "Thirteen hundred and ninety of ours, dead in the fever of 9950, and still at work. And under them, a library, and under that, a scholar who was ours too."}
     - {id: promise, label: "We'll bring the colony's bones up.", need: 4, kind: pass, tag: the colony, once: true, sets: [ng_watch_pass, ng_rite_known], standing: {muulau_watch: 5}, text: "Then go down. Take this: the burial words, as our priests say them. Say them where the dead can hear, and they may lie down for you. Ghaaza will know where."}
     - {id: home, label: "The colony is laid to rest.", need: 1, kind: favor, requires: {flag: ng_colony_laid}, once: true, standing: {muulau_watch: 20}, text: "Then we carry them home. Muulau will remember who brought them up."}
@@ -3077,6 +3088,7 @@ ng_burynai:
   interests: [water, beads]
   greeting: "Beads for water. Good beads. Glass from the field, before the Hourglass wakes."
   topics:
+    - {id: exam, label: "Is there another way down?", need: 3, kind: quest, starts: the_examination, text: "Low tide, the Sea Cave. Wade the flooded foot and climb the dead city's legs. The Watch never comes that way. The Examiner knows anyway."}
     - {id: ways, label: "Is there another way down?", need: 4, kind: info, tag: water, sets: [ng_burynai_ways], text: "The Sink, where the dune breathes in. And the Sea Cave, when the sea goes out. The Watch knows neither. You did not hear it from us."}
     - {id: hourglass, label: "Lead the Hourglass off. (10 gold for a goat)", need: 3, kind: favor, requires: {gold: 10}, once: true, takes_gold: 10, sets: [ng_hourglass_led], text: "A goat, a drum. It follows the drum out across the dunes and forgets you. Do not stand on the field when it comes up."}
 jorab:
@@ -3183,6 +3195,7 @@ xalgoz_npc:
   interests: [the Concordance, a good question]
   greeting: "You came for the name. Everyone comes for the name. Sit. Tell me who ended Mujumbua, and if you say 'humans', leave."
   topics:
+    - {id: witnesses, label: "Who else holds a piece of this?", need: 5, kind: quest, requires: {flag: ng_lectern_seen}, starts: three_witnesses, text: "A king under a lake who refused a bargain, and a dragon that kept the Ring's books for eight thousand years. My tablet is one witness. Bring me the other two and I will grade you on all three."}
     - {id: ended, label: "The Hegemony ended Mujumbua, in 9513.", need: 1, kind: favor, requires: {flag: knows_ledger}, once: true, sets: [ng_exam_ended], text: "Taken, yes. Ended? The Ledger tells you it was ending for six hundred years. But yes. Next: why did the east leave?"}
     - {id: east, label: "Its king had died and would not stop reigning.", need: 1, kind: favor, requires: {flag: knows_letters_8896}, once: true, sets: [ng_exam_east], text: "The Letters of 8896. Good. You have read what the Hegemony will not. Last: who sold the name?"}
     - {id: sold, label: "One of its own kind, for the eastern hills.", need: 1, kind: favor, requires: {flag: knows_slaying_order}, once: true, sets: [ng_exam_name], text: "So you read the line. Now you know why the Ring would burn this place."}
@@ -3227,6 +3240,7 @@ lantern_watcher:
   interests: [the dead, the Order]
   greeting: "Another forty this month. Up the road singing, and none of them come down."
   topics:
+    - {id: audience, label: "Can anyone get in to see Venril?", need: 2, kind: quest, starts: the_audience, text: "The Petition Gate takes your weapons and your name. The breach in the Ninth Wall takes neither, and the drains under it run up into his gardens. Both ways end in front of him."}
     - {id: count, label: "What are you counting?", need: 1, kind: info, text: "Litters. The Quiet Road brings the dying to Venril, and Venril sends the fever down the same road. We count both ways."}
     - {id: moon, label: "When are the wolves men?", need: 3, kind: info, text: "One night a month, the full moon. Rest till it rises. They drink in the Garrison chapel and pray and weep, and their captain will answer anything. Go armed in silver all the same."}
     - {id: gardens, label: "What would hurt the court?", need: 5, kind: favor, once: true, sets: [sg_gardens_known], standing: {lantern_order: 5}, text: "The Fever Gardens, under the Green Hall. The mother-culture is in sealed jars. Burn the beds and the harvest is set back a generation. The drains from the Quarry Scar run there."}
@@ -3321,6 +3335,8 @@ venril_npc:
   interests: [the Long Peace, his people]
   greeting: "Sit. You have walked a long way to look at me. Look."
   topics:
+    - {id: rest, label: "We can sing your dead to rest.", need: 6, kind: favor, requires: {flag: [rest_rite_learned, sg_archive_read]}, once: true, sets: [sg_rest_offered], text: "Venril listens to the whole of the going-song. \"Whole,\" he says. \"Not broken. That is more than the Lantern ever offered.\""}
+    - {id: fever_sent, label: "Did you send the fever?", need: 5, kind: info, requires: {flag: sg_gardens_seen}, once: true, sets: [fever_venril_asked], text: "\"Twice, and I will say when. Not Inggomi. I only took its dead.\""}
     - {id: peace, label: "What is the Long Peace?", need: 1, kind: info, text: "No one grieves. Everyone is kept. The living die, and their dead stay with them, and no one comes for anyone ever again."}
     - {id: fever, label: "You sent the fever.", need: 2, kind: info, text: "In 9940, to the settlers. Yes. They were quarrying my people's bones for walls. I do not lie to my guests."}
     - {id: hegemony, label: "The Hegemony burned your body.", need: 4, kind: info, requires: {flag: knows_letters_8896}, text: "In 9513, on the steps of my last city. They broke away in 8896 because I was dead. I laid no siege in six hundred years. Ask them who laid sieges."}
@@ -3344,6 +3360,7 @@ asmshara:
   interests: [the dying, the Long Peace]
   greeting: "Forty here, and every one chose it. Speak low."
   topics:
+    - {id: fever, label: "Where does the fever come from?", need: 4, kind: quest, starts: fever_road, text: "From under the dunes, they say, from the old Keepings. From Omomi, before the sea took it. From the beds under this hall. I would like to know which, before I nurse another."}
     - {id: why, label: "Why do they come here?", need: 1, kind: info, text: "Because no one here will be left. They die, and they stay. Do you believe in the Long Peace? They will each ask you."}
     - {id: gardens, label: "What is below?", need: 6, kind: secret, requires: {flag: sg_heir_named}, once: true, sets: [sg_gardens_known], text: "The Fever Gardens. The stair is behind the hall. I tell myself the fever is a mercy. I heard him name his heir just now, and he has never forgiven anyone. Go down, if you mean to."}
 sg_dying:
@@ -3515,6 +3532,8 @@ ombuxe:
   interests: [the names, the songs]
   greeting: "Be still. At dusk we sing. Before dusk we remember."
   topics:
+    - {id: names_back, label: "We read the bargain-tablet.", need: 3, kind: info, requires: {flag: ig_tablet_read}, once: true, sets: [ig_names_told], text: "The singer touches the empty space under the seventh king. \"Then the Wall was right to leave it smooth.\""}
+    - {id: sing, label: "Let us sing the going-song for them.", need: 5, kind: favor, requires: {flag: [rest_rite_learned, ig_wall_names]}, once: true, sets: [ig_drowned_sung], standing: {ingouma_drowned: 15}, text: "The Choir falls silent and listens to every name. One by one, the named lie down in the silt and do not rise."}
     - {id: songs, label: "What do you sing?", need: 1, kind: info, text: "The true songs. The frozen summer. The seven kings. The Sun going west in peace, and the ice that came after. The living sing them wrong now."}
     - {id: trade, label: "Trade a living song for a drowned one.", need: 3, kind: favor, once: true, sets: [ig_choir_song], standing: {ingouma_drowned: 10}, text: "You sing badly, and true. The Choir answers with the Forgetful verse, the one Ixiumu lost. \"Now the deep streets know you. Walk them.\""}
     - {id: copy, label: "May we copy the Wall?", need: 5, kind: favor, requires: {flag: ig_choir_song}, once: true, sets: [ig_wall_copied], text: "\"You asked. That is all the dead want, mostly. Copy it. Take it up. Tell them the space under the seventh king is for him, when he rests.\""}
@@ -3553,6 +3572,7 @@ quxamba:
   interests: [the kings, the songs, the Sun]
   greeting: "Guests. Sit. Eat nothing I do not eat first."
   topics:
+    - {id: witnesses, label: "Who else knows what you know?", need: 4, kind: quest, requires: {flag: ig_tablet_read}, starts: three_witnesses, text: "A scholar who reads in the dark under the dunes. And the white shape on the ice, if it would ever speak. Three of us, and none will trust the others."}
     - {id: kings, label: "Tell us of the seven kings.", need: 1, kind: info, requires: {flag: quiwo_truce}, text: "Umoqa, who made the bargain. Then five who kept it. Then me, who refused it. A tithe of children for a wall of horns. I said no, and the summer froze."}
     - {id: sun, label: "The Sun that went west.", need: 3, kind: info, requires: {flag: quiwo_truce}, text: "Ixijuwa. A dragon flying west in peace, to ask for its parent's rites. It ate at our fire. We knew why it went. We were the only ones who knew."}
     - {id: ice, label: "The white shape on the ice.", need: 4, kind: info, requires: {flag: quiwo_truce}, sets: [ig_white_shape], text: "In high summer, a white shape over the lake, and the shallows froze, and the dykes split. I thought it was Umuze, for my refusal. I have thought so for eight thousand years."}

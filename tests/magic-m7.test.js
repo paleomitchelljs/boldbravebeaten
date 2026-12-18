@@ -1,14 +1,14 @@
 // Magic overhaul M7 (docs/magic/OVERHAUL.md): runes, ward zones and circles laid on the map.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const B = require('./load');
+const B = require('./legacy');
 const { World, Town, Battle, Rand, Magic, Conditions, Explore } = B;
 
 // A party out on the overworld at the start town's square.
 function onMap() {
   Rand.seed(5);
   const w = World.create(World.presetParty(), { log: false });
-  Explore.enter(w, 'temple_sewer', 'G');
+  Explore.enter(w, 'old_sewer', 'G');
   w.explore.x = 12; w.explore.y = 12;
   for (const g of ['salt', 'clay']) World.addGood(w, g, 10);
   World.addGood(w, 'silverDust', 4);

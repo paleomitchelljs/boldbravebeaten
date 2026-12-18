@@ -21,6 +21,7 @@
   `notes/bible/gis/preview-ref.json`, local; register from `OVERWORLD.md`). Template `tools/worldpage.html`.
 - `python3 tools/w1cells.py` -> `assets/world/w1-cells.csv` (needs `docs/reference_world/`, local).
 - `node tools/citygen.js`: `assets/world/cities.yaml` -> `data/cities.yaml`, `data/citizens.yaml`. A role's `sprite` may be a list (each head takes the next).
+- EQ dungeons (`docs/world/EQ-DUNGEONS.md`): `tools/eqtrace.py` (layout map → rows), `tools/eqmap.py SPEC` (a place's map from a spec in `assets/wip/eqdungeons/maps/`), `assets/wip/eqdungeons/square.sh PLACE...` (squarewalls written back; after eqmap), `node tools/legendlist.js PLACE...`, `tools/zonebook-shots.sh DIR place:letter...` and `node tools/zonebook.js notes/zonebook/book.js DIR out.html` (the zone book).
 - `node tools/bestiary.js notes/bestiary.html`: the bestiary page (local copy in `notes/`) (every art key, who wears it, where; SPRITES.md wanted rows and stock figures with a "?"). Republish to its link (HANDOFF.md).
 - After editing `assets/world/cities.yaml`: full `node tools/citygen.js` (not `--only`: names shift), `buildings.py` per
   town (`for t in moelra muulautlu edhavab insoma ixiumu sozhozengo zhomelonga iitanii isdi; do ~/.venvs/worldsim/bin/python

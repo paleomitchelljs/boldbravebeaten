@@ -66,3 +66,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **Dried keeper remade (2026-12-11):** 13 (balance 1079).
 **Zones (the user, 2026-12-16):** ≤ 500, `docs/world/ZONES.md`. Spent 216 (balance 528).
 **EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 175 (balance 904).
+**EQ dungeons (the user, 2026-12-17):** ≤ 500, `docs/world/EQ-DUNGEONS.md`. 10 pro sets, 91 objects: 333 spent (balance 528 → 195); 167 of the 500 kept for re-rolls after the user's look.

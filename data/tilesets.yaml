@@ -218,6 +218,11 @@ temple_court:
     liz_bones: [../front.png, 518, 149, 60, 49]
 
 
+    caz_bowl: [../eq/caz-props.png, 0, 0, 48, 41]
+    caz_cage: [../eq/caz-props.png, 52, 0, 36, 82]
+    caz_monument: [../eq/caz-props.png, 182, 0, 67, 89]
+    caz_shrine: [../eq/caz-props.png, 253, 0, 64, 65]
+    caz_totem: [../eq/caz-props.png, 321, 0, 34, 128]
 # The walk along the top of the gate wall: plain paving, the same walls (chained from the court's), the same pieces.
 temple_walltop:
   doorsInWall: true
@@ -336,6 +341,11 @@ temple_maze:
     door_south: [temple-doors.png, 364, 0, 44, 84, 10, 2]
     door_west: [temple-doors.png, 906, 0, 70, 52, -6, 6]
 
+    caz_bowl: [../eq/caz-props.png, 0, 0, 48, 41]
+    caz_cage: [../eq/caz-props.png, 52, 0, 36, 82]
+    caz_monument: [../eq/caz-props.png, 182, 0, 67, 89]
+    caz_shrine: [../eq/caz-props.png, 253, 0, 64, 65]
+    caz_totem: [../eq/caz-props.png, 321, 0, 34, 128]
 # The sewers (assets/wip/temple-sewer/): rank green water with the walkway raised over it on a slimy lip, walls of
 # dark stone streaked with slime. The wall sheet's lower ground is transparent, so a wall stands in water as well as on
 # the walkway. Bridges are planks laid over the water.
@@ -396,6 +406,11 @@ temple_sewer:
     shaft: [sewer-props.png, 0, 0, 64, 64]
     drain: [sewer-props.png, 68, 0, 64, 64]
 
+    caz_bowl: [../eq/caz-props.png, 0, 0, 48, 41]
+    caz_cage: [../eq/caz-props.png, 52, 0, 36, 82]
+    caz_monument: [../eq/caz-props.png, 182, 0, 67, 89]
+    caz_shrine: [../eq/caz-props.png, 253, 0, 64, 65]
+    caz_totem: [../eq/caz-props.png, 321, 0, 34, 128]
 # The ritual chamber: dark teal marble round a shallow pool, walls of dusky rose stone with niches (the user's
 # reference, assets/ideas/refs/ritual-chamber-reference.png).
 temple_ritual:
@@ -447,6 +462,11 @@ temple_ritual:
     pyramid: [ritual-props.png, 116, 0, 60, 87]
     stair_up: [ritual-props.png, 180, 0, 74, 117]
 
+    caz_bowl: [../eq/caz-props.png, 0, 0, 48, 41]
+    caz_cage: [../eq/caz-props.png, 52, 0, 36, 82]
+    caz_monument: [../eq/caz-props.png, 182, 0, 67, 89]
+    caz_shrine: [../eq/caz-props.png, 253, 0, 64, 65]
+    caz_totem: [../eq/caz-props.png, 321, 0, 34, 128]
 # The palace: dark slate floors, smooth sandy plastered walls hung with masks and banners, a raised dais for the
 # throne (the user's references, assets/ideas/refs/palace-*.png).
 temple_palace:
@@ -513,6 +533,11 @@ temple_palace:
     palace_gate: [temple-doors.png, 976, 0, 140, 52, -64, 6]
     stair_down: [temple-doors.png, 1276, 0, 88, 104, -12, -16]
 
+    caz_bowl: [../eq/caz-props.png, 0, 0, 48, 41]
+    caz_cage: [../eq/caz-props.png, 52, 0, 36, 82]
+    caz_monument: [../eq/caz-props.png, 182, 0, 67, 89]
+    caz_shrine: [../eq/caz-props.png, 253, 0, 64, 65]
+    caz_totem: [../eq/caz-props.png, 321, 0, 34, 128]
 # Outside (the user, 2026-11-01; assets/wip/outside/): the village and the swamp before the temple share the temple
 # court's jungle grass, each with a PixelLab corner set chained to it (a dirt path, swamp water) and a jungle edge
 # round the map. Props: one strip of PixelLab objects (buildings, landmarks, village things).
@@ -3176,3 +3201,445 @@ zhomelonga:
     zh_wall_v_n: [zh_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     zh_workshop: [zh_workshop.png, 0, 0, 320, 354, 0, -279]
     # <<< tools/buildings.py
+
+# Exeomo after Solusek's Eye and Nagafen's Lair: ember_basalt regraded (assets/wip/eqdungeons/solgrade.py).
+eq_sol:
+  doorsInWall: true
+  cell: 64
+  dir: art/worldtiles/eq/sol/
+  floor: rock
+  terrains:
+    # Lava moves (assets/wip/lava/build.py): one seamless surface eight squares a side, 24 frames, bubbling and roiling;
+    # now and then a spurt from a square well inside a pool.
+    lava: {color: "#d0461a", anim: {sheet: lava-anim.png, size: 512, frames: 24, cols: 4, fps: 6, spurt: [lava-spurt.png, 48, 96, 16, 12], every: 10}}
+    # The floor is the upper ground of a corner set over the lava, so its edge breaks off round any lava beside it;
+    # `cut` is that sheet with the lava cut away, drawn over the moving lava. Second pass (the user, 2026-11-07;
+    # assets/wip/cinder/): the warm umber caves of the old goblin-cave screenshots, with cave clutter scattered over it.
+    rock:
+      color: "#6a4e34"
+      wang: lava-floor.png
+      over: lava
+      cut: lava-floor-cut.png
+      # rocks, cracks aglow, rubble, pebbles, ore, stalagmites, embers, crystals, coal, fungus, bones, a skull, a vent
+      decor: {density: 0.55, clump: 5, flip: true, spread: 8, pieces: [["cave-decor.png", 0, 0, 29, 23], ["cave-decor.png", 64, 0, 35, 30], ["cave-decor.png", 128, 0, 36, 31], ["cave-decor.png", 192, 0, 32, 27], ["cave-decor.png", 256, 0, 32, 30], ["cave-decor.png", 320, 0, 23, 33], ["cave-decor.png", 384, 0, 34, 22], ["cave-decor.png", 448, 0, 30, 29], ["cave-decor.png", 512, 0, 26, 34], ["cave-decor.png", 576, 0, 36, 36], ["cave-decor.png", 640, 0, 29, 26], ["cave-decor.png", 704, 0, 27, 26], ["cave-decor.png", 768, 0, 30, 28], ["cave-decor.png", 832, 0, 26, 20], ["cave-decor.png", 896, 0, 34, 36], ["cave-decor.png", 960, 0, 30, 27], ["cave-decor.png", 1088, 0, 35, 29], ["cave-decor.png", 1152, 0, 20, 20], ["cave-decor.png", 0, 0, 29, 23], ["cave-decor.png", 192, 0, 32, 27]]}
+    rubble: {color: "#5a4430", alpha: 0.4, decor: {density: 1.2, edge: true, spread: 10, pieces: [["cave-decor.png", 128, 0, 36, 31], ["cave-decor.png", 0, 0, 29, 23], ["cave-decor.png", 192, 0, 32, 27], ["cave-decor.png", 768, 0, 30, 28]]}}
+    steps: {color: "#6a5038", alpha: 0.5}
+    bridge: {color: "#5e4a3a"}
+    murderhole: {color: "#181210"}
+    wall:
+      color: "#2a1e16"
+      wang: mine-wall.png
+      over: rock
+      # on the faces: torches, the goblins' red banners and swags, carved gold glyphs and runes, a lava seep, mine
+      # timbers, a shelf of pots, a skull shield, chains, painted hands, a hanging lantern
+      faces: {density: 0.3, drop: 2, band: [-60, 56], pieces: [["cave-wall.png", 0, 0, 18, 58, -60], ["cave-wall.png", 64, 0, 50, 62, -64], ["cave-wall.png", 128, 0, 60, 51, -64], ["cave-wall.png", 192, 0, 48, 49, -56], ["cave-wall.png", 320, 0, 42, 64, -64], ["cave-wall.png", 384, 0, 58, 53, -54], ["cave-wall.png", 448, 0, 54, 28, -40], ["cave-wall.png", 512, 0, 36, 52, -56], ["cave-wall.png", 576, 0, 26, 56, -62], ["cave-wall.png", 640, 0, 49, 55, -58], ["cave-wall.png", 704, 0, 24, 59, -60], ["cave-wall.png", 768, 0, 18, 59, -60], ["cave-wall.png", 832, 0, 26, 55, -62], ["cave-wall.png", 896, 0, 40, 58, -62], ["cave-wall.png", 0, 0, 18, 58, -60], ["cave-wall.png", 704, 0, 24, 59, -60]]}
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+  props:
+    # The kobold dens (assets/wip/ember/kobolds/build.py): pools, mats, trophies, the obsidian throne and workings.
+    k_pool: ["../../ember/kobold-props.png", 6, 14, 52, 50]
+    k_pool_long: ["../../ember/kobold-props.png", 65, 18, 62, 46]
+    k_mat: ["../../ember/kobold-props.png", 131, 22, 58, 42]
+    k_refuse: ["../../ember/kobold-props.png", 196, 12, 56, 52]
+    k_statue: ["../../ember/kobold-props.png", 268, 5, 40, 59]
+    k_mandibles: ["../../ember/kobold-props.png", 322, 10, 60, 54]
+    k_skulls: ["../../ember/kobold-props.png", 387, 3, 58, 61]
+    k_throne: ["../../ember/kobold-props.png", 457, 12, 46, 52]
+    k_brazier: ["../../ember/kobold-props.png", 520, 14, 48, 50]
+    k_bench: ["../../ember/kobold-props.png", 579, 18, 58, 46]
+    k_shards: ["../../ember/kobold-props.png", 643, 21, 58, 43]
+    k_crate: ["../../ember/kobold-props.png", 711, 23, 50, 41]
+    k_trough: ["../../ember/kobold-props.png", 772, 32, 56, 32]
+    k_chain: ["../../ember/kobold-props.png", 841, 15, 46, 49]
+    k_box: ["../../ember/kobold-props.png", 902, 21, 52, 43]
+    k_mobile: ["../../ember/kobold-props.png", 964, 17, 56, 47]
+    portcullis: [../../ember/props.png, 0, 0, 64, 64]
+    throne: [../../ember/props.png, 64, 0, 64, 64]
+    brazier: [../../ember/props.png, 128, 0, 64, 64]
+    bar: [../../ember/props.png, 192, 0, 64, 64]
+    bunk: [../../ember/props.png, 256, 0, 64, 64]
+    table: [../../ember/props.png, 320, 0, 64, 64]
+    maptable: [../../ember/props.png, 384, 0, 64, 64]
+    cart: [../../ember/props.png, 448, 0, 64, 64]
+    ore: [../../ember/props.png, 512, 0, 64, 64]
+    barrel: [../../ember/props.png, 576, 0, 64, 64]
+    crates: [../../ember/props.png, 640, 0, 64, 64]
+    winch: [../../ember/props.png, 704, 0, 64, 64]
+    forge: [../../ember/props.png, 768, 0, 64, 64]
+    rack: [../../ember/props.png, 832, 0, 64, 64]
+    cage: [../../ember/props.png, 896, 0, 64, 64]
+    rubble: [../../ember/props.png, 960, 0, 64, 64]
+    door_locked: [../../ember/props.png, 0, 0, 64, 64]
+    # Doors cut to fit this wall, one for each side a doorway opens on, plain and locked (assets/wip/doors/).
+    door_south: [../../ember/doors.png, 0, 0, 52, 104, 6, -8]
+    door_east: [../../ember/doors.png, 54, 0, 76, 72, -6, -4]
+    door_west: [../../ember/doors.png, 132, 0, 76, 72, -6, -4]
+    door_north: [../../ember/doors.png, 210, 0, 76, 72, -6, -8]
+    door_locked_south: [../../ember/doors.png, 288, 0, 52, 104, 6, -8]
+    door_locked_east: [../../ember/doors.png, 342, 0, 76, 72, -6, -4]
+    door_locked_west: [../../ember/doors.png, 420, 0, 76, 72, -6, -4]
+    door_locked_north: [../../ember/doors.png, 498, 0, 76, 72, -6, -8]
+    portcullis_east: [../../ember/doors.png, 576, 0, 76, 72, -6, -4]
+    portcullis_west: [../../ember/doors.png, 654, 0, 76, 72, -6, -4]
+    portcullis_north: [../../ember/doors.png, 732, 0, 76, 72, -6, -8]
+    # Traps (assets/wip/traps/build.py), found by every tileset through the props fallback: a trap's `sprite` names
+    # one; `_still` is it sprung or disarmed, `_hint` a found pit not yet sprung.
+    blade: [../../traps.png, 0, 0, 172, 98, -54, -34, 16, 12]
+    blade_still: [../../traps.png, 2756, 0, 172, 98, -54, -34]
+    spiketrap: [../../traps.png, 2932, 0, 46, 68, null, null, 16, 8]
+    spiketrap_still: [../../traps.png, 3672, 0, 46, 68]
+    vent: [../../traps.png, 3722, 0, 46, 99, null, null, 16, 10]
+    vent_still: [../../traps.png, 4462, 0, 46, 99]
+    pit: [../../traps.png, 4512, 0, 46, 46]
+    pit_still: [../../traps.png, 4562, 0, 46, 46]
+    pit_hint: [../../traps.png, 4612, 0, 46, 46]
+    # Outside the mine (the Black Hills): the mine mouth and a goblin totem, from the outdoor strip.
+    minemouth: [../../front.png, 1387, 0, 122, 147]
+    totem: [../../front.png, 1511, 0, 58, 121]
+    # Goblin mine clutter (assets/wip/front/).
+    gob_cart: [../../front.png, 580, 149, 56, 49]
+    gob_tools: [../../front.png, 638, 149, 58, 59]
+    gob_ore: [../../front.png, 698, 149, 56, 56]
+    gob_powder: [../../front.png, 756, 149, 56, 50]
+    gob_junk: [../../front.png, 814, 149, 59, 53]
+    gob_mushrooms: [../../front.png, 875, 149, 44, 41]
+    gob_sacks: [../../front.png, 921, 149, 62, 58]
+    gob_timber: [../../front.png, 985, 149, 64, 88]
+    gob_pot: [../../front.png, 1051, 149, 59, 44]
+    # Second pass (assets/wip/cinder/): cave clutter and a brazier with its flames.
+    fire_brazier: [cave-wall.png, 256, 0, 43, 59]
+    cl_pickaxe: [cave-clutter.png, 0, 0, 34, 34]
+    cl_coins: [cave-clutter.png, 64, 0, 31, 22]
+    cl_pot: [cave-clutter.png, 128, 0, 30, 33]
+    cl_helm: [cave-clutter.png, 192, 0, 31, 30]
+    cl_sack: [cave-clutter.png, 256, 0, 29, 35]
+    cl_wheel: [cave-clutter.png, 320, 0, 34, 33]
+    cl_crate: [cave-clutter.png, 384, 0, 34, 32]
+    cl_ladder: [cave-clutter.png, 448, 0, 36, 37]
+    cl_lantern: [cave-clutter.png, 512, 0, 22, 37]
+    cl_anvil: [cave-clutter.png, 576, 0, 36, 32]
+    cl_rope: [cave-clutter.png, 640, 0, 36, 28]
+    cl_spears: [cave-clutter.png, 704, 0, 36, 37]
+    cl_hammer: [cave-clutter.png, 768, 0, 34, 34]
+    cl_bucket: [cave-clutter.png, 832, 0, 29, 32]
+    cl_boots: [cave-clutter.png, 896, 0, 34, 33]
+    cl_junk: [cave-clutter.png, 960, 0, 36, 35]
+    sol_cart: [../sol-props.png, 0, 0, 76, 56]
+    sol_cell: [../sol-props.png, 80, 0, 77, 85]
+    sol_divan: [../sol-props.png, 161, 0, 54, 32]
+    sol_dragonstatue: [../sol-props.png, 219, 0, 78, 122]
+    sol_gianttable: [../sol-props.png, 377, 0, 114, 72]
+    sol_gobtable: [../sol-props.png, 495, 0, 55, 46]
+    sol_hoard: [../sol-props.png, 554, 0, 111, 65]
+    sol_spire: [../sol-props.png, 669, 0, 55, 91]
+    sol_toolrack: [../sol-props.png, 728, 0, 48, 67]
+    sol_wrapped: [../sol-props.png, 780, 0, 62, 27]
+# The Black Hills outside the mine (the user, 2026-11-07: rocky hills and mounds of basalt and old flows; prompts and
+# build in assets/wip/cinder/): grey-brown ash, cooled black flows you can walk over, the mine's own brown floor as the
+# trodden way to its mouth, lava under a crusted bank, and basalt hills climbing in two rings (hill, crag; the summit
+# repeats the crag).
+
+# EQ dungeons: generated (assets/wip/eqdungeons/tilesets.py). Do not edit by hand.
+# Drowned Ingouma 3-4 after Lower Guk: mossy flagstones, jade water channels, cobble walls. Built by assets/wip/eqdungeons/ (README).
+eq_guk:
+  cell: 64
+  dir: art/worldtiles/eq/
+  floor: stone
+  terrains:
+    water: {color: "#1d4023", decor: {density: 0.12, clump: 5, flip: true, pieces: [[guk-props.png, 546, 0, 37, 32]]}}
+    shallows: {color: "#2e4a2a", tile: guk-shallows.png}
+    stone: {color: "#434527", wang: guk-floor.png, over: water, decor: {density: 0.14, clump: 4, flip: true, pieces: [[guk-props.png, 132, 0, 43, 40], [guk-props.png, 695, 0, 56, 48], [guk-props.png, 587, 0, 42, 41], [guk-props.png, 633, 0, 58, 56]]}}
+    dais: {color: "#434527", tile: guk-up.png}
+    bridge: {color: "#5c4a32", wang: ../temple/sewer-deck.png, over: water, apart: true}
+    wall:
+      color: "#2d1f08"
+      wang: guk-wall.png
+      over: stone
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[guk-props.png, 432, 0, 36, 58, -50], [guk-props.png, 472, 0, 18, 43, -35]]}
+  props:
+    guk_altar: [guk-props.png, 0, 0, 88, 58]
+    guk_barrel: [guk-props.png, 92, 0, 36, 51]
+    guk_bones: [guk-props.png, 132, 0, 43, 40]
+    guk_brazier: [guk-props.png, 179, 0, 48, 43]
+    guk_brazier_tall: [guk-props.png, 231, 0, 38, 90]
+    guk_cage: [guk-props.png, 273, 0, 61, 92]
+    guk_deadfrog: [guk-props.png, 338, 0, 90, 49]
+    guk_idol: [guk-props.png, 494, 0, 48, 87]
+    guk_lilypads: [guk-props.png, 546, 0, 37, 32]
+    guk_mushrooms: [guk-props.png, 587, 0, 42, 41]
+    guk_planks: [guk-props.png, 633, 0, 58, 56]
+    guk_slime: [guk-props.png, 695, 0, 56, 48]
+    guk_throne: [guk-props.png, 755, 0, 115, 122]
+    guk_well: [guk-props.png, 874, 0, 90, 90]
+
+# Omomi lower town after Veksar: slimed grey-green slabs, black water, niche walls. Built by assets/wip/eqdungeons/ (README).
+eq_vek:
+  cell: 64
+  dir: art/worldtiles/eq/
+  floor: stone
+  terrains:
+    water: {color: "#0c0f1f"}
+    shallows: {color: "#1f3130", tile: vek-shallows.png}
+    stone: {color: "#4c5645", wang: vek-floor.png, over: water, decor: {density: 0.14, clump: 4, flip: true, pieces: [[vek-props.png, 604, 0, 58, 39]]}}
+    dais: {color: "#4c5645", tile: vek-up.png}
+    bridge: {color: "#5c4a32", wang: ../temple/sewer-deck.png, over: water, apart: true}
+    wall:
+      color: "#263128"
+      wang: vek-wall.png
+      over: stone
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[vek-props.png, 264, 0, 22, 55, -47], [vek-props.png, 244, 0, 16, 31, -23]]}
+  props:
+    vek_anchor: [vek-props.png, 0, 0, 51, 68]
+    vek_column: [vek-props.png, 55, 0, 42, 122]
+    vek_column_fallen: [vek-props.png, 101, 0, 93, 39]
+    vek_deadplant: [vek-props.png, 198, 0, 42, 53]
+    vek_fountain: [vek-props.png, 290, 0, 100, 81]
+    vek_lamppole: [vek-props.png, 394, 0, 24, 106]
+    vek_planks: [vek-props.png, 422, 0, 88, 69]
+    vek_rubble: [vek-props.png, 514, 0, 86, 50]
+    vek_slime: [vek-props.png, 604, 0, 58, 39]
+    vek_stall: [vek-props.png, 666, 0, 92, 90]
+    vek_statue: [vek-props.png, 762, 0, 52, 101]
+    vek_steps: [vek-props.png, 818, 0, 85, 86]
+    vek_tree: [vek-props.png, 907, 0, 108, 119]
+    vek_wreck: [vek-props.png, 1019, 0, 99, 60]
+
+# Ngoumigami after Kaesora: earth cavern (∷), green marble rooms (.), layered rock walls. Built by assets/wip/eqdungeons/ (README).
+eq_kae:
+  cell: 64
+  dir: art/worldtiles/eq/
+  floor: marble
+  terrains:
+    floor: {color: "#433c2b", tile: kae-low.png, decor: {density: 0.12, clump: 5, flip: true, pieces: [[kae-props.png, 473, 0, 82, 58], [kae-props.png, 308, 0, 14, 14]]}}
+    shallows: {color: "#3a3b37", tile: kae-shallows.png}
+    marble: {color: "#84866b", wang: kae-floor.png, over: floor, decor: {density: 0.14, clump: 4, flip: true, pieces: [[kae-props.png, 308, 0, 14, 14], [kae-props.png, 49, 0, 61, 43]]}}
+    dais: {color: "#84866b", tile: kae-up.png}
+    wall:
+      color: "#343738"
+      wang: kae-wall.png
+      over: marble
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[kae-props.png, 150, 0, 38, 65, -56], [kae-props.png, 192, 0, 37, 52, -44]]}
+  props:
+    kae_bookcase: [kae-props.png, 0, 0, 45, 84]
+    kae_bookpile: [kae-props.png, 49, 0, 61, 43]
+    kae_chair: [kae-props.png, 114, 0, 32, 66]
+    kae_lamp: [kae-props.png, 233, 0, 15, 100]
+    kae_lectern: [kae-props.png, 252, 0, 52, 84]
+    kae_pages: [kae-props.png, 308, 0, 14, 14]
+    kae_pew: [kae-props.png, 326, 0, 98, 41]
+    kae_pillar: [kae-props.png, 428, 0, 41, 121]
+    kae_rocks: [kae-props.png, 473, 0, 82, 58]
+    kae_sarcophagus: [kae-props.png, 559, 0, 78, 39]
+    kae_sealdoor: [kae-props.png, 641, 0, 42, 42]
+    kae_table: [kae-props.png, 687, 0, 102, 59]
+    kae_totem: [kae-props.png, 793, 0, 29, 122]
+    kae_web: [kae-props.png, 826, 0, 64, 58]
+
+# Shegambea after City of Mist: slate halls (.), moss courts (,), pale limestone walls. Built by assets/wip/eqdungeons/ (README).
+eq_mist:
+  cell: 64
+  dir: art/worldtiles/eq/
+  floor: slate
+  terrains:
+    grass: {color: "#274924", tile: mist-low.png, decor: {density: 0.12, clump: 5, flip: true, pieces: [[mist-props.png, 310, 0, 89, 36]]}}
+    shallows: {color: "#3e5f33", tile: mist-shallows.png}
+    slate: {color: "#676b4e", wang: mist-floor.png, over: grass}
+    dais: {color: "#676b4e", tile: mist-up.png}
+    wall:
+      color: "#a59c8a"
+      wang: mist-wall.png
+      over: slate
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[mist-props.png, 67, 0, 36, 65, -56], [mist-props.png, 107, 0, 17, 44, -36]]}
+  props:
+    mist_cot: [mist-props.png, 0, 0, 63, 48]
+    mist_fungusbed: [mist-props.png, 128, 0, 76, 59]
+    mist_jars: [mist-props.png, 208, 0, 60, 51]
+    mist_lamppost: [mist-props.png, 272, 0, 34, 102]
+    mist_mist: [mist-props.png, 310, 0, 89, 36]
+    mist_rug: [mist-props.png, 403, 0, 86, 46]
+    mist_statue: [mist-props.png, 493, 0, 50, 120]
+    mist_table: [mist-props.png, 547, 0, 81, 42]
+    mist_throne: [mist-props.png, 632, 0, 79, 104]
+
+# Lost temple sewers, maze, deep after Cazic-Thule: tan sandstone, teal cisterns, sandstone walls. Built by assets/wip/eqdungeons/ (README).
+eq_caz:
+  cell: 64
+  dir: art/worldtiles/eq/
+  floor: stone
+  terrains:
+    water: {color: "#214640"}
+    shallows: {color: "#30524f", tile: caz-shallows.png}
+    stone: {color: "#a0946a", wang: caz-floor.png, over: water}
+    dais: {color: "#a0946a", tile: caz-up.png}
+    bridge: {color: "#5c4a32", wang: ../temple/sewer-deck.png, over: water, apart: true}
+    wall:
+      color: "#5f593a"
+      wang: caz-wall.png
+      over: stone
+      cliff:
+        - [2, 2, ".....00..00....."]
+        - [3, 2, ".....00..01....."]
+        - [1, 4, ".....00..11....."]
+        - [2, 4, ".....00..10....."]
+        - [3, 3, ".00..01..01....."]
+        - [3, 4, ".....01..01....."]
+        - [0, 6, ".....11..11....."]
+        - [1, 0, ".11..10..10....."]
+        - [1, 1, ".....10..10....."]
+        - [0, 4, ".....10..11....."]
+        - [3, 6, ".....01..11....."]
+        - [1, 6, ".....11..12...0."]
+        - [3, 0, ".....11..22..00."]
+        - [1, 2, ".....10..20..00."]
+        - [1, 7, ".1...12..10....."]
+        - [3, 1, ".11..22..00....."]
+        - [1, 3, ".....20..00....."]
+        - [2, 0, ".....01..02..00."]
+        - [0, 0, ".....11..21..0.."]
+        - [2, 6, ".....10..21..01."]
+        - [2, 1, ".....02..00....."]
+        - [0, 1, "..1..21..01....."]
+        - [2, 7, ".10..21..01....."]
+        - [0, 2, ".....01..12..10."]
+        - [0, 3, ".01..12..10....."]
+      faces: {density: 0.3, drop: 3, band: [-32, 56], pieces: [[caz-props.png, 92, 0, 33, 47, -39], [caz-props.png, 129, 0, 33, 52, -44], [caz-props.png, 166, 0, 12, 60, -52]]}
+  props:
+    caz_bowl: [caz-props.png, 0, 0, 48, 41]
+    caz_cage: [caz-props.png, 52, 0, 36, 82]
+    caz_monument: [caz-props.png, 182, 0, 61, 104]
+    caz_shrine: [caz-props.png, 247, 0, 64, 65]
+    caz_totem: [caz-props.png, 315, 0, 34, 128]
+    shaft: [../temple/sewer-props.png, 0, 0, 64, 64]
+    drain: [../temple/sewer-props.png, 68, 0, 64, 64]
+    door: [../temple/court-props.png, 0, 0, 64, 61]
+    well: [../temple/court-props.png, 128, 0, 64, 61]
+    stair_up: [../temple/ritual-props.png, 180, 0, 74, 117]
+# EQ dungeons: end

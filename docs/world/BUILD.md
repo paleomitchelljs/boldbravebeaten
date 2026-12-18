@@ -28,6 +28,7 @@ Goals: `docs/GOALS.md` "World". Open items: `docs/ISSUES.md`. Full step text to 
 | 6.5 | Sprites (`docs/guide/SPRITES.md`): group 1, rows 1-2 done (258 gens); rows 3-4 wait on the user's ranking and budget | waiting |
 | 6.7 | Art pass roll-out (≤ 1000): mostly done by ART-IMPROVEMENT; close or name sets | waiting |
 | 6.9 | Zones (`ZONES.md`, the user, 2026-12-16, ≤ 500): 23 EQ zones as bands, canopies walkable, 6 grounds, 40 props; 216 spent. Waits on the user's look (P16) | doing |
+| 6.10 | EQ dungeons (`EQ-DUNGEONS.md`, the user, 2026-12-17, ≤ 500): six dungeons to six EQ zones (maps, tilesets, props), a quest a zone from two ways in, three linking quests, zone book. Waits on the user's look (P18); pace on the traced maps open | doing |
 | 6.8 | EQ biome pass (`ART-IMPROVEMENT.md` E, ≤ 600): E1-E3, E7, E8 done (jungle floor, desert sand, grass, road, hill, slate, 15 objects); E4-E6, E9 open; structure F1-F3 done (groves, clean edges, building grade), F4 replaced by granite cliffs (2026-12-16), F5-F6 open | doing |
 
 Per dungeon build pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks

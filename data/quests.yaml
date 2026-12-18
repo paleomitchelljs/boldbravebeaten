@@ -121,3 +121,109 @@ the_debt:
     - {text: "Find the 9741 contract.", done_when: {flag: contract_found}}
     - {text: "Read it aloud to Islag.", done_when: {flag: contract_read}}
   reward: {xp: 250, standing: {the_ledger: 10}, renown: 2}
+
+# EQ dungeons (docs/world/EQ-DUNGEONS.md): one quest a zone, each begun from either of two ways in; three that link
+# zones. Stages take any of the ways the plans already built (flags set by topics, notes, pacified groups).
+red_ledger:
+  name: The Red's Ledger
+  giver: factor_bulale
+  summary: "Exeomo's ore goes out on kobold backs by the Red's leave, and someone keeps count of who buys it. In by the Factor's gate on the Ore Road, or up Chief Mboa's chimney from the north rim."
+  stages:
+    - {text: "Get into the mine: the Factor's hire at the Counting-House, or Chief Mboa's leave to climb the chimney.", done_when: {any: [{flag: factor_hire}, {flag: mboa_leave}]}}
+    - {text: "Find the ledger the dead overseers still keep, behind a false vein off the pens.", done_when: {flag: overseers_ledger_read}}
+    - {text: "Get past the giants to the Deep Door: Brigsaavr's guest-right, Pavur's promise, or Thewe's vent-shaft from the lava lake.", done_when: {any: [{flag: brigsaavr_guest}, {flag: pavur_promise}, {flag: exeomo_vent_taken}]}}
+    - {text: "Stand in the Throat before Mutluzhulu.", done_when: {flag: arvir_at_dragon}}
+    - {text: "Put the ledger to the Red, or end the Red.", done_when: {any: [{flag: exeomo_red_asked}, {flag: dragon_lord_dead}]}}
+  reward: {xp: 600, renown: 4}
+
+drowned_names:
+  name: Names for the Wall
+  giver: umiwia
+  summary: "Under Ingouma the Drowned keep a Wall of every name the lake took, and a king who remembers why the ice came. Down the Down Stair from the Wading Streets, or in by the Last Door from the Tithe Road."
+  stages:
+    - {text: "Go down among the Drowned: the Down Stair to the Silt Halls, or the Last Door into the Deep Throne.", done_when: {any: [{flag: ig_wall_names}, {flag: ig_deep_entered}]}}
+    - {text: "Win the Drowned's patience: a song for the Choir, Iwomba's letters, Edembe bested, or Quiwo's truce.", done_when: {any: [{flag: ig_choir_song}, {flag: iwomba_letter}, {flag: ig_edembe_bested}, {flag: quiwo_truce}]}}
+    - {text: "Find what the living were never told: the bargain-tablet under the throne.", done_when: {flag: ig_tablet_read}}
+    - {text: "Hear the King's Memory.", done_when: {any: [{flag: ig_white_shape}, {flag: ig_knots_read}, {flag: ig_judgement}, {flag: ig_king_rests}]}}
+    - {text: "Carry the names back: to Umiwia at the Reed Wall, or to Ombuxe at the Wall of Names.", done_when: {flag: ig_names_told}}
+  reward: {xp: 500, standing: {froglok_return: 10, ingouma_drowned: 10}, renown: 3}
+
+the_examination:
+  name: The Examination
+  giver: sambuuz
+  summary: "Xalgoz rules the sunken library in death and examines whoever reaches his Lectern. By the Watch's seal down the Colony Shaft, or by the Burynai's way up from the Sea Cave."
+  stages:
+    - {text: "Find a way under the dunes: the Watch's seal at the Colony Shaft, or the Burynai's way in by the Sea Cave.", done_when: {any: [{flag: ng_watch_pass}, {flag: ng_burynai_ways}]}}
+    - {text: "Go down through the Strata, Keeping by Keeping.", done_when: {any: [{flag: ng_cistern_found}, {flag: ng_colony_laid}, {flag: ng_fever_dust}]}}
+    - {text: "Learn what the Far House keeps: the Letters of 8896, the slaying order, the ledger.", done_when: {any: [{flag: knows_letters_8896}, {flag: knows_slaying_order}, {flag: knows_ledger}]}}
+    - {text: "Come before the Lectern in the Sealed Stack.", done_when: {flag: ng_lectern_seen}}
+    - {text: "Pass the Examination, end it, or turn its keeper.", done_when: {any: [{flag: ng_examination_passed}, {flag: ng_exam_ended}, {flag: ng_name_given}, {flag: ewulonga_turned}]}}
+  reward: {xp: 600, renown: 4}
+
+strangers_eye:
+  name: The Stranger's Eye
+  giver: thaarnou
+  summary: "Ntaba's temple feeds its dead to something below and keeps an empty seat on its dais. Over the wall by Thaarnou's water-truce, or under it by the outfall from the Mother's Eye."
+  stages:
+    - {text: "Get inside the walls: Thaarnou's water-truce at the breach, or the outfall swim from the Mother's Eye.", done_when: {any: [{flag: thaarnou_water}, {flag: temple_outfall_in}]}}
+    - {text: "Climb to the palace and read the name on the empty dais.", done_when: {flag: ntaba_name_read}}
+    - {text: "Go below: Nyumbe's stair, or the drain grate in the sewers.", done_when: {any: [{flag: nyumbe_leads}, {flag: midwife_broken}]}}
+    - {text: "Still the Eater, or end it.", done_when: {any: [{flag: eater_stilled}, {flag: ntaba_eater_dead}]}}
+  reward: {xp: 400, renown: 3}
+
+false_lights:
+  name: False Lights
+  giver: omomi_smuggler
+  summary: "Wreckers hang false lights on Omomi's mole and leave what founders to the thing in the drowned market. Down the stair under the ruin, or in from the anchorage through the sea-arch."
+  stages:
+    - {text: "Get into the drowned lower town: the stair under the ruin, or a held breath through the sea-arch.", done_when: {any: [{flag: omo_ruin_stair}, {flag: omo_arch_in}]}}
+    - {text: "Find the Lamp-Men's stash.", done_when: {flag: lampmen_stash_found}}
+    - {text: "Deal with what lives in the black water, or read the temple-house's plague list and leave it be.", done_when: {any: [{flag: omomi_beast_dead}, {flag: omo_temple_read}]}}
+    - {text: "Tell the smuggler at the mole.", done_when: {flag: omo_told}}
+  reward: {gold: 120, xp: 250, renown: 2}
+
+the_audience:
+  name: The Audience
+  giver: lantern_watcher
+  summary: "Venril Sathir keeps court among nine thousand dead in Shegambea's Green Hall. By the Petition Gate and its customs, or up the old drains through the Fever Gardens."
+  stages:
+    - {text: "Get into the Green Hall: the Petition Gate's customs, the Marshal's Right, or up the drains through the Fever Gardens.", done_when: {any: [{flag: sg_customs_known}, {flag: sg_marshal_right}, {flag: sg_gardens_seen}]}}
+    - {text: "Be received: guest-right from the Governor or the Marshal, or a Patient's token.", done_when: {any: [{flag: sg_guest}, {flag: sg_patient_token}]}}
+    - {text: "Read the Archive of the Dead.", done_when: {flag: sg_archive_read}}
+    - {text: "Answer Venril: serve, name the heir, name the Register, keep the Compact, or take the mother-culture.", done_when: {any: [{flag: sg_serves_venril}, {flag: sg_heir_named}, {flag: sg_register_named}, {flag: sg_compact}, {flag: sg_culture_taken}]}}
+  reward: {xp: 700, renown: 4}
+
+# Linking narratives.
+three_witnesses:
+  name: Three Witnesses
+  giver: xalgoz_npc
+  summary: "No power knows the whole secret. A tablet in the sunken library, a drowned froglok king, and a dragon that served the Ring and broke with it each hold a part."
+  stages:
+    - {text: "Hear the library's witness: the slaying order and the name the tablet keeps (Ngoumigami).", done_when: {any: [{flag: knows_slaying_order}, {flag: first_slain_name}, {flag: ng_name_given}]}}
+    - {text: "Hear the drowned king's witness: the bargain-tablet and the white shape on the ice (Ingouma).", done_when: {any: [{flag: ig_tablet_read}, {flag: ig_white_shape}]}}
+    - {text: "Hear the dragon's witness: the White, in the ice fortress.", done_when: {flag: white_confession}}
+    - {text: "Put the three before a power that can act on them: Quxamba's Judgement, or the Red in the Throat.", done_when: {any: [{flag: ig_judgement}, {flag: exeomo_red_asked}]}}
+  reward: {xp: 1200, renown: 8}
+
+rite_of_rest:
+  name: The Rite of Rest
+  giver: old_mazi
+  summary: "Ntaba's going-song has one verse for dead who will not lie down. Sung with their names it lays them down whole. The Drowned's names are on Ingouma's Wall; Shegambea's dead need a roll of their own."
+  stages:
+    - {text: "Learn the last verse of the going-song from Old Mazi (the lost temple). She teaches only the trusted, and only while the Eater lives.", done_when: {flag: rest_rite_learned}}
+    - {text: "Take the Drowned's names from the Wall of Names under Ingouma.", done_when: {any: [{flag: ig_wall_names}, {flag: ig_wall_copied}]}}
+    - {text: "Sing the Drowned down, hall by hall, or Quxamba himself.", done_when: {any: [{flag: ig_drowned_sung}, {flag: ig_king_rests}]}}
+    - {text: "Find a roll for Shegambea's dead: the Archive of the Dead in the Green Hall.", done_when: {any: [{flag: sg_archive_read}, {flag: sg_register_named}]}}
+    - {text: "Offer Venril the Rite.", done_when: {flag: sg_rest_offered}}
+  reward: {xp: 1000, standing: {ingouma_drowned: 15}, renown: 6}
+
+fever_road:
+  name: The Fever's Road
+  giver: asmshara
+  summary: "Fever sleeps in the Plague Layer under the dunes, Omomi died of it, and under the Green Hall pale fungus grows on plague-dead. Asmshara wants to know whether the dying she nurses were sent their deaths."
+  stages:
+    - {text: "Find where the fever sleeps: the Plague Layer of Ngoumigami.", done_when: {any: [{flag: ng_fever_dust}, {flag: ng_fever_known}]}}
+    - {text: "Read Omomi's plague list in the drowned temple-house.", done_when: {flag: omo_temple_read}}
+    - {text: "Find the Fever Gardens under Shegambea's Green Hall.", done_when: {flag: sg_gardens_seen}}
+    - {text: "Take the mother-culture (a weapon, or the start of a cure), or ask Venril what he sent.", done_when: {any: [{flag: sg_culture_taken}, {flag: fever_venril_asked}]}}
+  reward: {xp: 800, renown: 5}

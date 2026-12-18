@@ -3,6 +3,76 @@
 # use their doors, traps, locks, sleepers and quest chains. tests/legacy.js merges this over the loaded content.
 
 places:
+  # The lost temple's sewer before the EQ redraw (2026-12-17): the AI-path and M7 tests stand on its bridge and canal.
+  old_sewer:
+    name: The Sewers
+    kind: dungeon
+    blurb: Rank water under the temple. Slimed walkways, plank bridges, and things that live in both.
+    level: 2
+    look: {wall: "#46503f", floor: "#3a4436", ceiling: "#101810", fog: "#060a06", torch: 1, tileset: temple_sewer}
+    # A main channel from under the gatehouse east to a cistern, where a ring of planks runs round the drain down to the
+    # ritual chamber; branches from under the labyrinth's well (south) and the pyramid's (north-east). The walkways stop
+    # on one side or the other, so the bridges are the way through. Laid out with a throwaway script, then checked that
+    # every walkway is reached from the shaft.
+    map:
+      - "##################################################"
+      - "##################################################"
+      - "##################################################"
+      - "###.....###########################.._...#########"
+      - "###.....###########################._P_..#########"
+      - "##......###########################.._...#########"
+      - "##..G...........##..........#######....~..########"
+      - "##..............##..........########..~~~.########"
+      - "###.............##..........########..~~~.########"
+      - "####....~~~~=~~~~~~~~=~~~........####.~~~.########"
+      - "#######.~~~~=~~~~~~~~=~~~~~......####.~~~.########"
+      - "#######.....=~~~~~~~~=..~~~~~.........~~~.########"
+      - "#######.......k........~~~~~~~~.b.....~~~.########"
+      - "#######............#...~~###~~~~......~~~...######"
+      - "#######..~~.########...~~####~~~~...~~~~~...######"
+      - "#######..~~.#######...~~~#####~~~~~~~~~~~~~..#####"
+      - "#######.a~~.#######...~~#######o~~~=======~..#####"
+      - "######...~~...####...~~~#######..~~=======~~..####"
+      - "######..==...C####...~~########..~~==~~~==~~..####"
+      - "######..~~.#..###...~~~########.g=====X~====..####"
+      - "######..~~.######...~~~~#######..~~==~~~==~~..####"
+      - "######..~~~######...~~~########..~~=======~~..####"
+      - "#######..~~######....~~#########..~=======~~...###"
+      - "#######..~~#######...~~#########..~~~~~~~~~~~..###"
+      - "#######...~~######...~~~#########...~~~~~..~~..###"
+      - "########..~~#######...~~##########.........~~~..##"
+      - "########..~~~.#####...~~############.....###~~..##"
+      - "#########..~..####...~~~####################~~~.##"
+      - "#########.....####...~~~####################.~~.##"
+      - "##########...#####.._~~################.....r.O.##"
+      - "##################._L~~################.........##"
+      - "##################.._~~################.......####"
+      - "##################################################"
+      - "##################################################"
+    legend:
+      o: {kind: chest, label: "A mason's chest, half sunk in the silt", loot: mason_chest, tn: 4}
+      G: {kind: stairs, to: old_sewer, at: O, up: true, sprite: shaft, label: "Rungs up to the grate in the court"}
+      L: {kind: note, on: "_", label: "Under the labyrinth's well", text: "A shaft of grey light falls from far above. There is no climbing back up it."}
+      P: {kind: note, on: "_", label: "The source grating", text: "Warm water pours through bronze bars from under the pyramid. The bars are the builders', and they hold."}
+      O: {kind: stairs, to: old_sewer, at: G, sprite: none, label: "The outfall: a swim out into the Mother's Eye"}
+      C: {kind: chest, label: "A rotten crate wedged in the alcove", loot: strongbox, tn: 8}
+      r: {kind: monster, encounter: rats, label: "Something white in the dead end"}
+      g: {kind: monster, encounter: golem, label: "Goblins digging where the planks begin"}
+      a: {kind: monster, encounter: gator, label: "A log in the channel"}
+      k: {kind: monster, encounter: hunter, label: "The youngest clutch, hunting"}
+      b: {kind: monster, encounter: gators, label: "Ripples in the water"}
+      X: {kind: drop, to: temple_ritual, at: D, sprite: drain, on: "=", label: "A great grate over the drain, rusted half through", text: "The grate gives under your weight. You fall through the dark with the sewer water and come down in a shallow pool."}
+    encounters:
+      rats: {foes: [{monster: blindCrawler, n: 4}], text: "The nest comes alive on the vibration of your feet: blind white crawlers as long as a spear."}
+      golem: {foes: [{monster: goblinMiner}, {monster: goblinMiner}], peaceFlags: [thaarnou_water], text: "Thaarnou's diggers, nearly through to the court, drop picks for knives."}
+      gator: {foes: [{monster: alligator}], text: "The log in the channel opens its eyes, and its jaws."}
+      gators: {foes: [{monster: alligator, n: 2}], text: "Two alligators slide up out of the water onto the walkway."}
+      hunter: {foes: [{monster: suracaylSkink}, {monster: suracaylSkink, sprite: {art: lizardfolk-alt-purple}}], text: "Two Suracayl skinks crouched over a dead rat look up, and come at you along the walkway."}
+    wandering:
+      - {w: 1, foes: [{monster: blindCrawler, n: 3}], text: "The walkway trembles under you, and the crawlers come for the tremor."}
+      - {w: 1, foes: [{monster: alligator}], text: "Something heavy comes up out of the water."}
+      - {w: 4, nothing: true}
+    secrets: []
   undercroft_1:
     name: The Undercroft
     kind: dungeon

@@ -460,6 +460,9 @@
       c.st.done = true;
       ev.push({ type: 'note', text: c.def.text });
       if (c.def.sets) for (const f of c.def.sets) W.setFlag(world, f);
+      // A clue found on the ground can start a quest (a second way into it: docs/world/EQ-DUNGEONS.md).
+      if (c.def.starts) { const l = W.startQuest(world, c.def.starts); if (l) ev.push({ type: 'log', text: l, cls: 'quest' }); }
+      updateQuests(world, ev);
     } else if ((c.kind === 'stairs' && !edgeWay(world.place, x, y)) || c.kind === 'drop') {
       ev.push({ type: 'stairs', def: c.def, x, y });
     } else if (c.kind === 'enter') {

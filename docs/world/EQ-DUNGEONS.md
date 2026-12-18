@@ -1,0 +1,70 @@
+# EQ dungeons
+
+The user, 2026-12-17: six EverQuest dungeons' synopses (`~/Dropbox/Personal/eq/zones/synopses/`, local) to the nearest
+built dungeons: maps, layout, decor, palette; a quest a zone, playable from two ways in; three narratives that link
+zones; a TTRPG write-up a zone (screenshots, monster cards). Budget ≤ 500 PixelLab. The bible keeps the content
+(rooms, people, plot); EQ gives the form (shape, decor, palette).
+
+## Mapping
+| EQ zone | Dungeon | Places redrawn | How | Tileset |
+|---|---|---|---|---|
+| Solusek's Eye, Nagafen's Lair | Exeomo mine | `ember_lair` (Nagafen's octagon, stair to the raised floor), `ember_lake` (lava oval, causeway, island tower), `ember_warrens` (kobold galleries, lava rivers) | traced | `eq_sol`: `ember_basalt` regraded to Sol's grey-violet basalt and red lava; all 15 Exeomo places |
+| Upper, Lower Guk | Drowned Ingouma 3-4 | `ingouma_silt` (Lower Guk west: river in, tunnel knot), `ingouma_throne` (east: the room chain as the Seats of the Kings, round cavern and dais) | traced | `eq_guk` (new): mossy flags, jade water, cobble walls |
+| Kaesora | Ngoumigami 2-3 | `ng_strata` (shaft, tunnels), `ng_house` (earth cavern with five octagon rooms; marble hall and apse) | traced + rooms drawn | `eq_kae` (new): earth `∷`, green marble `.`, layered rock |
+| Veksar | Omomi 2 | `omo_market` (30×13 → 60×46: walled lower town under fallen rock, plaza, temple-house steps, black water, sea-arch) | hand-laid (Veksar's top-down is roofed) | `eq_vek` (new): slimed slabs, black water, niche walls |
+| Lost Temple of Cazic-Thule | Lost temple | `temple_sewer` (round cisterns, cross bridges), `temple_maze` (square spiral), `temple_deep` (cave web, pools) | traced; maze generated | `eq_caz` (new): tan sandstone, teal cisterns, sandstone walls; court, pyramid, palace, ritual keep the temple sets (CT props added) |
+| City of Mist | Shegambea 3 | `sg_hall` (walled compound: octagon pavilions, central audience hall, moss courts, east gate), `sg_gardens` | hand-laid from the compound plan | `eq_mist` (new): slate halls, moss courts `,`, limestone walls |
+
+Not redrawn (bible or prototype interiors kept): Exeomo's other 11 places, Ingouma's surface (overlay), Ngoumigami's
+Dune Town, the temple court, pyramid, palace, ritual chamber, Shegambea's wards and city (overlays), Omomi's mole.
+
+## Tools
+- `tools/eqtrace.py`: synopsis layout map → rows (rock, floor, water, lava).
+- `tools/eqmap.py <spec>`: trace or hand-lay, letters, props, diagonal fix, joins; writes `map` and generated props
+  (keys `ⓐ-ⓩ ①-⑳`) into `places.yaml`. Specs: `assets/wip/eqdungeons/maps/<place>.py`.
+- `assets/wip/eqdungeons/square.sh <place...>`: `tools/squarewalls.js` written back. Run after eqmap.
+- `assets/wip/eqdungeons/{fetch.sh, build.py, tilesets.py, solgrade.py}`: art; `tilesets.py` writes the `eq_*` block
+  between markers in `data/tilesets.yaml`.
+- `tools/legendlist.js <place...>`: legend letters and squares.
+- Engine: a legend `note` may `starts:` a quest (a clue at the second way in); validated.
+
+## Quests
+| Quest | Zone | Way in A (starter) | Way in B (starter) |
+|---|---|---|---|
+| `red_ledger` | Exeomo | Ore Road gate (`factor_bulale`) | north-rim chimney (`chief_mboa`) |
+| `drowned_names` | Ingouma | Down Stair (`umiwia`) | Last Door from the Tithe Road (note `z`, `ingouma_throne`) |
+| `the_examination` | Ngoumigami | Colony Shaft (`sambuuz`) | Sea Cave (`ng_burynai`) |
+| `strangers_eye` | Lost temple | the breach (`thaarnou`) | the outfall (note `Q`, `temple_sewer`) |
+| `false_lights` | Omomi | ruin stair (`omomi_smuggler`, note `n`) | sea-arch (note `N`) |
+| `the_audience` | Shegambea | Petition Gate (`lantern_watcher`) | drains up through the Fever Gardens (note `Q`, `sg_gardens`) |
+
+## Linking narratives
+| Quest | Zones | Bible |
+|---|---|---|
+| `three_witnesses` | Ngoumigami, Ingouma, Ice fortress, Exeomo | `story.md` the three witnesses |
+| `rite_of_rest` | Lost temple, Ingouma, Shegambea | `dungeons_road_wastes.md` the Rite of Rest |
+| `fever_road` | Ngoumigami, Omomi, Shegambea | `dungeons_dead.md` the Plague arc |
+
+New flags: `exeomo_vent_taken`, `exeomo_red_asked`, `ig_deep_entered`, `ig_names_told`, `ig_drowned_sung`,
+`temple_outfall_in`, `omo_ruin_stair`, `omo_arch_in`, `omo_temple_read`, `omo_told`, `rest_rite_learned`,
+`sg_rest_offered`, `fever_venril_asked`.
+
+## Art
+| Item | Gens |
+|---|---|
+| 10 pro tile sets (floor-over-lower and wall: Guk, Veksar, Kaesora, Mist, CT) | 250 |
+| 91 map objects (Guk 16, Veksar 16, Kaesora 16, Mist 12, CT 8, Sol 12; 3 re-rolls: guk_idol, guk_deadfrog, caz_monument; mist_fern dropped) | 83 |
+| Total (balance 528 → 195) | 333 |
+| Sol palette regrade | 0 |
+
+## Pace
+`tools/pace.js` (2026-12-17): every walkable square reached on all 11 checked; steps to see all: Deep Throne 1268,
+maze 1146, Silt Halls 1027, Strata 736, cave web 638, warrens 597, sewers 537, Omomi 368, lake 215, gardens 179,
+lair 140, Far House 1231, Green Hall 629 (at 10 s a step, 0.4-3.5 h: inside a day an area).
+Walls: `square.sh`, then `square2.sh place:ground` (against lava, water, moss), then `wallfix.sh` (`tools/wallfix.js`:
+pair and triple flips, no cut-offs, no new diagonals); `tools/walls.js`, `tools/diagonals.js` clean.
+
+## Open
+- The user's look: maps, palettes, props (judge by shape, spacing, repeats).
+- Not built: the Song Stone proof (the verse is a topic), the sea-arch breath limit, the drowned depth terrain.
+- Monster sprites wanted (no `create_character`): zone books list stand-ins.

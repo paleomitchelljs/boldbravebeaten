@@ -23,6 +23,13 @@ BIOMES = {
     'steppe': ['kunark/dreadlands', 'kunark/fieldofbone'],
     'woods': ['kunark/warslikswood', 'kunark/firiona'],
     'jungle2': ['kunark/emeraldjungle', 'kunark/swampofnohope', 'classic/innothule'],
+    # EQ dungeons (the user, 2026-12-17): docs/world/EQ-DUNGEONS.md
+    'sol': ['classic/soldunga', 'classic/soldungb'],
+    'guk': ['classic/guktop', 'classic/gukbottom'],
+    'kaesora': ['kunark/kaesora'],
+    'veksar': ['kunark/veksar'],
+    'cazic': ['classic/cazicthule'],
+    'mist': ['kunark/citymist'],
 }
 SW = re.compile(r'\\swatch\{([0-9A-F]{6})\}')
 

@@ -213,17 +213,17 @@ test('ui: the sewers: drawn from their tileset at 4x, a drop prompt, and a fight
   check('enter the sewers');
   assert.equal(Game.ui.mv.S, 4, '64-px tiles: the map is drawn at 4x');
   const ms = World.mapState(w, 'temple_sewer');
-  for (let y = 0; y < 34; y++) for (let x = 0; x < 50; x++) ms.seen[x + ',' + y] = 1;
-  for (const [x, y] of [[4, 6], [14, 12], [32, 13], [45, 29]]) { w.explore.x = x; w.explore.y = y; Game.ui.mv.draw(x * 100 + y); }
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 76; x++) ms.seen[x + ',' + y] = 1;
+  for (const [x, y] of [[16, 21], [29, 33], [49, 53], [58, 30]]) { w.explore.x = x; w.explore.y = y; Game.ui.mv.draw(x * 100 + y); }
   check('walked the sewers');
   // A drop prompt (the maze's false door is one way).
   Game.ui = { prompt: { type: 'stairs', def: { kind: 'drop', to: 'temple_sewer', at: 'L', label: 'A well' } } };
   show('explore', 'drop prompt');
   assert.match(text(), /no climbing back up/);
   // A fight with the alligators in the channel: a group close by comes too, and the battle screen draws the sewer.
-  w.explore.x = 32; w.explore.y = 13;
+  w.explore.x = 49; w.explore.y = 50;
   const def = Content.world.places.temple_sewer.legend.b;
-  Game.startBattle(Explore.encounterSpec(w, def), { ctx: { x: 32, y: 12 } });
+  Game.startBattle(Explore.encounterSpec(w, def), { ctx: { x: 48, y: 47 } });
   check('temple battle');
   assert.equal(w.battle.joined.length, 1, 'the group close by joins');
   assert.equal(Game.ui.mv.S, 4);

@@ -1,0 +1,8 @@
+    caz_bowl: [caz-props.png, 0, 0, 48, 41]
+    caz_cage: [caz-props.png, 52, 0, 36, 82]
+    caz_f_mask1: [caz-props.png, 92, 0, 33, 47]
+    caz_f_mask2: [caz-props.png, 129, 0, 33, 52]
+    caz_f_rope: [caz-props.png, 166, 0, 12, 60]
+    caz_monument: [caz-props.png, 182, 0, 61, 104]
+    caz_shrine: [caz-props.png, 247, 0, 64, 65]
+    caz_totem: [caz-props.png, 315, 0, 34, 128]

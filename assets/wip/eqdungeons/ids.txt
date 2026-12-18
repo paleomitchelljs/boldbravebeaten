@@ -1,0 +1,11 @@
+# EQ dungeons (docs/world/EQ-DUNGEONS.md): tilesets. name id cost
+guk_water c207337d-0636-4663-bddc-bddf9e3ca343 25
+vek_water e01c6fe3-8200-492a-94df-98e318e94cd7 25
+kae_floor befac7d0-f33a-48c8-bb23-333cc2a2f509 25
+mist_floor 72e2724f-9c87-4d15-aa3a-2947a8667b07 25
+guk_wall 06b8d300-ed8e-479c-aa6c-0a926ab50f2e 25
+vek_wall 79e8220b-03c0-4a51-b03c-f4b545b36620 25
+kae_wall 9110f32b-d86d-429f-878e-9b5ca68e7d80 25
+mist_wall 89c893f0-91cf-484d-9b72-9cf0a5d77635 25
+caz_water aef3997c-dade-4f58-a52e-b22a7b8a1488 25
+caz_wall 0f135fb3-7007-4fa7-83d8-04ab16324e34 25

@@ -3,7 +3,7 @@
 // as near as the crow flies looked as good as it got.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const B = require('./load.js');
+const B = require('./legacy.js');
 const Clock = require('./clock');
 const { World, Battle, Rand, Explore, AI, Combat, Character: C } = B;
 
@@ -11,7 +11,7 @@ const { World, Battle, Rand, Explore, AI, Combat, Character: C } = B;
 function approach(skinkAt, archerAt) {
   Rand.seed(1);
   const w = World.create(World.presetParty(), { log: false });
-  Explore.enter(w, 'temple_sewer', 'G');
+  Explore.enter(w, 'old_sewer', 'G');
   w.explore.x = 12; w.explore.y = 12;
   const b = Battle.start(w, { foes: [{ monster: 'suracaylSkink' }] }, { ctx: { x: 14, y: 12 } });
   const enc = b.enc, chars = Object.assign({}, w.chars, b.foes);

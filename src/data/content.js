@@ -464,6 +464,7 @@
           if (def.opensWhen) condOk(at, def.opensWhen);
           if (def.kind === 'chest' && !has(tables, def.loot)) err(`${at}: loot table "${def.loot}" unknown`);
           if (def.kind === 'pickup' && !goodExists(def.good)) err(`${at}: good "${def.good}" unknown`);
+          if (def.starts && !has(quests, def.starts)) err(`${at}: starts unknown quest "${def.starts}"`);
           if (def.key && !goodExists(def.key)) err(`${at}: key "${def.key}" unknown`);
           for (const a of def.alt || []) { condOk(at, a.requires); if (a.takes && !goodExists(a.takes)) err(`${at}: takes unknown good "${a.takes}"`); }
         }

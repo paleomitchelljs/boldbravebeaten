@@ -15,6 +15,10 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
+0. EQ dungeons (the user, 2026-12-17; `docs/world/EQ-DUNGEONS.md`, World BUILD 6.10): 13 places redrawn after six EQ zones,
+   5 new tilesets + Sol regrade, 91 props, nine quests (6 zone, 3 linking), zone book (Links). Wait on the user's look (P18).
+   Open: the user's sprite ruling for monster cards. Re-run a
+   map: `tools/eqmap.py` spec, then `assets/wip/eqdungeons/square.sh`. PixelLab left for re-rolls: see PIXELLAB.md.
 1. ISSUES §3 fixes, in order (C: no ruling needed; F5-F8 done 2026-12-13). Next: F9 (`plaingrounds.py`/`grade.py` vs the
    committed w1 sheets: `assets/wip/w1/README.md` "Fault found"; diff one sheet first), then F10 on. Tick by deleting the row.
 2. World BUILD 5.2: the cold rule on defaults (Ice fortress; `OVERWORLD.md` §6), then 5.3 quests on built places.
@@ -41,5 +45,6 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 
 ## Links
 - Bestiary: https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`tools/bestiary.js`).
+- Zone book (EQ dungeons): https://claude.ai/artifact/6gHnbbdg7u5YwVFRqp47m5 (`tools/zonebook.js notes/zonebook/book.js notes/zonebook/shots out.html`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`).
 - PixelLab balance 904 (refill 2026-12-24); ledger `docs/guide/ANIMATION-LEDGER.md`.
