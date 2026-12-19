@@ -271,6 +271,19 @@
         const route = G.Terrain && enc.tiles && Object.keys(enc.tiles).length ? G.Terrain.path(enc, me, dest, chars[actor], Combat.foeSquares(enc, chars, chars[actor])) : [dest];
         sc.lines.push({ pts: [at(me)].concat(route.map(at)), color: map.late(map.reach[dest.x + ',' + dest.y]) ? INTENT.far.color : INTENT.move.color, style: 'dots', alpha: strong ? 0.95 : 0.4 });
       }
+      // The camera takes in the move's reach (F18): the least shift off the hero that shows all of it, or, too big to
+      // show, the square picked. Not the square hovered (the view would slide under the pointer). Not when panned.
+      if (sc.cam && !game.ui.camAt && game.ui.mv) {
+        const keys = Object.keys(map.reach).map((k) => k.split(',').map(Number)).concat([[me.x, me.y]]);
+        // A camera on square c shows c + 0.5 ± n/2 (MapView): the range of c that shows lo..hi, else pick a square in.
+        const fit = (c, lo, hi, n, pick) => {
+          const a = Math.ceil(hi + 0.5 - n / 2), b = Math.floor(lo + n / 2 - 0.5);
+          if (a <= b) return Math.min(Math.max(c, a), b);
+          return pick == null ? c : Math.min(Math.max(c, Math.ceil(pick + 1.5 - n / 2)), Math.floor(pick + n / 2 - 1.5));
+        };
+        const xs = keys.map((k) => k[0]), ys = keys.map((k) => k[1]), mv = cmd.moveTo;
+        sc.cam = { x: fit(me.x, Math.min(...xs), Math.max(...xs), game.ui.mv.cols, mv && mv.x) + ox, y: fit(me.y, Math.min(...ys), Math.max(...ys), game.ui.mv.rows, mv && mv.y) + oy };
+      }
     }
     if (!entry) return sc;
     // Committed actions still in their lead (anyone's: the timeline is in plain sight), faintly: lines to their targets.
