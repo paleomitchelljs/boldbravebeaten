@@ -88,10 +88,38 @@
     return { W, pos, heads, top, rows, width, height: top + rows * (H + GY) - GY + PAD, shown, rootY: root.length ? PAD : null };
   }
 
-  function line(svg, a, b, cls, W) {
+  // A line from a (what is needed) down to b. Straight down a curve when no other card lies between; else round the
+  // cards (ISSUES F16: lines ran behind them). Returns the path's points (a curve: 2).
+  const crosses = (r, x0, x1, y0, y1, W) => r.x < Math.max(x0, x1) && r.x + W > Math.min(x0, x1) && r.y < Math.max(y0, y1) && r.y + H > Math.min(y0, y1);
+  function route(a, b, W, cards) {
+    const x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y;
+    const others = cards.filter((r) => r !== a && r !== b);
+    if (!others.some((r) => crosses(r, x1 - 2, x2 + 2, y1, y2, W) || crosses(r, x2 - 2, x1 + 2, y1, y2, W))) return [[x1, y1], [x2, y2]];
+    // Row by row: through each row between, at the nearest gap clear of its cards (toward b), turning in the row gaps.
+    const hits = (r, x) => r.x - 2 < x && x < r.x + W + 2;
+    const rows = [...new Set(others.filter((r) => r.y >= y1 && r.y + H <= y2).map((r) => r.y))].sort((p, q) => p - q);
+    const pts = [[x1, y1]];
+    let x = x1;
+    for (const ry of rows) {
+      const inRow = others.filter((r) => r.y === ry);
+      const gy = ry - GY / 2;
+      pts.push([x, gy]);
+      if (inRow.some((r) => hits(r, x))) {
+        const cands = [x2].concat(...inRow.map((r) => [r.x - GX / 2, r.x + W + GX / 2])).filter((c) => !inRow.some((r) => hits(r, c)));
+        x = cands.sort((p, q) => Math.abs(p - x) + Math.abs(p - x2) - Math.abs(q - x) - Math.abs(q - x2))[0] ?? x;
+        pts.push([x, gy]);
+      }
+    }
+    pts.push([x, y2 - GY / 2], [x2, y2 - GY / 2], [x2, y2]);
+    return pts.filter((q, k) => !k || q[0] !== pts[k - 1][0] || q[1] !== pts[k - 1][1]);
+  }
+  function line(svg, a, b, cls, W, cards) {
     const p = document.createElementNS(NS, 'path');
-    const x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y, my = (y1 + y2) / 2;
-    p.setAttribute('d', `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
+    const pts = route(a, b, W, cards || []);
+    if (pts.length === 2) {
+      const [[x1, y1], [x2, y2]] = pts, my = (y1 + y2) / 2;
+      p.setAttribute('d', `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
+    } else p.setAttribute('d', 'M' + pts.map((q) => q.join(' ')).join(' L'));
     p.setAttribute('class', cls);
     svg.appendChild(p);
   }
@@ -109,10 +137,11 @@
     svg.setAttribute('width', L.width);
     svg.setAttribute('height', L.height);
     svg.setAttribute('aria-hidden', 'true');
+    const cards = Object.values(L.pos);
     for (const f of feats) for (const g of f.requires) for (const s of g) {
       const r = C.parseReq(s);
       if (!r.id || !L.pos[r.id] || !L.pos[f.id]) continue;
-      line(svg, L.pos[r.id], L.pos[f.id], 'ft-line' + (C.rank(c, r.id) >= r.rank ? ' met' : '') + (g.length > 1 ? ' alt' : ''), W);
+      line(svg, L.pos[r.id], L.pos[f.id], 'ft-line' + (C.rank(c, r.id) >= r.rank ? ' met' : '') + (g.length > 1 ? ' alt' : ''), W, cards);
     }
     const nodes = feats.map((f) => {
       const p = L.pos[f.id];
@@ -205,5 +234,5 @@
       sel ? card(o, sel) : h('p', { class: 'small muted' }, 'Pick a feat to see what it does. ★ marks a capstone: one to a tree.'));
   }
 
-  UI.FeatTree = { view, paths, pathLine, layout };
+  UI.FeatTree = { view, paths, pathLine, layout, route };
 })(globalThis.BBB);

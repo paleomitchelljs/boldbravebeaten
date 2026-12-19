@@ -914,7 +914,9 @@
       // Knocked down (prone, still fighting) lies on the ground too, but keeps its bars.
       const rot = (a.down || a.prone) && !dead ? (v.flip ? -1.45 : 1.45) : 0;
       if (a.art) { Sprites.warm(a.art); if (a.bar != null) Sprites.warm(a.art, true); }
-      const art = a.art && Sprites.drawArt(ctx, a.art, dead ? 'death' : lunging ? lunge.clip : anim, frame, x, y, size, { flip: v.flip, dir: v.dir, tint: a.artTint, alpha: a.alpha, artScale: a.artScale, rot, progress, travel: v.run ? v.travel : null, shadow: !a.down, hold: view.vis[a.id] });
+      // A floating figure bobs (F20): a slow sine, a few art pixels, its shadow left on the ground.
+      const lift = a.art && !a.down && Sprites.floats(a.art) ? S * (2.5 + 1.5 * Math.sin(clock() / 520 + (a.phase || 0))) : 0;
+      const art = a.art && Sprites.drawArt(ctx, a.art, dead ? 'death' : lunging ? lunge.clip : anim, frame, x, y, size, { flip: v.flip, dir: v.dir, tint: a.artTint, alpha: a.alpha, artScale: a.artScale, rot, progress, travel: v.run ? v.travel : null, shadow: !a.down, hold: view.vis[a.id], lift });
       if (art) a = Object.assign({}, a, { size: a.artSize || a.size });
       // Art still loading (all of it, or the picture for this direction or frame): nothing for a moment, never the
       // stand-in.
@@ -926,7 +928,7 @@
         const fade = (1 - (now - hit.t0) / hit.dur) * 0.85 * (a.alpha == null ? 1 : a.alpha);
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
         const wash = hit.color || '#ff2a1a';
-        if (art) Sprites.drawArt(ctx, a.art, lunging ? lunge.clip : anim, frame, x, y, size, { flip: v.flip, dir: v.dir, tint: wash, alpha: fade, artScale: a.artScale, rot, progress });
+        if (art) Sprites.drawArt(ctx, a.art, lunging ? lunge.clip : anim, frame, x, y, size, { flip: v.flip, dir: v.dir, tint: wash, alpha: fade, artScale: a.artScale, rot, progress, lift, shadow: false });
         else Sprites.draw(ctx, a.kind, anim, frame, x, y, SS, { flip: v.flip, tint: wash, alpha: fade, size: a.size || 1, rot });
         ctx.restore();
       }

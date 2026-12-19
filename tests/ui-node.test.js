@@ -156,24 +156,35 @@ test('ui: every overlay, and every slot picker on the sheet', () => {
   Game.closeOverlay();
 });
 
-// The open world's places (worldgen's, `world: [r, c]`) are 64 squares a side and laid by one generator: every third
-// square each way of them; every square of the hand-made maps.
+// The first square of each letter and every door, person, stair or chest (not plain props); plain floor on a grid, one
+// facing each (F-EQ1: every floor square of the EQ-sized maps took most of ~38 min): every 3rd square of the hand-made
+// maps, every 7th of the open world's (64 x 64; both edges and every residue of the 8-square chunks).
 test('ui: exploring: every square of every map renders from every direction', () => {
   const w = Game.world;
   for (const id of Object.keys(Content.world.places).filter((k) => Content.world.places[k].map)) {
-    // Open-world places (64 x 64) every 7th square: both edges (0, 63) and every residue of the 8-square chunks; was 3 (17 min).
-    const step = Content.world.places[id].world ? 7 : 1;
+    const P = Content.world.places[id], step = P.world ? 7 : 3, lg = P.legend || {};
     Game.travel({ to: id, arrive: '<' });
     check('enter ' + id);
     const g = Explore.grid(id);
-    // Reveal everything, then stand on each floor square, facing each way.
+    // Reveal everything, then stand on each square, facing each way.
     const ms = World.mapState(w, id);
     for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) ms.seen[x + ',' + y] = 1;
     let n = 0;
-    for (let y = 0; y < g.h; y += step) for (let x = 0; x < g.w; x += step) {
-      if (g.rows[y][x] === '#' || g.rows[y][x] === ' ') continue;
+    const met = new Set();
+    for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+      const ch = g.rows[y][x];
+      if (ch === '#' || ch === ' ') continue;
+      // Any letter the first time; a legend square that is more than a prop (doors, people, stairs, chests) always.
+      const d = lg[ch], first = !met.has(ch), thing = first || (d && !d.scatter && !d.edge && d.kind !== 'prop');
+      met.add(ch);
+      if (!thing && (y % step || x % step)) continue;
       if (Explore.cell(w, x, y).solid) continue;
-      for (let d = 0; d < 4; d++) { w.explore.x = x; w.explore.y = y; w.explore.dir = d; Game.ui.prompt = null; if (++n % 3 === 0) Game.render(); else if (Game.ui.mv) Game.ui.mv.draw(n * 50); }
+      // Every facing on the hand-made maps' things; one elsewhere (the open world's are drawn by the same code).
+      for (let f = 0; f < 4; f++) {
+        if ((!thing || P.world) && f !== (x + y) % 4) continue;
+        const d = f;
+        w.explore.x = x; w.explore.y = y; w.explore.dir = d; Game.ui.prompt = null; if (++n % 3 === 0) Game.render(); else if (Game.ui.mv) Game.ui.mv.draw(n * 50);
+      }
     }
     check('walked ' + id);
     Game.world.explore.x = 1; Game.world.explore.y = 1;
@@ -481,6 +492,18 @@ test('feat trees: every feat of every tree has a place on the graph, and no two 
     for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
       const a = ps[i][1], b = ps[j][1];
       assert.ok(Math.abs(a.x - b.x) >= W || Math.abs(a.y - b.y) >= 50, `${t.id}: ${ps[i][0]} overlaps ${ps[j][0]}`);
+    }
+    // No prerequisite line runs behind a card (F16): each straight leg of a routed line misses every other card.
+    const cards = Object.values(L.pos);
+    for (const f of feats) for (const g of f.requires) for (const s of g) {
+      const r = B.Character.parseReq(s), a = L.pos[r.id], b = L.pos[f.id];
+      if (!a || !b) continue;
+      const pts = UI.FeatTree.route(a, b, W, cards);
+      if (pts.length === 2) continue;
+      for (let k = 1; k < pts.length; k++) {
+        const [[x0, y0], [x1, y1]] = [pts[k - 1], pts[k]];
+        for (const q of cards) if (q !== a && q !== b) assert.ok(!(q.x < Math.max(x0, x1) + 1 && q.x + W > Math.min(x0, x1) - 1 && q.y < Math.max(y0, y1) && q.y + 50 > Math.min(y0, y1)), `${t.id}: ${r.id} -> ${f.id} behind a card`);
+      }
     }
   }
 });

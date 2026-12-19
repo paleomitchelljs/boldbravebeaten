@@ -324,7 +324,8 @@
       ctx.ellipse(x, y - tile * 0.03, Math.max(tile * 0.25, bw * k * 0.42), tile * 0.1, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.translate(x, y);
+    // A floating figure (opts.lift, px) hangs above its shadow.
+    ctx.translate(x, y - (opts.lift || 0));
     if (opts.rot) { ctx.translate(0, -tile * 0.15); ctx.rotate(opts.rot); ctx.translate(0, tile * 0.15); }
     if (p.mirror) ctx.scale(-1, 1);
     ctx.imageSmoothingEnabled = true;
