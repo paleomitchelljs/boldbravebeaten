@@ -67,7 +67,7 @@ for (const k of continent) {
 // Where swamp may lie (`terrain.swamp`): low, flat land that is wet (rain beyond what the sun takes up) or on a big
 // river. (The cells' own swamp flag is set on their lakes, and read as swamp it ringed every lake with marsh, the
 // highland's too.)
-const TER = L.terrain || {}, UP = TER.upland || {}, SCARP = TER.scarp || {}, SWP = TER.swamp || {}, ARID = TER.arid || {}, STREAM = TER.streams || {};
+const TER = L.terrain || {}, RELF = TER.relief || {}, UP = TER.upland || {}, SCARP = TER.scarp || {}, SWP = TER.swamp || {}, ARID = TER.arid || {}, STREAM = TER.streams || {};
 for (const k of continent) {
   const c = cells.get(k);
   let big = 0; for (const dk of [0, 1, -1, 720, -720, 721, 719, -721, -719]) { const o = continent.has(k + dk) ? cells.get(k + dk) : null; if (o) big = Math.max(big, o.strahler); }
@@ -179,10 +179,10 @@ for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
   const swampy = c.wetS && field(wl, wt, 'wetS') > 0.5 && fbm(lon * 4, lat * 4, 7) > (SWP.noise ?? 0.45);
   const arid = landField(wl, wt, 'arid') + (fbm(lon * 2, lat * 2, 14) - 0.5) * 0.25;
   let k;
-  if (rel > 1.32) k = 'summit'; else if (rel > 1.2) k = 'ledge'; else if (rel > 1.06) k = 'mountain';
+  if (rel > (RELF.summit ?? 1.32)) k = 'summit'; else if (rel > (RELF.ledge ?? 1.2)) k = 'ledge'; else if (rel > (RELF.mountain ?? 1.06)) k = 'mountain';
   else if (rim && grad > (SCARP.rock ?? 0.07)) k = 'mountain';
   else if (swampy) k = 'swamp';
-  else if ((rel > 0.86 && fbm(lon * 3, lat * 3, 8) > 0.45) || (rim && grad > (SCARP.hill ?? 0.035))) k = 'hill';
+  else if ((rel > (RELF.hill ?? 0.86) && fbm(lon * 3, lat * 3, 8) > (RELF.hillNoise ?? 0.45)) || (rim && grad > (SCARP.hill ?? 0.035))) k = 'hill';
   else {
     // Trees: a noise over a few squares; canopy where it is high, open woods round it, open ground below. Temperate
     // forest only where the raster has forest (on the highland, its forest or its jungle); the grassland keeps a few
@@ -1313,8 +1313,9 @@ for (const l of bandLog) console.log('band ' + l);
 
 // ---- The plan's ground (the layout's `plan.types`) ---------------------------------------------------------------------
 // Each square of open ground takes its type's `fill`, or its `patch` ([class, letter, share]) where a broad noise falls
-// under the share, so patches are blobs several squares across. Woods keep their trees on the fill; hills are open
-// ground (no green hillside in the dunes); swamp stays only in a `wet` type. `blocks`: the cliff sets (mesa, chalk) that stay; others go to
+// under the share, so patches are blobs several squares across. Woods keep their trees on the fill. Hills keep their
+// class (props) in the type's `hill` letter (`fill`: the fill; none: the region's hillside); swamp stays only in a
+// `wet` type. `blocks`: the cliff sets (mesa, chalk) that stay; others go to
 // the fill, block by block. Stamped squares, canyon walls, calderas' rims, water, rock, roads, snow and salt stay; sand
 // and dunes stay on the coast (`terrain`'s beach).
 if (PLAN) {
@@ -1347,7 +1348,8 @@ if (PLAN) {
     if (k === 'woods') { CH[i] = T.fill[1]; continue; }
     if (PLAIN[i]) { if (OPEN.has(k) || k === 'hill' || WET.has(k)) fill(); continue; }
     if ((k === 'sand' && COAST[i] <= 2) || (k === 'dune' && COAST[i] <= 6)) continue;
-    if (OPEN.has(k) || k === 'hill' || (!T.wet && WET.has(k))) pick();
+    if (k === 'hill') { if (T.hill === 'fill') fill(); else CH[i] = T.hill || chOf(i, k); continue; }
+    if (OPEN.has(k) || (!T.wet && WET.has(k))) pick();
     else if (WET.has(k)) CH[i] = chOf(i, k);
   }
   console.log('plan: ' + Object.entries(count).map(([k, v]) => `${k} ${v}`).join(', '));

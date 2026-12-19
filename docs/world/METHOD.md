@@ -18,13 +18,13 @@ Rewritten 2026-11-30 (PLAN 3.9). History: `git log -- docs/world/METHOD.md`.
 
 ## Passes (`tools/worldgen.js`, ≈15 s)
 1. Terrain classes: region by smoothed biome shares under a domain warp; highland above `terrain.upland`; escarpment
-   rim; relief tiers (hill, mountain, ledge, summit); rivers (Strahler ≥ 3) and lakes; swamp on low, flat, wet land;
+   rim; relief tiers (hill, mountain, ledge, summit; `terrain.relief` km); rivers (Strahler ≥ 3) and lakes; swamp on low, flat, wet land;
    dry grass by aridity; canopy in 2 × 2 masses only.
 2. Canyons: passes and gorges carved into raised rock, sealed.
 3. Sites: stamps (towns from `makeTown` or a plan, mazes, marks), `fitLand` under each, `town.margin` of plain ground.
 4. `keep:` places copied from the old output; `bands:` (snow, glacier, ice, coast dunes, salt, cenotes, sinkholes;
    Frost Line `terrain.frost`). Plan (`plan:`): each square's type (its region set by it in pass 1) resets open ground
-   to the type's fill, or its patch in noise blobs ≥ `patch.clear` squares from another type; hills open; swamp only in
+   to the type's fill, or its patch in noise blobs ≥ `patch.clear` squares from another type; hills in the type's `hill` letter; swamp only in
    `wet` types; mesa/chalk only where `blocks` keeps them.
 5. Falls, roads (cheapest path from each gate; fords, bridges), ferry landings.
 6. Overlays; then until still: diagonals fixed, each place one piece, every place reached from the first start.
