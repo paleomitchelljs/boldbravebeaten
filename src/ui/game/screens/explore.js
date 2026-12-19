@@ -527,6 +527,7 @@
       h('div', { class: 'stage' + (UI.cleanMap ? ' clean' : '') },
         game.ui.mv.el,
         dock(game),
+        walkPad(game),
         h('div', { class: 'toolbar' },
           ibtn('hand', 'Interact with what is in front of you (F)', () => interact(game)),
           ibtn('search', 'Search nearby for traps and hidden doors (X)', () => search(game)),
@@ -537,6 +538,14 @@
         prompt,
         logBox(game)));
   };
+
+  // A pad to walk by on a touch screen (F18; css shows it only for a coarse pointer): a step a tap, as the arrow keys;
+  // the middle deals with what is in front, as F.
+  function walkPad(game) {
+    const b = (label, aria, dir, cls) => h('button', { class: 'pan-btn ' + cls, type: 'button', 'aria-label': aria, title: aria, onclick: () => { stopWalk(game); if (dir == null) interact(game); else step(game, dir); } }, label);
+    return h('div', { class: 'pan-pad walk-pad', role: 'group', 'aria-label': 'Walk' },
+      b('▲', 'North', 0, 'n'), b('◀', 'West', 3, 'w'), b('✋', 'Deal with what is in front', null, 'c'), b('▶', 'East', 1, 'e'), b('▼', 'South', 2, 's'));
+  }
 
   // ---- Keys ---------------------------------------------------------------------------------------------------------
   if (typeof document !== 'undefined' && !UI._exploreKeys) {

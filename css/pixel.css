@@ -444,6 +444,8 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 /* The pad over the battle map: pan the view by hand (arrow keys too; the middle button goes back to whoever acts). */
 .pan-pad { position: absolute; right: 6px; bottom: 6px; z-index: 6; display: grid; grid-template-columns: repeat(3, 26px); grid-template-rows: repeat(3, 26px); gap: 2px; opacity: 0.5; }
 .pan-pad:hover, .pan-pad:focus-within, .pan-pad.off { opacity: 1; }
+.walk-pad { display: none; }
+@media (pointer: coarse) { .pan-pad.walk-pad { display: grid; bottom: 58px; right: 8px; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px); opacity: 0.7; } .pan-pad.walk-pad .pan-btn { font-size: 1rem; } }
 .pan-pad .pan-btn { padding: 0; font-size: 0.8rem; line-height: 1; min-height: 0; background: rgba(10, 15, 19, 0.82); }
 .pan-pad .n { grid-column: 2; grid-row: 1; } .pan-pad .w { grid-column: 1; grid-row: 2; } .pan-pad .c { grid-column: 2; grid-row: 2; }
 .pan-pad .e { grid-column: 3; grid-row: 2; } .pan-pad .s { grid-column: 2; grid-row: 3; }
