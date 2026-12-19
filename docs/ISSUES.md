@@ -15,7 +15,9 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | D5 | F15: Muawea and Iitanii blurbs rewritten to the bible (Hill-Port under the Hegemony; the oldest city on its rubble, the skull, the Yard) | places, start |
 | D6 | R41: inner exits stay `sprite: none` until the art hold lifts. R43: World 6.7 closed (the art hold supersedes) | world BUILD |
 | D7 | F9: not fixable as asked (the committed plain sheets are post-grade and post-tone; 7 sources retired). Both tools made safe by default instead (TOOLS.md); `graded.json` not rebaselined (187 sheets would grade: `grade.py --baseline` when you agree) | `assets/wip/w1/README.md` |
-| D8 | R25 on its Rec: `xpBase` 60 → 200; a party above three splits XP (each 3 ÷ size). Not re-simmed: T8 (levels fast) to re-check with `sim/crawl.js` | rules.yaml, `World.grantXP` |
+| D8 | R25 on its Rec: `xpBase` 60 → 200; a party above three splits XP (each 3 ÷ size). Hall → warrens: L3.0 → L2.0 coming in (FINDINGS "XP base 200") | rules.yaml, `World.grantXP` |
+| D9 | R22 on its Rec: the "most get up" collapse target dropped; R3 and finishing kept | — |
+| D10 | F17 closed as stale: title, creation, parley, pack, journal and standing already draw in the pixel theme (headless shots 2026-12-19); left over: parley's person card is flat beside the bevelled panels. Name anything else in P20 | — |
 
 ## 1. Rulings wanted (U)
 ### Magic
@@ -39,7 +41,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 |---|---|---|
 | R20 | "What survives" table, item by item | `archive/docs/melee/combat-enhancement.md` III C |
 | R21 | Step F: words; beat 14; Quick feats a tick a rank; leads, overreach 10, moves ≤ 14 ticks, surprise 10 | |
-| R22 | Collapses: "most get up" unmet (11/54). Rec: keep R3 and finishing, drop the target | |
 | R23 | Half steps round bonuses away (Quick Thrust II, Quick Hands I/III, mail 0.2). Rec: a whole half a rank | |
 | R24 | Feats F1-F13 (F1 Toughness, F3 number feats, F5 capstones, F10 XP, F11 Arcane) | `archive/docs/melee/FEATS-AUDIT.md` §8 |
 | R26 | Flanking −2 does nothing measurable; walls behind no help. Stronger rule? | |
@@ -80,6 +81,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P17 | Region names (2026-12-16; bible `drafts/lexicon.md` "Region names"): 60 regions shown in English (Deep Lake, Rain Sea), native and short form beside it in the top bar (no crossing toast, 2026-12-18); Exeomo, Eyenome, Eyenuma kept. Check: the alike-name rule (Little, compass, plain synonyms), short forms, which natives to keep. Bible draft and Claude Doc Lexicon tab both updated |
 | P18 | EQ dungeons (2026-12-17/18, `docs/world/EQ-DUNGEONS.md`): 16 places redrawn on seven EQ zones (Sol, Guk, Kaesora, Veksar, Cazic-Thule, City of Mist, Permafrost), 4 new tilesets, Sol regrade, 88 props; nine quests (six zones, three linking). Look at the zone book (HANDOFF link) and play a quest from each way in. Sprites wanted for the cards: list in the book's stand-ins |
 | P19 | Cold (D1): walk the Ice fortress bare, then in furs; does the log's "tiring with the cold" warn enough, or is a cold chip wanted? |
+| P20 | Pixel theme (F17 closed, D10): anything on title, creation, parley, pack, journal, standing that still looks off? |
 | P15 | Editors (2026-12-16, `node tools/editor.js`): try the map and character editors; wanted: tile thumbnails in the palette, monsters placed from the map, a region (rect) copy/paste? |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
@@ -94,7 +96,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | F12 | Old sets: sewer wall tops light, sewer diagonals, lava blobs on a 3-grid, citadel floor light, grey strip north of south hills, trail ends straight at swamp east exit, Tarnhold overlook low; `lift: false` cliffs, towers small, road won't join paving; ember_hall, ember_warrens edges unreviewed | M |
 | F14 | `orc_castle` rooms read empty at bible size; Lost temple interiors not redrawn to the bible's sizes | L |
 | F15 | Town records: 30 drafts (no factions, forges, citizens); start blurbs one-liners | M |
-| F17 | Pixel theme for parley, title, pack, journal, standing, creation | M |
 | F20 | Moving water never watched; ford stones and sewer still (floaters bob 2026-12-19, unwatched: P8) | S |
 
 ## 4. Not built
@@ -119,7 +120,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | T6 | Encounters: wolf fights at L2 8-17% (Shegambea); Ingouma raiders 25%; ice raid 0-25%; bone guard 0%; standing groups thin where open ground is scarce; tier III-IV thin |
 | T7 | Unmeasured: Rally, Command, To Your Feet, Demoralize, Name the Weakness, Vanish, Feign Death; Whirlwind; hit-location numbers; strong magic items; Overchannel; prep times |
 | T9 | Labyrinth east patrol (2 raiders) 100% won at L6, west 63%: why soft |
-| T8 | Levels come fast (court left at 3.9); holding a grapple free at steady state |
+| T8 | Holding a grapple free at steady state (levels: D8 takes a level off after the first place, FINDINGS "XP base 200") |
 
 ## Closed by this audit
 Stale or done: jetty tiny (now `fr_barge`); `old_wound` and its Suracayl topic (retired 2026-12-12); "phase 5" doors

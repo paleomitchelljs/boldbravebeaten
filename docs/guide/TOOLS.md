@@ -1,7 +1,7 @@
 # Tools
 
 ## Checks
-- `node --test`: background it. Not beside sims. Heap: `NODE_OPTIONS=--max-old-space-size=8192`.
+- `node --test`: ~2 min (2026-12-19). Not beside sims. Heap: `NODE_OPTIONS=--max-old-space-size=8192`.
 - `node tools/validate.js`.
 - `node tools/flags.js [--all|--json]`: flag audit. Read-never-set fails (test `tests/flags.test.js`); set-never-read are hooks.
 - After map changes: `node tools/pace.js` (dungeon area ≈ one day), `tools/walls.js`, `tools/diagonals.js`,

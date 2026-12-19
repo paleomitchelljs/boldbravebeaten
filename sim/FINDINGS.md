@@ -1,5 +1,17 @@
 # Simulation findings
 
+## XP base 200 (2026-12-19; R25, ISSUES D8; PROVISIONAL, `rules.yaml game.xpBase`, `xpShare`)
+
+`node sim/crawl.js ember_hall ember_warrens --campaign --party 3 --n 10 --seed 4242` (`--set game.xpBase=60` for the old):
+
+| xpBase | Hall cleared | Warrens: level coming in | Warrens cleared | Dead a fight (hall, warrens) |
+|---|---|---|---|---|
+| 60 | 8/10 | 3.0 | 7/8 | 0.00, 0.05 |
+| 200 | 9/10 | 2.0 | 9/9 | 0.02, 0.10 |
+
+A level less after the first place; deaths a fight double in the second (still ≤ 0.5). A party of three: `xpShare` (3)
+not exercised. n = 10, so the clears are noise; the level is not.
+
 ## Lost temple (2026-12-05; World 5.1 row 3)
 New monsters, M measured (target): `blindCrawler` 0.32 (0.35); `breathingStatue` 2.7 (2); `midwife` 2.7 (3.5);
 `eater` 2.2 (6+, epic). Statues and the Eater ignore attribute changes (golem body, grapple carry them): left for the
