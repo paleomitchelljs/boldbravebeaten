@@ -23,7 +23,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
    when credits return 2026-12-24; wait on P18. Re-run a map: `tools/eqmap.py` spec, then `assets/wip/eqdungeons/square.sh`.
 2. World BUILD 5.3: quests on the built places (`node tools/flags.js`: set-never-read flags are the hooks; plans'
    "Not built" lists). Cold leftovers: warm food and fire as warmth, cold-resist on monsters (ice_fortress.md).
-3. ISSUES §3, C items left: F15 (30 town records, start blurbs: content from the bible), F20 (watch moving water).
+3. ISSUES §3, C items left: F15 (30 town records: content from the bible), F20 (watch moving water).
    Art fixes F10-F12, F14 wait on the art hold.
 4. When the user answers: ISSUES §1 rulings (R1 level-8 spell damage first; R33 darkness), §2 play notes (P8, P11).
 5. Art: ON HOLD (the user, 2026-12-15) until the new art guidelines land; launch nothing unasked. 284 of the 500 zone

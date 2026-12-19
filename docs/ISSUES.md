@@ -12,7 +12,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | D2 | R48: Arvir is not in the bible (a sprite name there): `arvir_bargain`, `arvir_npc`, his two "A man named Arvir?" topics dropped; the lair flag is now `throat_reached` | npcs, quests, places |
 | D3 | R46: worldgen's walked distance wins over §6's grid count: bz_4_9 open level 4, bz_7_1 3 in the table | `OVERWORLD.md` §6 |
 | D4 | F13: Moelra's Strand rows 25/29/33 → 23/28/33 (a shanty needs 5 rows; two rows were dropped), so citygen re-rolled Moelra's placeholder citizen names. Sharjavar's six big kit buildings (inn, hall 6 wide; Assay 4) swapped for 3-wide houses and the tower, five rows apart; the stamp 16 → 20 rows | layout `sharjavar` |
-| D5 | F15: Muawea and Iitanii blurbs rewritten to the bible (Hill-Port under the Hegemony; the oldest city on its rubble, the skull, the Yard) | places, start |
+| D5 | F15: Muawea and Iitanii blurbs rewritten to the bible (Hill-Port under the Hegemony; the oldest city on its rubble, the skull, the Yard); the three start blurbs two lines each from the bible (Isdi had a prince; Barjiy has a king) | places, start |
 | D6 | R41: inner exits stay `sprite: none` until the art hold lifts. R43: World 6.7 closed (the art hold supersedes) | world BUILD |
 | D7 | F9: not fixable as asked (the committed plain sheets are post-grade and post-tone; 7 sources retired). Both tools made safe by default instead (TOOLS.md); `graded.json` not rebaselined (187 sheets would grade: `grade.py --baseline` when you agree) | `assets/wip/w1/README.md` |
 | D8 | R25 on its Rec: `xpBase` 60 → 200; a party above three splits XP (each 3 ÷ size). Hall → warrens: L3.0 → L2.0 coming in (FINDINGS "XP base 200") | rules.yaml, `World.grantXP` |
@@ -95,7 +95,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | F11 | Liquid against walls has no rim (needs a wall-foot piece per liquid) | M |
 | F12 | Old sets: sewer wall tops light, sewer diagonals, lava blobs on a 3-grid, citadel floor light, grey strip north of south hills, trail ends straight at swamp east exit, Tarnhold overlook low; `lift: false` cliffs, towers small, road won't join paving; ember_hall, ember_warrens edges unreviewed | M |
 | F14 | `orc_castle` rooms read empty at bible size; Lost temple interiors not redrawn to the bible's sizes | L |
-| F15 | Town records: 30 drafts (no factions, forges, citizens); start blurbs one-liners | M |
+| F15 | Town records: 30 drafts (no factions, forges, citizens) | M |
 | F20 | Moving water never watched; ford stones and sewer still (floaters bob 2026-12-19, unwatched: P8) | S |
 
 ## 4. Not built

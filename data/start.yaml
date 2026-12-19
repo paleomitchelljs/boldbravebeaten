@@ -5,9 +5,9 @@
 # `from` leads there (world.home).
 start: isdi
 starts:
-  - {id: isdi, name: Isdi, town: isdi, blurb: "Highland port: stone quays, iron gates, a prince's banner on every tower."}
-  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga, blurb: "River-fortress of the Hegemony: stepped plazas, copper smoke, lizard crowds."}
-  - {id: iitanii, name: Iitanii, town: iitanii, blurb: "The first human city: a citadel on its own rubble, a dragon's skull in the footings, insults settled in the Yard."}
+  - {id: isdi, name: Isdi, town: isdi, blurb: "Barjiy's capital, a cold steep port at the High Road's foot. Papers, first debts, first fights; every road north starts in its caravan yard."}
+  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga, blurb: "The Hegemony's capital at the river mouth, a third of it elves. Marks, sponsors and ledgers; its own undercroft and the salt road."}
+  - {id: iitanii, name: Iitanii, town: iitanii, blurb: "The oldest living city, a citadel on its own rubble over a dragon's skull. Honour settled in the Yard; work under its streets and on the plain."}
 day: 1
 gold: 60
 supplies: {bandages: 4, arrows: 0, bodkins: 0}
