@@ -37,28 +37,6 @@
     up: ['....##....', '...####...', '..######..', '.########.', '....##....', '....##....'],
     layers: ['.....##.....', '...######...', '.##########.', '############', '.##########.', '...######...', '.##..##..##.', '####....####', '.##########.', '...######...', '.....##.....'],
     log: ['##########', '..........', '##########', '..........', '######....', '..........', '##########'],
-    // Spell shape marks (5 x 5; data/icons.yaml shapes): a spell's corner badge.
-    sh_bolt: ['..#..', '...#.', '#####', '...#.', '..#..'],
-    sh_bane: ['#...#', '.#.#.', '..#..', '.....', '.....'],
-    sh_boon: ['.....', '.....', '..#..', '.#.#.', '#...#'],
-    sh_mind: ['.###.', '#...#', '#.#.#', '#..#.', '.##..'],
-    sh_ward: ['#####', '#...#', '#...#', '.#.#.', '..#..'],
-    sh_summon: ['.###.', '#...#', '#...#', '#...#', '.###.'],
-    sh_ground: ['.....', '.....', '#.#.#', '.#.#.', '#####'],
-    sh_wall: ['#####', '..#..', '#####', '#...#', '#####'],
-    sh_area: ['#.#.#', '.###.', '##.##', '.###.', '#.#.#'],
-    sh_rune: ['##...', '#.#..', '##...', '#.#..', '#..#.'],
-    sh_see: ['.....', '.###.', '#.#.#', '.###.', '.....'],
-    sh_restore: ['..#..', '..#..', '#####', '..#..', '..#..'],
-    sh_dispel: ['#...#', '.#.#.', '..#..', '.#.#.', '#...#'],
-    sh_terrain: ['.....', '.#...', '#.#.#', '...#.', '.....'],
-    sh_drain: ['..#..', '..#..', '#.#.#', '.###.', '..#..'],
-    sh_give: ['..#..', '.###.', '#.#.#', '..#..', '..#..'],
-    sh_raise: ['..#..', '.###.', '..#..', '..#..', '#####'],
-    sh_revive: ['.#.#.', '#####', '#####', '.###.', '..#..'],
-    sh_banish: ['..###', '...##', '..#.#', '.#...', '#....'],
-    sh_blink: ['##...', '.....', '..##.', '.....', '...##'],
-    sh_channel: ['.###.', '..#..', '..#..', '..#..', '.###.'],
     // Action bar symbols (docs/melee/ACTION-BAR.md; which ref takes which: data/icons.yaml actions), spell elements.
     ab_thrust: ['.........###','........####','.......####.','......###...','.....###....','....###.....','...###......','..###.......','.###........','###.........','##..........','#...........'],
     ab_swing: ['..######....','.#......##..','#.........#.','..........#.','...........#','...........#','..........##','.........###','........####','.....+......','...+........','.+..........'],
@@ -290,30 +268,27 @@
     ring: (a) => { a('circle', { cx: 10, cy: 10, r: 9 }); a('circle', { cx: 10, cy: 10, r: 7.6, 'stroke-opacity': 0.4 }); },
     diamond: (a) => a('path', { d: 'M10 0.6 L19.4 10 L10 19.4 L0.6 10 Z' }),
   };
+  // A spell (EverQuest's way, the user 2026-12-19): spells of a kind share a symbol, the colour says what it does. The
+  // glyph is the element's (every fire spell the flame); the colour is the form's (data/icons.yaml forms, by the
+  // spell's shape: range, area, heal, ward, boon, bane, summon, utility), on a faint wash of it inside the school's
+  // frame. Spells of one element, school and form look alike, and may.
+  function spellForm(def) {
+    const d = ICONS() || {};
+    const form = (d.shapes || {})[(def && def.shape) || ''] || 'utility';
+    return { form, color: ((d.forms || {})[form] || {}).color || '#b8c0c4', name: ((d.forms || {})[form] || {}).name || form };
+  }
   function spellIcon(def, px) {
-    const d = ICONS() || {}, el = (d.elements || {})[(def && def.elem) || 'magic'] || (d.elements || {}).magic || ['el_magic', '#7ad8c8'];
+    const d = ICONS() || {}, el = (d.elements || {})[(def && def.elem) || 'magic'] || (d.elements || {}).magic || ['el_magic'];
     const fr = FRAMES[(d.schools || {})[(def && def.school) || ''] || 'round'];
-    // `glyph` (spells.yaml): another element's glyph, where school, element, shape and tier alike would show two spells
-    // the same (goad beside calm: fire, the rage).
-    const gl = def && def.glyph && (d.elements || {})[def.glyph] ? d.elements[def.glyph][0] : el[0];
+    const col = spellForm(def).color;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 20 20'); svg.setAttribute('width', px || 18); svg.setAttribute('height', px || 18);
     svg.setAttribute('class', 'icon spell-icon'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('shape-rendering', 'crispEdges');
-    fr((tag, at) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(Object.assign({ fill: 'none', stroke: el[1], 'stroke-width': 1, 'stroke-opacity': 0.85 }, at))) e.setAttribute(k, v); svg.appendChild(e); });
-    const p = pathFor(gl), g = document.createElementNS(NS, 'g');
+    fr((tag, at) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(Object.assign({ fill: col, 'fill-opacity': 0.16, stroke: col, 'stroke-width': 1, 'stroke-opacity': 0.9 }, at))) e.setAttribute(k, v); svg.appendChild(e); });
+    const p = pathFor(el[0]), g = document.createElementNS(NS, 'g');
     g.setAttribute('transform', `translate(${4 + (12 - p.w) / 2} ${4 + (12 - p.h) / 2})`);
-    for (const [path, a] of [[p.soft, 0.45], [p.solid, 1]]) { if (!path) continue; const e = document.createElementNS(NS, 'path'); e.setAttribute('d', path); e.setAttribute('fill', el[1]); e.setAttribute('fill-opacity', a); g.appendChild(e); }
+    for (const [path, a] of [[p.soft, 0.45], [p.solid, 1]]) { if (!path) continue; const e = document.createElementNS(NS, 'path'); e.setAttribute('d', path); e.setAttribute('fill', col); e.setAttribute('fill-opacity', a); g.appendChild(e); }
     svg.appendChild(g);
-    // The shape's mark in the lower right on a dark backing; the tier as pips under the glyph (I one, IV four).
-    const sh = def && (d.shapes || {})[def.shape];
-    if (sh) {
-      const m = pathFor(sh), bk = document.createElementNS(NS, 'rect');
-      for (const [k, v] of Object.entries({ x: 13.5, y: 13.5, width: 6.5, height: 6.5, fill: '#0a0f13' })) bk.setAttribute(k, v);
-      svg.appendChild(bk);
-      const e = document.createElementNS(NS, 'path'); e.setAttribute('d', m.solid); e.setAttribute('fill', el[1]); e.setAttribute('transform', 'translate(14.5 14.5)'); svg.appendChild(e);
-    }
-    const tier = (def && def.tier) || 0;
-    for (let i = 0; i < tier; i++) { const r = document.createElementNS(NS, 'rect'); for (const [k, v] of Object.entries({ x: 1 + i * 1.6, y: 1, width: 1, height: 1, fill: el[1] })) r.setAttribute(k, v); svg.appendChild(r); }
     return svg;
   }
   // [bitmap, tint] of a ref; a drink takes the flask.
@@ -333,6 +308,7 @@
 
   UI.itemIcon = itemIcon;
   UI.actionIcon = actionIcon;
+  UI.spellForm = spellForm;
   UI.actionSymbol = actionSymbol;
   UI.iconCell = iconCell;
   UI.tip = tip;

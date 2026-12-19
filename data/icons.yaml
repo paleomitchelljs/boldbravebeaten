@@ -61,26 +61,56 @@ actions:
   "group:maneuver": [ab_maneuver, group]
   "group:gear": [ab_gear, group]
   "group:other": [dots, group]
-# A spell's glyph and colour by its element (spells.yaml elem); none: magic.
+# A spell's glyph by its element (spells.yaml elem; none: magic): every spell of an element shares it.
 elements:
-  fire: [el_fire, "#e8743a"]
-  frost: [el_frost, "#8fd0ef"]
-  storm: [el_storm, "#b8a8ff"]
-  earth: [el_earth, "#b48a58"]
-  force: [el_force, "#e6e2c8"]
-  death: [el_death, "#9aa39a"]
-  decay: [el_decay, "#8fae4a"]
-  life: [el_life, "#e06a8c"]
-  mind: [el_mind, "#c07ae0"]
-  fear: [el_fear, "#d0a040"]
-  shadow: [el_shadow, "#7a7ab8"]
-  magic: [el_magic, "#7ad8c8"]
-  might: [el_might, "#e09a5c"]
-  speed: [el_speed, "#e8d860"]
-  grace: [el_grace, "#f0e8f8"]
-  outsider: [el_outsider, "#a0e070"]
-  name: [el_name, "#d9b055"]
+  fire: [el_fire]
+  frost: [el_frost]
+  storm: [el_storm]
+  earth: [el_earth]
+  force: [el_force]
+  death: [el_death]
+  decay: [el_decay]
+  life: [el_life]
+  mind: [el_mind]
+  fear: [el_fear]
+  shadow: [el_shadow]
+  magic: [el_magic]
+  might: [el_might]
+  speed: [el_speed]
+  grace: [el_grace]
+  outsider: [el_outsider]
+  name: [el_name]
 # A spell's frame by its school.
 schools: {abjuration: square, elemental: round, necromancy: pointed, enchantment: octagon, summoning: ring, mysticism: diamond}
-# A spell's corner mark by its shape (spells.yaml shape); none: no mark. Tier shows as pips.
-shapes: {bolt: sh_bolt, bane: sh_bane, boon: sh_boon, mind: sh_mind, ward: sh_ward, summon: sh_summon, ground: sh_ground, wall: sh_wall, area: sh_area, rune: sh_rune, see: sh_see, restore: sh_restore, dispel: sh_dispel, terrain: sh_terrain, drain: sh_drain, give: sh_give, raise: sh_raise, revive: sh_revive, banish: sh_banish, blink: sh_blink, channel: sh_channel}
+# A spell's form by its shape (spells.yaml shape; none: utility): its colour, EverQuest's way (the user 2026-12-19).
+shapes:
+  bolt: range
+  area: area
+  ground: area
+  wall: area
+  terrain: area
+  restore: heal
+  revive: heal
+  give: heal
+  ward: ward
+  rune: ward
+  dispel: ward
+  banish: ward
+  boon: boon
+  channel: boon
+  bane: bane
+  mind: bane
+  drain: bane
+  summon: summon
+  raise: summon
+  see: utility
+  blink: utility
+forms:
+  range: {name: At range, color: "#e8604a"}
+  area: {name: Area, color: "#f0a030"}
+  heal: {name: Heals, color: "#5cc870"}
+  ward: {name: Wards, color: "#5aa8f0"}
+  boon: {name: Boon, color: "#e8d050"}
+  bane: {name: Bane, color: "#b070e0"}
+  summon: {name: Summons, color: "#40d0c0"}
+  utility: {name: Utility, color: "#c0c8cc"}

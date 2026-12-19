@@ -51,11 +51,15 @@ hollow, not missing, so a planned bar survives a respec.
 | Wits | brass | bait (mask), read intent (eye), demoralize (skull), name weakness (target), feign (lying figure), vanish (fading figure) |
 | Lead | brass | rally (banner), command (pointing hand), to your feet (up arrow) |
 | Self, gear | muted | move (boot), stand (up), draw (blade out), ready main, pick up, drop, drink (flask), bandage (cross), cauterize (flame) |
-| Spells | the element's colour | the element's glyph (17 elements; none: magic) in a frame by school (abjuration square, elemental round, necromancy pointed, enchantment octagon, summoning ring, mysticism diamond), the shape's mark lower right (bolt, ward, wall, ground, area, boon, bane... 21), the tier as pips top left |
+| Spells | the form's colour | the element's glyph (17 elements; none: magic) in a frame by school (abjuration square, elemental round, necromancy pointed, enchantment octagon, summoning ring, mysticism diamond), frame washed and glyph drawn in the form's colour |
 
-75 spells, 75 symbols, no per-spell art: element × school alone gave 35 (six fire spells alike), so the shape mark and
-tier pips were added. Two spells take another element's glyph (`spells.yaml` `glyph:`): goad (fire, beside calm),
-reveal (mind, beside detect magic). A test keeps every spell distinct. Symbol choice lives in data (`data/icons.yaml` `actions:`, `elements:`), bitmaps in code.
+EverQuest's way (the user 2026-12-19): spells of a kind share a symbol; colour says what a spell does. Glyph = element
+(every fire spell the flame). Colour = form, from the spell's `shape` (`data/icons.yaml` `shapes` → `forms`): at range
+(bolt) red, area (area, ground, wall, terrain) orange, heals (restore, revive, give) green, wards (ward, rune, dispel,
+banish) blue, boon (boon, channel) yellow, bane (bane, mind, drain) purple, summons (summon, raise) teal, utility (see,
+blink, none) grey. Spells alike in element, school and form look alike (fire bolt and a stronger fire bolt). The
+palette shows the colour key over the spells. (Tried and dropped the same day: a shape mark and tier pips to make each
+spell unique.) Symbol choice lives in data (`data/icons.yaml` `actions:`, `elements:`), bitmaps in code.
 
 ## Setting the bar
 | Where | How |

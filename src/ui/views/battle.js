@@ -897,6 +897,9 @@
         ...[['default', 'Default from kit'], ['classic', 'Classic'], ['empty', 'Empty']].map(([k, l]) => h('button', { class: 'small', type: 'button', onclick: () => onPreset(k) }, l))),
       Object.entries(P).filter(([, l]) => l.length).map(([k, l]) => h('div', { class: 'ab-pal-group' },
         h('span', { class: 'label' }, names[k]),
+        // The spells' colour key: what each colour does (the glyph is the element).
+        k === 'spell' && UI.spellForm ? h('div', { class: 'ab-forms' }, [...new Map(l.map((ref) => { const f = UI.spellForm(G.Magic.spellDef(ref.slice(6))); return [f.form, f]; })).values()].map((f) =>
+          h('span', { class: 'ab-form' }, h('i', { style: { background: f.color } }), f.name))) : null,
         h('div', { class: 'ab-pal-row' }, l.map((ref) => h('button', { class: 'ab-pal', type: 'button', title: nameOf(ref), 'aria-label': nameOf(ref), onclick: () => onPick(ref) }, UI.actionIcon ? UI.actionIcon(ref, 22) : null, h('span', null, nameOf(ref))))))));
   }
 

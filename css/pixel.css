@@ -545,3 +545,5 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 .ab-sheet-bar { display: grid; grid-template-columns: repeat(10, minmax(0, 52px)); gap: 5px; }
 .ab-sheet-bar .ab-slot.picking { border-color: var(--accent); }
 @media (max-width: 600px) { .ab-sheet-bar { grid-template-columns: repeat(5, minmax(0, 52px)); } }
+.ab-forms { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.72rem; color: var(--muted); }
+.ab-form { display: inline-flex; align-items: center; gap: 4px; } .ab-form i { width: 9px; height: 9px; display: inline-block; }

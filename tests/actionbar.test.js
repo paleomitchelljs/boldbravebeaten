@@ -41,16 +41,18 @@ test('action bar: every ref the palette offers has a symbol (data/icons.yaml), e
   for (const s of Object.keys(B.CONFIG.magic.book.schools)) assert.ok(icons.schools[s], `school ${s}`);
 });
 
-test('action bar: no two spells share a symbol (school frame, element glyph or its override, shape mark, tier pips)', () => {
-  const seen = {};
-  const book = Content.world.spells && Content.world.spells.spells ? Content.world.spells.spells : null;
-  const ids = book ? Object.keys(book) : require('fs').readFileSync(require('path').join(__dirname, '../data/spells.yaml'), 'utf8').match(/^  (\w+): \{name/gm).map((l) => l.trim().split(':')[0]);
+test('action bar: every spell has a form colour (by its shape) and an element glyph; spells of a kind may share one', () => {
+  const icons = Content.world.icons;
+  const ids = require('fs').readFileSync(require('path').join(__dirname, '../data/spells.yaml'), 'utf8').match(/^  (\w+): \{name/gm).map((l) => l.trim().split(':')[0]);
+  let n = 0;
   for (const id of ids) {
     const s = B.Magic.spellDef(id);
     if (!s || !s.school) continue;
-    const k = [s.school, s.glyph || s.elem || 'magic', s.shape || '-', s.tier || 0].join('|');
-    assert.ok(!seen[k], `${id} looks like ${seen[k]}`);
-    seen[k] = id;
+    n++;
+    if (s.shape) assert.ok(icons.shapes[s.shape], `${id}: shape ${s.shape} has no form`);
+    const form = icons.shapes[s.shape] || 'utility';
+    assert.ok(icons.forms[form] && /^#[0-9a-f]{6}$/.test(icons.forms[form].color), `${id}: form ${form}`);
+    assert.ok(icons.elements[s.elem || 'magic'], `${id}: element ${s.elem}`);
   }
-  assert.ok(Object.keys(seen).length > 60);
+  assert.ok(n > 60);
 });

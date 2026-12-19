@@ -82,7 +82,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P18 | EQ dungeons (2026-12-17/18, `docs/world/EQ-DUNGEONS.md`): 16 places redrawn on seven EQ zones (Sol, Guk, Kaesora, Veksar, Cazic-Thule, City of Mist, Permafrost), 4 new tilesets, Sol regrade, 88 props; nine quests (six zones, three linking). Look at the zone book (HANDOFF link) and play a quest from each way in. Sprites wanted for the cards: list in the book's stand-ins |
 | P19 | Cold (D1): walk the Ice fortress bare, then in furs; does the log's "tiring with the cold" warn enough, or is a cold chip wanted? |
 | P20 | Pixel theme (F17 closed, D10): anything on title, creation, parley, pack, journal, standing that still looks off? |
-| P21 | Action bar (built 2026-12-19, `melee/ACTION-BAR.md`): play it. Symbols readable at 26 px? Spell marks and tier pips too small? Default bar right per hero? Old 8 buttons as the Classic preset |
+| P21 | Action bar (built 2026-12-19, `melee/ACTION-BAR.md`): play it. Symbols readable at 26 px? Spell form colours (range red, area orange, heal green, ward blue, boon yellow, bane purple, summon teal) right? Default bar right per hero? Old 8 buttons as the Classic preset |
 | P15 | Editors (2026-12-16, `node tools/editor.js`): try the map and character editors; wanted: tile thumbnails in the palette, monsters placed from the map, a region (rect) copy/paste? |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
