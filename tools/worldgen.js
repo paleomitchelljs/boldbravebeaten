@@ -1840,9 +1840,21 @@ const FIXPRE = FIX.slice();   // what is stamped (sites, roads, herds) before th
 // enough of its neighbours are open and none is laid (see below).
 const propsUsed = {};
 const nearOther = (gx, gy) => { const r = REG[I(gx, gy)]; for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const x = gx + dx, y = gy + dy; if (zoneAt(x, y) && walkCh(CH[I(x, y)]) && REG[I(x, y)] !== r && CLS[I(x, y)] !== 'road') return REG[I(x, y)]; } return null; };
+// Door decals (`blend_*` sprites, docs/world/EQ-DUNGEONS.md): painted 3 squares wide, 1.5 above the door to half below;
+// no scatter on them (ISSUES F-EQ2: a fallen column across Omomi's pavilion).
+const DECAL = new Uint8Array(GW * GH);
+for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+  const z = zoneAt(gx, gy), d = z && legendOf[z.key] && legendOf[z.key][CH[I(gx, gy)]];
+  if (!d || !/^blend_/.test(d.sprite || '')) continue;
+  for (let dy = -2; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const x = gx + dx, y = gy + dy; if (x >= 0 && y >= 0 && x < GW && y < GH) DECAL[I(x, y)] = 1; }
+}
+for (let i = 0; i < GW * GH; i++) if (DECAL[i] && isLegend(i % GW, Math.floor(i / GW))) {
+  const gx = i % GW, gy = Math.floor(i / GW), z = zoneAt(gx, gy), d = legendOf[z.key][CH[i]];
+  if (d.kind === 'prop') console.warn(`${z.id} ${gx - z.c * N},${gy - z.r * N}: prop ${d.sprite} on a door decal`);
+}
 const byWaterSq = (gx, gy) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => ['lake', 'river', 'stream'].includes(CLS[I(gx + dx, gy + dy)]));
 for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
-  const z = zoneAt(gx, gy), i = I(gx, gy); if (!z || FIX[i]) continue;
+  const z = zoneAt(gx, gy), i = I(gx, gy); if (!z || FIX[i] || DECAL[i]) continue;
   const ex = gx % N, ey = gy % N; if (ex < 1 || ey < 1 || ex > N - 2 || ey > N - 2) continue;
   const c = CH[i], cl = CLS[i], reg = REG[i], zsc = ZONEID[i] >= 0 ? BANDS[ZONEID[i]].scatter : null;
   const sc = zsc ? Object.assign({}, RG[reg].scatter, zsc) : (RG[reg].scatter || {});

@@ -3773,10 +3773,10 @@ bz_5_1:
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊ŧ≊⋍⋍⋍≊≊≊≊≊≊≊≊≊≊≊≊⋍∾E"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊⋍⋍⋍⋍⋍⋍⋍⋍⋍⋍⋍ɨ≊≊≊≊≊≊≊⋍∾E"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░ƥ░░░░░░░⋍⋍⋍⋍⋍░⋍░⋍≊≊ǥ∾E"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░░r,c,r,,~~~⋍⋍░░░░≊⋍░∾E"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░░r,,,r,,~~~⋍⋍░░░░≊⋍░∾E"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊ŧ≊░⋍ǿ░∷∷,O,,l,=~~⋍⋍ʀ⧖⧖ƙ∾∾∾∾Ē"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊⋍⋍ƥϻ░∷∷c∷r,c,∷=~~⋍⋍░░⧖⧖⧖⧖⧖ƙĖ"
-    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░░░≡≡≡≡≡∷∷,,,s∷=m~⋍⋍░ƨ∷⧖⧖⧖⧖░Ė"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊⋍⋍ƥϻ░∷∷c∷,,c,∷=~~⋍⋍░░⧖⧖⧖⧖⧖ƙĖ"
+    - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░░░≡≡≡≡≡∷∷r,,s∷=m~⋍⋍░ƨ∷⧖⧖⧖⧖░Ė"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊⋍⋍ɨ⋍⋍⋍⋍⋍░░≡≡ç∷∷∷~~~~~~~=~~⋍α░░∷∷⧖⧖░░Ė"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊░∾∾∾∾∾∾∾░░β≡∷∷∷δ∷~~~~~~~=~~∾░░░░░░░░░Ė"
     - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊⋍ε∻∻∻ζ∾∾ζ∷∷≡≡∷ζ∷∷∷∷∷∷β∷∷β∷∷∾∾░,░░░░░░,Ė"
@@ -3856,9 +3856,9 @@ bz_5_1:
     "ւ": {kind: prop, sprite: fr_well, label: "A well", "on": ","}
     "ֆ": {kind: prop, sprite: fr_frog_idol, label: "An idol", "on": "∷"}
     "r": {kind: prop, sprite: ruinwall, label: "A broken wall", "on": ","}
-    "c": {kind: prop, sprite: column, label: "A fallen column", "on": ","}
     "O": {kind: stairs, to: omo_market, at: U, sprite: blend_pavilion, shadow: false, label: "Omomi's ruin: a stair going down into the drowned market", "on": ","}
     "l": {kind: monster, encounter: lampmen, label: "Lamp-Men on the mole, lanterns unlit", "on": ","}
+    "c": {kind: prop, sprite: column, label: "A fallen column", "on": "∷"}
     "s": {kind: npc, npc: omomi_smuggler, label: "A smuggler's boat drawn up on the shingle", "on": "∷"}
     "m": {kind: monster, encounter: lampmen2, label: "Wreckers at the mole's end, a false light on a pole", "on": "="}
     "ŧ": {kind: prop, scatter: true, sprite: seastones, label: "Stones awash", "on": "≊"}
@@ -8314,42 +8314,42 @@ bz_7_9:
     - "W∷∷∷∷,,,,,,,.,,,,,,,,.,,,,,,,,,,,,,,,,,,,.,,▨▨▨▨,,,,▨▨,,▨▨,,,,,Ē"
     - "Wβ∻∻∻∷,,,L,,.,,,,,,,,.,,,,,,,,,,,,,,,,,,A.,,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,,Ē"
     - "W∷∻∻∻,⌧⌧⌧⌧⌧,...........................D..,,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,,Ē"
-    - "∷∷∻∻∻,⌧⌧P⌧⌧,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.,,,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,,Ē"
-    - "∷∷∻∻{{⌧⌧⌧⌧⌧,,,,,,,,,,,,,,,,,,,,,,n,,,,Z,..ƥ,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,,Ē"
-    - "∷∷##,x,,,,,Kx,,,,,,,,,,,T,,,,,,,X,,,,,▨▨,..,,,▨▨,,,,,,▨▨▨▨▨▨▨▨,Ē"
-    - ",,##ǿǿ,,,,,,,,,,,,,,,B,,,,,,,,,,,,X,,,▨▨,,...,▨▨,,,,,,▨▨▨▨▨▨▨▨,Ē"
-    - ",,######{{,,,,,,,,,,,,,,,,U,,,,,,,,,▨▨▨▨▨▨,,...J.....,,,,,▨▨▨▨,Ē"
-    - ",,######♧♧,,,,,,,,,,,,,,,,,,,,,,,,,,▨▨▨▨▨▨,,,δ,,,,,,ס,.,ס,▨▨▨▨,Ē"
-    - "Ŵ,♧♧♧♧♧♧♧♧,,,,,♧,,,,,,,,,,,,,,}},,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,מ,.,נ,▨▨▨▨,Ē"
-    - "Ŵ,♧♧♧♧♧♧♧,,,,,,♧♧♧,,,,,,,,,,,,}},,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,ז,.,ח,▨▨▨▨,Ē"
+    - "∷∷∻∻∻,⌧⌧P⌧⌧,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.,,,▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,Ē"
+    - "∷∷∻∻{{⌧⌧⌧⌧⌧,,,,,,,,,,,,,,,,,,,,,,n,,,,Z,..ƥ,▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,Ē"
+    - "∷∷##,x,,,,,Kx,,,,,,,,,,,T,,,,,,,X,,,,,▨▨,..,,,▨▨,,,,,,,,,,▨▨▨▨,Ē"
+    - ",,##ǿǿ,,,,,,,,,,,,,,,B,,,,,,,,,,,,X,,,▨▨,,...,▨▨,,,,,,.,,,▨▨▨▨,Ē"
+    - ",,######{{,,,,,,,,,,,,,,,,U,,,,,,,,,▨▨▨▨▨▨,,...J...מ,,.נ,,▨▨▨▨,Ē"
+    - ",,######♧♧,,,,,,,,,,,,,,,,,,,,,,,,,,▨▨▨▨▨▨,,,δ,,,,,,ז,.,ח,▨▨▨▨,Ē"
+    - "Ŵ,♧♧♧♧♧♧♧♧,,,,,♧,,,,,,,,,,,,,,}},,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,,ק.צ,,▨▨▨▨,Ē"
+    - "Ŵ,♧♧♧♧♧♧♧,,,,,,♧♧♧,,,,,,,,,,,,}},,▨▨▨▨▨▨▨▨▨▨▨▨▨▨,,,,ר,.,ש,▨▨▨▨,Ē"
     - "Ŵ,♧♧♧♧♧♧,,,,,,,,♧♧,,,,,,,,,,,,,,,,,,ƥ,,,▨▨▨▨▨▨ƥ,,,,,,,.,,,▨▨▨▨,Ē"
-    - "Ŵ,♧♧♧♧,,,,,,,,,ŧ♧♧,,,,,,ŧ,,,,,,,,,,,,,,,▨▨▨▨▨▨~~~,,,ע,.,פ,▨▨▨▨,Ē"
-    - "Ŵ,,,,,,,ɨ,,,ŧ,,,,,,,,,,,,,,,,,,ŧ,,,,,,,,,,▨▨~~~~~,,,ט,.,י,▨▨▨▨,Ē"
-    - "Ŵ,,ŧ,,,,,,,,,,,,ɨ,,,ŧ,,,ŧ,,ŧ,,,,,,ƨ,,,,,,,▨▨~~~~~,ƥ,,ק.צ,,▨▨▨▨,Ē"
-    - "Ŵ,,,,,,,,,ɨ,,ɨ,,,,,,,,,,,,,,,,,,,,~~~~~,,~~~~~~~~,,,ר,.,ש,▨▨▨▨,Ē"
-    - "Ŵ,ŧ,,,,,,,,,,,,,ŧ,,,,,,,,,,♧♧♧♧ƥ,~~~~~~~~~~~~~~~~ε,,ת,.,ף,▨▨▨▨,Ē"
-    - "Ŵ,,,,♧,ŧ,,,,,,,,,,,,,ŧ,,,,,,♧♧♧♧~~~~~~~~~~~~~~~~~~,,כ,.,ל,▨▨▨▨,Ē"
-    - "Ŵ,,,ɨ♧♧,,,,,,,,ɨ,,,,,,,,,,,ɨ,♧♧,~~~~~~~~~~~~~~~~~~,,,,.,,,▨▨▨▨,Ē"
-    - "Ŵ,,,♧♧♧,,,,,,ŧ,,,,,,,,,,,,,,,,,,~~~~~~~~~~~~~~~~~~,,ן,.,ן,▨▨▨▨,Ē"
-    - "Ŵ,,♧♧♧♧,,,,,,,,,,,,,,,,,,,,ŧ,ŧ,,~~~~~~~~~~~~~~~~,,,,,,.,,,▨▨▨▨,Ē"
-    - "Ŵζ,♧♧,,,ɨ,,,,,,,,,,,,,,,,,,,,,,,~~~~~~~~~~~~~~~~▨▨,,ך,.,ם,▨▨▨▨▨▨"
+    - "Ŵ,♧♧♧♧,,,,,,,,,ŧ♧♧,,,,,,ŧ,,,,,,,,,,,,,,,▨▨▨▨▨▨~~~,,,ס,.,ס,▨▨▨▨,Ē"
+    - "Ŵ,,,,,,,ɨ,,,ŧ,,,,,,,,,,,,,,,,,,ŧ,,,,,,,,,,▨▨~~~~~,,,,,.,,,▨▨▨▨,Ē"
+    - "Ŵ,,ŧ,,,,,,,,,,,,ɨ,,,ŧ,,,ŧ,,ŧ,,,,,,ƨ,,,,,,,▨▨~~~~~,ƥ,,,.,,,▨▨▨▨,Ē"
+    - "Ŵ,,,,,,,,,ɨ,,ɨ,,,,,,,,,,,,,,,,,,,,~~~~~,,~~~~~~~~,,ע,,.פ,,▨▨▨▨,Ē"
+    - "Ŵ,ŧ,,,,,,,,,,,,,ŧ,,,,,,,,,,♧♧♧♧ƥ,~~~~~~~~~~~~~~~~ε,,ט,.,י,▨▨▨▨,Ē"
+    - "Ŵ,,,,♧,ŧ,,,,,,,,,,,,,ŧ,,,,,,♧♧♧♧~~~~~~~~~~~~~~~~~~,,ת,.,ף,▨▨▨▨,Ē"
+    - "Ŵ,,,ɨ♧♧,,,,,,,,ɨ,,,,,,,,,,,ɨ,♧♧,~~~~~~~~~~~~~~~~~~,,כ,.,ל,▨▨▨▨,Ē"
+    - "Ŵ,,,♧♧♧,,,,,,ŧ,,,,,,,,,,,,,,,,,,~~~~~~~~~~~~~~~~~~,,,,.,,,▨▨▨▨,Ē"
+    - "Ŵ,,♧♧♧♧,,,,,,,,,,,,,,,,,,,,ŧ,ŧ,,~~~~~~~~~~~~~~~~,,,,ך,.,ם,▨▨▨▨,Ē"
+    - "Ŵζ,♧♧,,,ɨ,,,,,,,,,,,,,,,,,,,,,,,~~~~~~~~~~~~~~~~▨▨,,,,.,,,▨▨▨▨▨▨"
     - "Ŵ,,,,,ɨ,,,,,,,,,,,,♧,ɨ,,ŧ,ɨ,,ŧ,,~~~~~~~~~~~~~~~~▨▨,,,,.,,,▨▨▨▨▨▨"
-    - "Ŵη,,ŧ,,,,,,,,,,,,♧♧♧,,~~~,,,,,,,~~~~~~~~~~~~~~▨▨▨▨,,ס,.,ס,▨▨,,▨▨"
-    - "Ŵ,,,,,,,,♧♧♧,,,,,♧♧♧♧~~~~~,,,,,,~~~~~~~~~~~~~~▨▨▨▨ƥ,,,.,,,▨▨,,▨▨"
-    - "Ŵη,,,,,,,♧♧♧♧♧,,♧♧♧θ~~~~~~,,ŧ,ɨ,~~~~~~~~~~~~~~▨▨▨▨▨▨ι,.,▨▨▨▨,шƥ,"
-    - "Ŵ,,,,,,,ŧ♧♧♧♧♧♧♧♧♧♧♧~~~~~~,,,,,~~~~~~~~~~~~~~~▨▨▨▨▨▨,,.,▨▨▨▨,,,,"
-    - "Ŵŧ,,,,,,,,♧♧♧♧♧♧♧♧♧♧~~~~~~,ɨ,ŧ,~~~~~~~~~~~~~~~▨▨◫◫▨▨,,.,,,,,ч,щ,"
-    - "Ŵ,,,,,,,,,♧♧♧♧♧♧♧♧♧~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨◫◫▨▨,,.,,,,,,,,,"
+    - "Ŵη,,ŧ,,,,,,,,,,,,♧♧♧,,~~~,,,,,,,~~~~~~~~~~~~~~▨▨▨▨,,,,.,,,▨▨,,▨▨"
+    - "Ŵ,,,,,,,,♧♧♧,,,,,♧♧♧♧~~~~~,,,,,,~~~~~~~~~~~~~~▨▨▨▨ƥן,,.ן,,▨▨,,▨▨"
+    - "Ŵη,,,,,,,♧♧♧♧♧,,♧♧♧θ~~~~~~,,ŧ,ɨ,~~~~~~~~~~~~~~▨▨▨▨,,ס,.,ס,,,,шƥ,"
+    - "Ŵ,,,,,,,ŧ♧♧♧♧♧♧♧♧♧♧♧~~~~~~,,,,,~~~~~~~~~~~~~~~▨▨▨▨,,,,.,,,,,,,,,"
+    - "Ŵŧ,,,,,,,,♧♧♧♧♧♧♧♧♧♧~~~~~~,ɨ,ŧ,~~~~~~~~~~~~~~~▨▨▨▨▨▨,,.,,,,,ч,щ,"
+    - "Ŵ,,,,,,,,,♧♧♧♧♧♧♧♧♧~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨▨▨,,.,,,,,,,,,"
     - "Ŵ,,,,,,,,,,,,,♧,♧♧~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨◫◫▨▨,,.,,ƥ▨▨▨▨▨▨"
     - "Ŵ,,,ŧ,,,,,,,ŧ,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨◫◫▨▨,,..,н▨▨▨▨▨▨"
     - "Ŵ,,,,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨▨▨◫◫◫◫▨▨,,,.,,,,,,,Ē"
     - "Ŵ,ŧ,,,,,,,,ŧ,~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨▨▨◫◫◫◫▨▨,,,.,,,,,ƥ,Ē"
-    - "Ŵ,,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨▨▨▨▨▨▨,κ,.ƨ,,,,,,Ē"
-    - "Ŵ,,,,,,,λ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨▨▨▨▨▨▨,,,.,,,,,,,Ē"
-    - "Ŵ,,,,ɨ{,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~μ,,,.,ж,хƥƥ▨▨"
-    - "Ŵ,,,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~,ƥ,.,,,,,ν▨▨"
+    - "Ŵ,,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨▨▨▨▨▨▨,ι,.ƨ,,,,,,Ē"
+    - "Ŵ,,,,,,,κ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~▨▨▨▨▨▨▨▨▨▨,,,.,,,,,,,Ē"
+    - "Ŵ,,,,ɨ{,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~λ,,,.,ж,хƥƥ▨▨"
+    - "Ŵ,,,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~,ƥ,.,,,,,μ▨▨"
     - "Ŵ,,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~,,,.,,к,ц,▨▨"
-    - "Ŵ,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ƥ,,,.ι,,,,,▨▨"
+    - "Ŵ,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ƥ,,,.ν,,,,,▨▨"
     - "Ŵ,ƥ~~~~~~~~~~~~~~~~~ǥ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~,,,,.,,▨▨▨▨▨▨"
     - ",SS~~~~~~~~~~~~~~~~~Š~~~~~~~~~~~~~Š~~~~~~~~~~~~~~~~SSSSṠ,S▨▨▨▨▨▨"
   legend:
@@ -8362,26 +8362,26 @@ bz_7_9:
     "ш": {kind: npc, npc: kasra_bet, sprite: {art: "warrior-woman", kind: rogue}, label: "Kasra Bet", "on": ","}
     "щ": {kind: monster, encounter: tower, label: "Toll-Breakers at the ruined tower", "on": ","}
     "ч": {kind: note, label: "The stolen toll schedules", sets: [toll_schedules], text: "The Assay's own schedules: which strong-wagon carries what, and when. Half the rates on them are higher than the charter allows.", "on": ","}
-    "ס": {kind: prop, sprite: hu_lantern_post, label: "A coloured glass lantern on a post", "on": ","}
-    "מ": {kind: prop, sprite: is_inn, label: "The inn on the Draw", "on": ","}
-    "נ": {kind: prop, sprite: is_office, label: "The Assay: stone, two floors, the Great Scale inside", "on": ","}
+    "מ": {kind: prop, sprite: is_house_s_1, label: "The inn on the Draw", "on": ","}
+    "נ": {kind: prop, sprite: is_house_s_2, label: "The Assay: stone, two floors, the Great Scale inside", "on": ","}
     "ז": {kind: enter, location: sharjavar_inn, town: sharjavar, sprite: hu_inn_sign, label: "The inn on the Draw", "on": ","}
     "ח": {kind: enter, location: sharjavar_assay, town: sharjavar, sprite: hu_stall_blue, label: "The Assay", "on": ","}
-    "ע": {kind: prop, sprite: is_hall, label: "The Hollow Market", "on": ","}
-    "פ": {kind: prop, sprite: is_tower, label: "The Marshal's Office", "on": ","}
-    "ט": {kind: enter, location: sharjavar_market, town: sharjavar, sprite: hu_stall_red, label: "The Hollow Market", "on": ","}
-    "י": {kind: enter, location: sharjavar_marshal, town: sharjavar, sprite: hu_milestone, label: "The Marshal's Office", "on": ","}
     "ק": {kind: prop, sprite: ropepost, label: "The gallows nobody uses, on the Weighing Stone, facing the Assay's door", "on": ","}
     "צ": {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy; the toll to the Assayer. Every coin is weighed. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If the Assayer's scale is found false, the Assayer hangs.", "on": ","}
     "ר": {kind: npc, npc: kesvar_daap, sprite: {kind: wizard, tint: "#8a8a92"}, label: "Kesvar Daap, the Assayer", "on": ","}
     "ש": {kind: npc, npc: tarat_kel, sprite: {art: "warrior-woman", kind: knight}, label: "Marshal Tarat Kel, a tin star on her coat", "on": ","}
+    "ס": {kind: prop, sprite: hu_lantern_post, label: "A coloured glass lantern on a post", "on": ","}
+    "ע": {kind: prop, sprite: is_house_s, label: "The Hollow Market", "on": ","}
+    "פ": {kind: prop, sprite: is_tower, label: "The Marshal's Office", "on": ","}
+    "ט": {kind: enter, location: sharjavar_market, town: sharjavar, sprite: hu_stall_red, label: "The Hollow Market", "on": ","}
+    "י": {kind: enter, location: sharjavar_marshal, town: sharjavar, sprite: hu_milestone, label: "The Marshal's Office", "on": ","}
     "ת": {kind: prop, sprite: hu_shrine, label: "Gods' Alley: a shed for every faith, rented by the month", "on": ","}
     "ף": {kind: prop, sprite: hu_hay_bale, label: "The Level, where duels are fought at noon", "on": ","}
     "כ": {kind: enter, location: sharjavar_alley, town: sharjavar, sprite: hu_shrine, label: "Gods' Alley", "on": ","}
     "ל": {kind: enter, location: sharjavar_level, town: sharjavar, sprite: hu_hay_bale, label: "The Level", "on": ","}
-    "ן": {kind: prop, sprite: is_house_s, label: "A false-fronted timber house", "on": ","}
     "ך": {kind: npc, npc: ilisar_kas, sprite: {kind: knight, tint: "#5a6a8a"}, label: "Factor Ilisar Kas, for the Crown", "on": ","}
     "ם": {kind: prop, sprite: hu_barrels, label: "Barrels on the boardwalk", "on": ","}
+    "ן": {kind: prop, sprite: is_house_s_1, label: "A false-fronted timber house", "on": ","}
     "q": {kind: prop, sprite: rubble, label: "Cut stone and spoil", "on": ","}
     "M": {kind: stairs, to: orc_mines, at: S, sprite: minemouth, label: "The mine, cut into the quarried hill", "on": ","}
     "s": {kind: monster, encounter: slaver, label: "A slaver watching the work", "on": ","}
@@ -8423,11 +8423,11 @@ bz_7_9:
     "ζ": {kind: prop, scatter: true, sprite: bloom_tree, label: "A gnarled tree in purple bloom", "on": ","}
     "η": {kind: prop, scatter: true, sprite: fir, label: "A fir", "on": ","}
     "θ": {kind: prop, scatter: true, sprite: rocks, label: "Fallen rock", "on": "♧"}
-    "ι": {kind: prop, scatter: true, sprite: gorge_rock, label: "A dark, mossy boulder", "on": ","}
-    "κ": {kind: prop, scatter: true, sprite: boulder, label: "A boulder", "on": ","}
-    "λ": {kind: prop, scatter: true, sprite: seastones, label: "Stones awash", "on": "~"}
-    "μ": {kind: prop, scatter: true, sprite: seastack, label: "A sea stack", "on": "~"}
-    "ν": {kind: prop, scatter: true, sprite: mushrooms, solid: false, label: "Pale mushrooms", "on": ","}
+    "ι": {kind: prop, scatter: true, sprite: boulder, label: "A boulder", "on": ","}
+    "κ": {kind: prop, scatter: true, sprite: seastones, label: "Stones awash", "on": "~"}
+    "λ": {kind: prop, scatter: true, sprite: seastack, label: "A sea stack", "on": "~"}
+    "μ": {kind: prop, scatter: true, sprite: mushrooms, solid: false, label: "Pale mushrooms", "on": ","}
+    "ν": {kind: prop, scatter: true, sprite: gorge_rock, label: "A dark, mossy boulder", "on": ","}
     "N": {kind: stairs, to: bz_6_9, at: S, edge: true, sprite: none, label: "North, to The Swamp", "on": "∷"}
     "Ň": {kind: stairs, to: bz_6_9, at: "Š", edge: true, sprite: none, label: "North, to The Swamp", "on": ","}
     "Ṅ": {kind: stairs, to: bz_6_9, at: "Š", edge: true, sprite: none, label: "North, to The Swamp", "on": "♧"}
@@ -10858,4 +10858,4 @@ tsitnii: {at: {place: bz_8_7, x: 41, "y": 54}}
 
 beshwes: {at: {place: bz_8_9, x: 9, "y": 28}}
 
-sharjavar: {at: {place: bz_7_9, x: 54, "y": 38}}
+sharjavar: {at: {place: bz_7_9, x: 54, "y": 36}}

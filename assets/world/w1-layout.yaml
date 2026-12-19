@@ -1073,28 +1073,34 @@ sites:
     level: 2
     record: sharjavar
     stub: [3, 7]
+    # F13 (2026-12-19): 3-wide buildings anchored at the strip's edges (cols 0 and 4), five rows apart, so no roof
+    # covers a door, the street or the cliff.
     stamp:
-      - "·ס·+·ס·"
-      - "·מ·+·נ·"
-      - "·ז·+·ח·"
       - "···+···"
-      - "·ע·+·פ·"
-      - "·ט·+·י·"
+      - "מ··+נ··"
+      - "·ז·+·ח·"
       - "··ק+צ··"
       - "·ר·+·ש·"
+      - "···+···"
+      - "·ס·+·ס·"
+      - "···+···"
+      - "···+···"
+      - "ע··+פ··"
+      - "·ט·+·י·"
       - "·ת·+·ף·"
       - "·כ·+·ל·"
       - "···+···"
-      - "·ן·+·ן·"
-      - "···+···"
       - "·ך·+·ם·"
       - "···+···"
+      - "···+···"
+      - "···+···"
+      - "ן··+ן··"
       - "·ס·+·ס·"
     legend:
       ס: {kind: prop, sprite: hu_lantern_post, label: "A coloured glass lantern on a post", on: "·"}
-      מ: {kind: prop, sprite: is_inn, label: "The inn on the Draw", on: "·"}
-      נ: {kind: prop, sprite: is_office, label: "The Assay: stone, two floors, the Great Scale inside", on: "·"}
-      ע: {kind: prop, sprite: is_hall, label: "The Hollow Market", on: "·"}
+      מ: {kind: prop, sprite: is_house_s_1, label: "The inn on the Draw", on: "·"}
+      נ: {kind: prop, sprite: is_house_s_2, label: "The Assay: stone, two floors, the Great Scale inside", on: "·"}
+      ע: {kind: prop, sprite: is_house_s, label: "The Hollow Market", on: "·"}
       פ: {kind: prop, sprite: is_tower, label: "The Marshal's Office", on: "·"}
       ק: {kind: prop, sprite: ropepost, label: "The gallows nobody uses, on the Weighing Stone, facing the Assay's door", on: "·"}
       צ: {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy; the toll to the Assayer. Every coin is weighed. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If the Assayer's scale is found false, the Assayer hangs.", on: "·"}
@@ -1102,7 +1108,7 @@ sites:
       ש: {kind: npc, npc: tarat_kel, sprite: {art: warrior-woman, kind: knight}, label: "Marshal Tarat Kel, a tin star on her coat", on: "·"}
       ת: {kind: prop, sprite: hu_shrine, label: "Gods' Alley: a shed for every faith, rented by the month", on: "·"}
       ף: {kind: prop, sprite: hu_hay_bale, label: "The Level, where duels are fought at noon", on: "·"}
-      ן: {kind: prop, sprite: is_house_s, label: "A false-fronted timber house", on: "·"}
+      ן: {kind: prop, sprite: is_house_s_1, label: "A false-fronted timber house", on: "·"}
       ך: {kind: npc, npc: ilisar_kas, sprite: {kind: knight, tint: "#5a6a8a"}, label: "Factor Ilisar Kas, for the Crown", on: "·"}
       ם: {kind: prop, sprite: hu_barrels, label: "Barrels on the boardwalk", on: "·"}
       ז: {kind: enter, location: sharjavar_inn, town: sharjavar, sprite: hu_inn_sign, label: "The inn on the Draw", on: "·"}
@@ -1903,7 +1909,7 @@ sites:
   - id: omomi
     at: [-108.75, -3.25]
     level: 2
-    stamp: ["r·c·r··~~~", "··O··l·=~~", "c·r·c··=~~", "·····s·=m~", "~~~~~~~=~~", "~~~~~~~=~~"]
+    stamp: ["r···r··~~~", "··O··l·=~~", "c···c··=~~", "··r··s·=m~", "~~~~~~~=~~", "~~~~~~~=~~"]
     legend:
       O: {kind: stairs, to: omo_market, at: U, sprite: blend_pavilion, shadow: false, label: "Omomi's ruin: a stair going down into the drowned market", on: "·"}
       r: {kind: prop, sprite: ruinwall, label: "A broken wall", on: "·"}
