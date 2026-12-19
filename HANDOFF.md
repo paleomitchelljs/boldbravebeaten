@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 07e16e01
+Last updated at commit: 6e4f5ed4
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
