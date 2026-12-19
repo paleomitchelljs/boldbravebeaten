@@ -14,3 +14,73 @@ goods: {bandage: 31, arrows: 32, bodkin_arrows: 33, salve: 34, tonic: 35, antido
 kinds: {supply: 31, potion: 35, oil: 47, key: 62, book: 48, trinket: 51, trade: 46, component: 42, part: 52}
 gold: 61
 scroll: 63
+# ---- Action bar symbols (docs/melee/ACTION-BAR.md) -----------------------------------------------------------------
+# A slot's ref -> [bitmap in src/ui/game/icons.js, tint]. Tints (css .ab-*): blow and body ink, wits and lead brass,
+# self muted, group accent. A drink (item:<good>) takes action:drink's.
+actions:
+  "motion:thrust": [ab_thrust, blow]
+  "motion:swing": [ab_swing, blow]
+  "motion:twoHanded": [ab_twohand, blow]
+  "motion:power": [ab_power, blow]
+  "motion:shoot": [ab_shoot, blow]
+  "action:punch": [ab_punch, body]
+  "action:kick": [ab_kick, body]
+  "action:shieldBash": [ab_bash, body]
+  "action:shove": [ab_shove, body]
+  "action:trip": [ab_trip, body]
+  "action:disarm": [ab_disarm, body]
+  "action:clinch": [ab_grapple, body]
+  "action:grapple": [ab_grapple, body]
+  "action:pin": [ab_grapple, body]
+  "action:throw": [ab_shove, body]
+  "action:break": [ab_breakfree, body]
+  "action:release": [ab_breakfree, body]
+  "action:tearFree": [ab_breakfree, body]
+  "action:bait": [ab_bait, wits]
+  "action:readIntent": [ab_read, wits]
+  "action:demoralize": [ab_demoralize, wits]
+  "action:nameWeakness": [ab_weakness, wits]
+  "action:feign": [ab_feign, wits]
+  "action:vanish": [ab_vanish, wits]
+  "action:rally": [ab_rally, lead]
+  "action:command": [ab_command, lead]
+  "action:rouse": [ab_rouse, lead]
+  "action:standUp": [ab_stand, self]
+  "action:drawSidearm": [ab_draw, self]
+  "action:readyPrimary": [ab_readymain, self]
+  "action:pickUp": [ab_pickup, self]
+  "action:dropWeapon": [ab_drop, self]
+  "action:drink": [ab_drink, self]
+  "action:bandage": [ab_bandage, self]
+  "action:cauterize": [ab_cauterize, self]
+  move: [ab_move, self]
+  "group:thrust": [ab_thrust, group]
+  "group:swing": [ab_swing, group]
+  "group:shoot": [ab_shoot, group]
+  "group:cast": [ab_cast, group]
+  "group:maneuver": [ab_maneuver, group]
+  "group:gear": [ab_gear, group]
+  "group:other": [dots, group]
+# A spell's glyph and colour by its element (spells.yaml elem); none: magic.
+elements:
+  fire: [el_fire, "#e8743a"]
+  frost: [el_frost, "#8fd0ef"]
+  storm: [el_storm, "#b8a8ff"]
+  earth: [el_earth, "#b48a58"]
+  force: [el_force, "#e6e2c8"]
+  death: [el_death, "#9aa39a"]
+  decay: [el_decay, "#8fae4a"]
+  life: [el_life, "#e06a8c"]
+  mind: [el_mind, "#c07ae0"]
+  fear: [el_fear, "#d0a040"]
+  shadow: [el_shadow, "#7a7ab8"]
+  magic: [el_magic, "#7ad8c8"]
+  might: [el_might, "#e09a5c"]
+  speed: [el_speed, "#e8d860"]
+  grace: [el_grace, "#f0e8f8"]
+  outsider: [el_outsider, "#a0e070"]
+  name: [el_name, "#d9b055"]
+# A spell's frame by its school.
+schools: {abjuration: square, elemental: round, necromancy: pointed, enchantment: octagon, summoning: ring, mysticism: diamond}
+# A spell's corner mark by its shape (spells.yaml shape); none: no mark. Tier shows as pips.
+shapes: {bolt: sh_bolt, bane: sh_bane, boon: sh_boon, mind: sh_mind, ward: sh_ward, summon: sh_summon, ground: sh_ground, wall: sh_wall, area: sh_area, rune: sh_rune, see: sh_see, restore: sh_restore, dispel: sh_dispel, terrain: sh_terrain, drain: sh_drain, give: sh_give, raise: sh_raise, revive: sh_revive, banish: sh_banish, blink: sh_blink, channel: sh_channel}

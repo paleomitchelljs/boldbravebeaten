@@ -55,26 +55,64 @@ async function fight(setup, onHuman, max) {
   } finally { globalThis.setTimeout = realTimeout; }
 }
 
-test('ui: the pane has weapon chips and eight fixed buttons; one tap of a blow does it', async () => {
+test('ui: the action bar: ten slots from the kit, Classic is the old eight, a tap of a blow slot does it', async () => {
   Rand.seed(5);
   Game.newGame(World.presetParty());
   for (const c of World.party(Game.world)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
-  let pressed = false;
+  let pressed = false, classic = false;
   await fight(null, (app, enc, id, c, ui) => {
-    const bar = all('.cmd-grid .cmd-tab');
-    assert.equal(bar.length, 8, 'eight buttons');
-    assert.deepEqual(bar.map((b) => b.querySelector('.nm').textContent), ['Thrust', 'Swing', 'Shoot', 'Cast', 'Maneuver', 'Gear', 'Other', 'Move']);
+    // Classic (today's bar): the same 8 buttons in the same order, then 2 empty slots.
+    c.bar = B.ActionBar.preset(c, 'classic');
+    Game.render();
+    let slots = all('.ab-bar .ab-slot');
+    assert.equal(slots.length, 10, 'ten slots');
+    assert.deepEqual(slots.slice(0, 8).map((b) => b.getAttribute('aria-label')), ['Thrust', 'Swing', 'Shoot', 'Cast', 'Maneuver', 'Gear', 'Other', 'Move']);
+    assert.ok(slots.slice(8).every((b) => /empty/.test(b.className)));
+    classic = true;
     assert.ok(!find('.cmd-body select') && !find('.cmd-go') && !find('.odds'), 'no dropdown, no Do-it, no odds');
     assert.ok(all('.cmd-weapons .wpn-chip').length >= 1, 'the weapons at the top');
+    // The default: built from the kit, symbols, every action still in reach through the lists and Move.
+    c.bar = null;
+    Game.render();
+    slots = all('.ab-bar .ab-slot');
+    assert.equal(slots.length, 10);
+    assert.ok(slots.every((b) => b.querySelector('svg') || /empty/.test(b.className)), 'a symbol on every set slot');
+    for (const r of B.ActionBar.ESSENTIAL) assert.ok(B.ActionBar.barOf(c).includes(r), r);
     const model = Game.ui.bs.sync.model;
-    const k = ['thrust', 'swing'].find((x) => model.list(x).length === 1 && model.list(x)[0].affordable);
-    if (!k) { find('.cmd-foot .end').click(); return; }
+    const k = B.ActionBar.barOf(c).findIndex((r) => /^motion:/.test(r || '') && (() => { const ws = model.martial.filter((e) => !e.option.unarmed && e.option.motion === r.slice(7) && (!ui.cmd.weapon || !e.weapon || e.weapon.id === ui.cmd.weapon)); return ws.length === 1 && ws[0].affordable; })());
+    if (k < 0) { find('.cmd-foot .end').click(); return; }
     const before = enc.decls.length + (ui.lastDecl ? Object.keys(ui.lastDecl).length : 0);
-    bar[k === 'swing' ? 1 : 0].click();
+    slots[k].click();
     pressed = (ui.busy || enc.decls.length + (ui.lastDecl ? Object.keys(ui.lastDecl).length : 0) > before || Combat.currentActor(enc) !== id);
     return 'stop';
   }, 3000);
+  assert.ok(classic, 'the bar was drawn');
   assert.ok(pressed, 'one press took the action');
+});
+
+test('ui: the action bar: a right-click opens the palette, a symbol sets the slot, Words shows names', async () => {
+  Rand.seed(6);
+  Game.newGame(World.presetParty());
+  for (const c of World.party(Game.world)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
+  let done = false;
+  await fight(null, (app, enc, id, c, ui) => {
+    c.bar = B.ActionBar.preset(c, 'empty');
+    Game.render();
+    all('.ab-bar .ab-slot')[3].dispatch('contextmenu');
+    Game.render();
+    const pal = all('.ab-pal');
+    assert.ok(pal.length > 20, 'the palette');
+    pal.find((b) => b.getAttribute('aria-label') === 'Shove').click();
+    assert.equal(B.ActionBar.barOf(c)[3], 'action:shove');
+    assert.ok(find('.ab-bar'), 'back to the bar');
+    app.state.settings.barLabels = true;
+    Game.render();
+    assert.ok(find('.ab-row.labels'));
+    app.state.settings.barLabels = false;
+    done = true;
+    return 'stop';
+  }, 3000);
+  assert.ok(done);
 });
 
 test('ui: autopilot — the player is asked only for their hero; the AI acts for the others; taking over switches', async () => {
@@ -122,4 +160,21 @@ test('ui: a prone hero has Stand up at the pane\'s top; wounds are one short chi
     return 'stop';
   }, 3000);
   assert.ok(seen);
+});
+
+test('ui: the sheet\'s Bar tab: pick a slot, then a symbol; presets; words', () => {
+  Rand.seed(7);
+  Game.newGame(World.presetParty());
+  const c = World.party(Game.world)[3];
+  const o = { id: c.id, tab: 'bar' };
+  Game.openOverlay('sheet', o);
+  const root = () => fake.doc.getElementById('modal-root');
+  assert.equal(root().querySelectorAll('.ab-sheet-bar .ab-slot').length, 10);
+  root().querySelectorAll('.ab-sheet-bar .ab-slot')[4].click();
+  root().querySelectorAll('.ab-pal').find((b) => b.getAttribute('aria-label') === 'Rally').click();
+  assert.equal(B.ActionBar.barOf(c)[4], 'action:rally');
+  root().querySelectorAll('.ab-presets button').find((b) => b.textContent === 'Classic').click();
+  assert.deepEqual(B.ActionBar.barOf(c).slice(0, 8), B.ActionBar.CLASSIC);
+  assert.ok(root().querySelectorAll('.ab-pal').some((b) => /^Heal|Drain/.test(b.getAttribute('aria-label'))), 'a caster\'s spells in the palette');
+  Game.closeOverlay();
 });

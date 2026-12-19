@@ -124,7 +124,7 @@ spells:
   # ---- Enchantment ------------------------------------------------------------------------------------------
   calm: {name: Calm, school: enchantment, tier: 1, shape: mind, elem: mind, cond: calmed, components: [hair, paper]}
   steady: {name: Steady, school: enchantment, tier: 1, shape: boon, aim: ally, elem: mind, cond: steadied, components: [hair, salt]}
-  goad: {name: Goad, school: enchantment, tier: 1, shape: mind, elem: mind, cond: enraged, components: [hair, blood]}
+  goad: {name: Goad, school: enchantment, tier: 1, shape: mind, elem: mind, glyph: fire, cond: enraged, components: [hair, blood]}
   fear: {name: Fear, school: enchantment, tier: 1, shape: mind, elem: fear, cond: frightened, components: [bone, hair]}
   hold: {name: Hold, school: enchantment, tier: 2, signature: true, shape: bane, cond: paralyzed, beats: 1, components: [hair, wood, herb/2]}
   enthrall: {name: Enthrall, school: enchantment, tier: 3, signature: true, shape: mind, elem: mind, cond: enthralled, only: living, components: [hair, paper, herb/2, gem/2]}
@@ -149,7 +149,7 @@ spells:
   grace: {name: Grace, school: mysticism, tier: 1, shape: boon, aim: ally, elem: grace, cond: deft, components: [hair, wood]}
   fumble: {name: Fumble, school: mysticism, tier: 1, shape: bane, elem: grace, cond: clumsy, components: [hair, clay]}
   blink: {name: Blink, school: mysticism, tier: 1, shape: blink, components: [paper, salt]}
-  reveal: {name: Reveal, school: mysticism, tier: 1, shape: see, what: hidden, components: [salt, paper]}
+  reveal: {name: Reveal, school: mysticism, glyph: mind, tier: 1, shape: see, what: hidden, components: [salt, paper]}
   detect_magic: {name: Detect Magic, school: mysticism, tier: 1, shape: see, elem: magic, what: magic, components: [paper, ink]}
   darkness: {name: Darkness, school: mysticism, tier: 1, shape: ground, elem: shadow, ground: darkness, components: [ink, hair]}
   veil: {name: Veil, school: mysticism, tier: 2, signature: true, shape: boon, aim: ally, elem: shadow, cond: unseen, components: [ink, hair, herb/2]}

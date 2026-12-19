@@ -256,6 +256,21 @@
   }
   const w0 = (game) => !!game.world.battle;
 
+  // The action bar (docs/melee/ACTION-BAR.md): the hero's 10 slots; tap one, then a symbol below. Set in a fight too
+  // (a slot's right-click or long-press).
+  function barTab(game, o, c) {
+    const AB = G.ActionBar, P = UI.Views.battleParts, bar = AB.barOf(c), w = game.world;
+    const pick = o.barPick == null ? 0 : o.barPick;
+    const redraw = () => { game.save && game.save(); game.openOverlay('sheet', o); };
+    return h('div', { class: 'stack' },
+      h('p', { class: 'small muted' }, 'Tap a slot, then a symbol. Keys 1-9 and 0 in a fight.'),
+      h('div', { class: 'ab-sheet-bar', role: 'group', 'aria-label': 'Action bar' }, bar.map((ref, i) => h('button', {
+        class: 'ab-slot' + (i === pick ? ' picking on' : '') + (ref ? '' : ' empty'), type: 'button', 'aria-label': `Slot ${i === 9 ? 0 : i + 1}: ${ref ? P.slotName(ref) : 'empty'}`, title: ref ? P.slotName(ref) : 'Empty',
+        onclick: () => { o.barPick = i; redraw(); } }, h('span', { class: 'key' }, i === 9 ? '0' : String(i + 1)), ref && UI.actionIcon ? UI.actionIcon(ref, 24) : null))),
+      h('label', { class: 'inline small' }, h('input', { type: 'checkbox', checked: !!w.settings.barLabels, onchange: (e) => { w.settings.barLabels = e.target.checked; redraw(); } }), ' Words under symbols'),
+      P.barPalette(c, w.pack && w.pack.goods, (ref) => { AB.set(c, pick, ref); o.barPick = Math.min(9, pick + 1); redraw(); }, (k) => { AB.usePreset(c, k); redraw(); }, `Slot ${pick === 9 ? 0 : pick + 1}: ${bar[pick] ? P.slotName(bar[pick]) : 'empty'}`));
+  }
+
   UI.Overlays.sheet = function (game, o) {
     const w = game.world;
     const members = World.party(w);
@@ -271,9 +286,9 @@
     const L = UI.Sprites.look(c);
     const enc = w.battle && w.battle.enc;
     const apLine = enc && enc.clock && enc.clock[c.id] != null ? `ready in ${G.Combat.ahead(enc, c.id)} ticks` : null;
-    const body = tab === 'gear' ? gearTab(game, o, c, editable) : tab === 'stats' ? statsTab(c) : tab === 'feats' ? featsTab(game, c, editable) : tab === 'skills' ? skillsTab(game, c, editable) : tab === 'spells' ? spellsTab(game, o, c, editable)
+    const body = tab === 'bar' ? barTab(game, o, c) : tab === 'gear' ? gearTab(game, o, c, editable) : tab === 'stats' ? statsTab(c) : tab === 'feats' ? featsTab(game, c, editable) : tab === 'skills' ? skillsTab(game, c, editable) : tab === 'spells' ? spellsTab(game, o, c, editable)
       : h('textarea', { 'aria-label': 'Notes', value: c.notes || '', placeholder: 'Notes about this character', onchange: (e) => { c.notes = e.target.value; } });
-    const tabs = ['gear', 'Gear', 'stats', 'Stats', 'feats', 'Feats', 'skills', 'Skills'].concat(mine && ((c.spells || []).length || G.Magic.prepsOf(c).some((p) => p.form)) ? ['spells', 'Spells'] : [], mine ? ['notes', 'Notes'] : []);
+    const tabs = ['gear', 'Gear', 'stats', 'Stats', 'feats', 'Feats', 'skills', 'Skills'].concat(mine && ((c.spells || []).length || G.Magic.prepsOf(c).some((p) => p.form)) ? ['spells', 'Spells'] : [], mine && G.ActionBar ? ['bar', 'Bar'] : [], mine ? ['notes', 'Notes'] : []);
     const tabList = []; for (let i = 0; i < tabs.length; i += 2) tabList.push(tabBtn(tabs[i], tabs[i + 1]));
     return h('div', { class: 'modal game-modal sheet-pop', role: 'dialog', 'aria-modal': 'true', 'aria-label': c.name, onclick: (e) => e.stopPropagation() },
       h('div', { class: 'sheet-top' },

@@ -18,6 +18,7 @@ taught the new choice.
 | Combat UI, phone pass: two-column pane (actions left), wound bars on map and timeline, short wound chip, prone figures lie + Stand up preselected and kept as a button (U), green heal popups, pane keeps its scroll | 2026-12-15 |
 | Compact pane: weapon chips at top, target strip, 2-column action grid (a tap does it; ▸ opens a list), no odds, armor or Do-it button; pane ≤46vh on a phone | 2026-12-15 |
 | Autopilot (replaces lead mode's party/lead switch): one hero the player's by default, the rest on autopilot; toggle per hero (pane chip, Take over, Autopilot and orders overlay; `settings.manual`, `Battle.manual`/`setAutopilot`/`runOnly`); Q runs only the next hero; one always stays the player's | 2026-12-15 |
+| Action bar (`ACTION-BAR.md`, A1-A8): 10 symbol slots a hero (blows, actions, spells, drinks, lists, Move), context slot (U), palette by right-click / long-press and the sheet's Bar tab, presets Default / Classic / Empty, Words setting; spells by element, school, shape, tier | 2026-12-19 |
 
 ## Open (in order; step 0 waits on the user)
 | # | Step | Sims |
@@ -32,5 +33,4 @@ taught the new choice.
 | 7 | Vigor narrowed, one stamina penalty; shield half of locations (experimental) | `locations.js` |
 | 8 | Guards and Vor (experimental): duel-only prototype on `gm.html`; go or no go | `guards.js` |
 | 9 | Feats: apply F1-F13 | `feats.js` L3, L10 |
-| 11 | Action bar (`ACTION-BAR.md`, the user 2026-12-19): a hero's 10 symbol slots set with blows, actions, spells, feats; waits on rulings A1-A8 (ISSUES R34) | |
 | 10 | Step K housekeeping; design docs to rules as built; re-tune on the new world (tiers per encounter, `crawl.js --campaign` per dungeon) | |

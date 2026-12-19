@@ -835,6 +835,120 @@
   // actions in two columns (1-8). A button with one way does it at once; with several (Cast, Maneuver, Gear, Other, a
   // weapon's two thrusts) it opens their list in its place, and a line there does it. A way whose target is not the one
   // chosen picks its first target instead, and the next tap does it.
+  // ---- The action bar (docs/melee/ACTION-BAR.md) ----------------------------------------------------------------------
+  // A hero's slots (G.ActionBar refs) resolved against this turn's model: a group's list, Move, or the ways a ref names.
+  // Without G.ActionBar (gm.html) the 8 fixed buttons stay.
+  const AB = () => G.ActionBar;
+  const usesBar = (app, c) => !!AB() && c.side === 'party';
+  const spellIdOf = (o) => {
+    if (o.spell && o.spell.id) return o.spell.id;
+    const k = String(o.spellKey || '');
+    if (!k || k.startsWith('power:')) return null;
+    return (G.Magic && G.Magic.parseKey ? G.Magic.parseKey(k).id : k).split(':')[0];
+  };
+  function slotWays(ref, model, weapon) {
+    const r = AB().parse(ref);
+    if (!r) return null;
+    if (r.kind === 'group') return { group: r.id, ways: bucket(model, r.id, weapon) };
+    if (r.kind === 'move') return { move: true, ways: model.move ? [model.move] : [] };
+    let ways = [];
+    if (r.kind === 'motion') ways = model.martial.filter((e) => !e.option.unarmed && e.option.motion === r.id && (!weapon || !e.weapon || e.weapon.id === weapon));
+    else if (r.kind === 'action') ways = model.martial.filter((e) => e.option.unarmed === r.id).concat(model.maneuver.filter((e) => e.type === r.id), model.other.filter((e) => e.type === r.id));
+    else if (r.kind === 'spell') ways = model.magic.filter((e) => e.option && spellIdOf(e.option) === r.id);
+    else if (r.kind === 'item') ways = model.other.filter((e) => e.type === 'drink' && e.option && e.option.good === r.id);
+    return { ways };
+  }
+  // A slot's name when nothing resolves (hollow): from the data.
+  function refName(ref, model) {
+    const r = AB().parse(ref);
+    if (!r) return '';
+    if (r.kind === 'move') return 'Move';
+    if (r.kind === 'group') return (model.types.find((t) => t[0] === r.id) || [])[1] || r.id;
+    if (r.kind === 'motion') return { thrust: 'Thrust', swing: 'Swing', twoHanded: 'Two-handed swing', power: 'Power blow', shoot: 'Shoot' }[r.id] || r.id;
+    if (r.kind === 'action') return (D.ACTIONS[r.id] || { name: r.id }).name;
+    if (r.kind === 'spell') { const s = G.Magic && G.Magic.spellDef ? G.Magic.spellDef(r.id) : null; return (s && s.name) || r.id; }
+    if (r.kind === 'item') { const g = G.World && G.World.goodDef ? G.World.goodDef(r.id) : null; return g ? 'Drink ' + g.name : r.id; }
+    return ref;
+  }
+  // The context slot (A6): the one thing the hero's state calls for, if it can be done.
+  function contextWay(model, c) {
+    const find = (t) => model.other.concat(model.maneuver).find((e) => e.type === t);
+    if (c.status.prone) { const e = find('standUp'); if (e) return e; }
+    for (const t of ['tearFree', 'break']) { const e = find(t); if (e) return e; }
+    if (!c.wield) for (const t of ['pickUp', 'readyPrimary', 'drawSidearm']) { const e = find(t); if (e) return e; }
+    return null;
+  }
+  // A ref's name outside a fight (the palette, the sheet).
+  function slotName(ref) {
+    const r = AB().parse(ref);
+    if (!r) return '';
+    return r.kind === 'group' ? ({ thrust: 'Thrust ▸', swing: 'Swing ▸', shoot: 'Shoot ▸', cast: 'Cast ▸', maneuver: 'Maneuver ▸', gear: 'Gear ▸', other: 'Other ▸' }[r.id] || r.id) : refName(ref, { types: [] });
+  }
+  // The palette (in a fight: a slot's long-press or right-click; the sheet's Bar tab): every ref the hero might set,
+  // grouped as the tints, with presets and a clear.
+  function barPalette(c, goods, onPick, onPreset, title) {
+    const P = AB().palette(c, goods);
+    const names = { blow: 'Blows', body: 'Body', wits: 'Wits', lead: 'Leading', self: 'Self and gear', spell: 'Spells', group: 'Lists' };
+    const nameOf = slotName;
+    return h('div', { class: 'ab-palette' },
+      title ? h('div', { class: 'ab-pal-head' }, title) : null,
+      h('div', { class: 'ab-presets' },
+        h('button', { class: 'small', type: 'button', onclick: () => onPick(null) }, 'Clear slot'),
+        ...[['default', 'Default from kit'], ['classic', 'Classic'], ['empty', 'Empty']].map(([k, l]) => h('button', { class: 'small', type: 'button', onclick: () => onPreset(k) }, l))),
+      Object.entries(P).filter(([, l]) => l.length).map(([k, l]) => h('div', { class: 'ab-pal-group' },
+        h('span', { class: 'label' }, names[k]),
+        h('div', { class: 'ab-pal-row' }, l.map((ref) => h('button', { class: 'ab-pal', type: 'button', title: nameOf(ref), 'aria-label': nameOf(ref), onclick: () => onPick(ref) }, UI.actionIcon ? UI.actionIcon(ref, 22) : null, h('span', null, nameOf(ref))))))));
+  }
+
+  // The bar's face (A1-A6): the context slot, then the hero's slots, symbols only unless settings.barLabels. A slot
+  // that resolves to nothing is hollow; none affordable, dim; one way does it; several open their list; a long-press
+  // or right-click sets it.
+  function barView(app, enc, id, c, model, cmd, bar, resolved, entry, fn) {
+    const labels = !!(app.state.settings && app.state.settings.barLabels);
+    const ctxE = contextWay(model, c);
+    const specificOn = resolved.some((r) => r && !r.group && !r.move && entry && r.ways.includes(entry));
+    const slot = (ref, r, i) => {
+      if (!ref) return h('button', { class: 'ab-slot pick-btn empty', type: 'button', title: `Empty: right-click or hold to set (${i === 9 ? 0 : i + 1})`,
+        onclick: () => { cmd.editing = i; fn.rerender(); }, oncontextmenu: (e) => { e.preventDefault(); cmd.editing = i; fn.rerender(); } },
+        h('span', { class: 'key' }, i === 9 ? '0' : String(i + 1)));
+      const ways = r.ways, one = ways.length === 1 ? ways[0] : null;
+      const hollow = !ways.length;
+      const can = r.move ? !!model.move : ways.some((e) => e.affordable || (e.targets && e.targets.some(fn.approachable)));
+      const on = r.group ? cmd.type === r.group && !specificOn && !r.move : r.move ? cmd.type === 'move' : !!(entry && ways.includes(entry) && cmd.type !== 'move');
+      const name = one && !r.group ? (one.short || one.label) : refName(ref, model);
+      const why = hollow ? 'not known or not possible now' : !can ? (one && one.why) || 'not possible now' : null;
+      const cost = r.group ? (ways.length === 1 ? costShort(ways[0]) : ways.length ? '▸' : '') : one ? costShort(one) : ways.length > 1 ? '▸' : '';
+      const press = () => {
+        if (hollow) { toast(`${name}: ${why}`); return; }
+        if (r.group) return fn.press(r.group);
+        if (r.move) return fn.press('move');
+        cmd.moveTo = null; cmd.castAt = null;
+        const k = Object.keys(model.by).find((x) => model.by[x].some((e) => ways.includes(e)));
+        if (k) cmd.type = k;
+        if (ways.length > 1) { cmd.open = 'slot:' + i; cmd.act = null; fn.rerender(); return; }
+        fn.doEntry(one);
+      };
+      let hold = null;
+      return h('button', { class: 'ab-slot cmd-tab pick-btn' + (on ? ' on' : '') + (hollow ? ' hollow' : !can ? ' dim' : '') + (one && one.spent ? ' spent' : ''), type: 'button',
+        'aria-pressed': on ? 'true' : 'false', 'aria-label': name, title: `${name} (${i === 9 ? 0 : i + 1})${why ? ': ' + why : ''}`,
+        onmouseenter: () => fn.hoverCost(one), onmouseleave: () => fn.hoverCost(null),
+        onclick: () => { if (hold === 'done') { hold = null; return; } press(); },
+        oncontextmenu: (e) => { e.preventDefault(); cmd.editing = i; fn.rerender(); },
+        ontouchstart: () => { hold = setTimeout(() => { hold = 'done'; cmd.editing = i; fn.rerender(); }, 450); },
+        ontouchend: () => { if (hold && hold !== 'done') { clearTimeout(hold); hold = null; } } },
+      h('span', { class: 'key' }, i === 9 ? '0' : String(i + 1)),
+      UI.actionIcon ? UI.actionIcon(ref, labels ? 22 : 26) : null,
+      h('span', { class: 'nm' }, name),
+      cost ? h('span', { class: 'cost num' }, cost) : null);
+    };
+    return h('div', { class: 'ab-row' + (labels ? ' labels' : '') },
+      h('div', { class: 'ab-ctx' },
+        ctxE ? h('button', { class: 'ab-slot stand-up' + (ctxE.affordable ? '' : ' dim'), type: 'button', 'aria-label': ctxE.label, title: `${ctxE.label} (U)${ctxE.affordable ? '' : ': ' + (ctxE.why || 'not possible now')}`, onclick: () => declareEntry(app, enc, id, ctxE, cmd) },
+          h('span', { class: 'key' }, 'U'), UI.actionIcon ? UI.actionIcon('action:' + ctxE.type, labels ? 22 : 26) : null, h('span', { class: 'nm' }, ctxE.label), h('span', { class: 'cost num' }, costShort(ctxE)))
+          : h('span', { class: 'ab-slot ctx-empty', 'aria-hidden': 'true' })),
+      h('div', { class: 'ab-bar', role: 'toolbar', 'aria-label': 'Actions' }, bar.map((ref, i) => slot(ref, resolved[i], i))));
+  }
+
   function declarePanel(app, enc, legal, sync) {
     const chars = app.state.characters;
     const ui = bui(app);
@@ -852,7 +966,10 @@
     const planAP = moveAP != null ? { ticks: moveAP, lead: 0 } : entry && entry.affordable ? { ticks: entry.ticks, lead: entry.lead } : null;
     const head = paneHead(app, enc, id, legal, planAP);
     const rerender = () => app.render();
-    const list = (k) => (model.list ? model.list(k) : model.by[k] || []);
+    const bar = usesBar(app, c) ? AB().barOf(c) : null;
+    const resolved = bar ? bar.map((ref) => (ref ? slotWays(ref, model, cmd.weapon) : null)) : null;
+    // A slot with several ways opens them as a list keyed 'slot:<i>'.
+    const list = (k) => (/^slot:/.test(k || '') ? ((resolved && resolved[+k.slice(5)]) || { ways: [] }).ways : model.list ? model.list(k) : model.by[k] || []);
     // Do a way, or (its target not chosen) choose its first target and wait for the next tap.
     const doEntry = (e) => {
       cmd.act = e.key; cmd.castAt = null; cmd.moveTo = null;
@@ -880,7 +997,7 @@
     };
     const rows = [];
     // Down on the ground: Stand up first, whatever else (U).
-    const upE = c.status.prone && model.by.other.find((e) => e.type === 'standUp');
+    const upE = !bar && c.status.prone && model.by.other.find((e) => e.type === 'standUp');
     if (upE) rows.push(h('button', { class: 'stand-up primary', title: 'You are prone: stand up (U)', onclick: () => declareEntry(app, enc, id, upE, cmd) },
       h('span', null, 'Stand up'), h('span', { class: 'cost' }, costShort(upE))));
     // The weapons in hand: the blows under Thrust, Swing and Shoot are the chosen one's.
@@ -901,7 +1018,18 @@
         ts.length > 1 ? h('button', { class: 'tgt-next small', type: 'button', title: 'Next target (Tab)', 'aria-label': 'Next target', onclick: () => step(1) }, '▶') : null));
     }
     const open = cmd.open && list(cmd.open).length > 1 ? cmd.open : null;
-    if (!open) {
+    if (bar && cmd.editing != null) {
+      // Setting a slot (A7: free, mid-fight too).
+      const i = cmd.editing;
+      const done = () => { cmd.editing = null; if (app.save) app.save(); rerender(); };
+      rows.push(h('div', { class: 'cmd-list' },
+        h('div', { class: 'cmd-list-head' }, h('button', { class: 'cmd-back', title: 'Back (Esc)', onclick: () => { cmd.editing = null; rerender(); } }, `◀ Slot ${i === 9 ? 0 : i + 1}`),
+          h('button', { class: 'small', type: 'button', 'aria-pressed': app.state.settings.barLabels ? 'true' : 'false', onclick: () => { app.state.settings.barLabels = !app.state.settings.barLabels; if (app.save) app.save(); rerender(); } }, app.state.settings.barLabels ? 'Words: on' : 'Words: off')),
+        barPalette(c, app.state.goods || (G.UI.Game && G.UI.Game.world && G.UI.Game.world.pack && G.UI.Game.world.pack.goods) || {}, (ref) => { AB().set(c, i, ref); done(); }, (k) => { AB().usePreset(c, k); done(); })));
+    } else if (bar && !open) {
+      cmd.open = null;
+      rows.push(barView(app, enc, id, c, model, cmd, bar, resolved, entry, { press, doEntry, rerender, hoverCost, approachable }));
+    } else if (!open) {
       cmd.open = null;
       rows.push(h('div', { class: 'cmd-grid', role: 'toolbar', 'aria-label': 'Actions' }, model.types.map(([k, label, ic], i) => {
         const ways = k === 'move' ? (model.move ? [model.move] : []) : list(k);
@@ -914,7 +1042,7 @@
         UI.icon ? UI.icon(ic, 16) : null, h('span', { class: 'nm' }, label), h('span', { class: 'cost num' }, one ? costShort(one) : ways.length > 1 ? '▸' : ''), h('kbd', null, String(i + 1)));
       })));
     } else {
-      const ways = list(open), label = (model.types.find((t) => t[0] === open) || [])[1];
+      const ways = list(open), label = /^slot:/.test(open) ? refName(bar[+open.slice(5)], model) : (model.types.find((t) => t[0] === open) || [])[1];
       const groups = [...new Set(ways.map((e) => e.group))];
       let n = 0;
       rows.push(h('div', { class: 'cmd-list' },
@@ -1232,5 +1360,5 @@
 
   UI.Views.battle = view;
   // The pieces the game's own battle screen (src/ui/game/screens/battle.js) reuses.
-  UI.Views.battleParts = { bui, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, autoAim, foreseeBlow, oddsText, woundText, downText, TILE_GLYPH };
+  UI.Views.battleParts = { barPalette, slotName, bui, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, autoAim, foreseeBlow, oddsText, woundText, downText, TILE_GLYPH };
 })(globalThis.BBB);

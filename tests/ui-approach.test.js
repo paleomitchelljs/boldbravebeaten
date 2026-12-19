@@ -15,7 +15,7 @@ test('ui: a strike at a foe out of reach moves into reach and then strikes', asy
   Rand.seed(11);
   Game.newGame(World.presetParty());
   const w = Game.world;
-  for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
+  for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; c.bar = B.ActionBar.preset(c, 'classic'); }
   w.settings.manual = World.party(w).map((c) => c.id);   // the player runs every hero
   const realTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (f) => realTimeout(f, 0);
@@ -42,8 +42,8 @@ test('ui: a strike at a foe out of reach moves into reach and then strikes', asy
           // The button of this blow (a tap does it), or its line in the button's list.
           const model = sync.model, k = model.types.findIndex(([x]) => x !== 'move' && model.list(x).includes(e));
           const before = Object.assign({}, enc.pos[id]);
-          if (model.list(model.types[k][0]).length === 1) all('.cmd-grid .cmd-tab')[k].click();
-          else { all('.cmd-grid .cmd-tab')[k].click(); Game.render(); all('.act-line').find((b) => b.querySelector('.nm').textContent === (e.short || e.label)).click(); }
+          if (model.list(model.types[k][0]).length === 1) all('.ab-bar .ab-slot')[k].click();
+          else { all('.ab-bar .ab-slot')[k].click(); Game.render(); all('.act-line').find((b) => b.querySelector('.nm').textContent === (e.short || e.label)).click(); }
           await new Promise((r) => realTimeout(r, 0));
           assert.notDeepEqual(enc.pos[id], before, 'moved');
           closed = id;

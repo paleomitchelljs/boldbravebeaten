@@ -704,7 +704,7 @@
         else if (e.key === 'Escape') { e.preventDefault(); answer(game, null); }
         return;
       }
-      if (e.key === 'Enter') { const b = document.querySelector('.battle-screen .act-line.on') || document.querySelector('.battle-screen .cmd-grid .cmd-tab.on'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+      if (e.key === 'Enter') { const b = document.querySelector('.battle-screen .act-line.on') || document.querySelector('.battle-screen .cmd-grid .cmd-tab.on') || document.querySelector('.battle-screen .ab-bar .ab-slot.on'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
       if (e.key === 'v' || e.key === 'V') { e.preventDefault(); UI.Bits.toggleCleanMap(game); return; }
       // Arrow keys pan the view by hand; C goes back to whoever's turn it is.
       const arrow = { ArrowLeft: [-PAN_STEP, 0], ArrowRight: [PAN_STEP, 0], ArrowUp: [0, -PAN_STEP], ArrowDown: [0, PAN_STEP] }[e.key];
@@ -715,12 +715,13 @@
       if (e.key === 'Tab') { const b = document.querySelector(e.shiftKey ? '.battle-screen .tgt-prev' : '.battle-screen .tgt-next'); if (b) { e.preventDefault(); b.click(); return; } }
       if (e.key === 'e' || e.key === 'E') { const b = document.querySelector('.battle-screen .cmd-end .end'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
       if (e.key === 'r' || e.key === 'R') { const b = document.querySelector('.battle-screen .cmd-end .repeat'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
-      const n = Number(e.key);
-      if (n >= 1 && n <= 9) { const tabs = document.querySelectorAll('.battle-screen .pick-btn'); if (tabs[n - 1]) { e.preventDefault(); tabs[n - 1].click(); } }
+      const n = e.key === '0' ? 10 : Number(e.key);
+      if (n >= 1 && n <= 10) { const tabs = document.querySelectorAll('.battle-screen .pick-btn'); if (tabs[n - 1]) { e.preventDefault(); tabs[n - 1].click(); } }
       if (e.key === 'Escape') {
         const bs = game.ui.bs;
         const cmd = bs && bs.app && P().bui(bs.app).cmd;
-        if (cmd && cmd.open) { cmd.open = null; game.render(); }
+        if (cmd && cmd.editing != null) { cmd.editing = null; game.render(); }
+        else if (cmd && cmd.open) { cmd.open = null; game.render(); }
         else if (cmd && (cmd.target || cmd.moveTo || cmd.castAt)) { cmd.target = null; cmd.moveTo = null; cmd.castAt = null; game.render(); }
       }
     });

@@ -1,8 +1,11 @@
-# Action bar (draft, the user 2026-12-19)
+# Action bar (the user 2026-12-19; built 2026-12-19)
 
 A hero's own bar of slots, set with base actions, spells and feat actions; symbols, not words. Replaces the 8 fixed
 buttons (`BAR`, `src/ui/views/battle.js`) as their default layout. Mockup: https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (HANDOFF "Links").
-Status: draft. Nothing built. Rulings at the end (**A1-A8**).
+Status: built (A1-A8 ruled as drafted, the user 2026-12-19). Code: `src/game/actionbar.js` (refs, presets, default,
+palette), `src/ui/views/battle.js` (`slotWays`, `barView`, `contextWay`, `barPalette`), `src/ui/game/icons.js`
+(`actionIcon`, bitmaps), sheet tab `src/ui/game/charsheet.js` `barTab`. Data: `data/icons.yaml` `actions`, `elements`,
+`schools`, `shapes`. Tests: `tests/actionbar.test.js`, `tests/ui-lead.test.js`. gm.html keeps the 8 fixed buttons.
 
 ## Now
 | Piece | Today |
@@ -16,7 +19,7 @@ Status: draft. Nothing built. Rulings at the end (**A1-A8**).
 ## The bar
 | Rule | Draft |
 |---|---|
-| Slots | 10 (keys 1-9, 0). Desktop one row; phone two rows of 5, 44 px squares |
+| Slots | 10 (keys 1-9, 0), two rows of 5 (the pane is narrow on desktop too) |
 | Per hero | saved on the character (`c.bar`: slot refs); a new hero gets a default from its kit |
 | Face | symbol only, 24 px (12-px pixel bitmaps at 2x). Key number top-left, ticks bottom-right (small). Word only in the tooltip / long-press. Setting `labels: on` adds the word under the symbol |
 | Fixed, not in slots | Wait and Again (pane foot); the weapon chips; the target strip |
@@ -48,10 +51,11 @@ hollow, not missing, so a planned bar survives a respec.
 | Wits | brass | bait (mask), read intent (eye), demoralize (skull), name weakness (target), feign (lying figure), vanish (fading figure) |
 | Lead | brass | rally (banner), command (pointing hand), to your feet (up arrow) |
 | Self, gear | muted | move (boot), stand (up), draw (blade out), ready main, pick up, drop, drink (flask), bandage (cross), cauterize (flame) |
-| Spells | the element's colour | the element's glyph (fire, frost, storm, earth, force, death, decay, life, mind, fear, shadow, ...; 23 elements) in a frame by school (abjuration square, elemental round, necromancy pointed, enchantment wavy, summoning ring, mysticism diamond) |
+| Spells | the element's colour | the element's glyph (17 elements; none: magic) in a frame by school (abjuration square, elemental round, necromancy pointed, enchantment octagon, summoning ring, mysticism diamond), the shape's mark lower right (bolt, ward, wall, ground, area, boon, bane... 21), the tier as pips top left |
 
-75 spells get a symbol from 23 element glyphs × 6 frames: no per-spell art. A spell may set `icon:` in `spells.yaml` to
-override. Symbol choice lives in data (`data/icons.yaml` `actions:`, `elements:`), bitmaps in code.
+75 spells, 75 symbols, no per-spell art: element × school alone gave 35 (six fire spells alike), so the shape mark and
+tier pips were added. Two spells take another element's glyph (`spells.yaml` `glyph:`): goad (fire, beside calm),
+reveal (mind, beside detect magic). A test keeps every spell distinct. Symbol choice lives in data (`data/icons.yaml` `actions:`, `elements:`), bitmaps in code.
 
 ## Setting the bar
 | Where | How |
@@ -67,7 +71,7 @@ first 2 prepared spells, the hero's feat actions, Maneuver group, Gear group, Mo
 1-9, 0: slots. Tab: next target. U: the context slot. E: Wait. R: Again. Esc: back from a list. Shift+1-0 (later): a
 second bar.
 
-## Build (when ruled)
+## Build (done 2026-12-19)
 1. `c.bar` refs; `resolveSlot(ref, model)` in `src/ui/views/battle.js`; Classic preset reproduces today's bar
    exactly (UI test: same buttons, same order).
 2. Bitmaps: ~30 actions, 23 elements, 6 frames; `data/icons.yaml` maps.
@@ -75,8 +79,8 @@ second bar.
 4. Sheet "Bar" tab and palette; in-fight long-press.
 5. Default-from-kit; save; phone two rows; ui-node tests (every preset renders for every preset hero).
 
-## Rulings
-| # | Question | Draft default |
+## Rulings (all as drafted, the user 2026-12-19)
+| # | Question | Ruled |
 |---|---|---|
 | A1 | Slots | 10 |
 | A2 | Per hero, or one bar for the party | per hero |
