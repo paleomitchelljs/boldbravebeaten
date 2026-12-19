@@ -32,4 +32,5 @@ taught the new choice.
 | 7 | Vigor narrowed, one stamina penalty; shield half of locations (experimental) | `locations.js` |
 | 8 | Guards and Vor (experimental): duel-only prototype on `gm.html`; go or no go | `guards.js` |
 | 9 | Feats: apply F1-F13 | `feats.js` L3, L10 |
+| 11 | Action bar (`ACTION-BAR.md`, the user 2026-12-19): a hero's 10 symbol slots set with blows, actions, spells, feats; waits on rulings A1-A8 (ISSUES R34) | |
 | 10 | Step K housekeeping; design docs to rules as built; re-tune on the new world (tiers per encounter, `crawl.js --campaign` per dungeon) | |

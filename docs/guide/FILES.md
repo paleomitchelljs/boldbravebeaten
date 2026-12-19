@@ -48,6 +48,7 @@ Every doc, by category. Add new docs here.
 | File | What |
 |---|---|
 | `docs/melee/BUILD.md` | Steps: done, open. |
+| `docs/melee/ACTION-BAR.md` | Draft: a hero's own action bar of symbol slots (blows, actions, spells, feats); rulings A1-A8. |
 | `archive/docs/melee/combat-enhancement.md` | Combat review, 2026-11-29. |
 | `archive/docs/melee/OVERHAUL.md` | Overhaul steps A-K. |
 | `archive/docs/melee/FEATS-AUDIT.md` | Feats audit; rulings F1-F13. |

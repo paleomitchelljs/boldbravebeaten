@@ -1,0 +1,425 @@
+<title>Action Bar Draft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Alegreya+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: the game's own battle pane (slate panels, hard 2px edges, pixel font for chrome), the bar live at top, the symbol sheet and spell grid below. */
+:root {
+  --bg: #0a0f13; --surface: #131b21; --surface-2: #1a242c; --ink: #dfe6e4; --muted: #8b9ca3; --line: #2b3a45;
+  --accent: #54b9a3; --brass: #d9b055; --blood: #e06a5c; --hi: #2e3f4c; --edge: #05080a;
+  --body-tint: #c9d3d6; --self-tint: #8b9ca3;
+  --font-ui: 'Pixelify Sans', ui-monospace, monospace; --font-body: 'Alegreya Sans', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg) radial-gradient(ellipse at 50% 0%, #15202a 0%, var(--bg) 60%); color: var(--ink); font: 16px/1.45 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3, .label, button { font-family: var(--font-ui); letter-spacing: 0.02em; }
+h1 { font-size: 1.6rem; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.15rem; margin: 0 0 10px; color: var(--brass); }
+h3 { font-size: 0.85rem; margin: 0 0 8px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.panel { background: var(--surface); border: 2px solid var(--edge); box-shadow: inset 2px 2px 0 var(--hi); padding: 14px; min-width: 0; }
+.head { display: flex; flex-direction: column; gap: 6px; }
+
+/* The bar */
+.pane-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.who { font-family: var(--font-ui); font-size: 1.05rem; }
+.chip { font-family: var(--font-ui); font-size: 0.75rem; padding: 3px 8px; border: 2px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; }
+.chip.on { color: var(--ink); border-color: var(--accent); }
+.tgt { font-size: 0.85rem; color: var(--muted); margin-left: auto; }
+.barrow { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.ctx { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ctx .label { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.1em; }
+.bar { display: grid; grid-template-columns: repeat(10, 52px); gap: 6px; }
+.slot { position: relative; width: 52px; height: 52px; background: var(--surface-2); border: 2px solid var(--edge); box-shadow: inset 2px 2px 0 var(--hi);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: var(--ink); }
+.slot:hover { border-color: var(--line); }
+.slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slot svg { width: 28px; height: 28px; }
+.slot .key { position: absolute; top: 2px; left: 4px; font-family: var(--font-ui); font-size: 0.6rem; color: var(--muted); }
+.slot .cost { position: absolute; bottom: 1px; right: 3px; font-family: var(--font-ui); font-size: 0.6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.slot .grp { position: absolute; top: 2px; right: 4px; font-size: 0.55rem; color: var(--muted); }
+.slot.on { border-color: var(--brass); box-shadow: inset 0 0 0 2px rgba(217,176,85,0.35); }
+.slot.dim { opacity: 0.38; }
+.slot.hollow svg { opacity: 0.9; }
+.slot.hollow { background: transparent; box-shadow: none; border-style: dashed; border-color: var(--line); }
+.slot.spent .cost { color: var(--blood); }
+.slot.empty { background: transparent; box-shadow: none; border: 2px dashed var(--line); }
+.slot.picking { border-color: var(--accent); }
+.slot .nm { display: none; }
+.labels .slot { height: 66px; flex-direction: column; gap: 2px; padding-top: 6px; }
+.labels .slot .nm { display: block; font-family: var(--font-ui); font-size: 0.55rem; color: var(--muted); max-width: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.labels .slot svg { width: 24px; height: 24px; }
+.foot { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.btn { font-family: var(--font-ui); font-size: 0.85rem; padding: 6px 14px; background: var(--surface-2); color: var(--ink); border: 2px solid var(--edge); box-shadow: inset 2px 2px 0 var(--hi); cursor: pointer; }
+.btn.primary { background: #2c8a78; }
+.btn:focus-visible, .chip:focus-visible, .pal:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.readout { margin-top: 10px; min-height: 1.5em; font-size: 0.9rem; color: var(--muted); }
+.readout b { color: var(--ink); font-weight: 500; }
+.opts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); align-items: center; }
+.opts label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* States legend */
+.states { display: flex; gap: 16px; flex-wrap: wrap; }
+.state { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; text-align: center; font-size: 0.78rem; color: var(--muted); }
+
+/* Palette / symbol sheet */
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.pals { display: flex; flex-wrap: wrap; gap: 6px; }
+.pal { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px 4px; background: var(--surface-2); border: 2px solid var(--edge);
+  cursor: pointer; color: var(--ink); font-family: var(--font-ui); }
+.pal svg { width: 24px; height: 24px; }
+.pal span { font-size: 0.58rem; color: var(--muted); line-height: 1.15; text-align: center; }
+.pal:hover { border-color: var(--line); }
+.picking-on .pal { border-color: var(--accent); }
+
+/* Spell grid */
+.sgrid-wrap { overflow-x: auto; }
+table.sgrid { border-collapse: collapse; }
+.sgrid th { font-family: var(--font-ui); font-size: 0.62rem; color: var(--muted); font-weight: 400; padding: 4px 6px; text-align: center; white-space: nowrap; }
+.sgrid th.row { text-align: right; }
+.sgrid td { padding: 3px; text-align: center; }
+.sgrid svg { width: 36px; height: 36px; display: block; }
+.examples { display: flex; flex-wrap: wrap; gap: 10px; }
+.ex { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+.ex svg { width: 32px; height: 32px; flex: none; }
+.ex b { color: var(--ink); font-weight: 500; }
+
+.qs { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; font-size: 0.9rem; align-items: baseline; }
+.qs .q { font-family: var(--font-ui); color: var(--brass); }
+.qs .d { color: var(--accent); font-family: var(--font-ui); font-size: 0.8rem; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .bar { grid-template-columns: repeat(5, 52px); }
+  .barrow { flex-direction: column; }
+  .ctx { flex-direction: row; }
+  .qs { grid-template-columns: auto 1fr; }
+  .qs .d { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <h1>Action bar draft</h1>
+    <p class="muted">Ten slots a hero, set with blows, maneuvers, spells and feat actions, shown as symbols. Draft for <code>docs/melee/ACTION-BAR.md</code>; the symbols are candidate 12-pixel bitmaps in the game's icon style. Click a slot to use it; right-click (or long-press) a slot, then a symbol below, to set it.</p>
+  </header>
+
+  <section class="panel" aria-label="Bar mockup">
+    <div class="pane-top">
+      <span class="who">Cyrus</span>
+      <button class="chip on" id="w-rapier" type="button">Rapier</button>
+      <button class="chip" id="w-dagger" type="button">Parrying dagger</button>
+      <span class="tgt">Giant rat · 2 sq</span>
+    </div>
+    <div class="barrow" id="barrow">
+      <div class="ctx">
+        <span class="label">NOW</span>
+        <button class="slot" id="ctx" type="button" title="Stand up (U): you are prone"></button>
+      </div>
+      <div class="bar" id="bar" role="toolbar" aria-label="Actions"></div>
+    </div>
+    <div class="foot">
+      <button class="btn" type="button" title="Let time pass (E)">Wait</button>
+      <button class="btn" type="button" title="Repeat (R)">Again: Thrust → Giant rat</button>
+      <span class="opts">
+        <label><input type="checkbox" id="opt-labels"> Words under symbols</label>
+        <label><input type="checkbox" id="opt-prone" checked> Prone (context slot)</label>
+        <label>Preset <select id="opt-preset"><option value="default">Default from kit</option><option value="classic">Classic (today's 8)</option><option value="caster">Jabiku (caster)</option><option value="empty">Empty</option></select></label>
+      </span>
+    </div>
+    <div class="readout" id="readout" aria-live="polite">Hover or tap a slot.</div>
+  </section>
+
+  <section class="panel" aria-label="Slot states">
+    <h2>What a slot shows</h2>
+    <div class="states" id="states"></div>
+  </section>
+
+  <section class="panel" aria-label="Symbols">
+    <h2>Symbols</h2>
+    <p class="muted small" style="margin-bottom:12px">Tinted by kind: blows and body in ink, wits and leading in brass, self and gear muted, spells in their element's colour.</p>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section class="panel" aria-label="Spell symbols">
+    <h2>Spells: element glyph in a school frame</h2>
+    <p class="muted small" style="margin-bottom:12px">75 spells from one glyph per element and one frame per school, so no spell needs its own picture. A spell can still name its own icon in <code>spells.yaml</code>.</p>
+    <div class="sgrid-wrap"><table class="sgrid" id="sgrid"></table></div>
+    <h3 style="margin-top:16px">Examples</h3>
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <section class="panel" aria-label="Rulings">
+    <h2>Rulings wanted</h2>
+    <div class="qs">
+      <span class="q">A1</span><span>How many slots</span><span class="d">10</span>
+      <span class="q">A2</span><span>A bar per hero, or one for the party</span><span class="d">per hero</span>
+      <span class="q">A3</span><span>Symbols only by default; words as a setting</span><span class="d">symbols only</span>
+      <span class="q">A4</span><span>Spells as element glyph in a school frame, or one symbol each</span><span class="d">element × school</span>
+      <span class="q">A5</span><span>Groups (Cast ▸, Maneuver ▸) allowed in a slot</span><span class="d">yes</span>
+      <span class="q">A6</span><span>Context slot fills itself (Stand up, Break free, Pick up)</span><span class="d">yes</span>
+      <span class="q">A7</span><span>Changing the bar mid-fight costs no ticks</span><span class="d">free</span>
+      <span class="q">A8</span><span>A bar outside fights too (search, sneak, camp)</span><span class="d">later</span>
+    </div>
+  </section>
+</div>
+
+<script>
+// 12 x 12 bitmaps: '#' ink, '+' half ink. Same encoding as src/ui/game/icons.js.
+const B = {
+  thrust: ['.........###','........####','.......####.','......###...','.....###....','....###.....','...###......','..###.......','.###........','###.........','##..........','#...........'],
+  swing: ['..######....','.#......##..','#.........#.','..........#.','...........#','...........#','..........##','.........###','........####','.....+......','...+........','.+..........'],
+  power: ['.#######....','##.....###..','#.......###.','.........##.','..........##','..........##','.........###','........####','.......#####','.+.+..++....','..+.+.......','............'],
+  twohand: ['..####..####','.#....##....','#....#......','....#.......','...#........','...#....##..','...#...#..#.','....#.#....#','.....#.....#','....#.#...#.','...#...###..','............'],
+  shoot: ['.##.........','#..#........','#...#.......','#....#......','#.....#.....','#############','#.....#....#','#....#......','#...#.......','#..#........','.##.........','............'],
+  punch: ['............','...######...','..#++#++#+#.','..#++#++#+#.','..#########.','..#+++++++#.','..#+++++++#.','..##+++++#..','...#######..','....#+++#...','....#####...','............'],
+  kick: ['..........+.','....##...+..','....##..+...','.....#......','.....##.....','......##....','.......#....','.......##...','.###...###..','###########.','###########.','............'],
+  shove: ['............','............','..#.....#...','.##.....##..','########.##.','#########.##','########.##.','.##.....##..','..#.....#...','............','............','............'],
+  trip: ['......##....','......##....','.......#....','......###...','.....#.#....','.......#....','......#.#...','.....#...#..','....#.....#.','..+#########','..+.........','............'],
+  grapple: ['............','.##......##.','#..#....#..#','#...#..#...#','.#..####..#.','..##.##.##..','....####....','...######...','..##....##..','.#........#.','............','............'],
+  disarm: ['#..........#','.#........#.','..#..##..#..','...##..##...','...#....#...','..#......#..','.#........#.','#..........#','.....#......','....###.....','.....#......','............'],
+  bash: ['#########...','#+++++++#..#','#+++++++#.#.','#+++++++##..','#+++++++#...','.#+++++#.##.','.#+++++#....','..#+++#..#..','...#+#....#.','....#.......','............','............'],
+  breakfree: ['.###....###.','#...#..#...#','#...#..#...#','.###....###.','............','...#....#...','..#......#..','.#........#.','............','............','............','............'],
+  bait: ['............','.##########.','#++++++++++#','#+#++++++#+#','#+##++++##+#','#++++++++++#','#++++++++++#','.#++####++#.','..#++++++#..','...######...','............','............'],
+  read: ['............','............','...######...','..#......#..','.#...##...#.','#...####...#','#...####...#','.#...##...#.','..#......#..','...######...','............','............'],
+  demoralize: ['..########..','.##########.','############','#..##..##..#','#..##..##..#','.##########.','..###..###..','...######...','...#.##.#...','...######...','............','............'],
+  weakness: ['.....##.....','...######...','..#..##..#..','.#...##...#.','.#..####..#.','#####..#####','#####..#####','.#..####..#.','.#...##...#.','..#..##..#..','...######...','.....##.....'],
+  feign: ['............','............','............','............','............','.##.........','####........','#############','.###########','............','.+.+.+.+.+..','............'],
+  vanish: ['....####....','...#++++#...','...#++++#...','....####....','..+######+..','.+..####..+.','....+##+....','....#..#....','...+....+...','...#....#...','..+......+..','............'],
+  rally: ['#...........','#######.....','#+++++##....','#++++++#####','#++++++++++#','#++++++++++#','#######++++#','#.....######','#...........','#...........','#...........','###.........'],
+  command: ['............','............','.......#....','.......##...','###########.','############','###########.','.......##...','.......#....','............','............','............'],
+  rouse: ['.....##.....','....####....','...######...','..########..','.....##.....','.....##.....','.....##.....','..#..##..#..','.#...##...#.','#....##....#','............','............'],
+  move: ['............','.....#......','.....##.....','..#######...','..########..','..#######...','.....##.....','.....#......','............','............','............','............'],
+  boot: ['....####....','....#++#....','....#++#....','....#++#....','....#++#....','....#++#....','....#++####.','...#+++++++#','..#++++++++#','..##########','............','............'],
+  stand: ['.....##.....','.....##.....','....####....','...#.##.#...','.....##.....','.....##.....','....#..#....','...#....#...','.....##.....','....####....','...######...','............'],
+  draw: ['.........#..','........###.','.......###..','......###...','.....###....','..#.###.....','..####......','...##.......','..#.##......','.#..........','#...........','............'],
+  readymain: ['......#.....','.....###....','.....###....','.....###....','.....###....','.....###....','.....###....','...#######..','......#.....','......#.....','.....###....','............'],
+  pickup: ['....#.#.#...','....#.#.#.#.','.##.#######.','.###########','..##########','...#########','............','.....#......','.....#......','...#####....','....###.....','.....#......'],
+  drop: ['.....#......','....###.....','...#####....','.....#......','.....#......','............','....#.#.#...','....#.#.#.#.','.##.#######.','.###########','..##########','...#########'],
+  drink: ['....####....','.....##.....','.....##.....','....#..#....','...#....#...','..#......#..','..#++++++#..','..#++++++#..','..#++++++#..','...######...','............','............'],
+  bandage: ['....####....','....#++#....','....#++#....','#####++#####','#++++++++++#','#++++++++++#','#####++#####','....#++#....','....#++#....','....####....','............','............'],
+  cauterize: ['.....#......','....##......','....###.....','...####.#...','...#####....','..######.#..','..##+++###..','..#+++++##..','..#++++++#..','...######...','............','............'],
+  wait: ['############','.##########.','..########..','...######...','....####....','.....##.....','.....##.....','....#..#....','...#....#...','..#......#..','.#........#.','############'],
+  cast: ['.....##.....','.....##.....','....####....','############','.##########.','..########..','...######...','..###..###..','.###....###.','.##......##.','............','............'],
+  maneuver: ['....#.#.#...','....#.#.#.#.','....#.#.#.#.','.##.#######.','.###########','..##########','...#########','....########','.....#######','......#####.','......####..','......####..'],
+  gear: ['....####....','...#....#...','...######...','..########..','.##########.','.##########.','.###.##.###.','.###.##.###.','.##########.','.##########.','..########..','............'],
+};
+// Element glyphs (spells).
+const E = {
+  fire: ['.....#......','....##......','....###.....','...####.#...','...#####....','..######.#..','..##+++###..','..#+++++##..','..#++++++#..','...######...','............','............'],
+  frost: ['.....##.....','..#..##..#..','...#.##.#...','....####....','############','############','....####....','...#.##.#...','..#..##..#..','.....##.....','............','............'],
+  storm: ['......####..','.....####...','....####....','...####.....','..########..','......###...','.....###....','....###.....','...##.......','..#.........','............','............'],
+  earth: ['............','.....##.....','....####....','...######...','..###++###..','.###++++###.','#####++#####','############','............','............','............','............'],
+  force: ['#....#....#.','.#...#...#..','..#..#..#...','...#####....','#####+######','...#####....','..#..#..#...','.#...#...#..','#....#....#.','............','............','............'],
+  death: ['..########..','.##########.','############','#..##..##..#','#..##..##..#','.##########.','..###..###..','...######...','...#.##.#...','...######...','............','............'],
+  decay: ['.##########.','.#++++++++#.','..#++++++#..','...#++++#...','....#++#....','.....##.....','.....##.....','....#..#....','.....##.....','............','...#....#...','..##....##..'],
+  life: ['.###..###.','#####.####','##########','##########','.########.','..######..','...####...','....##....'],
+  mind: ['....####....','..##....##..','.#...##...#.','#...#..#...#','#..#.##.#..#','#..#.#..#..#','#...#..#...#','.#...##...#.','..##....##..','....####....','............','............'],
+  fear: ['..########..','.#........#.','#..##..##..#','#..##..##..#','#..........#','#...####...#','#..#....#..#','.#........#.','..########..','............','............','............'],
+  shadow: ['....####....','..###.......','.##.........','##..........','##..........','##..........','##..........','.##.........','..###.......','....####....','............','............'],
+  magic: ['.....##.....','.....##.....','....####....','############','.##########.','..########..','...######...','..###..###..','.###....###.','.##......##.','............','............'],
+  might: ['............','...######...','..#++#++#+#.','..#++#++#+#.','..#########.','..#+++++++#.','..#+++++++#.','..##+++++#..','...#######..','............','............','............'],
+  speed: ['............','#...#...#...','.#...#...#..','..#...#...#.','...#...#...#','..#...#...#.','.#...#...#..','#...#...#...','............','............','............','............'],
+  grace: ['..........##','........###.','......####..','.....####...','....####....','...####.....','..####......','..###.......','.##.........','.#..........','#...........','............'],
+  outsider: ['....####....','..##....##..','.#...##...#.','#...#..#...#','#..#....#..#','#..#..#.#..#','#...#.#...#.','.#...#...#..','..##....##..','....####....','............','............'],
+};
+const ECOL = { fire: '#e8743a', frost: '#8fd0ef', storm: '#b8a8ff', earth: '#b48a58', force: '#e6e2c8', death: '#9aa39a', decay: '#8fae4a', life: '#e06a8c',
+  mind: '#c07ae0', fear: '#d0a040', shadow: '#7a7ab8', magic: '#7ad8c8', might: '#e09a5c', speed: '#e8d860', grace: '#f0e8f8', outsider: '#a0e070' };
+const SCHOOLS = [['abjuration', 'Abjuration'], ['elemental', 'Elemental'], ['necromancy', 'Necromancy'], ['enchantment', 'Enchantment'], ['summoning', 'Summoning'], ['mysticism', 'Mysticism']];
+const NS = 'http://www.w3.org/2000/svg';
+
+function paths(rows) {
+  const solid = [], soft = [];
+  rows.forEach((row, y) => { for (let x = 0; x < row.length; x++) { const ch = row[x]; if (ch !== '#' && ch !== '+') continue; let e = x; while (e < row.length && row[e] === ch) e++; (ch === '#' ? solid : soft).push(`M${x} ${y}h${e - x}v1h${x - e}z`); x = e - 1; } });
+  return { solid: solid.join(''), soft: soft.join(''), w: Math.max(...rows.map((r) => r.length)), h: rows.length };
+}
+function icon(rows, color, pad) {
+  const p = paths(rows), s = 12, o = pad || 0;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `${-o} ${-o} ${s + 2 * o} ${s + 2 * o}`);
+  svg.setAttribute('shape-rendering', 'crispEdges'); svg.setAttribute('aria-hidden', 'true');
+  const dx = (s - p.w) / 2, dy = (s - p.h) / 2;
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `translate(${dx} ${dy})`);
+  for (const [d, a] of [[p.soft, 0.45], [p.solid, 1]]) { if (!d) continue; const el = document.createElementNS(NS, 'path'); el.setAttribute('d', d); el.setAttribute('fill', color || 'currentColor'); el.setAttribute('fill-opacity', a); g.appendChild(el); }
+  svg.appendChild(g);
+  return svg;
+}
+// A school's frame round an element glyph (viewBox 0..20, glyph in the middle 12).
+function frame(school, color) {
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 20 20'); svg.setAttribute('shape-rendering', 'crispEdges'); svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, at) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) el.setAttribute(k, v); svg.appendChild(el); return el; };
+  const st = { fill: 'none', stroke: color, 'stroke-width': 1, 'stroke-opacity': 0.85 };
+  if (school === 'abjuration') add('rect', Object.assign({ x: 1.5, y: 1.5, width: 17, height: 17 }, st));
+  else if (school === 'elemental') add('circle', Object.assign({ cx: 10, cy: 10, r: 8.5 }, st));
+  else if (school === 'necromancy') add('path', Object.assign({ d: 'M10 0.8 L18.5 6 L18.5 18.5 L1.5 18.5 L1.5 6 Z' }, st));
+  else if (school === 'enchantment') add('path', Object.assign({ d: 'M6 1.5 H14 L18.5 6 V14 L14 18.5 H6 L1.5 14 V6 Z' }, st));
+  else if (school === 'summoning') { add('circle', Object.assign({ cx: 10, cy: 10, r: 9 }, st)); add('circle', Object.assign({ cx: 10, cy: 10, r: 7.6 }, st, { 'stroke-opacity': 0.4 })); }
+  else if (school === 'mysticism') add('path', Object.assign({ d: 'M10 0.6 L19.4 10 L10 19.4 L0.6 10 Z' }, st));
+  return svg;
+}
+function spellIcon(school, el) {
+  const color = ECOL[el];
+  const svg = frame(school, color);
+  const p = paths(E[el]); const g = document.createElementNS(NS, 'g');
+  g.setAttribute('transform', `translate(${4 + (12 - p.w) / 2} ${4 + (12 - p.h) / 2})`);
+  for (const [d, a] of [[p.soft, 0.45], [p.solid, 1]]) { if (!d) continue; const e = document.createElementNS(NS, 'path'); e.setAttribute('d', d); e.setAttribute('fill', color); e.setAttribute('fill-opacity', a); g.appendChild(e); }
+  svg.appendChild(g);
+  return svg;
+}
+
+// Everything a slot can hold: [id, symbol, name, kind, ticks, stamina].
+const T = { blow: 'var(--ink)', body: 'var(--body-tint)', wits: 'var(--brass)', lead: 'var(--brass)', self: 'var(--self-tint)', group: 'var(--accent)' };
+const ACTS = [
+  ['thrust', 'thrust', 'Thrust', 'blow', 5, 3], ['swing', 'swing', 'Swing', 'blow', 10, 6], ['power', 'power', 'Power blow', 'blow', 15, 9], ['twohand', 'twohand', 'Two-handed swing', 'blow', 15, 8], ['shoot', 'shoot', 'Shoot', 'blow', 12, 2],
+  ['punch', 'punch', 'Punch', 'body', 5, 2], ['kick', 'kick', 'Kick', 'body', 8, 4], ['shove', 'shove', 'Shove', 'body', 8, 4], ['trip', 'trip', 'Trip', 'body', 8, 4], ['grapple', 'grapple', 'Grapple', 'body', 10, 5], ['disarm', 'disarm', 'Disarm', 'body', 10, 4], ['bash', 'bash', 'Shield bash', 'body', 8, 5], ['breakfree', 'breakfree', 'Break grapple', 'body', 10, 5],
+  ['bait', 'bait', 'Bait', 'wits', 6, 1], ['read', 'read', 'Read intent', 'wits', 5, 0], ['demoralize', 'demoralize', 'Demoralize', 'wits', 8, 1], ['weakness', 'weakness', 'Name the weakness', 'wits', 6, 0], ['feign', 'feign', 'Feign death', 'wits', 5, 0], ['vanish', 'vanish', 'Vanish', 'wits', 8, 2],
+  ['rally', 'rally', 'Rally', 'lead', 8, 2], ['command', 'command', 'Command', 'lead', 4, 0], ['rouse', 'rouse', 'To your feet!', 'lead', 6, 1],
+  ['move', 'move', 'Move', 'self', 4, 1], ['stand', 'stand', 'Stand up', 'self', 8, 2], ['draw', 'draw', 'Draw sidearm', 'self', 4, 0], ['readymain', 'readymain', 'Draw main weapon', 'self', 5, 0], ['pickup', 'pickup', 'Pick up weapon', 'self', 6, 0], ['drop', 'drop', 'Drop weapon', 'self', 0, 0], ['drink', 'drink', 'Drink', 'self', 6, 0], ['bandage', 'bandage', 'Bandage', 'self', 20, 0], ['cauterize', 'cauterize', 'Cauterize', 'self', 15, 0],
+  ['g-cast', 'cast', 'Cast ▸ (all spells)', 'group', 0, 0], ['g-maneuver', 'maneuver', 'Maneuver ▸', 'group', 0, 0], ['g-gear', 'gear', 'Gear ▸', 'group', 0, 0],
+];
+const SPELLS = [['fire_bolt', 'Fire bolt', 'elemental', 'fire', 10], ['frost_bolt', 'Frost bolt', 'elemental', 'frost', 10], ['thunderbolt', 'Thunderbolt', 'elemental', 'storm', 15], ['ward_death', 'Ward against death', 'abjuration', 'death', 8],
+  ['heal', 'Heal', 'necromancy', 'life', 12], ['drain_life', 'Drain life', 'necromancy', 'death', 12], ['wither', 'Wither', 'necromancy', 'decay', 10], ['fear', 'Terror', 'enchantment', 'fear', 8],
+  ['strength', 'Strength', 'enchantment', 'might', 8], ['haste', 'Haste', 'enchantment', 'speed', 8], ['summon', 'Summon', 'summoning', 'outsider', 20], ['truesight', 'Truesight', 'mysticism', 'mind', 6], ['force_bolt', 'Force bolt', 'mysticism', 'force', 8], ['veil', 'Veil', 'mysticism', 'shadow', 6]];
+const BYID = {};
+for (const a of ACTS) BYID[a[0]] = { id: a[0], sym: a[1], name: a[2], kind: a[3], ticks: a[4], st: a[5] };
+for (const s of SPELLS) BYID['s-' + s[0]] = { id: 's-' + s[0], name: s[1], school: s[2], el: s[3], ticks: s[4], st: 0, kind: 'spell' };
+
+const PRESETS = {
+  default: ['thrust', 'swing', 'bait', 'read', 'shove', 'g-maneuver', 'drink', 'bandage', 'g-gear', 'move'],
+  classic: ['thrust', 'swing', 'shoot', 'g-cast', 'g-maneuver', 'g-gear', null, 'move', null, null],
+  caster: ['s-drain_life', 's-heal', 's-wither', 's-ward_death', 'g-cast', 'thrust', 'drink', 'bandage', 'feign', 'move'],
+  empty: Array(10).fill(null),
+};
+// The mock fight's facts: what can't be done now (dim) and what isn't known (hollow).
+const DIM = { shoot: 'No bow in hand', twohand: 'Needs both hands free', 's-heal': 'No one hurt', disarm: 'No one in reach', grapple: 'No one in reach' };
+const HOLLOW = { vanish: 'Feat not taken', rally: 'Feat not taken', 's-thunderbolt': 'Not in the book', 'g-cast': 'No spells' };
+
+let bar = PRESETS.default.slice(), chosen = 0, picking = null;
+const $ = (id) => document.getElementById(id);
+const readout = (html) => { $('readout').innerHTML = html; };
+
+function face(el, ref, i, labels) {
+  el.innerHTML = '';
+  el.className = 'slot';
+  const a = ref && BYID[ref];
+  if (i != null) { const k = document.createElement('span'); k.className = 'key'; k.textContent = i === 9 ? '0' : String(i + 1); el.appendChild(k); }
+  if (!a) { el.classList.add('empty'); el.title = 'Empty: right-click to set'; return; }
+  const kindCol = a.kind === 'spell' ? null : T[a.kind];
+  el.appendChild(a.kind === 'spell' ? spellIcon(a.school, a.el) : icon(B[a.sym], kindCol));
+  const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = a.name.replace(' ▸ (all spells)', '').replace(' ▸', ''); el.appendChild(nm);
+  if (a.kind === 'group') { const g = document.createElement('span'); g.className = 'grp'; g.textContent = '▸'; el.appendChild(g); }
+  else if (a.ticks) { const c = document.createElement('span'); c.className = 'cost'; c.textContent = a.ticks + 't'; el.appendChild(c); }
+  const why = HOLLOW[ref] || DIM[ref];
+  if (HOLLOW[ref]) el.classList.add('hollow');
+  else if (DIM[ref]) el.classList.add('dim');
+  if (ref === 'power') el.classList.add('spent');
+  el.title = a.name + (why ? ': ' + why : '') + (i != null ? ` (${i === 9 ? 0 : i + 1})` : '');
+}
+
+function describe(ref) {
+  const a = BYID[ref];
+  if (!a) return 'Empty slot. Right-click or long-press to set it.';
+  const why = HOLLOW[ref] || DIM[ref];
+  const cost = a.kind === 'group' ? 'opens its list' : `${a.ticks} ticks${a.st ? `, ${a.st} stamina` : ''}`;
+  return `<b>${a.name}</b> · ${cost}${why ? ` · <span style="color:var(--blood)">${why}</span>` : ''}`;
+}
+
+function render() {
+  const labels = $('opt-labels').checked;
+  $('barrow').classList.toggle('labels', labels);
+  const host = $('bar'); host.innerHTML = '';
+  bar.forEach((ref, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'slot-' + i;
+    face(b, ref, i, labels);
+    if (i === chosen && ref && !HOLLOW[ref]) b.classList.add('on');
+    if (picking === i) b.classList.add('picking');
+    b.addEventListener('mouseenter', () => readout(describe(ref)));
+    b.addEventListener('click', () => {
+      if (picking != null) { picking = null; document.body.classList.remove('picking-on'); }
+      if (!ref) { startPick(i); return; }
+      if (HOLLOW[ref] || DIM[ref]) { readout(describe(ref)); render(); return; }
+      chosen = i; readout(describe(ref) + (BYID[ref].kind === 'group' ? ' · its list opens under the bar' : ' · done on the Giant rat'));
+      render();
+    });
+    b.addEventListener('contextmenu', (e) => { e.preventDefault(); startPick(i); });
+    let t = null;
+    b.addEventListener('touchstart', () => { t = setTimeout(() => startPick(i), 450); }, { passive: true });
+    b.addEventListener('touchend', () => clearTimeout(t));
+    host.appendChild(b);
+  });
+  const ctx = $('ctx');
+  if ($('opt-prone').checked) { face(ctx, 'stand', null, labels); ctx.title = 'Stand up (U): you are prone'; const k = document.createElement('span'); k.className = 'key'; k.textContent = 'U'; ctx.appendChild(k); }
+  else { ctx.innerHTML = ''; ctx.className = 'slot empty'; ctx.title = 'Fills itself when it matters'; }
+  $('barrow').classList.toggle('labels', labels);
+}
+function startPick(i) {
+  picking = i; document.body.classList.add('picking-on');
+  readout(`Setting slot ${i === 9 ? 0 : i + 1}: pick a symbol below, or <a href="#" id="clear-slot" style="color:var(--accent)">clear it</a>.`);
+  const c = document.getElementById('clear-slot');
+  if (c) c.addEventListener('click', (e) => { e.preventDefault(); bar[picking] = null; picking = null; document.body.classList.remove('picking-on'); render(); readout('Cleared.'); });
+  render();
+  document.getElementById('groups').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function setPick(ref) {
+  if (picking == null) { readout(describe(ref) + ' · right-click a slot first to put it there'); return; }
+  bar[picking] = ref; readout(`Slot ${picking === 9 ? 0 : picking + 1}: ${describe(ref)}`); picking = null; document.body.classList.remove('picking-on'); render();
+  document.getElementById('bar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Symbols, grouped as the tints.
+const GROUPS = [['Blows', 'blow'], ['Body', 'body'], ['Wits', 'wits'], ['Leading', 'lead'], ['Self and gear', 'self'], ['Groups', 'group']];
+for (const [title, kind] of GROUPS) {
+  const p = document.createElement('div');
+  const h = document.createElement('h3'); h.textContent = title; p.appendChild(h);
+  const row = document.createElement('div'); row.className = 'pals';
+  for (const a of ACTS.filter((x) => x[3] === kind)) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pal'; b.title = a[2];
+    b.appendChild(icon(B[a[1]], T[kind])); const s = document.createElement('span'); s.textContent = a[2].replace(' (all spells)', ''); b.appendChild(s);
+    b.addEventListener('click', () => setPick(a[0]));
+    row.appendChild(b);
+  }
+  p.appendChild(row); $('groups').appendChild(p);
+}
+{ const p = document.createElement('div'); const h = document.createElement('h3'); h.textContent = 'Spells (examples)'; p.appendChild(h);
+  const row = document.createElement('div'); row.className = 'pals';
+  for (const s of SPELLS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pal'; b.title = s[1]; b.appendChild(spellIcon(s[2], s[3])); const t = document.createElement('span'); t.textContent = s[1]; b.appendChild(t); b.addEventListener('click', () => setPick('s-' + s[0])); row.appendChild(b); }
+  p.appendChild(row); $('groups').appendChild(p); }
+
+// Spell grid: schools × elements.
+{ const tb = $('sgrid'); const els = Object.keys(E);
+  const hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
+  for (const el of els) { const th = document.createElement('th'); th.textContent = el; th.style.color = ECOL[el]; hr.appendChild(th); }
+  tb.appendChild(hr);
+  for (const [sid, sname] of SCHOOLS) {
+    const tr = document.createElement('tr'); const th = document.createElement('th'); th.className = 'row'; th.textContent = sname; tr.appendChild(th);
+    for (const el of els) { const td = document.createElement('td'); td.appendChild(spellIcon(sid, el)); td.title = `${sname} · ${el}`; tr.appendChild(td); }
+    tb.appendChild(tr);
+  }
+  for (const s of SPELLS) { const d = document.createElement('div'); d.className = 'ex'; d.appendChild(spellIcon(s[2], s[3])); const t = document.createElement('span'); t.innerHTML = `<b>${s[1]}</b><br>${s[2]} · ${s[3]}`; d.appendChild(t); $('examples').appendChild(d); }
+}
+
+// Slot states.
+for (const [ref, label, extra] of [['thrust', 'Ready', ''], ['thrust', 'Chosen', 'on'], ['grapple', "Can't now (no one in reach)", 'dim'], ['vanish', 'Not known (feat not taken)', 'hollow'], ['power', 'Costs more stamina than left', 'spent'], ['g-maneuver', 'A group: opens a list', ''], [null, 'Empty', '']]) {
+  const d = document.createElement('div'); d.className = 'state';
+  const b = document.createElement('div'); face(b, ref, null, false);
+  b.classList.remove('dim', 'hollow', 'spent'); if (extra) b.classList.add(extra);
+  if (ref === 'grapple') b.classList.add('dim');
+  d.appendChild(b); const t = document.createElement('span'); t.textContent = label; d.appendChild(t); $('states').appendChild(d);
+}
+
+$('opt-labels').addEventListener('change', render);
+$('opt-prone').addEventListener('change', render);
+$('opt-preset').addEventListener('change', (e) => { bar = PRESETS[e.target.value].slice(); chosen = bar.findIndex((r) => r && !HOLLOW[r] && !DIM[r]); render(); });
+for (const id of ['w-rapier', 'w-dagger']) $(id).addEventListener('click', () => { $('w-rapier').classList.toggle('on', id === 'w-rapier'); $('w-dagger').classList.toggle('on', id === 'w-dagger'); readout(`Thrust, Swing and Power now use the <b>${$(id).textContent}</b>.`); });
+document.addEventListener('keydown', (e) => {
+  if (/INPUT|SELECT/.test(e.target.tagName)) return;
+  const n = e.key === '0' ? 9 : Number(e.key) - 1;
+  if (n >= 0 && n <= 9) { const b = document.getElementById('slot-' + n); if (b) b.click(); }
+  if (e.key === 'Escape' && picking != null) { picking = null; document.body.classList.remove('picking-on'); render(); readout('Cancelled.'); }
+});
+render();
+</script>

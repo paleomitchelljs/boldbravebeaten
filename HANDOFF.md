@@ -29,6 +29,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 5. Art: ON HOLD (the user, 2026-12-15) until the new art guidelines land; launch nothing unasked. 284 of the 500 zone
    credits kept for re-rolls after P16.
 6. Action grid, autopilot, auto aim, phone pass, compact pane built: wait on P11, then N7's companion AI pass.
+7. Action bar (Melee BUILD 11, `docs/melee/ACTION-BAR.md`): drafted with a mockup; build its five steps once R34 (A1-A8) is ruled.
 
 ## Tracks
 | Track | Build | State |
@@ -42,5 +43,6 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 ## Links
 - Bestiary: https://claude.ai/artifact/DjXewMEZCYKc7miB1rpmU5 (`tools/bestiary.js`).
 - Zone book (EQ dungeons): https://claude.ai/artifact/6gHnbbdg7u5YwVFRqp47m5 (`tools/zonebook.js notes/zonebook/book.js notes/zonebook/shots out.html`).
+- Action bar mockup (draft, R34): https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (source `assets/wip/actionbar/action-bar.html`; `docs/melee/ACTION-BAR.md`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`).
 - PixelLab balance 904 (refill 2026-12-24); ledger `docs/guide/ANIMATION-LEDGER.md`.

@@ -51,6 +51,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | R31 | Reach looks too long (spears 2-4 squares): scale or drawing? | |
 | R33 | Fights in the dark (F8): which monsters see in the dark (`traits.darksight`, none yet); foes carrying lights; one torch for the party or one each (now each) | FINDINGS "F8" |
 | R32 | Depth terrain and drowning (Ingouma, Chejeumu C3); ice `slip` terrain | dungeon plans |
+| R34 | Action bar draft (`melee/ACTION-BAR.md`, mockup in HANDOFF Links): A1-A8, slots, per hero, symbols only, spell glyphs, groups in slots, context slot, free editing, outside fights | `melee/ACTION-BAR.md` |
 
 ### World and art
 | # | Item | Ref |
