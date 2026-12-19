@@ -8,9 +8,9 @@ sea: none
 street: "⊕"
 rows:
   - ",,,,,,,,,,,,,,,,,,,,,,++,,,,,,,,,,,,,,,,,,,,,,"
-  - ",,,,踀,,,,,,,,,,,,,,,,,++,,,,,,,,,,,,,,,,,,踁,,,"
-  - ",,,踂,,,,,,,,,,,,,,,,,,++,,,,,,,,,,,,,,,,踀,,,,,"
-  - ",,,,,,,,,,,,,,,,,,,,,,++,,,,,,,,,,,,,,,,,,,,,,"
+  - ",,,,踀,,,,,,,,,,,,,,,,,++,,,,,,,,,,,,,,,,,,,,,,"
+  - ",,,,,,,,,,,,,,,,,,,,,,++,,,,,,,,,,,,,,,,踀,,,,,"
+  - ",,,,,,,,,,,,,,,踁,,,,,,++,,,,,,,,,踂,,,,,,,,,,,,"
   - "····················踃踃++踃踃····················"
   - "··········踄踄踄踄踄踄踄踄踄踄踃踃++踃踃踄踄踄踄踄踄踄踄踄踄··········"
   - "··········踄踄踄踄踄踄踄踄踄踄踃踃++踃踃踄踄踄踄踄踄踄踄踄踄··········"
@@ -25,23 +25,23 @@ rows:
   - "··········踋踎踎踎踎踎+·踏踏踏·++踐踐踐踐踐+踑踑踑踑·踋··········"
   - "··········踋踒踓踓踎踎+·踔踏踏·++踕踐踐踐踐+踖踑踑踑·踋··········"
   - "++++++++++++++++++++++++++++++++++++++++++++++"
-  - "+++++++++++++++++++踗++++++踘+踙+++++++++++++++++"
+  - "++++++++++++++++++++踗+++++踘+踙+++++++++++++++++"
   - "··········踉踚踚踚踚踚+踛···踛++踜踜踜踜踜+·····踉··········"
-  - "··········踋踚踚踚踚踚+··踝··++踜踜踜踜踜+踞踞踞踞踞踋··········"
-  - "··········踋踚踚踚踚踚+踟····++踜踜踜踜踜+踞踞踞踞踞踋··········"
-  - "··········踋踚踚踚踚踚+··踠··+踡踜踜踜踜踜+踞踞踞踞踞踋··········"
-  - "踢踢踢·踢踢踢···踋踣踤踤踚踚+踛···踛踥+踦踧踧踜踜+踨踩踩踞踞踋踢踢踢··踢踢踢··"
-  - "踢踢踢·踢踢踢···踋++++++++++++++++++++++++踋踢踢踢··踢踢踢踪·"
-  - "踫踢踢·踫踢踢···踋踬踬踬踬踬+踭踭踭踭·++踮踮踮踮踮+踑踑踑踑·踋踯踢踢··踯踢踢··"
+  - "··········踋踚踚踚踚踚+踝·踞··++踜踜踜踜踜+踟踟踟踟踟踋··········"
+  - "踠踠踠·踠踠踠···踋踚踚踚踚踚+···踡·++踜踜踜踜踜+踟踟踟踟踟踋踠踠踠··踠踠踠··"
+  - "踠踠踠·踠踠踠···踋踚踚踚踚踚+踢·踣··++踜踜踜踜踜+踟踟踟踟踟踋踠踠踠··踠踠踠··"
+  - "踤踠踠·踥踠踠···踋踦踧踧踚踚+踛···踛++踨踩踩踜踜+踪踫踫踟踟踋踤踠踠··踤踠踠··"
+  - "··········踋++++++++++++++++++++++++踋··········"
   - "··········踋踬踬踬踬踬+踭踭踭踭·++踮踮踮踮踮+踑踑踑踑·踋··········"
-  - "··········踋踬踬踬踬踬+踭踭踭踭·++踮踮踮踮踮+踑踑踑踑·踋··········"
-  - "··········踋踰踱踱踬踬+踲踭踭踭·++踳踮踮踮踮+踴踑踑踑·踋··········"
+  - "踠踠踠··踠踠踠··踋踬踬踬踬踬+踭踭踭踭·++踮踮踮踮踮+踑踑踑踑·踋踠踠踠·踠踠踠···"
+  - "踠踠踠··踠踠踠踯·踋踬踬踬踬踬+踭踭踭踭·++踮踮踮踮踮+踑踑踑踑·踋踠踠踠·踠踠踠···"
+  - "踥踠踠··踥踠踠··踋踰踱踱踬踬+踲踭踭踭·++踳踮踮踮踮+踴踑踑踑·踋踥踠踠·踤踠踠···"
   - "··········踋踵++++++++踃踃++踃踃+++++++++踋··········"
   - "··········踄踄踄踄踄踄踄踄踄踄踃踃++踃踃踄踄踄踄踄踄踄踄踄踄··········"
-  - "··········踄踄踄踄踄踄踄踄踄踄踃踃++踃踃踄踄踄踄踄踄踄踄踄踄··········"
-  - "··········踅踆踆踆踆踆踆踆踆踆踇踃++踇踃踆踆踆踆踆踆踆踆踆踈··········"
-  - "·················踶····++···踶··················"
-  - "+++踷+++++++++踸++++++踹++++++++++++++++++++++···"
+  - "踠踠踠·踠踠踠···踄踄踄踄踄踄踄踄踄踄踃踃++踃踃踄踄踄踄踄踄踄踄踄踄踠踠踠·踠踠踠···"
+  - "踠踠踠·踠踠踠···踅踆踆踆踆踆踆踆踆踆踇踃++踇踃踆踆踆踆踆踆踆踆踆踈踠踠踠·踠踠踠···"
+  - "踤踠踠·踤踠踠··········踶····++···踶········踤踠踠·踥踠踠···"
+  - "踷+++踸++++++++++踹+++++++++++++++++++++++++++···"
   - "······················++·踺················+···"
   - "~~~~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~···+···"
   - "~~~~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~···+···"
@@ -49,8 +49,8 @@ rows:
   - "~~~~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~···+···"
 legend:
   "踀": {kind: "prop", sprite: "hu_hay_bale", label: "A grant farm's sheaves", "on": ","}
-  "踁": {kind: "npc", npc: "moelra_06_arorat", label: "Arorat, grant farmer", "on": ","}
-  "踂": {kind: "npc", npc: "moelra_07_ishatvar", label: "Ishatvar, grant farmer", "on": ","}
+  "踁": {kind: "npc", npc: "moelra_07_moelo", label: "Moelo, grant farmer", "on": ","}
+  "踂": {kind: "npc", npc: "moelra_06_entir", label: "Entir, grant farmer", "on": ","}
   "踃": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
   "踄": {kind: "prop", sprite: "none", label: "The Clean Wall", "on": "·"}
   "踅": {kind: "prop", sprite: "mo_wall_h_l", label: "The Clean Wall", "on": "·"}
@@ -71,39 +71,39 @@ legend:
   "踔": {kind: "prop", sprite: "mo_belltower", label: "The Bell Tower of Hours", "on": "·"}
   "踕": {kind: "prop", sprite: "mo_hall", label: "The Charter Hall", "on": "·"}
   "踖": {kind: "prop", sprite: "mo_house_m_1", label: "A whitewashed house behind a colonnade", "on": "·"}
-  "踗": {kind: "npc", npc: "moelra_04_mirlemu", label: "Mirlemu, garrison soldier", "on": "·"}
-  "踘": {kind: "npc", npc: "moelra_03_shamri", label: "Shamri, garrison soldier", "on": "·"}
-  "踙": {kind: "npc", npc: "moelra_05_arizil", label: "Arizil, garrison soldier", "on": "·"}
+  "踗": {kind: "npc", npc: "moelra_05_jomemu", label: "Jomemu, garrison soldier", "on": "·"}
+  "踘": {kind: "npc", npc: "moelra_03_naasre", label: "Naasre, garrison soldier", "on": "·"}
+  "踙": {kind: "npc", npc: "moelra_04_marvar", label: "Marvar, garrison soldier", "on": "·"}
   "踚": {kind: "prop", sprite: "none", label: "The Chapel of the Clearing", "on": "·"}
   "踛": {kind: "prop", sprite: "hu_lantern_post", label: "A lamp of the Parade", "on": "·"}
   "踜": {kind: "prop", sprite: "none", label: "The Governor's Palace", "on": "·"}
-  "踝": {kind: "prop", sprite: "hu_well", label: "The Parade's fountain", "on": "·"}
-  "踞": {kind: "prop", sprite: "none", label: "The Governor's Table", "on": "·"}
-  "踟": {kind: "npc", npc: "moelra_11_jomemu", label: "Jomemu, townsfolk", "on": "·"}
-  "踠": {kind: "prop", sprite: "hu_milestone", label: "The Clearer's plinth, his bronze sword toward the north. Chalk on it, some mornings", "on": "·"}
-  "踡": {kind: "npc", npc: "moelra_13_moelo", label: "Moelo, townsfolk", "on": "·"}
-  "踢": {kind: "prop", sprite: "none", label: "A shanty of the Strand", "on": "·"}
-  "踣": {kind: "prop", sprite: "mo_hall", label: "The Chapel of the Clearing", "on": "·"}
-  "踤": {kind: "enter", location: "moelra_temple", label: "The Chapel of the Clearing", "on": "·", town: "moelra"}
-  "踥": {kind: "npc", npc: "moelra_12_entir", label: "Entir, townsfolk", "on": "·"}
-  "踦": {kind: "prop", sprite: "mo_hall", label: "The Governor's Palace", "on": "·"}
-  "踧": {kind: "enter", location: "governors_post", label: "The Governor's Palace", "on": "·", town: "moelra"}
-  "踨": {kind: "prop", sprite: "mo_inn", label: "The Governor's Table", "on": "·"}
-  "踩": {kind: "enter", location: "moelra_inn", label: "The Governor's Table", "on": "·", town: "moelra"}
-  "踪": {kind: "prop", sprite: "hu_firewood", "on": "·"}
-  "踫": {kind: "prop", sprite: "mo_shanty_1", label: "A shanty of the Strand", "on": "·"}
+  "踝": {kind: "npc", npc: "moelra_11_maym", label: "Maym, townsfolk", "on": "·"}
+  "踞": {kind: "prop", sprite: "hu_well", label: "The Parade's fountain", "on": "·"}
+  "踟": {kind: "prop", sprite: "none", label: "The Governor's Table", "on": "·"}
+  "踠": {kind: "prop", sprite: "none", label: "A shanty of the Strand", "on": "·"}
+  "踡": {kind: "npc", npc: "moelra_12_mirta", label: "Mirta, townsfolk", "on": "·"}
+  "踢": {kind: "npc", npc: "moelra_13_irivro", label: "Irivro, townsfolk", "on": "·"}
+  "踣": {kind: "prop", sprite: "hu_milestone", label: "The Clearer's plinth, his bronze sword toward the north. Chalk on it, some mornings", "on": "·"}
+  "踤": {kind: "prop", sprite: "mo_shanty_1", label: "A shanty of the Strand", "on": "·"}
+  "踥": {kind: "prop", sprite: "mo_shanty", label: "A shanty of the Strand", "on": "·"}
+  "踦": {kind: "prop", sprite: "mo_hall", label: "The Chapel of the Clearing", "on": "·"}
+  "踧": {kind: "enter", location: "moelra_temple", label: "The Chapel of the Clearing", "on": "·", town: "moelra"}
+  "踨": {kind: "prop", sprite: "mo_hall", label: "The Governor's Palace", "on": "·"}
+  "踩": {kind: "enter", location: "governors_post", label: "The Governor's Palace", "on": "·", town: "moelra"}
+  "踪": {kind: "prop", sprite: "mo_inn", label: "The Governor's Table", "on": "·"}
+  "踫": {kind: "enter", location: "moelra_inn", label: "The Governor's Table", "on": "·", town: "moelra"}
   "踬": {kind: "prop", sprite: "none", label: "The Salt Street Bank", "on": "·"}
   "踭": {kind: "prop", sprite: "none", label: "The Gate House", "on": "·"}
   "踮": {kind: "prop", sprite: "none", label: "The Grant Hall", "on": "·"}
-  "踯": {kind: "prop", sprite: "mo_shanty", label: "A shanty of the Strand", "on": "·"}
+  "踯": {kind: "prop", sprite: "hu_fish_rack", "on": "·"}
   "踰": {kind: "prop", sprite: "mo_hall_s", label: "The Salt Street Bank", "on": "·"}
   "踱": {kind: "enter", location: "moelra_market", label: "The Salt Street Bank", "on": "·", town: "moelra"}
   "踲": {kind: "prop", sprite: "mo_office", label: "The Gate House", "on": "·"}
   "踳": {kind: "prop", sprite: "mo_hall_s", label: "The Grant Hall", "on": "·"}
   "踴": {kind: "prop", sprite: "mo_house_m", label: "A whitewashed house behind a colonnade", "on": "·"}
-  "踵": {kind: "npc", npc: "moelra_02_naas", label: "Naas, banker", services: {place: "moelra", location: "moelra_market"}, "on": "·"}
+  "踵": {kind: "npc", npc: "moelra_02_sheleh", label: "Sheleh, banker", services: {place: "moelra", location: "moelra_market"}, "on": "·"}
   "踶": {kind: "prop", sprite: "hu_stall_red", label: "A Strand stall", "on": "·"}
-  "踷": {kind: "npc", npc: "moelra_09_suhe", label: "Suhe, strand dweller", "on": "·"}
-  "踸": {kind: "npc", npc: "moelra_10_buzsa", label: "Buzsa, strand dweller", "on": "·"}
-  "踹": {kind: "npc", npc: "moelra_08_monhe", label: "Monhe, strand dweller", "on": "·"}
+  "踷": {kind: "npc", npc: "moelra_10_muezelo", label: "Muezelo, strand dweller", "on": "·"}
+  "踸": {kind: "npc", npc: "moelra_08_malho", label: "Malho, strand dweller", "on": "·"}
+  "踹": {kind: "npc", npc: "moelra_09_muzlonga", label: "Muzlonga, strand dweller", "on": "·"}
   "踺": {kind: "prop", sprite: "hu_barrels", label: "Wine from Uvue on the mole", "on": "·"}

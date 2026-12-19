@@ -2363,8 +2363,8 @@ ixiumu_12_monle:
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers were built for one thing and have never been fired."}
 
-moelra_01_mirrivta:
-  name: "Mirrivta"
+moelra_01_shehat:
+  name: "Shehat"
   title: "Innkeeper"
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
@@ -2380,8 +2380,8 @@ moelra_01_mirrivta:
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
   home: {place: "moelra", location: "moelra_inn"}
-moelra_02_naas:
-  name: "Naas"
+moelra_02_sheleh:
+  name: "Sheleh"
   title: "Banker"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
@@ -2396,8 +2396,8 @@ moelra_02_naas:
   greeting: "Salt Street lends against grants. Your grant, sir? Ah. Then against what?"
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
-moelra_03_shamri:
-  name: "Shamri"
+moelra_03_naasre:
+  name: "Naasre"
   title: "Garrison soldier"
   faction: "moelra_governor"
   sprite: {art: "warrior-woman", kind: "knight"}
@@ -2413,8 +2413,8 @@ moelra_03_shamri:
   greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}
-moelra_04_mirlemu:
-  name: "Mirlemu"
+moelra_04_marvar:
+  name: "Marvar"
   title: "Garrison soldier"
   faction: "moelra_governor"
   sprite: {art: "warrior-woman", kind: "knight"}
@@ -2430,8 +2430,8 @@ moelra_04_mirlemu:
   greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."}
-moelra_05_arizil:
-  name: "Arizil"
+moelra_05_jomemu:
+  name: "Jomemu"
   title: "Garrison soldier"
   faction: "moelra_governor"
   sprite: {art: "warrior-woman", kind: "knight"}
@@ -2447,8 +2447,8 @@ moelra_05_arizil:
   greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor wants a human colony at Shegambea. The Strand knows what that means."}
-moelra_06_arorat:
-  name: "Arorat"
+moelra_06_entir:
+  name: "Entir"
   title: "Grant farmer"
   faction: "moelra_governor"
   sprite: {art: "farmer", kind: "knight"}
@@ -2464,8 +2464,8 @@ moelra_06_arorat:
   greeting: "The river has run high and cold for twenty years. We've never done better. Praise the Clearer."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
-moelra_07_ishatvar:
-  name: "Ishatvar"
+moelra_07_moelo:
+  name: "Moelo"
   title: "Grant farmer"
   faction: "moelra_governor"
   sprite: {art: "farmer", kind: "knight"}
@@ -2481,8 +2481,8 @@ moelra_07_ishatvar:
   greeting: "The river has run high and cold for twenty years. We've never done better. Praise the Clearer."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
-moelra_08_monhe:
-  name: "Monhe"
+moelra_08_malho:
+  name: "Malho"
   title: "Strand dweller"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
@@ -2497,8 +2497,8 @@ moelra_08_monhe:
   greeting: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}
-moelra_09_suhe:
-  name: "Suhe"
+moelra_09_muzlonga:
+  name: "Muzlonga"
   title: "Strand dweller"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
@@ -2513,8 +2513,8 @@ moelra_09_suhe:
   greeting: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."}
-moelra_10_buzsa:
-  name: "Buzsa"
+moelra_10_muezelo:
+  name: "Muezelo"
   title: "Strand dweller"
   sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
@@ -2529,8 +2529,8 @@ moelra_10_buzsa:
   greeting: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor wants a human colony at Shegambea. The Strand knows what that means."}
-moelra_11_jomemu:
-  name: "Jomemu"
+moelra_11_maym:
+  name: "Maym"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
@@ -2545,8 +2545,8 @@ moelra_11_jomemu:
   greeting: "Be on time for the bells. Being late is rude here."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
-moelra_12_entir:
-  name: "Entir"
+moelra_12_mirta:
+  name: "Mirta"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
@@ -2561,8 +2561,8 @@ moelra_12_entir:
   greeting: "Be on time for the bells. Being late is rude here."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
-moelra_13_moelo:
-  name: "Moelo"
+moelra_13_irivro:
+  name: "Irivro"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true

@@ -11,7 +11,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | D1 | Cold rule (World 5.2) on the plan's default: place or ground `cold`, less warmth (fur cloak, hood, mittens 1 each, at Tsitnii; padding 1; mail/plate −1), adds 1/16 fresh stamina an hour a point to weariness. Never a wound, no recovery ticks. Ice warrens, court 2; Hold 1; snow, ice, snowy pines 1. Hood takes the head slot (no helm) | rules.yaml `game.cold`, `tests/cold.test.js` |
 | D2 | R48: Arvir is not in the bible (a sprite name there): `arvir_bargain`, `arvir_npc`, his two "A man named Arvir?" topics dropped; the lair flag is now `throat_reached` | npcs, quests, places |
 | D3 | R46: worldgen's walked distance wins over §6's grid count: bz_4_9 open level 4, bz_7_1 3 in the table | `OVERWORLD.md` §6 |
-| D4 | F13: Sharjavar's six big kit buildings (inn, hall 6 wide; Assay 4) swapped for 3-wide houses and the tower, five rows apart; the stamp 16 → 20 rows | layout `sharjavar` |
+| D4 | F13: Moelra's Strand rows 25/29/33 → 23/28/33 (a shanty needs 5 rows; two rows were dropped), so citygen re-rolled Moelra's placeholder citizen names. Sharjavar's six big kit buildings (inn, hall 6 wide; Assay 4) swapped for 3-wide houses and the tower, five rows apart; the stamp 16 → 20 rows | layout `sharjavar` |
 | D5 | F15: Muawea and Iitanii blurbs rewritten to the bible (Hill-Port under the Hegemony; the oldest city on its rubble, the skull, the Yard) | places, start |
 | D6 | R41: inner exits stay `sprite: none` until the art hold lifts. R43: World 6.7 closed (the art hold supersedes) | world BUILD |
 | D7 | F9: not fixable as asked (the committed plain sheets are post-grade and post-tone; 7 sources retired). Both tools made safe by default instead (TOOLS.md); `graded.json` not rebaselined (187 sheets would grade: `grade.py --baseline` when you agree) | `assets/wip/w1/README.md` |
@@ -92,7 +92,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna | M |
 | F11 | Liquid against walls has no rim (needs a wall-foot piece per liquid) | M |
 | F12 | Old sets: sewer wall tops light, sewer diagonals, lava blobs on a 3-grid, citadel floor light, grey strip north of south hills, trail ends straight at swamp east exit, Tarnhold overlook low; `lift: false` cliffs, towers small, road won't join paving; ember_hall, ember_warrens edges unreviewed | M |
-| F13 | Moelra Strand shanties only on row 25 (Sharjavar done 2026-12-19) | S |
 | F14 | `orc_castle` rooms read empty at bible size; Lost temple interiors not redrawn to the bible's sizes | L |
 | F15 | Town records: 30 drafts (no factions, forges, citizens); start blurbs one-liners | M |
 | F17 | Pixel theme for parley, title, pack, journal, standing, creation | M |
