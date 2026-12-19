@@ -159,12 +159,6 @@ captain_hollis:
       requires: {flag: sarnak_warden_dead}
       sets: [told_hollis_sarnaks]
       text: "One less thing. The lake road will be quieter. I'll put a patrol on it before something else moves in."
-    - id: arvir
-      label: "A man named Arvir?"
-      need: 4
-      kind: info
-      requires: {flag: knows_arvir}
-      text: "Came through here a season ago. Good sword arm, bad company. Asked questions about the mine and the orc valley and didn't wait for answers he didn't like. If he's alive he's in one of those two places, and if he's dead it's because he deserved to be."
     - id: cost
       label: "Is it worth it — the Watch, all of it?"
       need: 4
@@ -446,13 +440,6 @@ sly_corvin:
       tag: coin
       requires: {standing: {faction: cutthroats, min: 10}}
       text: "There's always something that needs moving and someone who'd rather not be seen moving it. Come back when the Watch isn't looking this way."
-    - id: arvir
-      label: "A man named Arvir?"
-      need: 3
-      kind: info
-      tag: discretion
-      sets: [knows_arvir]
-      text: "Passed through. Asked about the mine, the orcs, and what was worth taking from both. Smart enough to be dangerous, and not smart enough to know when to stop. Last I heard he went south."
     - id: fair
       label: "Don't you care what happens to this town?"
       need: 4
@@ -648,74 +635,6 @@ gnome_prisoner:
       need: 3
       kind: info
       text: "I counted. Meals, footsteps, heartbeats when there was nothing else. A number is a number whether anyone hears you say it. The goblins asked me things and I didn't answer — not because I'm brave. Because I'd started counting, and stopping felt like losing."
-
-# ---- Arvir: a Nietzschean anti-hero encountered in the field ----
-arvir_npc:
-  name: Arvir
-  title: A man with his own plans
-  faction: ~
-  sprite: {art: arvir, kind: knight}
-  glyph: "⚔"
-  look: Mail and a round shield, both well-kept. Cold eyes in a watchful face. He looks like he's measuring you for something.
-  attrs: {WIS: 6, WIL: 7, CHA: 6, INT: 7}
-  disposition: -1
-  willingness: 2
-  courage: 8
-  patience: 4
-  temperament: [provincial]
-  interests: [strength, freedom, the mine]
-  greeting: "Still alive. That puts you ahead of most people I've met down here."
-  topics:
-    - id: who
-      label: "Who are you?"
-      need: 1
-      kind: info
-      sets: [knows_arvir]
-      text: "A man who goes where the strong things are, because that is how you stop being weak. I came south looking for the mine and found the orcs first. They put me in this cage. That was their mistake, not mine — I learned more from their slavers in a month than your town taught me in a season."
-    - id: free
-      label: "We'll get you out."
-      need: 2
-      kind: favor
-      once: true
-      sets: [freed_arvir]
-      standing: {orc_company: -5}
-      text: "I'll remember that. Not because I owe you — debts are chains with better names. But because you are useful, and I respect that more than charity. I am going to the mine. If you get there first, don't get in my way."
-    - id: philosophy
-      label: "What are you after?"
-      need: 3
-      kind: info
-      text: "What everyone's after, if they're honest. To become more than I am. Your Warden lights her lamp and tends the dying and calls it virtue — I call it surrendering to gravity. The world pulls you down. The only answer is to climb."
-    - id: party
-      label: "Come with us."
-      need: 5
-      kind: quest
-      starts: arvir_bargain
-      hide: {quest: arvir_bargain}
-      text: "For now. Our roads go the same way. When they don't, I'll go mine and you'll go yours, and neither of us should pretend that's a betrayal. It's just honesty. Get me to the dragon and I'll tell you what I know about the orc valley. That's the bargain."
-    - id: orcs
-      label: "What did you learn from the orcs?"
-      need: 3
-      kind: info
-      tag: strength
-      text: "That they're dying and they know it. The emperor drills his legion because if he stops they'll see there's nothing left to fight for. The warlord knows. The prophet knows. The emperor knows and does it anyway. There's something almost admirable in that — building your coffin with the same discipline you built your house."
-    - id: mine
-      label: "What's in the mine worth having?"
-      need: 4
-      kind: info
-      tag: the mine
-      text: "The dragon. Not to kill — that would be stupid and wasteful. To understand. It has ruled for centuries by making itself necessary. The goblins serve it, the giants serve it, the kobolds worship it, and all of them think they have no choice. That is power worth studying."
-    - id: weakness
-      label: "What about the ones who can't climb?"
-      need: 3
-      kind: info
-      tag: strength
-      text: "They find someone who can and hold on. That's what the gnomes did. Odda climbed, and the rest held on, and here they are. Nobody pitied them out of that mine."
-    - id: afraid
-      label: "Are you afraid of the dragon?"
-      need: 4
-      kind: info
-      tag: the mine
-      text: "No. I've seen what it does. The goblins bring it food and call it a god. The giants guard its door and call it a king. The kobolds tend its scales and call it the sun. None of them have ever asked what it calls itself. I'd like to."
 
 # ---- The High Road pass (docs/world/dungeons/high_road_pass.md). Bible: dungeons_road_wastes.md "The High Road pass",
 # part_sharjavar.md. Talking is one of the three ways through each area.

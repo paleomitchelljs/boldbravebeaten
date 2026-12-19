@@ -146,8 +146,12 @@ game:
   # size: the most heroes in a party; a new game begins with 1 to size of them (the user, 2026-11-09: 1 to 6).
   party: {size: 6, attrPool: 40, attrMin: 3, attrMax: 8, startGold: 60}
   # ---- Progression --------------------------------------------------------
-  # XP needed to reach level n = xpBase * n * (n - 1) / 2 (so 60, 180, 360, 600…).
-  xpBase: 60
+  # XP needed to reach level n = xpBase * n * (n - 1) / 2 (so 200, 600, 1200, 2000…). PROVISIONAL (R25, Claude
+  # 2026-12-19 on the FEATS-AUDIT §5 recommendation, to review): 200, was 60 (sim/FINDINGS.md "xpBase": levels came
+  # fast, court left at L3.9). xpShare: a party bigger than this splits a fight's or quest's XP, each hero xpShare ÷
+  # size of it (a party of six, half); was the full amount whatever the size.
+  xpBase: 200
+  xpShare: 3
   # PROVISIONAL (ruling R10, archive/docs/melee/history/PLAN-tuning.md, 2026-11-11): 20, up from 10; the cap is a ceiling on the XP curve (11,400 XP
   # at level 20), not a cap on a build (skills stay 0-10, the cost of the points is the limit). The curve and the XP
   # question are in archive/docs/melee/FEATS-AUDIT.md §5.
@@ -207,6 +211,14 @@ game:
   #   ask matters|every|never: a prompt only for a blow whose chance of dropping the hero, if nothing stops it, is `drop`
   orders: {block: "on", parry: thrusts, dodge: unarmored, opportunity: strike, ask: matters, drop: 0.1}
   joinDistance: 6         # PROVISIONAL: an awake group this close to a fight (with a clear line) joins it
+  # Cold (World 5.2; docs/world/dungeons/ice_fortress.md Ruling 1; PROVISIONAL, Claude 2026-12-19, to review). A
+  # place's `cold: n` or the ground's under the party (below), the larger, less the hero's warmth (worn goods'
+  # `effects: {warm: n}`, the torso armor's `armor` below: padding warms, metal chills), wears the hero `perHour` of
+  # fresh stamina an hour per point left, on top of weariness.perHour (1/32): the same weariness, capped and cured by
+  # a long rest. Never a wound. Cold 2 bare: worn out (half) in ~3 hours, against ~16 at home.
+  cold:
+    perHour: 0.0625
+    armor: {padded: 1, mail: -1, plate: -1}
   # ---- Ground (PROVISIONAL, for the temple) ----------------------------------------------------------------------
   # Map letters with the same meaning on every map, besides # wall, . floor, + door and space (rock). A place's
   # look.ground names the letter its plain floor and legend squares stand on (the courtyard is grass); a legend entry
@@ -214,6 +226,7 @@ game:
   #   walk: false   nobody walks through it (fliers cross; it stops neither sight, missiles nor reach)
   #   wall: true    a wall, drawn with its own tiles
   #   fight         the terrain (CONFIG.terrain) the square becomes in a fight on the map
+  #   cold          how hard the cold bites standing on it (game.cold)
   #   under         drawn over another letter's ground (a bridge over water)
   #   tile          the terrain of the place's tileset that draws it (data/tilesets.yaml); color without one
   #   rise: true    a riser between terraces (with wall: true, a pyramid's step): drawn as the highest terrain beside
@@ -285,10 +298,10 @@ game:
     "∷": {name: Jungle floor, tile: floor, color: "#5a4030"}
     "∵": {name: Dry grass, tile: savanna, color: "#b8a848"}
     "⁂": {name: Thornscrub, tile: thorn, fight: rough, color: "#8a7a48"}       # world phase 2 (3.2 lays it)
-    "❄": {name: Snow, tile: snow, fight: rough, color: "#e8eef2"}
+    "❄": {name: Snow, cold: 1, tile: snow, fight: rough, color: "#e8eef2"}
     "◇": {name: Glacier, wall: true, tile: glacier, color: "#a8c8e0"}
     "⊙": {name: Green glass, tile: glass, color: "#2f7a4a"}
-    "⌗": {name: Ice, tile: ice, fight: shallows, color: "#cfe0ee"}       # ice = shallows until melee rules a slip
+    "⌗": {name: Ice, cold: 1, tile: ice, fight: shallows, color: "#cfe0ee"}       # ice = shallows until melee rules a slip
     "∾": {name: Dunes, tile: dunes, fight: rough, color: "#d8b060"}
     "⊚": {name: Limestone rim, tile: cenote, color: "#d8d0b8"}         # cenote sinkholes (3.2 lays it)
     "⊝": {name: Limestone, tile: limestone, color: "#c8c0a4"}           # the flat top round a cenote's rim (3.10e)
@@ -339,7 +352,7 @@ game:
     "⊜": {name: Frozen dirt, tile: dreaddirt, color: "#6a5646"}
     "⌬": {name: Lava scree, tile: lavarock, fight: rough, color: "#4e4452"}
     "⋮": {name: Swamp grass, tile: swampgrass, color: "#4e4a2a"}
-    "⍊": {name: Snowy pines, tile: snow, fight: rough, color: "#cfdcd8"}
+    "⍊": {name: Snowy pines, cold: 1, tile: snow, fight: rough, color: "#cfdcd8"}
   passivePenalty: 3          # passive perception is this much worse than a deliberate search
   searchBonus: 3             # ...and a search this much better than a plain check
   # ---- Traps (PROVISIONAL, archive/docs/melee/OVERHAUL.md step C; src/rules/traps.js, src/game/explore.js) ---------------------

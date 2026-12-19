@@ -600,19 +600,31 @@
     return c.weary - before;
   }
 
-  // Time awake wears a character down too (CONFIG.weariness.perHour): the fraction carries over between calls.
-  function wearyTime(c, minutes) {
+  // Time awake wears a character down too (CONFIG.weariness.perHour, plus `extra` a hour: the cold's): the fraction
+  // carries over between calls.
+  function wearyTime(c, minutes, extra) {
     const W = CONFIG.weariness;
     if (!W || !W.perHour || tireless(c) || !(minutes > 0)) return 0;
     const cap = Math.floor(freshStamina(c) * W.cap);
     const before = c.weary || 0;
-    const due = (c.wearyCarry || 0) + freshStamina(c) * W.perHour * minutes / 60;
+    const due = (c.wearyCarry || 0) + freshStamina(c) * (W.perHour + (extra || 0)) * minutes / 60;
     const whole = Math.floor(due);
     c.wearyCarry = due - whole;
     c.weary = Math.min(cap, before + whole);
     c.stamina = Math.min(c.stamina, maxStamina(c));
     return c.weary - before;
   }
+
+  // Cold (rules.yaml game.cold; World 5.2): what of `cold` gets through, after worn warmth (`warm` effects) and the
+  // torso armor's (`armor`: padding warms, metal chills). Never below 0.
+  function coldLeft(c, cold) {
+    const K = (CONFIG.game || {}).cold;
+    if (!K || !(cold > 0) || tireless(c)) return 0;
+    const torso = armorAt(c, 'torso');
+    return Math.max(0, cold - G.Effects.sum(c, 'warm') - ((torso && (K.armor || {})[torso.type]) || 0));
+  }
+  // Extra weariness a hour from it: a share of fresh stamina, as CONFIG.weariness.perHour.
+  const coldWear = (c, cold) => coldLeft(c, cold) * (((CONFIG.game || {}).cold || {}).perHour || 0);
 
   // A beat's regeneration (CONFIG.stamina.regen): ⌊(CON + WIL) × per⌋ less the armor's penalty, plus gear,
   // conditions and hero mode.
@@ -1393,7 +1405,7 @@
     newCharacter, normalize, freshStatus,
     rank, skill, skillBudget, skillsSpent, skillsLeft, canRaiseSkill, canLowerSkill, raiseSkill, lowerSkill, attackSkill, defenseSkill, featSkill, featCount, featBudget, treeCount, tierCount, tierName, canTakeFeat, closedBy, parseReq, reqMet, canRemoveFeat, addFeat, removeFeat, reqText, roman,
     conditioning, attr, attrMax, combatAttr, armorInfo, armorPieces, armorAt, armorUniform, shieldInfo, shieldReady, wieldedWeapon, offhandWeapon,
-    maxStamina, clampStamina, freshStamina, wearyBeat, wearyTime, regen, fatigueShare, spdFactor, armorTicks, quickTicks, tempo, ticksFor, leadOf, moveTicks, squaresIn, pace, exposesMotion, handsBusy, castingHands, weaponStrain, inRange, optionKey, strOffset, staminaCost, effectiveWeight, isLightWeapon,
+    maxStamina, clampStamina, freshStamina, wearyBeat, wearyTime, coldLeft, coldWear, regen, fatigueShare, spdFactor, armorTicks, quickTicks, tempo, ticksFor, leadOf, moveTicks, squaresIn, pace, exposesMotion, handsBusy, castingHands, weaponStrain, inRange, optionKey, strOffset, staminaCost, effectiveWeight, isLightWeapon,
     strBonus, weaponDamage, mainIndex, attackOptions, actionCost, ammoLeft, gearWarnings, tireless, webTax,
     sizeOf, wounds, boxes, woundLoad, mortalSev, destroySev, maxSevFrom, isDying, dyingBeats, severityOf, bleeding, bleedLoss, grit, painAt, woundEffect, worstAt, cannotStand, isDown, addWound, harm, mendWounds, bindWounds, potionUse, healAll, describeWounds,
     updateCondition, isActive, collapsed, comeRound, beatRegen,

@@ -81,6 +81,7 @@
       retaliate: '{elem, mag}: an element\'s blow at whoever lands a melee blow on the wearer',
       slay: '[{trait, damage}]: extra damage to foes with that trait',
       heal: 'extra points back each long rest',
+      warm: 'points of cold kept off (rules.yaml game.cold)',
       standing: 'parley disposition with everyone',
       standingWith: '{faction: n}: parley disposition with one faction',
     },

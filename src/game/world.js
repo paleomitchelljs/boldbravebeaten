@@ -180,12 +180,13 @@
     world.minutes += minutes;
     world.day = 1 + Math.floor(world.minutes / 1440);
     if (opts && opts.asleep) return;
+    const cold = G.Explore && G.Explore.coldHere ? G.Explore.coldHere(world) : 0;
     for (const c of living(world)) {
       const was = (c.weary || 0) / C.freshStamina(c);
-      if (!C.wearyTime(c, minutes)) continue;
+      if (!C.wearyTime(c, minutes, cold ? C.coldWear(c, cold) : 0)) continue;
       const now = c.weary / C.freshStamina(c);
       const mark = [0.5, 0.25].find((m) => was < m && now >= m);
-      if (mark) logLine(world, `${c.name} is ${mark >= 0.5 ? 'worn out' : 'tiring'}: stamina tops out at ${C.maxStamina(c)} of ${C.freshStamina(c)} until a long rest.`, 'hurt');
+      if (mark) logLine(world, `${c.name} is ${mark >= 0.5 ? 'worn out' : 'tiring'}${cold && C.coldLeft(c, cold) ? ' with the cold' : ''}: stamina tops out at ${C.maxStamina(c)} of ${C.freshStamina(c)} until a long rest.`, 'hurt');
     }
   }
 
@@ -293,7 +294,9 @@
   function grantXP(world, amount) {
     const lines = [];
     if (!amount) return lines;
-    for (const c of living(world)) {
+    const all = living(world), k = cfg().xpShare && all.length > cfg().xpShare ? cfg().xpShare / all.length : 1;
+    amount = Math.max(1, Math.round(amount * k));
+    for (const c of all) {
       c.xp = (c.xp || 0) + amount;
       const L = levelFor(c.xp);
       if (L > c.level) {

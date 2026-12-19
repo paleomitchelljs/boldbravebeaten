@@ -568,11 +568,14 @@ test('enemy casters (M5): preps by tier or map; a pouch from its spells; its boo
 });
 
 // ---- XP --------------------------------------------------------------------------------------------------------------------
-test('xp: levels come at 60, 180, 360 and give a feat each', () => {
-  assert.deepEqual([0, 59, 60, 179, 180, 360, 600].map(World.levelFor), [1, 1, 2, 2, 3, 4, 5]);
+test('xp: levels come at xpBase × 1, 3, 6 and give a feat each; a party above xpShare splits the XP', () => {
+  const X = B.CONFIG.game.xpBase;
+  assert.deepEqual([0, X - 1, X, 3 * X - 1, 3 * X, 6 * X, 10 * X].map(World.levelFor), [1, 1, 2, 2, 3, 4, 5]);
   const w = fresh();
-  World.grantXP(w, 200);
+  const n = World.living(w).length, k = n > B.CONFIG.game.xpShare ? B.CONFIG.game.xpShare / n : 1;
+  World.grantXP(w, Math.ceil(3 * X / k));
   const c = World.party(w)[0];
+  assert.equal(c.xp, Math.round(Math.ceil(3 * X / k) * k));
   assert.equal(c.level, 3);
   assert.equal(C.featBudget(c), 5);
 });

@@ -54,15 +54,6 @@ slave_road:
     - {text: "Tell Warden-Captain Irit Malo the slaves are free.", done_when: {flag: told_hollis_slaves}}
   reward: {xp: 400, standing: {orc_company: -25}, renown: 4}
 
-arvir_bargain:
-  name: Arvir's Bargain
-  giver: arvir_npc
-  summary: "Arvir wants the dragon's secret — how it makes itself necessary. He'll trade what he knows about the orc valley for safe passage through the mine. What he does with the knowledge is his business."
-  stages:
-    - {text: "Free Arvir from the orc slave pen.", done_when: {flag: freed_arvir}}
-    - {text: "Reach the dragon's lair with Arvir.", done_when: {flag: arvir_at_dragon}}
-  reward: {xp: 200, renown: 2}
-
 cartographers_legacy:
   name: The Cartographer's Legacy
   giver: gnome_surveyor
@@ -132,7 +123,7 @@ red_ledger:
     - {text: "Get into the mine: the Factor's hire at the Counting-House, or Chief Mboa's leave to climb the chimney.", done_when: {any: [{flag: factor_hire}, {flag: mboa_leave}]}}
     - {text: "Find the ledger the dead overseers still keep, behind a false vein off the pens.", done_when: {flag: overseers_ledger_read}}
     - {text: "Get past the giants to the Deep Door: Brigsaavr's guest-right, Pavur's promise, or Thewe's vent-shaft from the lava lake.", done_when: {any: [{flag: brigsaavr_guest}, {flag: pavur_promise}, {flag: exeomo_vent_taken}]}}
-    - {text: "Stand in the Throat before Mutluzhulu.", done_when: {flag: arvir_at_dragon}}
+    - {text: "Stand in the Throat before Mutluzhulu.", done_when: {flag: throat_reached}}
     - {text: "Put the ledger to the Red, or end the Red.", done_when: {any: [{flag: exeomo_red_asked}, {flag: dragon_lord_dead}]}}
   reward: {xp: 600, renown: 4}
 

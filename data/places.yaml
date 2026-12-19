@@ -2281,7 +2281,7 @@ ember_lair:
   legend:
     O: {kind: pickup, good: wyrmbane_oil, text: "A flask in the bones of the last who came for the dragon. They didn't get to use it."}
     V: {kind: stairs, to: ember_citadel, at: L, up: true, sprite: none, label: "Back to the vestibule"}
-    o: {kind: note, sets: [arvir_at_dragon], label: "The dome", text: "The roof is a dome so high the lava light gives out before it does. Black smoke rolls along it. On the ring of stone across the fire, something breathes."}
+    o: {kind: note, sets: [throat_reached], label: "The dome", text: "The roof is a dome so high the lava light gives out before it does. Black smoke rolls along it. On the ring of stone across the fire, something breathes."}
     d: {kind: monster, encounter: dragon, label: "The great red dragon"}
     H: {kind: chest, label: "The dragon's hoard", loot: relic_cache, rolls: 5, tn: 0}
     ⓐ: {kind: prop, sprite: sol_hoard, label: "The dragon's hoard", solid: False}
@@ -2380,7 +2380,7 @@ ember_gallery_x:
 muawea:
   name: Muawea
   kind: town
-  blurb: A Lizardfolk lake city of reed houses and stone causeways. The water market floats on pontoons.
+  blurb: "Muawi's New Hill-Port: a Lizardfolk city paying the Hegemony's tribute, a hill of houses over the quays."
   look: {sky: "#5a7a8a", ground: "#4a6a50", accent: "#7a9a6a"}
   start: scaled_hall
   locations:
@@ -2644,7 +2644,7 @@ isdi:
 iitanii:
   name: Iitanii
   kind: town
-  blurb: A frontier city where Human farmers and Lizardfolk traders share a nervous peace. The wall is half-built and the inns are full.
+  blurb: "The oldest living city: a hill of its own rubble, a citadel on top, a dragon's skull in the footings. Proud, rigid, quick to the duel."
   look: {sky: "#6f8a96", ground: "#7a6a52", accent: "#b8905a"}
   start: broken_yoke
   locations:
@@ -4252,6 +4252,9 @@ tsitnii:
             - {good: bandage}
             - {good: arrows}
             - {good: salve}
+            - {good: fur_cloak}
+            - {good: fur_hood}
+            - {good: fur_mittens}
   secrets: []
 
 beshwes:
@@ -5306,6 +5309,7 @@ sg_gardens:
 # is the overlay `ice_fortress`; the Warrens, the Hold (bible grid 2x) and the Court (bible grid 2x) are doors.
 ice_warrens:
   name: The Blue Warrens
+  cold: 2
   kind: dungeon
   blurb: "Tunnels in the glacier, blue with daylight through the ice, too low for anyone tall. The Rime clan's home."
   level: 6
@@ -5388,6 +5392,7 @@ ice_warrens:
 
 ice_hold:
   name: The Giants' Hold
+  cold: 1
   kind: dungeon
   blurb: "Halls carved inside the glacier, lit blue by daylight through the ice. Every wall is carved."
   level: 6
@@ -5489,6 +5494,7 @@ ice_hold:
 
 ice_court:
   name: The White's Court
+  cold: 2
   kind: dungeon
   blurb: "The fortress on the summit, walls of giant-cut ice blocks. Cold here is a weapon."
   level: 8

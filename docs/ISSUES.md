@@ -5,6 +5,18 @@ Every open item, all tracks (audit 2026-12-12; replaces the track HANDOFFs, arch
 
 Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling needed). Size: S small, M medium, L large.
 
+## 0. Claude's calls, 2026-12-19 (review; revert by commit)
+| # | Call | Where |
+|---|---|---|
+| D1 | Cold rule (World 5.2) on the plan's default: place or ground `cold`, less warmth (fur cloak, hood, mittens 1 each, at Tsitnii; padding 1; mail/plate −1), adds 1/16 fresh stamina an hour a point to weariness. Never a wound, no recovery ticks. Ice warrens, court 2; Hold 1; snow, ice, snowy pines 1. Hood takes the head slot (no helm) | rules.yaml `game.cold`, `tests/cold.test.js` |
+| D2 | R48: Arvir is not in the bible (a sprite name there): `arvir_bargain`, `arvir_npc`, his two "A man named Arvir?" topics dropped; the lair flag is now `throat_reached` | npcs, quests, places |
+| D3 | R46: worldgen's walked distance wins over §6's grid count: bz_4_9 open level 4, bz_7_1 3 in the table | `OVERWORLD.md` §6 |
+| D4 | F13: Sharjavar's six big kit buildings (inn, hall 6 wide; Assay 4) swapped for 3-wide houses and the tower, five rows apart; the stamp 16 → 20 rows | layout `sharjavar` |
+| D5 | F15: Muawea and Iitanii blurbs rewritten to the bible (Hill-Port under the Hegemony; the oldest city on its rubble, the skull, the Yard) | places, start |
+| D6 | R41: inner exits stay `sprite: none` until the art hold lifts. R43: World 6.7 closed (the art hold supersedes) | world BUILD |
+| D7 | F9: not fixable as asked (the committed plain sheets are post-grade and post-tone; 7 sources retired). Both tools made safe by default instead (TOOLS.md); `graded.json` not rebaselined (187 sheets would grade: `grade.py --baseline` when you agree) | `assets/wip/w1/README.md` |
+| D8 | R25 on its Rec: `xpBase` 60 → 200; a party above three splits XP (each 3 ÷ size). Not re-simmed: T8 (levels fast) to re-check with `sim/crawl.js` | rules.yaml, `World.grantXP` |
+
 ## 1. Rulings wanted (U)
 ### Magic
 | # | Item | Ref |
@@ -30,7 +42,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | R22 | Collapses: "most get up" unmet (11/54). Rec: keep R3 and finishing, drop the target | |
 | R23 | Half steps round bonuses away (Quick Thrust II, Quick Hands I/III, mail 0.2). Rec: a whole half a rank | |
 | R24 | Feats F1-F13 (F1 Toughness, F3 number feats, F5 capstones, F10 XP, F11 Arcane) | `archive/docs/melee/FEATS-AUDIT.md` §8 |
-| R25 | XP: full amount whatever party size; content tops out at L20 early. Rec: `xpBase` 200, x3/size above three | |
 | R26 | Flanking −2 does nothing measurable; walls behind no help. Stronger rule? | |
 | R27 | Opportunity strikes ignore walls; two plate Berens time out (no grapple finish) | |
 | R28 | Heroes no longer pick an aim (2026-12-14): every hero blow takes `bestAim`. Is `bestAim` good enough to be the only aim (it once contradicted the aim table's columns)? Drop aiming from the rules too? | |
@@ -44,14 +55,10 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | # | Item | Ref |
 |---|---|---|
 | R40 | Moelra's Clean Wall face (Emagrip civic kit, corrugated white): re-roll the kit or another kit | ART-IMPROVEMENT "Playtest bugs" |
-| R41 | 86 inner dungeon exits have `sprite: none` (stair to stair invisible): sprites per tileset, or accept | |
 | R42 | 6.5 sprites rows 3-4 (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures: rank and budget | SPRITES.md, bestiary |
-| R43 | 6.7 art roll-out: close, or name sets | |
 | R44 | Hero art? `warrior-woman`, `hooded-knight`, `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` | SPRITES.md |
 | R45 | Bible: Benijim read as Beitjiir; "Naarar salt flats" not in the bible; Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit | `notes/bible/QUEUE.md` |
-| R46 | Levels v §6: bz_4_9 4 (§6 3), bz_7_1 3 (§6 2) | |
 | R47 | Exeomo: mine's groups back after testing? Hall's side duct a way in? | |
-| R48 | Arvir no longer in the valley; `arvir_bargain` unreachable: place him, or drop the quest | |
 | R49 | Quest booklets (`notes/questbooks/`, 3 PDFs): review | |
 
 ## 2. Play and look (U)
@@ -65,13 +72,14 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P5 | Houses: where they still pop in (chunk lag?); "look made from tiles" |
 | P6 | The 14 dungeon rows (`DUNGEONS.md`): each "user to play" |
 | P7 | World preview v12: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z; Zhomelonga walked |
-| P8 | Never clicked in a real browser: Drink (potions in a fight), foes hidden in a dark fight, wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts, overworld crossing stutter fix (chunk carry, deferred save; a99a7306) |
+| P8 | Never clicked in a real browser: Drink (potions in a fight), foes hidden in a dark fight, wound display, reaction card, ✝n map label, "dying n", body as target, new-game editor, touch, lava, spurts, fires, traps, gm.html reaction pop-up, pips, orders overlay, reach and move rings, phone layouts, overworld crossing stutter fix (chunk carry, deferred save; a99a7306), floating figures bobbing (F20), feat-tree lines routed round cards (F16) |
 | P10 | Still true? (2026-11-11 note, pre-rebuild): "Kalavar's east/west walls flipped" (his walk facings?); kobold den entered walking north, then south |
 | P13 | Tiling fixes (2026-12-15, the user's shots): chalk lip, no dry shadow on water, dry bridges made road, bridges across any water, `rathe_rock` out of the scatter. Look at bz_9_5 24,25 and bz_8_9 29,18 |
 | P14 | Granite mountains (2026-12-16): the draft's cliffs on every tier and the canyon, over water too; tops `ov/rock-grass.png`'s bare rock (`bedrock` ground). The rock still reads somewhat as flagstones at scale (shots: bz_8_7 12,30): keep, re-roll, or a rockfill? Snow summits and mountain sprites gone |
 | P16 | Zones (2026-12-16, `docs/world/ZONES.md`): 23 EQ zones as bands, no canopy walls, 6 grounds, 40 props. Look at `assets/wip/zones/ab-{1,2,3}.jpg`; density per zone, prop picks, mapping. 284 of the 500 left for re-rolls |
 | P17 | Region names (2026-12-16; bible `drafts/lexicon.md` "Region names"): 60 regions shown in English (Deep Lake, Rain Sea), native and short form beside it in the top bar (no crossing toast, 2026-12-18); Exeomo, Eyenome, Eyenuma kept. Check: the alike-name rule (Little, compass, plain synonyms), short forms, which natives to keep. Bible draft and Claude Doc Lexicon tab both updated |
 | P18 | EQ dungeons (2026-12-17/18, `docs/world/EQ-DUNGEONS.md`): 16 places redrawn on seven EQ zones (Sol, Guk, Kaesora, Veksar, Cazic-Thule, City of Mist, Permafrost), 4 new tilesets, Sol regrade, 88 props; nine quests (six zones, three linking). Look at the zone book (HANDOFF link) and play a quest from each way in. Sprites wanted for the cards: list in the book's stand-ins |
+| P19 | Cold (D1): walk the Ice fortress bare, then in furs; does the log's "tiring with the cold" warn enough, or is a cold chip wanted? |
 | P15 | Editors (2026-12-16, `node tools/editor.js`): try the map and character editors; wanted: tile thumbnails in the palette, monsters placed from the map, a region (rect) copy/paste? |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
@@ -81,24 +89,20 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 |---|---|---|
 | F-EQ4 | Ice doors (bz_7_7 `ᚠ`, `ᚡ`): the open-world glacier (`◇`, `snowcliff.png`) is a flat top with a low lip, no face, so a door's wall appears only inside its decal; the ice hole came out a third of a hero's height. Tried 2026-12-18: glacier as the Ice fortress wall cliff set (free) reads as grey quarry rock, reverted. Fix: a glacier face cliff set chained on the current glacier top (pro, 25), then both doors repainted into it at hero scale (2 × 6). No credits until 2026-12-24 |
 | F-EQ3 | Quarry Scar drain door (`blend_drain`, bz_2_8 `ᛕ`): an upright arch painted on flat paving reads as both vertical and horizontal. Move `ᛕ` to the foot of a wall or the scar's cut face and repaint (6 credits; none left until 2026-12-24) |
-| F-EQ2 | Worldgen scatter lands on door decals (a fallen column across Omomi's pavilion, bz_5_1): keep scatter off the 3 × 3 squares round any `blend_*` stairs |
-| F-EQ1 | Full `node --test` now ~38 min: `tests/ui-node.test.js` fights whole-map arenas (`arena.whole`) on the EQ-sized maps (`ember_warrens` 68×100, `temple_sewer` 76×64). Point those UI tests at small fixture maps (`tests/fixtures/legacy.yaml`) or a sliced arena |
-| F9 | `tools/plaingrounds.py`, `grade.py` no longer reproduce the committed sheets | M |
 | F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna | M |
 | F11 | Liquid against walls has no rim (needs a wall-foot piece per liquid) | M |
 | F12 | Old sets: sewer wall tops light, sewer diagonals, lava blobs on a 3-grid, citadel floor light, grey strip north of south hills, trail ends straight at swamp east exit, Tarnhold overlook low; `lift: false` cliffs, towers small, road won't join paving; ember_hall, ember_warrens edges unreviewed | M |
-| F13 | Sharjavar's Barjiy buildings overhang the 7-wide strip; Moelra Strand shanties only on row 25 | M |
+| F13 | Moelra Strand shanties only on row 25 (Sharjavar done 2026-12-19) | S |
 | F14 | `orc_castle` rooms read empty at bible size; Lost temple interiors not redrawn to the bible's sizes | L |
-| F15 | Town records: 30 drafts (no factions, forges, citizens); start blurbs one-liners; Muawea, Iitanii blurbs contradict the bible | M |
-| F16 | Feat tree prerequisite lines behind cards; phone: tree scrolls sideways, orders selects cut, reaction card hits the top | M |
+| F15 | Town records: 30 drafts (no factions, forges, citizens); start blurbs one-liners | M |
+| F16 | Phone: feat tree scrolls sideways, orders selects cut, reaction card hits the top (lines behind cards done 2026-12-19) | M |
 | F17 | Pixel theme for parley, title, pack, journal, standing, creation | M |
 | F18 | Exploring: D-pad movement; fight camera should follow a move's reach | M |
-| F20 | Floating figures don't bob; moving water never watched; ford stones and sewer still | S |
+| F20 | Moving water never watched; ford stones and sewer still (floaters bob 2026-12-19, unwatched: P8) | S |
 
 ## 4. Not built
 | # | Area | Item |
 |---|---|---|
-| N1 | World | Cold rule (BUILD 5.2) |
 | N2 | World | Quests on the built places (BUILD 5.3); factions without standing effects, kos, perks; cities are menu shells; no Lodge faction |
 | N3 | World | Per dungeon (plan "Built" lists): High Road (musk, goat path, toll bridge, duels, Islag's money), Karvar (pen tunnel, ghosts on looting), Lost temple (breath, scald, wall vote, Eater, Rite), Exeomo (heat, eruption, quota bell, strike, Pyre), Ingouma (Choir, hunger clock, Ombeya's pool), Ihizingo (nights clock, layer weapons), Inggomi (song as leash, ash-ghosts), perils (brine sinks, glass, stormy night, dawn clock), Labyrinth (Breathing Walls, charge rule, Horn-Duel, the Making), Ritromgago (Feast riot, strike, Nine at dawn), Ngoumigami (sandstorm, Sink, fever, Kingless gate), Shegambea (day/night hunt, Audience, Pardon, duel), Ice fortress (whiteout, calving, the White's fight) |
 | N4 | World | Monsters don't patrol; no hiring, restocking, hunger; torches don't burn down; no light spell; festivals, weather |

@@ -107,7 +107,7 @@ Area 1 is an overlay; check by `--enc` and walking; sweep doors only (Ruling 7).
 
 New: monsters `frostBeast`, `iceGoblin`, `iceGoblinShaman`, `iceGoblinChampion`, `iceGiant`, `iceGiantWarden`, `rimeDrake`, `snowElemental`, `whiteDragon` (tier 6, unplaced); factions `ice_giants`, `rime_clan`; goods `winter_scale`, `gauge_spoons`; tables `rime_spoils`, `cold_forge`; 6 NPCs.
 
-Departures: area 1 48 × 36, not 80 × 60. Not built: the cold rule (Ruling 1), whiteout, snow-bridge two at a time, calving timing, the White as a fight and weak at dusk, avalanche, frost-heart ends, cap state, the Red's answer, low tunnels for the tall, the Kept beyond Shefewule.
+Departures: area 1 48 × 36, not 80 × 60. Built 2026-12-19: the cold rule (rules.yaml `game.cold`; places `cold`, snow and ice ground 1; fur cloak, hood, mittens at Tsitnii). Not built: warm food and fire as warmth, cold-resist on monsters, whiteout, snow-bridge two at a time, calving timing, the White as a fight and weak at dusk, avalanche, frost-heart ends, cap state, the Red's answer, low tunnels for the tall, the Kept beyond Shefewule.
 
 ## Rulings (the user, 2026-12-05: all defaults)
 1. Cold. No cold rule exists. Recommend: a `cold` stack per beat above the Frost Line, a flat rate, cut by cloth, furs, fire, warm food; metal plate adds a stack past a threshold; effect is recovery ticks, then stamina loss, never HP loss at first (PROVISIONAL, `CONFIG.provisional`). Shared with the melee track (OVERWORLD §6 `slip` question).

@@ -163,6 +163,15 @@
 
   const opaque = (world, x, y) => cell(world, x, y).opaque;
 
+  // How hard the cold bites where the party stands (rules.yaml game.cold): the place's `cold`, or its ground's (snow,
+  // ice), the larger. 0 out of a place.
+  function coldHere(world) {
+    const ex = world.explore, p = ex && place(world);
+    if (!p) return 0;
+    const gr = peek(world, ex.x, ex.y).ground;
+    return Math.max(p.cold || 0, (gr && gr.cold) || 0);
+  }
+
   // Bresenham line of sight; the endpoints themselves don't block.
   function lineClear(world, x0, y0, x1, y1) {
     let dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
@@ -1086,6 +1095,6 @@
     trapOf, live, learn, springTrap,
     DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, lights, litSquares, outdoors, litThroughout, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, origin, placeAt,
     enter, leave, townStand, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
-    levelAt, siteAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck,
+    levelAt, siteAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck, coldHere,
   };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

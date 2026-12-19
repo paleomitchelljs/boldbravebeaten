@@ -272,7 +272,7 @@ Rules (PROVISIONAL, 2026-11-29):
 | Nombangom catacombs | bz_7_5 | I-III | 2 | Isdi (3) | 3 | −1 |
 | Chejeumu | bz_5_10 | I-II | 2 | Isdi (3) | 3 | −1 |
 | 6 Drowned Ingouma | bz_5_10 | I-II upper, III-IV lower | 2 | Isdi (3) | 3 | −1 |
-| 5 Labyrinth | bz_4_9 | II-IV | 4 | Zhomelonga (3) | 3 | +1 |
+| 5 Labyrinth | bz_4_9 | II-IV | 4 | Zhomelonga (3; further walked) | 4 | — |
 | 8 Shegambea | bz_2_8 | III-IV | 6 | Zhomelonga (1) | 2 | +4: a known horror |
 | 10 Ritromgago | bz_2_7 | II-IV | 4 | Zhomelonga (1) | 2 | +2 |
 | Salt caves | bz_2_7 | I-III | 2 | Zhomelonga (1) | 2 | — |
@@ -280,14 +280,15 @@ Rules (PROVISIONAL, 2026-11-29):
 | 11 Ihizingo | bz_4_2 | I-II | 2 | Iitanii (1) | 2 | — |
 | Omomi | bz_5_1 | I-III | 2 | Iitanii (1) | 2 | — |
 | Salted fields, Ibrati | bz_4_4 | I-III | 2 | Iitanii (2) | 2 | — |
-| 7 Ngoumigami | bz_7_1 | III | 6 | Iitanii (2) | 2 | +4 |
+| 7 Ngoumigami | bz_7_1 | III | 6 | Iitanii (2; further walked) | 3 | +3 |
 
 - Tier I rings (D2): Isdi has High Road, cellars; Zhomelonga has salt caves; Iitanii has Ihizingo, Omomi, salted
   fields. All three met.
 - Gaps of +3 or more (ice fortress, Shegambea, Inggomi, Ngoumigami) sit near a start. Kept: hard counters fine;
   each needs a tell at the door (phase 4 plans). Inggomi stays in Iitanii's slot with a warning at the door: a
   Lantern Order quarantine line (ruled 2026-11-29).
-- `d` measured on the slot grid (Chebyshev) here; worldgen counts walked places. Re-check after 1.6a.
+- `d` measured on the slot grid (Chebyshev) here; worldgen counts walked places, and worldgen wins (R46, Claude
+  2026-12-19): bz_4_9 and bz_7_1 rows take its levels.
 
 ## 7. Entrances
 Square = §2 [x,y] × 1.6 on the 64 grid, before 1.6a nudges. Road = the §4 link that reaches the door (trail if none).

@@ -109,6 +109,13 @@ goods:
     {name: The giants' magus's tome, kind: book, value: 500, rarity: very rare, teaches: {spells: [fireball, force_bolt]}, blurb: "A giant's book: each page a hand wide and an arm long."}
   book_necromancer:
     {name: A patient necromancer's notes, kind: book, value: 100, rarity: uncommon, teaches: {spells: [grave_chill, wither]}, blurb: "Neat, dated, and very patient."}
+  # Cold gear (rules.yaml game.cold): each keeps off a point of cold.
+  fur_cloak:
+    {name: Fur cloak, kind: trinket, slot: cape, effects: {warm: 1}, value: 30, rarity: common, blurb: "Warm 1."}
+  fur_hood:
+    {name: Fur hood, kind: trinket, slot: head, effects: {warm: 1}, value: 12, rarity: common, blurb: "Warm 1. No helm over it."}
+  fur_mittens:
+    {name: Fur mittens, kind: trinket, slot: hands, effects: {warm: 1}, value: 8, rarity: common, blurb: "Warm 1."}
   sash_quick:
     {name: Courier's sash, kind: trinket, slot: waist, attrs: {SPD: 1}, value: 220, rarity: rare, blurb: "+1 SPD."}
   ring_iron:
