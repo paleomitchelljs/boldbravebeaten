@@ -1,0 +1,1747 @@
+% Region plan: W1 terrain by region, tile types, transitions. EQ outdoor zones as models.
+% Map built from the bible GIS (notes/bible/gis/out/cells.csv, local) by a cell classifier (section 5).
+% Not built from the game's current tiling or worldgen code.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.6in]{geometry}
+\usepackage{amsmath,tikz,booktabs,longtable,array,xcolor,multicol,float,caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---- terrain colours (map key; mid tone of each palette)
+\definecolor{cEJ}{HTML}{2B4A26}
+\definecolor{cJE}{HTML}{4F6436}
+\definecolor{cMR}{HTML}{3F5A4A}
+\definecolor{cKP}{HTML}{5A5A2E}
+\definecolor{cKD}{HTML}{7A6A3C}
+\definecolor{cKG}{HTML}{8A8A7A}
+\definecolor{cFB}{HTML}{B08F62}
+\definecolor{cRO}{HTML}{D2AE74}
+\definecolor{cRC}{HTML}{A5683A}
+\definecolor{cDL}{HTML}{8C7458}
+\definecolor{cDS}{HTML}{C8E2EA}
+\definecolor{cNK}{HTML}{1F3A1C}
+\definecolor{cLS}{HTML}{C0301A}
+\definecolor{cW}{HTML}{1E4260}
+\definecolor{cSEA}{HTML}{0B1A2A}
+\tikzset{tEJ/.style={fill=cEJ},tJE/.style={fill=cJE},tMR/.style={fill=cMR},tKP/.style={fill=cKP},tKD/.style={fill=cKD},
+ tKG/.style={fill=cKG},tFB/.style={fill=cFB},tRO/.style={fill=cRO},tRC/.style={fill=cRC},tDL/.style={fill=cDL},
+ tDS/.style={fill=cDS},tNK/.style={fill=cNK},tLS/.style={fill=cLS},tW/.style={fill=cW},
+ river/.style={draw=cW!60!cyan,line cap=round},
+ reg/.style={font=\bfseries\itshape\scriptsize,text=white,fill=black,fill opacity=0.45,text opacity=1,inner sep=1pt,rounded corners=1pt},
+ site/.style={circle,fill=white,draw=black,inner sep=0.9pt},
+ sitel/.style={font=\tiny,text=white,fill=black,fill opacity=0.5,text opacity=1,inner sep=0.6pt},
+ tr/.style={circle,fill=yellow,draw=black,font=\tiny\bfseries,inner sep=0.5pt,minimum size=9pt}}
+\newcommand{\tc}[1]{\textcolor{c#1}{\rule{0.7em}{0.7em}}\,\texttt{#1}}
+\newcommand{\sw}[1]{\textcolor[HTML]{#1}{\rule{0.55cm}{0.38cm}}\hspace{1pt}}
+\newcommand{\swl}[1]{\begin{tabular}[t]{@{}c@{}}\textcolor[HTML]{#1}{\rule{0.62cm}{0.4cm}}\\[-3pt]{\tiny\texttt{#1}}\end{tabular}}
+
+\title{\textbf{Region plan}\\[2pt]\large W1 Burazese: terrain by region, tile types, transitions}
+\author{EQ outdoor zones as models; bible GIS as the land}
+\date{2026-12-19 \textperiodcentered{} draft}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{Basis}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.75\linewidth}@{}}\toprule
+Land & Bible GIS cells (0.5\textdegree): biome, elevation, relief, precipitation, temperature, lakes, swamp, rivers, surface rock. \\
+Regions & Bible brief, section 4 (ten game regions) plus the volcanic isle north-east (Ash-Bay). \\
+Looks & EQ synopses (client textures, palettes, objects, layouts): North, South, East, West Karana; Dreadlands; North Ro, South Ro, Oasis of Marr; Emerald Jungle; Nektulos; Lavastorm; Field of Bone. \\
+Slots & \texttt{bz\_<row>\_<col>}: row $\lfloor(22.5-\text{lat})/5\rfloor$, col $\lfloor(\text{lon}+117.5)/5\rfloor$ (OVERWORLD.md). 40 squares a slot side; a GIS cell is 4 squares. \\
+Not used & The game's current tiles, ground sheets, worldgen code. \\
+\bottomrule\end{tabular}
+
+\section*{Findings from the EQ zones}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{One fill dominates.} Each zone is 45--80\% one ground texture (West Karana \texttt{xgrassdirt2} 46\%, South Karana \texttt{pgrass2} 34\%, Emerald Jungle canopy 81\% of surface). Variety comes from props and a handful of patch textures, not from many grounds.
+\item \textbf{Patches, not stripes.} Karana mud (\texttt{drymud1--9}) sits in grass as soft blobs a few hundred units across; edges are drawn into the patch tile itself (grass-to-mud corners), no rim line.
+\item \textbf{Edges carry the material.} Every hard edge is a two-material tile: \texttt{hhdrockgrass} (granite crumbling into grass), \texttt{spg} (grass fingers into sand), \texttt{cpg} (sandstone cliff foot over grass), \texttt{ngnr} (grass torn off purple rubble, saw-tooth), \texttt{drds} (snow over black rock, crisp diagonal), \texttt{pgsg} (pale sand into grass).
+\item \textbf{Low contrast inside, high contrast between.} Karana grass, dirt and granite sit within a narrow olive band; Ro sand vs. Ro grass, Dreadlands snow vs. pine, Lavastorm lava vs. basalt jump hard.
+\item \textbf{Water is near-black blue} (\texttt{w1}: \texttt{001118}, \texttt{031D2B}, \texttt{103148}) in every zone; banks are brown mud (Karana), sand (Ro, Oasis), or grass straight to water (Nektulos).
+\item \textbf{Walls frame zones.} Karana and Ro are bounded by granite or sandstone cliffs; inner relief is low. Dreadlands and Field of Bone ring an open core with a dark tree belt.
+\item \textbf{Density spread is wide.} Placements per zone: Oasis 247, West Karana 383, Lavastorm 523, Nektulos 917, North Karana 1933, Dreadlands 2350, South Karana 3790, Emerald Jungle 24505.
+\end{itemize}
+
+\newpage
+\section{Map}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\fill[cSEA] (0,0) rectangle (16.24,12.88);
+\begin{scope}
+\clip (0,0) rectangle (16.24,12.88);
+\fill[tJE] (4.20,0.56) rectangle (4.48,0.70);
+\fill[tKD] (4.48,0.56) rectangle (4.62,0.70);
+\fill[tDL] (5.32,0.56) rectangle (5.46,0.70);
+\fill[tKD] (5.46,0.56) rectangle (5.88,0.70);
+\fill[tNK] (5.88,0.56) rectangle (6.02,0.70);
+\fill[tJE] (6.02,0.56) rectangle (6.72,0.70);
+\fill[tKD] (6.86,0.56) rectangle (7.42,0.70);
+\fill[tDL] (7.42,0.56) rectangle (7.56,0.70);
+\fill[tKD] (7.56,0.56) rectangle (7.84,0.70);
+\fill[tDL] (7.84,0.56) rectangle (7.98,0.70);
+\fill[tKD] (7.98,0.56) rectangle (8.12,0.70);
+\fill[tKG] (8.12,0.56) rectangle (8.26,0.70);
+\fill[tKG] (2.94,0.70) rectangle (3.08,0.84);
+\fill[tDL] (3.08,0.70) rectangle (3.22,0.84);
+\fill[tKG] (3.22,0.70) rectangle (3.64,0.84);
+\fill[tDL] (3.64,0.70) rectangle (3.78,0.84);
+\fill[tKG] (3.78,0.70) rectangle (4.48,0.84);
+\fill[tKP] (4.48,0.70) rectangle (4.62,0.84);
+\fill[tKD] (4.62,0.70) rectangle (4.90,0.84);
+\fill[tDL] (4.90,0.70) rectangle (5.04,0.84);
+\fill[tKD] (5.04,0.70) rectangle (5.60,0.84);
+\fill[tKP] (5.60,0.70) rectangle (5.88,0.84);
+\fill[tJE] (5.88,0.70) rectangle (7.14,0.84);
+\fill[tNK] (7.14,0.70) rectangle (7.28,0.84);
+\fill[tDL] (7.28,0.70) rectangle (7.56,0.84);
+\fill[tKG] (7.56,0.70) rectangle (7.70,0.84);
+\fill[tDL] (7.70,0.70) rectangle (8.54,0.84);
+\fill[tKG] (8.54,0.70) rectangle (8.82,0.84);
+\fill[tKD] (2.24,0.84) rectangle (2.38,0.98);
+\fill[tRC] (2.38,0.84) rectangle (2.80,0.98);
+\fill[tKG] (2.80,0.84) rectangle (2.94,0.98);
+\fill[tDL] (2.94,0.84) rectangle (3.22,0.98);
+\fill[tKG] (3.22,0.84) rectangle (3.36,0.98);
+\fill[tDL] (3.36,0.84) rectangle (3.50,0.98);
+\fill[tKG] (3.50,0.84) rectangle (3.64,0.98);
+\fill[tDL] (3.64,0.84) rectangle (3.78,0.98);
+\fill[tKG] (3.78,0.84) rectangle (4.90,0.98);
+\fill[tDL] (4.90,0.84) rectangle (5.04,0.98);
+\fill[tKG] (5.04,0.84) rectangle (5.18,0.98);
+\fill[tMR] (5.18,0.84) rectangle (5.32,0.98);
+\fill[tKG] (5.32,0.84) rectangle (5.60,0.98);
+\fill[tKP] (5.60,0.84) rectangle (5.88,0.98);
+\fill[tJE] (5.88,0.84) rectangle (6.16,0.98);
+\fill[tKP] (6.16,0.84) rectangle (6.30,0.98);
+\fill[tKD] (6.30,0.84) rectangle (6.44,0.98);
+\fill[tKP] (6.44,0.84) rectangle (6.72,0.98);
+\fill[tJE] (6.72,0.84) rectangle (7.14,0.98);
+\fill[tKP] (7.14,0.84) rectangle (7.28,0.98);
+\fill[tMR] (7.28,0.84) rectangle (7.98,0.98);
+\fill[tDL] (7.98,0.84) rectangle (8.12,0.98);
+\fill[tKG] (8.12,0.84) rectangle (8.26,0.98);
+\fill[tDL] (8.26,0.84) rectangle (8.40,0.98);
+\fill[tKG] (8.40,0.84) rectangle (8.82,0.98);
+\fill[tKD] (2.10,0.98) rectangle (2.24,1.12);
+\fill[tRC] (2.24,0.98) rectangle (2.52,1.12);
+\fill[tKP] (2.52,0.98) rectangle (2.66,1.12);
+\fill[tKD] (2.66,0.98) rectangle (2.80,1.12);
+\fill[tKG] (2.80,0.98) rectangle (3.08,1.12);
+\fill[tDL] (3.08,0.98) rectangle (3.22,1.12);
+\fill[tKG] (3.22,0.98) rectangle (3.36,1.12);
+\fill[tDL] (3.36,0.98) rectangle (3.92,1.12);
+\fill[tKG] (3.92,0.98) rectangle (4.90,1.12);
+\fill[tDL] (4.90,0.98) rectangle (5.18,1.12);
+\fill[tKG] (5.18,0.98) rectangle (5.46,1.12);
+\fill[tKD] (5.46,0.98) rectangle (5.74,1.12);
+\fill[tKP] (5.74,0.98) rectangle (5.88,1.12);
+\fill[tJE] (5.88,0.98) rectangle (6.02,1.12);
+\fill[tKP] (6.02,0.98) rectangle (6.16,1.12);
+\fill[tKD] (6.16,0.98) rectangle (6.86,1.12);
+\fill[tKP] (6.86,0.98) rectangle (7.14,1.12);
+\fill[tMR] (7.14,0.98) rectangle (7.98,1.12);
+\fill[tKG] (7.98,0.98) rectangle (8.12,1.12);
+\fill[tDL] (8.12,0.98) rectangle (8.26,1.12);
+\fill[tKG] (8.26,0.98) rectangle (8.82,1.12);
+\fill[tKD] (2.10,1.12) rectangle (2.38,1.26);
+\fill[tRC] (2.38,1.12) rectangle (2.66,1.26);
+\fill[tKP] (2.66,1.12) rectangle (2.80,1.26);
+\fill[tKD] (2.80,1.12) rectangle (2.94,1.26);
+\fill[tKG] (2.94,1.12) rectangle (3.08,1.26);
+\fill[tDL] (3.08,1.12) rectangle (3.36,1.26);
+\fill[tKG] (3.36,1.12) rectangle (3.78,1.26);
+\fill[tDL] (3.78,1.12) rectangle (4.06,1.26);
+\fill[tKG] (4.06,1.12) rectangle (4.62,1.26);
+\fill[tDL] (4.62,1.12) rectangle (4.76,1.26);
+\fill[tKG] (4.76,1.12) rectangle (4.90,1.26);
+\fill[tDL] (4.90,1.12) rectangle (5.18,1.26);
+\fill[tKD] (5.18,1.12) rectangle (6.86,1.26);
+\fill[tNK] (6.86,1.12) rectangle (7.14,1.26);
+\fill[tKP] (7.14,1.12) rectangle (7.28,1.26);
+\fill[tMR] (7.28,1.12) rectangle (7.98,1.26);
+\fill[tKG] (7.98,1.12) rectangle (8.12,1.26);
+\fill[tDL] (8.12,1.12) rectangle (8.26,1.26);
+\fill[tKG] (8.26,1.12) rectangle (8.82,1.26);
+\fill[tEJ] (8.82,1.12) rectangle (8.96,1.26);
+\fill[tKD] (2.24,1.26) rectangle (2.38,1.40);
+\fill[tRC] (2.38,1.26) rectangle (2.66,1.40);
+\fill[tKP] (2.66,1.26) rectangle (2.80,1.40);
+\fill[tKD] (2.80,1.26) rectangle (3.08,1.40);
+\fill[tKG] (3.08,1.26) rectangle (3.22,1.40);
+\fill[tRC] (3.22,1.26) rectangle (3.36,1.40);
+\fill[tKG] (3.36,1.26) rectangle (3.92,1.40);
+\fill[tDL] (3.92,1.26) rectangle (4.20,1.40);
+\fill[tKG] (4.20,1.26) rectangle (4.34,1.40);
+\fill[tDL] (4.34,1.26) rectangle (5.04,1.40);
+\fill[tKD] (5.04,1.26) rectangle (6.44,1.40);
+\fill[tDL] (6.44,1.26) rectangle (6.72,1.40);
+\fill[tKD] (6.72,1.26) rectangle (6.86,1.40);
+\fill[tKP] (6.86,1.26) rectangle (7.56,1.40);
+\fill[tMR] (7.56,1.26) rectangle (7.98,1.40);
+\fill[tDL] (7.98,1.26) rectangle (8.26,1.40);
+\fill[tKG] (8.26,1.26) rectangle (8.96,1.40);
+\fill[tEJ] (8.96,1.26) rectangle (9.24,1.40);
+\fill[tDL] (2.24,1.40) rectangle (2.38,1.54);
+\fill[tRC] (2.38,1.40) rectangle (2.66,1.54);
+\fill[tKP] (2.66,1.40) rectangle (2.80,1.54);
+\fill[tKD] (2.80,1.40) rectangle (3.08,1.54);
+\fill[tRO] (3.08,1.40) rectangle (3.22,1.54);
+\fill[tRC] (3.22,1.40) rectangle (3.36,1.54);
+\fill[tKG] (3.36,1.40) rectangle (3.92,1.54);
+\fill[tDL] (3.92,1.40) rectangle (5.18,1.54);
+\fill[tKD] (5.18,1.40) rectangle (6.44,1.54);
+\fill[tDL] (6.44,1.40) rectangle (6.72,1.54);
+\fill[tKP] (6.72,1.40) rectangle (7.70,1.54);
+\fill[tMR] (7.70,1.40) rectangle (7.84,1.54);
+\fill[tKG] (7.84,1.40) rectangle (9.10,1.54);
+\fill[tEJ] (9.10,1.40) rectangle (9.24,1.54);
+\fill[tJE] (9.24,1.40) rectangle (9.52,1.54);
+\fill[tKG] (9.52,1.40) rectangle (9.66,1.54);
+\fill[tNK] (9.66,1.40) rectangle (9.80,1.54);
+\fill[tJE] (9.80,1.40) rectangle (10.22,1.54);
+\fill[tEJ] (10.22,1.40) rectangle (10.50,1.54);
+\fill[tJE] (10.50,1.40) rectangle (10.64,1.54);
+\fill[tRC] (1.96,1.54) rectangle (2.24,1.68);
+\fill[tDL] (2.24,1.54) rectangle (2.52,1.68);
+\fill[tRC] (2.52,1.54) rectangle (2.66,1.68);
+\fill[tKP] (2.66,1.54) rectangle (2.80,1.68);
+\fill[tKD] (2.80,1.54) rectangle (3.08,1.68);
+\fill[tRO] (3.08,1.54) rectangle (3.22,1.68);
+\fill[tRC] (3.22,1.54) rectangle (3.36,1.68);
+\fill[tKG] (3.36,1.54) rectangle (3.92,1.68);
+\fill[tDL] (3.92,1.54) rectangle (4.34,1.68);
+\fill[tKD] (4.34,1.54) rectangle (4.48,1.68);
+\fill[tDL] (4.48,1.54) rectangle (5.04,1.68);
+\fill[tKD] (5.04,1.54) rectangle (6.44,1.68);
+\fill[tDL] (6.44,1.54) rectangle (6.58,1.68);
+\fill[tKD] (6.58,1.54) rectangle (6.72,1.68);
+\fill[tKP] (6.72,1.54) rectangle (8.12,1.68);
+\fill[tKG] (8.12,1.54) rectangle (8.68,1.68);
+\fill[tKP] (8.68,1.54) rectangle (8.82,1.68);
+\fill[tKG] (8.82,1.54) rectangle (10.50,1.68);
+\fill[tEJ] (10.50,1.54) rectangle (10.78,1.68);
+\fill[tJE] (10.78,1.54) rectangle (11.62,1.68);
+\fill[tKD] (11.62,1.54) rectangle (11.76,1.68);
+\fill[tDL] (11.76,1.54) rectangle (12.32,1.68);
+\fill[tKG] (12.32,1.54) rectangle (12.88,1.68);
+\fill[tRO] (1.54,1.68) rectangle (1.82,1.82);
+\fill[tDL] (1.82,1.68) rectangle (1.96,1.82);
+\fill[tKG] (1.96,1.68) rectangle (2.38,1.82);
+\fill[tDL] (2.38,1.68) rectangle (2.66,1.82);
+\fill[tKD] (2.66,1.68) rectangle (3.22,1.82);
+\fill[tRO] (3.22,1.68) rectangle (3.36,1.82);
+\fill[tRC] (3.36,1.68) rectangle (3.50,1.82);
+\fill[tRO] (3.50,1.68) rectangle (3.78,1.82);
+\fill[tKD] (3.78,1.68) rectangle (4.90,1.82);
+\fill[tRC] (4.90,1.68) rectangle (5.32,1.82);
+\fill[tKD] (5.32,1.68) rectangle (6.02,1.82);
+\fill[tKP] (6.02,1.68) rectangle (6.44,1.82);
+\fill[tKD] (6.44,1.68) rectangle (6.58,1.82);
+\fill[tKP] (6.58,1.68) rectangle (8.68,1.82);
+\fill[tKG] (8.68,1.68) rectangle (11.06,1.82);
+\fill[tEJ] (11.06,1.68) rectangle (11.34,1.82);
+\fill[tJE] (11.34,1.68) rectangle (11.76,1.82);
+\fill[tKG] (11.76,1.68) rectangle (12.04,1.82);
+\fill[tDL] (12.04,1.68) rectangle (13.16,1.82);
+\fill[tRO] (1.40,1.82) rectangle (1.54,1.96);
+\fill[tKD] (1.54,1.82) rectangle (1.82,1.96);
+\fill[tRO] (1.82,1.82) rectangle (2.24,1.96);
+\fill[tKD] (2.24,1.82) rectangle (3.22,1.96);
+\fill[tRO] (3.22,1.82) rectangle (3.50,1.96);
+\fill[tKD] (3.50,1.82) rectangle (4.20,1.96);
+\fill[tRC] (4.20,1.82) rectangle (5.32,1.96);
+\fill[tKD] (5.32,1.82) rectangle (6.02,1.96);
+\fill[tKP] (6.02,1.82) rectangle (6.30,1.96);
+\fill[tJE] (6.30,1.82) rectangle (6.44,1.96);
+\fill[tKP] (6.44,1.82) rectangle (8.26,1.96);
+\fill[tJE] (8.26,1.82) rectangle (8.82,1.96);
+\fill[tKG] (8.82,1.82) rectangle (11.90,1.96);
+\fill[tDL] (11.90,1.82) rectangle (13.16,1.96);
+\fill[tKG] (13.16,1.82) rectangle (13.30,1.96);
+\fill[tRO] (1.12,1.96) rectangle (1.26,2.10);
+\fill[tDL] (1.26,1.96) rectangle (1.40,2.10);
+\fill[tKD] (1.40,1.96) rectangle (1.96,2.10);
+\fill[tRO] (1.96,1.96) rectangle (2.10,2.10);
+\fill[tKD] (2.10,1.96) rectangle (3.78,2.10);
+\fill[tRC] (3.78,1.96) rectangle (5.46,2.10);
+\fill[tKD] (5.46,1.96) rectangle (5.74,2.10);
+\fill[tRC] (5.74,1.96) rectangle (6.02,2.10);
+\fill[tKP] (6.02,1.96) rectangle (6.16,2.10);
+\fill[tRC] (6.16,1.96) rectangle (6.30,2.10);
+\fill[tJE] (6.30,1.96) rectangle (6.44,2.10);
+\fill[tRC] (6.44,1.96) rectangle (6.58,2.10);
+\fill[tKP] (6.58,1.96) rectangle (6.72,2.10);
+\fill[tJE] (6.72,1.96) rectangle (7.00,2.10);
+\fill[tKP] (7.00,1.96) rectangle (7.28,2.10);
+\fill[tJE] (7.28,1.96) rectangle (8.82,2.10);
+\fill[tKG] (8.82,1.96) rectangle (8.96,2.10);
+\fill[tDL] (8.96,1.96) rectangle (9.66,2.10);
+\fill[tKG] (9.66,1.96) rectangle (12.04,2.10);
+\fill[tDL] (12.04,1.96) rectangle (13.02,2.10);
+\fill[tKG] (13.02,1.96) rectangle (13.30,2.10);
+\fill[tRO] (1.12,2.10) rectangle (1.26,2.24);
+\fill[tKD] (1.26,2.10) rectangle (1.96,2.24);
+\fill[tRO] (1.96,2.10) rectangle (2.10,2.24);
+\fill[tKD] (2.10,2.10) rectangle (2.66,2.24);
+\fill[tRC] (2.66,2.10) rectangle (2.80,2.24);
+\fill[tKD] (2.80,2.10) rectangle (3.78,2.24);
+\fill[tRC] (3.78,2.10) rectangle (5.18,2.24);
+\fill[tKD] (5.18,2.10) rectangle (5.60,2.24);
+\fill[tRC] (5.60,2.10) rectangle (5.74,2.24);
+\fill[tKD] (5.74,2.10) rectangle (6.02,2.24);
+\fill[tKP] (6.02,2.10) rectangle (6.30,2.24);
+\fill[tJE] (6.30,2.10) rectangle (6.44,2.24);
+\fill[tKP] (6.44,2.10) rectangle (6.72,2.24);
+\fill[tJE] (6.72,2.10) rectangle (7.00,2.24);
+\fill[tKP] (7.00,2.10) rectangle (7.28,2.24);
+\fill[tJE] (7.28,2.10) rectangle (8.54,2.24);
+\fill[tKP] (8.54,2.10) rectangle (8.68,2.24);
+\fill[tJE] (8.68,2.10) rectangle (8.82,2.24);
+\fill[tKG] (8.82,2.10) rectangle (8.96,2.24);
+\fill[tDL] (8.96,2.10) rectangle (9.10,2.24);
+\fill[tDS] (9.10,2.10) rectangle (9.94,2.24);
+\fill[tDL] (9.94,2.10) rectangle (11.06,2.24);
+\fill[tKG] (11.06,2.10) rectangle (11.48,2.24);
+\fill[tW] (11.48,2.10) rectangle (11.76,2.24);
+\fill[tKG] (11.76,2.10) rectangle (11.90,2.24);
+\fill[tDL] (11.90,2.10) rectangle (12.18,2.24);
+\fill[tKG] (12.18,2.10) rectangle (12.32,2.24);
+\fill[tDL] (12.32,2.10) rectangle (13.02,2.24);
+\fill[tKG] (13.02,2.10) rectangle (13.30,2.24);
+\fill[tNK] (13.30,2.10) rectangle (13.44,2.24);
+\fill[tRO] (0.98,2.24) rectangle (1.26,2.38);
+\fill[tKD] (1.26,2.24) rectangle (1.82,2.38);
+\fill[tRO] (1.82,2.24) rectangle (2.24,2.38);
+\fill[tKD] (2.24,2.24) rectangle (6.02,2.38);
+\fill[tKP] (6.02,2.24) rectangle (6.30,2.38);
+\fill[tJE] (6.30,2.24) rectangle (8.82,2.38);
+\fill[tKD] (8.82,2.24) rectangle (9.24,2.38);
+\fill[tDS] (9.24,2.24) rectangle (9.94,2.38);
+\fill[tDL] (9.94,2.24) rectangle (10.50,2.38);
+\fill[tKP] (10.50,2.24) rectangle (10.78,2.38);
+\fill[tDL] (10.78,2.24) rectangle (11.06,2.38);
+\fill[tKG] (11.06,2.24) rectangle (12.04,2.38);
+\fill[tW] (12.04,2.24) rectangle (12.46,2.38);
+\fill[tKG] (12.46,2.24) rectangle (12.60,2.38);
+\fill[tW] (12.60,2.24) rectangle (13.02,2.38);
+\fill[tKG] (13.02,2.24) rectangle (13.44,2.38);
+\fill[tRO] (0.98,2.38) rectangle (1.26,2.52);
+\fill[tKD] (1.26,2.38) rectangle (1.68,2.52);
+\fill[tRO] (1.68,2.38) rectangle (2.38,2.52);
+\fill[tKD] (2.38,2.38) rectangle (6.02,2.52);
+\fill[tKP] (6.02,2.38) rectangle (6.30,2.52);
+\fill[tJE] (6.30,2.38) rectangle (8.54,2.52);
+\fill[tKP] (8.54,2.38) rectangle (8.68,2.52);
+\fill[tKD] (8.68,2.38) rectangle (9.24,2.52);
+\fill[tDL] (9.24,2.38) rectangle (9.38,2.52);
+\fill[tDS] (9.38,2.38) rectangle (9.80,2.52);
+\fill[tDL] (9.80,2.38) rectangle (10.50,2.52);
+\fill[tKP] (10.50,2.38) rectangle (10.78,2.52);
+\fill[tKD] (10.78,2.38) rectangle (10.92,2.52);
+\fill[tDL] (10.92,2.38) rectangle (11.06,2.52);
+\fill[tNK] (11.06,2.38) rectangle (11.48,2.52);
+\fill[tDL] (11.48,2.38) rectangle (11.76,2.52);
+\fill[tNK] (11.76,2.38) rectangle (12.04,2.52);
+\fill[tW] (12.04,2.38) rectangle (13.16,2.52);
+\fill[tKG] (13.16,2.38) rectangle (13.72,2.52);
+\fill[tRO] (0.84,2.52) rectangle (1.26,2.66);
+\fill[tKD] (1.26,2.52) rectangle (1.54,2.66);
+\fill[tRO] (1.54,2.52) rectangle (2.24,2.66);
+\fill[tKD] (2.24,2.52) rectangle (6.16,2.66);
+\fill[tKP] (6.16,2.52) rectangle (6.86,2.66);
+\fill[tJE] (6.86,2.52) rectangle (8.40,2.66);
+\fill[tKP] (8.40,2.52) rectangle (8.54,2.66);
+\fill[tKD] (8.54,2.52) rectangle (8.96,2.66);
+\fill[tDL] (8.96,2.52) rectangle (9.38,2.66);
+\fill[tDS] (9.38,2.52) rectangle (9.94,2.66);
+\fill[tDL] (9.94,2.52) rectangle (10.22,2.66);
+\fill[tDS] (10.22,2.52) rectangle (11.06,2.66);
+\fill[tNK] (11.06,2.52) rectangle (11.34,2.66);
+\fill[tDL] (11.34,2.52) rectangle (11.76,2.66);
+\fill[tNK] (11.76,2.52) rectangle (12.18,2.66);
+\fill[tW] (12.18,2.52) rectangle (13.30,2.66);
+\fill[tKG] (13.30,2.52) rectangle (14.00,2.66);
+\fill[tRO] (0.98,2.66) rectangle (1.26,2.80);
+\fill[tKD] (1.26,2.66) rectangle (1.54,2.80);
+\fill[tRO] (1.54,2.66) rectangle (2.10,2.80);
+\fill[tKD] (2.10,2.66) rectangle (6.30,2.80);
+\fill[tKP] (6.30,2.66) rectangle (7.00,2.80);
+\fill[tJE] (7.00,2.66) rectangle (8.26,2.80);
+\fill[tKP] (8.26,2.66) rectangle (8.40,2.80);
+\fill[tKD] (8.40,2.66) rectangle (8.82,2.80);
+\fill[tKG] (8.82,2.66) rectangle (8.96,2.80);
+\fill[tDL] (8.96,2.66) rectangle (9.38,2.80);
+\fill[tRC] (9.38,2.66) rectangle (9.52,2.80);
+\fill[tDS] (9.52,2.66) rectangle (10.08,2.80);
+\fill[tDL] (10.08,2.66) rectangle (10.36,2.80);
+\fill[tDS] (10.36,2.66) rectangle (11.06,2.80);
+\fill[tNK] (11.06,2.66) rectangle (11.34,2.80);
+\fill[tDL] (11.34,2.66) rectangle (11.76,2.80);
+\fill[tNK] (11.76,2.66) rectangle (12.32,2.80);
+\fill[tW] (12.32,2.66) rectangle (13.30,2.80);
+\fill[tKG] (13.30,2.66) rectangle (14.00,2.80);
+\fill[tRO] (0.98,2.80) rectangle (1.26,2.94);
+\fill[tKD] (1.26,2.80) rectangle (1.54,2.94);
+\fill[tRO] (1.54,2.80) rectangle (1.96,2.94);
+\fill[tKD] (1.96,2.80) rectangle (6.86,2.94);
+\fill[tKP] (6.86,2.80) rectangle (7.14,2.94);
+\fill[tJE] (7.14,2.80) rectangle (8.12,2.94);
+\fill[tKP] (8.12,2.80) rectangle (8.40,2.94);
+\fill[tKD] (8.40,2.80) rectangle (8.82,2.94);
+\fill[tKG] (8.82,2.80) rectangle (8.96,2.94);
+\fill[tDL] (8.96,2.80) rectangle (10.22,2.94);
+\fill[tRC] (10.22,2.80) rectangle (10.36,2.94);
+\fill[tDS] (10.36,2.80) rectangle (10.64,2.94);
+\fill[tNK] (10.64,2.80) rectangle (10.92,2.94);
+\fill[tJE] (10.92,2.80) rectangle (11.48,2.94);
+\fill[tKP] (11.48,2.80) rectangle (11.62,2.94);
+\fill[tDL] (11.62,2.80) rectangle (11.76,2.94);
+\fill[tNK] (11.76,2.80) rectangle (12.46,2.94);
+\fill[tW] (12.46,2.80) rectangle (13.02,2.94);
+\fill[tNK] (13.02,2.80) rectangle (13.44,2.94);
+\fill[tKG] (13.44,2.80) rectangle (14.00,2.94);
+\fill[tRO] (0.98,2.94) rectangle (1.26,3.08);
+\fill[tKD] (1.26,2.94) rectangle (1.68,3.08);
+\fill[tRO] (1.68,2.94) rectangle (1.96,3.08);
+\fill[tKD] (1.96,2.94) rectangle (7.14,3.08);
+\fill[tKP] (7.14,2.94) rectangle (7.28,3.08);
+\fill[tJE] (7.28,2.94) rectangle (7.84,3.08);
+\fill[tKP] (7.84,2.94) rectangle (8.40,3.08);
+\fill[tKD] (8.40,2.94) rectangle (8.96,3.08);
+\fill[tDL] (8.96,2.94) rectangle (9.38,3.08);
+\fill[tDS] (9.38,2.94) rectangle (9.52,3.08);
+\fill[tDL] (9.52,2.94) rectangle (10.22,3.08);
+\fill[tNK] (10.22,2.94) rectangle (10.36,3.08);
+\fill[tKG] (10.36,2.94) rectangle (10.50,3.08);
+\fill[tEJ] (10.50,2.94) rectangle (11.06,3.08);
+\fill[tJE] (11.06,2.94) rectangle (11.48,3.08);
+\fill[tNK] (11.48,2.94) rectangle (12.60,3.08);
+\fill[tW] (12.60,2.94) rectangle (12.74,3.08);
+\fill[tNK] (12.74,2.94) rectangle (12.88,3.08);
+\fill[tW] (12.88,2.94) rectangle (13.16,3.08);
+\fill[tNK] (13.16,2.94) rectangle (13.58,3.08);
+\fill[tKG] (13.58,2.94) rectangle (14.00,3.08);
+\fill[tRO] (0.98,3.08) rectangle (1.26,3.22);
+\fill[tKD] (1.26,3.08) rectangle (1.68,3.22);
+\fill[tRO] (1.68,3.08) rectangle (1.82,3.22);
+\fill[tKD] (1.82,3.08) rectangle (7.14,3.22);
+\fill[tKP] (7.14,3.08) rectangle (8.40,3.22);
+\fill[tKD] (8.40,3.08) rectangle (8.82,3.22);
+\fill[tKG] (8.82,3.08) rectangle (8.96,3.22);
+\fill[tDL] (8.96,3.08) rectangle (9.24,3.22);
+\fill[tDS] (9.24,3.08) rectangle (9.66,3.22);
+\fill[tDL] (9.66,3.08) rectangle (10.08,3.22);
+\fill[tNK] (10.08,3.08) rectangle (10.36,3.22);
+\fill[tDS] (10.36,3.08) rectangle (10.50,3.22);
+\fill[tEJ] (10.50,3.08) rectangle (11.06,3.22);
+\fill[tJE] (11.06,3.08) rectangle (11.48,3.22);
+\fill[tNK] (11.48,3.08) rectangle (12.88,3.22);
+\fill[tW] (12.88,3.08) rectangle (13.30,3.22);
+\fill[tNK] (13.30,3.08) rectangle (13.58,3.22);
+\fill[tKG] (13.58,3.08) rectangle (14.56,3.22);
+\fill[tRO] (0.98,3.22) rectangle (1.26,3.36);
+\fill[tKD] (1.26,3.22) rectangle (1.68,3.36);
+\fill[tRO] (1.68,3.22) rectangle (1.82,3.36);
+\fill[tKD] (1.82,3.22) rectangle (7.28,3.36);
+\fill[tKP] (7.28,3.22) rectangle (8.40,3.36);
+\fill[tKD] (8.40,3.22) rectangle (8.82,3.36);
+\fill[tDL] (8.82,3.22) rectangle (9.38,3.36);
+\fill[tDS] (9.38,3.22) rectangle (9.52,3.36);
+\fill[tDL] (9.52,3.22) rectangle (10.08,3.36);
+\fill[tNK] (10.08,3.22) rectangle (10.22,3.36);
+\fill[tKG] (10.22,3.22) rectangle (10.78,3.36);
+\fill[tEJ] (10.78,3.22) rectangle (11.20,3.36);
+\fill[tJE] (11.20,3.22) rectangle (11.34,3.36);
+\fill[tKG] (11.34,3.22) rectangle (11.90,3.36);
+\fill[tNK] (11.90,3.22) rectangle (13.72,3.36);
+\fill[tKG] (13.72,3.22) rectangle (14.70,3.36);
+\fill[tRO] (0.98,3.36) rectangle (1.26,3.50);
+\fill[tKD] (1.26,3.36) rectangle (1.54,3.50);
+\fill[tRO] (1.54,3.36) rectangle (1.96,3.50);
+\fill[tKD] (1.96,3.36) rectangle (4.90,3.50);
+\fill[tFB] (4.90,3.36) rectangle (8.82,3.50);
+\fill[tDL] (8.82,3.36) rectangle (9.38,3.50);
+\fill[tDS] (9.38,3.36) rectangle (9.80,3.50);
+\fill[tDL] (9.80,3.36) rectangle (9.94,3.50);
+\fill[tRC] (9.94,3.36) rectangle (10.22,3.50);
+\fill[tNK] (10.22,3.36) rectangle (10.36,3.50);
+\fill[tKG] (10.36,3.36) rectangle (10.92,3.50);
+\fill[tEJ] (10.92,3.36) rectangle (11.34,3.50);
+\fill[tRC] (11.34,3.36) rectangle (12.04,3.50);
+\fill[tJE] (12.04,3.36) rectangle (12.46,3.50);
+\fill[tNK] (12.46,3.36) rectangle (13.86,3.50);
+\fill[tKG] (13.86,3.36) rectangle (14.70,3.50);
+\fill[tNK] (14.70,3.36) rectangle (14.84,3.50);
+\fill[tRO] (0.98,3.50) rectangle (1.26,3.64);
+\fill[tKD] (1.26,3.50) rectangle (1.54,3.64);
+\fill[tRO] (1.54,3.50) rectangle (2.10,3.64);
+\fill[tKD] (2.10,3.50) rectangle (4.90,3.64);
+\fill[tFB] (4.90,3.50) rectangle (8.82,3.64);
+\fill[tKG] (8.82,3.50) rectangle (8.96,3.64);
+\fill[tDS] (8.96,3.50) rectangle (9.94,3.64);
+\fill[tNK] (9.94,3.50) rectangle (10.22,3.64);
+\fill[tRC] (10.22,3.50) rectangle (10.36,3.64);
+\fill[tKG] (10.36,3.50) rectangle (10.50,3.64);
+\fill[tDS] (10.50,3.50) rectangle (11.06,3.64);
+\fill[tEJ] (11.06,3.50) rectangle (11.90,3.64);
+\fill[tJE] (11.90,3.50) rectangle (12.32,3.64);
+\fill[tNK] (12.32,3.50) rectangle (14.14,3.64);
+\fill[tKG] (14.14,3.50) rectangle (14.70,3.64);
+\fill[tNK] (14.70,3.50) rectangle (14.84,3.64);
+\fill[tRO] (0.70,3.64) rectangle (1.26,3.78);
+\fill[tKD] (1.26,3.64) rectangle (1.40,3.78);
+\fill[tRO] (1.40,3.64) rectangle (2.24,3.78);
+\fill[tKD] (2.24,3.64) rectangle (4.90,3.78);
+\fill[tFB] (4.90,3.64) rectangle (9.52,3.78);
+\fill[tKP] (9.52,3.64) rectangle (9.66,3.78);
+\fill[tJE] (9.66,3.64) rectangle (10.78,3.78);
+\fill[tEJ] (10.78,3.64) rectangle (11.90,3.78);
+\fill[tJE] (11.90,3.64) rectangle (12.18,3.78);
+\fill[tKG] (12.18,3.64) rectangle (12.32,3.78);
+\fill[tNK] (12.32,3.64) rectangle (13.30,3.78);
+\fill[tKG] (13.30,3.64) rectangle (13.44,3.78);
+\fill[tW] (13.44,3.64) rectangle (13.72,3.78);
+\fill[tKG] (13.72,3.64) rectangle (14.70,3.78);
+\fill[tNK] (14.70,3.64) rectangle (14.84,3.78);
+\fill[tRO] (0.42,3.78) rectangle (2.66,3.92);
+\fill[tKD] (2.66,3.78) rectangle (4.76,3.92);
+\fill[tFB] (4.76,3.78) rectangle (9.24,3.92);
+\fill[tKP] (9.24,3.78) rectangle (9.52,3.92);
+\fill[tJE] (9.52,3.78) rectangle (10.78,3.92);
+\fill[tEJ] (10.78,3.78) rectangle (11.20,3.92);
+\fill[tJE] (11.20,3.78) rectangle (11.48,3.92);
+\fill[tEJ] (11.48,3.78) rectangle (11.90,3.92);
+\fill[tJE] (11.90,3.78) rectangle (12.04,3.92);
+\fill[tKG] (12.04,3.78) rectangle (12.46,3.92);
+\fill[tNK] (12.46,3.78) rectangle (13.16,3.92);
+\fill[tW] (13.16,3.78) rectangle (13.72,3.92);
+\fill[tKG] (13.72,3.78) rectangle (14.00,3.92);
+\fill[tW] (14.00,3.78) rectangle (14.28,3.92);
+\fill[tKG] (14.28,3.78) rectangle (14.56,3.92);
+\fill[tEJ] (14.56,3.78) rectangle (14.84,3.92);
+\fill[tRO] (0.42,3.92) rectangle (3.08,4.06);
+\fill[tKD] (3.08,3.92) rectangle (4.76,4.06);
+\fill[tFB] (4.76,3.92) rectangle (9.24,4.06);
+\fill[tKP] (9.24,3.92) rectangle (9.52,4.06);
+\fill[tJE] (9.52,3.92) rectangle (12.04,4.06);
+\fill[tKG] (12.04,3.92) rectangle (12.46,4.06);
+\fill[tNK] (12.46,3.92) rectangle (13.16,4.06);
+\fill[tW] (13.16,3.92) rectangle (14.28,4.06);
+\fill[tKG] (14.28,3.92) rectangle (14.56,4.06);
+\fill[tNK] (14.56,3.92) rectangle (14.70,4.06);
+\fill[tRO] (0.28,4.06) rectangle (3.22,4.20);
+\fill[tKD] (3.22,4.06) rectangle (4.76,4.20);
+\fill[tFB] (4.76,4.06) rectangle (7.00,4.20);
+\fill[tMR] (7.00,4.06) rectangle (7.14,4.20);
+\fill[tFB] (7.14,4.06) rectangle (9.38,4.20);
+\fill[tKP] (9.38,4.06) rectangle (9.52,4.20);
+\fill[tJE] (9.52,4.06) rectangle (11.76,4.20);
+\fill[tKG] (11.76,4.06) rectangle (12.04,4.20);
+\fill[tEJ] (12.04,4.06) rectangle (12.32,4.20);
+\fill[tRC] (12.32,4.06) rectangle (12.46,4.20);
+\fill[tNK] (12.46,4.06) rectangle (13.16,4.20);
+\fill[tW] (13.16,4.06) rectangle (14.28,4.20);
+\fill[tKG] (14.28,4.06) rectangle (14.42,4.20);
+\fill[tW] (14.42,4.06) rectangle (14.56,4.20);
+\fill[tKG] (14.56,4.06) rectangle (14.70,4.20);
+\fill[tRO] (0.28,4.20) rectangle (3.22,4.34);
+\fill[tKD] (3.22,4.20) rectangle (4.90,4.34);
+\fill[tFB] (4.90,4.20) rectangle (7.00,4.34);
+\fill[tMR] (7.00,4.20) rectangle (7.28,4.34);
+\fill[tFB] (7.28,4.20) rectangle (9.52,4.34);
+\fill[tJE] (9.52,4.20) rectangle (11.76,4.34);
+\fill[tKG] (11.76,4.20) rectangle (12.18,4.34);
+\fill[tEJ] (12.18,4.20) rectangle (12.46,4.34);
+\fill[tJE] (12.46,4.20) rectangle (12.74,4.34);
+\fill[tNK] (12.74,4.20) rectangle (13.30,4.34);
+\fill[tW] (13.30,4.20) rectangle (14.28,4.34);
+\fill[tKG] (14.28,4.20) rectangle (14.70,4.34);
+\fill[tRO] (0.28,4.34) rectangle (3.22,4.48);
+\fill[tKD] (3.22,4.34) rectangle (4.90,4.48);
+\fill[tFB] (4.90,4.34) rectangle (7.14,4.48);
+\fill[tMR] (7.14,4.34) rectangle (7.28,4.48);
+\fill[tFB] (7.28,4.34) rectangle (9.38,4.48);
+\fill[tDL] (9.38,4.34) rectangle (9.66,4.48);
+\fill[tRC] (9.66,4.34) rectangle (9.80,4.48);
+\fill[tKG] (9.80,4.34) rectangle (10.22,4.48);
+\fill[tJE] (10.22,4.34) rectangle (10.36,4.48);
+\fill[tKG] (10.36,4.34) rectangle (10.50,4.48);
+\fill[tJE] (10.50,4.34) rectangle (11.48,4.48);
+\fill[tKP] (11.48,4.34) rectangle (11.62,4.48);
+\fill[tDL] (11.62,4.34) rectangle (11.90,4.48);
+\fill[tKG] (11.90,4.34) rectangle (12.18,4.48);
+\fill[tRC] (12.18,4.34) rectangle (12.32,4.48);
+\fill[tEJ] (12.32,4.34) rectangle (12.46,4.48);
+\fill[tJE] (12.46,4.34) rectangle (12.74,4.48);
+\fill[tNK] (12.74,4.34) rectangle (13.44,4.48);
+\fill[tW] (13.44,4.34) rectangle (14.28,4.48);
+\fill[tKG] (14.28,4.34) rectangle (14.70,4.48);
+\fill[tRO] (0.28,4.48) rectangle (3.08,4.62);
+\fill[tKD] (3.08,4.48) rectangle (3.36,4.62);
+\fill[tMR] (3.36,4.48) rectangle (3.50,4.62);
+\fill[tKD] (3.50,4.48) rectangle (5.04,4.62);
+\fill[tFB] (5.04,4.48) rectangle (8.82,4.62);
+\fill[tDL] (8.82,4.48) rectangle (8.96,4.62);
+\fill[tFB] (8.96,4.48) rectangle (9.38,4.62);
+\fill[tDL] (9.38,4.48) rectangle (9.52,4.62);
+\fill[tKG] (9.52,4.48) rectangle (10.50,4.62);
+\fill[tKP] (10.50,4.48) rectangle (10.64,4.62);
+\fill[tKG] (10.64,4.48) rectangle (10.78,4.62);
+\fill[tDL] (10.78,4.48) rectangle (11.06,4.62);
+\fill[tJE] (11.06,4.48) rectangle (11.34,4.62);
+\fill[tKP] (11.34,4.48) rectangle (11.48,4.62);
+\fill[tKD] (11.48,4.48) rectangle (11.62,4.62);
+\fill[tDL] (11.62,4.48) rectangle (11.90,4.62);
+\fill[tKG] (11.90,4.48) rectangle (12.04,4.62);
+\fill[tNK] (12.04,4.48) rectangle (12.18,4.62);
+\fill[tRC] (12.18,4.48) rectangle (12.32,4.62);
+\fill[tEJ] (12.32,4.48) rectangle (12.46,4.62);
+\fill[tJE] (12.46,4.48) rectangle (12.74,4.62);
+\fill[tRC] (12.74,4.48) rectangle (13.02,4.62);
+\fill[tNK] (13.02,4.48) rectangle (13.44,4.62);
+\fill[tW] (13.44,4.48) rectangle (14.14,4.62);
+\fill[tKG] (14.14,4.48) rectangle (14.70,4.62);
+\fill[tRO] (0.42,4.62) rectangle (2.24,4.76);
+\fill[tKD] (2.24,4.62) rectangle (5.18,4.76);
+\fill[tFB] (5.18,4.62) rectangle (8.82,4.76);
+\fill[tDL] (8.82,4.62) rectangle (9.80,4.76);
+\fill[tKG] (9.80,4.62) rectangle (10.08,4.76);
+\fill[tJE] (10.08,4.62) rectangle (10.36,4.76);
+\fill[tKD] (10.36,4.62) rectangle (10.50,4.76);
+\fill[tKG] (10.50,4.62) rectangle (11.06,4.76);
+\fill[tDL] (11.06,4.62) rectangle (11.20,4.76);
+\fill[tKP] (11.20,4.62) rectangle (11.34,4.76);
+\fill[tKD] (11.34,4.62) rectangle (11.48,4.76);
+\fill[tDL] (11.48,4.62) rectangle (11.90,4.76);
+\fill[tNK] (11.90,4.62) rectangle (12.32,4.76);
+\fill[tEJ] (12.32,4.62) rectangle (12.46,4.76);
+\fill[tJE] (12.46,4.62) rectangle (12.74,4.76);
+\fill[tNK] (12.74,4.62) rectangle (13.58,4.76);
+\fill[tW] (13.58,4.62) rectangle (13.72,4.76);
+\fill[tKG] (13.72,4.62) rectangle (14.70,4.76);
+\fill[tDL] (0.42,4.76) rectangle (0.56,4.90);
+\fill[tKD] (0.56,4.76) rectangle (5.18,4.90);
+\fill[tFB] (5.18,4.76) rectangle (8.82,4.90);
+\fill[tDL] (8.82,4.76) rectangle (9.80,4.90);
+\fill[tKG] (9.80,4.76) rectangle (9.94,4.90);
+\fill[tJE] (9.94,4.76) rectangle (10.22,4.90);
+\fill[tKP] (10.22,4.76) rectangle (10.36,4.90);
+\fill[tKD] (10.36,4.76) rectangle (10.50,4.90);
+\fill[tDL] (10.50,4.76) rectangle (12.04,4.90);
+\fill[tNK] (12.04,4.76) rectangle (12.32,4.90);
+\fill[tRC] (12.32,4.76) rectangle (12.46,4.90);
+\fill[tJE] (12.46,4.76) rectangle (13.16,4.90);
+\fill[tNK] (13.16,4.76) rectangle (13.72,4.90);
+\fill[tKG] (13.72,4.76) rectangle (14.84,4.90);
+\fill[tKD] (0.42,4.90) rectangle (5.32,5.04);
+\fill[tFB] (5.32,4.90) rectangle (9.38,5.04);
+\fill[tDL] (9.38,4.90) rectangle (9.66,5.04);
+\fill[tKG] (9.66,4.90) rectangle (9.94,5.04);
+\fill[tJE] (9.94,4.90) rectangle (10.22,5.04);
+\fill[tKP] (10.22,4.90) rectangle (10.36,5.04);
+\fill[tKG] (10.36,4.90) rectangle (10.50,5.04);
+\fill[tDL] (10.50,4.90) rectangle (10.78,5.04);
+\fill[tKG] (10.78,4.90) rectangle (11.06,5.04);
+\fill[tDL] (11.06,4.90) rectangle (11.34,5.04);
+\fill[tKG] (11.34,4.90) rectangle (11.62,5.04);
+\fill[tDL] (11.62,4.90) rectangle (11.76,5.04);
+\fill[tRC] (11.76,4.90) rectangle (11.90,5.04);
+\fill[tDL] (11.90,4.90) rectangle (12.04,5.04);
+\fill[tNK] (12.04,4.90) rectangle (12.32,5.04);
+\fill[tRC] (12.32,4.90) rectangle (12.46,5.04);
+\fill[tJE] (12.46,4.90) rectangle (12.74,5.04);
+\fill[tNK] (12.74,4.90) rectangle (12.88,5.04);
+\fill[tJE] (12.88,4.90) rectangle (13.16,5.04);
+\fill[tNK] (13.16,4.90) rectangle (14.28,5.04);
+\fill[tKG] (14.28,4.90) rectangle (14.84,5.04);
+\fill[tKD] (0.56,5.04) rectangle (5.32,5.18);
+\fill[tFB] (5.32,5.04) rectangle (9.38,5.18);
+\fill[tDL] (9.38,5.04) rectangle (9.52,5.18);
+\fill[tKG] (9.52,5.04) rectangle (9.94,5.18);
+\fill[tJE] (9.94,5.04) rectangle (10.08,5.18);
+\fill[tKP] (10.08,5.04) rectangle (10.22,5.18);
+\fill[tKD] (10.22,5.04) rectangle (10.36,5.18);
+\fill[tDL] (10.36,5.04) rectangle (11.34,5.18);
+\fill[tKG] (11.34,5.04) rectangle (11.48,5.18);
+\fill[tDL] (11.48,5.04) rectangle (11.90,5.18);
+\fill[tRC] (11.90,5.04) rectangle (12.32,5.18);
+\fill[tJE] (12.32,5.04) rectangle (13.44,5.18);
+\fill[tNK] (13.44,5.04) rectangle (14.00,5.18);
+\fill[tJE] (14.00,5.04) rectangle (14.28,5.18);
+\fill[tNK] (14.28,5.04) rectangle (14.42,5.18);
+\fill[tKG] (14.42,5.04) rectangle (14.84,5.18);
+\fill[tKD] (0.56,5.18) rectangle (0.70,5.32);
+\fill[tKP] (0.70,5.18) rectangle (1.12,5.32);
+\fill[tKD] (1.12,5.18) rectangle (3.50,5.32);
+\fill[tKP] (3.50,5.18) rectangle (3.78,5.32);
+\fill[tKD] (3.78,5.18) rectangle (5.46,5.32);
+\fill[tFB] (5.46,5.18) rectangle (7.42,5.32);
+\fill[tKP] (7.42,5.18) rectangle (7.70,5.32);
+\fill[tFB] (7.70,5.18) rectangle (9.38,5.32);
+\fill[tDL] (9.38,5.18) rectangle (9.52,5.32);
+\fill[tKG] (9.52,5.18) rectangle (9.66,5.32);
+\fill[tDL] (9.66,5.18) rectangle (10.36,5.32);
+\fill[tKG] (10.36,5.18) rectangle (10.50,5.32);
+\fill[tDL] (10.50,5.18) rectangle (12.74,5.32);
+\fill[tJE] (12.74,5.18) rectangle (13.58,5.32);
+\fill[tNK] (13.58,5.18) rectangle (13.86,5.32);
+\fill[tKG] (13.86,5.18) rectangle (15.26,5.32);
+\fill[tKP] (0.56,5.32) rectangle (1.96,5.46);
+\fill[tKD] (1.96,5.32) rectangle (2.38,5.46);
+\fill[tKP] (2.38,5.32) rectangle (5.46,5.46);
+\fill[tFB] (5.46,5.32) rectangle (7.42,5.46);
+\fill[tKP] (7.42,5.32) rectangle (7.70,5.46);
+\fill[tFB] (7.70,5.32) rectangle (9.24,5.46);
+\fill[tDL] (9.24,5.32) rectangle (9.52,5.46);
+\fill[tKG] (9.52,5.32) rectangle (9.66,5.46);
+\fill[tDL] (9.66,5.32) rectangle (10.22,5.46);
+\fill[tKG] (10.22,5.32) rectangle (10.64,5.46);
+\fill[tDL] (10.64,5.32) rectangle (12.88,5.46);
+\fill[tJE] (12.88,5.32) rectangle (13.02,5.46);
+\fill[tW] (13.02,5.32) rectangle (13.16,5.46);
+\fill[tJE] (13.16,5.32) rectangle (13.72,5.46);
+\fill[tEJ] (13.72,5.32) rectangle (13.86,5.46);
+\fill[tW] (13.86,5.32) rectangle (14.42,5.46);
+\fill[tKG] (14.42,5.32) rectangle (15.40,5.46);
+\fill[tKP] (0.56,5.46) rectangle (5.46,5.60);
+\fill[tFB] (5.46,5.46) rectangle (9.24,5.60);
+\fill[tDL] (9.24,5.46) rectangle (10.92,5.60);
+\fill[tNK] (10.92,5.46) rectangle (11.34,5.60);
+\fill[tKD] (11.34,5.46) rectangle (11.48,5.60);
+\fill[tDL] (11.48,5.46) rectangle (12.88,5.60);
+\fill[tW] (12.88,5.46) rectangle (13.16,5.60);
+\fill[tJE] (13.16,5.46) rectangle (13.30,5.60);
+\fill[tW] (13.30,5.46) rectangle (14.56,5.60);
+\fill[tKG] (14.56,5.46) rectangle (15.54,5.60);
+\fill[tKP] (0.70,5.60) rectangle (5.60,5.74);
+\fill[tFB] (5.60,5.60) rectangle (9.24,5.74);
+\fill[tDL] (9.24,5.60) rectangle (10.64,5.74);
+\fill[tJE] (10.64,5.60) rectangle (10.78,5.74);
+\fill[tNK] (10.78,5.60) rectangle (11.48,5.74);
+\fill[tKD] (11.48,5.60) rectangle (11.62,5.74);
+\fill[tDL] (11.62,5.60) rectangle (12.18,5.74);
+\fill[tJE] (12.18,5.60) rectangle (12.46,5.74);
+\fill[tKD] (12.46,5.60) rectangle (12.60,5.74);
+\fill[tDL] (12.60,5.60) rectangle (12.88,5.74);
+\fill[tJE] (12.88,5.60) rectangle (13.02,5.74);
+\fill[tW] (13.02,5.60) rectangle (14.70,5.74);
+\fill[tDL] (14.70,5.60) rectangle (14.84,5.74);
+\fill[tKG] (14.84,5.60) rectangle (15.12,5.74);
+\fill[tW] (15.12,5.60) rectangle (15.26,5.74);
+\fill[tKG] (15.26,5.60) rectangle (15.54,5.74);
+\fill[tEJ] (15.54,5.60) rectangle (15.68,5.74);
+\fill[tKP] (0.84,5.74) rectangle (1.12,5.88);
+\fill[tEJ] (1.12,5.74) rectangle (1.40,5.88);
+\fill[tKP] (1.40,5.74) rectangle (5.60,5.88);
+\fill[tFB] (5.60,5.74) rectangle (9.38,5.88);
+\fill[tDL] (9.38,5.74) rectangle (10.64,5.88);
+\fill[tNK] (10.64,5.74) rectangle (10.92,5.88);
+\fill[tLS] (10.92,5.74) rectangle (11.34,5.88);
+\fill[tNK] (11.34,5.74) rectangle (11.62,5.88);
+\fill[tKD] (11.62,5.74) rectangle (11.76,5.88);
+\fill[tDL] (11.76,5.74) rectangle (12.18,5.88);
+\fill[tJE] (12.18,5.74) rectangle (12.32,5.88);
+\fill[tKP] (12.32,5.74) rectangle (12.46,5.88);
+\fill[tKD] (12.46,5.74) rectangle (12.60,5.88);
+\fill[tDL] (12.60,5.74) rectangle (12.88,5.88);
+\fill[tJE] (12.88,5.74) rectangle (13.02,5.88);
+\fill[tW] (13.02,5.74) rectangle (13.58,5.88);
+\fill[tEJ] (13.58,5.74) rectangle (13.72,5.88);
+\fill[tW] (13.72,5.74) rectangle (14.70,5.88);
+\fill[tDL] (14.70,5.74) rectangle (14.84,5.88);
+\fill[tJE] (14.84,5.74) rectangle (14.98,5.88);
+\fill[tKG] (14.98,5.74) rectangle (15.68,5.88);
+\fill[tJE] (0.98,5.88) rectangle (1.12,6.02);
+\fill[tMR] (1.12,5.88) rectangle (1.26,6.02);
+\fill[tEJ] (1.26,5.88) rectangle (1.96,6.02);
+\fill[tKP] (1.96,5.88) rectangle (5.46,6.02);
+\fill[tFB] (5.46,5.88) rectangle (9.38,6.02);
+\fill[tDL] (9.38,5.88) rectangle (10.64,6.02);
+\fill[tNK] (10.64,5.88) rectangle (10.92,6.02);
+\fill[tLS] (10.92,5.88) rectangle (11.34,6.02);
+\fill[tNK] (11.34,5.88) rectangle (11.62,6.02);
+\fill[tDL] (11.62,5.88) rectangle (11.90,6.02);
+\fill[tRC] (11.90,5.88) rectangle (12.04,6.02);
+\fill[tDL] (12.04,5.88) rectangle (12.74,6.02);
+\fill[tJE] (12.74,5.88) rectangle (13.02,6.02);
+\fill[tW] (13.02,5.88) rectangle (13.44,6.02);
+\fill[tJE] (13.44,5.88) rectangle (13.72,6.02);
+\fill[tW] (13.72,5.88) rectangle (14.70,6.02);
+\fill[tDL] (14.70,5.88) rectangle (14.84,6.02);
+\fill[tJE] (14.84,5.88) rectangle (14.98,6.02);
+\fill[tKG] (14.98,5.88) rectangle (15.68,6.02);
+\fill[tMR] (1.12,6.02) rectangle (1.40,6.16);
+\fill[tEJ] (1.40,6.02) rectangle (2.38,6.16);
+\fill[tJE] (2.38,6.02) rectangle (2.52,6.16);
+\fill[tKP] (2.52,6.02) rectangle (5.46,6.16);
+\fill[tFB] (5.46,6.02) rectangle (9.52,6.16);
+\fill[tDL] (9.52,6.02) rectangle (10.64,6.16);
+\fill[tNK] (10.64,6.02) rectangle (10.92,6.16);
+\fill[tLS] (10.92,6.02) rectangle (11.34,6.16);
+\fill[tNK] (11.34,6.02) rectangle (11.62,6.16);
+\fill[tDL] (11.62,6.02) rectangle (11.90,6.16);
+\fill[tRC] (11.90,6.02) rectangle (12.04,6.16);
+\fill[tDL] (12.04,6.02) rectangle (12.74,6.16);
+\fill[tJE] (12.74,6.02) rectangle (12.88,6.16);
+\fill[tRC] (12.88,6.02) rectangle (13.02,6.16);
+\fill[tW] (13.02,6.02) rectangle (13.58,6.16);
+\fill[tJE] (13.58,6.02) rectangle (13.72,6.16);
+\fill[tW] (13.72,6.02) rectangle (14.70,6.16);
+\fill[tDL] (14.70,6.02) rectangle (14.84,6.16);
+\fill[tJE] (14.84,6.02) rectangle (15.12,6.16);
+\fill[tKG] (15.12,6.02) rectangle (15.68,6.16);
+\fill[tMR] (1.26,6.16) rectangle (1.54,6.30);
+\fill[tEJ] (1.54,6.16) rectangle (2.94,6.30);
+\fill[tJE] (2.94,6.16) rectangle (3.08,6.30);
+\fill[tKP] (3.08,6.16) rectangle (5.46,6.30);
+\fill[tFB] (5.46,6.16) rectangle (8.68,6.30);
+\fill[tRC] (8.68,6.16) rectangle (8.82,6.30);
+\fill[tFB] (8.82,6.16) rectangle (9.52,6.30);
+\fill[tDL] (9.52,6.16) rectangle (10.78,6.30);
+\fill[tNK] (10.78,6.16) rectangle (11.48,6.30);
+\fill[tDL] (11.48,6.16) rectangle (12.04,6.30);
+\fill[tKP] (12.04,6.16) rectangle (12.18,6.30);
+\fill[tKD] (12.18,6.16) rectangle (12.32,6.30);
+\fill[tDL] (12.32,6.16) rectangle (12.60,6.30);
+\fill[tRC] (12.60,6.16) rectangle (13.02,6.30);
+\fill[tW] (13.02,6.16) rectangle (13.58,6.30);
+\fill[tJE] (13.58,6.16) rectangle (13.72,6.30);
+\fill[tKG] (13.72,6.16) rectangle (14.00,6.30);
+\fill[tW] (14.00,6.16) rectangle (14.56,6.30);
+\fill[tDL] (14.56,6.16) rectangle (14.84,6.30);
+\fill[tJE] (14.84,6.16) rectangle (15.12,6.30);
+\fill[tKG] (15.12,6.16) rectangle (15.68,6.30);
+\fill[tMR] (1.40,6.30) rectangle (1.68,6.44);
+\fill[tEJ] (1.68,6.30) rectangle (3.22,6.44);
+\fill[tJE] (3.22,6.30) rectangle (3.36,6.44);
+\fill[tKP] (3.36,6.30) rectangle (5.46,6.44);
+\fill[tFB] (5.46,6.30) rectangle (9.52,6.44);
+\fill[tDL] (9.52,6.30) rectangle (10.92,6.44);
+\fill[tNK] (10.92,6.30) rectangle (11.34,6.44);
+\fill[tDL] (11.34,6.30) rectangle (11.90,6.44);
+\fill[tJE] (11.90,6.30) rectangle (12.04,6.44);
+\fill[tKP] (12.04,6.30) rectangle (12.18,6.44);
+\fill[tDL] (12.18,6.30) rectangle (12.60,6.44);
+\fill[tRC] (12.60,6.30) rectangle (13.30,6.44);
+\fill[tJE] (13.30,6.30) rectangle (13.44,6.44);
+\fill[tW] (13.44,6.30) rectangle (14.56,6.44);
+\fill[tDL] (14.56,6.30) rectangle (14.84,6.44);
+\fill[tKG] (14.84,6.30) rectangle (14.98,6.44);
+\fill[tNK] (14.98,6.30) rectangle (15.12,6.44);
+\fill[tKG] (15.12,6.30) rectangle (15.68,6.44);
+\fill[tMR] (1.54,6.44) rectangle (1.96,6.58);
+\fill[tEJ] (1.96,6.44) rectangle (3.36,6.58);
+\fill[tJE] (3.36,6.44) rectangle (3.50,6.58);
+\fill[tKP] (3.50,6.44) rectangle (5.32,6.58);
+\fill[tKD] (5.32,6.44) rectangle (5.46,6.58);
+\fill[tFB] (5.46,6.44) rectangle (9.52,6.58);
+\fill[tDL] (9.52,6.44) rectangle (11.90,6.58);
+\fill[tKP] (11.90,6.44) rectangle (12.04,6.58);
+\fill[tDL] (12.04,6.44) rectangle (12.60,6.58);
+\fill[tRC] (12.60,6.44) rectangle (12.74,6.58);
+\fill[tDL] (12.74,6.44) rectangle (12.88,6.58);
+\fill[tRC] (12.88,6.44) rectangle (13.30,6.58);
+\fill[tJE] (13.30,6.44) rectangle (13.44,6.58);
+\fill[tW] (13.44,6.44) rectangle (14.42,6.58);
+\fill[tKG] (14.42,6.44) rectangle (14.56,6.58);
+\fill[tDL] (14.56,6.44) rectangle (14.84,6.58);
+\fill[tJE] (14.84,6.44) rectangle (14.98,6.58);
+\fill[tNK] (14.98,6.44) rectangle (15.12,6.58);
+\fill[tKG] (15.12,6.44) rectangle (15.68,6.58);
+\fill[tMR] (1.82,6.58) rectangle (2.24,6.72);
+\fill[tEJ] (2.24,6.58) rectangle (3.36,6.72);
+\fill[tJE] (3.36,6.58) rectangle (3.50,6.72);
+\fill[tKP] (3.50,6.58) rectangle (4.90,6.72);
+\fill[tKD] (4.90,6.58) rectangle (5.32,6.72);
+\fill[tFB] (5.32,6.58) rectangle (9.52,6.72);
+\fill[tKD] (9.52,6.58) rectangle (9.66,6.72);
+\fill[tDL] (9.66,6.58) rectangle (13.16,6.72);
+\fill[tRC] (13.16,6.58) rectangle (13.44,6.72);
+\fill[tW] (13.44,6.58) rectangle (14.00,6.72);
+\fill[tJE] (14.00,6.58) rectangle (14.14,6.72);
+\fill[tW] (14.14,6.58) rectangle (14.56,6.72);
+\fill[tDL] (14.56,6.58) rectangle (14.84,6.72);
+\fill[tJE] (14.84,6.58) rectangle (14.98,6.72);
+\fill[tNK] (14.98,6.58) rectangle (15.12,6.72);
+\fill[tW] (15.12,6.58) rectangle (15.26,6.72);
+\fill[tKG] (15.26,6.58) rectangle (15.54,6.72);
+\fill[tMR] (2.10,6.72) rectangle (2.38,6.86);
+\fill[tEJ] (2.38,6.72) rectangle (3.36,6.86);
+\fill[tKP] (3.36,6.72) rectangle (4.76,6.86);
+\fill[tKD] (4.76,6.72) rectangle (5.18,6.86);
+\fill[tFB] (5.18,6.72) rectangle (9.52,6.86);
+\fill[tKD] (9.52,6.72) rectangle (9.80,6.86);
+\fill[tDL] (9.80,6.72) rectangle (13.30,6.86);
+\fill[tW] (13.30,6.72) rectangle (14.00,6.86);
+\fill[tJE] (14.00,6.72) rectangle (14.42,6.86);
+\fill[tW] (14.42,6.72) rectangle (14.56,6.86);
+\fill[tJE] (14.56,6.72) rectangle (14.98,6.86);
+\fill[tNK] (14.98,6.72) rectangle (15.12,6.86);
+\fill[tKG] (15.12,6.72) rectangle (15.54,6.86);
+\fill[tMR] (2.24,6.86) rectangle (2.52,7.00);
+\fill[tEJ] (2.52,6.86) rectangle (3.22,7.00);
+\fill[tJE] (3.22,6.86) rectangle (3.36,7.00);
+\fill[tKP] (3.36,6.86) rectangle (4.48,7.00);
+\fill[tKD] (4.48,6.86) rectangle (5.04,7.00);
+\fill[tFB] (5.04,6.86) rectangle (9.52,7.00);
+\fill[tKD] (9.52,6.86) rectangle (9.94,7.00);
+\fill[tDL] (9.94,6.86) rectangle (10.36,7.00);
+\fill[tKD] (10.36,6.86) rectangle (10.92,7.00);
+\fill[tKG] (10.92,6.86) rectangle (11.06,7.00);
+\fill[tDL] (11.06,6.86) rectangle (11.62,7.00);
+\fill[tRC] (11.62,6.86) rectangle (11.76,7.00);
+\fill[tDL] (11.76,6.86) rectangle (12.04,7.00);
+\fill[tJE] (12.04,6.86) rectangle (12.32,7.00);
+\fill[tKP] (12.32,6.86) rectangle (12.46,7.00);
+\fill[tDL] (12.46,6.86) rectangle (13.30,7.00);
+\fill[tJE] (13.30,6.86) rectangle (14.98,7.00);
+\fill[tNK] (14.98,6.86) rectangle (15.12,7.00);
+\fill[tKG] (15.12,6.86) rectangle (15.54,7.00);
+\fill[tMR] (2.38,7.00) rectangle (2.66,7.14);
+\fill[tEJ] (2.66,7.00) rectangle (3.08,7.14);
+\fill[tJE] (3.08,7.00) rectangle (3.22,7.14);
+\fill[tKP] (3.22,7.00) rectangle (4.20,7.14);
+\fill[tKD] (4.20,7.00) rectangle (5.04,7.14);
+\fill[tFB] (5.04,7.00) rectangle (9.52,7.14);
+\fill[tKD] (9.52,7.00) rectangle (10.50,7.14);
+\fill[tKP] (10.50,7.00) rectangle (10.64,7.14);
+\fill[tKD] (10.64,7.00) rectangle (10.92,7.14);
+\fill[tKG] (10.92,7.00) rectangle (11.06,7.14);
+\fill[tDL] (11.06,7.00) rectangle (11.62,7.14);
+\fill[tRC] (11.62,7.00) rectangle (11.76,7.14);
+\fill[tDL] (11.76,7.00) rectangle (12.04,7.14);
+\fill[tJE] (12.04,7.00) rectangle (12.18,7.14);
+\fill[tKG] (12.18,7.00) rectangle (12.32,7.14);
+\fill[tJE] (12.32,7.00) rectangle (12.74,7.14);
+\fill[tKP] (12.74,7.00) rectangle (12.88,7.14);
+\fill[tDL] (12.88,7.00) rectangle (13.30,7.14);
+\fill[tJE] (13.30,7.00) rectangle (14.98,7.14);
+\fill[tNK] (14.98,7.00) rectangle (15.12,7.14);
+\fill[tKG] (15.12,7.00) rectangle (15.54,7.14);
+\fill[tMR] (2.52,7.14) rectangle (2.80,7.28);
+\fill[tKP] (2.80,7.14) rectangle (3.78,7.28);
+\fill[tKD] (3.78,7.14) rectangle (4.90,7.28);
+\fill[tFB] (4.90,7.14) rectangle (9.52,7.28);
+\fill[tKD] (9.52,7.14) rectangle (10.22,7.28);
+\fill[tKP] (10.22,7.14) rectangle (10.78,7.28);
+\fill[tKD] (10.78,7.14) rectangle (10.92,7.28);
+\fill[tKG] (10.92,7.14) rectangle (11.06,7.28);
+\fill[tDL] (11.06,7.14) rectangle (12.04,7.28);
+\fill[tJE] (12.04,7.14) rectangle (12.18,7.28);
+\fill[tKG] (12.18,7.14) rectangle (12.46,7.28);
+\fill[tJE] (12.46,7.14) rectangle (12.74,7.28);
+\fill[tKG] (12.74,7.14) rectangle (12.88,7.28);
+\fill[tDL] (12.88,7.14) rectangle (13.30,7.28);
+\fill[tJE] (13.30,7.14) rectangle (14.70,7.28);
+\fill[tEJ] (14.70,7.14) rectangle (14.98,7.28);
+\fill[tNK] (14.98,7.14) rectangle (15.12,7.28);
+\fill[tKG] (15.12,7.14) rectangle (15.54,7.28);
+\fill[tMR] (2.66,7.28) rectangle (3.22,7.42);
+\fill[tKP] (3.22,7.28) rectangle (3.50,7.42);
+\fill[tKD] (3.50,7.28) rectangle (4.76,7.42);
+\fill[tFB] (4.76,7.28) rectangle (8.68,7.42);
+\fill[tMR] (8.68,7.28) rectangle (8.96,7.42);
+\fill[tFB] (8.96,7.28) rectangle (9.52,7.42);
+\fill[tKD] (9.52,7.28) rectangle (10.08,7.42);
+\fill[tKP] (10.08,7.28) rectangle (10.36,7.42);
+\fill[tJE] (10.36,7.28) rectangle (10.78,7.42);
+\fill[tKD] (10.78,7.28) rectangle (10.92,7.42);
+\fill[tKG] (10.92,7.28) rectangle (11.06,7.42);
+\fill[tDL] (11.06,7.28) rectangle (12.04,7.42);
+\fill[tKG] (12.04,7.28) rectangle (12.46,7.42);
+\fill[tEJ] (12.46,7.28) rectangle (12.60,7.42);
+\fill[tJE] (12.60,7.28) rectangle (12.74,7.42);
+\fill[tKG] (12.74,7.28) rectangle (12.88,7.42);
+\fill[tDL] (12.88,7.28) rectangle (13.44,7.42);
+\fill[tJE] (13.44,7.28) rectangle (14.70,7.42);
+\fill[tEJ] (14.70,7.28) rectangle (14.98,7.42);
+\fill[tKG] (14.98,7.28) rectangle (15.54,7.42);
+\fill[tMR] (2.80,7.42) rectangle (2.94,7.56);
+\fill[tMR] (3.08,7.42) rectangle (3.36,7.56);
+\fill[tKD] (3.36,7.42) rectangle (4.76,7.56);
+\fill[tFB] (4.76,7.42) rectangle (8.26,7.56);
+\fill[tKP] (8.26,7.42) rectangle (8.54,7.56);
+\fill[tMR] (8.54,7.42) rectangle (8.96,7.56);
+\fill[tFB] (8.96,7.42) rectangle (9.38,7.56);
+\fill[tKP] (9.38,7.42) rectangle (10.22,7.56);
+\fill[tJE] (10.22,7.42) rectangle (10.78,7.56);
+\fill[tKP] (10.78,7.42) rectangle (10.92,7.56);
+\fill[tKG] (10.92,7.42) rectangle (11.06,7.56);
+\fill[tDL] (11.06,7.42) rectangle (12.04,7.56);
+\fill[tKG] (12.04,7.42) rectangle (12.60,7.56);
+\fill[tEJ] (12.60,7.42) rectangle (12.74,7.56);
+\fill[tJE] (12.74,7.42) rectangle (12.88,7.56);
+\fill[tDL] (12.88,7.42) rectangle (13.58,7.56);
+\fill[tKG] (13.58,7.42) rectangle (13.86,7.56);
+\fill[tJE] (13.86,7.42) rectangle (14.00,7.56);
+\fill[tW] (14.00,7.42) rectangle (14.14,7.56);
+\fill[tJE] (14.14,7.42) rectangle (14.70,7.56);
+\fill[tEJ] (14.70,7.42) rectangle (14.98,7.56);
+\fill[tKG] (14.98,7.42) rectangle (15.26,7.56);
+\fill[tW] (15.26,7.42) rectangle (15.40,7.56);
+\fill[tKG] (15.40,7.42) rectangle (15.54,7.56);
+\fill[tKD] (3.22,7.56) rectangle (4.90,7.70);
+\fill[tFB] (4.90,7.56) rectangle (8.12,7.70);
+\fill[tRC] (8.12,7.56) rectangle (8.54,7.70);
+\fill[tMR] (8.54,7.56) rectangle (8.82,7.70);
+\fill[tFB] (8.82,7.56) rectangle (9.10,7.70);
+\fill[tKP] (9.10,7.56) rectangle (9.38,7.70);
+\fill[tJE] (9.38,7.56) rectangle (10.78,7.70);
+\fill[tKP] (10.78,7.56) rectangle (10.92,7.70);
+\fill[tKG] (10.92,7.56) rectangle (11.06,7.70);
+\fill[tDL] (11.06,7.56) rectangle (12.04,7.70);
+\fill[tKG] (12.04,7.56) rectangle (12.32,7.70);
+\fill[tRC] (12.32,7.56) rectangle (12.46,7.70);
+\fill[tEJ] (12.46,7.56) rectangle (12.74,7.70);
+\fill[tJE] (12.74,7.56) rectangle (12.88,7.70);
+\fill[tKG] (12.88,7.56) rectangle (13.02,7.70);
+\fill[tDL] (13.02,7.56) rectangle (13.16,7.70);
+\fill[tKG] (13.16,7.56) rectangle (14.00,7.70);
+\fill[tJE] (14.00,7.56) rectangle (14.70,7.70);
+\fill[tEJ] (14.70,7.56) rectangle (14.98,7.70);
+\fill[tKG] (14.98,7.56) rectangle (15.54,7.70);
+\fill[tKD] (3.36,7.70) rectangle (5.04,7.84);
+\fill[tFB] (5.04,7.70) rectangle (7.56,7.84);
+\fill[tDL] (7.56,7.70) rectangle (7.70,7.84);
+\fill[tFB] (7.70,7.70) rectangle (8.12,7.84);
+\fill[tRC] (8.12,7.70) rectangle (8.40,7.84);
+\fill[tMR] (8.40,7.70) rectangle (8.96,7.84);
+\fill[tKP] (8.96,7.70) rectangle (9.24,7.84);
+\fill[tJE] (9.24,7.70) rectangle (10.92,7.84);
+\fill[tKG] (10.92,7.70) rectangle (11.20,7.84);
+\fill[tDL] (11.20,7.70) rectangle (11.62,7.84);
+\fill[tKG] (11.62,7.70) rectangle (12.46,7.84);
+\fill[tRC] (12.46,7.70) rectangle (12.60,7.84);
+\fill[tEJ] (12.60,7.70) rectangle (12.74,7.84);
+\fill[tJE] (12.74,7.70) rectangle (12.88,7.84);
+\fill[tKG] (12.88,7.70) rectangle (13.02,7.84);
+\fill[tDL] (13.02,7.70) rectangle (13.30,7.84);
+\fill[tKG] (13.30,7.70) rectangle (13.58,7.84);
+\fill[tJE] (13.58,7.70) rectangle (14.28,7.84);
+\fill[tW] (14.28,7.70) rectangle (14.42,7.84);
+\fill[tJE] (14.42,7.70) rectangle (14.70,7.84);
+\fill[tEJ] (14.70,7.70) rectangle (14.84,7.84);
+\fill[tKG] (14.84,7.70) rectangle (15.54,7.84);
+\fill[tKD] (3.36,7.84) rectangle (5.18,7.98);
+\fill[tFB] (5.18,7.84) rectangle (7.00,7.98);
+\fill[tRC] (7.00,7.84) rectangle (7.28,7.98);
+\fill[tFB] (7.28,7.84) rectangle (7.42,7.98);
+\fill[tRC] (7.42,7.84) rectangle (7.56,7.98);
+\fill[tFB] (7.56,7.84) rectangle (7.84,7.98);
+\fill[tRC] (7.84,7.84) rectangle (7.98,7.98);
+\fill[tFB] (7.98,7.84) rectangle (8.40,7.98);
+\fill[tJE] (8.40,7.84) rectangle (8.68,7.98);
+\fill[tMR] (8.68,7.84) rectangle (8.82,7.98);
+\fill[tJE] (8.82,7.84) rectangle (11.06,7.98);
+\fill[tKP] (11.06,7.84) rectangle (11.20,7.98);
+\fill[tJE] (11.20,7.84) rectangle (12.18,7.98);
+\fill[tEJ] (12.18,7.84) rectangle (12.32,7.98);
+\fill[tKG] (12.32,7.84) rectangle (12.46,7.98);
+\fill[tEJ] (12.46,7.84) rectangle (12.74,7.98);
+\fill[tJE] (12.74,7.84) rectangle (13.02,7.98);
+\fill[tRC] (13.02,7.84) rectangle (13.16,7.98);
+\fill[tDL] (13.16,7.84) rectangle (13.30,7.98);
+\fill[tKG] (13.30,7.84) rectangle (13.72,7.98);
+\fill[tJE] (13.72,7.84) rectangle (14.14,7.98);
+\fill[tW] (14.14,7.84) rectangle (14.56,7.98);
+\fill[tJE] (14.56,7.84) rectangle (14.84,7.98);
+\fill[tKG] (14.84,7.84) rectangle (15.54,7.98);
+\fill[tKD] (3.64,7.98) rectangle (3.78,8.12);
+\fill[tKP] (3.78,7.98) rectangle (3.92,8.12);
+\fill[tJE] (3.92,7.98) rectangle (4.20,8.12);
+\fill[tKP] (4.20,7.98) rectangle (4.48,8.12);
+\fill[tKD] (4.48,7.98) rectangle (5.18,8.12);
+\fill[tFB] (5.18,7.98) rectangle (7.28,8.12);
+\fill[tMR] (7.28,7.98) rectangle (7.56,8.12);
+\fill[tFB] (7.56,7.98) rectangle (8.40,8.12);
+\fill[tKP] (8.40,7.98) rectangle (8.54,8.12);
+\fill[tJE] (8.54,7.98) rectangle (12.18,8.12);
+\fill[tEJ] (12.18,7.98) rectangle (12.74,8.12);
+\fill[tJE] (12.74,7.98) rectangle (13.02,8.12);
+\fill[tDL] (13.02,7.98) rectangle (13.58,8.12);
+\fill[tKG] (13.58,7.98) rectangle (13.72,8.12);
+\fill[tJE] (13.72,7.98) rectangle (13.86,8.12);
+\fill[tKG] (13.86,7.98) rectangle (14.14,8.12);
+\fill[tW] (14.14,7.98) rectangle (14.56,8.12);
+\fill[tJE] (14.56,7.98) rectangle (14.70,8.12);
+\fill[tKG] (14.70,7.98) rectangle (14.84,8.12);
+\fill[tNK] (14.84,7.98) rectangle (15.12,8.12);
+\fill[tKG] (15.12,7.98) rectangle (15.68,8.12);
+\fill[tKP] (3.78,8.12) rectangle (3.92,8.26);
+\fill[tJE] (3.92,8.12) rectangle (4.62,8.26);
+\fill[tKP] (4.62,8.12) rectangle (5.18,8.26);
+\fill[tKD] (5.18,8.12) rectangle (5.32,8.26);
+\fill[tFB] (5.32,8.12) rectangle (7.14,8.26);
+\fill[tMR] (7.14,8.12) rectangle (7.56,8.26);
+\fill[tFB] (7.56,8.12) rectangle (8.54,8.26);
+\fill[tJE] (8.54,8.12) rectangle (11.90,8.26);
+\fill[tEJ] (11.90,8.12) rectangle (12.74,8.26);
+\fill[tJE] (12.74,8.12) rectangle (13.02,8.26);
+\fill[tKP] (13.02,8.12) rectangle (13.16,8.26);
+\fill[tDL] (13.16,8.12) rectangle (13.44,8.26);
+\fill[tRC] (13.44,8.12) rectangle (13.58,8.26);
+\fill[tDL] (13.58,8.12) rectangle (13.72,8.26);
+\fill[tKG] (13.72,8.12) rectangle (14.14,8.26);
+\fill[tW] (14.14,8.12) rectangle (14.42,8.26);
+\fill[tKG] (14.42,8.12) rectangle (14.70,8.26);
+\fill[tNK] (14.70,8.12) rectangle (14.98,8.26);
+\fill[tKG] (14.98,8.12) rectangle (15.54,8.26);
+\fill[tJE] (3.92,8.26) rectangle (5.18,8.40);
+\fill[tKP] (5.18,8.26) rectangle (5.60,8.40);
+\fill[tFB] (5.60,8.26) rectangle (6.58,8.40);
+\fill[tMR] (6.58,8.26) rectangle (6.86,8.40);
+\fill[tKP] (6.86,8.26) rectangle (7.00,8.40);
+\fill[tMR] (7.00,8.26) rectangle (7.56,8.40);
+\fill[tFB] (7.56,8.26) rectangle (8.26,8.40);
+\fill[tKP] (8.26,8.26) rectangle (8.40,8.40);
+\fill[tDL] (8.40,8.26) rectangle (8.54,8.40);
+\fill[tJE] (8.54,8.26) rectangle (11.76,8.40);
+\fill[tEJ] (11.76,8.26) rectangle (12.74,8.40);
+\fill[tKG] (12.74,8.26) rectangle (14.42,8.40);
+\fill[tNK] (14.42,8.26) rectangle (14.84,8.40);
+\fill[tKG] (14.84,8.26) rectangle (15.54,8.40);
+\fill[tJE] (4.06,8.40) rectangle (4.48,8.54);
+\fill[tEJ] (4.48,8.40) rectangle (4.62,8.54);
+\fill[tJE] (4.62,8.40) rectangle (5.60,8.54);
+\fill[tKP] (5.60,8.40) rectangle (6.30,8.54);
+\fill[tMR] (6.30,8.40) rectangle (7.56,8.54);
+\fill[tKD] (7.56,8.40) rectangle (7.84,8.54);
+\fill[tDL] (7.84,8.40) rectangle (7.98,8.54);
+\fill[tJE] (7.98,8.40) rectangle (9.94,8.54);
+\fill[tEJ] (9.94,8.40) rectangle (10.36,8.54);
+\fill[tJE] (10.36,8.40) rectangle (11.34,8.54);
+\fill[tEJ] (11.34,8.40) rectangle (12.60,8.54);
+\fill[tKG] (12.60,8.40) rectangle (14.28,8.54);
+\fill[tJE] (14.28,8.40) rectangle (14.42,8.54);
+\fill[tKG] (14.42,8.40) rectangle (15.26,8.54);
+\fill[tJE] (4.20,8.54) rectangle (4.34,8.68);
+\fill[tEJ] (4.34,8.54) rectangle (5.04,8.68);
+\fill[tJE] (5.04,8.54) rectangle (6.16,8.68);
+\fill[tMR] (6.16,8.54) rectangle (6.72,8.68);
+\fill[tJE] (6.72,8.54) rectangle (7.00,8.68);
+\fill[tKP] (7.00,8.54) rectangle (7.14,8.68);
+\fill[tMR] (7.14,8.54) rectangle (7.70,8.68);
+\fill[tKD] (7.70,8.54) rectangle (7.84,8.68);
+\fill[tKP] (7.84,8.54) rectangle (7.98,8.68);
+\fill[tRC] (7.98,8.54) rectangle (8.12,8.68);
+\fill[tJE] (8.12,8.54) rectangle (9.94,8.68);
+\fill[tEJ] (9.94,8.54) rectangle (10.64,8.68);
+\fill[tJE] (10.64,8.54) rectangle (11.06,8.68);
+\fill[tEJ] (11.06,8.54) rectangle (12.60,8.68);
+\fill[tKG] (12.60,8.54) rectangle (14.98,8.68);
+\fill[tEJ] (4.34,8.68) rectangle (5.46,8.82);
+\fill[tJE] (5.46,8.68) rectangle (6.72,8.82);
+\fill[tMR] (6.72,8.68) rectangle (7.56,8.82);
+\fill[tKD] (7.56,8.68) rectangle (7.84,8.82);
+\fill[tRC] (7.84,8.68) rectangle (7.98,8.82);
+\fill[tJE] (7.98,8.68) rectangle (9.80,8.82);
+\fill[tEJ] (9.80,8.68) rectangle (12.74,8.82);
+\fill[tKG] (12.74,8.68) rectangle (14.84,8.82);
+\fill[tEJ] (4.34,8.82) rectangle (5.60,8.96);
+\fill[tJE] (5.60,8.82) rectangle (6.58,8.96);
+\fill[tMR] (6.58,8.82) rectangle (6.72,8.96);
+\fill[tJE] (6.72,8.82) rectangle (6.86,8.96);
+\fill[tMR] (6.86,8.82) rectangle (7.42,8.96);
+\fill[tKP] (7.42,8.82) rectangle (7.56,8.96);
+\fill[tRC] (7.56,8.82) rectangle (7.70,8.96);
+\fill[tKP] (7.70,8.82) rectangle (7.84,8.96);
+\fill[tJE] (7.84,8.82) rectangle (9.66,8.96);
+\fill[tEJ] (9.66,8.82) rectangle (13.30,8.96);
+\fill[tKG] (13.30,8.82) rectangle (14.28,8.96);
+\fill[tKG] (14.42,8.82) rectangle (14.70,8.96);
+\fill[tEJ] (4.34,8.96) rectangle (5.88,9.10);
+\fill[tJE] (5.88,8.96) rectangle (7.14,9.10);
+\fill[tMR] (7.14,8.96) rectangle (7.42,9.10);
+\fill[tKP] (7.42,8.96) rectangle (7.56,9.10);
+\fill[tJE] (7.56,8.96) rectangle (9.66,9.10);
+\fill[tEJ] (9.66,8.96) rectangle (13.58,9.10);
+\fill[tKG] (13.58,8.96) rectangle (13.72,9.10);
+\fill[tJE] (13.72,8.96) rectangle (13.86,9.10);
+\fill[tKG] (13.86,8.96) rectangle (14.14,9.10);
+\fill[tEJ] (4.48,9.10) rectangle (6.02,9.24);
+\fill[tJE] (6.02,9.10) rectangle (9.52,9.24);
+\fill[tEJ] (9.52,9.10) rectangle (11.34,9.24);
+\fill[tW] (11.34,9.10) rectangle (11.62,9.24);
+\fill[tEJ] (11.62,9.10) rectangle (13.16,9.24);
+\fill[tEJ] (4.62,9.24) rectangle (6.16,9.38);
+\fill[tJE] (6.16,9.24) rectangle (9.52,9.38);
+\fill[tEJ] (9.52,9.24) rectangle (11.34,9.38);
+\fill[tMR] (11.34,9.24) rectangle (11.62,9.38);
+\fill[tEJ] (11.62,9.24) rectangle (13.02,9.38);
+\fill[tEJ] (4.62,9.38) rectangle (6.30,9.52);
+\fill[tJE] (6.30,9.38) rectangle (6.58,9.52);
+\fill[tEJ] (6.58,9.38) rectangle (6.72,9.52);
+\fill[tJE] (6.72,9.38) rectangle (9.52,9.52);
+\fill[tEJ] (9.52,9.38) rectangle (11.34,9.52);
+\fill[tMR] (11.34,9.38) rectangle (11.62,9.52);
+\fill[tEJ] (11.62,9.38) rectangle (12.60,9.52);
+\fill[tJE] (12.60,9.38) rectangle (12.74,9.52);
+\fill[tEJ] (4.76,9.52) rectangle (6.30,9.66);
+\fill[tJE] (6.30,9.52) rectangle (6.44,9.66);
+\fill[tEJ] (6.44,9.52) rectangle (7.70,9.66);
+\fill[tJE] (7.70,9.52) rectangle (9.38,9.66);
+\fill[tEJ] (9.38,9.52) rectangle (12.46,9.66);
+\fill[tEJ] (4.90,9.66) rectangle (5.32,9.80);
+\fill[tNK] (5.32,9.66) rectangle (5.46,9.80);
+\fill[tEJ] (5.46,9.66) rectangle (6.16,9.80);
+\fill[tJE] (6.16,9.66) rectangle (6.72,9.80);
+\fill[tEJ] (6.72,9.66) rectangle (7.70,9.80);
+\fill[tJE] (7.70,9.66) rectangle (9.24,9.80);
+\fill[tEJ] (9.24,9.66) rectangle (12.32,9.80);
+\fill[tKG] (12.32,9.66) rectangle (12.46,9.80);
+\fill[tEJ] (5.04,9.80) rectangle (5.18,9.94);
+\fill[tJE] (5.18,9.80) rectangle (5.32,9.94);
+\fill[tNK] (5.32,9.80) rectangle (5.46,9.94);
+\fill[tEJ] (5.46,9.80) rectangle (6.02,9.94);
+\fill[tJE] (6.02,9.80) rectangle (6.86,9.94);
+\fill[tEJ] (6.86,9.80) rectangle (12.32,9.94);
+\fill[tNK] (12.32,9.80) rectangle (12.46,9.94);
+\fill[tNK] (5.46,9.94) rectangle (5.60,10.08);
+\fill[tJE] (5.60,9.94) rectangle (5.74,10.08);
+\fill[tEJ] (5.74,9.94) rectangle (6.02,10.08);
+\fill[tJE] (6.02,9.94) rectangle (7.14,10.08);
+\fill[tEJ] (7.14,9.94) rectangle (8.26,10.08);
+\fill[tMR] (8.26,9.94) rectangle (8.40,10.08);
+\fill[tEJ] (8.40,9.94) rectangle (12.32,10.08);
+\fill[tJE] (5.60,10.08) rectangle (7.28,10.22);
+\fill[tEJ] (7.28,10.08) rectangle (12.18,10.22);
+\fill[tNK] (5.60,10.22) rectangle (5.74,10.36);
+\fill[tJE] (5.74,10.22) rectangle (7.14,10.36);
+\fill[tEJ] (7.14,10.22) rectangle (12.04,10.36);
+\fill[tJE] (5.74,10.36) rectangle (5.88,10.50);
+\fill[tNK] (5.88,10.36) rectangle (6.16,10.50);
+\fill[tJE] (6.16,10.36) rectangle (7.14,10.50);
+\fill[tEJ] (7.14,10.36) rectangle (11.90,10.50);
+\fill[tJE] (6.16,10.50) rectangle (6.30,10.64);
+\fill[tNK] (6.30,10.50) rectangle (6.44,10.64);
+\fill[tJE] (6.44,10.50) rectangle (6.86,10.64);
+\fill[tEJ] (6.86,10.50) rectangle (11.76,10.64);
+\fill[tJE] (6.44,10.64) rectangle (6.72,10.78);
+\fill[tEJ] (6.72,10.64) rectangle (11.76,10.78);
+\fill[tNK] (6.58,10.78) rectangle (6.72,10.92);
+\fill[tJE] (6.72,10.78) rectangle (6.86,10.92);
+\fill[tEJ] (6.86,10.78) rectangle (7.98,10.92);
+\fill[tMR] (7.98,10.78) rectangle (8.12,10.92);
+\fill[tEJ] (8.12,10.78) rectangle (11.62,10.92);
+\fill[tNK] (6.72,10.92) rectangle (6.86,11.06);
+\fill[tEJ] (6.86,10.92) rectangle (7.28,11.06);
+\fill[tRC] (7.28,10.92) rectangle (7.42,11.06);
+\fill[tEJ] (7.42,10.92) rectangle (11.48,11.06);
+\fill[tKP] (6.72,11.06) rectangle (6.86,11.20);
+\fill[tEJ] (6.86,11.06) rectangle (7.28,11.20);
+\fill[tRC] (7.28,11.06) rectangle (7.56,11.20);
+\fill[tEJ] (7.56,11.06) rectangle (7.84,11.20);
+\fill[tMR] (7.84,11.06) rectangle (8.12,11.20);
+\fill[tEJ] (8.12,11.06) rectangle (11.48,11.20);
+\fill[tNK] (6.72,11.20) rectangle (6.86,11.34);
+\fill[tEJ] (6.86,11.20) rectangle (7.28,11.34);
+\fill[tRC] (7.28,11.20) rectangle (7.70,11.34);
+\fill[tEJ] (7.70,11.20) rectangle (10.64,11.34);
+\fill[tNK] (10.64,11.20) rectangle (10.78,11.34);
+\fill[tNK] (6.86,11.34) rectangle (7.00,11.48);
+\fill[tEJ] (7.00,11.34) rectangle (7.98,11.48);
+\fill[tMR] (7.98,11.34) rectangle (8.12,11.48);
+\fill[tEJ] (8.12,11.34) rectangle (10.36,11.48);
+\fill[tEJ] (7.00,11.48) rectangle (7.98,11.62);
+\fill[tMR] (7.98,11.48) rectangle (8.12,11.62);
+\fill[tEJ] (8.12,11.48) rectangle (9.24,11.62);
+\fill[tNK] (9.24,11.48) rectangle (9.52,11.62);
+\fill[tEJ] (9.52,11.48) rectangle (10.08,11.62);
+\fill[tJE] (7.00,11.62) rectangle (7.14,11.76);
+\fill[tEJ] (7.14,11.62) rectangle (7.70,11.76);
+\fill[tMR] (7.70,11.62) rectangle (7.98,11.76);
+\fill[tEJ] (7.98,11.62) rectangle (8.96,11.76);
+\fill[tNK] (8.96,11.62) rectangle (9.10,11.76);
+\fill[tEJ] (7.14,11.76) rectangle (7.70,11.90);
+\fill[tMR] (7.70,11.76) rectangle (7.84,11.90);
+\fill[tEJ] (7.84,11.76) rectangle (8.68,11.90);
+\fill[tNK] (8.68,11.76) rectangle (8.82,11.90);
+\fill[tEJ] (7.28,11.90) rectangle (8.40,12.04);
+\fill[tNK] (8.40,11.90) rectangle (8.54,12.04);
+\fill[tLS] (13.16,11.90) rectangle (14.00,12.04);
+\fill[tEJ] (14.00,11.90) rectangle (14.84,12.04);
+\fill[tEJ] (7.28,12.04) rectangle (8.26,12.18);
+\fill[tNK] (8.26,12.04) rectangle (8.40,12.18);
+\fill[tLS] (13.16,12.04) rectangle (13.58,12.18);
+\fill[tNK] (13.58,12.04) rectangle (13.86,12.18);
+\fill[tEJ] (13.86,12.04) rectangle (14.56,12.18);
+\fill[tLS] (14.56,12.04) rectangle (14.84,12.18);
+\fill[tEJ] (7.42,12.18) rectangle (8.12,12.32);
+\fill[tLS] (13.16,12.18) rectangle (14.00,12.32);
+\fill[tEJ] (14.00,12.18) rectangle (14.42,12.32);
+\fill[tLS] (14.42,12.18) rectangle (14.84,12.32);
+\fill[tEJ] (7.56,12.32) rectangle (8.12,12.46);
+\fill[tLS] (13.16,12.32) rectangle (14.70,12.46);
+\fill[tEJ] (7.70,12.46) rectangle (7.84,12.60);
+\fill[tLS] (13.30,12.46) rectangle (14.56,12.60);
+\fill[tJE] (11.06,13.72) rectangle (11.20,13.86);
+\fill[tEJ] (11.20,13.72) rectangle (11.62,13.86);
+\fill[tJE] (11.62,13.72) rectangle (11.76,13.86);
+\draw[river,line width=0.50pt] (8.75,11.69)--(8.75,11.83);
+\draw[river,line width=0.50pt] (8.61,11.55)--(8.61,11.69);
+\draw[river,line width=0.50pt] (8.47,11.41)--(8.47,11.55);
+\draw[river,line width=1.20pt] (10.01,11.41)--(10.01,11.55);
+\draw[river,line width=0.50pt] (8.33,11.27)--(8.33,11.41);
+\draw[river,line width=1.20pt] (10.01,11.27)--(9.87,11.41);
+\draw[river,line width=0.85pt] (9.87,11.13)--(9.87,11.27);
+\draw[river,line width=1.20pt] (10.01,11.13)--(9.87,11.27);
+\draw[river,line width=0.85pt] (9.73,10.99)--(9.73,11.13);
+\draw[river,line width=1.20pt] (10.15,10.99)--(9.87,11.13);
+\draw[river,line width=0.85pt] (9.17,10.85)--(9.17,10.85);
+\draw[river,line width=0.85pt] (9.31,10.85)--(9.31,10.85);
+\draw[river,line width=0.85pt] (9.45,10.85)--(9.45,10.85);
+\draw[river,line width=0.85pt] (9.59,10.85)--(9.59,10.99);
+\draw[river,line width=1.20pt] (10.29,10.85)--(10.01,10.99);
+\draw[river,line width=0.85pt] (9.03,10.71)--(9.03,10.85);
+\draw[river,line width=0.50pt] (9.45,10.71)--(9.45,10.85);
+\draw[river,line width=0.50pt] (10.15,10.71)--(10.15,10.85);
+\draw[river,line width=1.20pt] (10.43,10.71)--(10.15,10.85);
+\draw[river,line width=0.85pt] (8.89,10.57)--(8.89,10.71);
+\draw[river,line width=0.50pt] (9.59,10.57)--(9.31,10.71);
+\draw[river,line width=0.50pt] (10.29,10.57)--(10.01,10.71);
+\draw[river,line width=1.20pt] (10.57,10.57)--(10.29,10.71);
+\draw[river,line width=0.85pt] (8.75,10.43)--(8.75,10.57);
+\draw[river,line width=0.50pt] (9.45,10.43)--(9.45,10.57);
+\draw[river,line width=1.20pt] (10.71,10.43)--(10.43,10.57);
+\draw[river,line width=0.50pt] (8.33,10.29)--(8.33,10.15);
+\draw[river,line width=0.85pt] (8.61,10.29)--(8.61,10.43);
+\draw[river,line width=1.20pt] (10.85,10.29)--(10.57,10.43);
+\draw[river,line width=0.50pt] (7.77,10.15)--(7.77,10.01);
+\draw[river,line width=0.50pt] (8.05,10.15)--(8.05,10.15);
+\draw[river,line width=0.50pt] (8.19,10.15)--(8.19,10.29);
+\draw[river,line width=0.50pt] (8.47,10.15)--(8.47,10.29);
+\draw[river,line width=0.50pt] (8.75,10.15)--(8.47,10.29);
+\draw[river,line width=1.20pt] (10.99,10.15)--(10.71,10.29);
+\draw[river,line width=0.85pt] (11.13,10.15)--(10.85,10.15);
+\draw[river,line width=0.50pt] (7.63,10.01)--(7.63,10.15);
+\draw[river,line width=0.50pt] (7.91,10.01)--(7.91,10.15);
+\draw[river,line width=0.50pt] (8.75,10.01)--(8.61,10.15);
+\draw[river,line width=0.85pt] (11.13,10.01)--(10.85,10.15);
+\draw[river,line width=0.85pt] (11.27,10.01)--(10.99,10.15);
+\draw[river,line width=0.85pt] (11.41,10.01)--(11.13,10.01);
+\draw[river,line width=0.85pt] (11.55,10.01)--(11.27,10.01);
+\draw[river,line width=0.50pt] (7.49,9.87)--(7.49,10.01);
+\draw[river,line width=0.50pt] (8.61,9.87)--(8.61,10.01);
+\draw[river,line width=0.85pt] (10.99,9.87)--(10.99,10.01);
+\draw[river,line width=0.85pt] (11.69,9.87)--(11.41,10.01);
+\draw[river,line width=0.50pt] (8.47,9.73)--(8.47,9.87);
+\draw[river,line width=0.85pt] (11.13,9.73)--(10.85,9.87);
+\draw[river,line width=0.85pt] (11.27,9.73)--(10.99,9.73);
+\draw[river,line width=0.85pt] (11.69,9.73)--(11.55,9.87);
+\draw[river,line width=0.50pt] (8.61,9.59)--(8.33,9.73);
+\draw[river,line width=0.85pt] (11.41,9.59)--(11.13,9.73);
+\draw[river,line width=0.85pt] (11.69,9.59)--(11.55,9.73);
+\draw[river,line width=0.50pt] (8.61,9.45)--(8.47,9.59);
+\draw[river,line width=0.85pt] (11.27,9.45)--(11.27,9.59);
+\draw[river,line width=0.85pt] (11.69,9.45)--(11.55,9.59);
+\draw[river,line width=0.50pt] (8.47,9.31)--(8.47,9.45);
+\draw[river,line width=0.85pt] (11.13,9.31)--(11.13,9.45);
+\draw[river,line width=0.85pt] (11.83,9.31)--(11.55,9.45);
+\draw[river,line width=0.50pt] (5.53,9.17)--(5.25,9.03);
+\draw[river,line width=0.50pt] (8.47,9.17)--(8.33,9.31);
+\draw[river,line width=0.85pt] (10.99,9.17)--(10.99,9.31);
+\draw[river,line width=0.50pt] (11.69,9.17)--(11.69,9.31);
+\draw[river,line width=0.85pt] (11.97,9.17)--(11.69,9.31);
+\draw[river,line width=0.50pt] (5.39,9.03)--(5.39,8.89);
+\draw[river,line width=0.85pt] (10.85,9.03)--(10.85,9.17);
+\draw[river,line width=0.50pt] (11.69,9.03)--(11.55,9.17);
+\draw[river,line width=0.85pt] (12.11,9.03)--(11.83,9.17);
+\draw[river,line width=0.50pt] (12.53,9.03)--(12.25,8.89);
+\draw[river,line width=0.50pt] (5.53,8.89)--(5.53,8.75);
+\draw[river,line width=0.85pt] (10.71,8.89)--(10.71,9.03);
+\draw[river,line width=0.50pt] (11.69,8.89)--(11.55,9.03);
+\draw[river,line width=0.85pt] (12.25,8.89)--(11.97,9.03);
+\draw[river,line width=0.85pt] (12.39,8.89)--(12.11,8.89);
+\draw[river,line width=0.50pt] (12.67,8.89)--(12.39,9.03);
+\draw[river,line width=0.50pt] (12.81,8.89)--(12.53,8.89);
+\draw[river,line width=0.50pt] (5.67,8.75)--(5.39,8.61);
+\draw[river,line width=0.85pt] (10.57,8.75)--(10.57,8.89);
+\draw[river,line width=0.50pt] (11.55,8.75)--(11.55,8.89);
+\draw[river,line width=0.50pt] (12.53,8.75)--(12.25,8.89);
+\draw[river,line width=0.50pt] (5.53,8.61)--(5.53,8.47);
+\draw[river,line width=0.85pt] (10.43,8.61)--(10.43,8.75);
+\draw[river,line width=0.50pt] (12.39,8.61)--(12.39,8.75);
+\draw[river,line width=0.50pt] (5.67,8.47)--(5.39,8.33);
+\draw[river,line width=0.85pt] (10.29,8.47)--(10.29,8.61);
+\draw[river,line width=0.50pt] (12.25,8.47)--(12.25,8.61);
+\draw[river,line width=0.50pt] (5.53,8.33)--(5.25,8.19);
+\draw[river,line width=0.50pt] (10.15,8.33)--(10.15,8.47);
+\draw[river,line width=0.50pt] (10.29,8.33)--(10.15,8.47);
+\draw[river,line width=0.50pt] (12.11,8.33)--(12.11,8.47);
+\draw[river,line width=0.50pt] (5.39,8.19)--(5.11,8.05);
+\draw[river,line width=0.50pt] (10.01,8.19)--(10.01,8.33);
+\draw[river,line width=0.50pt] (10.29,8.19)--(10.15,8.33);
+\draw[river,line width=0.50pt] (9.73,8.05)--(9.73,8.05);
+\draw[river,line width=0.50pt] (9.87,8.05)--(9.87,8.19);
+\draw[river,line width=0.50pt] (3.57,6.51)--(3.57,6.37);
+\draw[river,line width=0.50pt] (2.73,6.37)--(2.73,6.37);
+\draw[river,line width=0.50pt] (2.87,6.37)--(2.87,6.23);
+\draw[river,line width=0.50pt] (3.15,6.37)--(3.15,6.37);
+\draw[river,line width=0.50pt] (3.29,6.37)--(3.29,6.23);
+\draw[river,line width=0.50pt] (3.71,6.37)--(3.57,6.23);
+\draw[river,line width=0.50pt] (2.31,6.23)--(2.31,6.23);
+\draw[river,line width=0.50pt] (2.45,6.23)--(2.45,6.23);
+\draw[river,line width=0.50pt] (2.59,6.23)--(2.59,6.37);
+\draw[river,line width=0.50pt] (3.01,6.23)--(3.01,6.37);
+\draw[river,line width=0.50pt] (3.43,6.23)--(3.43,6.23);
+\draw[river,line width=0.50pt] (3.57,6.23)--(3.57,6.23);
+\draw[river,line width=0.85pt] (3.71,6.23)--(3.71,6.09);
+\draw[river,line width=0.85pt] (3.85,6.09)--(3.71,5.95);
+\draw[river,line width=0.85pt] (3.85,5.95)--(3.85,5.81);
+\draw[river,line width=0.85pt] (3.99,5.81)--(3.99,5.67);
+\draw[river,line width=0.85pt] (4.13,5.67)--(3.99,5.53);
+\draw[river,line width=0.85pt] (4.13,5.53)--(3.85,5.39);
+\draw[river,line width=0.85pt] (3.99,5.39)--(3.99,5.25);
+\draw[river,line width=0.85pt] (4.13,5.25)--(3.99,5.11);
+\draw[river,line width=0.85pt] (4.13,5.11)--(3.99,4.97);
+\draw[river,line width=0.85pt] (4.13,4.97)--(3.85,4.83);
+\draw[river,line width=0.85pt] (4.13,4.83)--(3.85,4.83);
+\draw[river,line width=0.85pt] (4.27,4.69)--(3.99,4.83);
+\draw[river,line width=0.50pt] (5.11,4.69)--(4.83,4.55);
+\draw[river,line width=0.50pt] (5.25,4.69)--(4.97,4.69);
+\draw[river,line width=0.85pt] (4.41,4.55)--(4.13,4.69);
+\draw[river,line width=0.50pt] (4.97,4.55)--(4.69,4.41);
+\draw[river,line width=0.50pt] (12.53,4.55)--(12.25,4.41);
+\draw[river,line width=0.50pt] (4.27,4.41)--(4.27,4.55);
+\draw[river,line width=0.50pt] (4.55,4.41)--(4.27,4.55);
+\draw[river,line width=0.50pt] (4.83,4.41)--(4.55,4.27);
+\draw[river,line width=0.50pt] (12.39,4.41)--(12.25,4.27);
+\draw[river,line width=0.50pt] (1.89,4.27)--(1.89,4.13);
+\draw[river,line width=0.50pt] (4.13,4.27)--(4.13,4.41);
+\draw[river,line width=0.50pt] (4.69,4.27)--(4.41,4.41);
+\draw[river,line width=0.50pt] (12.39,4.27)--(12.11,4.13);
+\draw[river,line width=0.50pt] (2.03,4.13)--(2.03,3.99);
+\draw[river,line width=0.50pt] (3.99,4.13)--(3.99,4.27);
+\draw[river,line width=0.85pt] (8.61,4.13)--(8.33,3.99);
+\draw[river,line width=0.85pt] (10.15,4.13)--(9.87,3.99);
+\draw[river,line width=0.85pt] (10.43,4.13)--(10.15,3.99);
+\draw[river,line width=0.50pt] (12.11,4.13)--(11.83,3.99);
+\draw[river,line width=0.50pt] (12.25,4.13)--(11.97,4.13);
+\draw[river,line width=0.50pt] (2.17,3.99)--(2.17,3.85);
+\draw[river,line width=0.50pt] (3.85,3.99)--(3.85,4.13);
+\draw[river,line width=0.85pt] (8.47,3.99)--(8.19,3.85);
+\draw[river,line width=0.85pt] (8.75,3.99)--(8.47,4.13);
+\draw[river,line width=0.85pt] (8.89,3.99)--(8.61,3.99);
+\draw[river,line width=0.85pt] (9.73,3.99)--(9.45,3.85);
+\draw[river,line width=0.85pt] (10.01,3.99)--(9.73,3.85);
+\draw[river,line width=0.85pt] (10.29,3.99)--(10.01,4.13);
+\draw[river,line width=0.85pt] (10.57,3.99)--(10.29,4.13);
+\draw[river,line width=0.50pt] (11.97,3.99)--(11.69,3.85);
+\draw[river,line width=0.50pt] (2.31,3.85)--(2.31,3.71);
+\draw[river,line width=0.50pt] (3.57,3.85)--(3.57,3.85);
+\draw[river,line width=0.50pt] (3.71,3.85)--(3.71,3.99);
+\draw[river,line width=0.85pt] (8.05,3.85)--(7.77,3.71);
+\draw[river,line width=0.85pt] (8.19,3.85)--(7.91,3.85);
+\draw[river,line width=0.85pt] (8.33,3.85)--(8.05,3.85);
+\draw[river,line width=0.85pt] (9.03,3.85)--(8.75,3.99);
+\draw[river,line width=0.85pt] (9.17,3.85)--(8.89,3.85);
+\draw[river,line width=0.85pt] (9.31,3.85)--(9.03,3.85);
+\draw[river,line width=0.85pt] (9.59,3.85)--(9.31,3.71);
+\draw[river,line width=0.85pt] (9.87,3.85)--(9.59,3.99);
+\draw[river,line width=0.85pt] (10.71,3.85)--(10.43,3.99);
+\draw[river,line width=0.85pt] (10.85,3.85)--(10.57,3.85);
+\draw[river,line width=0.85pt] (11.13,3.85)--(10.85,3.71);
+\draw[river,line width=0.50pt] (11.83,3.85)--(11.55,3.71);
+\draw[river,line width=0.50pt] (2.45,3.71)--(2.45,3.71);
+\draw[river,line width=0.50pt] (2.59,3.71)--(2.59,3.57);
+\draw[river,line width=0.50pt] (2.87,3.71)--(2.87,3.57);
+\draw[river,line width=0.50pt] (3.15,3.71)--(3.15,3.57);
+\draw[river,line width=0.50pt] (3.43,3.71)--(3.43,3.85);
+\draw[river,line width=0.85pt] (7.91,3.71)--(7.77,3.57);
+\draw[river,line width=0.85pt] (9.45,3.71)--(9.17,3.85);
+\draw[river,line width=0.85pt] (10.99,3.71)--(10.71,3.85);
+\draw[river,line width=0.85pt] (11.27,3.71)--(10.99,3.85);
+\draw[river,line width=0.85pt] (11.41,3.71)--(11.13,3.71);
+\draw[river,line width=0.50pt] (11.69,3.71)--(11.41,3.57);
+\draw[river,line width=0.50pt] (2.73,3.57)--(2.73,3.71);
+\draw[river,line width=0.50pt] (3.01,3.57)--(3.01,3.71);
+\draw[river,line width=0.50pt] (3.29,3.57)--(3.29,3.71);
+\draw[river,line width=0.85pt] (7.91,3.57)--(7.63,3.43);
+\draw[river,line width=0.50pt] (11.27,3.57)--(11.13,3.71);
+\draw[river,line width=0.85pt] (11.55,3.57)--(11.27,3.71);
+\draw[river,line width=0.50pt] (11.69,3.57)--(11.41,3.57);
+\draw[river,line width=0.85pt] (7.77,3.43)--(7.63,3.29);
+\draw[river,line width=0.50pt] (11.13,3.43)--(11.13,3.57);
+\draw[river,line width=0.85pt] (7.77,3.29)--(7.49,3.15);
+\draw[river,line width=0.50pt] (10.99,3.29)--(10.99,3.43);
+\draw[river,line width=0.85pt] (7.63,3.15)--(7.35,3.01);
+\draw[river,line width=0.85pt] (7.49,3.01)--(7.49,2.87);
+\draw[river,line width=0.85pt] (7.63,2.87)--(7.35,2.73);
+\draw[river,line width=0.85pt] (7.35,2.73)--(7.07,2.59);
+\draw[river,line width=0.85pt] (7.49,2.73)--(7.21,2.73);
+\draw[river,line width=0.50pt] (7.77,2.73)--(7.49,2.87);
+\draw[river,line width=0.85pt] (6.93,2.59)--(6.65,2.45);
+\draw[river,line width=0.85pt] (7.21,2.59)--(6.93,2.45);
+\draw[river,line width=0.85pt] (7.07,2.45)--(6.79,2.59);
+\draw[river,line width=0.50pt] (11.13,1.75)--(10.85,1.61);
+\draw[river,line width=0.50pt] (10.99,1.61)--(10.71,1.47);
+\end{scope}
+% slot grid
+\foreach \c in {1,...,12} { \draw[white,opacity=0.18,line width=0.2pt] ({(\c*5-117.5+116)*0.28},0) -- ({(\c*5-117.5+116)*0.28},12.88); }
+\foreach \r in {1,...,9} { \draw[white,opacity=0.18,line width=0.2pt] (0,{(22.5-\r*5+27)*0.28}) -- (16.24,{(22.5-\r*5+27)*0.28}); }
+\foreach \c in {0,...,11} { \node[font=\tiny,anchor=south] at ({(\c*5-117.5+116+2.5)*0.28},12.88) {\c}; }
+\foreach \r in {1,...,9} { \node[font=\tiny,anchor=east] at (0,{(22.5-\r*5-2.5+27)*0.28}) {\r}; }
+% regions
+\node[reg] at ({(-87+116)*0.28},{(12+27)*0.28}) {THE HEGEMONY};
+\node[reg] at ({(-71.5+116)*0.28},{(7+27)*0.28}) {SHEGAMBEA M.};
+\node[reg] at ({(-109.5+116)*0.28},{(-6.8+27)*0.28}) {SIEGE BELT};
+\node[reg] at ({(-100+116)*0.28},{(-1+27)*0.28}) {DRAGON-FORTRESS PLAIN};
+\node[reg] at ({(-108+116)*0.28},{(-16+27)*0.28}) {FREE CITIES};
+\node[reg] at ({(-90+116)*0.28},{(-4+27)*0.28}) {GOBLIN WASTES};
+\node[reg] at ({(-81+116)*0.28},{(-15.4+27)*0.28}) {SOUTHERN RANGE};
+\node[reg] at ({(-95+116)*0.28},{(-22.6+27)*0.28}) {SOUTH COAST};
+\node[reg] at ({(-71+116)*0.28},{(-21.2+27)*0.28}) {BARJIY};
+\node[reg] at ({(-73+116)*0.28},{(2.6+27)*0.28}) {DRAGON HIGHLANDS};
+\node[reg] at ({(-66+116)*0.28},{(18.6+27)*0.28}) {ASH ISLE};
+% sites (bible coordinates)
+\foreach \x/\y/\n/\a in {-80.25/13.75/Zhomelonga/east, -84.75/14.75/Sozhozengo/west, -77.75/10.25/Numbagagu/south west,
+ -73.75/10.25/Shegambea/north, -81.8/9.8/Ritromgago/north east, -102.75/-4.75/Iitanii/north, -105.25/-4.75/Insoma/south,
+ -105.25/-14.25/Edhavab/east, -108.25/-12.75/Ngoumigami/north, -93.2/-2.2/Ibrati/north, -92.5/-8.8/Lost temple/south,
+ -76.25/-5.75/Exeomo/north, -68.4/-1.4/Labyrinth/north, -66.2/-4.9/Ingouma/east, -66.25/-11.75/Ixiumu/east,
+ -70/-16.5/Sharjavar/east, -73.75/-19.75/Isdi/south, -77.8/-17.6/Ice fortress/north, -87.75/-24.75/Moelra/east,
+ -87.25/-13.25/Teten/north}
+ { \node[site] at ({(\x+116)*0.28},{(\y+27)*0.28}) {}; \node[sitel,anchor=\a] at ({(\x+116)*0.28},{(\y+27)*0.28}) {\n}; }
+% transitions (section 3)
+\foreach \x/\y/\n in {-101/-8/1, -108.5/-10.5/2, -96.5/-6/3, -84.5/-9/4, -80/-0.5/5, -80.5/-18.6/6, -77.4/-4.6/7,
+ -88/5.5/8, -100/3/9, -68.2/-8/10, -100/-21/11, -114/-11/12, -93/4.5/13, -71.5/-18.5/14, -110/-12/15, -72.5/8.3/16}
+ { \node[tr] at ({(\x+116)*0.28},{(\y+27)*0.28}) {\n}; }
+\end{tikzpicture}
+\caption*{\small W1 by terrain type (0.5\textdegree{} cells; each 4\,$\times$\,4 squares). Faint grid: game slots (row left, column top). White dots: bible sites. Yellow numbers: transitions (section 3). Rivers: Strahler order 2+.}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\tc{EJ} jungle canopy & \tc{JE} jungle edge & \tc{MR} marsh, cenote & \tc{KP} Karana prairie & \tc{KD} Karana dry & \tc{KG} granite highland \\
+\tc{FB} bone field & \tc{RO} Ro dunes & \tc{RC} red canyon & \tc{DL} dread steppe & \tc{DS} dread snow & \tc{NK} Nektulos pine \\
+\tc{LS} lavastorm & \tc{W} inland sea, lake & & & & \\
+\end{tabular}\end{center}
+
+\newpage
+\section{Terrain types and tiles}
+Fill = the one ground covering most of the type (EQ: one texture 45--80\%). Patch = soft blobs inside the fill. Edge = two-material tile set. Props per 40$\times$40 slot are relative; Karana = 1.
+
+\begin{longtable}{@{}p{0.13\linewidth}p{0.85\linewidth}@{}}
+\toprule
+\endhead
+\tc{EJ} \newline Jungle canopy \newline {\scriptsize Emerald Jungle} &
+\sw{405932}\sw{294826}\sw{152F16}\sw{2B321F}\sw{627048}\sw{181914}\sw{88836E}\newline
+Fill: root-laced dark loam (\texttt{junglefloor}): brown-black soil, pale root lines, leaf litter; 3 variants. Patch: moss carpet, black still water. Edge: canopy wall (crowns overhang 1--2 squares past the floor change). Roads: mossy flagstones with root heave (\texttt{improadj}). Props: giant trunks, stranglers, kapok, vine-choked ruin walls, column stumps, pillar shrines. Density 8--10 (densest type; canopy hides the ground). \\[3pt]
+\tc{JE} \newline Jungle edge \newline {\scriptsize EJ west strip; Field of Bone rim} &
+\sw{181C13}\sw{28311F}\sw{3B442E}\sw{4F573C}\sw{9A8E7A}\newline
+Fill: grass over moss (\texttt{pgsg05a}): dull olive-green, damp. Patch: bare loam, root mats. Edge to EJ: canopy wall; to grass: scattered single trees then none. Props: lone broadleaf trees, thicket clumps, dead trees, fallen logs. Density 3--4. \\[3pt]
+\tc{MR} \newline Marsh, cenote \newline {\scriptsize EJ pond; FoB lake shore} &
+\sw{28201E}\sw{011017}\sw{031C2A}\sw{2D4350}\sw{A48057}\newline
+Fill: black water with reed islands. Patch: mud flat, reed bed. Edge: mud lip 1 square, then reeds. Cenotes (Hegemony limestone): round black pools with pale stone rims. Props: reeds, dead snags, hide-pole huts (Siege Belt). Density 2. \\[3pt]
+\tc{KP} \newline Karana prairie \newline {\scriptsize North, West Karana} &
+\sw{444224}\sw{3C4023}\sw{464928}\sw{3A3B21}\sw{18240F}\sw{716B4D}\newline
+Fill: short olive grass (\texttt{pgrass2}, \texttt{xgrassdirt2}): olive-khaki, fine grain, almost flat; 4 low-contrast variants. Patch: brown mud blobs (\texttt{drymud}) 5--15\%. Edge to mud: blob, no rim. Roads: packed tan dirt ribbon, 1 square, straight runs and sharp bends (\texttt{ppath}). Rivers: wide, near-black, brown mud bank 1 square. Farms near cities: hay, fences, scarecrows. Props: lone pines, granite knots, spires, druid rings. Density 1. \\[3pt]
+\tc{KD} \newline Karana dry \newline {\scriptsize South Karana} &
+\sw{4B4629}\sw{454224}\sw{574D2E}\sw{5F4F32}\sw{34402E}\newline
+Fill: KP grass, more yellow. Patch: dry mud and grey dirt (\texttt{grydirt2}) 25--35\%, larger blobs merging into lanes. Edge to KP: dither of blobs, 2--4 squares. Props: sparser trees, camp lean-tos, fire pits, banners (goblin camp-towns), burial mounds. Density 1.5 (camps cluster). \\[3pt]
+\tc{KG} \newline Granite highland \newline {\scriptsize East Karana, Highpass edge} &
+\sw{373E27}\sw{4B543E}\sw{676B57}\sw{8B8B79}\sw{91907F}\sw{554228}\newline
+Fill: pale grey-green lichen granite (\texttt{hhdrock}), dark pits. Patch: grass benches (\texttt{hhdrockgrass}), pebble dirt (\texttt{justdirt}). Edge to grass: crumble (rock breaks into pale chunks over grass, 1--2 squares). Roads: ochre mountain road with pebbles (\texttt{mountrd}), switchbacks. Props: redwoods, slabs, carts at passes. Density 1.5. Walls: granite cliffs bound zones (Karana style). \\[3pt]
+\tc{FB} \newline Bone field \newline {\scriptsize Field of Bone} &
+\sw{A68864}\sw{A8895F}\sw{52573C}\sw{39432D}\sw{171915}\newline
+Fill: pale fine sand (\texttt{pg01a}). Patch: coarse orange sand (\texttt{sg01a}), bone-strewn earth (\texttt{bonefield01a}: bones in olive grit), bleached bone ground (\texttt{fibone01a}), cracked red clay (\texttt{cf01a}). Edge to grass: \texttt{pgsg} (sand into grass, ragged). Props: Joshua-like trees, dead trees, giant ribcages and skulls, bone piles, lizard totems, stone lintels. Dark scrub ring where it meets JE. Density 2; lairs as bone heaps. \\[3pt]
+\tc{RO} \newline Ro dunes \newline {\scriptsize North, South Ro} &
+\sw{AA8A5A}\sw{B28F5F}\sw{9F8252}\sw{8F7444}\sw{BC9666}\newline
+Fill: warm tan sand with soft ripple shading (\texttt{sand}); big low-frequency light/dark blotches (dune faces), not grain. Edge to grass: ragged fringe (\texttt{spg}: grass tufts finger 1--2 squares into sand). Shore: sand straight to green-grey shallows (\texttt{sfs1}) then black. Props: palms only by water, desert tents, sandstone towers, lone rocks. Density 0.3 (Oasis 247 placements: emptiest). \\[3pt]
+\tc{RC} \newline Red canyon \newline {\scriptsize Ro, Oasis walls} &
+\sw{917243}\sw{70582F}\sw{403213}\sw{B28F58}\sw{433211}\newline
+Fill: red-bed clay floor (\texttt{cf01a}, \texttt{cn01b}). Cliff: layered sandstone faces (\texttt{canwall1}) 1--2 squares tall, ledges; foot over grass (\texttt{cpg}). Props: rock towers, talus. Density 0.5. \\[3pt]
+\tc{DL} \newline Dread steppe \newline {\scriptsize Dreadlands} &
+\sw{806D56}\sw{9E8E79}\sw{564E3A}\sw{444B34}\sw{1F201E}\newline
+Fill: cracked tan dirt (\texttt{dreddirt}). Patch: polygon mud plates (\texttt{dredmud}), dry tussock (\texttt{dredgrass}). Edge to KG: crumble; to grass: dither. Ring: dark pine belt (\texttt{pinebr103}) at plateau rims. Props: autumn trees (red-orange \sw{B95614}\sw{694412}\sw{890B07}), grey ruin pillars, standing stones, boulders, giant camps. Density 1.2. \\[3pt]
+\tc{DS} \newline Dread snow \newline {\scriptsize Dreadlands summit} &
+\sw{A8D5E2}\sw{78A1AA}\sw{7CA7B0}\sw{403B29}\sw{101209}\newline
+Fill: pale blue snow (\texttt{dredsnow01}). Patch: ice sheet with cracks (\texttt{iced}). Edge to rock: crisp diagonal (\texttt{drds}: snow over black rock, no dither). Props: black pines, ice boulders. Density 0.4. \\[3pt]
+\tc{NK} \newline Nektulos pine \newline {\scriptsize Nektulos} &
+\sw{1C2B15}\sw{0A1307}\sw{34412B}\sw{2C3A18}\sw{454F42}\sw{657448}\newline
+Fill: deep green grass (\texttt{nwgras1}), bluer and darker than KP. Patch: pale limestone slabs half-eaten by grass (\texttt{nstone}, \texttt{ngks}). Edge to rubble: zigzag (\texttt{ngnr}). Paths: thin dirt line looping between trees (\texttt{npath}). Props: dense dark pines (canopy near-closed), dead pines by rubble, plank bridges. Density 4. \\[3pt]
+\tc{LS} \newline Lavastorm \newline {\scriptsize Lavastorm} &
+\sw{433A42}\sw{352D36}\sw{504750}\sw{241B21}\sw{080503}\sw{FF2200}\sw{FF3600}\newline
+Fill: purple-grey basalt rubble (\texttt{nerrock}). Patch: lava pools, flat bright red-orange, irregular (5--10\%); one lava lake per caldera. Edge lava/rock: 1-square dark crust. Edge to NK: zigzag rubble with dead pines. Props: spires, steam vents, smoke, dead pines, ruined druid ring. Density 0.8. \\[3pt]
+\tc{W} \newline Inland sea, lake \newline {\scriptsize all} &
+\sw{001118}\sw{031D2B}\sw{0C2C41}\sw{103148}\sw{1E4260}\sw{4C582B}\newline
+Deep: near-black blue. Shallows: olive-grey (\texttt{seafloor}), 1--2 squares. Shore takes the neighbour's bank (table 3). Ruin-Seas: drowned towers, causeways. \\
+\bottomrule
+\end{longtable}
+
+\newpage
+\section{Transitions}
+Kinds (EQ): \textbf{blob} soft patches, no rim; \textbf{dither} blobs thinning over a band; \textbf{fringe} tufts fingering across; \textbf{crumble} rock breaking into chunks; \textbf{zigzag} saw-tooth rubble edge; \textbf{diagonal} crisp, high contrast; \textbf{cliff} vertical face, talus at foot; \textbf{bank} mud band; \textbf{beach} sand to shallows; \textbf{canopy} crowns overhang the change. Band in squares. Count = cell edges on the map.
+
+\begin{longtable}{@{}r p{0.12\linewidth} r p{0.13\linewidth} p{0.08\linewidth} r p{0.42\linewidth}@{}}
+\toprule
+\# & Pair & Count & Where & Kind & Band & Look \\ \midrule \endhead
+1 & \tc{KP}--\tc{KD} & 163 & Plain south & dither & 6--10 & Mud blobs grow and merge from 10\% to 35\%; grass yellows. No line. \\
+2 & \tc{KD}--\tc{RO} & 106 & Free Cities & fringe & 2--3 & N.~Ro: grass tufts finger into dune; dune shading starts at once. Hard read, soft edge. \\
+3 & \tc{KD}--\tc{FB} & 70 & Plain/Wastes & dither & 4--8 & Mud patches turn to sand patches (\texttt{pgsg}); first bones and dead trees inside the band. \\
+4 & \tc{FB}--\tc{DL} & 37 & Highland foot & cliff & 1--2 & Red canyon (\tc{RC}) or granite (\tc{KG}) scarp; sand below, cracked dirt above. Ramps at passes only. \\
+5 & \tc{DL}--\tc{KG} & 215 & Highland plateau & crumble & 1--2 & Granite outcrops break up through cracked dirt; commonest edge on W1. \\
+6 & \tc{DL}--\tc{DS} & 45 & Southern Range & diagonal & 0--1 & Snow over black rock, crisp; a black-rock lip 1 square where the snow ends. \\
+7 & \tc{NK}--\tc{LS} & 17 & Exeomo rim & zigzag & 2--3 & Green grass torn off purple rubble; dead pines on the rubble; first lava 3+ squares in. \\
+8 & \tc{EJ}--\tc{JE} & 190 & Hegemony south & canopy & 2--4 & Crowns overhang; trees thin in clumps; moss floor shows between. \\
+9 & \tc{JE}--\tc{KP} & 163 & Plain north & dither & 4--6 & Thickets shrink to lone trees on grass; moss patches to mud patches. \\
+10 & \tc{KG}/\tc{JE}--\tc{W} & 125 & Ruin-Sea shores & beach/cliff & 1--2 & Granite: cliff to water. Jungle: pale sand strip (FoB lake shore \texttt{pg01a}) then shallows. \\
+11 & \tc{KD}--\tc{RC} & 53 & South Coast & cliff & 1--2 & Layered red sandstone face rising out of dry grass (\texttt{cpg}); talus at foot. \\
+12 & \tc{RO}--sea & -- & SW coast & beach & 2--3 & Sand to olive-grey shallows to black; no rocks, no plants. \\
+13 & \tc{EJ}--\tc{MR} & 55 & Hegemony lakes & canopy/bank & 1 & Canopy to a mud lip, then black water and reeds. Cenotes: pale stone rim. \\
+14 & \tc{KG}--\tc{NK} & 83 & Barjiy & crumble & 1--2 & Granite into dark grass; pines start on the first grass square. \\
+15 & \tc{RO}--river & -- & Free Cities rivers & bank & 2--4 & Oasis/N.~Ro: green strip of grass and palms either side of the water, then fringe to dune. \\
+16 & \tc{EJ}--\tc{KG} & 58 & Shegambea hills & crumble & 1 & Granite knolls rising out of canopy; ruins sit on them. \\
+-- & \tc{KP}--\tc{KG} & 24 & West, south & crumble & 1--2 & \texttt{hhdrockgrass}: Karana cliffs. \\
+-- & \tc{JE}--\tc{KG} & 105 & Highland west scarp & crumble & 1--2 & As 16, thinner trees. \\
+-- & \tc{DL}--\tc{KD} & 90 & Range foot, South Coast & dither & 4--6 & Mud blobs dry and crack; grass to tussock. \\
+-- & \tc{DL}--\tc{NK} & 40 & Barjiy, Exeomo & canopy & 2 & Dark pine belt rings the steppe (Dreadlands ring). \\
+-- & \tc{NK}--\tc{W} & 39 & Barjiy lakes, Eyenuma & bank & 0--1 & Grass straight to water (Nektulos river). \\
+-- & \tc{FB}--\tc{MR} & 32 & Wastes sinkholes & bank & 1 & Sand to mud lip to black water; bones at the lip. \\
+\bottomrule
+\end{longtable}
+
+\section{Regions}
+Share = \% of the region's land cells. Slots in the appendix.
+
+\subsection*{The Hegemony \quad {\normalfont\small\tc{EJ}~70 \tc{JE}~23}}
+Model: Emerald Jungle. North coast, limestone, big rivers, cenotes, rain 2--4\,m. Closed canopy; the ground shows only on roads, rivers, clearings. Cities sit in cut clearings with KP lawns. Mossy flagstone river roads. South edge thins to JE (8). Cenotes as MR pools (13). Ritromgago: a pale limestone clearing.
+
+\subsection*{The Shegambea Marches \quad {\normalfont\small\tc{EJ}~90 \tc{KG}~5}}
+Model: Emerald Jungle with its ruin field (vine-choked walls, column stumps, black pond). Jungle hills to the coast; slate and quartzite knolls (16). Densest ruin props on W1; empty city overgrown, not razed.
+
+\subsection*{The Siege Belt \quad {\normalfont\small\tc{KP}~42 \tc{EJ}~29 \tc{KD}~16 \tc{MR}~12}}
+Model: West Karana inland, jungle and marsh at the sea. Coastal MR strip of reed and black water; EJ patches behind; KP behind that. Most-fought coast: earthworks, burned fields (KD patches), ruin stubs.
+
+\subsection*{The Dragon-Fortress Plain \quad {\normalfont\small\tc{KP}~40 \tc{KD}~31 \tc{FB}~15 \tc{JE}~9}}
+Model: North and West Karana. Open olive grass, wide black rivers with mud banks, straight dirt roads. Farms around Iitanii, Chirtavi, Jisrau (WK haystacks, fences). Salted fields at Mii'isib, Uktiw: white-crusted bare patches in KD. Ibrati tomb on the eastern edge. North: JE dither (9). South and east: drier (1, 3).
+
+\subsection*{The Free Cities \quad {\normalfont\small\tc{KD}~65 \tc{RO}~30 \tc{FB}~5}}
+Model: South Karana running into North Ro. Grass dries toward the coast; dunes on the coast and the south-west cape. River strips as Oasis green bands (15). Ngoumigami sunken library: half-buried towers in RO. Edge 2 is the signature view: last grass, then dune.
+
+\subsection*{The Goblin Wastes \quad {\normalfont\small\tc{FB}~84 \tc{MR}~5 \tc{KD}~5}}
+Model: Field of Bone. Pale sand and bone earth, Joshua-like trees, dead trees, giant ribcages at great-beast lairs (record dots). Sinkholes as MR pools (bank). Camp-towns: hide tents, fire pits, totems. Lost temple: pyramids on a cracked clay apron. Rim: dark scrub (JE) north, granite and canyon scarp east (4).
+
+\subsection*{The Southern Range \quad {\normalfont\small\tc{DL}~25 \tc{DS}~19 \tc{JE}~13 \tc{KG}~12}}
+Model: Dreadlands. Highest ground on W1. Cracked-dirt plateaus ringed by dark pine; summit snowfield and ice around the ice fortress (6). Autumn red-orange trees on the slopes; grey ruin pillars; giant camps. Foothill towns (Teten, Nombangom) on KD; jungle on the wet east foot.
+
+\subsection*{The South Coast \quad {\normalfont\small\tc{KD}~28 \tc{KG}~19 \tc{KP}~14 \tc{JE}~12 \tc{DL}~10 \tc{RC}~8}}
+Model: South Karana with East Karana granite and Ro red canyons. Dry hill coast; red-bed sandstone breaks (11) between Migbo and Kajam; marble and schist headlands as KG. Moelra's basin greener (KP, lakes). Colonial ports: stone quays, terraced fields.
+
+\subsection*{Barjiy and the High Road \quad {\normalfont\small\tc{NK}~30 \tc{KG}~26 \tc{W}~15 \tc{DL}~14 \tc{JE}~8}}
+Model: Nektulos with East Karana passes. Coolest land: dark pine on deep grass, many lakes (grass straight to water), granite shoulders (14). The High Road: ochre mountain road with switchbacks (\texttt{mountrd}), stone paving through towns, carts. Sharjavar in a granite pass.
+
+\subsection*{The Dragon Highlands \quad {\normalfont\small\tc{JE}~24 \tc{DL}~22 \tc{KG}~19 \tc{W}~9 \tc{EJ}~7 \tc{NK}~6 \tc{FB}~5}}
+Largest region; five parts.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{West scarp} (slots 4\_7, 6\_7): granite and canyon rise from the Wastes (4). Few ways up.
+\item \textbf{Dry plateau} (4\_8, 5\_7, 6\_8): Dreadlands steppe with granite (5). Great-beast lairs, bones.
+\item \textbf{Exeomo caldera} (5\_8): Lavastorm core (lava lake, basalt rubble, vents) inside a Nektulos pine ring (7). Volcano mine at the vent.
+\item \textbf{Ruin-Sea shores} (5\_9, 5\_10, 6\_10): black inland seas; jungle-edge shores with sand strips, granite cliffs (10). Froglok ruins, drowned Ingouma as towers in the shallows.
+\item \textbf{Labyrinth massif} (4\_9): granite (KG) maze of cliffs and gorges with jungle in the floors.
+\end{itemize}
+
+\subsection*{Ash Isle \quad {\normalfont\small\tc{LS}~71 \tc{EJ}~25}}
+Model: Lavastorm with Emerald Jungle. Volcanic arc island off the north-east: basalt slopes, lava, ash; jungle on the lee shore.
+
+\section{Method}
+Cell classifier, first rule that fits:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Isle north-east: active volcanic \textrightarrow{} LS; jungle \textrightarrow{} EJ; else NK.
+\item Within 0.8\textdegree{} of Exeomo \textrightarrow{} LS; within 1.8\textdegree{} \textrightarrow{} NK.
+\item Lake or swamp: Highlands \textrightarrow{} W, else MR. Siege Belt coast \textrightarrow{} MR.
+\item Southern Range, elevation $\geq$1.4\,km \textrightarrow{} DS; elsewhere $\geq$1.45\,km \textrightarrow{} KG.
+\item Desert: relief $>$0.4\,km or sandstone \textrightarrow{} RC, else RO. Sandstone \textrightarrow{} RC.
+\item Elevation $\geq$0.95\,km, rain $<$1.0\,m \textrightarrow{} DL.
+\item Relief $\geq$0.7\,km on granite, gneiss, quartzite, schist \textrightarrow{} KG.
+\item Temperate forest: elevation $\geq$0.75\,km or $<$21.5\,\textdegree C \textrightarrow{} NK, else KP.
+\item Jungle: rain $\geq$1.6\,m \textrightarrow{} EJ, else JE.
+\item Grassland: Wastes belt (lat $-15$..3, lon $\leq-82$, rain $<$0.95, $(\text{lon}+96.5)+6(0.9-\text{rain})>0$) \textrightarrow{} FB; rain $<$0.42 \textrightarrow{} RO; $<$0.9 \textrightarrow{} KD; else KP.
+\end{enumerate}
+Unsure: the Plain's FB share (the Wastes edge is a rain line, not a mapped border); Ash Isle's LS share (every volcanic-arc cell counted); MR on the Siege Belt coast (bible says marsh; GIS has no swamp there).
+
+\newpage
+\section*{Appendix: slots}
+Top terrain types per slot, \% of land cells ($\geq$8\%). Slots with fewer than 10 land cells left out.
+{\footnotesize
+\begin{longtable}{@{}lll@{}}\toprule Slot & Region & Terrain \\ \midrule \endhead
+\texttt{bz\_1\_5} & Hegemony & \tc{EJ}~79 \\
+\texttt{bz\_1\_6} & Hegemony & \tc{EJ}~87 \\
+\texttt{bz\_1\_7} & Hegemony & \tc{EJ}~93 \\
+\texttt{bz\_1\_9} & Ash Isle & \tc{LS}~100 \\
+\texttt{bz\_1\_10} & Ash Isle & \tc{LS}~54, \tc{EJ}~40 \\
+\texttt{bz\_2\_4} & Hegemony & \tc{JE}~63, \tc{EJ}~23, \tc{NK}~13 \\
+\texttt{bz\_2\_5} & Hegemony & \tc{EJ}~70, \tc{JE}~26 \\
+\texttt{bz\_2\_6} & Hegemony & \tc{EJ}~89, \tc{JE}~9 \\
+\texttt{bz\_2\_7} & Hegemony & \tc{EJ}~100 \\
+\texttt{bz\_2\_8} & Shegambea Marches & \tc{EJ}~100 \\
+\texttt{bz\_3\_3} & Plain & \tc{EJ}~68, \tc{JE}~31 \\
+\texttt{bz\_3\_4} & Hegemony & \tc{EJ}~40, \tc{JE}~40, \tc{KP}~8 \\
+\texttt{bz\_3\_5} & Hegemony & \tc{JE}~43, \tc{MR}~31, \tc{EJ}~9 \\
+\texttt{bz\_3\_6} & Hegemony & \tc{JE}~95 \\
+\texttt{bz\_3\_7} & Highlands & \tc{EJ}~68, \tc{JE}~32 \\
+\texttt{bz\_3\_8} & Shegambea Marches & \tc{EJ}~81, \tc{JE}~13 \\
+\texttt{bz\_3\_9} & Shegambea Marches & \tc{EJ}~63, \tc{KG}~35 \\
+\texttt{bz\_3\_10} & Highlands & \tc{KG}~90 \\
+\texttt{bz\_4\_2} & Siege Belt & \tc{KD}~29, \tc{KP}~29, \tc{MR}~22 \\
+\texttt{bz\_4\_3} & Plain & \tc{KD}~64, \tc{KP}~16, \tc{FB}~13 \\
+\texttt{bz\_4\_4} & Goblin Wastes & \tc{FB}~99 \\
+\texttt{bz\_4\_5} & Goblin Wastes & \tc{FB}~90 \\
+\texttt{bz\_4\_6} & Goblin Wastes & \tc{FB}~57, \tc{JE}~19, \tc{MR}~12 \\
+\texttt{bz\_4\_7} & Highlands & \tc{JE}~57, \tc{KD}~23, \tc{KP}~13 \\
+\texttt{bz\_4\_8} & Highlands & \tc{DL}~43, \tc{JE}~31, \tc{KG}~15 \\
+\texttt{bz\_4\_9} & Highlands & \tc{DL}~31, \tc{JE}~23, \tc{KG}~23 \\
+\texttt{bz\_4\_10} & Highlands & \tc{JE}~60, \tc{KG}~17, \tc{W}~10 \\
+\texttt{bz\_4\_11} & Highlands & \tc{KG}~87, \tc{NK}~9 \\
+\texttt{bz\_5\_1} & Siege Belt & \tc{KP}~40, \tc{EJ}~38, \tc{MR}~19 \\
+\texttt{bz\_5\_2} & Siege Belt & \tc{KP}~64, \tc{EJ}~31 \\
+\texttt{bz\_5\_3} & Plain & \tc{KP}~95 \\
+\texttt{bz\_5\_4} & Goblin Wastes & \tc{FB}~81, \tc{KP}~17 \\
+\texttt{bz\_5\_5} & Goblin Wastes & \tc{FB}~100 \\
+\texttt{bz\_5\_6} & Goblin Wastes & \tc{FB}~97 \\
+\texttt{bz\_5\_7} & Highlands & \tc{DL}~87 \\
+\texttt{bz\_5\_8} & Highlands & \tc{DL}~57, \tc{NK}~25, \tc{LS}~9 \\
+\texttt{bz\_5\_9} & Highlands & \tc{DL}~41, \tc{W}~28, \tc{RC}~15 \\
+\texttt{bz\_5\_10} & Highlands & \tc{W}~63, \tc{JE}~16, \tc{DL}~12 \\
+\texttt{bz\_5\_11} & Highlands & \tc{KG}~80, \tc{NK}~8 \\
+\texttt{bz\_6\_0} & Free Cities & \tc{RO}~58, \tc{KD}~26, \tc{KP}~12 \\
+\texttt{bz\_6\_1} & Free Cities & \tc{RO}~49, \tc{KD}~43, \tc{KP}~8 \\
+\texttt{bz\_6\_2} & Free Cities & \tc{KD}~64, \tc{RO}~23, \tc{KP}~12 \\
+\texttt{bz\_6\_3} & Plain & \tc{KD}~82, \tc{KP}~10, \tc{FB}~8 \\
+\texttt{bz\_6\_4} & Goblin Wastes & \tc{FB}~94 \\
+\texttt{bz\_6\_5} & Goblin Wastes & \tc{FB}~92 \\
+\texttt{bz\_6\_6} & Goblin Wastes & \tc{FB}~90, \tc{DL}~10 \\
+\texttt{bz\_6\_7} & Highlands & \tc{DL}~33, \tc{KG}~29, \tc{JE}~28 \\
+\texttt{bz\_6\_8} & Highlands & \tc{DL}~50, \tc{JE}~21, \tc{KG}~15 \\
+\texttt{bz\_6\_9} & Highlands & \tc{JE}~35, \tc{NK}~34, \tc{DL}~9 \\
+\texttt{bz\_6\_10} & Highlands & \tc{KG}~52, \tc{W}~28, \tc{NK}~13 \\
+\texttt{bz\_7\_0} & Free Cities & \tc{RO}~100 \\
+\texttt{bz\_7\_1} & Free Cities & \tc{RO}~60, \tc{KD}~40 \\
+\texttt{bz\_7\_2} & Free Cities & \tc{KD}~93 \\
+\texttt{bz\_7\_3} & Free Cities & \tc{KD}~88, \tc{FB}~12 \\
+\texttt{bz\_7\_4} & Goblin Wastes & \tc{FB}~50, \tc{KD}~48 \\
+\texttt{bz\_7\_5} & Goblin Wastes & \tc{FB}~50, \tc{KP}~18, \tc{JE}~17 \\
+\texttt{bz\_7\_6} & Southern Range & \tc{FB}~40, \tc{DL}~19, \tc{KD}~16 \\
+\texttt{bz\_7\_7} & Southern Range & \tc{JE}~26, \tc{DS}~23, \tc{DL}~21 \\
+\texttt{bz\_7\_8} & Barjiy & \tc{EJ}~30, \tc{JE}~28, \tc{NK}~21 \\
+\texttt{bz\_7\_9} & Barjiy & \tc{NK}~64, \tc{W}~24, \tc{KG}~9 \\
+\texttt{bz\_7\_10} & Highlands & \tc{KG}~67, \tc{NK}~16, \tc{W}~13 \\
+\texttt{bz\_8\_1} & South Coast & \tc{RO}~43, \tc{KD}~42 \\
+\texttt{bz\_8\_2} & South Coast & \tc{KD}~67, \tc{RC}~10, \tc{KG}~10 \\
+\texttt{bz\_8\_3} & South Coast & \tc{KD}~44, \tc{RC}~29, \tc{DL}~23 \\
+\texttt{bz\_8\_4} & South Coast & \tc{KD}~64, \tc{KP}~17, \tc{RC}~9 \\
+\texttt{bz\_8\_5} & South Coast & \tc{KP}~49, \tc{JE}~42 \\
+\texttt{bz\_8\_6} & South Coast & \tc{KG}~32, \tc{JE}~29, \tc{KP}~12 \\
+\texttt{bz\_8\_7} & Southern Range & \tc{KG}~41, \tc{DS}~21, \tc{DL}~21 \\
+\texttt{bz\_8\_8} & Barjiy & \tc{KG}~40, \tc{DL}~23, \tc{NK}~12 \\
+\texttt{bz\_8\_9} & Barjiy & \tc{DL}~39, \tc{W}~30, \tc{KG}~28 \\
+\texttt{bz\_9\_2} & South Coast & \tc{KG}~38, \tc{DL}~33, \tc{RC}~16 \\
+\texttt{bz\_9\_3} & South Coast & \tc{KG}~60, \tc{DL}~23, \tc{KD}~9 \\
+\texttt{bz\_9\_4} & South Coast & \tc{KD}~44, \tc{JE}~24, \tc{KP}~16 \\
+\texttt{bz\_9\_5} & South Coast & \tc{MR}~32, \tc{KD}~20, \tc{JE}~16 \\
+\texttt{bz\_9\_6} & South Coast & \tc{KG}~62, \tc{DL}~29 \\
+\bottomrule\end{longtable}}
+\end{document}
