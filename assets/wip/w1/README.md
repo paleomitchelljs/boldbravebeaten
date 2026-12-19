@@ -146,6 +146,11 @@ Wired:
 (drops `reeds`, `marsh` from `sheets.json`; ~50 sheets differ), and `grade.py` then grades the hand-toned `thorn`,
 `snow`, `glass`, `ice`. Reverted; only citywall's outputs kept, their hashes added to `graded.json`. Don't run either
 over the whole set until fixed.
+Fixed 2026-12-19 (F9): not a bug in either tool. The committed plain sheets were graded and toned after plaining
+(grade.py, then earthgrade, relift, reground) and 7 sources retired, so no run reproduces them, and 187 sheets no
+longer match `graded.json`'s hashes. Both tools are now safe by default: `grade.py` lists and stops (`--go`, `--only`,
+`--baseline`); `plaingrounds.py` writes a changed sheet as `<name>.new.png` (`--force` to overwrite) and keeps
+`sheets.json`'s other entries.
 
 ## World phase 2, cities, doors, sarnak, cenote (2026-11-29; balance 7217 -> 6952, 265, all ours)
 

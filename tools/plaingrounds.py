@@ -10,6 +10,9 @@
 # sheet or tile}} (paths from the repo; a sheet's -cut sheet beside it is done too). It writes only the sheets it
 # changed, and lists them in <out>/sheets.json (old path: new, from the tileset's dir) for the tileset to point at.
 # Sources are never written: run it again after changing a source or a threshold.
+# ISSUES F9: the committed plain sheets are the truth: they were graded and toned after (grade.py, earthgrade.py,
+# relift.py ...) and some sources retired, so a run reproduces none of them. A sheet already in <out> that comes out
+# different is written beside it as <name>.new.png unless --force; sheets.json keeps the entries it did not remake.
 import sys, json, colorsys, os
 from collections import deque
 from PIL import Image
@@ -123,7 +126,7 @@ def split(path, x0, y0, w, h):
             out.append(im.crop((min(xs), min(ys), max(xs) + 1, max(ys) + 1)))
     return out
 
-def main(cfg_path):
+def main(cfg_path, force=False):
     cfg = json.load(open(cfg_path))
     grounds = {}
     for name, g in cfg['grounds'].items():
@@ -159,9 +162,16 @@ def main(cfg_path):
         for q, sfx in zip(pair, ('', '-cut')):
             if q not in done: continue
             dst = os.path.join(cfg['out'], outname[:-4] + sfx + '.png')
+            if os.path.exists(dst) and not force:
+                old = Image.open(dst).convert('RGBA')
+                if old.size == done[q][0].size and old.tobytes() == done[q][0].tobytes(): plained[q] = dst; continue
+                dst = dst[:-4] + '.new.png'
             done[q][0].save(dst, optimize=True); plained[q] = dst
             print(f'{dst}: {done[q][1]} pixels')
-    json.dump({os.path.relpath(k, cfg['dir']): os.path.relpath(v, cfg['dir']) for k, v in plained.items()}, open(os.path.join(cfg['out'], 'sheets.json'), 'w'), indent=1)
+    sj = os.path.join(cfg['out'], 'sheets.json')
+    listed = json.load(open(sj)) if os.path.exists(sj) else {}
+    listed.update({os.path.relpath(k, cfg['dir']): os.path.relpath(v, cfg['dir']) for k, v in plained.items() if not v.endswith('.new.png')})
+    json.dump(listed, open(sj, 'w'), indent=1)
     # The decor sheet: per ground, its sprites then its patches, in one row each; the tileset entries to paste.
     rows = []
     for name, g in grounds.items():
@@ -184,4 +194,4 @@ def main(cfg_path):
     print(f"{cfg['decor']}: {len(rows)} grounds; pieces in {cfg['decor'][:-4]}.json")
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1], '--force' in sys.argv)

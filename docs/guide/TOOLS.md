@@ -26,7 +26,7 @@
 - After editing `assets/world/cities.yaml`: full `node tools/citygen.js` (not `--only`: names shift), `buildings.py` per
   town (`for t in moelra muulautlu edhavab insoma ixiumu sozhozengo zhomelonga iitanii isdi; do ~/.venvs/worldsim/bin/python
   tools/buildings.py assets/wip/cities/$t-buildings.json; done`), worldgen, `node tools/bundle.js`.
-- Don't run `plaingrounds.py`/`grade.py` over the whole w1 set (they no longer reproduce the committed sheets).
+- `grade.py` lists and stops unless `--go`/`--only`/`--baseline`; `plaingrounds.py` writes changed sheets as `.new.png` unless `--force` (F9: the committed sheets are post-grade; nothing reproduces them).
 - `node tools/sitegaps.js [--min 4]`: town stamps in `w1-layout.yaml` closer than `--min` squares edge to edge.
 - `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`.
 - Python with Pillow: `~/.venvs/worldsim/bin/python` (Homebrew `python3` has none).
