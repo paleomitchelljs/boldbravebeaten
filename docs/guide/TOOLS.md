@@ -17,6 +17,7 @@
 ## World
 - `node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json]` -> `data/outdoors.yaml`,
   `assets/world/w1-gaps.md`. Method: `docs/world/METHOD.md`.
+- `~/.venvs/worldsim/bin/python tools/w1plan.py`: region plan types per cell (bible GIS, local) -> `assets/world/w1-plan.csv`; then worldgen.
 - `node tools/worldpage.js w.json out.html`: the world preview page (`--json` of worldgen; reference
   `notes/bible/gis/preview-ref.json`, local; register from `OVERWORLD.md`). Template `tools/worldpage.html`.
 - `python3 tools/w1cells.py` -> `assets/world/w1-cells.csv` (needs `docs/reference_world/`, local).

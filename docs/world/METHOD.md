@@ -6,6 +6,7 @@ Rewritten 2026-11-30 (PLAN 3.9). History: `git log -- docs/world/METHOD.md`.
 | File | What |
 |---|---|
 | `assets/world/w1-cells.csv` | Reference world's 0.5° cells over W1 (`tools/w1cells.py`): land, elevation, biome, Strahler order, lakes, swamp, relief, aridity, temperature. |
+| `assets/world/w1-plan.csv` | Region plan type per cell (`tools/w1plan.py` from the bible GIS; `docs/world/region_plan.tex`). |
 | `assets/world/w1-layout.yaml` | Grid, terrain settings, regions (G J H D: letters, looks, scatter, herds, wander), `bands:` (game regions), sites, roads, `ferries:`, `keep:`, `overlays:`, `gaps:`. |
 | `assets/world/towns/<id>.yaml` | Street-plan stamps from `tools/citygen.js` (`assets/world/cities.yaml` `stamp:`). |
 | `data/places.yaml` | Town records (locations, services) that sites name with `town.record` or `town.plan`. |
@@ -21,8 +22,10 @@ Rewritten 2026-11-30 (PLAN 3.9). History: `git log -- docs/world/METHOD.md`.
    dry grass by aridity; canopy in 2 × 2 masses only.
 2. Canyons: passes and gorges carved into raised rock, sealed.
 3. Sites: stamps (towns from `makeTown` or a plan, mazes, marks), `fitLand` under each, `town.margin` of plain ground.
-4. `keep:` places copied from the old output; `bands:` (thorn, snow, glacier, ice, dunes, salt, cenotes, sinkholes;
-   Frost Line `terrain.frost`).
+4. `keep:` places copied from the old output; `bands:` (snow, glacier, ice, coast dunes, salt, cenotes, sinkholes;
+   Frost Line `terrain.frost`). Plan (`plan:`): each square's type (its region set by it in pass 1) resets open ground
+   to the type's fill, or its patch in noise blobs ≥ `patch.clear` squares from another type; hills open; swamp only in
+   `wet` types; mesa/chalk only where `blocks` keeps them.
 5. Falls, roads (cheapest path from each gate; fords, bridges), ferry landings.
 6. Overlays; then until still: diagonals fixed, each place one piece, every place reached from the first start.
 7. Ways across place edges (`edge: true` stairs), levels (multi-source from `homes:`, door `pockets`), wanderers and

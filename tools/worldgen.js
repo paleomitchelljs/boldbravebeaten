@@ -74,6 +74,20 @@ for (const k of continent) {
   c.wetS = c.elev < (SWP.below ?? 0.2) && c.relief < (SWP.relief ?? 0.3) && (c.arid > (SWP.wet ?? 1) || big >= (SWP.river ?? 3)) ? 1 : 0;
 }
 const landAt = (lon, lat) => { const k = cellIdx(lon, lat); return continent.has(k) ? cells.get(k) : null; };
+// The region plan (docs/world/region_plan.tex; the layout's `plan:`): a terrain type for each cell (tools/w1plan.py). A
+// square's type sets its region and, after the bands, its open ground: one fill and at most one patch ground in broad
+// blobs, so a view holds few grounds and they agree (no grass on the lava).
+const PLAN = L.plan || null, PTYPES = PLAN ? Object.keys(PLAN.types) : [];
+const planCells = new Map();
+if (PLAN) for (const line of fs.readFileSync(path.resolve(repo, PLAN.cells), 'utf8').trim().split('\n').slice(1)) {
+  const [lo, la, ty] = line.split(','); const ti = PTYPES.indexOf(ty); if (ti >= 0) planCells.set(cellIdx(+lo, +la), ti);
+}
+// The type at a point: its cell's, else the commonest of the eight round it (a coast's sea cell).
+const planAt = (lon, lat) => {
+  const k = cellIdx(lon, lat); if (planCells.has(k)) return planCells.get(k);
+  const n = {}; for (const d of [1, -1, 720, -720, 721, 719, -721, -719]) { const t = planCells.get(k + d); if (t != null) n[t] = (n[t] || 0) + 1; }
+  const best = Object.entries(n).sort((a, b) => b[1] - a[1])[0]; return best ? +best[0] : -1;
+};
 // A value interpolated between cell centres (smooth fields for relief and the regions).
 function field(lon, lat, key) {
   const x = (lon + 180) / 0.5 - 0.5, y = (90 - lat) / 0.5 - 0.5, ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
@@ -124,6 +138,7 @@ const FIX = new Uint8Array(GW * GH);          // stamped: later passes leave it
 const ELEV = new Float32Array(GW * GH);       // height (km) with the upland's noise, as the classes were decided by
 const FROST = new Uint8Array(GW * GH);        // above the Frost Line (a `bands` frost rule laid it)
 const CH = new Array(GW * GH).fill(null);     // letters, once decided
+const PLANT = new Int8Array(GW * GH).fill(-1); // the plan's type (index into PTYPES), -1 none
 const I = (x, y) => y * GW + x;
 const WARP = 0.35, WF = 0.8;                  // degrees of warp, and its wavelength in degrees
 for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
@@ -149,6 +164,11 @@ for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
   let reg = z.over.region || (dn > 0.5 ? 'D' : jn > 0.5 ? 'J' : 'G');
   // Above the upland's height the land is highland (H): its own grass, pines and lakes with stony shores.
   if (!z.over.region && reg !== 'D' && RG.H && el > (UP.elev ?? 0.75)) reg = 'H';
+  if (PLAN) {
+    const pn = PLAN.noise ?? 0.25, pt = planAt(wl + (fbm(lon * 3, lat * 3, 71) - 0.5) * 2 * pn, wt + (fbm(lon * 3, lat * 3, 72) - 0.5) * 2 * pn);
+    PLANT[I(gx, gy)] = pt;
+    if (pt >= 0 && !z.over.region) reg = PLAN.types[PTYPES[pt]].region;
+  }
   REG[I(gx, gy)] = reg; ELEV[I(gx, gy)] = el;
   // Lakes by the cells' lake share interpolated, with a fine noise: a lake of one cell is a rounded pond, not a block.
   if (field(wl, wt, 'lake') + (fbm(lon * 6, lat * 6, 61) - 0.5) * 0.4 > 0.42) { CLS[I(gx, gy)] = 'lake'; continue; }
@@ -199,6 +219,21 @@ for (let pass = 0; pass < 2; pass++) {
     const z = zoneAt(gx, gy); if (z && cnt >= 6 && best !== REG[I(gx, gy)] && !z.over.region) next[I(gx, gy)] = best;
   }
   for (let i = 0; i < REG.length; i++) REG[i] = next[i];
+}
+// The plan's types smoothed as the regions are (six of eight neighbours), then each square's region its type's.
+if (PLAN) {
+  for (let pass = 0; pass < 3; pass++) {
+    const next = PLANT.slice();
+    for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+      if (PLANT[I(gx, gy)] < 0) continue;
+      const n = {};
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) { const t = PLANT[I(gx + dx, gy + dy)]; if (t >= 0) n[t] = (n[t] || 0) + 1; }
+      const best = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+      if (best && best[1] >= 6 && +best[0] !== PLANT[I(gx, gy)]) next[I(gx, gy)] = +best[0];
+    }
+    PLANT.set(next);
+  }
+  for (let i = 0; i < GW * GH; i++) { const z = zoneAt(i % GW, Math.floor(i / GW)); if (PLANT[i] >= 0 && z && !z.over.region) REG[i] = PLAN.types[PTYPES[PLANT[i]]].region; }
 }
 // Mountains of a few squares are hills (a lone crag of grey rock in the grass reads as a mistake).
 {
@@ -1276,6 +1311,48 @@ BANDS.forEach((b, bi) => {
 }
 for (const l of bandLog) console.log('band ' + l);
 
+// ---- The plan's ground (the layout's `plan.types`) ---------------------------------------------------------------------
+// Each square of open ground takes its type's `fill`, or its `patch` ([class, letter, share]) where a broad noise falls
+// under the share, so patches are blobs several squares across. Woods keep their trees on the fill; hills are open
+// ground (no green hillside in the dunes); swamp stays only in a `wet` type. `blocks`: the cliff sets (mesa, chalk) that stay; others go to
+// the fill, block by block. Stamped squares, canyon walls, calderas' rims, water, rock, roads, snow and salt stay; sand
+// and dunes stay on the coast (`terrain`'s beach).
+if (PLAN) {
+  const OPEN = new Set(PLAN.open || []), BLOCKS = new Set(['mesa', 'chalk']), WET = new Set(['swamp', 'swampgrass']);
+  const PS = PLAN.patch || {}, scale = PS.scale ?? 9, clear = PS.clear ?? 5;
+  // Squares from the nearest edge between types (four-way, up to `patch.clear`): no patch nearer an edge than that, so
+  // where two types meet there are two grounds, not four.
+  const EDGE = new Uint8Array(GW * GH).fill(255), q = [];
+  for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+    const i = I(gx, gy), t = PLANT[i]; if (t < 0) continue;
+    if (NEAR4.some(([dx, dy]) => { const x = gx + dx, y = gy + dy; return x >= 0 && y >= 0 && x < GW && y < GH && PLANT[I(x, y)] >= 0 && PLANT[I(x, y)] !== t; })) { EDGE[i] = 0; q.push(i); }
+  }
+  for (let h = 0; h < q.length; h++) { const i = q[h], x = i % GW, y = Math.floor(i / GW); if (EDGE[i] >= clear) continue;
+    for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (EDGE[j] > EDGE[i] + 1) { EDGE[j] = EDGE[i] + 1; q.push(j); } } }
+  const count = {};
+  for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+    const i = I(gx, gy), t = PLANT[i]; if (t < 0 || !zoneAt(gx, gy) || FIX[i] || SEAL[i] || RIM[i]) continue;
+    const T = PLAN.types[PTYPES[t]], k = CLS[i];
+    const fill = () => { CLS[i] = T.fill[0]; CH[i] = T.fill[1]; };
+    const pick = () => {
+      if (T.patch && EDGE[i] >= clear && fbm(gx / scale, gy / scale, 700 + t, 2) < 0.5 + (T.patch[2] - 0.5) * (PS.spread ?? 0.45)) { CLS[i] = T.patch[0]; CH[i] = T.patch[1]; }
+      else fill();
+      count[PTYPES[t]] = (count[PTYPES[t]] || 0) + 1;
+    };
+    if (BLOCKS.has(k)) {
+      // The block's type is its top-left square's: a block goes or stays whole.
+      const bt = PLANT[I(gx & ~1, gy & ~1)]; if (bt >= 0 && !(PLAN.types[PTYPES[bt]].blocks || []).includes(k)) { CLS[i] = PLAN.types[PTYPES[bt]].fill[0]; CH[i] = PLAN.types[PTYPES[bt]].fill[1]; }
+      continue;
+    }
+    if (k === 'woods') { CH[i] = T.fill[1]; continue; }
+    if (PLAIN[i]) { if (OPEN.has(k) || k === 'hill' || WET.has(k)) fill(); continue; }
+    if ((k === 'sand' && COAST[i] <= 2) || (k === 'dune' && COAST[i] <= 6)) continue;
+    if (OPEN.has(k) || k === 'hill' || (!T.wet && WET.has(k))) pick();
+    else if (WET.has(k)) CH[i] = chOf(i, k);
+  }
+  console.log('plan: ' + Object.entries(count).map(([k, v]) => `${k} ${v}`).join(', '));
+}
+
 // ---- Falls: where a river or a stream drops `terrain.falls.drop` km or more from one cell to the next, flowing south (the
 // cascade's art falls down the screen), a waterfall on its square where the land is halfway down, in a notch of cliff
 // two squares either side and two up; none within `apart` squares of another.
@@ -1857,7 +1934,8 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
   const z = zoneAt(gx, gy), i = I(gx, gy); if (!z || FIX[i] || DECAL[i]) continue;
   const ex = gx % N, ey = gy % N; if (ex < 1 || ey < 1 || ex > N - 2 || ey > N - 2) continue;
   const c = CH[i], cl = CLS[i], reg = REG[i], zsc = ZONEID[i] >= 0 ? BANDS[ZONEID[i]].scatter : null;
-  const sc = zsc ? Object.assign({}, RG[reg].scatter, zsc) : (RG[reg].scatter || {});
+  const psc = PLANT[i] >= 0 ? PLAN.types[PTYPES[PLANT[i]]].scatter : null;
+  const sc = Object.assign({}, RG[reg].scatter, zsc || {}, psc || {});
   // `coast`: rocks in the sea or a lake one square off the land (ART-IMPROVEMENT.md B4), nothing stamped round them.
   if ((cl === 'ocean' || cl === 'lake') && sc.coast && !FROST[i]) {
     const land = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => walkCh(CH[I(gx + dx, gy + dy)]) && !['stream', 'ford', 'bridge'].includes(CLS[I(gx + dx, gy + dy)]));

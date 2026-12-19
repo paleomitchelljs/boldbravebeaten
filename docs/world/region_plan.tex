@@ -51,7 +51,7 @@
 Land & Bible GIS cells (0.5\textdegree): biome, elevation, relief, precipitation, temperature, lakes, swamp, rivers, surface rock. \\
 Regions & Bible brief, section 4 (ten game regions) plus the volcanic isle north-east (Ash-Bay). \\
 Looks & EQ synopses (client textures, palettes, objects, layouts): North, South, East, West Karana; Dreadlands; North Ro, South Ro, Oasis of Marr; Emerald Jungle; Nektulos; Lavastorm; Field of Bone. \\
-Slots & \texttt{bz\_<row>\_<col>}: row $\lfloor(22.5-\text{lat})/5\rfloor$, col $\lfloor(\text{lon}+117.5)/5\rfloor$ (OVERWORLD.md). 40 squares a slot side; a GIS cell is 4 squares. \\
+Slots & \texttt{bz\_<row>\_<col>}: row $\lfloor(22.5-\text{lat})/5\rfloor$, col $\lfloor(\text{lon}+117.5)/5\rfloor$ (OVERWORLD.md). 64 squares a slot side; a GIS cell is 6.4 squares. \\
 Not used & The game's current tiles, ground sheets, worldgen code. \\
 \bottomrule\end{tabular}
 
@@ -1510,7 +1510,7 @@ Not used & The game's current tiles, ground sheets, worldgen code. \\
  -88/5.5/8, -100/3/9, -68.2/-8/10, -100/-21/11, -114/-11/12, -93/4.5/13, -71.5/-18.5/14, -110/-12/15, -72.5/8.3/16}
  { \node[tr] at ({(\x+116)*0.28},{(\y+27)*0.28}) {\n}; }
 \end{tikzpicture}
-\caption*{\small W1 by terrain type (0.5\textdegree{} cells; each 4\,$\times$\,4 squares). Faint grid: game slots (row left, column top). White dots: bible sites. Yellow numbers: transitions (section 3). Rivers: Strahler order 2+.}
+\caption*{\small W1 by terrain type (0.5\textdegree{} cells; each 6.4\,$\times$\,6.4 squares). Faint grid: game slots (row left, column top). White dots: bible sites. Yellow numbers: transitions (section 3). Rivers: Strahler order 2+.}
 \end{figure}
 
 \begin{center}\small
@@ -1522,7 +1522,7 @@ Not used & The game's current tiles, ground sheets, worldgen code. \\
 
 \newpage
 \section{Terrain types and tiles}
-Fill = the one ground covering most of the type (EQ: one texture 45--80\%). Patch = soft blobs inside the fill. Edge = two-material tile set. Props per 40$\times$40 slot are relative; Karana = 1.
+Fill = the one ground covering most of the type (EQ: one texture 45--80\%). Patch = soft blobs inside the fill. Edge = two-material tile set. Props per 64$\times$64 slot are relative; Karana = 1.
 
 \begin{longtable}{@{}p{0.13\linewidth}p{0.85\linewidth}@{}}
 \toprule
@@ -1646,6 +1646,9 @@ Largest region; five parts.
 
 \subsection*{Ash Isle \quad {\normalfont\small\tc{LS}~71 \tc{EJ}~25}}
 Model: Lavastorm with Emerald Jungle. Volcanic arc island off the north-east: basalt slopes, lava, ash; jungle on the lee shore.
+
+\section{In the game (2026-12-19)}
+Built: \texttt{tools/w1plan.py} writes \texttt{assets/world/w1-plan.csv} (these rules, a cell majority filter, Exeomo LS to 2.3\textdegree{} and NK to 3.1\textdegree); \texttt{tools/worldgen.js} \texttt{plan:} sets region and open ground per type. Not built: lava pools, cenote rims as MR, oasis strips (15), shore sand strips (10); EQ-specific grounds (Karana mud, Nektulos grass, bone earth) use the nearest existing sheets.
 
 \section{Method}
 Cell classifier, first rule that fits:

@@ -4,6 +4,8 @@ The user, 2026-12-16: retile and redecorate the overworld after 22 EverQuest zon
 (`~/Dropbox/Personal/eq/zones/synopses/`, local). Zone = a worldgen band (`w1-layout.yaml`, `z_*`) over the nearest slots:
 ground rules plus its own prop `scatter`. No impassable groves. Budget ≤ 500; spent 216 (balance 744 to 528).
 
+Ground (2026-12-19): the region plan's (`plan:`, `docs/world/region_plan.tex`); the zones keep their props only.
+
 ## Mapping
 | EQ zone | Slots | Ground | Props (new in bold) | EQ density¹ |
 |---|---|---|---|---|
