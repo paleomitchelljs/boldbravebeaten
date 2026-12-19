@@ -484,9 +484,10 @@ test('tilemap: 47-case floor shading; walls are a cap row over a face row, lit o
 
 test('feat trees: every feat of every tree has a place on the graph, and no two nodes overlap', () => {
   // At full width, and with the cards narrowed to fit a small window.
-  for (const W of [132, 92]) for (const t of B.DATA.TREES) {
+  // Side by side at full width and narrowed; stacked branch under branch (a phone).
+  for (const [W, stack] of [[132, false], [92, false], [132, true], [92, true]]) for (const t of B.DATA.TREES) {
     const feats = Object.values(B.DATA.FEATS).filter((f) => f.tree === t.id);
-    const L = UI.FeatTree.layout(t, feats, W);
+    const L = UI.FeatTree.layout(t, feats, W, stack);
     const ps = feats.map((f) => [f.id, L.pos[f.id]]);
     for (const [id, p] of ps) assert.ok(p && p.x >= 0 && p.y >= 0 && p.x < L.width && p.y < L.height, `${t.id}.${id}`);
     for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {

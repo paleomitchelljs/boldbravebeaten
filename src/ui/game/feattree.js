@@ -47,7 +47,9 @@
 
   // Rows and columns. A feat's row is the tier its first rank needs, pushed down below anything in its branch it
   // requires; feats sharing a branch and a row sit side by side.
-  function layout(tree, feats, W) {
+  // `stack` (a phone: the branches side by side are wider than the window at the narrowest cards): each branch under
+  // the one before, its own head and tier rows (ISSUES F16).
+  function layout(tree, feats, W, stack) {
     W = W || WMAX;
     const shown = new Set(feats.map((f) => f.id));
     const byId = {};
@@ -70,6 +72,27 @@
     let x = AXIS + PAD, rows = 0;
     const top = PAD + (root.length ? H + GY : 0) + HEAD;
     const heads = [];
+    if (stack) {
+      const axis = [];
+      let y = top, width = AXIS + PAD * 2 + root.length * (W + GX) - GX;
+      for (const { b, feats: fs } of branches) {
+        const cells = {};
+        for (const f of fs) (cells[rowOf(f)] = cells[rowOf(f)] || []).push(f);
+        const used = Object.keys(cells).map(Number).sort((p, q) => p - q);
+        const wide = Math.max(1, ...Object.values(cells).map((l) => l.length));
+        const span = wide * W + (wide - 1) * GX;
+        heads.push({ b, x: AXIS + PAD, y: y - HEAD, w: span, n: fs.length });
+        used.forEach((r, k) => {
+          const list = cells[r], off = (span - (list.length * W + (list.length - 1) * GX)) / 2, ry = y + k * (H + GY);
+          list.forEach((f, i) => { pos[f.id] = { x: AXIS + PAD + off + i * (W + GX), y: ry }; });
+          axis.push({ y: ry, r });
+        });
+        width = Math.max(width, AXIS + PAD * 2 + span);
+        y += used.length * (H + GY) + HEAD;
+      }
+      root.forEach((f, i) => { pos[f.id] = { x: AXIS + PAD + i * (W + GX), y: PAD }; });
+      return { W, pos, heads, top, rows: 0, axis, width, height: y - HEAD - GY + PAD, shown, rootY: root.length ? PAD : null, stack: true };
+    }
     for (const { b, feats: fs } of branches) {
       const cells = {};
       for (const f of fs) (cells[rowOf(f)] = cells[rowOf(f)] || []).push(f);
@@ -92,6 +115,8 @@
   // cards (ISSUES F16: lines ran behind them). Returns the path's points (a curve: 2).
   const crosses = (r, x0, x1, y0, y1, W) => r.x < Math.max(x0, x1) && r.x + W > Math.min(x0, x1) && r.y < Math.max(y0, y1) && r.y + H > Math.min(y0, y1);
   function route(a, b, W, cards) {
+    // Stacked (a phone), a need can sit below what needs it: joined bottom of the upper to top of the lower.
+    if (a.y > b.y) return route(b, a, W, cards).reverse();
     const x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y;
     const others = cards.filter((r) => r !== a && r !== b);
     if (!others.some((r) => crosses(r, x1 - 2, x2 + 2, y1, y2, W) || crosses(r, x2 - 2, x1 + 2, y1, y2, W))) return [[x1, y1], [x2, y2]];
@@ -131,6 +156,7 @@
     let L = layout(tree, feats);
     if (room && L.width > room) L = layout(tree, feats, Math.max(WMIN, Math.floor(WMAX * (room / L.width))));
     if (room && L.width > room) L = layout(tree, feats, WMIN);
+    if (room && L.width > room) { L = layout(tree, feats, WMAX, true); if (L.width > room) L = layout(tree, feats, Math.max(WMIN, Math.floor(WMAX * (room / L.width))), true); }
     const W = L.W;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'ft-lines');
@@ -154,9 +180,10 @@
       h('span', { class: 'ft-name' }, f.capstone ? '★ ' : '', f.name),
       h('span', { class: 'ft-pips' }, f.ranks.map((r, i) => h('i', { class: i < rk ? 'on' : '' }))));
     });
-    const heads = L.heads.map((x) => h('div', { class: 'ft-head', style: { left: x.x + 'px', top: (L.top - HEAD) + 'px', width: x.w + 'px' }, title: x.b.blurb }, x.b.name));
+    const heads = L.heads.map((x) => h('div', { class: 'ft-head', style: { left: x.x + 'px', top: (x.y != null ? x.y : L.top - HEAD) + 'px', width: x.w + 'px' }, title: x.b.blurb }, x.b.name));
     const axis = [];
-    for (let r = 0; r < L.rows; r++) axis.push(h('div', { class: 'ft-axis', style: { top: (L.top + r * (H + GY)) + 'px', height: H + 'px' }, title: TIERS[r] || '' }, r < TIERS.length ? C.roman(r + 1) : ''));
+    const rowsAt = L.axis || Array.from({ length: L.rows }, (_, r) => ({ y: L.top + r * (H + GY), r }));
+    for (const { y, r } of rowsAt) axis.push(h('div', { class: 'ft-axis', style: { top: y + 'px', height: H + 'px' }, title: TIERS[r] || '' }, r < TIERS.length ? C.roman(r + 1) : ''));
     if (L.rootY != null) axis.push(h('div', { class: 'ft-axis root', style: { top: L.rootY + 'px', height: H + 'px' } }, '◆'));
     return h('div', { class: 'ft-scroll' }, h('div', { class: 'ft-graph', style: { width: L.width + 'px', height: L.height + 'px' } }, svg, axis, heads, nodes));
   }

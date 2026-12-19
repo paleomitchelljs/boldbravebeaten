@@ -435,7 +435,8 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 
 .battle-screen .cmd-foot .cmd-preview.odds { padding: 0 0 2px; }
 @media (max-width: 760px) {
-  .popcard.react { max-height: calc(100vh - 16px); overflow-y: auto; }
+  /* A phone's map is short: the card sits on the screen's foot, over the action pane, never up past the top (F16). */
+  .popcard.react { position: fixed; z-index: 40; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 60vh; overflow-y: auto; }
   .popcard.react .act { padding: 3px 6px; gap: 2px 6px; }
   .popcard.react .act .react-line { font-size: 0.64rem; }
 }
@@ -462,6 +463,7 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 
 /* Reaction orders: a hero's six choices in a grid, so the card is a few lines, not a column. */
 .orders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 10px; }
+@media (max-width: 600px) { .orders-grid { grid-template-columns: minmax(0, 1fr); } }   /* whole choices on a phone (F16) */
 .orders-grid .pick { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .orders-grid select { width: 100%; min-width: 0; font-size: 0.78rem; }
 
 /* ---- The timeline and the clock meter (archive/docs/melee/OVERHAUL.md step F) ---- */
