@@ -225,7 +225,7 @@ karvar_shrines:
     b: {kind: prop, sprite: liz_bones, label: "Bones, laid out as if asleep"}
     i: {kind: prop, sprite: liz_idol, label: "An ancestor-idol, older than the rest"}
     f: {kind: prop, sprite: brazier, label: "A shrine lamp, someone has lit it"}
-    l: {kind: note, sprite: none, sets: [lists_read], label: "A family-list on the shelf", text: "Names in lizard script, a family to a strip of hide: grandmother to newest egg, the last line left unfinished. The whole street is here, room by room."}
+    l: {kind: read, label: "A family-list on the shelf", sprite: "none", by: "each family of the street", for: "to keep its line", text: "Names in lizard script, a family to a strip of hide: grandmother to newest egg, the last line left unfinished. The whole street is here, room by room.", sets: [lists_read]}
     m: {kind: npc, npc: mother_ghost, label: "A pale figure among the urns, calling names"}
     w: {kind: monster, encounter: ghosts, label: "Something cold drifts between the rooms"}
     k: {kind: monster, encounter: guards, label: "Lizard skeletons standing guard over the oldest room"}
@@ -291,7 +291,7 @@ sarnak_fort:
     f: {kind: prop, sprite: brazier, label: "A brazier"}
     n: {kind: prop, sprite: tusk_standard, label: "A standard of tusks and hide"}
     e: {kind: prop, sprite: egg_nest, label: "A clutch of big leathery eggs"}
-    i: {kind: note, sprite: standing_stone, sets: [read_sarnak_glyphs], label: "A froglok hero-stone", text: "Older than the raiders' tusk-standards: a froglok hero-stone, cut with the names of Chejeumu's dead in the year the raid ended the village. The sarnaks have hung a standard over it. Below the names, a barge and a banner nobody here would fly now."}
+    i: {kind: read, label: "A froglok hero-stone", sprite: "none", by: "Chejeumu's frogloks", for: "to name the raid's dead", text: "Older than the raiders' tusk-standards: a froglok hero-stone, cut with the names of Chejeumu's dead in the year the raid ended the village. The sarnaks have hung a standard over it. Below the names, a barge and a banner nobody here would fly now.", sets: [read_sarnak_glyphs]}
     a: {kind: monster, encounter: hall, label: "Sarnaks in the western hall"}
     q: {kind: monster, encounter: brood, asleep: true, label: "A sarnak dozing by the eggs"}
     k: {kind: monster, encounter: warden, label: "The warden of the fortress"}
@@ -331,7 +331,7 @@ chejeumu_cellars:
     U: {kind: stairs, to: sarnak_fort, at: D, up: true, sprite: none, label: "Up to the hero-hall"}
     C: {kind: stairs, to: bz_5_10, at: ч, sprite: none, label: "The culvert: a short swim out to the boat-slip"}
     t: {kind: chest, label: "The raiders' cache: barge-salvage under a tarp", loot: relic_cache, rolls: 2, tn: 10, sets: [chejeumu_cache_taken]}
-    n: {kind: note, sprite: standing_stone, sets: [chejeumu_niche_read], label: "A froglok tomb-niche", text: "A niche in the old wall, a clay jar sealed with reed and pitch. A name on the seal, in froglok marks: someone from Chejeumu who never got onto the Wall of Names at Ingouma."}
+    n: {kind: read, label: "A froglok tomb-niche", sprite: "none", by: "a Chejeumu family", for: "to name their dead", text: "A niche in the old wall, a clay jar sealed with reed and pitch. A name on the seal, in froglok marks.", sets: [chejeumu_niche_read]}
     s: {kind: monster, encounter: cache, label: "The cache guard"}
     e: {kind: monster, encounter: eels, label: "Something long in the water", on: "_"}
     w: {kind: monster, encounter: eels2, label: "A wake in the drowned store-room", on: "_"}
@@ -410,21 +410,21 @@ orc_castle:
     g: {kind: monster, encounter: throneguard, label: "An officer of the company"}
     o: {kind: prop, sprite: pillar, label: "A pillar"}
     z: {kind: prop, sprite: brazier, label: "A brazier"}
-    n: {kind: note, label: "The company's muster rolls", text: "Two hundred and fifty-nine years of rolls, nailed up by year. Every name has a pay-tag number and a column for the Debt, and every column is unpaid."}
-    Z: {kind: note, label: "A sealed stair", text: "Stone steps under the hall, going down, sealed with mortar older than the walls round it. Froglok marks in the lintel. No orc will say what is below."}
+    n: {kind: read, label: "The company's muster rolls", sprite: "none", by: "the company's clerks", for: "to keep the muster and the Debt", text: "Two hundred and fifty-nine years of rolls, nailed up by year. Every name has a pay-tag number and a column for the Debt, and every column is unpaid."}
+    Z: {kind: look, label: "A sealed stair", text: "Stone steps under the hall, going down, sealed with mortar older than the walls round it. Froglok marks in the lintel."}
     p: {kind: prop, sprite: pallet, label: "A bunk"}
     b: {kind: prop, sprite: barrels, label: "Barrels and crates"}
-    d: {kind: note, label: "Dice and letters", text: "Dice, pay-tags, and letters home that no one will carry: addressed to towns across the sea that may not exist any more."}
+    d: {kind: read, label: "Dice and letters", sprite: scroll, by: "company soldiers", for: "letters home", text: "Dice, pay-tags, and letters home, folded and never sent, addressed to towns across the sea."}
     B: {kind: monster, encounter: barracks, asleep: true, label: "The barracks, asleep"}
     w: {kind: prop, sprite: rack, label: "A rack of company plate: eastern lamellar of lacquered iron"}
     u: {kind: chest, label: "The armoury's chest", loot: company_plate, rolls: 1, tn: 12}
     k: {kind: prop, sprite: chest, label: "A chest of lacquer and spare lames"}
     j: {kind: prop, sprite: barrels, label: "Shelves of ash jars, by muster year"}
-    J: {kind: note, label: "The jar-rooms", text: "Thousands of clay jars, shelved by muster year, each with a name scratched in the lid. Nobody guards them. No orc would rob them, and none of them think anyone else would dare."}
+    J: {kind: look, label: "The jar-rooms", text: "Thousands of clay jars, shelved by muster year, each with a name scratched in the lid. Nobody guards them."}
     h: {kind: monster, encounter: counting, label: "Paymaster Hilth at the Debt-ledger"}
     m: {kind: prop, sprite: maptable, label: "A clerk's desk, ledgers and a counting-board"}
     X: {kind: chest, label: "An iron box under the paymaster's desk", loot: contract_box, rolls: 1, tn: 13}
-    K: {kind: note, label: "The pit", text: "A ring of trodden sand, bones in the corners. Orcs fight here for rank, and outsiders who want a hearing. A challenger names the Warlord in the hall and fights here."}
+    K: {kind: look, label: "The pit", text: "A ring of trodden sand, bones in the corners, benches for watchers round it."}
     v: {kind: prop, sprite: bones, label: "Bones in the pit's corner"}
     I: {kind: monster, encounter: pit_duel, label: "Islag waits in the pit", requires: {flag: pit_challenge}, hide: {any: [{flag: islag_dead}, {flag: pit_won}]}}
     r: {kind: monster, encounter: patrol, label: "Two of the company on watch"}
@@ -435,7 +435,7 @@ orc_castle:
     s: {kind: prop, sprite: banner, label: "The company's banner"}
     f: {kind: npc, npc: ilu_jamar, sprite: {art: ambassador, kind: rogue, tint: "#8a8a92"}, label: "Ilu Jamar, the Assay's factor"}
     H: {kind: chest, label: "The factor's strongbox", loot: relic_cache, rolls: 1, tn: 12}
-    l: {kind: note, label: "The factor's letters", sets: [factor_letters], text: "Letters in a neat Assay hand: slaves bought, steel sold, and the buyers' names in four cities. Kesvar Daap signed one in his cipher."}
+    l: {kind: read, label: "The factor's letters", sprite: scroll, by: "the Assay's factor", for: "his trade in slaves and steel", text: "Letters in a neat Assay hand: slaves bought, steel sold, and the buyers' names in four cities. One is signed in a cipher.", sets: [factor_letters]}
     x: {kind: prop, sprite: bed, label: "A good bed"}
   encounters:
     gatehall: {foes: [{monster: orcCenturion}, {monster: orcLegionnaire}], peaceFlags: [debt_gate_paid], text: "The guards inside the gate step together, spears crossing. They've drilled this."}
@@ -507,7 +507,7 @@ orc_mines:
     x: {kind: prop, sprite: ladder, label: "A ladder"}
     g: {kind: monster, encounter: gallery, label: "A slaver in the first gallery"}
     P: {kind: monster, encounter: pens, label: "The pen-sergeant, keys at his belt"}
-    D: {kind: note, label: "An old shaft", text: "A shaft going straight down, a rope ladder rotted to its last rungs. Cold air rises from below."}
+    D: {kind: look, label: "An old shaft", text: "A shaft going straight down, a rope ladder rotted to its last rungs. Cold air rises from below."}
   encounters:
     gallery: {foes: [{monster: orcSlaver}], text: "A slaver turns from the slaves he was counting, club already raised."}
     cut: {foes: [{monster: orcSlaver}, {monster: orcLegionnaire}], text: "The slavers at the cut leave off their shouting and come at you."}
@@ -581,9 +581,9 @@ hr_den:
     z: {kind: prop, sprite: pallet, label: "A bed of hides"}
     i: {kind: monster, encounter: iirajou, label: "Iirajou, a grey ribbon at her throat"}
     H: {kind: chest, label: "A purse of silver under the hides", loot: patient_silver, rolls: 1, tn: 10}
-    l: {kind: note, label: "A ribbon and a list", sets: [heir_trade_found], text: "A grey hospice ribbon of the Quiet Houses, and a buyer's list in Barjiy script: dates, places on the road, and 'fresh' written beside each. The Patient buys the road's dead from someone in this den."}
+    l: {kind: read, label: "A ribbon and a list", sprite: scroll, by: "a gnoll trader", for: "the Patient's orders", text: "A grey hospice ribbon of the Quiet Houses, and a buyer's list in Barjiy script: dates, places on the road, and 'fresh' written beside each.", sets: [heir_trade_found]}
     q: {kind: monster, encounter: birthing, label: "The birthing den"}
-    n: {kind: note, label: "Pups", text: "Pups in a heap on warm hides, nursing mothers round them. Every gnoll on the road would know what you did here, and none would forget."}
+    n: {kind: look, label: "Pups", text: "Pups in a heap on warm hides, nursing mothers round them."}
     P: {kind: monster, encounter: packmother, label: "Packmother Mouzriira on the hide-bed"}
     f: {kind: prop, sprite: bed, label: "The hide-bed over warm stones"}
     d: {kind: monster, encounter: daughter, label: "A daughter in a side passage"}
@@ -680,7 +680,7 @@ temple_maze:
     W: {kind: drop, to: temple_sewer, at: L, sprite: well, label: "A well, its rope long gone", text: "There is nothing to climb by. You lower yourselves over the edge and let go, and land in a foul shallow pool."}
     C: {kind: chest, label: "A niche with a sealed jar", loot: strongbox, tn: 8}
     o: {kind: pickup, good: golem_bane_oil, text: "A stoppered flask lies against the wall, its wax seal unbroken."}
-    b: {kind: note, label: "A builders' relief", text: "Cut low in the wall: a kneeling statue, and a builder pouring something from a flask over its joints. The statue's eyes are closed."}
+    b: {kind: read, label: "A builders' relief", sprite: "none", by: "the pyramid builders", for: "to show the care of the stone", text: "Cut low in the wall: a kneeling statue, and a builder pouring something from a flask over its joints. The statue's eyes are closed."}
     "1": {kind: monster, encounter: snake, label: "Something in the dead end"}
     "2": {kind: monster, encounter: pair, label: "The youngest clutch at a fire"}
     "3": {kind: monster, encounter: raptors, label: "Something quick in the dark"}
@@ -860,11 +860,11 @@ temple_sewer:
     - "############################################################################"
     - "############################################################################"
   legend:
-    Q: {kind: note, on: "_", sets: [temple_outfall_in], starts: strangers_eye, label: "Inside the outfall", text: "Warm water from under the pyramid, and bronze bars the builders set. The court lies above and the drain below, and somewhere over it all stands an empty seat with a name on it."}
+    Q: {kind: event, label: "Inside the outfall", text: "Warm water from under the pyramid, and bronze bars the builders set. The court lies above you and the drain below.", sets: [temple_outfall_in], starts: strangers_eye, "on": _}
     o: {kind: chest, label: "A mason's chest, half sunk in the silt", loot: mason_chest, tn: 4}
     G: {kind: stairs, to: bz_6_5, at: в, up: true, sprite: shaft, label: "Rungs up to the grate in the court"}
-    L: {kind: note, on: "_", label: "Under the labyrinth's well", text: "A shaft of grey light falls from far above. There is no climbing back up it."}
-    P: {kind: note, on: "_", label: "The source grating", text: "Warm water pours through bronze bars from under the pyramid. The bars are the builders', and they hold."}
+    L: {kind: event, label: "Under the labyrinth's well", text: "A shaft of grey light falls from far above. There is no climbing back up it.", "on": _}
+    P: {kind: look, label: "The source grating", text: "Warm water pours through bronze bars from under the pyramid. The bars are green with age and hold fast.", "on": _}
     O: {kind: stairs, to: bz_6_5, at: х, sprite: none, label: "The outfall: a swim out into the Mother's Eye"}
     C: {kind: chest, label: "A rotten crate wedged in the alcove", loot: strongbox, tn: 8}
     r: {kind: monster, encounter: rats, label: "Something white in the dead end"}
@@ -914,7 +914,7 @@ temple_ritual:
     - "               "
   legend:
     o: {kind: pickup, good: warding_oil, text: "A pilgrim's flask lies by a dead pilgrim. The oil in it is warm and faintly bright."}
-    D: {kind: note, on: "_", text: "Water roars down from the dark above and the pool takes you. It is only knee deep. In the middle of the chamber a green orb the size of a cart hangs over a dais, and something moves inside it."}
+    D: {kind: event, label: "The ritual pool", text: "Water roars down from the dark above and the pool takes you. It is only knee deep. In the middle of the chamber a green orb the size of a cart hangs over a dais, and something moves inside it.", "on": _}
     O: {kind: prop, sprite: orb, label: "In the vent, between the Midwife's clay hands, a palm-sized scale catches the light. The hands open at the top of each breath."}
     y: {kind: prop, sprite: pyramid, label: "A small pyramid of dark stone"}
     S: {kind: stairs, to: temple_palace_stair, at: R, up: true, sprite: stair_up, label: "A narrow stair up toward the palace"}
@@ -975,9 +975,9 @@ temple_palace:
     b: {kind: prop, sprite: brazier, label: "A brazier, burning"}
     T: {kind: prop, sprite: throne, on: "|", label: "The Empty Seat. No one sits here but the Mother."}
     C: {kind: chest, loot: strongbox, tn: 8, label: "A chest"}
-    v: {kind: note, sets: [read_palace_frieze], label: "The mural gallery", text: "Panel after panel: a crested, wingless dragon in warm shallows, eggs round her; the builders feeding her their dead; the dragon old, then dead, laid in the hottest vent; the builders singing; and a last panel, a white child rising from the vent, blind."}
+    v: {kind: read, label: "The mural gallery", sprite: "none", by: "the pyramid builders", for: "to tell their story", text: "Panel after panel: a crested, wingless dragon in warm shallows, eggs round her; the builders feeding her their dead; the dragon old, then dead, laid in the hottest vent; the builders singing; and a last panel, a white child rising from the vent, blind.", sets: [read_palace_frieze]}
     h: {kind: monster, encounter: hall, label: "Statues in the great hall"}
-    k: {kind: note, on: "|", sets: [ntaba_name_read], label: "The dais", text: "Someone carved a name round the base of the dais, in the builders' script, over and over. On the lowest step lies a bronze diadem, its brow-setting empty."}
+    k: {kind: read, label: "The dais", sprite: "none", by: "someone in the builders' script", for: "to keep a name", text: "Someone carved a name round the base of the dais, in the builders' script, over and over. On the lowest step lies a bronze diadem, its brow-setting empty.", sets: [ntaba_name_read], "on": "|"}
     r: {kind: monster, encounter: rats, label: "Rats in a side chamber"}
   encounters:
     hall: {foes: [{monster: breathingStatue}], text: "The vent under the hall breathes, and one of the statues breathes with it."}
@@ -1130,7 +1130,7 @@ temple_deep:
     c: {kind: monster, encounter: crawlers, label: "Pale shapes on the ledges"}
     b: {kind: prop, sprite: bones, label: "Stone ribs reaching out of the clear water: a great beast's, turned to stone"}
     t: {kind: pickup, good: eater_tooth, text: "A tooth as long as a forearm, shed, lying in the silt."}
-    v: {kind: note, label: "Tally marks", text: "Tally marks cut in the rock at the waterline, row on row, older than the village. The clutch-count, before anyone counted aloud."}
+    v: {kind: read, label: "Tally marks", sprite: "none", by: "the first frogloks here", for: "to count the clutch", text: "Tally marks cut in the rock at the waterline, row on row, the oldest worn almost smooth."}
     ⓐ: {kind: prop, sprite: caz_bowl, label: "A bowl of offerings, sunk in the shallows"}
     ⓑ: {kind: prop, sprite: caz_cage, label: "A cage in the current"}
   encounters:
@@ -1473,7 +1473,7 @@ ember_lake:
     - "##############################################"
     - "##############################################"
   legend:
-    q: {kind: note, sets: [exeomo_vent_taken], label: "Thewe's vent-shaft", text: "A shaft in the tower floor breathing hot air from below. It runs down past the Deep Door to the Throat. Thewe watches and does not stop you."}
+    q: {kind: look, label: "Thewe's vent-shaft", text: "A shaft in the tower floor breathing hot air from below. Thewe watches you look down it and does not stop you.", sets: [exeomo_vent_taken]}
     l: {kind: stairs, to: ember_hall, at: L, up: true, sprite: door, wall: true, label: "Back up to the hall"}
     j: {kind: stairs, to: ember_warrens, at: J, up: true, sprite: door, wall: true, label: "Up into the warrens"}
     y: {kind: stairs, to: ember_warrens, at: Y, up: true, sprite: door, wall: true, label: "Up into the warrens"}
@@ -1519,7 +1519,7 @@ ember_pit:
     - "######################"
   legend:
     o: {kind: pickup, good: frost_oil, text: "A frosted flask, cold to the touch even here, stands on a ledge."}
-    t: {kind: note, label: "Where you fell", text: "The hole you fell through is far overhead, and the walls are smooth with heat."}
+    t: {kind: event, label: "Where you fell", text: "The hole you fell through is far overhead, and the walls are smooth with heat."}
     E: {kind: monster, encounter: efreet, label: "A great shape of fire"}
     z: {kind: secret, tn: 10, label: "A seam in the pit wall"}
     u: {kind: stairs, to: ember_warrens, at: U, up: true, sprite: door, wall: true, label: "A narrow way up into the warrens"}
@@ -1627,8 +1627,8 @@ ember_gnomes:
     a: {kind: monster, encounter: clockstore, label: "A bronze spider among the stores"}
     k: {kind: shrine, heal: 1, label: "The fort's infirmary", text: "A gnome with a lamp and very steady hands sees to your hurts."}
     w: {kind: prop, sprite: forge, label: "The fort's forge, never let go out"}
-    h: {kind: note, label: "Gnome bunks", text: "Bunks in rows, a name burned into the head of each. Someone has crossed through some of the names."}
-    C: {kind: note, label: "The fort's stores", text: "Sacks of cave-grain, dried mushroom, lamp oil, and not much else. They have been careful for eleven years."}
+    h: {kind: look, label: "Gnome bunks", text: "Bunks in rows, a name burned into the head of each. Someone has crossed through some of the names."}
+    C: {kind: look, label: "The fort's stores", text: "Sacks of cave-grain, dried mushroom, lamp oil, and not much else, each sack marked and rationed."}
   encounters:
     clockgate: {foes: [{monster: clockworkGnome}], peaceFlags: [gnomes_trust], text: "A gnome of bronze plates turns its goggles on you and its fists come up with a ratchet of gears."}
     clockyard: {foes: [{monster: clockworkGnome}, {monster: clockworkSpider}], peaceFlags: [gnomes_trust], text: "Something ticks in the yard: a clockwork gnome, and a bronze spider at its heel."}
@@ -1704,7 +1704,7 @@ ember_castle:
     S: {kind: stairs, to: ember_hall, at: K, sprite: door, wall: true, label: "Out through the portcullis to the gate court"}
     Q: {kind: stairs, to: ember_hall, at: Q, sprite: door, wall: true, label: "The secret passage back to the baron's seat"}
     g: {kind: monster, encounter: gateguard, label: "Guards inside the gate"}
-    w: {kind: note, sets: [ember_winch], label: "The portcullis lever", text: "A great lever set into the corridor wall, its chain running off through the rock. You throw your weight on it, and back at the gate the portcullis rattles up."}
+    w: {kind: act, label: "The portcullis lever", sprite: winch, see: "A great lever set into the corridor wall, its chain running off through the rock toward the gate.", act: "Throw your weight on the lever", text: "You throw your weight on the lever, and back at the gate the portcullis rattles up.", after: "The lever is down, the chain taut.", sets: [ember_winch]}
     # G-14, the bar
     b: {kind: monster, encounter: bar, label: "Goblins at the bar"}
     B: {kind: prop, sprite: bar, label: "A bar of dressed stone, its windows of orange glaze looking out over a lava flow"}
@@ -1722,7 +1722,7 @@ ember_castle:
     # G-19, the wizards' hall
     x: {kind: monster, encounter: shaman, label: "The wizards' hall"}
     y: {kind: pickup, good: tome_ember, text: "A book of fire-words lies open on a dingy carpet."}
-    m: {kind: note, sets: [knows_castle_seam], label: "Slates on a shelf", text: "Slates scratched with plans of the caves. One shows the warrens' southern lobe going on through the rock into the king's rooms, though the wall there looks solid. Another runs a line from behind the baron's throne, far to the west, to inside the portcullis."}
+    m: {kind: read, label: "Slates on a shelf", sprite: "none", by: "the goblin sappers", for: "plans of the caves", text: "Slates scratched with plans of the caves. One shows the warrens' southern lobe going on through the rock into the king's rooms, though the wall there looks solid. Another runs a line from behind the baron's throne, far to the west, to inside the portcullis.", sets: [knows_castle_seam]}
     # G-20, the harvester pit
     # G-21, the guard post, and the tunnel to the gnomes
     u: {kind: monster, encounter: guardpost, label: "The guard post"}
@@ -1789,7 +1789,7 @@ ember_jail:
     t: {kind: monster, encounter: questioner, label: "The questioner at work"}
     g: {kind: monster, encounter: jailers, label: "Jailers"}
     p: {kind: npc, npc: gnome_prisoner, label: "A gnome in a cell"}
-    o: {kind: note, label: "An empty cell", text: "Chains, and what remains of whoever wore them."}
+    o: {kind: look, label: "An empty cell", text: "Chains, and what remains of whoever wore them."}
     ш: {kind: npc, npc: kobold_runaway, label: "A kobold in chains, branded on one arm"}
   encounters:
     questioner: {foes: [{monster: goblinShaman}], text: "The questioner puts down its irons."}
@@ -1846,8 +1846,8 @@ ember_duct:
   legend:
     k: {kind: stairs, to: ember_kobolds, at: E, up: true, sprite: door, wall: true, label: "A tunnel up toward the kobolds' caves"}
     C: {kind: stairs, to: ember_citadel, at: D, sprite: none, label: "The ramp down to the giants' gates"}
-    b: {kind: note, label: "Black glass", text: "The walls here are glass, black and rippled where the rock ran like water and froze. Your torch looks back at you from every face."}
-    o: {kind: note, label: "The ledge", text: "The duct opens on a ledge over a lake of magma. Across it, cut square into the cavern wall, is a gate taller than a goblin's castle: iron doors, and a barred window looking out over the fire."}
+    b: {kind: look, label: "Black glass", text: "The walls here are glass, black and rippled where the rock ran like water and froze. Your torch looks back at you from every face."}
+    o: {kind: look, label: "The ledge", text: "The duct opens on a ledge over a lake of magma. Across it, cut square into the cavern wall, is a gate taller than a goblin's castle: iron doors, and a barred window looking out over the fire."}
     e: {kind: monster, encounter: crawlers, label: "Something scrapes in the duct"}
     f: {kind: monster, encounter: flare, label: "A light in the dark that is not a torch"}
     i: {kind: monster, encounter: imps, label: "Shapes over the magma"}
@@ -1987,7 +1987,7 @@ ember_kobolds:
     y: {kind: prop, sprite: k_chain, solid: false, label: "A chain staked into the rock, worn bright"}
     # K-5: the den of lessons
     l: {kind: monster, encounter: lessons, label: "The den of lessons"}
-    u: {kind: note, label: "Pictograms", text: "Pictures cover the round walls, spiralling down from the top of the dome: the first kobolds hewn out of rock; a king who fell; long darkness; then a winged serpent of fire, vast, with kobolds bowing before it and giants at its back. The last ring shows small bearded figures coming into the mountain, and stops short."}
+    u: {kind: read, label: "Pictograms", sprite: "none", by: "the kobolds", for: "their history", text: "Pictures cover the round walls, spiralling down from the top of the dome: the first kobolds hewn out of rock; a king who fell; long darkness; then a winged serpent of fire, vast, with kobolds bowing before it and giants at its back. The last ring shows small bearded figures coming into the mountain, and stops short."}
     # K-7: the guardian clan's dens
     v: {kind: monster, encounter: guardians, label: "The guardians' dens"}
     m: {kind: prop, sprite: k_mandibles, label: "A pair of huge mandibles framing a den's mouth"}
@@ -1996,12 +1996,12 @@ ember_kobolds:
     # K-8: the most sacred pool
     p: {kind: monster, encounter: sacredpool, label: "Shapes in the steam"}
     P: {kind: prop, sprite: k_pool_long, label: "The sacred pool", text: "An oblong pool ringed with obsidian tiles, steaming so thick you see only a few paces. The kobolds dip each hatchling in it once, to bind it to the dragon."}
-    Q: {kind: note, label: "Frescoes", text: "A fresco on each wall: miners drawing obsidian; hunters watching the ways in; warriors against goblins and many-legged things; and on the west wall a winged serpent in a crown of gold, one claw raised in judgement."}
+    Q: {kind: read, label: "Frescoes", sprite: "none", by: "the kobolds", for: "to honour their trades and their god", text: "A fresco on each wall: miners drawing obsidian; hunters watching the ways in; warriors against goblins and many-legged things; and on the west wall a winged serpent in a crown of gold, one claw raised in judgement."}
     # K-9 and K-10: the king's fire-pit hall and his den
     k: {kind: monster, encounter: king, label: "The king's hall"}
     T: {kind: prop, sprite: k_throne, label: "A throne cut from one block of obsidian", text: "Behind it, carved in the wall, a line of kobold kings. The last face is old and looks a lot like the one that sat here."}
     z: {kind: prop, sprite: k_brazier, label: "A bronze brazier cast as a dragon's open mouth, full of coals"}
-    q: {kind: note, label: "The king's den", text: "Silk cushions, tapestries of three different makers, furniture from wagons that came through the mountains and never left them. Incense almost hides the smell of the mine."}
+    q: {kind: look, label: "The king's den", text: "Silk cushions, tapestries of three different makers, and furniture off wagons. Incense almost hides the smell of the mine."}
     Z: {kind: chest, label: "A wardrobe of human make, and what the king keeps in it", loot: relic_cache, rolls: 2, tn: 12}
     # K-11 and K-11a: the hall of howling and its keeper
     H: {kind: monster, encounter: howling, label: "The hall of howling"}
@@ -2023,7 +2023,7 @@ ember_kobolds:
     # K-15: the cavern of the watch
     G: {kind: monster, encounter: watchpost, label: "A watch station"}
     U: {kind: monster, encounter: watchleader, label: "The cavern of the watch"}
-    F: {kind: note, label: "The sparring ground", text: "The middle of the cavern is open and flat, flecked with old blood. No bedding anywhere: the watch sleep on the hot stone, to prove they can."}
+    F: {kind: look, label: "The sparring ground", text: "The middle of the cavern is open and flat, flecked with old blood. No bedding anywhere: the watch sleep on the hot stone."}
     э: {kind: npc, npc: esrsaur, label: "Overseer Esrsaur, chain whip coiled"}
     ю: {kind: npc, npc: jouwa, label: "A lamp-tender trimming wicks, watching you"}
     ж: {kind: stairs, to: ember_gallery_x, at: U, sprite: none, label: "A false vein: the rock here is mortar, painted"}
@@ -2142,11 +2142,11 @@ ember_citadel:
     G: {kind: locked, see: true, tn: 16, forceTn: 20, label: "The citadel's gates", text: "Iron gates three times a man's height, barred inside with a beam of iron. A barred window looks out over the ramp."}
     g: {kind: monster, encounter: gate, label: "The gate's guards"}
     # F-9a, the north gate onto the chasm
-    N: {kind: note, sprite: none, label: "The chasm", text: "Beyond the lattice the passage ends at a ledge over a black chasm strung with webs as thick as ropes. Something huge hangs in them, far off."}
+    N: {kind: look, end: true, label: "The chasm", text: "Beyond the lattice the passage ends at a ledge over a black chasm strung with webs as thick as ropes. Something huge hangs in them, far off."}
     q: {kind: monster, encounter: lattice, label: "A giant on watch at the lattice"}
     # F-2, common quarters
     s: {kind: monster, encounter: sleeper, asleep: true, label: "A fire giant asleep"}
-    n: {kind: note, label: "Giants' quarters", text: "A stone bed under furs, a table the height of your chin, carvings of giants at war on every wall. Nobody home."}
+    n: {kind: look, label: "Giants' quarters", text: "A stone bed under furs, a table the height of your chin, carvings of giants at war on every wall. Nobody home."}
     c: {kind: chest, label: "A giant's chest", loot: relic_cache, rolls: 1, tn: 12}
     # F-3, the grand hall, and F-4, the cookhouse
     e: {kind: monster, encounter: hall, label: "Giants at table"}
@@ -2170,7 +2170,7 @@ ember_citadel:
     B: {kind: prop, sprite: c_bench, label: "A wrought-iron bench"}
     # F-10, the temple of war
     S: {kind: prop, sprite: c_statue, label: "A giant at war, in basalt"}
-    O: {kind: note, label: "The temple's carvings", text: "The architrave tells of a god's war against the other gods, fought for nothing but the glory of it, and lost. The giants carved the defeat as proudly as the war."}
+    O: {kind: read, label: "The temple's carvings", sprite: "none", by: "the giants", for: "their god's war", text: "The architrave tells of a god's war against the other gods, fought for nothing but the glory of it, and lost. The giants carved the defeat as proudly as the war."}
     # F-11, the jeweller's forge and kiln
     j: {kind: monster, encounter: jeweller, label: "A jeweller at the kiln"}
     J: {kind: chest, label: "A tray of giant-sized jewels", loot: relic_cache, rolls: 2, tn: 14}
@@ -2185,14 +2185,14 @@ ember_citadel:
     o: {kind: prop, sprite: c_coffin, label: "A granite coffin, sized for a giant"}
     E: {kind: chest, label: "The oldest tomb", loot: relic_cache, rolls: 2, tn: 14}
     # F-15, the torture pit and the guest rooms
-    i: {kind: note, label: "A guest room, very cold", text: "Frost on the walls of a room in a city of fire. Whoever stays here comes from the far north, and serves another dragon."}
-    p: {kind: note, sets: [read_citadel_tablet], label: "A basalt tablet on the wall", text: "A tablet in the giant tongue and in the old Suracayl script, side by side. It records a bargain: the dragon will keep the faceless thing asleep in its orb beneath the temple, and the giants will keep the dragon fed. Dated by a calendar you cannot read. The stone is very old."}
+    i: {kind: look, label: "A guest room, very cold", text: "Frost on the walls of a room in a city of fire. The bed is made up with white furs."}
+    p: {kind: read, label: "A basalt tablet on the wall", sprite: "none", by: "the giants and the dragon", for: "to record their bargain", text: "A tablet in the giant tongue and in the old Suracayl script, side by side. It records a bargain: the dragon will keep the faceless thing asleep in its orb beneath the temple, and the giants will keep the dragon fed. Dated by a calendar you cannot read. The stone is very old.", sets: [read_citadel_tablet]}
     r: {kind: prop, sprite: pit_still, label: "The torture pit", text: "Bones at the bottom, of every kind."}
     # F-16, the king's palace
     h: {kind: monster, encounter: royalguard, label: "The king's guard"}
     K: {kind: monster, encounter: king, label: "The king of the giants"}
     U: {kind: prop, sprite: throne, label: "The king's throne"}
-    l: {kind: note, sets: [read_egg_letter], label: "A letter in white wax", text: "A letter in a cold, fine hand, from a dragon of the ice in the far north to the lord of the lair below. She is tired of fine words, she writes. Their egg lies safe in her chamber and life stirs in it, but it will not hatch without him. She waits on his plan for his escape, and asks the king to send it on."}
+    l: {kind: read, label: "A letter in white wax", sprite: scroll, by: "the ice dragon of the north", for: "to the lord of the lair below", text: "A letter in a cold, fine hand, from a dragon of the ice in the far north to the lord of the lair below. She is tired of fine words, she writes. Their egg lies safe in her chamber and life stirs in it, but it will not hatch without him. She waits on his plan for his escape, and asks the king to send it on.", sets: [read_egg_letter]}
     z: {kind: chest, label: "The king's treasury", loot: relic_cache, rolls: 3, tn: 16}
     # F-17, the vestibule
     v: {kind: monster, encounter: vestibule, label: "The dragon's door wardens"}
@@ -2281,7 +2281,7 @@ ember_lair:
   legend:
     O: {kind: pickup, good: wyrmbane_oil, text: "A flask in the bones of the last who came for the dragon. They didn't get to use it."}
     V: {kind: stairs, to: ember_citadel, at: L, up: true, sprite: none, label: "Back to the vestibule"}
-    o: {kind: note, sets: [throat_reached], label: "The dome", text: "The roof is a dome so high the lava light gives out before it does. Black smoke rolls along it. On the ring of stone across the fire, something breathes."}
+    o: {kind: look, label: "The dome", text: "The roof is a dome so high the lava light gives out before it does. Black smoke rolls along it. On the ring of stone across the fire, something breathes.", sets: [throat_reached]}
     d: {kind: monster, encounter: dragon, label: "The great red dragon"}
     H: {kind: chest, label: "The dragon's hoard", loot: relic_cache, rolls: 5, tn: 0}
     ⓐ: {kind: prop, sprite: sol_hoard, label: "The dragon's hoard", solid: False}
@@ -2366,7 +2366,7 @@ ember_gallery_x:
     l: {kind: prop, sprite: table, label: "A tally-desk, the slate still chalked"}
     o: {kind: prop, sprite: liz_bones, label: "A lizard overseer slumped at his post"}
     t: {kind: chest, label: "An overseer's strongbox", loot: strongbox, tn: 10}
-    c: {kind: note, sets: [overseers_ledger_read], label: "The ledger", text: "A ledger in Mujumbua's script, kept to the last page: tonnage, deaths, and a buyer's mark in every column. The same mark the Ring's Factor stamps on his ingots today."}
+    c: {kind: read, label: "The ledger", sprite: scroll, by: "Mujumbua's overseers", for: "the mine's accounts", text: "A ledger in Mujumbua's script, kept to the last page: tonnage, deaths, and a buyer's mark in every column.", sets: [overseers_ledger_read]}
     k: {kind: monster, encounter: counters, label: "Dead overseers, still counting"}
     d: {kind: monster, encounter: desk, label: "An overseer at the long desk"}
   encounters:
@@ -4319,11 +4319,11 @@ ih_mines:
     k: {kind: monster, encounter: throne, label: "King Thaada on a tin throne"}
     g: {kind: monster, encounter: toll, label: "Goblins at the toll-rope"}
     w: {kind: monster, encounter: warren, label: "Goblins asleep in a side-sap"}
-    h: {kind: note, sets: [snake_glass_found], label: "A snake-folk sighting-glass", text: "Bronze and crystal, wedged in a timber where the fourth sack's engineers left it. Through it the tunnel ahead looks straighter than it is."}
+    h: {kind: look, label: "A snake-folk sighting-glass", text: "Bronze and crystal, wedged in a timber by old engineers. Through it the tunnel ahead looks straighter than it is.", sets: [snake_glass_found]}
     e: {kind: monster, encounter: engineers, label: "Something coiled in the dark, measuring the walls"}
     t: {kind: chest, label: "The king's toll-chest", loot: humanoid_purse, rolls: 3, tn: 9}
     s: {kind: prop, sprite: barrels, label: "Stolen Pickers' sledges"}
-    x: {kind: note, label: "A sap under the hill", text: "The tunnel runs on under the Crown, toward its eleven layers. Fallen timber blocks it a dozen paces in. Someone has been digging at the fall from the other side."}
+    x: {kind: look, label: "A sap under the hill", text: "The tunnel runs on under the Crown. Fallen timber blocks it a dozen paces in, and from beyond the fall comes the sound of digging."}
     o: {kind: prop, sprite: bones, label: "Bones of the fourth sack, in snake-folk bronze"}
   encounters:
     throne: {foes: [{monster: goblinWarrior}, {monster: goblinWarrior}, {monster: goblin}], docile: true, parley: thaada, text: "\"Thaada the Third! Who pays the king's toll?\" The bodyguard does not look cheerful."}
@@ -4354,7 +4354,7 @@ ih_culvert:
   legend:
     T: {kind: stairs, to: bz_4_2, at: ǘ, up: true, sprite: none, label: "Up into the Crown, behind the Sun Gate"}
     B: {kind: stairs, to: bz_5_2, at: ḟ, sprite: none, label: "Out at the harbour"}
-    v: {kind: note, sets: [children_escaped_seen], label: "Scratches on the culvert wall", text: "Small hands, a lot of them: names, a rope-count, and at the bottom, a boat drawn with a sun on its sail. They got out."}
+    v: {kind: read, label: "Scratches on the culvert wall", sprite: "none", by: "the escaped children", for: "to count themselves out", text: "Small hands, a lot of them: names, a rope-count, and at the bottom, a boat drawn with a sun on its sail.", sets: [children_escaped_seen]}
     b: {kind: prop, sprite: bones, solid: false, label: "A child's sandal, very old"}
     c: {kind: prop, sprite: barrels, label: "A rotted rope-coil"}
   encounters: {}
@@ -4403,10 +4403,10 @@ ig_quiet:
     c: {kind: npc, npc: oumbe, label: "The choir hall: forty dead singers and their master"}
     i: {kind: npc, npc: ibexu, label: "Ibexu's cell: a black-glassed lantern, a reed bed"}
     h: {kind: monster, encounter: washers, label: "The washing rooms: the dead dressing the newly dead"}
-    s: {kind: note, sets: [stone_wall_seen], label: "The Stone Wall", text: "Twenty thousand ancestor stones, one for every forebear of every family in the city, floor to ceiling. Some have names you could read. One, low down, bears a crown cut over a sun."}
+    s: {kind: look, label: "The Stone Wall", text: "Ancestor stones floor to ceiling, thousands of them. Some have names you could read. One, low down, bears a crown cut over a sun.", sets: [stone_wall_seen]}
     L: {kind: npc, npc: zhaze, label: "The landing: a reed-boat, a storeroom, bodies wrapped in grey"}
     g: {kind: monster, encounter: keepers, label: "The sea-gate: tide-gates worked by dead keepers", on: "_"}
-    H: {kind: note, label: "The harbour", text: "Black water. A mooring post rubbed bright, though nobody ties a boat to it. On moonless nights, the orderly says, a ship without lights.", on: "_"}
+    H: {kind: look, label: "The harbour", text: "Black water. A mooring post rubbed bright, though no boat is tied to it.", "on": _}
   encounters:
     wards: {foes: [{monster: zombie, n: 3}], docile: true, text: "The dead in the nearest beds sit up, slowly, as if called."}
     washers: {foes: [{monster: zombie}, {monster: zombie}], docile: true, text: "The washers put down their cloths."}
@@ -4451,12 +4451,12 @@ ig_cistern:
   legend:
     U: {kind: stairs, to: bz_5_2, at: Ж, up: true, sprite: none, label: "The shaft up to the cistern-house"}
     d: {kind: monster, encounter: drowned, label: "The cistern: drowned dead standing in the water to the chin. A wading-line crosses it."}
-    k: {kind: note, sets: [cistern_sewer_seen], label: "The cracked sewer", text: "A sewer wall split along a seam, seeping into the cistern. Beside the crack, old chalk marks in a healer's hand: a date in 9985, an arrow, and the word WATER, underlined three times."}
-    o: {kind: note, sets: [ossuary_ledger_read], label: "The ossuary", text: "Bones the Patient judged unfit, sorted and stacked to the roof. On a lectern, a ledger: every body shipped north, by name, by date, by the ship's mark."}
+    k: {kind: read, label: "The cracked sewer", sprite: "none", by: "a healer", for: "to mark where the fever came from", text: "A sewer wall split along a seam, seeping into the cistern. Beside the crack, old chalk marks in a healer's hand: a date in 9985, an arrow, and the word WATER, underlined three times.", sets: [cistern_sewer_seen]}
+    o: {kind: read, label: "The ossuary", sprite: "none", by: "the Patient's clerks", for: "to account for every body shipped", text: "Bones sorted and stacked to the roof. On a lectern, a ledger: every body shipped north, by name, by date, by the ship's mark.", sets: [ossuary_ledger_read]}
     m: {kind: monster, encounter: ime, label: "A burned young froglok on a chain, thin as a reed"}
     r: {kind: monster, encounter: warren, label: "The ghoul warren"}
-    P: {kind: note, label: "The passage", text: "A low passage under the Quiet House toward the sea-gate. Bricked up at the far end, recently, from the other side."}
-    B: {kind: note, label: "The Quiet Barge's landing", text: "A water-stair to a sealed sluice, iron-bound, new locks. (Opens on a revisit.)"}
+    P: {kind: look, label: "The passage", text: "A low passage under the Quiet House toward the sea-gate. Bricked up at the far end, recently, from the other side."}
+    B: {kind: look, label: "The Quiet Barge's landing", text: "A water-stair to a sealed sluice, iron-bound, with new locks."}
   encounters:
     drowned: {foes: [{monster: zombie}, {monster: zombie}], text: "The drowned dead turn in the water, toward the sound of you."}
     ime: {foes: [{monster: ghoul, sprite: {art: frogfolk-ghoul, tint: "#4a3020"}}], docile: true, flags: [ime_dead], text: "\"Mama,\" she says, and pulls at the chain."}
@@ -4494,7 +4494,7 @@ salt_works:
     w: {kind: npc, npc: salt_warden, label: "The salt-warden at his ledger"}
     f: {kind: npc, npc: salt_convicts, label: "A convict gang at the working face"}
     g: {kind: monster, encounter: guards, label: "Guards with switches, watching the face"}
-    d: {kind: note, sets: [salt_ledger_read], label: "The warden's other ledger", text: "Two columns: what the Hegemony pays for salt, and what a man from Ritromgago pays for bodies. The second column is longer."}
+    d: {kind: read, label: "The warden's other ledger", sprite: scroll, by: "the salt warden", for: "his second trade", text: "Two columns: what the Hegemony pays for salt, and what a man from Ritromgago pays for bodies. The second column is longer.", sets: [salt_ledger_read]}
     s: {kind: prop, sprite: bones, label: "A salt-dead miner, leathery and perfect, curled where the roof came down"}
     c: {kind: prop, sprite: bones, label: "Salt-dead in rows, laid out by someone"}
     b: {kind: monster, encounter: crawlers, label: "Pale things in the brine pools"}
@@ -4611,9 +4611,9 @@ omo_market:
     - "############################################################"
     - "############################################################"
   legend:
-    n: {kind: note, sets: [omo_ruin_stair], starts: false_lights, label: "The foot of the ruin stair", text: "Wet steps down into the lower town. A lamp-pole lies here, its hood blackened: the Lamp-Men come this way with their false lights."}
-    N: {kind: note, on: "_", sets: [omo_arch_in], starts: false_lights, label: "Under the sea-arch", text: "You come up gasping in black water under a roof of fallen rock. Lamp-oil floats on it: someone brings lights down here."}
-    T: {kind: note, sets: [omo_temple_read], label: "The temple-house: the plague list", text: "Names cut in rows on the court wall, the last rows hurried and shallow: Omomi's plague dead of 8835, until there was no one left to cut them."}
+    n: {kind: look, label: "The foot of the ruin stair", text: "Wet steps down into the lower town. A lamp-pole lies here, its hood blackened.", sets: [omo_ruin_stair], starts: false_lights}
+    N: {kind: event, label: "Under the sea-arch", text: "You come up gasping in black water under a roof of fallen rock. Lamp-oil floats on it: someone brings lights down here.", sets: [omo_arch_in], starts: false_lights, "on": _}
+    T: {kind: read, label: "The temple-house: the plague list", sprite: "none", by: "Omomi's temple", for: "to name the plague dead", text: "Names cut in rows on the court wall, the last rows hurried and shallow: Omomi's plague dead of 8835, until there was no one left to cut them.", sets: [omo_temple_read]}
     U: {kind: stairs, to: bz_5_1, at: O, up: true, sprite: none, label: "Up into the ruin"}
     A: {kind: stairs, to: bz_5_1, at: O, up: true, sprite: none, on: "_", label: "The sea-arch: a held breath under the fallen roof, and out to the anchorage"}
     s: {kind: chest, label: "The wreckers' stash", loot: relic_cache, rolls: 2, tn: 10, sets: [lampmen_stash_found]}
@@ -4658,7 +4658,7 @@ ibrati_ribhall:
   legend:
     U: {kind: stairs, to: bz_4_4, at: B, up: true, sprite: none, label: "Out onto the glass"}
     t: {kind: prop, sprite: bones, label: "A slayer's tomb, a tooth-blade carved on the lid"}
-    o: {kind: note, sets: [slayers_oath_read], label: "The oath-stone", text: "The Slayers' Oath, cut deep and worn shallow by hands. Under it, newer: a list of ribs, numbered, with gaps where thieves have taken some."}
+    o: {kind: read, label: "The oath-stone", sprite: "none", by: "the Ibrati Slayers", for: "their oath and their trophies", text: "The Slayers' Oath, cut deep and worn shallow by hands. Under it, newer: a list of ribs, numbered, with gaps in the list.", sets: [slayers_oath_read]}
     k: {kind: monster, encounter: ringcell, label: "Ring diggers prying out a rib"}
   encounters:
     ringcell: {foes: [{monster: assayTough}, {monster: assayTough}], docile: true, flags: [ring_cell_caught], peaceFlags: [ring_cell_helped], text: "\"The bones go home. Stand aside.\""}
@@ -4692,7 +4692,7 @@ nb_catacombs:
     U: {kind: stairs, to: bz_7_5, at: K, up: true, sprite: door_south, label: "Up into the temple"}
     s: {kind: prop, sprite: bones, label: "Bull-masked dead in a niche"}
     M: {kind: monster, encounter: bull, label: "Breathing in the dark, and hooves"}
-    F: {kind: note, sets: [nb_far_door], label: "The far door", text: "A bronze door with a bull's head, barred from outside. It opens at dawn, the priests say, for whoever reaches it. (The dawn clock is not built.)"}
+    F: {kind: look, label: "The far door", text: "A bronze door with a bull's head, barred from outside.", sets: [nb_far_door]}
   encounters:
     bull: {foes: [{monster: minotaur}], flags: [nb_bull_dead], text: "The Bull of Nombangom, raised from a calf in the dark, comes down the gallery at a run."}
   wandering: []
@@ -4742,14 +4742,14 @@ lab_halls:
   legend:
     U: {kind: stairs, to: bz_4_9, at: Ի, up: true, sprite: none, label: "The inner passage out to the Outer Ring"}
     k: {kind: npc, npc: ijucha, label: "The Calf-Hall: the newly made, still remembering"}
-    f: {kind: note, sets: [first_things_seen], label: "The Hall of First Things", text: "Shelves of tokens: a doll, a carter's whip, a lizard's tail-ring, a child's slate. Every minotaur left one here the year it stopped remembering."}
+    f: {kind: look, label: "The Hall of First Things", text: "Shelves of tokens: a doll, a carter's whip, a lizard's tail-ring, a child's slate.", sets: [first_things_seen]}
     y: {kind: monster, encounter: herd, label: "The Herd's yard: Horn-Lord Masha-Dzenga and his warriors"}
     w: {kind: npc, npc: mira, label: "The Thread-Keeper's well: an old grey minotaur, singing"}
     b: {kind: monster, encounter: westpatrol, label: "The west Breathing maze: a patrol between breaths"}
-    s: {kind: note, sets: [compact_read], label: "The Compact stone", text: "The oath of 6000, cut in old Batrachian: a tithe of children, and in return a wall of horns against what comes up from the drowned city. The Asking happens before it."}
+    s: {kind: read, label: "The Compact stone", sprite: "none", by: "the makers of the Compact", for: "to bind both sides", text: "The oath of 6000, cut in old Batrachian: a tithe of children, and in return a wall of horns against what comes up from the drowned city.", sets: [compact_read]}
     p: {kind: monster, encounter: eastpatrol, label: "The east Breathing maze: a Herd patrol crossing"}
-    v: {kind: note, label: "The ossuary", text: "Minotaur bones stacked by hall. At the back, a fresh tunnel in the floor, and claw-marks: something is digging up from below."}
-    o: {kind: note, label: "The calf-ways", text: "Low passages the young use. Small folk only. They run toward the Centre."}
+    v: {kind: look, label: "The ossuary", text: "Minotaur bones stacked by hall. At the back, a fresh tunnel in the floor, and claw-marks: something is digging up from below."}
+    o: {kind: look, label: "The calf-ways", text: "Low passages, too low for anyone grown. They run inward."}
     C: {kind: stairs, to: lab_centre, at: U, sprite: none, label: "The way down to the Centre: a stair into warm dark that smells of milk and blood"}
   encounters:
     herd: {foes: [{monster: minotaurLord, sprite: {tint: "#2a2020"}}, {monster: minotaur}, {monster: minotaurRaider}], docile: true, parley: masha_dzenga, text: "\"You call us dragons. We call you the reason.\""}
@@ -4784,10 +4784,10 @@ rm_drain:
   legend:
     U: {kind: stairs, to: bz_2_7, at: ᚣ, up: true, sprite: none, label: "Up to the crack in the hill's north face"}
     D: {kind: stairs, to: rm_dig, at: D, sprite: none, label: "The crawl goes on down, toward the kin graves"}
-    c: {kind: note, sets: [rm_chips_source], label: "A hacked-open niche", text: "A salt niche broken into with a chisel, the mummy inside short a finger, two toes and most of a hand. Fresh chips on the floor. A priest's candle-stub, the Spear House kind."}
+    c: {kind: look, label: "A hacked-open niche", text: "A salt niche broken into with a chisel, the mummy inside short a finger, two toes and most of a hand. Fresh chips on the floor. A priest's candle-stub, the Spear House kind.", sets: [rm_chips_source]}
     m: {kind: monster, encounter: mummies, label: "A white shape curled in a niche"}
     k: {kind: monster, encounter: crabs, label: "Something moving in the brine"}
-    x: {kind: note, label: "Wet salt", text: "Every footstep comes back twice off the crust. Go slow, or the niches hear you."}
+    x: {kind: look, label: "Wet salt", text: "Every footstep comes back twice off the crust."}
     b: {kind: prop, sprite: bones, label: "Bones of someone who crawled in and did not crawl out"}
   encounters:
     mummies: {foes: [{monster: saltMummy}], asleep: true, text: "The salt cracks off it as it stands. It is very old, and it is angry."}
@@ -4835,22 +4835,22 @@ rm_dig:
     U: {kind: stairs, to: bz_2_7, at: ᚬ, up: true, sprite: none, label: "Up the Old Workings to the pans"}
     L: {kind: stairs, to: salt_long, at: R, sprite: none, label: "The long gallery west, toward the Muzhunmunyo salt caves"}
     p: {kind: monster, encounter: shiftgoing, label: "Dead diggers walking to their shift, picks on their shoulders"}
-    m: {kind: note, label: "The Pillar Halls", text: "Pillars of rock salt left by miners six thousand years ago, tool-marks still sharp. On one pillar, cut fresh: a shift-bell on a bracket, and a slate. MIND YOUR FEET."}
+    m: {kind: look, label: "The Pillar Halls", text: "Pillars of rock salt left by old miners, tool-marks still sharp. On one pillar, fresh: a shift-bell on a bracket, and a slate that reads MIND YOUR FEET."}
     S: {kind: locked, tn: 99, label: "The Brine Sump sluice", text: "An old wooden sluice-gate, the brine behind it held back by one bar.", alt: [{label: "Pull the bar (floods the dig)", sets: [rm_dig_flooded], text: "The bar comes out. Brine goes down the cut in a grey wall. Somewhere east, the shift-bell rings and stops."}]}
     J: {kind: npc, npc: jabiku_dig, label: "The Counting House: Jabiku, humming, at his ledger"}
     b: {kind: npc, npc: rm_brother, label: "A Patient brother with the coin-boxes"}
     l: {kind: chest, loot: jabiku_desk, tn: 9, label: "Jabiku's writing-box"}
-    c: {kind: note, label: "The shift-board", text: "Pegs for every dead digger, by name and family. A column of coin owed. The newest names are pilgrims from the Quiet House."}
+    c: {kind: read, label: "The shift-board", sprite: "none", by: "the dig's foremen", for: "to count the dead and what they are owed", text: "Pegs for every dead digger, by name and family, and a column of coin owed. The newest pegs are marked with the Quiet House's sign."}
     d: {kind: monster, encounter: shift, label: "The west end of the cut: the dead going on and off shift"}
     a: {kind: monster, encounter: ama, label: "Ama, captain of the dead diggers, with her tally-stick"}
     n: {kind: prop, sprite: bones, label: "Salt niches, floor to roof, each with its sleeper"}
     k: {kind: monster, encounter: kin, label: "A kin grave row: white shapes in the niches"}
     q: {kind: chest, loot: barrow_hoard, tn: 10, label: "Kin grave goods: obsidian, salt-glass beads, a claw blade"}
     D: {kind: stairs, to: rm_drain, at: D, up: true, sprite: none, label: "The Drain's end: a crawl up toward the Spear House"}
-    z: {kind: note, sets: [nzhola_found], label: "Nzhola's Last Camp", text: "A salt worker's body, curled by a dead lamp, a rake-handle under his hand. Nzhola the Saltrat. On the wall, scratched nine times: a name, a turn."}
+    z: {kind: look, label: "Nzhola's Last Camp", text: "A salt worker's body, curled by a dead lamp, a rake-handle under his hand. On the wall, scratched nine times: a name, a turn. On his collar, a tag: NZHOLA.", sets: [nzhola_found]}
     x: {kind: pickup, good: nzhola_notes, label: "Nzhola's notes", text: "A fold of oilcloth under the body."}
     y: {kind: chest, loot: first_gold, label: "A spilled pouch: gold struck before there were cities"}
-    r: {kind: note, label: "The door's carvings", text: "Nine figures with spears, each striking in turn, and a great beast falling. Every figure has a name cut beside it, worn to nothing. Someone who knew the names could read the order off the stone."}
+    r: {kind: read, label: "The door's carvings", sprite: "none", by: "the dragon's killers", for: "to keep the order of the strokes", text: "Nine figures with spears, each striking in turn, and a great beast falling. Every figure has a name cut beside it, worn to nothing. Someone who knew the names could read the order off the stone."}
     N: {kind: locked, tn: 99, opensWhen: {flag: rm_door_open}, label: "The Nine-Lock Door", text: "Nine stone locks round one keyhole. Diggers found the robber's body here, and Jabiku has been at it two years.", alt: [{label: "Turn the lockstone nine times, in the song's order", requires: {item: lockstone, flag: rm_order_known}, opens: true, sets: [rm_door_open], text: "Nine turns, each a verse of the raking song. The last lock drops. Cold air comes up out of the dark, smelling of brine and very old dust."}, {label: "Speak the First Slain's name", requires: {flag: first_slain_name}, opens: true, sets: [rm_door_open], text: "The locks turn by themselves, all nine, and the door swings in. Below, something very large leans toward you."}, {label: "Break it (floods the dig, wakes all nine)", requires: {level: 8}, opens: true, sets: [rm_door_open, rm_dig_flooded, rm_nine_woken], text: "The door goes, and the brine goes with it, down the cut behind you. Below, nine voices, at once."}]}
     T: {kind: stairs, to: rm_tomb, at: U, sprite: none, label: "The Slayers' Stair, down"}
   encounters:
@@ -4904,15 +4904,15 @@ rm_tomb:
   legend:
     U: {kind: stairs, to: rm_dig, at: T, up: true, sprite: none, label: "The Slayers' Stair, up to the Nine-Lock Door"}
     r: {kind: prop, sprite: bones, solid: false, label: "Ribs as tall as trees, crusted with salt crystals"}
-    s: {kind: note, label: "The neck", text: "Vertebrae the size of cart-wheels, and then nothing: bronze saws took the skull. It lies under the Hegemon's throne in Zhomelonga."}
-    h: {kind: note, label: "The open chest", text: "The breastbone sawn through where the heart-stone came out. It went to Numbagagu. The salt here grows in a ring, as if something still beat."}
-    t: {kind: note, label: "The tail", text: "The tail's end curls round a cracked stone spear-head, the first that struck."}
-    w: {kind: note, label: "Wing Lake", text: "Brine under the folded left wing, still and warm. Below the surface, a floor that glitters."}
+    s: {kind: look, label: "The neck", text: "Vertebrae the size of cart-wheels, and then nothing. Bronze saws took the skull."}
+    h: {kind: look, label: "The open chest", text: "The breastbone sawn through where something was cut out. The salt here grows in a ring, as if something still beat."}
+    t: {kind: look, label: "The tail", text: "The tail's end curls round a cracked stone spear-head."}
+    w: {kind: look, label: "Wing Lake", text: "Brine under the folded left wing, still and warm. Below the surface, a floor that glitters."}
     H: {kind: chest, loot: slayer_hoard, rolls: 2, label: "The Hoard Floor: gold from before cities, cemented in salt"}
-    L: {kind: note, sets: [rm_dream_seen], label: "The Dreaming Ledge", text: "You sleep, and you are flying: a green land, nine small figures with spears, a shadow on the eastern hills that watches and does not help. You wake with salt in your mouth."}
+    L: {kind: event, label: "The Dreaming Ledge", text: "You sleep, and you are flying: a green land, nine small figures with spears, a shadow on the eastern hills that watches and does not help. You wake with salt in your mouth.", sets: [rm_dream_seen]}
     n: {kind: monster, encounter: niche, label: "A niche: one of the Nine, standing"}
     O: {kind: monster, encounter: oldfire, label: "Old Fire's niche"}
-    o: {kind: note, sets: [rm_oath_read], label: "The Oath tablet", text: "Nine names, and under them: WE KILLED IT ONCE. IF IT MUST DIE AGAIN, WE WILL HOLD THE SPEAR. THE BONES STAY."}
+    o: {kind: read, label: "The Oath tablet", sprite: "none", by: "the nine", for: "their oath over the bones", text: "Nine names, and under them: WE KILLED IT ONCE. IF IT MUST DIE AGAIN, WE WILL HOLD THE SPEAR. THE BONES STAY.", sets: [rm_oath_read]}
     g: {kind: monster, encounter: wardens, label: "A brine warden, standing on the floor like a pillar"}
   encounters:
     niche: {foes: [{monster: slayerNine}], docile: true, parley: old_fire, peaceFlags: [rm_nine_named], text: "The slayer steps out of the niche and levels a stone spear."}
@@ -5015,25 +5015,25 @@ ng_strata:
     - "########################################################################"
     - "########################################################################"
   legend:
-    P: {kind: note, starts: fever_road, label: "The plague seal", text: "A seal-stone across an ossuary door, the warning cut in three scripts. Under it, cut later and faster: the east cut sealed first, spring 9950."}
+    P: {kind: read, label: "The plague seal", sprite: "none", by: "the wardens of 9950", for: "to keep the plague in", text: "A seal-stone across an ossuary door, the warning cut in three scripts. Under it, cut later and faster: the east cut sealed first, spring 9950.", starts: fever_road}
     U: {kind: stairs, to: bz_7_1, at: ᛅ, up: true, sprite: none, label: "Up the ramp to the Colony Shaft"}
     o: {kind: monster, encounter: colony, label: "The colony's dead, hauling baskets under their foreman"}
     j: {kind: pickup, good: colony_journal, label: "A quartering roll", text: "Clay tablets on a cord, hung by the Keeping's door as every Keeping's were."}
-    w: {kind: note, sets: [ng_cistern_found], label: "The Drought Layer: a cistern with water in it", text: "Keeping 11's last cistern, still sweet. Burynai footprints round the rim."}
+    w: {kind: look, label: "The Drought Layer: a cistern with water in it", text: "A cistern of the old Keeping, still sweet. Burynai footprints round the rim.", sets: [ng_cistern_found]}
     O: {kind: drop, to: ng_strata, at: F, damage: 3, text: "The rope gives at the eleventh Keeping. You fall the rest, loudly.", label: "The central shaft: a rope down, the fast way"}
     p: {kind: monster, encounter: plague, label: "The Plague Layer: ossuaries sealed with warnings in three scripts"}
-    f: {kind: note, sets: [ng_fever_dust], label: "Fever dust", text: "The seals are broken here. Grey dust over everything, and the smell of the sickroom. You breathe some."}
-    S: {kind: note, label: "Where the Sink comes in", text: "A cone of sand through the roof, still trickling."}
+    f: {kind: event, label: "Fever dust", text: "The seals are broken here. Grey dust over everything, and the smell of the sickroom. You breathe some.", sets: [ng_fever_dust]}
+    S: {kind: look, label: "Where the Sink comes in", text: "A cone of sand through the roof, still trickling."}
     G: {kind: npc, npc: ghaaza, label: "The colony's chapter house: a ghost at the head of the table"}
     n: {kind: npc, npc: ng_scholar, label: "A scholar's ghost reading the same page"}
     k: {kind: monster, encounter: keepers, label: "Keeper streets of Keepings 6 and 5: dried keepers at their doors"}
-    h: {kind: note, label: "A house shrine", text: "A niche with a clay lamp and a tiny scroll-case. Every house had one: the Keeping's oath, to keep what the scribes wrote."}
+    h: {kind: read, label: "A house shrine", sprite: "none", by: "the Keeping's scribes", for: "every house's oath", text: "A niche with a clay lamp and a tiny scroll-case. The scroll inside is the Keeping's oath: to keep what the scribes wrote."}
     q: {kind: chest, loot: relic_cache, tn: 10, label: "A keeper's strongbox, older than the Hegemony"}
     c: {kind: chest, loot: barrow_hoard, tn: 11, label: "Grave goods of Keeping 4"}
     b: {kind: monster, encounter: siege, label: "The Siege Layer: the besiegers of 4950, still standing outside the wall, facing in"}
-    B: {kind: note, label: "The breach", text: "The besiegers' dead face a wall that is no longer there. They have not noticed."}
+    B: {kind: look, label: "The breach", text: "The besiegers' dead face a wall that is no longer there. They have not noticed."}
     D: {kind: stairs, to: ng_house, at: U, sprite: none, label: "The stair down to the Far House roof"}
-    F: {kind: note, label: "The flooded foot", text: "The shaft's bottom, under sea water. A current pulls east toward the Sea Cave."}
+    F: {kind: look, label: "The flooded foot", text: "The shaft's bottom, under sea water. A current pulls east toward the Sea Cave."}
     C: {kind: stairs, to: bz_7_1, at: ᛍ, up: true, sprite: none, label: "The Sea Cave: wade out at low tide", on: "_"}
     ⓐ: {kind: prop, sprite: kae_rocks, label: "Fallen rock from a Keeping above"}
     ⓑ: {kind: prop, sprite: kae_lamp, label: "A keeper's lamp, still burning green", light: 3}
@@ -5135,22 +5135,22 @@ ng_house:
     U: {kind: stairs, to: ng_strata, at: D, up: true, sprite: none, label: "The stair up into the Strata"}
     s: {kind: prop, sprite: crates, label: "Shelves of scroll-cases, five thousand years deep"}
     t: {kind: prop, sprite: table, label: "A reading table, a lamp kept filled"}
-    H: {kind: note, label: "The Hush", text: "Lamps, long tables, and silence like a held breath. Anything above a whisper carries down the aisles, and something in the aisles is listening."}
-    L: {kind: note, sets: [knows_letters_8896], label: "The Letters of 8896", text: "The eastern cities to their king, refusing him: they will not obey a king who has died and will not stop reigning. The Hegemony's histories call it a partition."}
+    H: {kind: look, label: "The Hush", text: "Lamps, long tables, and silence like a held breath. A whisper carries the length of the aisles."}
+    L: {kind: read, label: "The Letters of 8896", sprite: "none", by: "the eastern cities", for: "to refuse their king", text: "The eastern cities to their king, refusing him: they will not obey a king who has died and will not stop reigning.", sets: [knows_letters_8896]}
     w: {kind: monster, encounter: wights, label: "The West Stacks: dead keepers bound to their shelves"}
     v: {kind: monster, encounter: wights, label: "The East Stacks: dead keepers bound to their shelves"}
     e: {kind: pickup, good: ward_primer, label: "A primer of the warding script", text: "Spells, wards and law. This one is for beginners."}
-    a: {kind: note, label: "Mujumbua's theory of the dead", text: "A shelf of it. The gist: the dead keep better records than the living, because they have nothing else to do."}
+    a: {kind: read, label: "Mujumbua's theory of the dead", sprite: "none", by: "Mujumbua's scholars", for: "a theory of the dead", text: "A shelf of it. The gist: the dead keep better records than the living, because they have nothing else to do."}
     g: {kind: npc, npc: ng_copyist, label: "The Copying Room: ghosts at their desks, copying for the next Keeping"}
-    A: {kind: note, sets: [knows_slaying_order, rm_order_known], label: "A copy of the Slaying Account, half done", text: "The nine who killed the First Slain in 1535, by name, in the order they struck. And one line the copyist has underlined: the band learned the name from one of its kind, who took the eastern hills as its price."}
-    r: {kind: note, sets: [knows_ledger], label: "The Ledger of Sathir", text: "Venril's reign. Living (8862-8889): eleven sieges, four cities sacked. Dead (8889-9513): no sieges, and six cities of seven lost, two taken and four simply emptied. The last city, to the Hegemony, in 9513."}
+    A: {kind: read, label: "A copy of the Slaying Account, half done", sprite: "none", by: "a copyist of the House", for: "a copy of the Slaying Account", text: "The nine who killed the First Slain in 1535, by name, in the order they struck. And one line the copyist has underlined: the band learned the name from one of its kind, who took the eastern hills as its price.", sets: [knows_slaying_order, rm_order_known]}
+    r: {kind: read, label: "The Ledger of Sathir", sprite: "none", by: "the House's historians", for: "the Ledger of Sathir", text: "Venril's reign. Living (8862-8889): eleven sieges, four cities sacked. Dead (8889-9513): no sieges, and six cities of seven lost, two taken and four simply emptied. The last city, to the Hegemony, in 9513.", sets: [knows_ledger]}
     R: {kind: pickup, good: last_register, label: "A census ledger among thousands", text: "It is warm. None of the others are."}
-    K: {kind: note, label: "The Kingless Ward", text: "A line cut in the floor and filled with red stone. No crowned head may cross it. (Gated on carried regalia: not built.)"}
+    K: {kind: read, label: "The Kingless Ward", sprite: "none", by: "the House", for: "to bar crowned heads", text: "A line cut in the floor and filled with red stone. Words run along it: NO CROWNED HEAD PASSES."}
     f: {kind: secret, tn: 12, label: "A false shelf"}
     E: {kind: npc, npc: ewulonga, label: "Ewulonga's cell: a ghost in faded green, with a ledger"}
     X: {kind: npc, npc: xalgoz_npc, label: "The Sealed Stack: Xalgoz at the Lectern"}
-    l: {kind: note, sets: [ng_lectern_seen], label: "The Lectern", text: "A red scale set into the reading slope: one of the First Slain's. Look through it and the dragon-script on the shelves becomes words."}
-    N: {kind: note, label: "The Concordance", text: "A vast open book alone on a table: one history of Mujumbua's 5,638 years, every sack and every lie reconciled. The last page is blank."}
+    l: {kind: look, label: "The Lectern", text: "A red scale set into the reading slope: one of the First Slain's. Look through it and the dragon-script on the shelves becomes words.", sets: [ng_lectern_seen]}
+    N: {kind: read, label: "The Concordance", sprite: "none", by: "the House's historians", for: "one true history", text: "A vast open book alone on a table: one history of Mujumbua's 5,638 years, every sack and every lie reconciled. The last page is blank."}
     ⓐ: {kind: prop, sprite: kae_bookcase, label: "Shelves of scroll-cases, five thousand years deep"}
     ⓑ: {kind: prop, sprite: kae_bookcase, label: "Shelves of scroll-cases"}
     ⓒ: {kind: prop, sprite: kae_table, label: "A copying desk, a lamp kept filled"}
@@ -5226,16 +5226,16 @@ sg_hall:
   legend:
     U: {kind: stairs, to: bz_2_8, at: ᛘ, up: true, sprite: none, label: "The hall gate, down to the First Wall"}
     V: {kind: npc, npc: venril_npc, label: "The Court of Audience: Venril Sathir, beside the empty throne"}
-    T: {kind: note, label: "The Throne of the Long Peace", text: "Green marble, empty, and too large for anyone in the room. Venril stands beside it. \"It is for the dragon.\""}
+    T: {kind: look, label: "The Throne of the Long Peace", text: "Green marble, empty, and too large for anyone in the room. Venril stands beside it. \"It is for the dragon.\""}
     c: {kind: monster, encounter: court, label: "The court's dead servants"}
     A: {kind: npc, npc: asmshara, label: "The Hospice: Asmshara among the dying"}
     h: {kind: npc, npc: sg_dying, label: "One of the forty, in a clean bed"}
     k: {kind: monster, encounter: boneguard, label: "The Marshal's barracks: the bone guard"}
     m: {kind: chest, loot: barrow_hoard, tn: 12, label: "A bone guard's coffer: Mujumbua-era goods"}
     e: {kind: npc, npc: sg_herald, label: "The Envoys' Gallery: Quxamba's ghoul herald, from drowned Ingouma"}
-    j: {kind: note, label: "An envoy's empty chair", text: "A shovel leaned against it, and a hooded brass lantern. Jabiku reports here, when he reports."}
+    j: {kind: look, label: "An envoy's empty chair", text: "An empty chair, a shovel leaned against it, and a hooded brass lantern on the seat."}
     D: {kind: stairs, to: sg_gardens, at: U, sprite: none, label: "The stair down through ossuary rock, to the Fever Gardens"}
-    a: {kind: note, sets: [sg_archive_read], label: "The Archive of the Dead", text: "Venril's count of every sack, told to him by the dead of each. The Hegemony's sacks are here, and Emagrip's, and Venril's. He has not left those out."}
+    a: {kind: read, label: "The Archive of the Dead", sprite: "none", by: "Venril", for: "a count of every sack, from the dead who saw them", text: "Venril's count of every sack, each set down as the dead of that city told it. The Hegemony's sacks are here, and Emagrip's, and Venril's. He has not left those out.", sets: [sg_archive_read]}
     ⓐ: {kind: prop, sprite: mist_throne, label: "The Throne of the Long Peace, empty"}
     ⓑ: {kind: prop, sprite: mist_rug, label: "A faded red rug", solid: False}
     ⓒ: {kind: prop, sprite: mist_table, label: "A table set for envoys who do not eat"}
@@ -5287,15 +5287,15 @@ sg_gardens:
     - "################################################"
     - "################################################"
   legend:
-    Q: {kind: note, sets: [sg_gardens_seen], starts: the_audience, label: "Up from the drains", text: "Out of the drain into warm, sour air: beds of pale fungus on the dead, and stairs going up to the Hall where Venril keeps court."}
+    Q: {kind: event, label: "Up from the drains", text: "Out of the drain into warm, sour air: beds of pale fungus on the dead, and stairs going up.", sets: [sg_gardens_seen], starts: the_audience}
     U: {kind: stairs, to: sg_hall, at: D, up: true, sprite: none, label: "The stair up to the Green Hall"}
     x: {kind: stairs, to: bz_2_8, at: ᛕ, up: true, sprite: none, label: "The old drains, up to the Quarry Scar"}
     f: {kind: prop, sprite: grave, label: "A fungus bed: pale caps on a plague-dead body"}
     g: {kind: monster, encounter: gardeners, label: "The court's gardeners, tending the beds"}
     b: {kind: monster, encounter: guard, label: "Bone guard at the jar-room"}
-    j: {kind: note, label: "The beds", text: "Hundreds of them. The caps are warm. A gardener's tally-board: which beds go to which road, and when."}
+    j: {kind: look, label: "The beds", text: "Hundreds of them. The caps are warm. A gardener's tally-board: which beds go to which road, and when."}
     J: {kind: pickup, good: mother_culture, label: "The mother-culture, in sealed jars", text: "One jar, wax-sealed, the plague's mother. A weapon, or the start of a cure."}
-    d: {kind: note, sets: [sg_gardens_seen], label: "The drains", text: "Old drains under the Quarry Scar, dry now. The court uses them to carry the harvest out without passing the Petition Gate."}
+    d: {kind: look, label: "The drains", text: "Old drains under the Quarry Scar, dry now, the floor rutted by barrow wheels.", sets: [sg_gardens_seen]}
     ⓐ: {kind: prop, sprite: mist_fungusbed, label: "A fungus bed: pale caps on a plague-dead body"}
     ⓑ: {kind: prop, sprite: mist_jars, label: "Sealed jars of the mother-culture"}
     ⓒ: {kind: prop, sprite: mist_lamppost, label: "A stone lamp, burning pale green", light: 3}
@@ -5367,15 +5367,15 @@ ice_warrens:
     - "####################################################################################"
   legend:
     U: {kind: stairs, to: bz_7_7, at: ᚡ, up: true, sprite: none, label: "Out into the snow"}
-    I: {kind: note, label: "The Snow-Mother's idol", text: "A woman of ice twice a giant's height, carved by giants and dressed by goblins: lowland spoons on strings, a farm-wife's shawl, a child's shoe. The goblins bow as they pass."}
+    I: {kind: look, label: "The Snow-Mother's idol", text: "A woman of ice twice a giant's height, carved by giants and dressed by goblins: lowland spoons on strings, a farm-wife's shawl, a child's shoe. The goblins bow as they pass."}
     H: {kind: npc, npc: hohima, label: "Chieftess Hohima, on a throne of sled-runners"}
     h: {kind: monster, encounter: champion, label: "Hohima's champion, picking its teeth"}
     g: {kind: monster, encounter: clan, label: "The Rime clan, crowded in the tunnel"}
-    r: {kind: note, label: "The sled-run", text: "A chute of polished ice down through the warrens and out onto the snow. The clan races it for rank."}
+    r: {kind: look, label: "The sled-run", text: "A chute of polished ice down through the warrens and out onto the snow, scored with sled-runners."}
     s: {kind: chest, loot: rime_spoils, tn: 10, label: "A heap of lowland goods: spoons, pots, a farm's harness"}
-    x: {kind: note, label: "A child's drawing scratched in the ice", text: "Goblins, a big white shape with wings, and a line of little houses with snow on them. Under it, in trade-talk: SOON."}
+    x: {kind: read, label: "A child's drawing scratched in the ice", sprite: "none", by: "a goblin child", for: "a drawing", text: "Goblins, a big white shape with wings, and a line of little houses with snow on them. Under it, in trade-talk: SOON."}
     c: {kind: monster, encounter: clan2, label: "Goblins sleeping in a heap"}
-    j: {kind: note, label: "Spoons", text: "Thousands of them, hung from the ceiling on strings, ringing when anyone passes. Every farm the winter takes gives the clan its spoons."}
+    j: {kind: look, label: "Spoons", text: "Thousands of spoons, hung from the ceiling on strings, ringing when anyone passes."}
     Z: {kind: secret, tn: 12, label: "A seam in the ice, rimed over"}
     W: {kind: stairs, to: ice_court, at: T, sprite: none, label: "The ice tunnel: up under the Garden of the Kept, small folk only"}
     ⓐ: {kind: prop, sprite: ice_boulders, label: "Ice boulders fallen from the roof"}
@@ -5470,11 +5470,11 @@ ice_hold:
     U: {kind: stairs, to: bz_7_7, at: ᚠ, up: true, sprite: none, label: "Down the Giants' Stair to the Frost Line"}
     w: {kind: monster, encounter: wardens, label: "The guard-post: four giant wardens"}
     Q: {kind: npc, npc: miiansra, label: "The Great Hall: Queen Miiansra in a chair of blue ice"}
-    m: {kind: note, label: "The mead-table", text: "A stone table, a cask of cold mead, an empty seat for a guest. The guest-rite: drink, tell a true story, and the hall decides."}
+    m: {kind: look, label: "The mead-table", text: "A stone table, a cask of cold mead, and an empty seat set for a guest."}
     F: {kind: npc, npc: forge_master, label: "The cold-forge: steel tempered in ice that never melts"}
     a: {kind: chest, loot: cold_forge, tn: 13, label: "Racked blades, rime-tempered, under commission"}
     c: {kind: monster, encounter: nursery, label: "The nursery: three giant children, and their keeper"}
-    s: {kind: note, sets: [ice_song_read], label: "The song-hall", text: "Carvings floor to ceiling: a cold people walking north in a warm world, a white dragon on a peak, a bargain struck with raised hands. One panel: a heart in a well of ice, and giants singing round it."}
+    s: {kind: read, label: "The song-hall", sprite: "none", by: "the ice giants", for: "their history", text: "Carvings floor to ceiling: a cold people walking north in a warm world, a white dragon on a peak, a bargain struck with raised hands. One panel: a heart in a well of ice, and giants singing round it.", sets: [ice_song_read]}
     C: {kind: monster, encounter: calving, label: "The calving face: a wall of glacier that falls"}
     D: {kind: stairs, to: ice_court, at: U, sprite: none, label: "The Long Stair, up to the White's Court"}
     ⓐ: {kind: prop, sprite: ice_songpillar, label: "A song-hall pillar: giants in procession round it"}
@@ -5579,15 +5579,15 @@ ice_court:
     T: {kind: stairs, to: ice_warrens, at: W, up: true, sprite: none, label: "The warrens' tunnel, down through the ice"}
     K: {kind: npc, npc: white_npc, label: "The Court: Mueluzhulu, the White"}
     k: {kind: npc, npc: shefewule, label: "The Garden of the Kept: a dragonborn courier frozen in a block of ice"}
-    f: {kind: note, label: "The Kept", text: "About thirty people frozen alive and standing: Ring agents, a Lodge slayer, a Patient courier from the Quiet Road. A careful hand could thaw each, and each has a story."}
+    f: {kind: look, label: "The Kept", text: "About thirty people frozen alive and standing, in the dress of a dozen trades and orders. A careful hand could thaw them."}
     r: {kind: monster, encounter: roost, label: "The rime-drakes' roost"}
     Z: {kind: pickup, good: winter_scale, label: "The Winter Scale, in a pillar of clear ice", text: "A scale the size of a shield, gold under the ice, set in a Mujumbua governor's collar. You wrap your hand before you touch it."}
-    v: {kind: note, sets: [ice_vault_seen], label: "The Cold Vault", text: "Bones, skulls, horns and scales of dragons from both continents, kept whole in ice. The Ring told its agents it burned these at God-Valley."}
+    v: {kind: look, label: "The Cold Vault", text: "Bones, skulls, horns and scales of dragons, kept whole in ice.", sets: [ice_vault_seen]}
     e: {kind: monster, encounter: walk, label: "The elementals' walk: shapes of snow"}
-    L: {kind: note, sets: [ice_letters_read], label: "The White's library", text: "Eight hundred years of letters from the Ring, in the White's careful copies, and its replies. The last of them, 9994, unsent: \"I know now what Ingouma was for.\""}
-    B: {kind: note, label: "The Breath-Well", text: "A shaft into the cap's heart. At dusk the White breathes winter down it and comes up spent. Rime on the lip, thick as a hand."}
-    Y: {kind: note, label: "The eyrie", text: "On the summit peak, a hollow in the ice the size of a barn, smelling of cold and old meat. The White sleeps here."}
-    c: {kind: note, label: "The cornice", text: "A ledge of snow over the south face. Far below, the Frost Line, the gauge-house, the track to Tsitnii. A fight here would bring the slope down onto all of it."}
+    L: {kind: read, label: "The White's library", sprite: "none", by: "the White", for: "its correspondence with the Ring", text: "Eight hundred years of letters from the Ring, in the White's careful copies, and its replies. The last of them, 9994, unsent: \"I know now what Ingouma was for.\"", sets: [ice_letters_read]}
+    B: {kind: look, label: "The Breath-Well", text: "A shaft into the cap's heart, breathing cold. Rime on the lip, thick as a hand."}
+    Y: {kind: look, label: "The eyrie", text: "On the summit peak, a hollow in the ice the size of a barn, smelling of cold and old meat. The White sleeps here."}
+    c: {kind: look, label: "The cornice", text: "A ledge of snow over the south face, cracked along its back. Far below, the Frost Line, the gauge-house, the track to Tsitnii."}
     o: {kind: drop, to: bz_8_7, at: ᚨ, sprite: none, label: "Over the cornice (a long fall to the Frost Line)"}
     ⓐ: {kind: prop, sprite: ice_breathwell, label: "The Breath-Well, cold mist pouring up"}
     ⓑ: {kind: prop, sprite: ice_library, label: "Shelves cut in the ice: the White's library"}
@@ -5712,17 +5712,17 @@ ingouma_silt:
     - "############################################################################################################"
   legend:
     U: {kind: stairs, to: bz_5_10, at: ι, up: true, sprite: none, label: "Up the Down Stair, through the water, to the Wading Streets"}
-    w: {kind: note, sets: [ig_wall_names], label: "The Wall of Names", text: "Every drowned name, cut into hardened silt: more than Ixiumu's Roll remembers. Seven kings at the top. A space under the seventh, smoothed and left empty."}
+    w: {kind: read, label: "The Wall of Names", sprite: "none", by: "Ingouma's dead", for: "to name every drowned soul", text: "Every drowned name, cut into hardened silt. Seven kings at the top. A space under the seventh, smoothed and left empty.", sets: [ig_wall_names]}
     O: {kind: npc, npc: ombuxe, label: "The Choir: Ombuxe, keeper of the Wall"}
     c: {kind: monster, encounter: choir, label: "Forty Unslept, waiting to sing"}
     r: {kind: monster, encounter: raiders, label: "The gnawed barracks: Edembe's raiders over the salvage ledger"}
     E: {kind: npc, npc: edembe, label: "Edembe, the raid-captain, at a table of stolen tags"}
     f: {kind: monster, encounter: forgetful, label: "The Hall of the Forgetful: frogloks who fell below and turned"}
-    I: {kind: note, label: "A knight's name, scratched on a collar", text: "Some of the Forgetful still wear their Host collars. One looks up at a living knight's crest, and does not lift its claws."}
+    I: {kind: look, label: "A collared dead knight", text: "Some of the dead here still wear Host collars, a knight's name scratched on each. One looks up at a living knight's crest, and does not lift its claws."}
     h: {kind: pickup, good: slayer_hilt, label: "The Slayer's Niche: Tumbexa's bones and a dragon-head hilt", text: "Tumbexa of Eireirewa fought the dragon that ended his town, and came north wounded. The Drowned keep his bones swept."}
-    y: {kind: note, sets: [ig_iyenja_found], label: "Iyenja's Rest", text: "The sea master laid out with honour, as a guest, in a dry niche. The dead will let her go up to the reed-temple for a price: a living song, a name returned, or a fight with Edembe."}
+    y: {kind: look, label: "Iyenja's Rest", text: "The sea master laid out with honour, as a guest, in a dry niche.", sets: [ig_iyenja_found]}
     q: {kind: monster, encounter: herald, label: "The Herald's Post, at the Throne Stair"}
-    p: {kind: note, sets: [ig_wenmar_orders], label: "The Patient's cellar", text: "Brother Wenmar's barrels from the south, letters both ways, digging tools. Orders to clear the Tithe Road, signed by Envoy Tlumbe-Mueze."}
+    p: {kind: read, label: "The Patient's cellar", sprite: "none", by: "Brother Wenmar and the Patient", for: "orders for the dig", text: "Brother Wenmar's barrels from the south, letters both ways, digging tools. Orders to clear the Tithe Road, signed by Envoy Tlumbe-Mueze.", sets: [ig_wenmar_orders]}
     b: {kind: chest, loot: barrow_hoard, tn: 11, label: "A barrel of the Patient's stores"}
     d: {kind: monster, encounter: digging, label: "The Digging: the dead clearing a street of silt"}
     X: {kind: stairs, to: ingouma_throne, at: X, sprite: none, label: "The Throne Stair, down to the Deep Throne"}
@@ -5884,16 +5884,16 @@ ingouma_throne:
     - "################################################################################################"
     - "################################################################################################"
   legend:
-    z: {kind: note, sets: [ig_deep_entered], starts: drowned_names, label: "The Last Door, from inside", text: "Stone and iron, the Compact's mark cut on this side too. Beyond it, a hall of feasting dead, and a Wall of names somewhere above, every one the lake took."}
+    z: {kind: event, label: "The Last Door, from inside", text: "Stone and iron, the Compact's mark cut on this side too. Beyond it, a hall of feasting dead.", sets: [ig_deep_entered], starts: drowned_names}
     X: {kind: stairs, to: ingouma_silt, at: X, up: true, sprite: none, label: "Up the Throne Stair to the Silt Halls"}
     F: {kind: monster, encounter: court, label: "The feast-floor: the court at table"}
     C: {kind: pickup, good: ingouma_crown, label: "The crown of Ingouma's kings, on a stone beside the feast", text: "Green copper and river pearls, too heavy to wear long. The court is looking at its food."}
-    s: {kind: note, label: "The Seats of the Kings", text: "Six stone seats. Umoqa's is cracked across. Nobody sits in it, and nobody has mended it."}
-    o: {kind: note, label: "Ombeya's pool", text: "Still black water inside a stone rim. At the bottom a froglok girl in a reed crown, uncorrupted, asleep. Every ghoul in the hall is watching your hands."}
-    t: {kind: note, sets: [ig_tablet_read], label: "Under the throne: the bargain-tablet", text: "Umoqa's pact with Umuze, cut in the oldest Batrachian: a tithe of children, and a wall of horns."}
+    s: {kind: look, label: "The Seats of the Kings", text: "Six stone seats, a name cut on each. One is cracked across. Nobody sits in it, and nobody has mended it."}
+    o: {kind: look, label: "Ombeya's pool", text: "Still black water inside a stone rim. At the bottom a froglok girl in a reed crown, uncorrupted, asleep. Every ghoul in the hall is watching your hands."}
+    t: {kind: read, label: "Under the throne: the bargain-tablet", sprite: "none", by: "Umoqa and Umuze", for: "their pact", text: "Umoqa's pact with Umuze, cut in the oldest Batrachian: a tithe of children, and a wall of horns.", sets: [ig_tablet_read]}
     K: {kind: npc, npc: quxamba, label: "The throne: Quxamba, the drowned king"}
     Q: {kind: monster, encounter: king, label: "The king's guard, at the foot of the throne"}
-    l: {kind: note, sets: [ig_scouts_found], label: "The larder", text: "What the raids bring down. Iyenxa's two missing scouts, alive, kept cold, roped to a post. One opens his eyes."}
+    l: {kind: look, label: "The larder", text: "What the raids bring down. Two froglok scouts, alive, kept cold, roped to a post. One opens his eyes.", sets: [ig_scouts_found]}
     u: {kind: monster, encounter: crews, label: "The undercroft: the ghoul crews' rest"}
     D: {kind: stairs, to: lab_road_s, at: D, sprite: none, label: "The Last Door: stone and iron, the Compact's mark. The cursed cannot open it, but a living hand can."}
     G: {kind: stairs, to: lab_road_s, at: G, sprite: none, label: "The Gnaw: a ghoul-tunnel round the Last Door, small folk only"}
@@ -5960,9 +5960,9 @@ lab_centre:
     g: {kind: monster, encounter: stone, label: "Two of the Herd at the foot of the stair"}
     M: {kind: npc, npc: umuze, label: "The Mother of Horns, filling the north of the chamber"}
     m: {kind: monster, encounter: mother, label: "The Mother's horns, over the iron ring"}
-    r: {kind: note, label: "The Compact ring", text: "A ring of iron set in the floor all round the pool. She cannot pass it. Her voice and her horns can."}
-    p: {kind: note, sets: [making_seen], label: "The Making-pool", text: "Warm, white, deep. Anyone put under comes up a minotaur."}
-    t: {kind: note, sets: [tithe_pens_seen], label: "The tithe pens", text: "Empty, this time. Straw, a child's sandal, scratches low on the bars. Freeing anyone here breaks the Compact."}
+    r: {kind: look, label: "The Compact ring", text: "A ring of iron set in the floor all round the pool."}
+    p: {kind: look, label: "The Making-pool", text: "Warm, white, deep, and still.", sets: [making_seen]}
+    t: {kind: look, label: "The tithe pens", text: "Empty, this time. Straw, a child's sandal, scratches low on the bars.", sets: [tithe_pens_seen]}
     D: {kind: stairs, to: lab_road_n, at: U, sprite: none, label: "The under-stair, behind the pool, down to the Tithe Road"}
   encounters:
     stone: {foes: [{monster: minotaur}, {monster: minotaurSentinel}], docile: true, parley: masha_dzenga, peaceFlags: [herd_asking_won, thread_named], text: "\"Not without the Mother's word, or the Herd's.\""}
@@ -5991,10 +5991,10 @@ lab_road_n:
     - "######################################################################"
   legend:
     U: {kind: stairs, to: lab_centre, at: D, up: true, sprite: none, label: "Up the under-stair to the Centre"}
-    k: {kind: note, sets: [tithe_marks_read], label: "The children's marks", text: "Names scratched low on the wall, at a child's height, in the oldest Batrachian in the world."}
+    k: {kind: read, label: "The children's marks", sprite: "none", by: "tithed children", for: "to leave their names", text: "Names scratched low on the wall, at a child's height, in the oldest Batrachian in the world.", sets: [tithe_marks_read]}
     e: {kind: monster, encounter: eels, label: "The flooded stretch: something long moving under the water"}
-    w: {kind: note, label: "The flooded stretch", text: "Waist-deep, then neck-deep. Air for the patient."}
-    h: {kind: note, label: "The ghoul-tunnel's mouth", text: "Where Quxamba's diggers broke up into the minotaurs' ossuary above. Fresh claw-marks, going both ways."}
+    w: {kind: look, label: "The flooded stretch", text: "Waist-deep, then neck-deep, the roof coming down to meet the water."}
+    h: {kind: look, label: "The ghoul-tunnel's mouth", text: "A tunnel broken up through the floor from below. Fresh claw-marks, going both ways."}
     S: {kind: stairs, to: lab_road_s, at: N, sprite: none, label: "South: two days in the dark under the lake bed"}
   encounters:
     eels: {foes: [{monster: giantEel}, {monster: giantEel}], text: "The water moves."}
@@ -6023,8 +6023,8 @@ lab_road_s:
   legend:
     N: {kind: stairs, to: lab_road_n, at: S, up: true, sprite: none, label: "North: two days back to the Centre"}
     c: {kind: monster, encounter: diggers, label: "The diggers' camp: ghouls and two Patient necromancers"}
-    n: {kind: note, sets: [tithe_orders_seen], label: "The diggers' orders", text: "Clear the road to the Mother. Signed: Envoy Tlumbe-Mueze, for the King of the Long Peace."}
-    b: {kind: note, sets: [bone_shrine_seen], label: "The bone-shrine", text: "The bones of the Herd that drowned in Ingouma in 1665, laid out long ago, with care, horn to horn."}
+    n: {kind: read, label: "The diggers' orders", sprite: scroll, by: "Envoy Tlumbe-Mueze", for: "orders to the diggers", text: "Clear the road to the Mother. Signed: Envoy Tlumbe-Mueze, for the King of the Long Peace.", sets: [tithe_orders_seen]}
+    b: {kind: look, label: "The bone-shrine", text: "Minotaur bones laid out long ago, with care, horn to horn.", sets: [bone_shrine_seen]}
     q: {kind: npc, npc: tithe_ghost, label: "The waiting-room: a small ghost waking the others"}
     G: {kind: stairs, to: ingouma_throne, at: G, sprite: none, label: "The Gnaw: down under the floor, small folk only, to Ingouma's undercroft"}
     D: {kind: stairs, to: ingouma_throne, at: D, sprite: none, label: "The Last Door: stone and iron, the Compact's mark. A living hand can open it."}
