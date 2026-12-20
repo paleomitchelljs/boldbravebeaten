@@ -13,7 +13,7 @@ const sum = {};
 for (const id of ids) {
   const pl = places[id];
   const w = G.World.create(G.World.presetParty(), { log: false });
-  G.Explore.enter(w, id, Object.keys(pl.legend || {}).find((k) => ['stairs', 'drop', 'note'].includes(pl.legend[k].kind)) || '<');
+  G.Explore.enter(w, id, Object.keys(pl.legend || {}).find((k) => ['stairs', 'drop', 'look', 'read', 'event'].includes(pl.legend[k].kind)) || '<');
   const g = G.Explore.here(w);
   const sc = { w: g.w, h: g.h, cell: (x, y) => G.Explore.peek(w, x, y) };
   const ts = Tm.tileset(pl.look.tileset), wet = ['water', 'river', 'swampwater', 'sea', 'shallows'];

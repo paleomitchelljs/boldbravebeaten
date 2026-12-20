@@ -464,6 +464,18 @@
           if (def.opensWhen) condOk(at, def.opensWhen);
           if (def.kind === 'chest' && !has(tables, def.loot)) err(`${at}: loot table "${def.loot}" unknown`);
           if (def.kind === 'pickup' && !goodExists(def.good)) err(`${at}: good "${def.good}" unknown`);
+          // Words in a place (docs/world/NOTES.md): who made writing and why; no notes to ourselves in player text.
+          if (def.kind === 'note') err(`${at}: kind note is retired: read, look or event (docs/world/NOTES.md)`);
+          if (['read', 'look', 'event', 'act'].includes(def.kind)) {
+            if (!def.text) err(`${at}: ${def.kind} without text`);
+            if (!def.label) err(`${at}: ${def.kind} without a label`);
+            if (/\((?=[^)]*\b(?:not built|revisit|TODO|built later)\b)[^)]*\)/i.test(def.text || '')) err(`${at}: a note to ourselves in the text`);
+            if (def.when) condOk(at, def.when);
+            // A look is what is in front of the party: no dates, hearsay or what others would think.
+            if ((def.kind === 'look' || def.kind === 'event') && /\b\d{4}\b|\bsays\b|\bwould\b/.test(def.text || '')) err(`${at}: ${def.kind} text with a date, hearsay or 'would' (docs/world/NOTES.md)`);
+          }
+          if (def.kind === 'read') for (const k of ['by', 'for', 'sprite']) if (!def[k]) err(`${at}: read without \`${k}\``);
+          if (def.kind === 'act') { for (const k of ['act', 'sprite']) if (!def[k]) err(`${at}: act without \`${k}\``); if (def.requires) condOk(at, def.requires); }
           if (def.starts && !has(quests, def.starts)) err(`${at}: starts unknown quest "${def.starts}"`);
           if (def.key && !goodExists(def.key)) err(`${at}: key "${def.key}" unknown`);
           for (const a of def.alt || []) { condOk(at, a.requires); if (a.takes && !goodExists(a.takes)) err(`${at}: takes unknown good "${a.takes}"`); }

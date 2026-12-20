@@ -52,8 +52,8 @@ places:
     legend:
       o: {kind: chest, label: "A mason's chest, half sunk in the silt", loot: mason_chest, tn: 4}
       G: {kind: stairs, to: old_sewer, at: O, up: true, sprite: shaft, label: "Rungs up to the grate in the court"}
-      L: {kind: note, on: "_", label: "Under the labyrinth's well", text: "A shaft of grey light falls from far above. There is no climbing back up it."}
-      P: {kind: note, on: "_", label: "The source grating", text: "Warm water pours through bronze bars from under the pyramid. The bars are the builders', and they hold."}
+      L: {kind: event, on: "_", label: "Under the labyrinth's well", text: "A shaft of grey light falls from far above. There is no climbing back up it."}
+      P: {kind: look, on: "_", label: "The source grating", text: "Warm water pours through bronze bars from under the pyramid. The bars are the builders', and they hold."}
       O: {kind: stairs, to: old_sewer, at: G, sprite: none, label: "The outfall: a swim out into the Mother's Eye"}
       C: {kind: chest, label: "A rotten crate wedged in the alcove", loot: strongbox, tn: 8}
       r: {kind: monster, encounter: rats, label: "Something white in the dead end"}
@@ -112,7 +112,7 @@ places:
       u: {kind: prop, sprite: urn, scale: 0.6}
       t: {kind: prop, sprite: candelabra, scale: 0.7}
       b: {kind: prop, sprite: bed, scale: 0.5}
-      "!": {kind: note, text: "Scratched into the lintel: 'TOLL PAID IN FULL OR IN BLOOD. - R.'"}
+      "!": {kind: read, label: "The lintel", by: "a toll-taker", for: "a warning", sprite: none, text: "Scratched into the lintel: 'TOLL PAID IN FULL OR IN BLOOD. - R.'"}
     encounters:
       rat_nest: {foes: [{monster: ratPack}], flags: [cleared_rat_nest], loot: vermin_nest, text: "A sprawl of straw and bones. The rats are bigger than they ought to be."}
       guards_one: {foes: [{template: bandit, level: 1, n: 3}], text: "Three men sleep in their boots with a cask between them."}
@@ -155,7 +155,7 @@ places:
       q: {kind: pickup, good: barrow_seal, text: "On a cushion in the vault: a stone disc cut with a closed eye."}
       C: {kind: chest, label: "Vault chest", loot: strongbox, tn: 8}
       V: {kind: locked, label: "Vault door", tn: 11, forceTn: 14, key: vault_key}
-      "!": {kind: note, text: "A chalk tally on the beam, and under it: 'Don't open the east tunnel after dark.'"}
+      "!": {kind: read, label: "A chalk tally", by: "the miners", for: "a warning", sprite: none, text: "A chalk tally on the beam, and under it: 'Don't open the east tunnel after dark.'"}
     encounters:
       crew: {foes: [{template: sellsword, level: 3, n: 1, name: "Captain Rusk"}, {template: bandit, level: 2, n: 3}], parley: captain_rusk, flags: [rusk_beaten], peaceFlags: [rusk_stands_down], text: "Barrels, lamps, and a heavy man in good mail who looks up from his accounts."}
       store_guards: {foes: [{template: bandit, level: 2, n: 2}], text: "Two guards asleep beside the crates."}
@@ -196,7 +196,7 @@ places:
       C: {kind: chest, label: "Crypt chest", loot: barrow_hoard, tn: 11}
       H: {kind: chest, label: "The knight's hoard", loot: barrow_hoard, tn: 8}
       T: {kind: trap, tn: 11, disarm: 11, trigger: plate, label: "Crushing slab", tell: "a seam in the ceiling", effect: {blow: {name: "The slab", damage: [0, 0, 12], motion: power, aim: head}}, text: "A slab drops from the ceiling."}
-      "!": {kind: note, text: "Wall paintings of a knight kneeling before a closed eye. Someone has scratched out the eye."}
+      "!": {kind: read, label: "Wall paintings", by: "the shrine's keepers", for: "worship", sprite: none, text: "Wall paintings of a knight kneeling before a closed eye. Someone has scratched out the eye."}
       D:
         kind: locked
         label: "The barrow door"

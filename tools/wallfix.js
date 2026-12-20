@@ -12,7 +12,7 @@ const rows = pl.map.map((r) => [...r]), H = rows.length, W = rows[0].length, ts 
 const legend = pl.legend || {};
 const gOf = (ch) => { const d = legend[ch]; return G.Explore.groundOf(d ? d.on || (pl.look && pl.look.ground) || '.' : ch); };
 const open = (ch) => ch !== '#' && ch !== ' ' && !((gOf(ch) || {}).wall);
-const entry = Object.keys(legend).find((k) => ['stairs', 'drop', 'note'].includes(legend[k].kind)) || '<';
+const entry = Object.keys(legend).find((k) => ['stairs', 'drop', 'look', 'read', 'event'].includes(legend[k].kind)) || '<';
 const misfits = () => {
   pl.map = rows.map((r) => r.join(''));
   const w = G.World.create(G.World.presetParty(), { log: false });

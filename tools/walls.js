@@ -12,7 +12,7 @@ let total = 0;
 for (const id of ids) {
   const pl = places[id];
   const w = G.World.create(G.World.presetParty(), { log: false });
-  G.Explore.enter(w, id, Object.keys(pl.legend || {}).find((k) => ['stairs', 'drop', 'note'].includes(pl.legend[k].kind)) || '<');
+  G.Explore.enter(w, id, Object.keys(pl.legend || {}).find((k) => ['stairs', 'drop', 'look', 'read', 'event'].includes(pl.legend[k].kind)) || '<');
   const g = G.Explore.here(w);
   const sc = { w: g.w, h: g.h, cell: (x, y) => G.Explore.peek(w, x, y), misfits: true };
   const p = Tm.planTiles(sc, Tm.tileset(pl.look.tileset), 0, 0, g.w - 1, g.h - 1);

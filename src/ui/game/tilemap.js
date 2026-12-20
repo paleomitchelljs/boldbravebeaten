@@ -137,8 +137,8 @@
       case 'drop': out.decor.push({ t: 'drop', x, y, sprite: c.def.sprite || null }); break;
       case 'trap': if (st.found || st.sprung || st.disarmed) out.decor.push({ t: 'trap', x, y, sprite: c.def.sprite || null, state: st.disarmed ? 'off' : st.sprung ? 'sprung' : 'armed' }); break;
       case 'pickup': if (!st.done) out.decor.push({ t: 'twinkle', x, y, good: c.def.good }); break;
-      // A note with `sprite: none` (words at a road's end) leaves no scroll lying there.
-      case 'note': if (!st.done && c.def.sprite !== 'none') out.decor.push({ t: 'note', x, y }); break;
+      // A loose letter or scroll (`read` with `sprite: scroll`) lies there until read; other words draw nothing here.
+      case 'read': if (!st.done && c.def.sprite === 'scroll') out.decor.push({ t: 'note', x, y }); break;
       default: break;
     }
   }

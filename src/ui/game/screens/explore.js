@@ -34,7 +34,7 @@
         // Off the edge of an open-world place: straight into the next, no question asked.
         case 'cross': stopWalk(game); game.ui.prompt = null; game.takeStairs(e.def, { cross: true }); return false;
         case 'fall': stopWalk(game); game.ui.prompt = null; game.takeStairs(e.def); return false;
-        case 'note': game.openOverlay('text', { title: 'You read', text: e.text }); break;
+        case 'note': game.openOverlay('text', { title: e.title || 'You read', text: e.text }); break;
         case 'loot': game.openOverlay('loot', { title: e.title, lines: e.lines }); break;
         case 'trap': game.ui.hurt = Date.now(); stopWalk(game); break;
         case 'wander': wander = e; break;

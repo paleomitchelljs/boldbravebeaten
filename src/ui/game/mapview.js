@@ -258,7 +258,7 @@
       case 'shrine': prop(ctx, 'statue', cx, feet - S * 1, S, { scale: 0.8 }); break;
       // A building's door in the streets: its sign (`sprite`), if it has one; the party can stand on it.
       case 'enter': if (d.sprite && propDef(d.sprite)) prop(ctx, d.sprite, cx, feet - S, S); break;
-      case 'prop': {
+      case 'read': case 'act': case 'prop': {
         const key = d.sprite || 'crate';
         if (key === 'none') break; // the rest of something drawn from another square (a building's footprint)
         // A scattered tree or rock (worldgen `scatter`) stands off its square's middle by a fixed per-square amount, so
@@ -752,7 +752,7 @@
       for (const c of plan.ground) {
         const cc = sc.cell(c.x, c.y);
         // A prop with `over: true` hangs overhead (a bridge between two towers): drawn after everyone, who walk beneath.
-        if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + 0.99, prop: { c: cc, x: c.x, y: c.y } });
+        if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind) || (['read', 'act'].includes(cc.kind) && cc.solid)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + 0.99, prop: { c: cc, x: c.x, y: c.y } });
       }
       // Tall and wide props standing just off the view (a house whose front is below the bottom edge, a wide hall
       // anchored past a side): drawn too, so they slide in with the camera instead of popping in.

@@ -155,6 +155,10 @@
       case 'shrine': return { ch, def, kind: 'shrine', solid: true, opaque: false, st };
       case 'monster': return { ch, def, kind: 'monster', solid: !st.done && !st.pacified && !world.peaceful, opaque: false, st };
       case 'prop': return { ch, def, kind: 'prop', solid: def.solid !== false, opaque: false, st };
+      // Writing on a thing that stands (a board, a stone) is solid, read by facing it; a loose scroll or words on a
+      // wall beside the square are read by stepping there. A thing to do (`act`) stands and is faced.
+      case 'read': return { ch, def, kind: 'read', solid: standing(def), opaque: false, st };
+      case 'act': return { ch, def, kind: 'act', solid: true, opaque: false, st };
       // A trap found and still live stands in the way: getting past it is a choice (describe, act).
       case 'trap': return { ch, def, kind: 'trap', solid: !!(st.found && live(world, def, st)), opaque: false, st };
       default: return { ch, def, kind: def.kind, solid: false, opaque: false, st };
@@ -218,7 +222,7 @@
     }
   }
 
-  // The ways out on a place's edge (a stairs square, or a note drawn as nothing, in its first or last row or column), each with the way it leads
+  // The ways out on a place's edge (a stairs square, or words marked `end: true`, in its first or last row or column), each with the way it leads
   // off the map: [{x, y, dx, dy}]. The map draws the ground running on past the edge there, and a click beyond the
   // edge walks to the nearest.
   const exitCache = {};
@@ -231,8 +235,8 @@
     const list = [];
     for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
       const def = g.legend[g.rows[y][x]];
-      // A road's end marked with a note drawn as nothing counts too (the road runs on to a place not built yet).
-      if (!def || !(def.kind === 'stairs' || (def.kind === 'note' && def.sprite === 'none'))) continue;
+      // A road's end marked with words (`end: true`) counts too (the way runs on past the edge).
+      if (!def || !(def.kind === 'stairs' || (WORDS.has(def.kind) && def.end))) continue;
       const d = x === 0 ? [-1, 0] : x === g.w - 1 ? [1, 0] : y === 0 ? [0, -1] : y === g.h - 1 ? [0, 1] : null;
       if (d) list.push({ x, y, dx: d[0], dy: d[1] });
     }
@@ -465,13 +469,8 @@
       W.addGood(world, c.def.good, 1);
       ev.push({ type: 'log', text: `${c.def.text ? c.def.text + ' ' : ''}You take the ${W.goodDef(c.def.good).name}.`, cls: 'loot' });
       updateQuests(world, ev);
-    } else if (c.kind === 'note' && !c.st.done) {
-      c.st.done = true;
-      ev.push({ type: 'note', text: c.def.text });
-      if (c.def.sets) for (const f of c.def.sets) W.setFlag(world, f);
-      // A clue found on the ground can start a quest (a second way into it: docs/world/EQ-DUNGEONS.md).
-      if (c.def.starts) { const l = W.startQuest(world, c.def.starts); if (l) ev.push({ type: 'log', text: l, cls: 'quest' }); }
-      updateQuests(world, ev);
+    } else if (WORDS.has(c.kind) && !c.solid && !c.st.done && (!c.def.when || G.Cond.test(world, c.def.when))) {
+      words(world, c, ev);
     } else if ((c.kind === 'stairs' && !edgeWay(world.place, x, y)) || c.kind === 'drop') {
       ev.push({ type: 'stairs', def: c.def, x, y });
     } else if (c.kind === 'enter') {
@@ -522,9 +521,26 @@
     const def = o.legend[ch];
     const on = def && def.on ? groundOf(def.on) : o.under;
     // A tree or a boulder there is drawn too, and a building's sign (not monsters or people: only what stands still).
-    if (def && def.kind === 'prop' && def.sprite && def.sprite !== 'none') return { ch, kind: 'prop', def, ground: on || null, st: {} };
+    if (def && (def.kind === 'prop' || standing(def) || def.kind === 'act') && def.sprite && def.sprite !== 'none') return { ch, kind: 'prop', def, ground: on || null, st: {} };
     if (def && def.kind === 'enter') return { ch, kind: 'enter', def, ground: on || null, st: {} };
     return { ch: '.', kind: 'floor', ground: on || null };
+  }
+
+  // Words met in a place (docs/world/NOTES.md): `read` (writing someone made), `look` (what the party sees), `event`
+  // (what happens to it). Each shows once on stepping there (a standing `read` on facing it, and again when asked); its
+  // flags set and its quest starts the first time.
+  const WORDS = new Set(['read', 'look', 'event']);
+  function standing(def) { return def.kind === 'read' && !!def.sprite && def.sprite !== 'scroll' && def.sprite !== 'none'; }
+  function words(world, c, ev) {
+    const first = !c.st.done;
+    c.st.done = true;
+    ev.push({ type: 'note', title: c.def.kind === 'read' ? 'You read' : c.def.label, text: c.def.text });
+    if (!first) return;
+    for (const f of c.def.sets || []) W.setFlag(world, f);
+    // A clue found on the ground can start a quest (a second way into it: docs/world/EQ-DUNGEONS.md).
+    if (c.def.starts) { const l = W.startQuest(world, c.def.starts); if (l) ev.push({ type: 'log', text: l, cls: 'quest' }); }
+    for (const [f, d] of Object.entries(c.def.standing || {})) for (const t of G.Factions.change(world, f, d, c.def.label)) ev.push({ type: 'log', text: t });
+    updateQuests(world, ev);
   }
 
   // A one-way drop (a well, a hole): its text, and any harm from the fall, before the party arrives below.
@@ -853,6 +869,13 @@
         break;
       }
       case 'shrine': out.actions.push({ id: 'pray', label: 'Kneel' }); break;
+      case 'read': out.actions.push({ id: 'read', label: 'Read it' }); break;
+      // A thing to do: `see` while it waits, `act` the choice, `requires` when it can be done; `after` once done.
+      case 'act': {
+        out.text = (c.st.done ? c.def.after : c.def.see) || null;
+        if (!c.st.done && (!c.def.requires || G.Cond.test(world, c.def.requires))) out.actions.push({ id: 'act', label: c.def.act });
+        break;
+      }
       case 'monster': {
         const spec = encounterSpec(world, c.def);
         const unaware = c.st.unseen && !c.st.alerted;
@@ -938,6 +961,12 @@
         const way = trapWays(world, t, f.x, f.y).find((a) => a.id === action);
         if (!way) break;
         pending = trapAct(world, t, f, way, ev, roll);
+        break;
+      }
+      case 'read': words(world, c, ev); break;
+      case 'act': {
+        if (c.st.done || (c.def.requires && !G.Cond.test(world, c.def.requires))) break;
+        words(world, Object.assign({}, c, { def: Object.assign({}, c.def, { kind: 'event' }) }), ev);
         break;
       }
       case 'pray': {

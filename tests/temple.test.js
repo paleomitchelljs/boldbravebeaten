@@ -74,7 +74,7 @@ test('drops: a well is one way; the fall can hurt', () => {
     legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, O: { kind: 'drop', to: 't_bottom', at: 'X', label: 'A well', damage: { CON: 1 }, text: 'You let go.' } },
   }, () => withPlace('t_bottom', {
     map: ['#####', '#X..#', '#####'],
-    legend: { X: { kind: 'note', text: 'Wet stone.' } },
+    legend: { X: { kind: 'look', label: 'Wet stone', text: 'Wet stone.' } },
   }, () => {
     const w = fresh(4);
     Explore.enter(w, 't_top', '<');
@@ -210,7 +210,7 @@ test('content: ground letters, drops and tilesets are checked', () => {
   withPlace('t_bad', {
     look: { ground: 'Q', tileset: 'nope' },
     map: ['#####', '#<.Z#', '#####'],
-    legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, Z: { kind: 'drop', to: 'nowhere', on: 'Q' }, '~': { kind: 'note', text: 'x' } },
+    legend: { '<': { kind: 'stairs', to: 'karvar', at: null }, Z: { kind: 'drop', to: 'nowhere', on: 'Q' }, '~': { kind: 'look', label: 'x', text: 'x' } },
   }, () => {
     const msgs = Content.validate().join('\n');
     assert.match(msgs, /look.ground: "Q" is not a ground letter/);

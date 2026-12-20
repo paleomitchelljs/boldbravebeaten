@@ -2363,7 +2363,7 @@ const colour = (ch, z) => {
   const lg = z && legendOf[z.key] && legendOf[z.key][ch];
   if (lg) {
     if (lg.kind === 'stairs' && !lg.edge) return '#ff3030';
-    if (['monster', 'chest', 'trap', 'note', 'npc'].includes(lg.kind)) return '#ff9020';
+    if (['monster', 'chest', 'trap', 'read', 'look', 'event', 'act', 'npc'].includes(lg.kind)) return '#ff9020';
     if (lg.kind === 'prop' && lg.solid !== false && lg.sprite !== 'none') return '#1a3a18';
     return groundColour(lg.on || '.');
   }
