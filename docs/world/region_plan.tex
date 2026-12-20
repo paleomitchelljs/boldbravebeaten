@@ -1,6 +1,6 @@
 % Region plan: W1 terrain by region, tile types, transitions. EQ outdoor zones as models.
 % Map built from the bible GIS (notes/bible/gis/out/cells.csv, local) by a cell classifier (section 5).
-% Not built from the game's current tiling or worldgen code.
+% Written blind to the game's current tiling and worldgen code.
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -58,11 +58,11 @@ Not used & The game's current tiles, ground sheets, worldgen code. \\
 \section*{Findings from the EQ zones}
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item \textbf{One fill dominates.} Each zone is 45--80\% one ground texture (West Karana \texttt{xgrassdirt2} 46\%, South Karana \texttt{pgrass2} 34\%, Emerald Jungle canopy 81\% of surface). Variety comes from props and a handful of patch textures, not from many grounds.
-\item \textbf{Patches, not stripes.} Karana mud (\texttt{drymud1--9}) sits in grass as soft blobs a few hundred units across; edges are drawn into the patch tile itself (grass-to-mud corners), no rim line.
+\item \textbf{Patches, not stripes.} Karana mud (\texttt{drymud1--9}) sits in grass as soft blobs a few hundred units across; the patch tile carries its edges (grass-to-mud corners), no rim line.
 \item \textbf{Edges carry the material.} Every hard edge is a two-material tile: \texttt{hhdrockgrass} (granite crumbling into grass), \texttt{spg} (grass fingers into sand), \texttt{cpg} (sandstone cliff foot over grass), \texttt{ngnr} (grass torn off purple rubble, saw-tooth), \texttt{drds} (snow over black rock, crisp diagonal), \texttt{pgsg} (pale sand into grass).
 \item \textbf{Low contrast inside, high contrast between.} Karana grass, dirt and granite sit within a narrow olive band; Ro sand vs. Ro grass, Dreadlands snow vs. pine, Lavastorm lava vs. basalt jump hard.
 \item \textbf{Water is near-black blue} (\texttt{w1}: \texttt{001118}, \texttt{031D2B}, \texttt{103148}) in every zone; banks are brown mud (Karana), sand (Ro, Oasis), or grass straight to water (Nektulos).
-\item \textbf{Walls frame zones.} Karana and Ro are bounded by granite or sandstone cliffs; inner relief is low. Dreadlands and Field of Bone ring an open core with a dark tree belt.
+\item \textbf{Walls frame zones.} Granite or sandstone cliffs bound Karana and Ro; inner relief stays low. Dreadlands and Field of Bone ring an open core with a dark tree belt.
 \item \textbf{Density spread is wide.} Placements per zone: Oasis 247, West Karana 383, Lavastorm 523, Nektulos 917, North Karana 1933, Dreadlands 2350, South Karana 3790, Emerald Jungle 24505.
 \end{itemize}
 
@@ -1648,7 +1648,7 @@ Largest region; five parts.
 Model: Lavastorm with Emerald Jungle. Volcanic arc island off the north-east: basalt slopes, lava, ash; jungle on the lee shore.
 
 \section{In the game (2026-12-19)}
-Built: \texttt{tools/w1plan.py} writes \texttt{assets/world/w1-plan.csv} (these rules, a cell majority filter, Exeomo LS to 2.3\textdegree{} and NK to 3.1\textdegree); \texttt{tools/worldgen.js} \texttt{plan:} sets region and open ground per type. Not built: lava pools, cenote rims as MR, oasis strips (15), shore sand strips (10); EQ-specific grounds (Karana mud, Nektulos grass, bone earth) use the nearest existing sheets.
+In the game: \texttt{tools/w1plan.py} writes \texttt{assets/world/w1-plan.csv} (these rules, a cell majority filter, Exeomo LS to 2.3\textdegree{} and NK to 3.1\textdegree); \texttt{tools/worldgen.js} \texttt{plan:} sets region and open ground per type; \texttt{tiers:} steps the east by height (terrace-edge cliffs, slopes, granite peaks). To build: lava pools, cenote rims as MR, oasis strips (15), shore sand strips (10); EQ-specific grounds (Karana mud, Nektulos grass, bone earth) use the nearest existing sheets.
 
 \section{Method}
 Cell classifier, first rule that fits:
@@ -1664,11 +1664,11 @@ Cell classifier, first rule that fits:
 \item Jungle: rain $\geq$1.6\,m \textrightarrow{} EJ, else JE.
 \item Grassland: Wastes belt (lat $-15$..3, lon $\leq-82$, rain $<$0.95, $(\text{lon}+96.5)+6(0.9-\text{rain})>0$) \textrightarrow{} FB; rain $<$0.42 \textrightarrow{} RO; $<$0.9 \textrightarrow{} KD; else KP.
 \end{enumerate}
-Unsure: the Plain's FB share (the Wastes edge is a rain line, not a mapped border); Ash Isle's LS share (every volcanic-arc cell counted); MR on the Siege Belt coast (bible says marsh; GIS has no swamp there).
+Unsure: the Plain's FB share (the Wastes edge is a rain line, not a mapped border); Ash Isle's LS share (the classifier counts every volcanic-arc cell); MR on the Siege Belt coast (bible says marsh; GIS has no swamp there).
 
 \newpage
 \section*{Appendix: slots}
-Top terrain types per slot, \% of land cells ($\geq$8\%). Slots with fewer than 10 land cells left out.
+Top terrain types per slot, \% of land cells ($\geq$8\%). The table skips slots with fewer than 10 land cells.
 {\footnotesize
 \begin{longtable}{@{}lll@{}}\toprule Slot & Region & Terrain \\ \midrule \endhead
 \texttt{bz\_1\_5} & Hegemony & \tc{EJ}~79 \\

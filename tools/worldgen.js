@@ -220,7 +220,7 @@ for (let pass = 0; pass < 2; pass++) {
   }
   for (let i = 0; i < REG.length; i++) REG[i] = next[i];
 }
-// The plan's types smoothed as the regions are (six of eight neighbours), then each square's region its type's.
+// Smooth the plan's types as the regions (six of eight neighbours); each square then takes its type's region.
 if (PLAN) {
   for (let pass = 0; pass < 3; pass++) {
     const next = PLANT.slice();
@@ -324,14 +324,14 @@ for (const s of sites) if (s.ring) {
   }
 }
 // ---- Tiers: mountain country in steps (the layout's `tiers`; the user, 2026-12-19) --------------------------------------
-// In the tier boxes the land's height (km) is cut into `step`s on the 2x2 blocks the cliff sets need, with a bump noise
-// (`knoll` km over `knollScale` blocks) that raises lone rises, smoothed (`smooth` passes). A block above a lower
-// neighbour (eight-way) is a riser: a cliff (a terrace edge, below), save where the land drops only to the north:
-// there a walkable slope, since a face seen from the south would look up the hill. Along the risers, walkable ramps (hillside) at least `ramp.gap` blocks apart, each kept
-// with chance `ramp.keep`; a walkable top of under `peak` blocks no ramp reaches becomes rock (a peak nobody climbs),
-// a bigger one gets its best ramp. Water, rims and canyons' rock are left; sites and canyons come later and cut their
-// own ways. One-way drops are laid after the roads (below).
-const TIERS_ = L.tiers || null, TEDGE = new Uint8Array(GW * GH), TIERDROPS = [];
+// In the tier boxes the pass cuts the land's height (km) into `step`s on the 2x2 blocks the cliff sets need, adds a
+// bump noise (`knoll` km over `knollScale` blocks) for lone rises and smooths the steps (`smooth` passes). A block above
+// a lower neighbour (eight-way) becomes a riser: a cliff (a terrace edge, below), save where the land drops only to the
+// north: there a walkable slope, since a face seen from the south would look up the hill. Walkable ramps (hillside)
+// cross the risers at least `ramp.gap` blocks apart, each surviving at `ramp.keep`; a walkable top of under `peak`
+// blocks that no ramp reaches turns to rock (a peak nobody climbs), and a bigger one gets its best ramp. The pass leaves
+// water, rims and canyons' rock; sites and canyons come later and cut their ways through.
+const TIERS_ = L.tiers || null, TEDGE = new Uint8Array(GW * GH);
 if (TIERS_) {
   const BW = GW >> 1, BH = GH >> 1, B = (bx, by) => by * BW + bx, NB = -32768;
   const inBox = (gx, gy) => (TIERS_.boxes || []).some(([a, b, c, d]) => { const lo = lonOf(gx), la = latOf(gy); return lo >= a && lo <= b && la >= c && la <= d; });
@@ -397,8 +397,8 @@ if (TIERS_) {
     comps.push({ l, list, ramped: false });
   }
   for (let k = 0; k < BW * BH; k++) if (RAMP[k]) { const pr = pairOf(k % BW, Math.floor(k / BW)); if (pr) for (const [x, y] of pr) comps[comp[B(x, y)]].ramped = true; }
-  // A component is reached if it is ramped, or if no riser of its own level edges it (it is a valley floor, or runs off
-  // the tiers onto the lowlands).
+  // A component needs a ramp unless no riser of its level edges it (a valley floor, or ground running off the tiers
+  // onto the lowlands).
   const lowest = (c) => !c.list.some((k) => { const x = k % BW, y = Math.floor(k / BW); return N4.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < BW && ny < BH && RISER[B(nx, ny)] && LV[B(nx, ny)] === c.l; }); });
   let peaks = 0, forced = 0;
   const PEAK = TIERS_.peak ?? 6;
@@ -428,15 +428,12 @@ if (TIERS_) {
     const k = B(bx, by); if (!RISER[k]) continue;
     const sq = [I(2 * bx, 2 * by), I(2 * bx + 1, 2 * by), I(2 * bx, 2 * by + 1), I(2 * bx + 1, 2 * by + 1)];
     if (RAMP[k]) { for (const i of sq) CLS[i] = 'hill'; nramp++; continue; }
-    // A crest where the land drops only to the north (a cliff's face there would face up the slope); a cliff elsewhere.
     const l = LV[k], low = ([dx, dy]) => { const n = lvAt(bx + dx, by + dy); return n !== NB && n < l; };
     const southLow = [[0, 1], [1, 1], [-1, 1]].some(low), crest = !southLow && ![[1, 0], [-1, 0]].some(low) && [[0, -1], [1, -1], [-1, -1]].some(low);
     // A drop only to the north is a slope, walkable: seen from the south its face would look up the hill.
     if (crest && !PEAKB[k]) { for (const i of sq) CLS[i] = 'hill'; nc++; continue; }
     for (const i of sq) { CLS[i] = 'mountain'; TEDGE[i] = !PEAKB[k] && !PEAKB[B(bx, by - 1)] ? 1 : 0; }
     nr++;
-    // One-way drop candidates: a cliff one step high with walkable ground above (north) and below (south).
-    if (southLow && walkB(bx, by - 1) && walkB(bx, by + 1) && LV[B(bx, by - 1)] === l && LV[B(bx, by + 1)] === l - 1) TIERDROPS.push([bx, by]);
   }
   console.log(`tiers: ${nr} cliff blocks, ${nc} north slopes, ${nramp} ramps (${forced} forced), ${peaks} peaks`);
 }
@@ -606,6 +603,35 @@ function carveCanyon(s, m, isPass) {
     let acc = 0; const r = hash(x, y, 905); for (const [ch, p] of Object.entries(m.litter || {})) { acc += p; if (r < acc) { placed.push([x, y, ch, true]); break; } }
   }
   if (bad.length) throw new Error(`${s.id}: marks on the rock, the water, the road or a place's edge: ${bad.join('; ')}`);
+  // Levels (a route's `levels`, one a path point; `ramps`: [x, y] squares kept open): each floor square takes the level
+  // of the nearest point of a route that has them; a whole 2x2 block of floor beside lower floor becomes a terrace
+  // edge (tiers' cliff), save blocks holding the road, a mark, a gate or a square within 1.5 of a ramp: the road climbs
+  // each step as a slope, and a roadless route meets a lower one only at its ramps.
+  if (routes.some((r) => r.levels)) {
+    const pts = [];
+    for (const r of routes) if (r.levels) r.line.forEach(([x, y]) => {
+      let bk = 0, bd = Infinity; r.path.forEach(([px, py], k) => { const d = Math.hypot(px + 0.5 - x, py + 0.5 - y); if (d < bd) { bd = d; bk = k; } });
+      pts.push([x, y, r.levels[bk]]);
+    });
+    const lvl = new Map();
+    for (const i of floor) { const x = i % GW + 0.5, y = Math.floor(i / GW) + 0.5; let bl = 0, bd = Infinity; for (const [px, py, l] of pts) { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; bl = l; } } lvl.set(i, bl); }
+    const keep = new Set(road); for (const [x, y] of placed) keep.add(I(x, y));
+    const rampNear = (x, y) => (m.ramps || []).some(([rx, ry]) => Math.hypot(x - rx, y - ry) < 1.6);
+    let nr = 0;
+    const blocks = new Set(); for (const i of floor) blocks.add(I((i % GW) & ~1, Math.floor(i / GW) & ~1));
+    for (const b0 of blocks) {
+      const bx = b0 % GW, by = Math.floor(b0 / GW), sq = [I(bx, by), I(bx + 1, by), I(bx, by + 1), I(bx + 1, by + 1)];
+      // Floor (open, not the road, a mark or a gate) or the walls' rock; two floor squares at least.
+      const fl = sq.filter((j) => floor.has(j) && CLS[j] === (m.floor || 'ground') && !keep.has(j));
+      if (fl.length < 2 || !sq.every((j) => fl.includes(j) || (SEAL[j] && ROCKC.has(CLS[j]))) || sq.some((j) => rampNear(j % GW, Math.floor(j / GW)))) continue;
+      const l = Math.max(...fl.map((j) => lvl.get(j)));
+      const lower = sq.some((j) => { const x = j % GW, y = Math.floor(j / GW); return NEAR8.some(([dx, dy]) => { const k = I(x + dx, y + dy); return !sq.includes(k) && lvl.has(k) && lvl.get(k) < l; }); });
+      if (!lower) continue;
+      for (const j of sq) { CLS[j] = 'mountain'; FLOOR[j] = 0; SEAL[j] = 0; TEDGE[j] = 2; }
+      nr++;
+    }
+    console.log(`${s.id}: ${nr} terrace-edge blocks across the floor`);
+  }
   carvedBy[s.id] = { placed, mouths };
 }
 for (const s of sites) if (s.gorge) carveCanyon(s, s.gorge, false);
@@ -693,7 +719,7 @@ for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) { if (zoneAt(gx,
       const j = i + d; if (j < 0 || j >= GW * GH || Math.abs((j % GW) - x) > 1 || !zoneAt(j % GW, Math.floor(j / GW))) continue;
       // By its letter, not its class: a fall's lip is open mountain too.
       const R = RG[REG[j]].chars, c = CANYON[CLS[j]] || { [R.mountain]: 'crag', [R.ledge]: 'cledge', [R.summit]: 'csummit' }[CH[j]];
-      if (!c || !R[c] || RIM[j] || ![R.mountain, R.ledge, R.summit].includes(CH[j])) continue;
+      if (!c || !R[c] || RIM[j] || TEDGE[j] || ![R.mountain, R.ledge, R.summit].includes(CH[j])) continue;
       CH[j] = R[c]; q.push(j); n++;
     }
   }
@@ -1726,7 +1752,7 @@ if (TIERS_ && TIERS_.edges && PLAN) {
     const e = TIERS_.edges[PLAN.types[PTYPES[PLANT[i]]].fill[1]]; if (e) { for (const j of sq) CH[j] = e; n += 4; }
   }
   // Pieces of edge the later cuts (roads, ways, canopy) left shorter than `minEdge` squares: slopes (a stump of cliff
-  // reads as a pillar). Not within a square of a place's edge (its ways across are already laid).
+  // reads as a pillar). Not within a square of a place's edge (worldgen has laid its ways across by then).
   const EDGES = new Set(Object.values(TIERS_.edges)), seen = new Uint8Array(GW * GH); let cut = 0;
   for (let s = 0; s < GW * GH; s++) {
     if (seen[s] || !EDGES.has(CH[s])) continue;
@@ -1734,7 +1760,7 @@ if (TIERS_ && TIERS_.edges && PLAN) {
     while (q.length) { const i = q.pop(), x = i % GW, y = Math.floor(i / GW);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (seen[j] || !EDGES.has(CH[j])) continue; seen[j] = 1; q.push(j); comp.push(j); } }
     if (comp.length >= (TIERS_.minEdge ?? 16) || comp.some((i) => { const ex = (i % GW) % N, ey = Math.floor(i / GW) % N; return ex < 1 || ey < 1 || ex > N - 2 || ey > N - 2; })) continue;
-    if (comp.length % 4) continue;   // only whole blocks
+    if (comp.length % 4 || comp.some((i) => TEDGE[i] === 2)) continue;   // only whole blocks; a canyon's steps stay
     for (const i of comp) { const T = PLANT[i] >= 0 ? PLAN.types[PTYPES[PLANT[i]]] : null; CLS[i] = 'hill'; CH[i] = T && T.hill && T.hill !== 'fill' ? T.hill : T && T.hill === 'fill' ? T.fill[1] : chOf(i, 'hill'); cut++; }
   }
   console.log(`tiers: ${n} terrace-edge squares, ${cut} in short pieces made slopes`);
@@ -2056,28 +2082,6 @@ const POOL = [...'ŧɨƥǥǿʀƙϻƨçαβδεζηθικλμνξπρστυφχψ
   }
 }
 
-// One-way drops off the tiers' cliffs (`tiers.drop`): on a share of the cliffs one step high, a rope post on the ledge
-// above (a `drop` legend: no climbing back) that lands the party on the ground below; none within `gap` blocks of
-// another, nor where either square is stamped, a road or not open ground.
-if (TIERS_ && TIERS_.drop) {
-  const D = TIERS_.drop, done = []; let n = 0;
-  const free = (gx, gy) => { const z = zoneAt(gx, gy), i = I(gx, gy); return z && !FIX[i] && CLS[i] !== 'road' && walkCh(CH[i]) && !isLegend(gx, gy); };
-  const list = TIERDROPS.slice().sort((a, b) => hash(a[0], a[1], 831) - hash(b[0], b[1], 831));
-  for (const [bx, by] of list) {
-    if (hash(bx, by, 833) > (D.share ?? 0.15) || done.some(([x, y]) => Math.max(Math.abs(x - bx), Math.abs(y - by)) < (D.gap ?? 8))) continue;
-    const ux = 2 * bx + (hash(bx, by, 835) < 0.5 ? 0 : 1), uy = 2 * by - 1, lx = ux, ly = 2 * by + 2;
-    if (CLS[I(ux, 2 * by)] !== 'mountain' || CLS[I(ux, 2 * by + 1)] !== 'mountain' || !free(ux, uy) || !free(lx, ly)) continue;
-    const z = zoneAt(ux, uy); if (z !== zoneAt(lx, ly)) continue;
-    const lg = (legendOf[z.key] = legendOf[z.key] || {}), up = POOL.find((c) => !lg[c]); if (!up) break;
-    lg[up] = { kind: 'drop', to: z.id, at: '', sprite: D.sprite || 'ropepost', label: D.label || 'A drop', text: D.text, on: CH[I(ux, uy)] };
-    const down = POOL.find((c) => !lg[c]); if (!down) { delete lg[up]; break; }
-    lg[down] = { kind: 'prop', sprite: 'none', solid: false, label: D.foot || 'The foot of the drop', on: CH[I(lx, ly)] };
-    lg[up].at = down; if (D.damage) lg[up].damage = D.damage;
-    CH[I(ux, uy)] = up; CH[I(lx, ly)] = down; FIX[I(ux, uy)] = 1; FIX[I(lx, ly)] = 1;
-    done.push([bx, by]); n++;
-  }
-  console.log(`tiers: ${n} drops`);
-}
 const FIXPRE = FIX.slice();   // what is stamped (sites, roads, herds) before the props: the standing foes keep clear of it
 // ---- Scattered props: trees, bushes, rocks, reeds ---------------------------------------------------------------------------
 // By the square's region and class (the layout's `scatter`); `shore` for squares beside a lake or a river, `edge` for

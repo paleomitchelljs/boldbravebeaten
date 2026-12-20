@@ -20,11 +20,13 @@ Rewritten 2026-11-30 (PLAN 3.9). History: `git log -- docs/world/METHOD.md`.
 1. Terrain classes: region by smoothed biome shares under a domain warp; highland above `terrain.upland`; escarpment
    rim; relief tiers (hill, mountain, ledge, summit; `terrain.relief` km); rivers (Strahler ≥ 3) and lakes; swamp on low, flat, wet land;
    dry grass by aridity; canopy in 2 × 2 masses only.
-1b. Tiers (`tiers:`, the east): height cut into steps on 2x2 blocks; risers are cliffs (terrace edges topped with the
-   level's ground, `tools/terrace.py`), north-only drops walkable slopes; ramps every `ramp.gap` blocks (some left
-   out); small tops no ramp reaches are bare granite peaks. Terrace edges set by block before the settle loop; short
-   pieces become slopes. One-way drops (rope posts) laid after the roads.
-2. Canyons: passes and gorges carved into raised rock, sealed.
+1b. Tiers (`tiers:`, the east): steps of height on 2x2 blocks; cliffs on the risers (terrace edges topped with the
+   level's ground, `tools/terrace.py`), walkable slopes where the land drops only north; ramps every `ramp.gap` blocks
+   (some missing); small tops no ramp reaches turn to bare granite peaks. Worldgen sets terrace edges by block before the
+   settle loop and turns short pieces to slopes. Slopes only join levels: no drops.
+2. Canyons: passes and gorges carved into raised rock, sealed. A route's `levels` (one per path point) step the floor:
+   terrace edges across it, the road climbing each as a slope; `ramps` join roadless routes (the High Road's riders'
+   ledge).
 3. Sites: stamps (towns from `makeTown` or a plan, mazes, marks), `fitLand` under each, `town.margin` of plain ground.
 4. `keep:` places copied from the old output; `bands:` (snow, glacier, ice, coast dunes, salt, cenotes, sinkholes;
    Frost Line `terrain.frost`). Plan (`plan:`): each square's type (its region set by it in pass 1) resets open ground

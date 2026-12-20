@@ -1,6 +1,6 @@
 # The region plan's terrain type for each W1 cell (docs/world/region_plan.tex section 5) from the bible GIS cells
 # (notes/bible/gis/out/cells.csv, local), for tools/worldgen.js `plan:`. Wet cells (lake, swamp) take the type the land
-# round them would have: worldgen lays its own water.
+# round them would have: worldgen lays the water.
 #   ~/.venvs/worldsim/bin/python tools/w1plan.py [notes/bible/gis/out/cells.csv] [assets/world/w1-plan.csv]
 # Types: EJ jungle canopy, JE jungle edge, KP Karana prairie, KD Karana dry, KG granite highland, FB bone field,
 # RO Ro dunes, RC red canyon, DL dread steppe, DS dread snow, NK Nektulos pine, LS lavastorm.

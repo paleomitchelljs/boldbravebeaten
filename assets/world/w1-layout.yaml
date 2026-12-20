@@ -48,12 +48,12 @@ terrain:
   frost: {elev: 1.25, glacier: 1.6}      # the Frost Line (km), in a band with a frost rule: above `elev` snow for walkable ground,
                                           # ice for lakes, no trees; whole blocks of summit above `glacier` are glacier
 
-# Tiers (tools/worldgen.js "Tiers"; the user, 2026-12-19): mountain country in steps. In the `boxes` the land's height
-# above `base` km is cut into `step`s (on 2x2 blocks) with a bump noise (`knoll` km over `knollScale` blocks) for lone
-# rises, smoothed (`smooth` passes); each step's edge is a riser: a cliff topped with the level's ground (`edges`, by
-# the plan type's fill; tools/terrace.py), or a walkable slope where the land drops only northward. Peaks stay granite.
-# Ramps (hillside) at least `ramp.gap` blocks apart, kept with chance `ramp.keep`; a top of under `peak` blocks no ramp
-# reaches is rock. `drop`: one-way drops (a rope post) off a share of the one-step cliffs, `gap` blocks apart.
+# Tiers (tools/worldgen.js "Tiers"; the user, 2026-12-19): mountain country in steps. In the `boxes`, worldgen cuts the
+# land's height above `base` km into `step`s (on 2x2 blocks), adds a bump noise (`knoll` km over `knollScale` blocks)
+# for lone rises and smooths the steps (`smooth` passes). Each step's edge becomes a riser: a cliff topped with the
+# level's ground (`edges`, by the plan type's fill; tools/terrace.py), or a walkable slope where the land drops only
+# northward. Peaks stay granite. Ramps (hillside) stand at least `ramp.gap` blocks apart, each surviving at `ramp.keep`;
+# a top of under `peak` blocks that no ramp reaches turns to rock. Levels join by slopes only (no falls, no ropes).
 tiers:
   boxes: [[-92, -58, -26, 8]]
   base: 0.35
@@ -66,13 +66,12 @@ tiers:
   edges: {",": "⊼", "∵": "⊻", "⊜": "⊽", "⌬": "⋏", "░": "⋎", "❄": "⌆", "∷": "⌅", "∻": "⌤", "⌓": "⍓"}   # terrace edge by the plan fill above it
   ramp: {gap: 6, keep: 0.85}
   peak: 8
-  drop: {share: 0.25, gap: 10, label: "A rope over the cliff's edge, too frayed to climb", text: "You go down the rope hand over hand. Near the bottom it parts, and you drop the rest.", foot: "The foot of the cliff"}
 
 # The region plan (docs/world/region_plan.tex, the user 2026-12-19: grounds that agree, few per view). `cells`: a type per
 # 0.5-degree cell (tools/w1plan.py from the bible GIS); a square's type (its cell's under the regions' warp and `noise`
 # degrees more, smoothed) sets its region and, after the bands, its open ground (`open`): the type's `fill`
 # [class, letter], or its `patch` [class, letter, share] in noise blobs `patch.scale` squares across. `hill`: the letter
-# hills take (`fill`: the fill; none: the region's hillside). Swamp stays only in a `wet` type. `blocks`: cliff sets kept (others go to the fill). `scatter`: props by class over the
+# hills take (`fill`: the fill; none: the region's hillside). Swamp stays only in a `wet` type. `blocks`: cliff sets the type keeps (others go to the fill). `scatter`: props by class over the
 # region's and zone's.
 plan:
   cells: assets/world/w1-plan.csv
@@ -440,8 +439,8 @@ bands:
       - {set: peat, from: [swamp], reg: [G], share: 0.5}
       - {set: reedbed, from: [lake], reg: [G, H], shore: true, share: 0.4}
       - {set: chalk, from: [ground, heath, flowers], reg: [G, H], coast: 4, rim: 2, block: true, apart: [hill, mountain, ledge, summit, forest, oakwood, pinewood, mesa, cenote, crag, cledge, csummit, glacier, lake, river, swamp], share: 0.5}
-  # ---- Zones (docs/world/ZONES.md; the user, 2026-12-16): EverQuest zones' look over the nearest slots: its own props
-  # (ground is the plan's, 2026-12-19) (`scatter`, by class, over the region's tables; solid props a square
+  # ---- Zones (docs/world/ZONES.md; the user, 2026-12-16): EverQuest zones' look over the nearest slots: props for each
+  # zone (the plan sets ground, 2026-12-19) (`scatter`, by class, over the region's tables; solid props a square
   # apart, so no grove walls a way). Rates follow each zone's object density (placements per area) relative to the Karanas.
   - id: z_west_karana          # farmland, lone oaks, fences: bz_5_3, bz_5_4
     box: [-102.5, -92.5, -7.5, -2.5]
@@ -1122,15 +1121,17 @@ sites:
       walls: [3, 6]
       mouths: [[626, 528], [616, 470]]
       routes:
-        - {path: [[626, 528], [626, 522], [629, 519], [631, 515], [631, 509], [631, 503], [630, 498], [630, 492], [630, 486], [630, 480], [627, 478], [622, 478], [619, 477], [616, 474], [616, 470]]}
-        - {path: [[631, 504], [636, 504], [641, 503]], road: false, width: [1, 1.3]}     # the cairn path to the warrens (A)
-        - {path: [[631, 499], [634, 498], [637, 497]], road: false, width: [0.8, 1.1]}   # the side canyon to the Toll-Breakers' tower
+        - {path: [[626, 528], [626, 522], [629, 519], [631, 515], [631, 509], [631, 503], [630, 498], [630, 492], [630, 486], [630, 480], [627, 478], [622, 478], [619, 477], [616, 474], [616, 470]], levels: [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0, 0]}
+        - {path: [[631, 504], [636, 504], [641, 503]], road: false, width: [1, 1.3], levels: [1, 1, 1]}     # the cairn path to the warrens (A)
+        - {path: [[631, 499], [634, 498], [637, 497]], road: false, width: [0.8, 1.1], levels: [1, 2, 2]}   # the side canyon to the Toll-Breakers' tower
+        - {path: [[635, 497], [635, 501], [635, 505]], road: false, width: [1.7, 2], levels: [2, 2, 2]}     # the riders' ledge over the Narrows
+      ramps: [[634, 498]]                    # the tower's slope down to the Narrows
       gates: [{at: [623, 478], ch: J}]
       rooms:
         - {at: [626, 523], radius: 3, marks: {м: [-2, -1], т: [-2, 1], д: [2, -2], р: [-1, 2]}}         # Mir Well, drovers' camp
         - {at: [628, 515], radius: 1.5, marks: {б: [0, 0]}}                                              # the Third Stone
         - {at: [634, 507], radius: 3, marks: {х: [1, -1], к: [0, 1], ж: [-1, -1], ц: [2, 1]}}            # the toll-house
-        - {at: [632, 501], radius: 1.5, marks: {н: [1, 0]}}                                              # the Narrows
+        - {at: [632, 501], radius: 1.5, marks: {н: [4, 0]}}                                              # the Narrows: riders on the ledge above
         - {at: [637, 497], radius: 2.5, marks: {ш: [0, -1], щ: [1, 1], ч: [-1, 1]}}                     # the Toll-Breakers' tower
         - {at: [630, 492], radius: 3}
         - {at: [630, 487], radius: 3.5}
