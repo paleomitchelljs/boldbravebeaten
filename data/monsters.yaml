@@ -821,7 +821,7 @@ avatarOfFear:
 # ---- Karvar: the cutthroats in the cellars beneath the old mill.
 smuggler:
   name: Smuggler
-  blurb: "Leather jack, a club, and a strong preference for not being caught."
+  blurb: "Leather jack, a club, and a strong preference for staying free."
   faction: cutthroats
   xp: 20
   tier: 2
@@ -1136,7 +1136,7 @@ gnomeWarrior:
 # The gnome fort's machines: they stand with the gnomes, and stand down once the gnomes trust you (peaceFlags).
 clockworkGnome:
   name: Clockwork gnome
-  blurb: "Bronze plates, goggles, wound by a key. Guards what it is told to and does not tire."
+  blurb: "Bronze plates, goggles, a key in its back. Guards whatever its makers named and does not tire."
   faction: deep_gnomes
   xp: 40
   parts: {clockwork_gear: [1, 2]}
@@ -1206,7 +1206,7 @@ fireGiantYoung:
   feats: {toughness: 1}
 fireGiantGuard:
   name: Fire giant warrior
-  blurb: "Black iron plate, horned helm, a greatsword as long as a man. The citadel's gates are kept by these."
+  blurb: "Black iron plate, horned helm, a greatsword as long as a man. These keep the citadel's gates."
   faction: fire_giants
   xp: 340
   parts: {giant_blood: [1, 2]}
@@ -1598,7 +1598,7 @@ koboldShaman:
   feats: {}
 koboldElder:
   name: Kobold elder
-  blurb: "Grey at the snout. Steels the warriors with strength not their own."
+  blurb: "Grey at the snout. Steels the warriors with strength not theirs."
   faction: kobolds
   xp: 110
   parts: {kobold_scale: [1, 2]}
@@ -1857,7 +1857,7 @@ gnollPackmother:
   keepUnarmed: true
 assayTough:
   name: Assay tough
-  blurb: "A long grey coat, a cudgel and a receipt book. Collects the royal toll and anything else that is owed."
+  blurb: "A long grey coat, a cudgel and a receipt book. Collects the royal toll and anything else anyone owes."
   faction: assay
   xp: 30
   parts: {}
@@ -2370,7 +2370,7 @@ colonyDead:
   keepUnarmed: true
 driedKeeper:
   name: Dried keeper
-  blurb: "A lizardfolk keeper of some old Keeping, dried hard by the desert in scribe's robes. Keeps to its own layer."
+  blurb: "A lizardfolk keeper of some old Keeping, dried hard by the desert in scribe's robes. Keeps to its layer."
   faction: grave_cult
   xp: 45
   tier: 3

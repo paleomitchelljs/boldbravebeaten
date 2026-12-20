@@ -462,7 +462,7 @@ bz_1_7:
     "r": {kind: enter, location: master_forge, label: "The Master Forge", "on": ",", town: zhomelonga, sprite: hu_stall_red}
     "s": {kind: prop, sprite: liz_totem, label: "A totem of the Hegemony", "on": "∷"}
     "t": {kind: prop, sprite: fire_brazier, label: "A brazier of the Fire-Tongue", "on": "∷"}
-    "u": {kind: prop, sprite: stakes, label: "The stake where heresy is answered", "on": "∷"}
+    "u": {kind: prop, sprite: stakes, label: "The stake where the city answers heresy", "on": "∷"}
     "v": {kind: prop, sprite: cauldron, label: "A vat of dye", "on": ","}
     "w": {kind: prop, sprite: forge, label: "A smelter's hearth, glowing copper-red", "on": ","}
     "x": {kind: prop, sprite: zh_elf_hall, label: "The elves' meeting house", "on": ","}
@@ -1121,7 +1121,7 @@ bz_2_7:
     "ᚽ": {kind: note, label: "The jungle edge", text: "The Guard keep a post here facing the trees, not the pans. The record counts a great-beast lair within a hundred leagues. Something big has broken the canopy, not long ago.", "on": "⁘"}
     "ᚱ": {kind: prop, sprite: inn, label: "A pilgrims' inn", "on": "⊕"}
     "ᚦ": {kind: npc, npc: odo_farzil, label: "Odo Farzil's counting table: the Assay's moneychanger", "on": "⊕"}
-    "ᚰ": {kind: note, label: "Relic stalls", text: "Relic salt from the dragon's own grave, a copper a pinch. It is salt from the pans. One stallholder sells it with a wink; the rest believe it.", "on": "⊕"}
+    "ᚰ": {kind: note, label: "Relic stalls", text: "Relic salt from the dragon's grave, a copper a pinch. It is salt from the pans. One stallholder sells it with a wink; the rest believe it.", "on": "⊕"}
     "ᚧ": {kind: npc, npc: enyo, label: "The Quiet House: Brother Enyo of the Patient", "on": "⊕"}
     "ᚭ": {kind: monster, encounter: rm_crabs, label: "Something white in the brine pool", "on": _}
     "ᚾ": {kind: note, sets: [raking_song_heard], label: "Rakers on the pans", text: "Salt workers raking in a line, singing. Nine verses, each a name and a stroke of the rake, then round again. Nobody can tell you what the names are; they are just the song.", "on": "⁘"}
@@ -1647,7 +1647,7 @@ bz_3_5:
   kind: dungeon
   open: true
   world: [3, 5]
-  blurb: "Jungle round the Iron Sea of the frogloks, a lake so wide its far shore is lost in haze."
+  blurb: "Jungle round the Iron Sea of the frogloks, a lake so wide its far shore vanishes in haze."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -3472,10 +3472,10 @@ bz_4_9:
     - "⊜SSSSS⊽⊽ŠṠȘȘȘSSS⊜⊜SSŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠ∵∵SSSSSSSSSSŚŚ∻∻∻∻∻∻∻∻∻~~~"
   legend:
     "Ի": {kind: stairs, to: lab_halls, at: U, sprite: none, label: "An inner passage under a roofed wall, toward the Horn-Halls", "on": ","}
-    "Դ": {kind: note, sets: [howl_stones_learned], label: "The howl-stones", text: "Pierced stones that sing in the wind, each at its own pitch. Each pitch is a direction. Listen long enough and the Outer Ring draws itself in your head.", "on": "∷"}
+    "Դ": {kind: note, sets: [howl_stones_learned], label: "The howl-stones", text: "Pierced stones that sing in the wind, each at a different pitch. Each pitch is a direction. Listen long enough and the Outer Ring draws itself in your head.", "on": "∷"}
     "Գ": {kind: monster, encounter: sentinels, label: "Herd sentinels behind the gate", "on": ","}
     "Թ": {kind: monster, encounter: horngate, label: "The Horn Gate: a sentinel on the wall asks who sent you"}
-    "Բ": {kind: note, label: "The Tithe Stair", text: "Where children were handed over for a century. The steps are worn into cups.", "on": "≡"}
+    "Բ": {kind: note, label: "The Tithe Stair", text: "Where parents handed over their children for a century. Feet have worn the steps into cups.", "on": "≡"}
     "Ա": {kind: npc, npc: lab_mourner, label: "The mourners' shrine: reed dolls for the taken", "on": ";"}
     "Ը": {kind: note, label: "The shore landing", text: "The Eyenome shore. Froglok boats from Ingouma's side put in here with mourners.", "on": ","}
     "ŧ": {kind: prop, scatter: true, sprite: kapok, label: "A kapok tree", "on": "∷"}
@@ -3537,7 +3537,7 @@ bz_4_9:
   encounters:
     horngate: {foes: [{monster: minotaurSentinel}, {monster: minotaurSentinel}], docile: true, peaceFlags: [thread_named], text: "\"Who sent you?\" The wrong answer comes down off the wall."}
     sentinels: {foes: [{monster: minotaurSentinel}, {monster: minotaurRaider}], peaceFlags: [thread_named], text: "Two of the Herd come round the bend, horns down."}
-    scavengers: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], text: "Goblins with sacks, very sorry to be seen."}
+    scavengers: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], text: "Goblins with sacks, very sorry you saw them."}
     roost: {foes: [{monster: griffon}, {monster: griffon}], docile: true, text: "The griffons rise off the roof. Their nest holds a satchel."}
   wandering:
     - {w: 3, levels: [2, 5], foes: [{monster: koboldBand}], text: "Kobolds swarm from behind the rocks, yipping."}
@@ -3687,7 +3687,7 @@ bz_4_10:
   encounters:
     horngate: {foes: [{monster: minotaurSentinel}, {monster: minotaurSentinel}], docile: true, peaceFlags: [thread_named], text: "\"Who sent you?\" The wrong answer comes down off the wall."}
     sentinels: {foes: [{monster: minotaurSentinel}, {monster: minotaurRaider}], peaceFlags: [thread_named], text: "Two of the Herd come round the bend, horns down."}
-    scavengers: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], text: "Goblins with sacks, very sorry to be seen."}
+    scavengers: {foes: [{monster: goblin}, {monster: goblin}, {monster: goblinArcher}], text: "Goblins with sacks, very sorry you saw them."}
     roost: {foes: [{monster: griffon}, {monster: griffon}], docile: true, text: "The griffons rise off the roof. Their nest holds a satchel."}
   wandering:
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
@@ -3969,7 +3969,7 @@ bz_5_1:
   pockets: [{at: [84, 28], level: 4, r: 12, fade: 24}, {at: [84, -4], level: 2, r: 12, fade: 24}, {at: [48, 9], level: 2, r: 12, fade: 24}]
   sites: [{name: Oumorigo, box: [3, 29, 12, 12]}]
   encounters:
-    lampmen: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "Knives and gaffs. The Lamp-Men do not like being seen by day."}
+    lampmen: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "Knives and gaffs. The Lamp-Men do not like anyone seeing them by day."}
     lampmen2: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "On the narrow footing, the wreckers come at you one at a time."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -6195,7 +6195,7 @@ bz_6_5:
     "н": {kind: npc, npc: ijuba, label: "Ijuba, ear to the stone", "on": "░"}
     "о": {kind: note, sprite: lz_basin, label: "The water-door", "on": "░", text: "A stone sluice under the pyramid's foot. The dead go down it to the Mother, sung. The water that comes up beside it should steam. This year it barely does."}
     "з": {kind: prop, sprite: none, "on": "░"}
-    "д": {kind: note, sprite: standing_stone, label: "The Long Stone", "on": "░", text: "The council stone. Shadow-lines are cut into the paving round it, worn smooth: the hours, and two deeper lines for the solstices. When the pyramid's shadow leaves the stone, those against climb onto the wall."}
+    "д": {kind: note, sprite: standing_stone, label: "The Long Stone", "on": "░", text: "The council stone. Shadow-lines score the paving round it, worn smooth: the hours, and two deeper lines for the solstices. When the pyramid's shadow leaves the stone, those against climb onto the wall."}
     "м": {kind: npc, npc: old_mazi, label: "Old Mazi, the Speaker", "on": "░"}
     "е": {kind: prop, sprite: longhut, label: "A clutch-house: thatch on old foundations", "on": "░"}
     "р": {kind: npc, npc: ntaba_villager, label: "Ntaba villagers at work", "on": "░"}
@@ -6717,7 +6717,7 @@ bz_6_9:
     "谎": {kind: npc, npc: ixiumu_06_lezhulu, label: "Lezhulu, host knight", "on": "∷"}
     "谒": {kind: npc, npc: ixiumu_07_zhohe, label: "Zhohe, host knight", "on": "∷"}
     "谅": {kind: prop, sprite: ix_house_s, label: "A house on piles", "on": "∷"}
-    "D": {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. It could be broken.", "on": ","}
+    "D": {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. A party could break it.", "on": ","}
     "X": {kind: note, sets: [banks_restored], label: "Break the dam", text: "You pull the timbers loose. The earth gives, then the water does the rest — a brown flood pouring east through the gap, filling channels that have been dry for years. Somewhere below, something croaks. It sounds like a greeting.", "on": ","}
     "ŧ": {kind: prop, scatter: true, sprite: drygrass, solid: false, label: "Dry grass", "on": "∵"}
     "ɨ": {kind: prop, scatter: true, sprite: rusttree, label: "A twisted tree, its leaves rust-red", "on": "⊜"}
@@ -8317,13 +8317,13 @@ bz_7_9:
     "н": {kind: monster, encounter: narrows, label: "Riders on the cliffs above the Narrows", "on": ","}
     "ш": {kind: npc, npc: kasra_bet, sprite: {art: "warrior-woman", kind: rogue}, label: "Kasra Bet", "on": ","}
     "щ": {kind: monster, encounter: tower, label: "Toll-Breakers at the ruined tower", "on": ","}
-    "ч": {kind: note, label: "The stolen toll schedules", sets: [toll_schedules], text: "The Assay's own schedules: which strong-wagon carries what, and when. Half the rates on them are higher than the charter allows.", "on": ","}
+    "ч": {kind: note, label: "The stolen toll schedules", sets: [toll_schedules], text: "The Assay's schedules: which strong-wagon carries what, and when. Half the rates on them are higher than the charter allows.", "on": ","}
     "מ": {kind: prop, sprite: is_house_s_1, label: "The inn on the Draw", "on": ","}
     "נ": {kind: prop, sprite: is_house_s_2, label: "The Assay: stone, two floors, the Great Scale inside", "on": ","}
     "ז": {kind: enter, location: sharjavar_inn, town: sharjavar, sprite: hu_inn_sign, label: "The inn on the Draw", "on": ","}
     "ח": {kind: enter, location: sharjavar_assay, town: sharjavar, sprite: hu_stall_blue, label: "The Assay", "on": ","}
     "ק": {kind: prop, sprite: ropepost, label: "The gallows nobody uses, on the Weighing Stone, facing the Assay's door", "on": ","}
-    "צ": {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy; the toll to the Assayer. Every coin is weighed. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If the Assayer's scale is found false, the Assayer hangs.", "on": ","}
+    "צ": {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy; the toll to the Assayer. The Assayer weighs every coin. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If anyone proves the Assayer's scale false, the Assayer hangs.", "on": ","}
     "ר": {kind: npc, npc: kesvar_daap, sprite: {kind: wizard, tint: "#8a8a92"}, label: "Kesvar Daap, the Assayer", "on": ","}
     "ש": {kind: npc, npc: tarat_kel, sprite: {art: "warrior-woman", kind: knight}, label: "Marshal Tarat Kel, a tin star on her coat", "on": ","}
     "ס": {kind: prop, sprite: hu_lantern_post, label: "A coloured glass lantern on a post", "on": ","}
@@ -8332,7 +8332,7 @@ bz_7_9:
     "ט": {kind: enter, location: sharjavar_market, town: sharjavar, sprite: hu_stall_red, label: "The Hollow Market", "on": ","}
     "י": {kind: enter, location: sharjavar_marshal, town: sharjavar, sprite: hu_milestone, label: "The Marshal's Office", "on": ","}
     "ת": {kind: prop, sprite: hu_shrine, label: "Gods' Alley: a shed for every faith, rented by the month", "on": ","}
-    "ף": {kind: prop, sprite: hu_hay_bale, label: "The Level, where duels are fought at noon", "on": ","}
+    "ף": {kind: prop, sprite: hu_hay_bale, label: "The Level, where duellists fight at noon", "on": ","}
     "כ": {kind: enter, location: sharjavar_alley, town: sharjavar, sprite: hu_shrine, label: "Gods' Alley", "on": ","}
     "ל": {kind: enter, location: sharjavar_level, town: sharjavar, sprite: hu_hay_bale, label: "The Level", "on": ","}
     "ך": {kind: npc, npc: ilisar_kas, sprite: {kind: knight, tint: "#5a6a8a"}, label: "Factor Ilisar Kas, for the Crown", "on": ","}
@@ -8514,7 +8514,7 @@ bz_7_10:
     "p": {kind: trap, sprite: pit, tn: 6, trigger: step, knownTo: [red_daughters, old_den, carriers], label: "A glue-pan sunk in the ground, steaming", tell: "the ground by the vats is slick with tallow and a pan of glue steams level with the earth", how: "A sunken pan of boiling glue and tallow.", effect: {blow: {name: "Boiling glue", damage: [0, 0, 6], motion: power, aim: legs}, block: false, terrain: pit}, bypass: [leap, edge, mark], text: "A foot goes into the boiling pan.", "on": ","}
     "K": {kind: prop, sprite: forge, label: "A clay bone-ash kiln", "on": ","}
     "b": {kind: monster, encounter: pits, label: "Spear-gnolls by the vats", "on": ","}
-    "m": {kind: note, label: "The rendering-pit musk", sets: [musk], text: "You roll in the rendering-pit muck until you stink like the pack. The nose-hunters will take you for one of their own. Nobody in a town will sit near you for days.", "on": ","}
+    "m": {kind: note, label: "The rendering-pit musk", sets: [musk], text: "You roll in the rendering-pit muck until you stink like the pack. The nose-hunters will take you for one of them. Nobody in a town will sit near you for days.", "on": ","}
     "a": {kind: pickup, good: bone_ash, label: "Cakes of bone-ash stacked for the Assay's mules", "on": ","}
     "T": {kind: npc, npc: old_tally, sprite: {art: gnoll, artScale: 0.7, artTint: "#a89a80", kind: orc_warrior, scale: 0.75}, label: "Old Tally, cords on every finger", "on": ","}
     "R": {kind: stairs, to: hr_den, at: R, sprite: entry_gnoll_burrows, label: "A raid tunnel's mouth, hidden in thorn", "on": "⁂"}

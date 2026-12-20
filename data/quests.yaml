@@ -7,7 +7,7 @@ ember_king:
   name: The Goblin King
   giver: gnome_warden
   faction: deep_gnomes
-  summary: The gnomes have been walled up for eleven years. Their warden says the king is the keystone — kill him and the goblins fall apart.
+  summary: The goblins walled the gnomes up eleven years ago. Their warden says the king is the keystone — kill him and the goblins fall apart.
   stages:
     - {text: "Kill the goblin king in the castle beyond the gate court.", done_when: {flag: ember_king_dead}}
     - {text: "Tell Warden Odda in the gnome fort.", done_when: {flag: told_odda_king}}
@@ -37,11 +37,11 @@ temple_waters:
   name: The Drowned Banks
   giver: warden_ysa
   faction: lantern_order
-  summary: "The Suracayl hold the temple because their nesting grounds were drowned when the rivers were dammed. Ysa says the dam could be broken — but someone built it for a reason."
+  summary: "The Suracayl hold the temple because the dammed rivers drowned their nesting grounds. Ysa says someone could break the dam — but someone built it for a reason."
   stages:
     - {text: "Find the dam in the swamp east of the temple approach.", done_when: {flag: found_dam}}
     - {text: "Break the dam, or find another way to restore the banks.", done_when: {flag: banks_restored}}
-    - {text: "Tell Warden Ysa the banks are restored.", done_when: {flag: told_ysa_banks}}
+    - {text: "Tell Warden Ysa you restored the banks.", done_when: {flag: told_ysa_banks}}
   reward: {xp: 250, standing: {ntaba: 30}, renown: 3}
 
 slave_road:
@@ -98,7 +98,7 @@ packmother_asks:
 quarry_break:
   name: Quarry Break
   giver: umezi
-  summary: "Umezi and forty froglok captives from Ixiu's shore villages are worked in the company's quarry and mine. He has planned a break; he needs someone to give the signal at the pens."
+  summary: "Umezi and forty froglok captives from Ixiu's shore villages labour in the company's quarry and mine. He has planned a break; he needs someone to give the signal at the pens."
   stages:
     - {text: "Give Umezi's signal at the slave pens in the mine.", done_when: {flag: slaves_freed}}
   reward: {xp: 250, standing: {ixiu_throne: 15, orc_company: -10}, renown: 3}
@@ -107,7 +107,7 @@ the_debt:
   name: The Debt
   giver: hilth
   faction: the_ledger
-  summary: "The company was hired in 9741 and never paid. The contract is in an iron box under the paymaster's desk. Read aloud, it puts Barjiy's road and Moadab's debt in the same hand."
+  summary: "Its employers hired the company in 9741 and never paid it. The contract is in an iron box under the paymaster's desk. Read aloud, it puts Barjiy's road and Moadab's debt in the same hand."
   stages:
     - {text: "Find the 9741 contract.", done_when: {flag: contract_found}}
     - {text: "Read it aloud to Islag.", done_when: {flag: contract_read}}
@@ -179,7 +179,7 @@ the_audience:
   summary: "Venril Sathir keeps court among nine thousand dead in Shegambea's Green Hall. By the Petition Gate and its customs, or up the old drains through the Fever Gardens."
   stages:
     - {text: "Get into the Green Hall: the Petition Gate's customs, the Marshal's Right, or up the drains through the Fever Gardens.", done_when: {any: [{flag: sg_customs_known}, {flag: sg_marshal_right}, {flag: sg_gardens_seen}]}}
-    - {text: "Be received: guest-right from the Governor or the Marshal, or a Patient's token.", done_when: {any: [{flag: sg_guest}, {flag: sg_patient_token}]}}
+    - {text: "Gain an audience: guest-right from the Governor or the Marshal, or a Patient's token.", done_when: {any: [{flag: sg_guest}, {flag: sg_patient_token}]}}
     - {text: "Read the Archive of the Dead.", done_when: {flag: sg_archive_read}}
     - {text: "Answer Venril: serve, name the heir, name the Register, keep the Compact, or take the mother-culture.", done_when: {any: [{flag: sg_serves_venril}, {flag: sg_heir_named}, {flag: sg_register_named}, {flag: sg_compact}, {flag: sg_culture_taken}]}}
   reward: {xp: 700, renown: 4}
@@ -199,7 +199,7 @@ three_witnesses:
 rite_of_rest:
   name: The Rite of Rest
   giver: old_mazi
-  summary: "Ntaba's going-song has one verse for dead who will not lie down. Sung with their names it lays them down whole. The Drowned's names are on Ingouma's Wall; Shegambea's dead need a roll of their own."
+  summary: "Ntaba's going-song has one verse for dead who will not lie down. Sung with their names it lays them down whole. The Drowned's names are on Ingouma's Wall; Shegambea's dead need a roll too."
   stages:
     - {text: "Learn the last verse of the going-song from Old Mazi (the lost temple). She teaches only the trusted, and only while the Eater lives.", done_when: {flag: rest_rite_learned}}
     - {text: "Take the Drowned's names from the Wall of Names under Ingouma.", done_when: {any: [{flag: ig_wall_names}, {flag: ig_wall_copied}]}}
@@ -211,7 +211,7 @@ rite_of_rest:
 fever_road:
   name: The Fever's Road
   giver: asmshara
-  summary: "Fever sleeps in the Plague Layer under the dunes, Omomi died of it, and under the Green Hall pale fungus grows on plague-dead. Asmshara wants to know whether the dying she nurses were sent their deaths."
+  summary: "Fever sleeps in the Plague Layer under the dunes, Omomi died of it, and under the Green Hall pale fungus grows on plague-dead. Asmshara wants to know whether someone sent the dying she nurses their deaths."
   stages:
     - {text: "Find where the fever sleeps: the Plague Layer of Ngoumigami.", done_when: {any: [{flag: ng_fever_dust}, {flag: ng_fever_known}]}}
     - {text: "Read Omomi's plague list in the drowned temple-house.", done_when: {flag: omo_temple_read}}

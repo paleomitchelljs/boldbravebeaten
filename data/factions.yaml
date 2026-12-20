@@ -17,7 +17,7 @@ town_watch:
   perks: [[10, Bounty board access], [30, Watch armory stock], [60, Free passage after dark]]
 merchants_guild:
   name: Merchants' Guild
-  blurb: The scales, the credit, and the quiet expectation that debts are paid.
+  blurb: The scales, the credit, and the quiet expectation that debtors pay.
   start: 0
   kos: -70
   allies: [town_watch]
@@ -173,7 +173,7 @@ orc_company:
   perks: [[10, Free passage at the Debt-Gate], [30, An audience with the Warlord], [60, Escorts and hired plate]]
 the_ledger:
   name: The Ledger
-  blurb: Paymaster Hilth's side of the Camp. Be paid in full, carry the jars home, end the Camp.
+  blurb: Paymaster Hilth's side of the Camp. Full pay, the jars carried home, the Camp ended.
   start: 0
   kos: -50
   allies: [orc_company]
@@ -287,7 +287,7 @@ sozhozengo_crown:
 # --- Edhavab (bible cities_west "Edhavab") ---
 edhavab_council:
   name: The Council of Speakers
-  blurb: The Free Cities' Assembly, free since 6005 and never sacked. Law is what is spoken in the Bowl; what is written is suspect.
+  blurb: The Free Cities' Assembly, free since 6005 and never sacked. Law is what the Assembly speaks in the Bowl; anything on paper is suspect.
   start: 0
   kos: -40
   allies: []
@@ -309,7 +309,7 @@ insoma_throne:
 # --- Muulautlu (bible cities_west "Muulautlu") ---
 muulautlu_shield:
   name: The Shield Court
-  blurb: The Gate-Holder's court of the Long Shield, sarnak at the top. Every arrival is named and written down.
+  blurb: The Gate-Holder's court of the Long Shield, sarnak at the top. It names every arrival and writes each one down.
   start: 0
   kos: -40
   allies: []
@@ -477,7 +477,7 @@ hegemony_dissidents:
   perks: [[10, Dissident safe houses], [30, Jungle hideout access], [60, Rebel intelligence]]
 hegemony_shadow:
   name: The Coiled Shadow
-  blurb: The Hegemon's other hand — the one that works in the dark. Spies, poisoners, and the quiet removal of problems the Court cannot be seen to solve.
+  blurb: The Hegemon's other hand — the one that works in the dark. Spies, poisoners, and the quiet removal of problems the Court must not visibly solve.
   start: -20
   kos: -20
   allies: [hegemony_court, muawea_spies]
@@ -591,7 +591,7 @@ migbo_harbor:
   perks: [[10, Dock access], [30, Reduced tariffs], [60, Priority berth and naval escort]]
 migbo_temple:
   name: Temple of the Tide
-  blurb: Sailors pray here before they leave and give thanks here if they return. The Tide-priests bless ships, read storms, and sometimes — it is said — call them.
+  blurb: Sailors pray here before they leave and give thanks here if they return. The Tide-priests bless ships, read storms, and sometimes, some say, call them.
   start: 5
   kos: -70
   allies: [migbo_harbor, barjiy_cathedral]

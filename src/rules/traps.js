@@ -118,7 +118,7 @@
     f.hidden = false;
     f.sprungBeat = enc.beat;
     if (def.reset && def.reset.beats) f.rearm = enc.beat + def.reset.beats;
-    log(enc, `${c.name} ${how === 'driven' ? 'is driven onto' : 'steps on'} ${(def.label || 'a trap').replace(/^A /, 'a ')}! ${def.text || ''}`.trim());
+    log(enc, `${c.name} ${how === 'driven' ? 'stumbles onto' : 'steps on'} ${(def.label || 'a trap').replace(/^A /, 'a ')}! ${def.text || ''}`.trim());
     const r = E.radius || 0;
     const caught = enc.ids.filter((id) => chars[id] && !chars[id].status.dead && enc.pos[id] && Math.max(Math.abs(enc.pos[id].x - x), Math.abs(enc.pos[id].y - y)) <= r);
     for (const id of caught) {

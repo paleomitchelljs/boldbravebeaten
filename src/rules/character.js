@@ -1316,7 +1316,7 @@
     if (u.cure === 'poison') {
       if (!conds.some((x) => POISONS.includes(x.key))) return { ok: false, reason: 'Not poisoned.' };
       if (apply) c.status.conds = conds.filter((x) => !POISONS.includes(x.key));
-      return { ok: true, line: `${c.name} is cleansed` };
+      return { ok: true, line: `${c.name} comes clean` };
     }
     return { ok: false, reason: 'Nothing to drink it for.' };
   }
@@ -1338,7 +1338,7 @@
     if (P.drop != null && w.sev >= P.drop) bits.push('dropped what it held');
     if (P.fell != null && w.sev >= P.fell) bits.push("can't stand");
     if (P.down != null && w.sev >= P.down) bits.push('down');
-    if (w.lost) bits.push('the limb is lost');
+    if (w.lost) bits.push('the limb is gone');
     if (w.sev >= mortalSev() && !(P.dead != null && w.sev >= P.dead)) bits.push('mortal');
     return bits.join(', ');
   }

@@ -84,7 +84,7 @@
       h('div', { class: 'chips' },
         c.armor ? h('span', { class: 'chip', title: 'Torso armor: mitigation by damage type once wear is counted. Other locations have their own piece, or none.' }, `Torso P${ai.effMit.P} S${ai.effMit.S} B${ai.effMit.B}`) : h('span', { class: 'chip' }, C.armorPieces(c).length ? 'Torso bare' : 'No armor'),
         c.armor ? h('span', { class: 'chip', title: 'Armor durability' }, `Dur ${ai.durability}/${ai.maxDurability}`) : null,
-        ai.pierce ? h('span', { class: 'chip', title: `Points: one with ${ai.pierce.resist}+ punch gets through; a lighter one needs a margin on the blow, or is turned` }, `Pierce ${ai.pierce.resist}`) : null,
+        ai.pierce ? h('span', { class: 'chip', title: `Points: one with ${ai.pierce.resist}+ punch gets through; a lighter one needs a margin on the blow, or the armor turns it` }, `Pierce ${ai.pierce.resist}`) : null,
         ai.spd || ai.dex ? h('span', { class: 'chip warn', title: 'Armor slows and stiffens you' }, `SPD −${ai.spd} · DEX −${ai.dex}`) : null,
         sh ? h('span', { class: 'chip', title: `Shield: a block takes ${C.actionCost(c, 'block').ticks} ticks and holds blows up to ${sh.threshold}; durability ${c.shield.durability}/${sh.maxDurability}` }, `Shield ${C.actionCost(c, 'block').ticks} ticks · ${sh.threshold}`) : null),
       editable ? h('div', { class: 'row small muted' }, 'Gear comes from the pack.', tip('Swapping is for town, camp and the quiet before a fight. Pick from a slot\'s list to put something on; "Take off" sends it to the pack.')) : null);
@@ -114,7 +114,7 @@
     return h('div', { class: 'stack tight wounds-panel' },
       h('div', { class: 'row small' }, h('span', { class: 'muted' }, 'Wounds'), h('span', { class: 'num' }, `${C.woundLoad(c)} of ${C.boxes(c)} boxes`),
         C.bleeding(c) ? h('span', { class: 'chip bad' }, `bleeding ${C.bleeding(c)} (${C.bleedLoss(c)} harm a round)`) : null,
-        tip(`A wound has a place and a severity (1 to 3). ${C.boxes(c)} boxes of severity and you are down; a severity-3 wound can drop you on its own (CON resists the shock). Down is out of the fight, not dead: struck again, or left bleeding when the fight is lost, you die. WIL lets you act through ${C.grit(c)} point${C.grit(c) === 1 ? '' : 's'} of a place's wounds. Stamina is your breath: blocks, parries and blows spend it, and it comes back every round.`)),
+        tip(`A wound has a place and a severity (1 to 3). ${C.boxes(c)} boxes of severity and you are down; a severity-3 wound can drop you by itself (CON resists the shock). Down is out of the fight, not dead: struck again, or left bleeding when the fight is lost, you die. WIL lets you act through ${C.grit(c)} point${C.grit(c) === 1 ? '' : 's'} of a place's wounds. Stamina is your breath: blocks, parries and blows spend it, and it comes back every round.`)),
       list.length ? list.map((w) => h('div', { class: 'row small wound-row' }, h('span', { class: 'chip wound-chip' + (w.sev >= 3 ? ' bad' : '') }, `${w.name} ${w.sev}`), h('span', { class: 'muted' }, `${w.kind}${w.bleed ? `, bleeding ${w.bleed}` : ''}${w.does ? `: ${w.does}` : ''}`)))
         : h('div', { class: 'small muted' }, 'Unhurt.'));
   }

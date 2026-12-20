@@ -270,7 +270,7 @@ test('a committed heavy blow lands when its lead is up; a quick blow lands insid
   // B knocks A down (scripted): the blow is spoiled.
   Combat.knockDown(enc, a);
   assert.ok(!enc.committed[a.id] && enc.pending.length === 0, 'spoiled');
-  assert.ok(enc.log.some((l) => /power swing is spoiled \(knocked down\)/.test(l.text)));
+  assert.ok(enc.log.some((l) => /power swing fails \(knocked down\)/.test(l.text)));
 });
 
 test('waiting is an action: by a number of ticks, or until a named fighter has acted (step F)', async () => {

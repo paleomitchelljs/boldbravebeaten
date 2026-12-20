@@ -164,7 +164,7 @@ captain_hollis:
       need: 4
       kind: info
       tag: order
-      text: "I lost six men this year. Two to orcs, one to wolves, three to their own bad judgment. Their widows are inside the wall I keep standing. That's the arithmetic. I do it every night."
+      text: "I lost six men this year. Two to orcs, one to wolves, three to bad judgment. Their widows are inside the wall I keep standing. That's the arithmetic. I do it every night."
     - id: orcs_nature
       label: "What are the orcs really like?"
       need: 4
@@ -232,7 +232,7 @@ warden_ysa:
       once: true
       tag: mercy
       gives: {good: tome_still}
-      text: "These words were written for the keepers of the lamp. You are not a keeper. But you listen — and that matters more than the title. Take it."
+      text: "A keeper of the lamp wrote these words for the keepers who followed. You are not a keeper. But you listen — and that matters more than the title. Take it."
     - id: temple
       label: "What do you know about the Suracayl?"
       need: 2
@@ -240,7 +240,7 @@ warden_ysa:
       tag: mercy
       text: "They were here before we were. The temple was theirs when this was swamp and nothing else. Then someone dammed the rivers and drowned their nesting grounds, and they retreated to the last place they could hold. I don't blame them for the welcome they give us."
     - id: dam
-      label: "Could the dam be broken?"
+      label: "Could we break the dam?"
       need: 4
       kind: quest
       starts: temple_waters
@@ -248,7 +248,7 @@ warden_ysa:
       tag: mercy
       text: "It could. The dam is east of the causeway, in the deep swamp. I don't know who built it or why — but I know what it did. The Suracayl lost their breeding grounds and went to war over the temple because it was the only high ground left. Break the dam and the water goes back where it was. Whether they forgive us for the years between is another question."
     - id: banks_done
-      label: "The banks are restored."
+      label: "We restored the banks."
       need: 1
       kind: info
       once: true
@@ -273,7 +273,7 @@ warden_ysa:
       kind: info
       tag: mercy
       requires: {flag: banks_restored}
-      text: "I brought them salt and clean linen last spring. Left it at the edge of the water where their scouts would find it. When I came back the salt was taken and the linen was folded on a stone. That's not peace. But someone folded it."
+      text: "I brought them salt and clean linen last spring. Left it at the edge of the water where their scouts would find it. When I came back the salt was gone and someone had folded the linen on a stone. That's not peace. But someone folded it."
     - id: cord
       label: "A gnome sent us with a knotted cord."
       need: 1
@@ -289,7 +289,7 @@ brannock:
   faction: merchants_guild
   sprite: knight
   glyph: "🔨"
-  look: Forearms like cordwood. The apron is burned black; the hands are steady.
+  look: Forearms like cordwood. Fire has burned the apron black; the hands are steady.
   attrs: {WIS: 5, WIL: 7, CHA: 4, INT: 6}
   disposition: 0
   willingness: 2
@@ -323,7 +323,7 @@ brannock:
       need: 5
       kind: info
       tag: craft
-      text: "Every time. I've buried three apprentices and the swords they made are still on the wall. A blade doesn't get tired. It doesn't make a bad call in the rain. Draw your own conclusions."
+      text: "Every time. I've buried three apprentices and the swords they made are still on the wall. A blade doesn't get tired. It doesn't make a bad call in the rain. Make of that what you will."
 
 wren_urchin:
   name: Wren
@@ -331,7 +331,7 @@ wren_urchin:
   faction: ~
   sprite: rogue
   glyph: "🧣"
-  look: Twelve or so. Quick eyes, scraped knuckles, knows every wall in town that can be climbed.
+  look: Twelve or so. Quick eyes, scraped knuckles, knows every wall in town worth climbing.
   attrs: {WIS: 6, WIL: 3, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -439,7 +439,7 @@ sly_corvin:
       kind: info
       tag: coin
       requires: {standing: {faction: cutthroats, min: 10}}
-      text: "There's always something that needs moving and someone who'd rather not be seen moving it. Come back when the Watch isn't looking this way."
+      text: "There's always something that needs moving and someone who'd rather nobody saw them moving it. Come back when the Watch isn't looking this way."
     - id: fair
       label: "Don't you care what happens to this town?"
       need: 4
@@ -466,7 +466,7 @@ gnome_sergeant:
   topics:
     - {id: who, label: "Who are you?", need: 1, kind: info, text: "The fort's patrol. We hold the bridge and the tunnels either side. The goblins hold the rest. We've held it a long time."}
     - {id: goblins, label: "We're no friends of the goblins.", need: 3, kind: pass, tag: goblins, sets: [gnomes_trust], standing: {deep_gnomes: 5}, text: "No. You're not, are you. Go on over. Tell the Warden I let you by — and tell her I wasn't wrong."}
-    - {id: surface, label: "We came down from the surface.", need: 4, kind: info, tag: surface, text: "From up top? Then the stair's open. The Warden will want that from your own mouths."}
+    - {id: surface, label: "We came down from the surface.", need: 4, kind: info, tag: surface, text: "From up top? Then the stair's open. The Warden will want to hear that from you."}
 gnome_eastwatch:
   name: Watchman Tibb
   title: The east gate's watch
@@ -503,7 +503,7 @@ gnome_warden:
   greeting: "Sit. Brask says you came down the stair. Nobody's come down the stair in eleven years."
   topics:
     - id: fort
-      label: "How long have you been cut off?"
+      label: "How long since anyone reached you?"
       need: 1
       kind: info
       text: "Eleven years. The goblins took the hall and the stair, and we took the far side of the chasm and walled it. We mine. We eat what grows in the warm caves. We bury our dead in the rock. It is not a life I would have chosen, but it is ours."
@@ -521,7 +521,7 @@ gnome_warden:
       kind: info
       tag: mining
       sets: [knows_castle_seam]
-      text: "Their baron sits in the far south-west. The rock behind his throne is a goblin door — it comes out inside their portcullis. And deeper in, in the southern warrens, there's a passage that seems to end in nothing. It ends in another such door, into the king's own rooms. I would not have told you this if you had not asked."
+      text: "Their baron sits in the far south-west. The rock behind his throne is a goblin door — it comes out inside their portcullis. And deeper in, in the southern warrens, there's a passage that seems to end in nothing. It ends in another such door, into the king's rooms. I would not have told you this if you had not asked."
     - id: pit
       label: "What's in the warrens?"
       need: 4
@@ -618,7 +618,7 @@ gnome_prisoner:
   faction: deep_gnomes
   sprite: {art: gnome-miner, kind: wizard, scale: 0.7}
   glyph: "🧔"
-  look: Thin, chained at the ankle, with the eyes of someone who has been asked the same questions for two years and answered none of them.
+  look: Thin, chained at the ankle, with the eyes of someone the goblins have asked the same questions for two years, who has answered none of them.
   attrs: {WIS: 6, WIL: 9, CHA: 5, INT: 8}
   disposition: 2
   willingness: 4
@@ -706,7 +706,7 @@ carrier:
       label: "Who rules here?"
       need: 1
       kind: info
-      text: "Mothers rule. The biggest, oldest female is Packmother: Mouzriira, down in the den. Daughters outrank sons. Grown males carry, and are fed last. Mboa says that can change."
+      text: "Mothers rule. The biggest, oldest female is Packmother: Mouzriira, down in the den. Daughters outrank sons. Grown males carry, and eat last. Mboa says that can change."
     - id: cairn
       label: "How do we pass the scouts?"
       need: 2
@@ -749,7 +749,7 @@ old_tally:
       tag: stories
       text: "(He listens with his eyes shut, fingers moving. When you finish he ties a knot.) Good. True, mostly. Now ask me something."
     - id: wardens
-      label: "Who was murdered on this road?"
+      label: "Who met murder on this road?"
       need: 3
       kind: info
       requires: {flag: told_tally}
@@ -803,7 +803,7 @@ mboa:
       kind: info
       tag: freedom
       standing: {carriers: 5}
-      text: "Our own fire. The orcs hire us as diggers and scouts, and pay us, us, not the den. Mouzriira hates it. Iirajou says she'd allow it. Iirajou says many things."
+      text: "A fire of ours. The orcs hire us as diggers and scouts, and pay us, us, not the den. Mouzriira hates it. Iirajou says she'd allow it. Iirajou says many things."
     - id: audience
       label: "We want to see the Packmother"
       need: 4
@@ -893,7 +893,7 @@ mouzriira:
       kind: info
       requires: {flag: burn_ground_seen}
       tag: the den
-      text: "Whole. A body burned whole is wasted, and its soul shut in the ash. That is why there is no peace with the valley, whatever the Assay pays."
+      text: "Whole. Burn a body whole and you waste it, and shut its soul in the ash. That is why there is no peace with the valley, whatever the Assay pays."
 
 # C. The road at Third Stone
 tobi_shelem:
@@ -1009,7 +1009,7 @@ kasra_bet:
   faction: toll_breakers
   sprite: {art: warrior-woman, kind: rogue}
   glyph: "🏹"
-  look: A lean woman in a scarf, a bow across her knees, sitting in the door of a ruined watchtower with the Assay's own schedules in her lap.
+  look: A lean woman in a scarf, a bow across her knees, sitting in the door of a ruined watchtower with the Assay's schedules in her lap.
   attrs: {WIS: 7, WIL: 7, CHA: 7, INT: 7}
   disposition: 0
   willingness: 2
@@ -1076,7 +1076,7 @@ kesvar_daap:
       standing: {assay: 3}
       text: "Sealed escorts, collections. Register in the Ledger first. A name, a mark, a balance. Nobody asks for more."
     - id: wardens
-      label: "Three road-wardens were sent up the hill"
+      label: "Three road-wardens went up the hill"
       need: 2
       kind: info
       requires: {flag: tally_evidence}
@@ -1120,7 +1120,7 @@ ilisar_kas:
   faction: crowns_factor
   sprite: {kind: knight, tint: "#5a6a8a"}
   glyph: "👑"
-  look: Barjiy grey-blue, a royal seal on a chain, and the expression of a man auditing a town that doesn't want to be audited.
+  look: Barjiy grey-blue, a royal seal on a chain, and the expression of a man auditing a town that doesn't want an audit.
   attrs: {WIS: 7, WIL: 6, CHA: 6, INT: 8}
   disposition: 0
   willingness: 2
@@ -1142,7 +1142,7 @@ ilisar_kas:
       once: true
       requires: {flag: toll_schedules}
       standing: {crowns_factor: 15, assay: -10}
-      text: "In the Assay's own hand. The King will want to read this. So will I."
+      text: "In the Assay's hand. The King will want to read this. So will I."
 
 # D. The orc valley
 umezi:
@@ -1203,7 +1203,7 @@ favzhil:
       kind: info
       tag: the valley
       standing: {valley_born: 5}
-      text: "A kingdom here, with Sharjavar for its market. The Debt will never be paid. Hilth knows it. Islag knows it and won't say it. We say it."
+      text: "A kingdom here, with Sharjavar for its market. Nobody will ever pay the Debt. Hilth knows it. Islag knows it and won't say it. We say it."
 
 debt_collector:
   name: The Debt-Gate collector
@@ -1211,7 +1211,7 @@ debt_collector:
   faction: orc_company
   sprite: {art: orc-brute, kind: orc_warrior}
   glyph: "🪙"
-  look: A notched bronze pay-tag on a thong, a ledger, and an Assay clerk at a separate table taking his own cut.
+  look: A notched bronze pay-tag on a thong, a ledger, and an Assay clerk at a separate table taking a cut for himself.
   attrs: {WIS: 5, WIL: 6, CHA: 4, INT: 5}
   disposition: 0
   willingness: 2
@@ -1311,7 +1311,7 @@ hilth:
       need: 3
       kind: info
       tag: home
-      text: "To be paid in full, and carry the jars home. Two hundred and fifty-nine years of us in clay. Then the Camp can be whatever the valley-born want it to be."
+      text: "Full pay, and the jars carried home. Two hundred and fifty-nine years of us in clay. Then the Camp can be whatever the valley-born want it to be."
     - id: contract
       label: "Is there a contract?"
       need: 3
@@ -1406,7 +1406,7 @@ old_mazi:
       need: 1
       kind: info
       tag: the count
-      text: "Every clutch, named for its year. Star-Fall. Goblin-Fire. Long-Rain. I say them at the solstice, all of them, and that is the whole of us. Before the first name, nothing is remembered."
+      text: "Every clutch, named for its year. Star-Fall. Goblin-Fire. Long-Rain. I say them at the solstice, all of them, and that is the whole of us. Before the first name, nobody remembers anything."
     - id: dais
       label: "Who rules here?"
       need: 2
@@ -1637,7 +1637,7 @@ factor_bulale:
   interests: [the ledger, the Pyre]
   greeting: "Every ingot here keeps a necromancer poor. Remember that when you feel sorry for the diggers."
   topics:
-    - {id: buyer, label: "Who buys what leaves here?", need: 3, kind: quest, starts: red_ledger, text: "The Ring buys. Who in the Ring, I am paid not to know. The overseers who came before the giants kept their own count, and the dead keep counting. Find their ledger and you will know more than I am allowed to."}
+    - {id: buyer, label: "Who buys what leaves here?", need: 3, kind: quest, starts: red_ledger, text: "The Ring buys. Who in the Ring, they pay me not to know. The overseers who came before the giants kept a separate count, and the dead keep counting. Find their ledger and you will know more than they allow me."}
     - id: hire
       label: "Do you have work?"
       need: 2
@@ -1648,7 +1648,7 @@ factor_bulale:
       label: "A strike would stop the ore"
       need: 5
       kind: info
-      text: "(He sets down his pen.) It would. The Ring needs the money more than it needs the diggers afraid. Rations, perhaps. No children in the deep veins. A share of the salt. Bring me a strike that can be ended, and I will bargain."
+      text: "(He sets down his pen.) It would. The Ring needs the money more than it needs the diggers afraid. Rations, perhaps. No children in the deep veins. A share of the salt. Bring me a strike I can end, and I will bargain."
 
 thouga_aama:
   name: Thouga-Aama
@@ -2086,7 +2086,7 @@ iwomba:
   faction: ingouma_drowned
   sprite: {art: frogfolk-ghoul, kind: skeleton, tint: "#8aa070"}
   glyph: "💌"
-  look: A young ghoul, still green, a diver's breathing-reed on a cord, a widow's collar-tag beside his own.
+  look: A young ghoul, still green, a diver's breathing-reed on a cord, a widow's collar-tag beside his.
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 1
   willingness: 3
@@ -2578,7 +2578,7 @@ lodge_warden:
       sets: [slayers_oath]
       text: "Hand on the stone. Say it as it's cut, not as it's worn. ... Good. Now you're one of ours, until you shame it."
     - id: deed
-      label: "The rib-thieves are caught"
+      label: "We caught the rib-thieves"
       need: 1
       kind: favor
       once: true
@@ -2838,7 +2838,7 @@ lumbe:
   greeting: "Are you pilgrims? You do not walk like pilgrims."
   topics:
     - {id: cords, label: "Why the cords?", need: 1, kind: info, text: "So it knows we remember. One day it should go home to its kin. That is what Mother says. Mostly."}
-    - {id: ring, label: "Who do you really write to?", need: 7, kind: info, lie: true, sets: [lumbe_ring_known], text: "To people who think the First Slain should be returned. East. I tell them who comes to the hill. I have told them about you already."}
+    - {id: ring, label: "Who do you really write to?", need: 7, kind: info, lie: true, sets: [lumbe_ring_known], text: "To people who think the First Slain should go back. East. I tell them who comes to the hill. I have told them about you already."}
 tenga:
   name: Tenga
   title: Foreman of the salt workers
@@ -2855,9 +2855,9 @@ tenga:
   interests: [a wage, the pans]
   greeting: "The Hegemony pays us in salt and scrip. The man under the hill pays coin. Guess who we work for."
   topics:
-    - {id: strike, label: "Why the strike?", need: 1, kind: info, text: "A raker's day buys half a raker's dinner. We put the rakes down. Meanwhile our dead dig for a necromancer, and their families eat. My own mother is down there, captain of them."}
-    - {id: wage, label: "The Court will pay a living wage.", need: 2, kind: favor, requires: {flag: rm_wage_promised}, once: true, sets: [rm_strike_won], standing: {salt_workers: 20}, text: "From the Captain's own mouth? Then we rake for the living. And no more of ours go down. I will go and fetch my mother home myself."}
-    - {id: mother, label: "Come down and release your mother.", need: 3, kind: favor, requires: {flag: rm_strike_won}, once: true, sets: [rm_ama_released], standing: {salt_workers: 10}, text: "I went down. She knew me. She put down her tally-stick and lay down in the cut, and the others with her. They were paid for, she said, and now they are not. (Ama and her diggers will not fight you.)"}
+    - {id: strike, label: "Why the strike?", need: 1, kind: info, text: "A raker's day buys half a raker's dinner. We put the rakes down. Meanwhile our dead dig for a necromancer, and their families eat. My mother is down there, captain of them."}
+    - {id: wage, label: "The Court will pay a living wage.", need: 2, kind: favor, requires: {flag: rm_wage_promised}, once: true, sets: [rm_strike_won], standing: {salt_workers: 20}, text: "From the Captain herself? Then we rake for the living. And no more of ours go down. I will go and fetch my mother home myself."}
+    - {id: mother, label: "Come down and release your mother.", need: 3, kind: favor, requires: {flag: rm_strike_won}, once: true, sets: [rm_ama_released], standing: {salt_workers: 10}, text: "I went down. She knew me. She put down her tally-stick and lay down in the cut, and the others with her. Someone paid for them, she said, and now nobody does. (Ama and her diggers will not fight you.)"}
 azhela:
   name: Azhela
   title: Nzhola's widow
@@ -2910,7 +2910,7 @@ jabiku_dig:
   interests: [the First Slain, bones]
   greeting: "Mind your feet, that's somebody's grandmother. Come in, come in. Are you here about the door?"
   topics:
-    - {id: dig, label: "What are you digging for?", need: 1, kind: info, text: "The First Slain. The Temple sings to it. I'd rather it could hear. Every bone wants to be found; it's the one thing they all agree on."}
+    - {id: dig, label: "What are you digging for?", need: 1, kind: info, text: "The First Slain. The Temple sings to it. I'd rather it could hear. Every bone wants finding; it's the one thing they all agree on."}
     - {id: pay, label: "You pay the dead?", need: 2, kind: info, text: "I pay their families. Better than the Hegemony pays the living. Ask Tenga. Ask his mother: she's my captain."}
     - {id: venril, label: "What does Venril want with it?", need: 6, kind: info, text: "I've never asked. ... No. I'll tell you why: because I don't want to hear the answer."}
     - {id: gallery, label: "Open the long gallery to the salt caves", need: 4, kind: favor, once: true, sets: [salt_long_open], text: "The old west gallery? My diggers are half through the fall already. I'll put a shift on it. Go and come as you like."}
@@ -2966,8 +2966,8 @@ old_fire:
   interests: [the oath, the bones]
   greeting: "We killed it once. Who comes for the bones?"
   topics:
-    - {id: oath, label: "What is your oath?", need: 1, kind: info, text: "To keep it dead. The skull went to a throne, the heart to a temple, the scales to crowns. The bones stay. If it must be killed again, we will hold the spear."}
-    - {id: names, label: "Speak the Nine's names, in order", need: 1, kind: favor, requires: {flag: rm_order_known}, once: true, sets: [rm_nine_named], standing: {slayers_nine: 20}, text: "The raking song. The rakers kept our names in a work song, eight thousand years, and never knew. ... Our hands are stayed. Keep the bones here, or end them, and we stand with you."}
+    - {id: oath, label: "What is your oath?", need: 1, kind: info, text: "To keep it dead. The skull went to a throne, the heart to a temple, the scales to crowns. The bones stay. If it must die again, we will hold the spear."}
+    - {id: names, label: "Speak the Nine's names, in order", need: 1, kind: favor, requires: {flag: rm_order_known}, once: true, sets: [rm_nine_named], standing: {slayers_nine: 20}, text: "The raking song. The rakers kept our names in a work song, eight thousand years, and never knew. ... We stay our hands. Keep the bones here, or end them, and we stand with you."}
     - {id: bones, label: "We came to take the bones.", need: 1, kind: info, text: "Then you came to die here, and come back at dawn with us, and hold a spear for the rest of the world's long night."}
 
 # ---- Ngoumigami (docs/world/dungeons/ngoumigami.md). Bible: dungeons_dead.md "The Sunken Library of Ngoumigami".
@@ -2987,10 +2987,10 @@ sambuuz:
   interests: [the colony, Muulau]
   greeting: "The seal of Silvenggaawu, or turn round. Nobody goes down without it."
   topics:
-    - {id: exam, label: "What is the Examination?", need: 2, kind: quest, starts: the_examination, text: "Xalgoz asks, and you answer, and the answers are kept. Nobody we sent down has come back with a passing mark. With the seal you may take the Colony Shaft. Without it, the Burynai have their own ways."}
+    - {id: exam, label: "What is the Examination?", need: 2, kind: quest, starts: the_examination, text: "Xalgoz asks, and you answer, and he keeps the answers. Nobody we sent down has come back with a passing mark. With the seal you may take the Colony Shaft. Without it, the Burynai have other ways."}
     - {id: why, label: "What's down there?", need: 1, kind: info, text: "Thirteen hundred and ninety of ours, dead in the fever of 9950, and still at work. And under them, a library, and under that, a scholar who was ours too."}
     - {id: promise, label: "We'll bring the colony's bones up.", need: 4, kind: pass, tag: the colony, once: true, sets: [ng_watch_pass, ng_rite_known], standing: {muulau_watch: 5}, text: "Then go down. Take this: the burial words, as our priests say them. Say them where the dead can hear, and they may lie down for you. Ghaaza will know where."}
-    - {id: home, label: "The colony is laid to rest.", need: 1, kind: favor, requires: {flag: ng_colony_laid}, once: true, standing: {muulau_watch: 20}, text: "Then we carry them home. Muulau will remember who brought them up."}
+    - {id: home, label: "We laid the colony to rest.", need: 1, kind: favor, requires: {flag: ng_colony_laid}, once: true, standing: {muulau_watch: 20}, text: "Then we carry them home. Muulau will remember who brought them up."}
 ng_burynai:
   name: A Burynai digger
   title: Of the glass-diggers
@@ -3117,10 +3117,10 @@ xalgoz_npc:
     - {id: witnesses, label: "Who else holds a piece of this?", need: 5, kind: quest, requires: {flag: ng_lectern_seen}, starts: three_witnesses, text: "A king under a lake who refused a bargain, and a dragon that kept the Ring's books for eight thousand years. My tablet is one witness. Bring me the other two and I will grade you on all three."}
     - {id: ended, label: "The Hegemony ended Mujumbua, in 9513.", need: 1, kind: favor, requires: {flag: knows_ledger}, once: true, sets: [ng_exam_ended], text: "Taken, yes. Ended? The Ledger tells you it was ending for six hundred years. But yes. Next: why did the east leave?"}
     - {id: east, label: "Its king had died and would not stop reigning.", need: 1, kind: favor, requires: {flag: knows_letters_8896}, once: true, sets: [ng_exam_east], text: "The Letters of 8896. Good. You have read what the Hegemony will not. Last: who sold the name?"}
-    - {id: sold, label: "One of its own kind, for the eastern hills.", need: 1, kind: favor, requires: {flag: knows_slaying_order}, once: true, sets: [ng_exam_name], text: "So you read the line. Now you know why the Ring would burn this place."}
+    - {id: sold, label: "One of its kind, for the eastern hills.", need: 1, kind: favor, requires: {flag: knows_slaying_order}, once: true, sets: [ng_exam_name], text: "So you read the line. Now you know why the Ring would burn this place."}
     - {id: pass, label: "Have we passed?", need: 1, kind: favor, requires: {flag: [ng_exam_ended, ng_exam_east, ng_exam_name]}, once: true, sets: [ng_examination_passed], standing: {far_house: 30}, text: "You are my readers. The stacks are yours, and the Concordance is yours to carry, when it is done. And the name is yours to ask for. Think before you ask."}
     - {id: name, label: "Give us the name.", need: 1, kind: favor, requires: {flag: ng_examination_passed}, once: true, sets: [first_slain_name, ng_name_given], text: "A name is a word until someone reads it aloud. That is the whole of my power and the whole of my fear. ... There. Now it is your fear too. What will you do with it?"}
-    - {id: fever, label: "Venril sent the fever of 9950.", need: 4, kind: info, requires: {flag: ng_colony_laid}, text: "I know. I have known for fifty years. I would give him the name the day he wrote the 1,390 into the Concordance in his own hand. I have never asked. I am afraid he would simply do it."}
+    - {id: fever, label: "Venril sent the fever of 9950.", need: 4, kind: info, requires: {flag: ng_colony_laid}, text: "I know. I have known for fifty years. I would give him the name the day he wrote the 1,390 into the Concordance in his handwriting. I have never asked. I am afraid he would simply do it."}
 
 # ---- Shegambea (docs/world/dungeons/shegambea.md). Bible: dungeons_dead.md "Shegambea".
 thiwe:
@@ -3162,7 +3162,7 @@ lantern_watcher:
     - {id: audience, label: "Can anyone get in to see Venril?", need: 2, kind: quest, starts: the_audience, text: "The Petition Gate takes your weapons and your name. The breach in the Ninth Wall takes neither, and the drains under it run up into his gardens. Both ways end in front of him."}
     - {id: count, label: "What are you counting?", need: 1, kind: info, text: "Litters. The Quiet Road brings the dying to Venril, and Venril sends the fever down the same road. We count both ways."}
     - {id: moon, label: "When are the wolves men?", need: 3, kind: info, text: "One night a month, the full moon. Rest till it rises. They drink in the Garrison chapel and pray and weep, and their captain will answer anything. Go armed in silver all the same."}
-    - {id: gardens, label: "What would hurt the court?", need: 5, kind: favor, once: true, sets: [sg_gardens_known], standing: {lantern_order: 5}, text: "The Fever Gardens, under the Green Hall. The mother-culture is in sealed jars. Burn the beds and the harvest is set back a generation. The drains from the Quarry Scar run there."}
+    - {id: gardens, label: "What would hurt the court?", need: 5, kind: favor, once: true, sets: [sg_gardens_known], standing: {lantern_order: 5}, text: "The Fever Gardens, under the Green Hall. The mother-culture is in sealed jars. Burn the beds and the harvest loses a generation. The drains from the Quarry Scar run there."}
 ishamar:
   name: Ishamar the Clearer
   title: Captain of the pack
@@ -3256,11 +3256,11 @@ venril_npc:
   topics:
     - {id: rest, label: "We can sing your dead to rest.", need: 6, kind: favor, requires: {flag: [rest_rite_learned, sg_archive_read]}, once: true, sets: [sg_rest_offered], text: "Venril listens to the whole of the going-song. \"Whole,\" he says. \"Not broken. That is more than the Lantern ever offered.\""}
     - {id: fever_sent, label: "Did you send the fever?", need: 5, kind: info, requires: {flag: sg_gardens_seen}, once: true, sets: [fever_venril_asked], text: "\"Twice, and I will say when. Not Inggomi. I only took its dead.\""}
-    - {id: peace, label: "What is the Long Peace?", need: 1, kind: info, text: "No one grieves. Everyone is kept. The living die, and their dead stay with them, and no one comes for anyone ever again."}
+    - {id: peace, label: "What is the Long Peace?", need: 1, kind: info, text: "No one grieves. I keep everyone. The living die, and their dead stay with them, and no one comes for anyone ever again."}
     - {id: fever, label: "You sent the fever.", need: 2, kind: info, text: "In 9940, to the settlers. Yes. They were quarrying my people's bones for walls. I do not lie to my guests."}
     - {id: hegemony, label: "The Hegemony burned your body.", need: 4, kind: info, requires: {flag: knows_letters_8896}, text: "In 9513, on the steps of my last city. They broke away in 8896 because I was dead. I laid no siege in six hundred years. Ask them who laid sieges."}
-    - {id: heir, label: "Who poisoned you?", need: 6, kind: secret, requires: {flag: knows_ledger}, once: true, sets: [sg_heir_named], text: "My heir. At my own table, in 8889. I have never said his name. I rose that night in the census of my people, and I have counted them since."}
-    - {id: serve, label: "Is there work at your court?", need: 5, kind: favor, requires: {flag: sg_guest}, once: true, sets: [sg_serves_venril], standing: {ntaba: 15, lantern_order: -20, hegemony_court: -15}, text: "There is. Carry my word to the cities that still think I am a war. You will be paid, and you will be hated, and you will be right."}
+    - {id: heir, label: "Who poisoned you?", need: 6, kind: secret, requires: {flag: knows_ledger}, once: true, sets: [sg_heir_named], text: "My heir. At my table, in 8889. I have never said his name. I rose that night in the census of my people, and I have counted them since."}
+    - {id: serve, label: "Is there work at your court?", need: 5, kind: favor, requires: {flag: sg_guest}, once: true, sets: [sg_serves_venril], standing: {ntaba: 15, lantern_order: -20, hegemony_court: -15}, text: "There is. Carry my word to the cities that still think I am a war. They will pay you, and they will hate you, and you will be right."}
     - {id: dragon, label: "What will you do with the First Slain?", need: 5, kind: info, once: true, sets: [venril_answer_known], text: "Raise it. Bound by its name, it keeps the Long Peace for me: no army, no city, no crown comes south again. Jabiku thinks it will wake as itself. It will wake as mine. I do not lie to my guests."}
     - {id: register, label: "Your soul is in the Register.", need: 8, kind: secret, requires: {flag: ng_register_found}, once: true, sets: [sg_register_named], text: "Then you have been in the Far House, and you know where to end me. Burn it, if you can answer me first."}
 asmshara:
@@ -3280,7 +3280,7 @@ asmshara:
   greeting: "Forty here, and every one chose it. Speak low."
   topics:
     - {id: fever, label: "Where does the fever come from?", need: 4, kind: quest, starts: fever_road, text: "From under the dunes, they say, from the old Keepings. From Omomi, before the sea took it. From the beds under this hall. I would like to know which, before I nurse another."}
-    - {id: why, label: "Why do they come here?", need: 1, kind: info, text: "Because no one here will be left. They die, and they stay. Do you believe in the Long Peace? They will each ask you."}
+    - {id: why, label: "Why do they come here?", need: 1, kind: info, text: "Because nobody here goes. They die, and they stay. Do you believe in the Long Peace? They will each ask you."}
     - {id: gardens, label: "What is below?", need: 6, kind: secret, requires: {flag: sg_heir_named}, once: true, sets: [sg_gardens_known], text: "The Fever Gardens. The stair is behind the hall. I tell myself the fever is a mercy. I heard him name his heir just now, and he has never forgiven anyone. Go down, if you mean to."}
 sg_dying:
   name: One of the forty
@@ -3359,7 +3359,7 @@ hohima:
     - {id: winter, label: "Who rules the ice above you?", need: 3, kind: quest, starts: rivers_winter, text: "The White. Not the giants; they only think so. Beat my champion and the clan shows you the cold road, under the giants' hall, up into its garden."}
     - {id: mother, label: "Who is the Snow-Mother?", need: 1, kind: info, text: "Her in the ice! She makes the farms cold, and the cold farms give us their spoons and their pots and their cows, frozen nice. Every winter she walks further. We walk ahead."}
     - {id: race, label: "I'll race your champion down the sled-run.", need: 4, kind: favor, once: true, sets: [rime_champion], standing: {rime_clan: 20}, text: "Down the run and out onto the snow, and you are first by a sled's length. The clan screams. Hohima throws you a spoon. \"Rime-kin! Go where you like.\""}
-    - {id: tunnel, label: "Where do the tunnels go?", need: 6, kind: secret, requires: {any: [{flag: rime_champion}, {flag: ice_white_word}]}, once: true, sets: [ice_tunnel_known], text: "Up! Up under the white one's garden of frozen people. Small folk only. Behind the spoons, where the ice is rimed over."}
+    - {id: tunnel, label: "Where do the tunnels go?", need: 6, kind: secret, requires: {any: [{flag: rime_champion}, {flag: ice_white_word}]}, once: true, sets: [ice_tunnel_known], text: "Up! Up under the white one's garden of frozen people. Small folk only. Behind the spoons, where rime covers the ice."}
 miiansra:
   name: Queen Miiansra
   title: Of the ice giants
@@ -3378,7 +3378,7 @@ miiansra:
   topics:
     - {id: people, label: "How many of you are there?", need: 1, kind: info, text: "Seventy. And three children, who are the rest of us. We built this fortress for the White, and it gave us winter in return."}
     - {id: rite, label: "We ask the guest-rite.", need: 4, kind: favor, once: true, sets: [ice_guest_rite], standing: {ice_giants: 15}, text: "Cold mead, a true story, and the hall decides. You drink. You tell it. The hall is quiet a long time, and then it stamps, once, all together. \"Guests. The Long Stair is open to you.\""}
-    - {id: end, label: "What happens when the winter ends?", need: 6, kind: info, requires: {flag: ice_guest_rite}, text: "We die, or we wander. Unless the heart is kept. The song-hall shows it: a frozen heart in the Breath-Well, and our singing round it, and a small winter that lasts a lifetime. The White would have to be dead for that. Do not think I have not thought of it."}
+    - {id: end, label: "What happens when the winter ends?", need: 6, kind: info, requires: {flag: ice_guest_rite}, text: "We die, or we wander. Unless someone keeps the heart. The song-hall shows it: a frozen heart in the Breath-Well, and our singing round it, and a small winter that lasts a lifetime. The White would have to be dead for that. Do not think I have not thought of it."}
 forge_master:
   name: Hoskelu
   title: Forge-master of the Hold
@@ -3412,10 +3412,10 @@ white_npc:
   interests: [news, the Ring, its sibling]
   greeting: "You climbed a long way to be cold. Tell me who paid for your boots."
   topics:
-    - {id: news, label: "We bring news from below.", need: 2, kind: info, sets: [ice_white_parley], standing: {ice_giants: 5}, text: "It listens to everything: prices in Tsitnii, a war on the High Road, the reeve's paint on the trees. It is starved for news, and hides it badly. \"Go on.\""}
+    - {id: news, label: "We bring news from below.", need: 2, kind: info, sets: [ice_white_parley], standing: {ice_giants: 5}, text: "It listens to everything: prices in Tsitnii, a war on the High Road, the reeve's paint on the trees. It starves for news, and hides it badly. \"Go on.\""}
     - {id: scale, label: "What is the Winter Scale?", need: 4, kind: info, requires: {flag: ice_white_parley}, text: "\"One of the First Slain's scales. The Ring bought it from a tomb-robber and gave it to me to keep. The body cannot be whole without it. So I keep it.\""}
     - {id: word, label: "Will you call off the Rime clan?", need: 5, kind: favor, requires: {flag: ice_white_parley}, once: true, sets: [ice_white_word], standing: {rime_clan: 10}, text: "\"Tell the goblins I said so. They will obey it before their chieftess. They are frightened of me. Most things are.\""}
-    - {id: confess, label: "Ingouma. Tell us what happened.", need: 6, kind: secret, requires: {flag: ice_white_parley, any: [{flag: knows_slaying_order}, {flag: ice_letters_read}]}, once: true, sets: [white_confession], text: "\"I was young, and the Eldest was my parent. I froze a lake in high summer because I was asked. The dykes split, and Ingouma drowned before dawn. I learned why eight thousand years late: they were the only ones who knew why Ixijuwa flew west. Tell the frog king it was not his fault. Tell him it was mine, and whose I was.\""}
+    - {id: confess, label: "Ingouma. Tell us what happened.", need: 6, kind: secret, requires: {flag: ice_white_parley, any: [{flag: knows_slaying_order}, {flag: ice_letters_read}]}, once: true, sets: [white_confession], text: "\"I was young, and the Eldest was my parent. I froze a lake in high summer because the Eldest asked. The dykes split, and Ingouma drowned before dawn. I learned why eight thousand years late: they were the only ones who knew why Ixijuwa flew west. Tell the frog king it was not his fault. Tell him it was mine, and whose I was.\""}
     - {id: hold, label: "Pull the winter back to the line of 9990.", need: 7, kind: favor, requires: {flag: ice_white_parley, any: [{flag: ice_barjiy_pact}, {flag: shefewule_letter}]}, once: true, sets: [ice_cap_held], standing: {ice_giants: 10, rime_clan: -10}, text: "\"If I am safe. Your king's word, or my sibling warned. Very well. The winter goes back to the reeve's red paint, and no further.\""}
 shefewule:
   name: Shefewule
@@ -3472,7 +3472,7 @@ edembe:
   patience: 3
   temperament: [proud]
   interests: [the raids, his captain]
-  greeting: "Living. Down here. You brought your own supper."
+  greeting: "Living. Down here. You brought supper."
   topics:
     - {id: raids, label: "Why raid the wall?", need: 2, kind: info, text: "The king is hungry. The settlers have food and copper and dive the old houses for our things. The ledger says who owes what."}
     - {id: captain, label: "Who do you answer to?", need: 4, kind: info, text: "Iyenxa was my captain, when we were the Host. She is up there now, on the wall, alive. I hold to whichever side she stands on. Bring her down here and see."}
@@ -3497,7 +3497,7 @@ quxamba:
     - {id: kings, label: "Tell us of the seven kings.", need: 1, kind: info, requires: {flag: quiwo_truce}, text: "Umoqa, who made the bargain. Then five who kept it. Then me, who refused it. A tithe of children for a wall of horns. I said no, and the summer froze."}
     - {id: sun, label: "The Sun that went west.", need: 3, kind: info, requires: {flag: quiwo_truce}, text: "Ixijuwa. A dragon flying west in peace, to ask for its parent's rites. It ate at our fire. We knew why it went. We were the only ones who knew."}
     - {id: ice, label: "The white shape on the ice.", need: 4, kind: info, requires: {flag: quiwo_truce}, sets: [ig_white_shape], text: "In high summer, a white shape over the lake, and the shallows froze, and the dykes split. I thought it was Umuze, for my refusal. I have thought so for eight thousand years."}
-    - {id: knots, label: "Read us these knots, from Iitanii.", need: 5, kind: info, requires: {flag: [quiwo_truce, iitanii_knots_rubbed]}, once: true, sets: [ig_knots_read], text: "He reads them aloud, slowly. \"We come to eat at your fire.\" His own knots. \"He knew. Ixijuwa went west in peace. Now you know it too.\""}
+    - {id: knots, label: "Read us these knots, from Iitanii.", need: 5, kind: info, requires: {flag: [quiwo_truce, iitanii_knots_rubbed]}, once: true, sets: [ig_knots_read], text: "He reads them aloud, slowly. \"We come to eat at your fire.\" His knots. \"He knew. Ixijuwa went west in peace. Now you know it too.\""}
     - {id: judgement, label: "The White confessed. The Eldest sent the ice.", need: 6, kind: secret, requires: {flag: white_confession}, once: true, sets: [ig_judgement], text: "He is quiet a long time. \"Not Umuze. Not my no. The Eldest, because we knew about the Sun.\" The court has stopped eating. \"Then my guilt has nowhere to go but out.\""}
     - {id: rest, label: "Will you rest now?", need: 8, kind: favor, requires: {flag: ig_judgement}, once: true, sets: [ig_king_rests], standing: {ingouma_drowned: 20}, text: "\"Put my name under the seventh on the Wall. Tell Ombuxe. Tell the living I said no, once, and it was right.\" He sits back into the seat, and is still."}
 

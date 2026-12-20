@@ -209,7 +209,7 @@ test('traps in a fight: a foe shoved onto a trap the party has found springs it;
   assert.ok(steps.some((q) => q.x === 3 && q.y === 2));
   await B.Magic.push(enc, chars, gob, enc.pos[hero.id], 1, roller, false);
   assert.ok(f.sprung, 'shoved onto it');
-  assert.ok(enc.log.some((l) => /driven onto/.test(l.text)), enc.log.map((l) => l.text).join('\n'));
+  assert.ok(enc.log.some((l) => /stumbles onto/.test(l.text)), enc.log.map((l) => l.text).join('\n'));
   // The AI: a goblin who knows a live trap behind the hero shoves the hero onto it.
   const g = field({ base: Object.assign({}, Enemies.makeMonster('fireGoblin')[0].base, { STR: 9 }) }, ['enemy']);
   g.enc.pos[g.gob.id] = { x: 1, y: 2 }; g.enc.pos[g.hero.id] = { x: 2, y: 2 };

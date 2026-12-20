@@ -51,7 +51,7 @@
       !C.isActive(c) ? h('span', { class: 'chip bad' }, C.collapsed(c) ? 'Collapsed' : 'Unconscious') : null);
     return h('div', { class: 'stack', style: { gap: '20px' } },
       h('div', { class: 'view-head' }, h('div', { class: 'stack tight' }, h('h1', null, 'Battle'),
-        h('p', { class: 'muted' }, 'Pick who fights, then place them on the grid. The fight runs on a clock: whoever\'s clock is lowest acts next, one action at a time. Players type in their own dice when asked; the platform does the arithmetic.'))),
+        h('p', { class: 'muted' }, 'Pick who fights, then place them on the grid. The fight runs on a clock: whoever\'s clock is lowest acts next, one action at a time. Players type in their dice when asked; the platform does the arithmetic.'))),
       h('div', { class: 'grid-2' },
         h('section', { class: 'panel' }, h('h2', null, 'Party'), all.filter((c) => c.side === 'party').map(row)),
         h('section', { class: 'panel' },
@@ -310,7 +310,7 @@
     const where = Object.entries(hit.places || {}).sort((x, y) => y[1] - x[1]).filter(([, p]) => p >= 0.005).map(([l, p]) => `${(names[l] || l).toLowerCase()} ${pct(p)}`);
     const rows = [];
     rows.push(`If it lands untouched: ${sev.length ? `a wound: ${sev.join(', ')}` : 'no wound'}${where.length ? ` (at the ${where.join(', ')})` : ''}; bleeding ${hit.bleed.toFixed(1)}; ${hit.stamina.toFixed(1)} stamina; armor wear ${hit.wear.toFixed(1)}. A vital wound ${pct(hit.vital)}; ${f.down ? `kills ${pct(hit.kill)}` : `puts them down ${pct(hit.down)}${hit.collapse > 0.005 ? `, winds them to a collapse ${pct(hit.collapse)}` : ''}${hit.kill > 0.005 ? ` (kills ${pct(hit.kill)})` : ''}`}.`);
-    if (hit.through != null) rows.push(`Untouched, the point gets through the armor ${pct(hit.through)}; otherwise it is turned.`);
+    if (hit.through != null) rows.push(`Untouched, the point gets through the armor ${pct(hit.through)}; otherwise the armor turns it.`);
     if (hit.margins && hit.margins.length) rows.push(`Its margin untouched: ${hit.margins[0].m} to ${hit.margins[hit.margins.length - 1].m}, ${marginMean(hit.margins).toFixed(1)} on average (more gets a point through armor, a vital wound, a gap).`);
     if (f.spent) rows.push('Spent: you haven\'t the stamina, so it lands softer and is easier to meet.');
     if (f.flank) rows.push(`Flanked: with a foe of theirs on the far side, ${t.name} defends at −${f.flank}.`);
@@ -509,15 +509,15 @@
 
   const SHAPE_INFO = {
     bolt: 'A bolt at one target.',
-    area: 'Bursts over every square within the radius. Friends too. Aimed at your own square, round you (you are spared).',
+    area: 'Bursts over every square within the radius. Friends too. Aim it at your square to burst round you (it spares you).',
     ground: 'Covers the ground for some beats. Friends too.',
     wall: 'Raises a wall across squares, square by square from the one you tap.',
     terrain: 'Opens or changes the ground.',
     rune: 'A hidden rune that springs on the first foe to step on it.',
     bane: 'A curse on one foe; resisted.', mind: 'Works on one mind; WIL resists.',
-    boon: 'A blessing on an ally or yourself.', ward: 'A ward on an ally or yourself: what it keeps off is lifted first.',
+    boon: 'A blessing on an ally or yourself.', ward: 'A ward on an ally or yourself: it lifts what it keeps off first.',
     restore: 'Mends an ally or yourself.', revive: 'Calls back an ally who died this fight, while there is still time.',
-    drain: 'Takes from a foe and gives it to you.', give: 'Gives your own to an ally.',
+    drain: 'Takes from a foe and gives it to you.', give: 'Gives some of yours to an ally.',
     blink: 'Steps through space, through walls and out of any hold.',
     raise: 'A body gets up and fights for you until the fight ends or you fall.',
     summon: 'Something appears for some beats. Unbound, it rages at whatever is nearest, friend or foe.',
@@ -960,7 +960,7 @@
     if (aiControlled(app, c)) {
       const mine = c.side === 'party' && c.control !== 'auto';
       return pane('waiting ' + (c.side === 'party' ? 'party' : 'enemy'), paneHead(app, enc, id, c.side === 'party' || app.state.settings.gmView ? legal : null),
-        [h('p', { class: 'muted small' }, c.side === 'party' ? 'Deciding…' : 'Their move. You will be asked if one of yours can react.'),
+        [h('p', { class: 'muted small' }, c.side === 'party' ? 'Deciding…' : 'Their move. The game asks if one of yours can react.'),
           mine ? h('button', { class: 'take-over', title: `Take ${c.name} off autopilot: you run them too (Q runs only the next hero)`, onclick: () => { G.Battle.setAutopilot(app.state, id, false); app.save(); app.render(); } }, `Take over ${c.name}`) : null]);
     }
     const { model, entry } = sync;
@@ -1088,7 +1088,7 @@
         h('button', { class: 'end', title: 'Let time pass until the next thing happens; you can still react (E)', onclick: () => finishTurn(app, enc, id) }, 'Wait'),
         repeatButton(app, enc, id),
         infoButton('The clock', () => [
-          model.move ? h('p', null, `To move, tap a square on the map (up to ${model.move.move.maxSquares} squares in one move): a silhouette shows where you would stand and the ticks it takes; tap it again to go. Walls are walked around; rough ground costs more. Stepping into a foe's reach, out of it, or twice within it lets them strike at you; one step within it is free.`) : null,
+          model.move ? h('p', null, `To move, tap a square on the map (up to ${model.move.move.maxSquares} squares in one move): a silhouette shows where you would stand and the ticks it takes; tap it again to go. The path goes round walls; rough ground costs more. Stepping into a foe's reach, out of it, or twice within it lets them strike at you; one step within it is free.`) : null,
           h('p', null, 'A button does its action at once, on the target shown; tapping a figure on the map picks it, and tapping it again does the chosen action. A button with ▸ opens its list.'),
           h('p', null, 'Every fighter has a clock. Whoever\'s clock is lowest acts next, one action at a time; its ticks go on your clock. A heavy action (a two-handed or power blow, a drawn bow, a gathered spell) lands only when its lead is up, and others act in between.'),
           h('p', null, `A reaction (a block, parry or dodge when a blow comes, a strike at a foe entering your reach, leaving it or stepping twice in it) puts its ticks on your clock too. More than ${G.CONFIG.clock.overreach} ticks ahead of now, you can't react at all.`),
@@ -1142,7 +1142,7 @@
       if (!id || !chars[id]) return pane('waiting', h('div', { class: 'who' }, 'Resolving'), null);
       const mine = chars[id].side === 'party';
       return pane('waiting ' + (mine ? 'party' : 'enemy'), paneHead(app, enc, id, null),
-        h('p', { class: 'muted small' }, mine ? 'Acting…' : 'Their move. You will be asked if one of yours can react.'));
+        h('p', { class: 'muted small' }, mine ? 'Acting…' : 'Their move. The game asks if one of yours can react.'));
     }
     if (enc.phase === 'over') return app.hooks && app.hooks.over ? app.hooks.over(app, enc) : lootPanel(app, enc);
     return null;

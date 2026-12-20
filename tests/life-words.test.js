@@ -49,7 +49,7 @@ test('life words: Drain Life withers the target and mends the caster by what it 
   assert.equal(await cast(enc, chars, jab, spell(jab, 'Drain Life'), { target: foes[0].id }), null);
   assert.ok(C.woundLoad(foes[0]) > before, 'the target withers (a wound)');
   assert.equal(C.woundLoad(jab), 0, 'the caster\'s wound mends');
-  assert.ok(enc.log.some((l) => /draws in what was taken/.test(l.text)));
+  assert.ok(enc.log.some((l) => /draws in what the spell took/.test(l.text)));
 });
 
 test('life words: Lifegift gives the caster\'s own life: their wound mended, the caster\'s stamina paid', async () => {

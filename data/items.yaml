@@ -92,7 +92,7 @@ goods:
     {name: "A hush of words: Force", kind: book, value: 200, rarity: rare, teaches: {spells: [force_bolt, shield]}, blurb: "Teaches Force Bolt and Shield."}
   # Casters' books (OVERHAUL.md M5): monsters.yaml `book`.
   book_dread_shaman:
-    {name: Dread shaman's bone-book, kind: book, value: 120, rarity: rare, teaches: {spells: [rot, poison, miasma]}, blurb: "Bark pages stitched with sinew; the marks are scratched, not inked."}
+    {name: Dread shaman's bone-book, kind: book, value: 120, rarity: rare, teaches: {spells: [rot, poison, miasma]}, blurb: "Bark pages stitched with sinew; marks scratched, not inked."}
   book_goblin_shaman:
     {name: Goblin shaman's fire-slate, kind: book, value: 60, rarity: uncommon, teaches: {spells: [fire_bolt, kindle]}, blurb: "Two slates bound with wire, the marks scorched in."}
   book_high_shaman:
@@ -215,7 +215,7 @@ goods:
   gator_hide:
     {name: Alligator hide, kind: part, value: 14, rarity: uncommon, component: {kind: scale, grade: 1, trait: steady}, blurb: "Ridged and heavy."}
   golem_clay:
-    {name: Golem clay, kind: part, value: 12, rarity: uncommon, component: {kind: clay, grade: 3, traits: [lasting, steady]}, blurb: "Clay that still holds a shape it was told to."}
+    {name: Golem clay, kind: part, value: 12, rarity: uncommon, component: {kind: clay, grade: 3, traits: [lasting, steady]}, blurb: "Clay that still holds the shape its maker gave it."}
   golem_stone:
     {name: Golem stone, kind: part, value: 16, rarity: uncommon, component: {kind: stone, grade: 3, traits: [steady, potent]}, blurb: "A shard of a stone body, carved with words."}
   golem_core:
@@ -227,7 +227,7 @@ goods:
   avatar_ichor:
     {name: Black ichor, kind: part, value: 120, rarity: very rare, component: {kind: blood, grade: 3, traits: [wild, grave]}, blurb: "What ran in the Avatar of Fear. It is still afraid."}
   goblin_blood:
-    {name: Fire goblin blood, kind: part, value: 5, rarity: common, component: {kind: blood, grade: 1, trait: ember}, blurb: "Warm in the vial long after it is drawn."}
+    {name: Fire goblin blood, kind: part, value: 5, rarity: common, component: {kind: blood, grade: 1, trait: ember}, blurb: "Warm in the vial long after the drawing."}
   beetle_chitin:
     {name: Lava beetle chitin, kind: part, value: 8, rarity: common, component: {kind: scale, grade: 1, trait: ember}, blurb: "A plate of shell, still glowing faintly."}
   imp_horn:
@@ -264,9 +264,9 @@ goods:
   gauge_spoons:
     {name: A string of lowland spoons, kind: trinket, value: 6, rarity: common, blurb: "Pewter, horn, one silver. Every farm the winter takes gives the clan its spoons."}
   colony_journal:
-    {name: A Keeping's quartering roll, kind: book, value: 1, rarity: uncommon, sets: [ng_fever_known], text: "Clay tablets strung on a cord: who was quartered where, year by year. 9949: three newcomers from the Hegemony's school, the east cut. 9950: the east cut's names scored through first, then everyone's.", blurb: "A colony's civic register, kept by the Keeping."}
+    {name: A Keeping's quartering roll, kind: book, value: 1, rarity: uncommon, sets: [ng_fever_known], text: "Clay tablets strung on a cord: who slept where, year by year. 9949: three newcomers from the Hegemony's school, the east cut. 9950: the east cut's names scored through first, then everyone's.", blurb: "A colony's civic register, kept by the Keeping."}
   last_register:
-    {name: A census ledger, kind: book, value: 1, rarity: rare, sets: [ng_register_found], text: "Nine thousand names: the last people of Mujumbua. Between the lines, something reads you back.", blurb: "Warm to the touch. Venril's soul is bound in it."}
+    {name: A census ledger, kind: book, value: 1, rarity: rare, sets: [ng_register_found], text: "Nine thousand names: the last people of Mujumbua. Between the lines, something reads you back.", blurb: "Warm to the touch. It binds Venril's soul."}
   ward_primer:
     {name: A primer of the warding script, kind: book, value: 30, rarity: rare, text: "The warding script of Mujumbua's archivists: lines that hold. No one living teaches it.", blurb: "A feat line no one else teaches (not built)."}
   ward_book:
@@ -284,11 +284,11 @@ goods:
   contract_9741:
     {name: The 9741 contract, kind: book, value: 1, rarity: rare, sets: [contract_found], text: "Forty years' service at the north end of the pass, against great beasts and froglok raiders, for the Moadab governor of this province. The last instalment, 12,000 silver, due in 9781. Sealed by the governor and by a captain whose name is Islag's grandfather's.", blurb: "Older than Barjiy. Whoever claims Moadab's rights to the road inherits Moadab's debt."}
   toll_receipt:
-    {name: Stamped toll receipt, kind: trade, value: 10, rarity: common, blurb: "The Assay's brass seal pressed into wax on a strip of hide. Shown at Sharjavar's south gate, the road is paid."}
+    {name: Stamped toll receipt, kind: trade, value: 10, rarity: common, blurb: "The Assay's brass seal pressed into wax on a strip of hide. Show it at Sharjavar's south gate and the guards let you through."}
   bone_ash:
     {name: Bone-ash cake, kind: trade, value: 6, rarity: common, blurb: "Grey, fine, pressed into a brick. Isdi's porcelain kilns pay for it through the Assay."}
   pay_tag:
-    {name: Notched pay-tag, kind: trade, value: 2, rarity: common, blurb: "Bronze, notched for every pay-day missed. An orc without one is shamed."}
+    {name: Notched pay-tag, kind: trade, value: 2, rarity: common, blurb: "Bronze, notched for every pay-day missed. An orc without one carries the shame."}
   dragon_scale:
     {name: Dragon scale, kind: part, value: 400, rarity: very rare, component: {kind: scale, grade: 3, traits: [lasting, steady, ember]}, blurb: "A scale like a black-red shield, warm to the touch."}
 

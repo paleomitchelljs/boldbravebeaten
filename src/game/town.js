@@ -112,7 +112,7 @@
     c.status = Object.assign(C.freshStatus(), { dead: c.status.dead });
     C.updateCondition(c);
     if (cost && service && service.faction) G.Factions.change(world, service.faction, 0.5, null, true);
-    W.logLine(world, `${c.name} is tended${cost ? ` (${cost} gold)` : ''}.`, 'info');
+    W.logLine(world, `The healer tends ${c.name}${cost ? ` (${cost} gold)` : ''}.`, 'info');
     return { ok: true, cost };
   }
 
@@ -126,7 +126,7 @@
     c.wounds = [{ place: 'torso', sev: 2, kind: 'raised', bleed: 0, pts: 4 }]; // the price: they come back barely
     c.stamina = Math.max(1, Math.floor(C.maxStamina(c) / 2));
     C.updateCondition(c);
-    W.logLine(world, `${c.name} is called back (${cost} gold).`, 'info');
+    W.logLine(world, `The temple calls ${c.name} back (${cost} gold).`, 'info');
     return { ok: true, cost };
   }
 
@@ -163,7 +163,7 @@
           const cur = it.durability == null ? max : it.durability;
           it.durability = Math.min(max, cur + Math.ceil(max * u.repair));
         }
-        lines.push(`${c.name}'s gear is patched up.`);
+        lines.push(`The smith patches up ${c.name}'s gear.`);
       }
       W.removeGood(world, id, 1);
     } else if (g.kind === 'oil') {
@@ -206,7 +206,7 @@
       }
       for (const s of g.reveals || []) { W.setFlag(world, s); lines.push('You work out what the marks mean.'); }
       if (!g.teaches) W.removeGood(world, id, 1);
-    } else return { ok: false, reason: 'It does nothing on its own.' };
+    } else return { ok: false, reason: 'It does nothing alone.' };
     for (const l of lines) W.logLine(world, l, 'info');
     return { ok: true, lines };
   }

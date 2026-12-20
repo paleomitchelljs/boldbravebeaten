@@ -506,7 +506,7 @@
     enc.phase = 'over';
     enc.actor = null;
     enc.winner = left[0] || null;
-    log(enc, left.length ? `The ${left[0] === 'party' ? 'party' : 'enemy'} side wins.` : 'No one is left standing.', 'round');
+    log(enc, left.length ? `The ${left[0] === 'party' ? 'party' : 'enemy'} side wins.` : 'No one remains standing.', 'round');
     return true;
   }
 
@@ -539,7 +539,7 @@
     d.spoiled = true;
     delete enc.committed[c.id];
     enc.pending = enc.pending.filter((p) => p.decl !== d);
-    if (why) log(enc, `${c.name}'s ${describeAction(d)} is spoiled (${why}).`, 'fizzle');
+    if (why) log(enc, `${c.name}'s ${describeAction(d)} fails (${why}).`, 'fizzle');
     return true;
   }
 
@@ -1011,7 +1011,7 @@
     if (forbid) return { err: forbid };
     if (decl.type === 'standUp' && C.cannotStand(c)) return { err: 'The leg will not hold them' };
     let ticks, lead, stamina;
-    if (DEFENSE_TYPES.includes(decl.type)) return { err: 'Defences are reactions: they are offered when a blow comes' };
+    if (DEFENSE_TYPES.includes(decl.type)) return { err: 'Defences are reactions: you offer them when a blow comes' };
     if (decl.type === 'strike') {
       const key = C.optionKey(decl.option);
       const opt = C.attackOptions(c).find((o) => C.optionKey(o) === key);
@@ -1124,7 +1124,7 @@
     if (decl.type !== 'move') me.status.charging = null;
     if (G.Conditions && G.Conditions.has(me, 'unseen') && (ATTACK_TYPES.includes(decl.type) || (decl.type === 'cast' && decl.option.target !== 'ally'))) {
       G.Conditions.remove(me, 'unseen');
-      log(enc, `${me.name} is seen again.`, 'pass');
+      log(enc, `${me.name} comes back into view.`, 'pass');
     }
     enc.clock[id] = enc.now + v.ticks;
     if (enc.released) delete enc.released[id];
@@ -2523,7 +2523,7 @@
       if (d.type === 'strike' && distance >= 2) {
         const missile = d.option.ranged || !!d.option.spell;
         const lc = G.Terrain && enc.tiles ? G.Terrain.lineCheck(enc, posAtStart[d.actor], posAtStart[d.target], missile ? 'missile' : 'melee') : { blocked: false, miss: 0 };
-        if (lc.blocked) return log(enc, `${a.name}'s ${label} is stopped by the ${lc.by.toLowerCase()}.`, 'fizzle');
+        if (lc.blocked) return log(enc, `The ${lc.by.toLowerCase()} stops ${a.name}'s ${label}.`, 'fizzle');
         const shroud = G.Conditions ? G.Conditions.list(t).reduce((m, x) => Math.max(m, (CONFIG.conditions[x.key] || {}).shroud || 0), 0) : 0;
         if (shroud && missile) lc.miss = 1 - (1 - lc.miss) * (1 - shroud);
         if (lc.miss > 0 && missile) {
@@ -2581,7 +2581,7 @@
       if (def) {
         // Chosen blind (Feint): a defence that can't meet this blow is spent for nothing.
         const wrong = defenseUnavailable(t, def.type, d, chars, enc);
-        if (wrong) log(enc, `${t.name}'s ${ACTIONS[def.type].name.toLowerCase()} is wasted (${wrong.toLowerCase()}).`, 'fail');
+        if (wrong) log(enc, `${t.name} wastes a ${ACTIONS[def.type].name.toLowerCase()} (${wrong.toLowerCase()}).`, 'fail');
         else if ((defPaid = payStamina(enc, t, def.stamina))) {
           const chk = await defenseCheck(enc, chars, t, def.type, d, roller, -spentDefense(defPaid));
           margin = chk.margin;
@@ -2698,7 +2698,7 @@
           const k = await knockdownCheck(roller, a, t, (C.rank(a, 'trip') ? CONFIG.maneuver.tripFeatBonus : 0) + (kd ? kd.bonus : 0), 'Knockdown');
           if (k.margin >= (kd ? kd.margin : CONFIG.maneuver.kickKnockdownMargin)) {
             knockDown(enc, t);
-            log(enc, `${t.name} is knocked prone (${k.a} vs ${k.b}).`, 'hit');
+            log(enc, `${t.name} goes down prone (${k.a} vs ${k.b}).`, 'hit');
           }
         }
         return;
@@ -2741,7 +2741,7 @@
           if (o.margin > 0) {
             // The bait leaves them off balance: they defend worse for the round.
             if (G.Conditions) G.Conditions.add(t, 'baited', { beats: 1, src: a.id });
-            if (G.Conditions && C.rank(a, 'dirty_trick')) { G.Conditions.add(t, 'exposed', { beats: 1, src: a.id }); log(enc, `${t.name} is left wide open.`, 'hit'); }
+            if (G.Conditions && C.rank(a, 'dirty_trick')) { G.Conditions.add(t, 'exposed', { beats: 1, src: a.id }); log(enc, `${t.name} stands wide open.`, 'hit'); }
             log(enc, `${a.name} baits ${t.name}, who commits too early and is off balance (${o.a} vs ${o.b}).`, 'hit');
           } else log(enc, `${t.name} sees through ${a.name}'s bait (${o.a} vs ${o.b}).`, 'fail');
         } else {
@@ -2857,7 +2857,7 @@
           C.bindWounds(t);
           C.harm(t, CONFIG.wounds.cauterize, 'torso', 'burn');
           C.updateCondition(t);
-          log(enc, `${a.name} sears ${t === a ? 'their own' : t.name + "'s"} wounds shut; the bleeding stops (a burn).`, 'defend');
+          log(enc, `${a.name} sears ${t === a ? 'their' : t.name + "'s"} wounds shut; the bleeding stops (a burn).`, 'defend');
         }
         break;
       case 'drink': {
@@ -2966,7 +2966,7 @@
       C.updateCondition(a);
       log(enc, `Backlash: ${a.name} loses ${lost} stamina.`, 'fail');
       if (!C.isActive(a)) {
-        log(enc, `${a.name} collapses from the backlash; the spell is lost.`, 'death');
+        log(enc, `${a.name} collapses from the backlash; the spell fails.`, 'death');
         return false;
       }
     }
@@ -3019,7 +3019,7 @@
         msg += ' — the shield SHATTERS';
       }
     }
-    if (s.durability <= 0 && !broken) msg += ' — the shield is destroyed';
+    if (s.durability <= 0 && !broken) msg += ' — the shield breaks';
     log(enc, msg + '.', 'defend');
     // A blocked power blow still drives through: force above the threshold lands as blunt.
     if (power && CONFIG.powerPushThrough && force > ss.threshold && C.isActive(t)) {
@@ -3404,7 +3404,7 @@
         C.bindWounds(c);
         const words = await tendWound(roller || (async (o) => [1 + Math.floor(Math.random() * o.sides)]), m, c);
         if (!C.isDying(c)) { c.status.dying = null; log(enc, `${m.name} tends ${c.name} where they lie${words}: they will live.`, 'defend'); continue; }
-        log(enc, `${m.name} tends ${c.name}${words || ' (the wound was tended already)'}, but cannot save them.`, 'death');
+        log(enc, `${m.name} tends ${c.name}${words || ' (someone tended the wound already)'}, but cannot save them.`, 'death');
       } else log(enc, `${c.name} dies where they lie, with no one to tend the wound.`, 'death');
       c.status.dead = true;
       c.status.dying = null;
@@ -3413,7 +3413,7 @@
     for (const id of enc.ids) {
       const c = chars[id];
       if (!c || !C.isDown(c) || c.conjured || !(C.bleeding(c) > 0)) continue;
-      if (standing[c.side]) { C.bindWounds(c); log(enc, `${c.name}'s wounds are bound where they lie.`, 'defend'); continue; }
+      if (standing[c.side]) { C.bindWounds(c); log(enc, `The party binds ${c.name}'s wounds where they lie.`, 'defend'); continue; }
       if (c.hero) continue;
       const need = B.survive + C.bleeding(c);
       const roll = roller ? await rollDie(roller, c.id, CONFIG.maneuver.die, `${c.name}: bleeding out`, `d10 + CON ${C.attr(c, 'CON')} against ${need}`) : 1 + Math.floor(Math.random() * CONFIG.maneuver.die);

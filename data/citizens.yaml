@@ -152,7 +152,7 @@ zhomelonga_09_muzhezira:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Outsiders keep to the avenue and the market. Wander, and you'll be asked why."
+  greeting: "Outsiders keep to the avenue and the market. Wander, and we ask why."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities broke away in ten years. The Court calls it a pruning."}
 zhomelonga_10_mulehaze:
@@ -169,7 +169,7 @@ zhomelonga_10_mulehaze:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Outsiders keep to the avenue and the market. Wander, and you'll be asked why."
+  greeting: "Outsiders keep to the avenue and the market. Wander, and we ask why."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."}
 zhomelonga_11_esma:
@@ -780,7 +780,7 @@ isdi_20_mueluhe:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "The Low Ward keeps its own counsel. We carry no blades here."
+  greeting: "The Low Ward keeps its counsel. We carry no blades here."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
 isdi_21_erzihuwa:
@@ -796,7 +796,7 @@ isdi_21_erzihuwa:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "The Low Ward keeps its own counsel. We carry no blades here."
+  greeting: "The Low Ward keeps its counsel. We carry no blades here."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
 
@@ -883,9 +883,9 @@ iitanii_05_naarm:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "The Nine are named at supper. Name them, or keep your hearth to yourself."
+  greeting: "We name the Nine at supper. Name them, or keep your hearth to yourself."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
 iitanii_06_enmog:
   name: "Enmog"
   title: "Militia guard"
@@ -970,7 +970,7 @@ iitanii_10_ishatri:
   interests: []
   greeting: "The Crown Ring is for citizens. Turn back down the stairs."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
 iitanii_11_shammoglo:
   name: "Shammoglo"
   title: "Duellist"
@@ -985,7 +985,7 @@ iitanii_11_shammoglo:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Insults are settled in the Yard before the honour court. Refusing is the only shame."
+  greeting: "We settle insults in the Yard before the honour court. Refusing is the only shame."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
 iitanii_12_jammri:
@@ -1002,7 +1002,7 @@ iitanii_12_jammri:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Insults are settled in the Yard before the honour court. Refusing is the only shame."
+  greeting: "We settle insults in the Yard before the honour court. Refusing is the only shame."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
 iitanii_13_mirhat:
@@ -1034,7 +1034,7 @@ iitanii_14_jammh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the vats. The red does not wash off, and it is what we are known for."
+  greeting: "Mind the vats. The red does not wash off, and it is what people know us for."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
 iitanii_15_jammzil:
@@ -1050,9 +1050,9 @@ iitanii_15_jammzil:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the vats. The red does not wash off, and it is what we are known for."
+  greeting: "Mind the vats. The red does not wash off, and it is what people know us for."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
 iitanii_16_itir:
   name: "Itir"
   title: "Townsfolk"
@@ -1132,7 +1132,7 @@ iitanii_20_sarmlo:
   interests: []
   greeting: "Every street here is a stair. You get used to the knees."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A wicker dragon is speared at the river gate every year. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
 iitanii_21_yumbaga:
   name: "Yumbaga"
   title: "Tributary"
@@ -1215,7 +1215,7 @@ sozhozengo_03_sozhozema:
   interests: []
   greeting: "First price is an insult. Make me a second."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
 sozhozengo_04_munyolo:
   name: "Munyolo"
   title: "Stall-keeper"
@@ -1299,7 +1299,7 @@ sozhozengo_08_buhwesa:
   interests: []
   greeting: "The Resident keeps order here. Keep yours."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
 sozhozengo_09_bulahaze:
   name: "Bulahaze"
   title: "Mask-maker"
@@ -1379,7 +1379,7 @@ sozhozengo_13_buawewa:
   interests: []
   greeting: "Every key on the wall is a house in Shegambea. We will open them."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
 sozhozengo_14_buzhedlo:
   name: "Buzhedlo"
   title: "Returner"
@@ -1459,7 +1459,7 @@ sozhozengo_18_erhaze:
   interests: []
   greeting: "Bring news or don't bother coming in. Gossip is the second coin."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
 sozhozengo_19_mujungo:
   name: "Mujungo"
   title: "Townsfolk"
@@ -1492,7 +1492,7 @@ edhavab_01_moelorat:
   interests: []
   greeting: "Your name and three ancestors, then the bed. Silence is the only rudeness here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab has never been sacked. The plain and the riders are the wall."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has ever sacked Edhavab. The plain and the riders are the wall."}
   home: {place: "edhavab", location: "edhavab_inn"}
 edhavab_02_naarlo:
   name: "Naarlo"
@@ -1576,7 +1576,7 @@ edhavab_06_ishatsh:
   interests: []
   greeting: "Praise the horse first. Then we'll talk about you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab has never been sacked. The plain and the riders are the wall."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has ever sacked Edhavab. The plain and the riders are the wall."}
 edhavab_07_marri:
   name: "Marri"
   title: "Rider"
@@ -1658,7 +1658,7 @@ edhavab_11_naark:
   interests: []
   greeting: "Answer when you're asked. Silence insults."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab has never been sacked. The plain and the riders are the wall."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has ever sacked Edhavab. The plain and the riders are the wall."}
 edhavab_12_naashra:
   name: "Naashra"
   title: "Townsfolk"
@@ -2031,7 +2031,7 @@ muulautlu_04_ishath:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Every face that comes through the Hot-Gate is written down. Smile, if you like."
+  greeting: "We write down every face that comes through the Hot-Gate. Smile, if you like."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."}
 muulautlu_05_betirhat:
@@ -2048,7 +2048,7 @@ muulautlu_05_betirhat:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Every face that comes through the Hot-Gate is written down. Smile, if you like."
+  greeting: "We write down every face that comes through the Hot-Gate. Smile, if you like."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak. The Shield allows it. For now."}
 muulautlu_06_sumalu:
@@ -2196,7 +2196,7 @@ ixiumu_02_musa:
   interests: []
   greeting: "Salt by the thimble. It came a long way south to north."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers were built for one thing and have never been fired."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."}
 ixiumu_03_bulalelo:
   name: "Bulalelo"
   title: "Salt trader"
@@ -2280,7 +2280,7 @@ ixiumu_07_zhohe:
   interests: []
   greeting: "Upper Ingouma holds one more season. Then we push down. Bring diving gear."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers were built for one thing and have never been fired."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."}
 ixiumu_08_malhulu:
   name: "Malhulu"
   title: "Thunder crew"
@@ -2295,7 +2295,7 @@ ixiumu_08_malhulu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "The Thunders have never been fired. We drill every day anyway."
+  greeting: "Nobody has ever fired the Thunders. We drill every day anyway."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."}
 ixiumu_09_eryo:
@@ -2361,7 +2361,7 @@ ixiumu_12_monle:
   interests: []
   greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers were built for one thing and have never been fired."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."}
 
 moelra_01_shehat:
   name: "Shehat"
@@ -2412,7 +2412,7 @@ moelra_03_naasre:
   interests: []
   greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."}
 moelra_04_marvar:
   name: "Marvar"
   title: "Garrison soldier"
@@ -2496,7 +2496,7 @@ moelra_08_malho:
   interests: []
   greeting: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."}
 moelra_09_muzlonga:
   name: "Muzlonga"
   title: "Strand dweller"
@@ -2576,4 +2576,4 @@ moelra_13_irivro:
   interests: []
   greeting: "Be on time for the bells. Being late is rude here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."}

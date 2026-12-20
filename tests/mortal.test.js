@@ -48,7 +48,7 @@ test('destroyed: the torso is dead, a limb is lost and the body down and dying',
   const r = C.addWound(b, { place: 'arms', sev: 5, kind: 'crush', pts: 20 }, null);
   assert.ok(r.down && !r.dead && C.isDying(b));
   assert.ok(b.wounds[0].lost);
-  assert.match(C.describeWounds(b)[0].does, /limb is lost/);
+  assert.match(C.describeWounds(b)[0].does, /limb is gone/);
 });
 
 test('hero mode: a hero is never killed by a mortal wound, a destroyed body or the clock', () => {

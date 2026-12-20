@@ -196,7 +196,7 @@
       branch: duelist
       ranks: [novice]
       requires: []
-      effect: "Your blows can't be read by anyone whose Anticipation is below your Deception: they defend blind, and a wrong guess is wasted"
+      effect: "Anyone whose Anticipation is below your Deception can't read your blows: they defend blind, and a wrong guess wastes the defence"
       auto: true
     quick_parry:
       name: Quick Parry
@@ -369,7 +369,7 @@
       capstone: true
       ranks: [master]
       requires: [["crushing_blow:1"], ["cleave:1"]]
-      effect: "Power swings can't be parried, only blocked or dodged"
+      effect: "Foes can't parry your power swings, only block or dodge them"
       auto: true
 - id: armorShields
   name: Armor and shields
@@ -630,7 +630,7 @@
       branch: wilds
       ranks: [apprentice, adept]
       requires: [["skill:perception:2"]]
-      effect: "A beast follows you and fights at your side (data/rules.yaml game.companions); rank II, a stronger one. A dead companion is replaced after a rest in town"
+      effect: "A beast follows you and fights at your side (data/rules.yaml game.companions); rank II, a stronger one. After a companion dies, a rest in town brings a new one"
       auto: true
     read_intent:
       name: Read Intent
@@ -673,7 +673,7 @@
       capstone: true
       ranks: [master]
       requires: [["danger_sense:1"], ["read_spell:1"]]
-      effect: "See through illusions: a displaced foe is struck where it really is"
+      effect: "See through illusions: you strike a displaced foe where it really is"
       auto: true
 - id: medicine
   name: Medicine and alchemy
@@ -1095,7 +1095,7 @@
   skill: arcane
   branches:
     - {id: school, name: "School", blurb: "Elemental signatures; quick and thrifty preps."}
-    - {id: fire, name: "Fire", blurb: "The flame's own way."}
+    - {id: fire, name: "Fire", blurb: "The way of the flame."}
   feats:
     elementalist:
       name: Elementalist
@@ -1188,7 +1188,7 @@
       branch: circle
       ranks: [novice]
       requires: [["skill:arcane:2"]]
-      effect: "Lay a binding circle on the map (30 min; salt, salt, moderate silver): for a day, outsiders standing in it as a fight starts are rooted 3 beats. Also the Summon ritual"
+      effect: "Lay a binding circle on the map (30 min; salt, salt, moderate silver): for a day, it roots outsiders standing in it as a fight starts for 3 beats. Also the Summon ritual"
       auto: true
     summoning_circle:
       name: Summoning Circle
@@ -1209,7 +1209,7 @@
       branch: circle
       ranks: [apprentice]
       requires: [["skill:arcane:2"]]
-      effect: "Lay a prepped ward on the map as a ward zone (10 min): for a day, the party within 2 squares as a fight starts is warded, twice as long. Also the Prepare ritual"
+      effect: "Lay a prepped ward on the map as a ward zone (10 min): for a day, it wards the party within 2 squares as a fight starts, twice as long. Also the Prepare ritual"
       auto: true
     rite_of_healing:
       name: Rite of Healing
@@ -1265,7 +1265,7 @@
       branch: craft
       ranks: [expert]
       requires: [["charge_item:1"]]
-      effect: "Bind a known spell into an item for good (10x a prep's components and time, and a gem by tier): a boon or ward is on all fight while it is worn or held; any other is a power once a long rest. Anyone wielding it uses it"
+      effect: "Bind a known spell into an item for good (10x a prep's components and time, and a gem by tier): a boon or ward lasts the whole fight while someone wears or holds it; any other is a power once a long rest. Anyone wielding it uses it"
       auto: true
     archmages_seal:
       name: Archmage's Seal
@@ -1448,7 +1448,7 @@
       branch: camp
       ranks: [novice]
       requires: []
-      effect: "A camp you make is found half as often"
+      effect: "Foes find a camp you make half as often"
       auto: true
 - id: lore
   name: Lore
@@ -1493,7 +1493,7 @@
       branch: brawn
       ranks: [novice]
       requires: []
-      effect: "+2 to shove, and you follow into the square they were driven from"
+      effect: "+2 to shove, and you follow into the square you drove them from"
       auto: true
     unstoppable:
       name: Unstoppable

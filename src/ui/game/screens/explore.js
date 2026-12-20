@@ -136,7 +136,7 @@
     const r = await G.Town.campRest(w);
     game.ui.busy = false;
     if (r.interrupted) {
-      World.logLine(w, 'You are woken by something in the dark.', 'fight');
+      World.logLine(w, 'Something in the dark wakes you.', 'fight');
       if (r.check) World.logLine(w, Bits.checkText(r.check), 'check');
       const surprise = World.active(w).some((c) => G.Character.rank(c, 'danger_sense')) ? null : r.surprise;
       game.startBattle(r.interrupted, { surprise, factor: 0.5, ctx: { camp: true } });
@@ -149,7 +149,7 @@
     // Anyone with a feat to spend can train before breaking camp.
     const spare = World.living(w).reduce((t, c) => t + Math.max(0, G.Character.featBudget(c) - G.Character.featCount(c)), 0);
     const actions = spare ? [{ label: `Train (${spare} feat${spare === 1 ? '' : 's'} to spend)`, onclick: () => game.openOverlay('train') }] : [];
-    game.openOverlay('text', { title: 'You make camp', text: G.Calendar.describe(w) + '\n' + (lines.length ? lines.join('\n') : 'Eight hours of rest. Everyone is restored.'), actions });
+    game.openOverlay('text', { title: 'You make camp', text: G.Calendar.describe(w) + '\n' + (lines.length ? lines.join('\n') : 'Eight hours of rest. Everyone wakes restored.'), actions });
     game.render();
   }
 

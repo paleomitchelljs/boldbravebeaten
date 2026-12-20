@@ -100,7 +100,7 @@ legend:
   "r": {kind: "enter", location: "master_forge", label: "The Master Forge", "on": "·", town: "zhomelonga"}
   "s": {kind: "prop", sprite: "liz_totem", label: "A totem of the Hegemony", "on": "·"}
   "t": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "·"}
-  "u": {kind: "prop", sprite: "stakes", label: "The stake where heresy is answered", "on": "·"}
+  "u": {kind: "prop", sprite: "stakes", label: "The stake where the city answers heresy", "on": "·"}
   "v": {kind: "prop", sprite: "cauldron", label: "A vat of dye", "on": "·"}
   "w": {kind: "prop", sprite: "forge", label: "A smelter's hearth, glowing copper-red", "on": "·"}
   "x": {kind: "prop", sprite: "zh_elf_hall", label: "The elves' meeting house", "on": "·"}

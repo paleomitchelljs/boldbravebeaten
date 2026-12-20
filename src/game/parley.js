@@ -295,7 +295,7 @@
           const gain = Math.max(0, Math.min(steps, room));
           s.bribes += gain;
           s.willMod += gain;
-          say(s, null, `You leave ${cost} gold where it can be found.`, 'pc');
+          say(s, null, `You leave ${cost} gold where they will find it.`, 'pc');
           say(s, npc.name, gain ? reply(npc, 'bought') : reply(npc, 'enough'), 'npc');
         } else {
           s.dispMod -= 2;
@@ -320,7 +320,7 @@
         s.side = args.side || null;
         const base = baseDisposition(world, npc, ps, s);
         s.baseDisp = base.value; s.why = base.why;
-        say(s, null, s.side ? `You let them hear about your ${s.side === 'renown' ? 'good name' : 'reputation for violence'}.` : 'You let them make up their own mind.', 'pc');
+        say(s, null, s.side ? `You let them hear about your ${s.side === 'renown' ? 'good name' : 'reputation for violence'}.` : 'You let them make up their mind.', 'pc');
         break;
       }
       default: return { ok: false, reason: 'Unknown move' };
@@ -342,7 +342,7 @@
     cold: ['Don\'t flatter me.', 'I\'ve heard prettier lies.'],
     moved: ['Now that is a thing worth caring about.', 'Hm. You have a point.'],
     maybe: ['I\'m not sure why that would matter to me.', 'Perhaps.'],
-    unmoved: ['I know my own interest, thank you.'],
+    unmoved: ['I know my interest, thank you.'],
     blank: ['What has that to do with anything?'],
     afraid: ['All right. All right. Say what you want.', 'There\'s no need for that.'],
     defiant: ['You\'ll have to do better than that.', 'Do your worst, and see what it costs you.'],

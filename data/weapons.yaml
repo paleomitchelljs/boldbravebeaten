@@ -327,7 +327,7 @@ shortbow:
   shootStamina: 3
   draw: {ticks: 3, stamina: 3}
   material: steel
-  notes: "A light draw: 8 ticks, 3 of them drawing (committed, no block or parry), then loosed. Arrows can be blocked or dodged, not parried. −2 damage beyond 8 squares."
+  notes: "A light draw: 8 ticks, 3 of them drawing (committed, no block or parry), then the archer looses. A foe can block or dodge an arrow, not parry it. −2 damage beyond 8 squares."
 longbow:
   phys: {arrow: {depth: 25, width: 2.5, punch: 1.8}}
   name: Longbow

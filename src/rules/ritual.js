@@ -145,7 +145,7 @@
       if (spec.kind === 'prepare' && spec.spell) {
         const beats = Math.max(1, Math.round((spec.spell.spell.beats || 3) * (outcome === 'partial' ? 1 : 2)));
         (c.prepared || (c.prepared = [])).push({ spellKey: spec.spell.spellKey, target: spec.target ? spec.target.id : c.id, beats, label: spec.spell.label });
-        lines.push(`${spec.spell.label} is laid ready: it takes hold when the next fight begins (${beats} beats).`);
+        lines.push(`${spec.spell.label} lies ready: it takes hold when the next fight begins (${beats} beats).`);
       }
       if (spec.kind === 'summon') lines.push(`The binding circle holds what answers to ${spec.trueName} (the GM brings it).`);
       if (spec.kind === 'raise') lines.push('The dead stir and stand (the GM sets the servant).');

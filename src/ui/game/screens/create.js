@@ -75,7 +75,7 @@
     const n = chosen.length;
     return h('div', { class: 'create' },
       h('div', { class: 'view-head compact' },
-        h('div', { class: 'row' }, h('h1', null, 'Choose your company'), tip(`Pick up to ${SIZE()}. Those you leave wait to be recruited: you can take them on later, to fill a place or take a fallen friend's.`, 'Your company')),
+        h('div', { class: 'row' }, h('h1', null, 'Choose your company'), tip(`Pick up to ${SIZE()}. Those you leave wait in reserve: you can take them on later, to fill a place or take a fallen friend's.`, 'Your company')),
         h('button', { onclick: () => game.go('title') }, 'Back')),
       h('p', { class: 'muted small' }, n ? `${n} of ${SIZE()} chosen: ${chosen.map((x) => x.name).join(', ')}.` : `Pick 1 to ${SIZE()} heroes.`),
       h('div', { class: 'hero-grid' }, all.map((hero) => heroCard(game, st, hero))),
@@ -158,7 +158,7 @@
         shieldT ? sel('gear-shield-mat', 'Of', c.shield.material, shieldMaterials().map((id) => [id, matName(id)]), (v) => { m.shieldItem = { shield: shieldT, material: v }; set(); }) : h('span')),
     ];
     return h('section', { class: 'stack tight' },
-      h('div', { class: 'row spread' }, h('span', { class: 'label' }, 'Gear'), tip('What they set out with. Anything exotic has to be found or bought. A two-handed weapon leaves no hand for a shield.', 'Gear')),
+      h('div', { class: 'row spread' }, h('span', { class: 'label' }, 'Gear'), tip('What they set out with. Find or buy anything exotic later. A two-handed weapon leaves no hand for a shield.', 'Gear')),
       rows,
       /bow/.test(main ? main.type : '') ? h('p', { class: 'small muted' }, `${m.arrows || 0} arrows`) : null);
   }
@@ -251,7 +251,7 @@
     const ok = bad.every((p) => !p.length);
     return h('div', { class: 'create' },
       h('div', { class: 'view-head compact' },
-        h('div', { class: 'row' }, h('h1', null, 'Your company'), tip('Change what you like: names, attributes, feats and gear. Each keeps their own pool of attribute points and their level\'s feats.', 'Your company')),
+        h('div', { class: 'row' }, h('h1', null, 'Your company'), tip('Change what you like: names, attributes, feats and gear. Each keeps a separate pool of attribute points and their level\'s feats.', 'Your company')),
         h('button', { onclick: () => game.go('heroes') }, 'Back to the heroes')),
       h('div', { class: 'tabs members', role: 'tablist' }, st.members.map((m, i) => h('button', { class: `tab ${st.slot === i ? 'active' : ''}`, role: 'tab', 'aria-selected': st.slot === i, onclick: () => { st.slot = i; game.render(); } },
         Sprites.portrait(build(m).c, 28), h('span', { 'data-slot-tab': i }, m.name || '—'), bad[i].length ? h('span', { class: 'chip warn', title: bad[i].join('; ') }, '!') : h('span', { class: 'chip ok' }, '✓')))),

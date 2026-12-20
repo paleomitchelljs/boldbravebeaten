@@ -44,7 +44,7 @@
     const beat = (G.CONFIG.clock && G.CONFIG.clock.beat) || 14;
     Object.assign(enc, { now: 0, beat: 0, nextBeat: beat, clock: {}, tie: {}, pending: [], committed: {}, waits: {}, actor: null, struck: {}, decls: [] });
     if (enc.phase !== 'over') enc.phase = 'setup';
-    (enc.log || (enc.log = [])).push({ tick: 0, beat: 0, text: 'This fight was saved with rounds and AP; it goes on by the clock from here.', cls: 'fizzle' });
+    (enc.log || (enc.log = [])).push({ tick: 0, beat: 0, text: 'You saved this fight under rounds and AP; it goes on by the clock from here.', cls: 'fizzle' });
     return enc;
   }
 

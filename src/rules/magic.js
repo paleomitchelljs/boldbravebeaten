@@ -141,7 +141,7 @@
     const F = FORMS()[form];
     if (!F) return 'No such form.';
     if (!C().rank(c, F.feat)) return `${c.name} lacks ${(G.DATA.FEATS[F.feat] || {}).name || F.feat}.`;
-    if (!formFits(form, id)) return `${SPELLS()[id].name} can't be made a ${form}.`;
+    if (!formFits(form, id)) return `${SPELLS()[id].name} doesn't come as a ${form}.`;
     return null;
   }
   // A spell's components: [{kind, grade}].
@@ -606,7 +606,7 @@
       const k = await contest(roller, caster, target, 'STR', 'knockdown');
       if (!k.resisted) {
         target.status.prone = true;
-        logger(enc)(`${target.name} is knocked flat (${k.a} vs ${k.b}).`, 'hit');
+        logger(enc)(`${target.name} goes down flat (${k.a} vs ${k.b}).`, 'hit');
       }
     }
   }
@@ -664,7 +664,7 @@
       moved++;
       if (enc.tiles && roller) stop = await G.Terrain.enter(enc, chars, t, nx, ny, roller, logger(enc), 'driven');
     }
-    if (moved && verb !== false) logger(enc)(`${t.name} is hurled back ${moved} square${moved > 1 ? 's' : ''}.`, 'hit');
+    if (moved && verb !== false) logger(enc)(`The blast hurls ${t.name} back ${moved} square${moved > 1 ? 's' : ''}.`, 'hit');
     return moved;
   }
 
@@ -834,7 +834,7 @@
     delete t.status.diedBeat;
     C().mendWounds(t, 1, CONFIG.magic.revive.mend);
     if (!C().isActive(t)) t.stamina = 0;
-    return `${t.name} is called back from death, breathing but ${C().isActive(t) ? 'weak' : 'down'}.`;
+    return `${t.name} comes back from death, breathing but ${C().isActive(t) ? 'weak' : 'down'}.`;
   }
 
   // A heal mends; a ward against an element first lifts the conditions it inflicts
@@ -1019,7 +1019,7 @@
           if (k.resisted) return log(`${t.name} slips the binding (${k.b} vs ${k.a}).`, 'defend');
           G.Conditions.remove(t, 'enraged');
           t.conjured.bound = true;
-          return log(`${t.name} is bound to ${a.name}'s will (${k.a} vs ${k.b}).`, 'hit');
+          return log(`${a.name} binds ${t.name} to their will (${k.a} vs ${k.b}).`, 'hit');
         }
         if (t.side === a.side) return log(`${a.name}'s ${o.label} finds no foe in ${t.name}.`, 'fizzle');
         await afflict(enc, a, t, s.cond, { beats: s.beats, mag: s.condMag, stack: s.stack, contest: s.contest }, roller);
@@ -1052,7 +1052,7 @@
         const was = a.stamina;
         if (st) a.stamina = Math.min(C().maxStamina(a), a.stamina + st);
         const bits = [mend ? `wounds ${mend} better` : null, a.stamina > was ? `+${a.stamina - was} stamina` : null].filter(Boolean);
-        return log(`${a.name} draws in what was taken${bits.length ? ': ' + bits.join(', ') : ''}.`, 'defend');
+        return log(`${a.name} draws in what the spell took${bits.length ? ': ' + bits.join(', ') : ''}.`, 'defend');
       }
       case 'give': {
         // Transfer to an ally: points of the caster's own life, each a lost CON mended (else stamina), each paid in
@@ -1064,7 +1064,7 @@
         if (!can) return log(`${a.name} has no life left to give.`, 'fizzle');
         a.stamina -= can * per;
         C().updateCondition(a);
-        log(`${a.name} gives ${t.name} of their own life (−${can * per} stamina).`, 'defend');
+        log(`${a.name} gives ${t.name} of their life (−${can * per} stamina).`, 'defend');
         if (t.status.dead) return log(revive(t), 'defend');
         return log(giveLife(t, can), 'defend');
       }
@@ -1095,7 +1095,7 @@
         G.Conditions.add(t, 'warded', { beats: s.beats, mag: s.condMag, kind, pool, src: a.id });
         const wname = ((EL()[kind] || {}).name || kind).toLowerCase();
         const what = { magic: `a shell of force (${pool} points against spells and missiles)` }[kind] || `a ward against ${wname}`;
-        return log(`${a.name} casts ${o.label}: ${t === a ? 'themself' : t.name} is wrapped in ${what} (${s.beats} beats).`, 'defend');
+        return log(`${a.name} casts ${o.label}: ${what} wraps ${t === a ? 'them' : t.name} (${s.beats} beats).`, 'defend');
       }
       case 'blink': {
         if (!G.Terrain.passable(enc, at.x, at.y) || occupied(enc, chars, at.x, at.y)) return log(`${a.name}'s ${o.label} fizzles — no room there.`, 'fizzle');

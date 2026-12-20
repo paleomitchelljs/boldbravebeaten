@@ -119,7 +119,7 @@
       }
       if (s.encounter.phase === 'resolving') {
         s.encounter.phase = 'roundEnd';
-        s.encounter.log.push({ round: s.encounter.round, text: 'The page was closed while a pass was resolving; continue with the next round.', cls: 'fizzle' });
+        s.encounter.log.push({ round: s.encounter.round, text: 'You closed the page while a pass was resolving; continue with the next round.', cls: 'fizzle' });
       }
     }
     return s;

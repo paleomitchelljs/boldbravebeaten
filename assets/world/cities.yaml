@@ -124,7 +124,7 @@ towns:
     # Things set down: a sprite (a prop from any tileset) and where.
     props:
       - {sprite: fire_brazier, at: [[19, 14], [24, 14], [18, 22], [25, 22]], label: "A brazier of the Fire-Tongue"}
-      - {sprite: stakes, at: [[28, 22]], label: "The stake where heresy is answered"}
+      - {sprite: stakes, at: [[28, 22]], label: "The stake where the city answers heresy"}
       - {sprite: statue, at: [[10, 10], [33, 10]], label: "A carved serpent-king"}
       - {sprite: liz_totem, at: [[16, 22]], label: "A totem of the Hegemony"}
       - {sprite: stall, at: [[6, 30], [10, 30], [15, 30], [26, 30], [30, 30], [35, 30], [40, 30]], label: "A market stall"}
@@ -161,7 +161,7 @@ towns:
       Stall-keeper: "Copper, glass, dye from the river works. Fixed prices; the Copper Scale stamps them."
       Priest of the Fire-Tongue: "There is one rite. Kneel in it, or keep walking."
       Scribe of the Hegemony: "Name, people, business, and the tribute your lord pays. Slowly."
-      Gate guard: "Outsiders keep to the avenue and the market. Wander, and you'll be asked why."
+      Gate guard: "Outsiders keep to the avenue and the market. Wander, and we ask why."
       Palace guard: "The Hegemon sees no one today. Move along."
       Smelter: "Mind the slag. Copper doesn't care whose feet it lands on."
       Sailor: "Off the open sea a week ago. The Hegemony's ships go where others' won't."
@@ -298,7 +298,7 @@ towns:
       Smith: "Iron and some steel. Cold work in a cold city."
       Caravan hand: "Every road north leaves from this yard. Sharjavar in ten days, if the pass holds."
       Townsfolk: "You step over the runnel, you don't stand in it. You'll learn."
-      Tributary: "The Low Ward keeps its own counsel. We carry no blades here."
+      Tributary: "The Low Ward keeps its counsel. We carry no blades here."
     rumors:
       - "The river has risen every spring for twenty years. The Cantors call it favour."
       - "Two men met on the Duelling Steps at dawn. Only one needed the river after."
@@ -402,12 +402,12 @@ towns:
     greetings:
       Innkeeper: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
       Stall-keeper: "Iitanii red by the length. Bone-white costs more; it takes more work."
-      Chaplain of the Watch: "The Nine are named at supper. Name them, or keep your hearth to yourself."
+      Chaplain of the Watch: "We name the Nine at supper. Name them, or keep your hearth to yourself."
       Militia guard: "State your writ, outlander. Thirty days, then a citizen's sponsor."
       Knight of the Crown Ring: "The Crown Ring is for citizens. Turn back down the stairs."
-      Duellist: "Insults are settled in the Yard before the honour court. Refusing is the only shame."
+      Duellist: "We settle insults in the Yard before the honour court. Refusing is the only shame."
       Smith: "Basic arms, patched armor. The good iron goes up the hill."
-      Dyer: "Mind the vats. The red does not wash off, and it is what we are known for."
+      Dyer: "Mind the vats. The red does not wash off, and it is what people know us for."
       Townsfolk: "Every street here is a stair. You get used to the knees."
       Tributary: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
     rumors:
@@ -415,7 +415,7 @@ towns:
       - "Dig a cellar here and you break into a house five thousand years old."
       - "Everyone wants the bones. Nobody says why out loud."
       - "The wall was never finished on the plain side. Ask the militia why."
-      - "A wicker dragon is speared at the river gate every year. This year it was late."
+      - "Every year we spear a wicker dragon at the river gate. This year it was late."
 
   # Sozhozengo, `Crown-Market', the Hegemony's richest and least loyal city (story bible, cities_north "Sozhozengo";
   # look: "Architecture and look"; map scaled from 120 x 110). Islands round a lagoon open to the sea: the Crown, a ring
@@ -530,7 +530,7 @@ towns:
     rumors:
       - "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."
       - "The Resident under-reports the tribute. Ask why the Assay pays him."
-      - "The sealed wing of the Old Palace has been shut since 9513. Something in there still writes letters."
+      - "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."
       - "On the Night of Masks no oath binds. Lend nothing that night."
       - "The Coil's master never lies. He just never answers the question you asked."
 
@@ -624,7 +624,7 @@ towns:
       Foundation elder: "The chambers are ours by the oldest telling there is. The doors below stay shut."
       Townsfolk: "Answer when you're asked. Silence insults."
     rumors:
-      - "Edhavab has never been sacked. The plain and the riders are the wall."
+      - "Nobody has ever sacked Edhavab. The plain and the riders are the wall."
       - "The Rememberers are writing down the names of the dead. Writing is a crime here; they say the dead don't mind."
       - "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."
       - "Muulau's iron pledge-rim hangs over the Speakers' benches. Iron we buy; freedom we keep."
@@ -795,7 +795,7 @@ towns:
     greetings:
       Innkeeper: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
       Scribe: "Petitions, letters, copies. Mind the doorways; they're cut for sarnak."
-      Shield guard: "Every face that comes through the Hot-Gate is written down. Smile, if you like."
+      Shield guard: "We write down every face that comes through the Hot-Gate. Smile, if you like."
       Sand-warden: "We sweep at dawn. What the dunes take, they keep. Ask the Buried Quarter."
       Bather: "Politics happen in the steam. Come at dusk if you want to hear any."
       Townsfolk: "Read the walls. The laws are on them, all of them."
@@ -887,11 +887,11 @@ towns:
       Salt trader: "Salt by the thimble. It came a long way south to north."
       Mourner: "Every name on the Roll is someone not yet brought home. Read one, if you like."
       Host knight: "Upper Ingouma holds one more season. Then we push down. Bring diving gear."
-      Thunder crew: "The Thunders have never been fired. We drill every day anyway."
+      Thunder crew: "Nobody has ever fired the Thunders. We drill every day anyway."
       Townsfolk: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
     rumors:
       - "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."
-      - "The Thunders on the Dragon Towers were built for one thing and have never been fired."
+      - "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."
       - "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."
       - "The Assay buys salvage from Ingouma. The Mourners say no salvage is ever sold."
       - "The First Mourner sits on a reed throne in the Hall of Ancestors. Grandmother Ixu keeps her."
@@ -983,6 +983,6 @@ towns:
     rumors:
       - "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."
       - "Somebody chalks the statue's plinth at night. The Gate House has never caught them."
-      - "Move a boundary stone and they hang you. The Grant Roll is read aloud every Clearance Day."
+      - "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."
       - "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."
       - "The Governor wants a human colony at Shegambea. The Strand knows what that means."

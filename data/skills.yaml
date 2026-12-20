@@ -59,7 +59,7 @@ skills:
     used: "Intimidation in a parley."
   deception:
     name: Deception
-    blurb: Saying what is not so and being believed; feints and bait.
+    blurb: Saying what is not so and winning belief; feints and bait.
     used: "Deception in a parley, baiting a foe in a fight; with the Feint feat, blows a lower Anticipation can't read."
   alchemy:
     name: Alchemy
@@ -163,12 +163,12 @@ checks:
     name: Deception
     attrs: [INT, CHA]
     skill: deception
-    blurb: Say what is not so, and be believed.
+    blurb: Say what is not so, and win belief.
   appeal:
     name: Appeal
     attrs: [INT, CHA]
     skill: persuasion
-    blurb: Show someone how helping you serves their own ends.
+    blurb: Show someone how helping you serves their ends.
   medicine:
     name: Medicine
     attrs: [INT, WIS]

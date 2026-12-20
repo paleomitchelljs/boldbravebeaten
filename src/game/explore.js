@@ -532,7 +532,7 @@
     if (def.text) W.logLine(world, def.text, 'info');
     for (const v of W.active(world)) {
       // damage {ATTR: n}: n points of harm where wounds.attrPlace puts that attribute (CON: the torso).
-      for (const [a, n] of Object.entries(def.damage || {})) { C.harm(v, n, G.CONFIG.wounds.attrPlace[a] || 'torso', 'fall'); W.logLine(world, `${v.name} is hurt in the fall (${n} harm).`, 'hurt'); }
+      for (const [a, n] of Object.entries(def.damage || {})) { C.harm(v, n, G.CONFIG.wounds.attrPlace[a] || 'torso', 'fall'); W.logLine(world, `The fall hurts ${v.name} (${n} harm).`, 'hurt'); }
       C.updateCondition(v);
     }
   }

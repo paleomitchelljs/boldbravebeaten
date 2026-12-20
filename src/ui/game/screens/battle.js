@@ -733,7 +733,7 @@
     const auto = G.Save.read('auto');
     return h('div', { class: 'gameover stack' },
       h('div', { class: 'panel stack' },
-        h('h1', null, survivors.length ? 'The company falls' : 'None are left'),
+        h('h1', null, survivors.length ? 'The company falls' : 'None remain'),
         h('p', { class: 'muted' }, survivors.length ? 'Everyone who could stand is down. The dead wait in the village to be recruited again. Whatever walks away from a fight like this does not always take its time.' : 'There is no one to carry the dead home. For now, the dead do not stay dead.'),
         h('div', { class: 'row' },
           survivors.length ? h('button', { class: 'primary', onclick: () => { const r = G.Town.leftForDead(w); if (r.ok) { game.save(); game.go(w.explore ? 'explore' : 'town'); } } }, `Wake in ${((G.Content.world.places || {})[G.World.homeOf(w)] || {}).name || 'town'} (lose half your gold)`) : null,
