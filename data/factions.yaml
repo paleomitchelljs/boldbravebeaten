@@ -44,7 +44,7 @@ lantern_order:
   perks: [[10, Discounted healing], [60, Free healing]]
 grave_cult:
   name: The Hollow Court
-  blurb: What sleeps under the barrow has worshippers. They do not trade. They rise.
+  blurb: Something sleeps under the barrow, and it has worshippers. They do not trade, and some of them have already died and risen.
   start: -30
   kos: 0
   allies: []
@@ -53,7 +53,7 @@ grave_cult:
   perks: []
 wilds:
   name: The wild things
-  blurb: Beasts and monsters. No grievances; only hunger.
+  blurb: Beasts and monsters that hunt for food.
   start: 0
   kos: 100
   allies: []
@@ -62,7 +62,7 @@ wilds:
   perks: []
 ntaba:
   name: Ntaba
-  blurb: "About three hundred tribal lizardfolk in the lost temple by the Mother's Eye. Stateless, no king, no money; decided by the Shade Council and the wall."
+  blurb: "About three hundred tribal lizardfolk in the lost temple by the Mother's Eye. They have no state, no king and no money, and the Shade Council decides for them at the wall."
   start: 0
   kos: -40
   allies: []
@@ -117,7 +117,7 @@ kobolds:
   perks: []
 fire_giants:
   name: The fire giants
-  blurb: The last of a civilization that once spanned worlds, penned now in a basalt citadel at the bottom of a mine, keeping the dragon's peace because the alternative is oblivion. Their magic is a shadow of what it was. They know it.
+  blurb: The last of a civilization that once spanned worlds, penned now in a basalt citadel at the bottom of a mine, keeping the dragon's peace because the alternative is oblivion. Their magic is weaker than it was, and they know it.
   start: -20
   kos: 0
   allies: []
@@ -137,7 +137,7 @@ old_den:
   perks: [[15, Scouts let you pass the cairns], [35, An audience on the hide-bed], [60, Bodies vanish; Old Tally's evidence for sale]]
 red_daughters:
   name: The Red Daughters
-  blurb: War-daughter Gaasthoug's raiders. Why wait for the dying? Make them.
+  blurb: War-daughter Gaasthoug's raiders. They kill the living to get the dead they want.
   start: -15
   kos: -30
   allies: []
@@ -182,7 +182,7 @@ the_ledger:
   perks: [[15, The counting-house door], [35, The Debt-ledger opened to you]]
 valley_born:
   name: The Valley-Born
-  blurb: Captain Favzhil's people, born in the valley and sworn to it. No home but this; take Sharjavar and make a kingdom.
+  blurb: Captain Favzhil's people, born in the valley and sworn to it. They have no other home, and they want to take Sharjavar and make a kingdom.
   start: -5
   kos: -40
   allies: []
@@ -229,7 +229,7 @@ crowns_factor:
 # --- Muawea (Lizardfolk lake city) ---
 muawea_elders:
   name: Council of Elders
-  blurb: The old blood of Muawea — three clans who have held the lakeside since before the Hegemony existed, and who intend to hold it after.
+  blurb: The old blood of Muawea: three clans who have held the lakeside since before the Hegemony existed, and who intend to hold it after.
   start: 0
   kos: -60
   allies: [muawea_temple, muawea_fishers]
@@ -265,7 +265,7 @@ muawea_smugglers:
   perks: [[10, Smuggled goods], [30, Hidden lake routes], [60, Safe houses in Muawea]]
 muawea_spies:
   name: The Still Water
-  blurb: The Hegemony's eyes in Muawea. They watch the Elders, the Humans, the temple — everyone. The surface is calm; underneath, the current runs north to Zhomelonga.
+  blurb: The Hegemony's eyes in Muawea. They watch the Elders, the Humans, the temple and everyone else, and they report north to Zhomelonga.
   start: -10
   kos: -30
   allies: [hegemony_court, hegemony_shadow, muawea_smugglers]
@@ -320,7 +320,7 @@ muulautlu_shield:
 # --- Ixiumu (bible cities_southeast "Ixiumu") ---
 ixiu_throne:
   name: The Throne of Ixiu
-  blurb: King Erengku's court in the castle of fourteen castles. Every stone a family history; every season a fight to hold upper Ingouma.
+  blurb: King Erengku's court in the castle of fourteen castles. Each stone holds a family's history, and every season the court fights to hold upper Ingouma.
   start: 0
   kos: -40
   allies: []
@@ -342,7 +342,7 @@ moelra_governor:
 # --- Zhomelonga (Muzhumewe Hegemony capital) ---
 hegemony_court:
   name: The Hegemon's Court
-  blurb: Twenty-three cities, seven hundred cells, and one will. The Court rules because the alternative is what came before — a hundred clans bleeding each other dry in the jungle.
+  blurb: Twenty-three cities, seven hundred cells, and one will. The Court rules because before it, a hundred clans bled each other dry in the jungle.
   start: -10
   kos: -50
   allies: [hegemony_temple, hegemony_traders, hegemony_shadow]
@@ -351,7 +351,7 @@ hegemony_court:
   perks: [[10, Passage in Hegemony lands], [30, Court audience], [60, Hegemony trade license]]
 hegemony_temple:
   name: Temple of the Fire-Tongue
-  blurb: The state faith of the Hegemony. The Fire-Tongue devoured the old gods one by one; now there is only the Tongue, and its priests speak for the Hegemon's divine mandate.
+  blurb: The state faith of the Hegemony. The Fire-Tongue priests stamped out the old gods one by one. Now they worship only the Tongue, and they speak for the Hegemon's divine mandate.
   start: -5
   kos: -60
   allies: [hegemony_court]
@@ -468,7 +468,7 @@ lab_calves:
   perks: [[15, Messages home], [40, The Calf-Hall at your side]]
 hegemony_dissidents:
   name: The Broken Fang
-  blurb: They remember the old clans — the ones the Hegemony swallowed. Some want independence. Some want revenge. All of them are willing to die for it, which makes them dangerous and hard to negotiate with.
+  blurb: They remember the old clans the Hegemony swallowed. Some want independence and some want revenge, and all of them will die for it, so they are dangerous and hard to bargain with.
   start: -15
   kos: -30
   allies: [barjiy_rebels]
@@ -477,7 +477,7 @@ hegemony_dissidents:
   perks: [[10, Dissident safe houses], [30, Jungle hideout access], [60, Rebel intelligence]]
 hegemony_shadow:
   name: The Coiled Shadow
-  blurb: The Hegemon's other hand — the one that works in the dark. Spies, poisoners, and the quiet removal of problems the Court must not visibly solve.
+  blurb: The Hegemon's spies and poisoners. They remove the problems the Court cannot be seen to solve.
   start: -20
   kos: -20
   allies: [hegemony_court, muawea_spies]
@@ -506,7 +506,7 @@ barjiy_cathedral:
   perks: [[10, Cathedral healing], [30, Light-blessing], [60, Cathedral sanctuary]]
 barjiy_guild:
   name: Ironworkers' Guild
-  blurb: The forges of Barjiy work the best iron on Burazese. The Guild controls the ore, the smelters, and the prices — and the Prince lets them, because without iron there is no principality.
+  blurb: The forges of Barjiy work the best iron on Burazese. The Guild controls the ore, the smelters and the prices, and the Prince lets it, because Barjiy lives on its iron.
   start: 0
   kos: -60
   allies: [barjiy_crown, merchants_guild, iitanii_traders, hegemony_traders]
@@ -515,7 +515,7 @@ barjiy_guild:
   perks: [[10, Guild shop access], [30, Iron at cost], [60, Master-forged commissions]]
 barjiy_knives:
   name: The Night Market
-  blurb: After the cathedral bells ring curfew, Barjiy has a second economy. The Night Market deals in everything the Guild and the Crown tax too heavily — or forbid outright.
+  blurb: After the cathedral bells ring curfew, Barjiy has a second economy. The Night Market deals in everything the Guild and the Crown tax too heavily or forbid outright.
   start: -5
   kos: -40
   allies: [iitanii_fences, migbo_pirates, cutthroats]
@@ -535,7 +535,7 @@ barjiy_rebels:
 # --- Iitanii (Human frontier city) ---
 iitanii_militia:
   name: Frontier Militia
-  blurb: Part garrison, part posse. Iitanii sits where Human and Lizardfolk territory blur together, and the militia keeps both sides honest — or tries to.
+  blurb: Part garrison, part posse. Iitanii sits where Human and Lizardfolk lands meet, and the militia tries to keep both sides honest.
   start: 0
   kos: -50
   allies: [iitanii_chapel, iitanii_traders, town_watch]
@@ -562,7 +562,7 @@ iitanii_traders:
   perks: [[10, Frontier goods], [30, Cross-border prices], [60, League trade contracts]]
 iitanii_fences:
   name: The Back Door
-  blurb: Every frontier town has one. Iitanii's handles the goods that neither the militia nor the League want to know about — and a few that the militia does want to know about, which is why the Back Door pays them too.
+  blurb: Every frontier town has one. Iitanii's handles the goods that neither the militia nor the League want to know about, and a few the militia does want to know about, so the Back Door pays the militia too.
   start: -5
   kos: -40
   allies: [muawea_smugglers, barjiy_knives, cutthroats]
@@ -618,7 +618,7 @@ migbo_pirates:
   perks: [[10, Pirate fence], [30, Smuggling runs], [60, Pirate fleet contacts]]
 migbo_spies:
   name: Foreign Agents
-  blurb: Migbo's port draws spies the way a lamp draws moths — agents of Uvue, the Hegemony, and states that have no name in this tongue. They watch the ships and count the soldiers.
+  blurb: Agents of Uvue, of the Hegemony and of states with no name in this tongue crowd Migbo's port. They watch the ships and count the soldiers.
   start: -15
   kos: -20
   allies: [hegemony_shadow, muawea_spies]

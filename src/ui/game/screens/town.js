@@ -85,7 +85,7 @@
     return h('div', { class: 'stack' },
       h('div', { class: 'row' }, h('h3', null, s.name || 'Rest'), UI.tip(`A room and a hot meal. Everyone's stamina is restored, wounds get a heal roll (two in town), and armor is partly repaired.${w.flags.inn_tab ? ' You are on the house tab: half price.' : ''}`)),
       h('div', { class: 'row' },
-        h('button', { class: 'primary', disabled: w.gold < cost, onclick: async () => { const r = await G.Town.innRest(w); if (!r.ok) { toast(r.reason); return; } game.ui.rested = r.lines; game.save(); game.render(); } }, `Sleep until morning — ${cost} gold`)),
+        h('button', { class: 'primary', disabled: w.gold < cost, onclick: async () => { const r = await G.Town.innRest(w); if (!r.ok) { toast(r.reason); return; } game.ui.rested = r.lines; game.save(); game.render(); } }, `Sleep until morning (${cost} gold)`)),
       res && res.length ? h('div', { class: 'gamelog' }, res.map((l) => h('p', { class: 'l' }, l))) : null);
   }
 

@@ -92,17 +92,17 @@ goods:
     {name: "A hush of words: Force", kind: book, value: 200, rarity: rare, teaches: {spells: [force_bolt, shield]}, blurb: "Teaches Force Bolt and Shield."}
   # Casters' books (OVERHAUL.md M5): monsters.yaml `book`.
   book_dread_shaman:
-    {name: Dread shaman's bone-book, kind: book, value: 120, rarity: rare, teaches: {spells: [rot, poison, miasma]}, blurb: "Bark pages stitched with sinew; marks scratched, not inked."}
+    {name: Dread shaman's bone-book, kind: book, value: 120, rarity: rare, teaches: {spells: [rot, poison, miasma]}, blurb: "Bark pages stitched with sinew, the marks scratched, not inked."}
   book_goblin_shaman:
     {name: Goblin shaman's fire-slate, kind: book, value: 60, rarity: uncommon, teaches: {spells: [fire_bolt, kindle]}, blurb: "Two slates bound with wire, the marks scorched in."}
   book_high_shaman:
-    {name: The high shaman's ledger, kind: book, value: 400, rarity: very rare, teaches: {spells: [fire_bolt, kindle, burning_ground, fireball]}, blurb: "Soot-black leather; the last pages are still warm."}
+    {name: The high shaman's ledger, kind: book, value: 400, rarity: very rare, teaches: {spells: [fire_bolt, kindle, burning_ground, fireball]}, blurb: "Soot-black leather, the last pages still warm."}
   book_kobold_shaman:
     {name: Kobold shaman's scrolls, kind: book, value: 90, rarity: uncommon, teaches: {spells: [frost_bolt, rime, ice_sheet]}, blurb: "Tight little scrolls in a frost-rimed tube."}
   book_kobold_elder:
     {name: Kobold elder's scrolls, kind: book, value: 200, rarity: rare, teaches: {spells: [heal, mending_circle, strength, miasma]}, blurb: "Herb-stained, with a cure scratched beside each."}
   book_kobold_high:
-    {name: The high shaman's storm-roll, kind: book, value: 600, rarity: very rare, teaches: {spells: [thunderbolt, ice_sheet, mending_circle]}, blurb: "One long roll; the ink crackles faintly."}
+    {name: The high shaman's storm-roll, kind: book, value: 600, rarity: very rare, teaches: {spells: [thunderbolt, ice_sheet, mending_circle]}, blurb: "One long roll, the ink crackling faintly."}
   book_venril:
     {name: Venril's grave-book, kind: book, value: 500, rarity: very rare, teaches: {spells: [grave_chill, wither, raise_dead, ward_death, ward_fear]}, blurb: "Pages of something that is not paper."}
   book_giant_magus:
@@ -126,7 +126,7 @@ goods:
   silk_sash:
     {name: Flowing Black Silk Sash, kind: trinket, slot: waist, effects: {costMult: 0.8}, value: 4000, rarity: unique, blurb: "Every action takes a fifth fewer ticks."}
   circlet_of_shadow:
-    {name: Circlet of Shadow, kind: trinket, slot: head, power: {spell: veil, name: Veil}, value: 3000, rarity: unique, blurb: "At will: Veil — unseen beyond arm's reach for 3 rounds; striking gives you away."}
+    {name: Circlet of Shadow, kind: trinket, slot: head, power: {spell: veil, name: Veil}, value: 3000, rarity: unique, blurb: "At will: Veil. Nobody beyond arm's reach sees you for 3 rounds. Striking gives you away."}
   crown_of_rile:
     {name: Crown of Rile, kind: trinket, slot: head, effects: {hit: 1}, power: {spell: goad, name: Goad, charges: 2}, value: 1500, rarity: very rare, blurb: "+1 to beat a defence. Twice a day: Goad on a foe, a frenzy at whoever is nearest (WIL resists)."}
   froglok_crown:
@@ -144,7 +144,7 @@ goods:
   orc_fang_earring:
     {name: Orc Fang Earring, kind: trinket, slot: ear, attrs: {STR: 1}, effects: {stamina: 4}, value: 500, rarity: rare, blurb: "+1 STR, +4 stamina."}
   ivandyr_hoop:
-    {name: Ivandyr's Hoop, kind: trinket, slot: ear, power: {spell: grave_chill, name: Leech, charges: 3}, value: 900, rarity: very rare, blurb: "Three times a day: Grave Chill — chills the living (stamina), sears the undead."}
+    {name: Ivandyr's Hoop, kind: trinket, slot: ear, power: {spell: grave_chill, name: Leech, charges: 3}, value: 900, rarity: very rare, blurb: "Three times a day: Grave Chill. It chills the living (stamina) and sears the undead."}
 
   # ---- Spell components (docs/magic/OVERHAUL.md M1, the user 2026-12-09). Common: most zones' loot, shops.
   clay:
@@ -252,7 +252,7 @@ goods:
     {name: Shade ash, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3, traits: [grave, ember]}, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
   slayer_hilt:
-    {name: "Tumbexa's hilt", kind: trinket, value: 80, rarity: rare, text: "A dragon-head hilt, the blade long gone. Eireirewa work.", blurb: "The slayer's hilt from the Silt Halls; the Lodge would know it."}
+    {name: "Tumbexa's hilt", kind: trinket, value: 80, rarity: rare, text: "A dragon-head hilt, the blade long gone. Eireirewa work.", blurb: "The slayer's hilt from the Silt Halls. The Lodge would know it."}
   ingouma_crown:
     {name: "The crown of Ingouma's kings", kind: key, value: 1, rarity: rare, sets: [ig_crown_taken], text: "Green copper and river pearls.", blurb: "Seven kings wore it. The court will notice."}
   winter_scale:

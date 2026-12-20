@@ -43,7 +43,7 @@
           h('h1', { class: 'game-title' }, 'Bold Brave Beaten'),
           h('p', { class: 'muted' }, 'A turn-based party RPG about gear, preparation and knowing when not to fight.')),
         h('div', { class: 'stack' },
-          auto ? h('button', { class: 'primary big', onclick: () => game.loadWorld(auto.world) }, `Continue — ${auto.info.place}, day ${auto.info.day}`) : null,
+          auto ? h('button', { class: 'primary big', onclick: () => game.loadWorld(auto.world) }, `Continue: ${auto.info.place}, day ${auto.info.day}`) : null,
           h('button', { class: 'big' + (mode === 'load' ? ' selected' : ''), 'aria-expanded': String(mode === 'load'), onclick: pick('load') }, 'Load'),
           mode === 'load' ? h('div', { class: 'panel stack' },
             slots.some((s) => s.world) ? slots.map((s) => slotRow(game, s)) : h('p', { class: 'muted small' }, 'No saved games yet.'),

@@ -45,7 +45,7 @@
         w.pack.gear.forEach((it, i) => {
           if (!Equip.fits(it).includes(slot)) return;
           const chk = Equip.canEquip(c, it, slot);
-          opts.push(h('option', { value: 'g:' + i, disabled: !chk.ok }, itemName(it) + (chk.ok ? '' : ` — ${chk.reason}`)));
+          opts.push(h('option', { value: 'g:' + i, disabled: !chk.ok }, itemName(it) + (chk.ok ? '' : ` (${chk.reason})`)));
         });
       }
     }

@@ -7,7 +7,7 @@ ember_king:
   name: The Goblin King
   giver: gnome_warden
   faction: deep_gnomes
-  summary: The goblins walled the gnomes up eleven years ago. Their warden says the king is the keystone — kill him and the goblins fall apart.
+  summary: The goblins walled the gnomes up eleven years ago. Their warden says that if you kill the king, the goblins fall apart.
   stages:
     - {text: "Kill the goblin king in the castle beyond the gate court.", done_when: {flag: ember_king_dead}}
     - {text: "Tell Warden Odda in the gnome fort.", done_when: {flag: told_odda_king}}
@@ -27,7 +27,7 @@ smuggler_cellar:
   name: The Cellars
   giver: captain_hollis
   faction: town_watch
-  summary: Goods move through the old mill cellars after dark. Irit Malo wants it stopped. Corvin wants it left alone. Both have their reasons.
+  summary: Goods move through the old mill cellars after dark. Irit Malo wants it stopped, and Corvin wants it left alone.
   stages:
     - {text: "Clear the smugglers from the cellars beneath the old mill.", done_when: {flag: cellars_cleared}}
     - {text: "Tell Warden-Captain Irit Malo the cellars are clear.", done_when: {flag: told_hollis_cellars}}
@@ -37,7 +37,7 @@ temple_waters:
   name: The Drowned Banks
   giver: warden_ysa
   faction: lantern_order
-  summary: "The Suracayl hold the temple because the dammed rivers drowned their nesting grounds. Ysa says someone could break the dam — but someone built it for a reason."
+  summary: "The Suracayl hold the temple because the dammed rivers drowned their nesting grounds. Ysa says someone could break the dam, but someone built it for a reason."
   stages:
     - {text: "Find the dam in the swamp east of the temple approach.", done_when: {flag: found_dam}}
     - {text: "Break the dam, or find another way to restore the banks.", done_when: {flag: banks_restored}}
@@ -58,7 +58,7 @@ cartographers_legacy:
   name: The Cartographer's Legacy
   giver: gnome_surveyor
   faction: deep_gnomes
-  summary: "Surveyor Wila's knotted cord holds eleven years of the mine's shape. She wants it carried to the surface — not for rescue, but so someone knows the shape of what they lived through."
+  summary: "Surveyor Wila's knotted cord holds eleven years of the mine's shape. She wants someone to carry it to the surface so people up there know the shape of what the gnomes lived through."
   stages:
     - {text: "Bring Wila's cord to Warden Ysa at the Lantern House in Karvar.", done_when: {flag: cord_delivered}}
   reward: {xp: 100, standing: {deep_gnomes: 10}, renown: 1}
@@ -89,7 +89,7 @@ packmother_asks:
   name: The Packmother's Asks
   giver: mouzriira
   faction: old_den
-  summary: "Mouzriira wants three things: the Red Daughters reined in, Barjiy's bounty lifted, and whoever sells out of the den found. The first two are a war's business; the third is yours."
+  summary: "Mouzriira wants three things: the Red Daughters reined in, Barjiy's bounty lifted, and whoever sells out of the den found. The first two would take a war. The third is a job for you."
   stages:
     - {text: "Find who sells the den's dead, and the proof.", done_when: {flag: heir_trade_found}}
     - {text: "Tell Mouzriira.", done_when: {flag: told_mouzriira_heir}}
@@ -98,7 +98,7 @@ packmother_asks:
 quarry_break:
   name: Quarry Break
   giver: umezi
-  summary: "Umezi and forty froglok captives from Ixiu's shore villages labour in the company's quarry and mine. He has planned a break; he needs someone to give the signal at the pens."
+  summary: "Umezi and forty froglok captives from Ixiu's shore villages labour in the company's quarry and mine. He has planned a break and needs someone to give the signal at the pens."
   stages:
     - {text: "Give Umezi's signal at the slave pens in the mine.", done_when: {flag: slaves_freed}}
   reward: {xp: 250, standing: {ixiu_throne: 15, orc_company: -10}, renown: 3}
@@ -199,7 +199,7 @@ three_witnesses:
 rite_of_rest:
   name: The Rite of Rest
   giver: old_mazi
-  summary: "Ntaba's going-song has one verse for dead who will not lie down. Sung with their names it lays them down whole. The Drowned's names are on Ingouma's Wall; Shegambea's dead need a roll too."
+  summary: "Ntaba's going-song has one verse for dead who will not lie down. Sing it with their names and it lays them down whole. The Drowned's names are on Ingouma's Wall, but Shegambea's dead need a roll too."
   stages:
     - {text: "Learn the last verse of the going-song from Old Mazi (the lost temple). She teaches only the trusted, and only while the Eater lives.", done_when: {flag: rest_rite_learned}}
     - {text: "Take the Drowned's names from the Wall of Names under Ingouma.", done_when: {any: [{flag: ig_wall_names}, {flag: ig_wall_copied}]}}

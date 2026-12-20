@@ -148,7 +148,7 @@
         cells.push(h('button', {
           class: 'cell' + tileCls + (canMove ? ' can-move' + (late(reach[key]) ? ' late' : '') : '') + (canCast ? ' can-cast' : '') + (ghosts[key] && !c ? ' ghost' : '') + (c ? ' has-token' : ''),
           title: g.length ? g.map((t) => `${t.def.name}${t.f.beats != null ? ` (${t.f.beats} rd)` : ''}`).join(', ') : null,
-          'aria-label': (c ? `${c.name} at ${x + 1}, ${y + 1}` : `Square ${x + 1}, ${y + 1}${canMove ? `, move for ${reach[key]} ticks` : ''}`) + (g.length ? ` — ${g.map((t) => t.def.name).join(', ')}` : ''),
+          'aria-label': (c ? `${c.name} at ${x + 1}, ${y + 1}` : `Square ${x + 1}, ${y + 1}${canMove ? `, move for ${reach[key]} ticks` : ''}`) + (g.length ? `: ${g.map((t) => t.def.name).join(', ')}` : ''),
           onclick: () => cellClick(app, enc, legal, x, y, id, reach, castable),
         }, token || (canMove ? String(reach[key]) : glyph)));
       }
@@ -1265,7 +1265,7 @@
         c.shield ? h('div', null, h('b', null, 'Shield: '), `${Items.itemName(c.shield)} · durability ${c.shield.durability}`) : null,
         c.inventory.arrows || c.inventory.bodkins ? h('div', null, h('b', null, 'Arrows: '), `${c.inventory.arrows || 0} broadhead, ${c.inventory.bodkins || 0} bodkin`) : null,
         (c.trinkets || []).length ? h('div', null, h('b', null, 'Wearing: '), c.trinkets.map((t) => t.name).join(', ')) : null,
-        c.traits && c.traits.aura ? h('div', null, h('b', null, 'Aura: '), `${c.traits.aura.name || 'aura'} — foes within ${c.traits.aura.radius} squares lose ${c.traits.aura.stamina} stamina each round${c.traits.aura.cond ? ` and fall into ${G.CONFIG.conditions[c.traits.aura.cond].name.toLowerCase()}` : ''}`) : null,
+        c.traits && c.traits.aura ? h('div', null, h('b', null, 'Aura: '), `${c.traits.aura.name || 'aura'}: foes within ${c.traits.aura.radius} squares lose ${c.traits.aura.stamina} stamina each round${c.traits.aura.cond ? ` and fall into ${G.CONFIG.conditions[c.traits.aura.cond].name.toLowerCase()}` : ''}`) : null,
         h('div', null, h('b', null, 'Bandages: '), c.inventory.bandages)),
       feats.length ? h('details', { class: 'feat-tree' }, h('summary', null, h('span', null, 'Feats'), h('span', { class: 'muted' }, feats.length)), h('p', { class: 'small', style: { padding: '8px 12px' } }, feats.join(', '))) : null,
       h('div', { class: 'row spread' },

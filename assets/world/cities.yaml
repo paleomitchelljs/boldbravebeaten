@@ -158,7 +158,7 @@ towns:
     # out among them.
     greetings:
       Innkeeper: "A room within the walls is a privilege. The Court keeps a list of who sleeps where."
-      Stall-keeper: "Copper, glass, dye from the river works. Fixed prices; the Copper Scale stamps them."
+      Stall-keeper: "Copper, glass and dye from the river works, at fixed prices. The Copper Scale stamps them."
       Priest of the Fire-Tongue: "There is one rite. Kneel in it, or keep walking."
       Scribe of the Hegemony: "Name, people, business, and the tribute your lord pays. Slowly."
       Gate guard: "Outsiders keep to the avenue and the market. Wander, and we ask why."
@@ -175,7 +175,7 @@ towns:
       - "Three cities broke away in ten years. The Court calls it a pruning."
       - "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."
       - "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."
-      - "The elves were here before the city had this name. The Court would rather you didn't say so."
+      - "The elves were here before the city had this name. The Court prefers you didn't say so."
 
   # Isdi, `Frog-Fortress', Barjiy's port and the south-east's start (story bible, cities_southeast "Isdi"; look:
   # "Architecture and look"). A cold, proud granite city of the Rite of Running Water: the avenue climbs from the gate
@@ -401,7 +401,7 @@ towns:
       - {title: Tributary, n: 2, rect: [1, 44, 38, 45], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
     greetings:
       Innkeeper: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
-      Stall-keeper: "Iitanii red by the length. Bone-white costs more; it takes more work."
+      Stall-keeper: "Iitanii red by the length. Bone-white costs more because it takes more work."
       Chaplain of the Watch: "We name the Nine at supper. Name them, or keep your hearth to yourself."
       Militia guard: "State your writ, outlander. Thirty days, then a citizen's sponsor."
       Knight of the Crown Ring: "The Crown Ring is for citizens. Turn back down the stairs."
@@ -625,9 +625,9 @@ towns:
       Townsfolk: "Answer when you're asked. Silence insults."
     rumors:
       - "Nobody has ever sacked Edhavab. The plain and the riders are the wall."
-      - "The Rememberers are writing down the names of the dead. Writing is a crime here; they say the dead don't mind."
+      - "The Rememberers are writing down the names of the dead. Writing is a crime here, and they say the dead don't mind."
       - "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."
-      - "Muulau's iron pledge-rim hangs over the Speakers' benches. Iron we buy; freedom we keep."
+      - "Muulau's iron pledge-rim hangs over the Speakers' benches. We buy iron from Muulau and keep our freedom."
       - "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."
 
   # Insoma, `Reed-Market', the Siege Belt's froglok city (story bible, cities_west "Insoma"; map scaled from 96 x 80,
@@ -711,11 +711,11 @@ towns:
       - {title: Boatman, n: 2, rect: [2, 26, 11, 29], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: provincial}
       - {title: Townsfolk, n: 4, rect: [33, 6, 43, 30], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
-      Innkeeper: "A bed above the water and a net over it. The frogs sing all night; you'll stop hearing them."
+      Innkeeper: "A bed above the water and a net over it. The frogs sing all night, and after a few nights you'll stop hearing them."
       Coppersmith: "Copper for roofs, bells, name-plates. Every house that matters wears it."
-      Throne guard: "The Reed Throne is rebuilt every generation. The king is not. Step back."
-      Keeper of the Still Water: "The drowned rest here. Speak softly; the frogs carry it to them."
-      Refugee: "We came up from Inggomi with what floated. The king lets us stay. Not everyone does."
+      Throne guard: "We rebuild the Reed Throne every generation, but there is only one king. Step back."
+      Keeper of the Still Water: "The drowned rest here. Speak softly, because the frogs carry your words to them."
+      Refugee: "We came up from Inggomi with what floated. The king lets us stay, though many in town want us gone."
       Boatman: "Downriver to Inggomi in two days. Through the old seal-line, if the lanterns let us."
       Townsfolk: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
     rumors:
@@ -794,17 +794,17 @@ towns:
       - {title: Townsfolk, n: 4, rect: [5, 16, 31, 21], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
       Innkeeper: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
-      Scribe: "Petitions, letters, copies. Mind the doorways; they're cut for sarnak."
+      Scribe: "Petitions, letters and copies. Mind the doorways, they're cut for sarnak."
       Shield guard: "We write down every face that comes through the Hot-Gate. Smile, if you like."
-      Sand-warden: "We sweep at dawn. What the dunes take, they keep. Ask the Buried Quarter."
+      Sand-warden: "We sweep at dawn. Anything the sand covers stays covered, like the Buried Quarter."
       Bather: "Politics happen in the steam. Come at dusk if you want to hear any."
       Townsfolk: "Read the walls. The laws are on them, all of them."
     rumors:
-      - "The Ledger Hall holds 4,820 years of entries. Somewhere in it is every debt you'll ever owe."
+      - "The Ledger Hall holds 4,820 years of entries, and the clerks will find room for your debts too."
       - "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."
       - "Something lives in the tunnels of the Buried Quarter. The sand-wardens don't sweep there."
       - "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."
-      - "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak. The Shield allows it. For now."
+      - "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak, and the Shield allows it this year."
 
   # Ixiumu, `New-New-New-Frog-Castle', the Throne of Ixiu (story bible, cities_southeast "Ixiumu"; map scaled from
   # about 100 x 90). In the lake, not on its shore: a black basalt island, the castle on it built of the thirteen
@@ -883,10 +883,10 @@ towns:
       - {title: Thunder crew, n: 1, rect: [27, 12, 30, 13], sprite: froglok-plain, faction: ixiu_throne, temper: provincial}
       - {title: Townsfolk, n: 4, rect: [9, 30, 30, 30], sprite: froglok-plain, temper: provincial}
     greetings:
-      Innkeeper: "The Dry Quay's beds are the only ones for dry-folk. Mind the floor; it's water underneath."
+      Innkeeper: "The Dry Quay has the only beds for dry-folk. Mind the floor, there's water underneath."
       Salt trader: "Salt by the thimble. It came a long way south to north."
       Mourner: "Every name on the Roll is someone not yet brought home. Read one, if you like."
-      Host knight: "Upper Ingouma holds one more season. Then we push down. Bring diving gear."
+      Host knight: "We hold upper Ingouma one more season, then push down into the drowned city. Bring diving gear."
       Thunder crew: "Nobody has ever fired the Thunders. We drill every day anyway."
       Townsfolk: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
     rumors:
@@ -974,11 +974,11 @@ towns:
       - {title: Strand dweller, n: 3, rect: [0, 34, 22, 34], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
       - {title: Townsfolk, n: 3, rect: [17, 19, 28, 23], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
     greetings:
-      Innkeeper: "Papers first, if you please. Curfew at the last bell; your non-human friends sleep on the Strand."
-      Banker: "Salt Street lends against grants. Your grant, sir? Ah. Then against what?"
+      Innkeeper: "Papers first, if you please. Curfew rings at the last bell, and your non-human friends sleep on the Strand."
+      Banker: "Salt Street lends against grants. You have no grant, sir? Then what would you borrow against?"
       Garrison soldier: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
-      Grant farmer: "The river has run high and cold for twenty years. We've never done better. Praise the Clearer."
-      Strand dweller: "Out by the Evening bell, back at Dawn. The wall is clean. That's the point of it."
+      Grant farmer: "The river has run high and cold for twenty years, and our farms have never done better. Praise the Clearer."
+      Strand dweller: "We go out by the Evening bell and come back at Dawn, so no one like us sleeps inside the wall."
       Townsfolk: "Be on time for the bells. Being late is rude here."
     rumors:
       - "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."

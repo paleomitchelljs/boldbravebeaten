@@ -216,7 +216,7 @@
         ids.map((n) => h('label', { class: 'inline small', for: 'spell-' + n },
           h('input', { id: 'spell-' + n, type: 'checkbox', checked: c.spells.includes(n), onchange: (e) => { c.spells = e.target.checked ? c.spells.concat(n) : c.spells.filter((x) => x !== n); app.save(); app.render(); } }),
           book[n].name))),
-      h('p', { class: 'small muted' }, 'Heroes learn spells from books and teachers and prep them out of a fight from components (the spell book). Each cast spends a prep. Placeholder rules — see the Rules tab.'));
+      h('p', { class: 'small muted' }, 'Heroes learn spells from books and teachers and prep them out of a fight from components (the spell book). Each cast spends a prep. Placeholder rules: see the Rules tab.'));
   }
 
   function featsSection(app, c) {

@@ -119,7 +119,7 @@
     const r = (await roller({ actorId: c.id, sides: 10, count: 1, label: `${c.name}: ${K.name}`, detail: `d10 + ${bonus} against ${tn} (${spec.tier || 'moderate'})` }))[0];
     const total = r + bonus, margin = total - tn;
     const outcome = outcomeOf(margin);
-    const lines = [`${c.name} performs ${K.name}${spec.elem ? ` (${G.CONFIG.magic.book.elements[spec.elem].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn} — ${outcome}. ${k.minutes} minutes; ${use.map((g) => (goods[g] || {}).name || g).join(', ').toLowerCase() || 'no components'}.`];
+    const lines = [`${c.name} performs ${K.name}${spec.elem ? ` (${G.CONFIG.magic.book.elements[spec.elem].name})` : ''}${spec.subject ? ` on ${spec.subject}` : ''}: ${total} against ${tn}, ${outcome}. ${k.minutes} minutes; ${use.map((g) => (goods[g] || {}).name || g).join(', ').toLowerCase() || 'no components'}.`];
     const revealed = [];
     if (outcome === 'fail' && margin <= R().backlashAt) {
       const lost = (tn - total) * 2;

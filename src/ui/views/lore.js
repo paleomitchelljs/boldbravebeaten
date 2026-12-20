@@ -83,7 +83,7 @@
       h('h2', null, 'What has been learned'),
       got.length ? Object.entries(bySubject).map(([subj, list]) => h('div', { class: 'stack tight' },
         h('b', null, subj),
-        h('ul', null, list.map((x) => h('li', null, x.text, x.revealedBy ? h('span', { class: 'small muted' }, ` — ${x.revealedBy}`) : null)))))
+        h('ul', null, list.map((x) => h('li', null, x.text, x.revealedBy ? h('span', { class: 'small muted' }, ` (${x.revealedBy})`) : null)))))
         : h('p', { class: 'muted' }, 'Nothing yet. Rituals reveal what the GM has written down about a subject.'));
   }
 

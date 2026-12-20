@@ -1237,7 +1237,7 @@
       const hidden = viewerId !== d.actor && C.rank(a, 'feint') > 0 && feintScore(a) > (viewerId ? readScore(chars[viewerId]) : 0);
       if (hidden) return { text: `${a.name}: strike at ${tn}`, hidden: true };
       const w = d.option.weaponId ? a.weapons.find((x) => x.id === d.option.weaponId) : null;
-      return { text: `${a.name}: ${d.option.label}${w ? ' — ' + Items.itemName(w) : ''} at ${tn} [${d.ticks} ticks]` };
+      return { text: `${a.name}: ${d.option.label}${w ? ' with ' + Items.itemName(w) : ''} at ${tn} [${d.ticks} ticks]` };
     }
     if (DEFENSE_TYPES.includes(d.type)) {
       const vs = d.against && chars[d.against] ? ` ${chars[d.against].name}` : '';
@@ -2312,7 +2312,7 @@
     const big = G2.bigMargin;
     const L = linkOf(a);
     const withT = L && L.partner === t.id;
-    const fizzle = (why) => log(enc, `${a.name}'s ${ACTIONS[d.type].name.toLowerCase()} fizzles — ${why}.`, 'fizzle');
+    const fizzle = (why) => log(enc, `${a.name}'s ${ACTIONS[d.type].name.toLowerCase()} fizzles (${why}).`, 'fizzle');
     const show = (o) => `(${o.a} vs ${o.b})`;
     if (d.type === 'clinch') {
       if (L || linkOf(t)) return fizzle('someone is already tangled up');
@@ -2484,7 +2484,7 @@
     if (ATTACK_TYPES.includes(d.type)) {
       if (!t) return;
       if (!d.targetWasDown && !C.isActive(t)) {
-        log(enc, `${a.name}'s ${d.type === 'strike' ? d.option.label : d.type} fizzles — ${t.name} is already down.`, 'fizzle');
+        log(enc, `${a.name}'s ${d.type === 'strike' ? d.option.label : d.type} fizzles, because ${t.name} is already down.`, 'fizzle');
         if (d.type === 'strike') await sweepOn(enc, chars, a, t, d, io, posAtStart, 'passes over');
         return;
       }
@@ -2495,11 +2495,11 @@
       const distance = dist(posAtStart[d.actor], posAtStart[d.target]);
       const label = d.type === 'strike' ? d.option.label : d.type;
       if (distance > (band.maxRange != null ? band.maxRange : band.reach)) {
-        log(enc, `${a.name}'s ${label} fizzles — ${t.name} is out of reach.`, 'fizzle');
+        log(enc, `${a.name}'s ${label} fizzles, because ${t.name} is out of reach.`, 'fizzle');
         return;
       }
       if (distance < (band.minRange || 1)) {
-        log(enc, `${a.name}'s ${label} fizzles — ${t.name} is too close.`, 'fizzle');
+        log(enc, `${a.name}'s ${label} fizzles, because ${t.name} is too close.`, 'fizzle');
         return;
       }
       const inHand = d.option && (d.option.offhand ? (C.offhandWeapon(a) || {}).id === d.option.weaponId : a.wield === d.option.weaponId);
@@ -2735,7 +2735,7 @@
       case 'readIntent': {
         if (!t || !C.isActive(t)) break;
         const R = CONFIG.social;
-        if (dist(posAtStart[a.id], posAtStart[t.id]) > R[d.type].range) { log(enc, `${a.name}'s ${ACTIONS[d.type].name.toLowerCase()} fizzles — ${t.name} is too far.`, 'fizzle'); break; }
+        if (dist(posAtStart[a.id], posAtStart[t.id]) > R[d.type].range) { log(enc, `${a.name}'s ${ACTIONS[d.type].name.toLowerCase()} fizzles, because ${t.name} is too far.`, 'fizzle'); break; }
         if (d.type === 'bait') {
           const o = await opposed(roller, a, Math.floor(C.attr(a, 'CHA') / 2) + feintScore(a), 'Bait', t, Math.floor(C.attr(t, 'WIS') / 2) + readScore(t), 'See through it');
           if (o.margin > 0) {
@@ -3009,17 +3009,17 @@
     if (power && weapon && bladeMaterial && !ss.unbreakable && Items.hardness(bladeMaterial) >= Items.hardness(s.material)) {
       s.durability = 0;
       broken = true;
-      msg += ' — the power blow BREAKS it';
+      msg += ', and the power blow breaks it';
     } else if (force > ss.threshold) {
       const chance = Math.min(100, (force - ss.threshold) * CONFIG.shieldBreakPerPoint);
       const r = await rollDie(roller, a.id, 100, `${a.name}: Shield break`, `d100 ≤ ${chance} breaks it (force ${force} vs threshold ${ss.threshold})`);
       if (r <= chance) {
         s.durability = 0;
         broken = true;
-        msg += ' — the shield SHATTERS';
+        msg += ', and the shield shatters';
       }
     }
-    if (s.durability <= 0 && !broken) msg += ' — the shield breaks';
+    if (s.durability <= 0 && !broken) msg += ', and the shield breaks';
     log(enc, msg + '.', 'defend');
     // A blocked power blow still drives through: force above the threshold lands as blunt.
     if (power && CONFIG.powerPushThrough && force > ss.threshold && C.isActive(t)) {
@@ -3219,7 +3219,7 @@
       const k = await knockdownCheck(roller, a, t, bonus, 'Trip');
       if (k.margin >= (M.tripMargin || 1)) {
         knockDown(enc, t);
-        log(enc, `${a.name} trips ${t.name} — prone (${k.a} vs ${k.b}).`, 'hit');
+        log(enc, `${a.name} trips ${t.name}, who falls prone (${k.a} vs ${k.b}).`, 'hit');
       } else log(enc, `${a.name}'s trip fails (${k.a} vs ${k.b}).`, 'fail');
     } else if (d.type === 'disarm') {
       const w = C.wieldedWeapon(t);

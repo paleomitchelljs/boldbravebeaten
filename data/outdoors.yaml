@@ -920,7 +920,7 @@ bz_2_6:
     "佑": {kind: enter, location: yumbazhane_market, town: yumbazhane, label: "The Yumbazhane Market", sprite: lz_stall_fruit, "on": "∷"}
     "僐": {kind: enter, location: mozhimonyo_inn, town: mozhimonyo, label: "The Mozhimonyo Inn", sprite: lz_inn_sign, "on": "∷"}
     "僑": {kind: enter, location: mozhimonyo_market, town: mozhimonyo, label: "Mozhimonyo Stall", sprite: lz_stall_fruit, "on": "∷"}
-    "ᚢ": {kind: prop, sprite: stakes, label: "Spear-shafts, salt-whitened and leaning; some tied with red cords", "on": "{"}
+    "ᚢ": {kind: prop, sprite: stakes, label: "Spear-shafts, salt-whitened and leaning, some tied with red cords", "on": "{"}
     "ᚮ": {kind: monster, encounter: rm_riders, label: "Mujugazi riders on the open pans", "on": "⁘"}
     "ᚤ": {kind: monster, encounter: rm_barracks, label: "The Shrine Guard's barracks: Captain Thawazhome", "on": "⁘"}
     "ᚲ": {kind: prop, sprite: tent, label: "A tent", "on": "⁘"}
@@ -1109,7 +1109,7 @@ bz_2_7:
     "信": {kind: enter, location: shezheua_market, town: shezheua, label: "The Shezheua Market", sprite: lz_stall_fruit, "on": "∷"}
     "ᚣ": {kind: stairs, to: rm_drain, at: U, sprite: minemouth, label: "A crack in the hill's north face, wet with brine", "on": "{"}
     "ᚵ": {kind: monster, encounter: rm_patrol, label: "Shrine Guard on the north road", "on": "{"}
-    "ᚢ": {kind: prop, sprite: stakes, label: "Spear-shafts, salt-whitened and leaning; some tied with red cords", "on": "{"}
+    "ᚢ": {kind: prop, sprite: stakes, label: "Spear-shafts, salt-whitened and leaning, some tied with red cords", "on": "{"}
     "ᚲ": {kind: prop, sprite: tent, label: "A tent", "on": "⁘"}
     "ᚶ": {kind: note, label: "The Mourners' hymn", text: "At dusk the Mourners sing for the First Slain, the gods' first child, from the camp to the crest. The Shrine Guard on the road look the other way and pretend not to hear.", "on": "⁘"}
     "ᚨ": {kind: npc, npc: yozha, label: "The Mourners' camp: Mother Yozha", "on": "⁘"}
@@ -1121,10 +1121,10 @@ bz_2_7:
     "ᚽ": {kind: note, label: "The jungle edge", text: "The Guard keep a post here facing the trees, not the pans. The record counts a great-beast lair within a hundred leagues. Something big has broken the canopy, not long ago.", "on": "⁘"}
     "ᚱ": {kind: prop, sprite: inn, label: "A pilgrims' inn", "on": "⊕"}
     "ᚦ": {kind: npc, npc: odo_farzil, label: "Odo Farzil's counting table: the Assay's moneychanger", "on": "⊕"}
-    "ᚰ": {kind: note, label: "Relic stalls", text: "Relic salt from the dragon's grave, a copper a pinch. It is salt from the pans. One stallholder sells it with a wink; the rest believe it.", "on": "⊕"}
+    "ᚰ": {kind: note, label: "Relic stalls", text: "Relic salt from the dragon's grave, a copper a pinch. It is salt from the pans. One stallholder sells it with a wink, and the rest believe in it.", "on": "⊕"}
     "ᚧ": {kind: npc, npc: enyo, label: "The Quiet House: Brother Enyo of the Patient", "on": "⊕"}
     "ᚭ": {kind: monster, encounter: rm_crabs, label: "Something white in the brine pool", "on": _}
-    "ᚾ": {kind: note, sets: [raking_song_heard], label: "Rakers on the pans", text: "Salt workers raking in a line, singing. Nine verses, each a name and a stroke of the rake, then round again. Nobody can tell you what the names are; they are just the song.", "on": "⁘"}
+    "ᚾ": {kind: note, sets: [raking_song_heard], label: "Rakers on the pans", text: "Salt workers raking in a line, singing. Nine verses, each a name and a stroke of the rake, then round again. Nobody can tell you whose names they are. To the rakers they are just the song.", "on": "⁘"}
     "ᚬ": {kind: stairs, to: rm_dig, at: U, sprite: minemouth, label: "The Old Workings head: a stair down into grey-white salt", "on": "⁘"}
     "ᚥ": {kind: npc, npc: ngoro, label: "Sergeant Ngoro, at the Old Workings head", "on": "⁘"}
     "g": {kind: monster, encounter: saltguard, label: "Hegemony guards at the cave mouth", "on": "∷"}
@@ -1290,7 +1290,7 @@ bz_2_8:
     "ᛓ": {kind: npc, npc: sg_trader, label: "The Market of Nothing: a dead trader at an empty stall", "on": "⊕"}
     "ᛔ": {kind: monster, encounter: sg_terraces, label: "The Ossuary Terraces: the dead visiting their bones", "on": "⊕"}
     "ᚹ": {kind: note, label: "The river landing", text: "Below the River Gate. Mooring-rings worn bright, and one old enough to be Mujumbua's.", "on": "∷"}
-    "ᛛ": {kind: note, label: "The 9725 breach", text: "Where Emagrip's rams broke the Ninth Wall. Never repaired. Nobody watches it.", "on": ";"}
+    "ᛛ": {kind: note, label: "The 9725 breach", text: "Emagrip's rams broke the Ninth Wall here. Nobody repaired it, and nobody watches it.", "on": ";"}
     "ᛙ": {kind: note, label: "Dead households keeping their day", text: "A family of dead lizardfolk sweeping rainwater from their court, setting a table with nothing on it. The eldest nods to you. You nod back, if you know the custom.", "on": "⊕"}
     "ᛜ": {kind: note, label: "Hunters' bones", text: "Muzhelula bounty hunters, by their gear: silver-tipped spears, Emagad's bounty chit. They came inside the wall at night.", "on": "⊝"}
     "ᛕ": {kind: stairs, to: sg_gardens, at: x, sprite: blend_drain, shadow: false, label: "The Quarry Scar: a drain mouth under cut ossuary stone", "on": "⊕"}
@@ -2821,7 +2821,7 @@ bz_4_4:
     "G": {kind: monster, encounter: griffons, label: "Griffons nesting in the pelvis arch", "on": "⊙"}
     "B": {kind: stairs, to: ibrati_ribhall, at: U, sprite: rubble, label: "The Rib Hall: a barrow roofed by a dragon's ribs", "on": "⊙"}
     "r": {kind: npc, npc: ring_cell, label: "Diggers with a sledge and a rib, working fast", "on": "⊙"}
-    "c": {kind: note, label: "Green glass", text: "The dragon's death-fire glazed the field. The glass cuts boots to ribbons; the Lodge has marked a path with white stones.", "on": "⊙"}
+    "c": {kind: note, label: "Green glass", text: "The dragon's death-fire glazed the field. The glass cuts boots to ribbons, so the Lodge has marked a path with white stones.", "on": "⊙"}
     "w": {kind: npc, npc: lodge_warden, label: "The Lodge's warden-house", "on": "░"}
     "ե": {kind: monster, encounter: lodgeguard, label: "Lodge garrison and pilgrims at the oath-stone", "on": "░"}
     "ŧ": {kind: prop, scatter: true, sprite: thornbush, solid: false, label: "A thornbush", "on": "∵"}
@@ -4163,7 +4163,7 @@ bz_5_2:
     "Л": {kind: npc, npc: ig_scavengers, label: "A cellar-mouth: three looters and a sledge of tide-gate bronze", "on": ","}
     "ǖ": {kind: monster, encounter: terrace, label: "The Terrace of Eleven Cities: a cut through every layer, ghosts in each", "on": "⊕"}
     "ḃ": {kind: note, label: "The plague pits", text: "Sealed with lime and stones in 9350. Quiet. Somebody has scratched a twelfth mark beside the eleven on the capstone.", "on": "⊕"}
-    "ḋ": {kind: note, label: "The Pickers' great dig", text: "A shaft going down through the layers toward the First Crown. Ladders, a windlass, and a sign: KETTA'S. NO ENTRY. (Not built.)", "on": "⊕"}
+    "ḋ": {kind: note, label: "The Pickers' great dig", text: "A shaft going down through the layers toward the First Crown. Ladders, a windlass, and a sign: KETTA'S. NO ENTRY.", "on": "⊕"}
     "ǔ": {kind: monster, encounter: sungate, label: "The Sun Gate: a ghost in bronze scale with a broken gate-bar", "on": "≡"}
     "ḟ": {kind: stairs, to: ih_culvert, at: B, up: true, sprite: minemouth, label: "A culvert-mouth at the silted harbour", "on": "∷"}
     "ǎ": {kind: note, label: "The breach-gap", text: "The way into the Crown, overlooked by the inner wall. Above it, the Sun Gate, and someone standing in it.", "on": "≡"}
@@ -5212,12 +5212,12 @@ bz_5_10:
   legend:
     "α": {kind: note, sprite: shrine, sets: [house_of_sun_seen], label: "The House of the Sun", text: "A domed shrine whose roof still clears the water, a sun-mosaic on its floor. A sealed niche in the wall, the plaster newer than the rest.", "on": "⊕"}
     "ι": {kind: stairs, to: ingouma_silt, at: U, sprite: blend_wellstair, shadow: false, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", "on": _}
-    "ζ": {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. No warm lake does that. Somebody's summer froze here.", "on": "⊕"}
+    "ζ": {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. A warm lake can't do that, so something froze this water in summer.", "on": "⊕"}
     "β": {kind: monster, encounter: salvagers, label: "Salvagers stripping a drowned noble house", "on": ";"}
     "ε": {kind: monster, encounter: nest, label: "The scouts' house: a smell of old meat", "on": ";"}
     "γ": {kind: monster, encounter: tide, label: "The Market of Shells: figures standing knee-deep, trading", "on": _}
     "δ": {kind: note, sprite: ruinwall, label: "The Bell-House", text: "A drowned bronze bell hung in a half-sunk tower. The Unslept ring it at dusk. Rung at noon, the settlers say, it calls the Herald up.", "on": ";"}
-    "η": {kind: note, sprite: ruinwall, label: "Iyenja's last stand", text: "A drowned house. On the lintel, a blood-mark in the shape of a hand. The sea master fell here; her body went below.", "on": ";"}
+    "η": {kind: note, sprite: ruinwall, label: "Iyenja's last stand", text: "A drowned house. On the lintel, a blood-mark in the shape of a hand. The sea master fell here, and her body went below.", "on": ";"}
     "θ": {kind: monster, encounter: eels, label: "The eel-pens: fish-pens gone wild", "on": _}
     "κ": {kind: monster, encounter: sluice, label: "The drowned sluice: an old culvert under the wall", "on": "⫼"}
     "λ": {kind: npc, npc: umiwia, label: "The Drowned Gate: Settler-captain Umiwia's post", "on": ","}
@@ -5693,7 +5693,7 @@ bz_6_1:
     "λ": {kind: monster, encounter: stand1, label: Bandits, "on": "░"}
   pockets: [{at: [40, 79], level: 6, r: 12, fade: 24}]
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
     stand1: {foes: [{template: bandit, "n": 1, level: 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -5990,7 +5990,7 @@ bz_6_3:
     "Ṇ": {kind: stairs, to: bz_5_3, at: "Ṡ", edge: true, sprite: none, label: "North, to Grass River"}
   sites: [{name: Jisrau, box: [9, 2, 14, 14]}, {name: Sutan, box: [48, 35, 12, 12]}, {name: Esana, box: [-2, 62, 10, 10]}]
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -6193,7 +6193,7 @@ bz_6_5:
     "б": {kind: stairs, to: temple_maze, at: "N", sprite: blend_fearface, shadow: false, label: "The maze gate, barred from this side", "on": "░"}
     "э": {kind: prop, sprite: lz_shrine, label: "The Listener's niche", "on": "░"}
     "н": {kind: npc, npc: ijuba, label: "Ijuba, ear to the stone", "on": "░"}
-    "о": {kind: note, sprite: lz_basin, label: "The water-door", "on": "░", text: "A stone sluice under the pyramid's foot. The dead go down it to the Mother, sung. The water that comes up beside it should steam. This year it barely does."}
+    "о": {kind: note, sprite: lz_basin, label: "The water-door", "on": "░", text: "A stone sluice under the pyramid's foot. The dead go down it to the Mother, sung. The water that comes up beside it should steam, and this year it barely does."}
     "з": {kind: prop, sprite: none, "on": "░"}
     "д": {kind: note, sprite: standing_stone, label: "The Long Stone", "on": "░", text: "The council stone. Shadow-lines score the paving round it, worn smooth: the hours, and two deeper lines for the solstices. When the pyramid's shadow leaves the stone, those against climb onto the wall."}
     "м": {kind: npc, npc: old_mazi, label: "Old Mazi, the Speaker", "on": "░"}
@@ -6717,8 +6717,8 @@ bz_6_9:
     "谎": {kind: npc, npc: ixiumu_06_lezhulu, label: "Lezhulu, host knight", "on": "∷"}
     "谒": {kind: npc, npc: ixiumu_07_zhohe, label: "Zhohe, host knight", "on": "∷"}
     "谅": {kind: prop, sprite: ix_house_s, label: "A house on piles", "on": "∷"}
-    "D": {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. A party could break it.", "on": ","}
-    "X": {kind: note, sets: [banks_restored], label: "Break the dam", text: "You pull the timbers loose. The earth gives, then the water does the rest — a brown flood pouring east through the gap, filling channels that have been dry for years. Somewhere below, something croaks. It sounds like a greeting.", "on": ","}
+    "D": {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. A party with tools could pull it apart.", "on": ","}
+    "X": {kind: note, sets: [banks_restored], label: "Break the dam", text: "You pull the timbers loose. The earth gives, and a brown flood pours east through the gap, filling channels that have been dry for years. Somewhere below, a froglok croaks a greeting.", "on": ","}
     "ŧ": {kind: prop, scatter: true, sprite: drygrass, solid: false, label: "Dry grass", "on": "∵"}
     "ɨ": {kind: prop, scatter: true, sprite: rusttree, label: "A twisted tree, its leaves rust-red", "on": "⊜"}
     "ƥ": {kind: prop, scatter: true, sprite: dead_tree, label: "A dead tree, split by frost", "on": "⊜"}
@@ -7127,7 +7127,7 @@ bz_7_1:
     "ᛆ": {kind: note, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate: 1,390 names, the last ones in a shaking hand.", "on": "⊗"}
     "ᛈ": {kind: monster, encounter: ng_hourglass, label: "The Glass Field: the sand moves under it", "on": "⊙"}
     "ᛊ": {kind: drop, to: ng_strata, at: S, damage: 2, text: "The dune gives way and pours you down into the dark.", label: "A dune with a hollow in its lee", "on": "∾"}
-    "ᛉ": {kind: note, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. Good footing; the dunes round it are not. Something thirty steps long sleeps under the field.", "on": "⊙"}
+    "ᛉ": {kind: note, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. It makes good footing, unlike the dunes round it. Something thirty steps long sleeps under the field.", "on": "⊙"}
     "ᛌ": {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", "on": "░"}
     "ᛇ": {kind: note, label: "The tide steps", text: "Steps cut down to the beach. At low tide, a cave mouth opens in the bluff east of them.", "on": "░"}
     "ᛍ": {kind: stairs, to: ng_strata, at: C, sprite: blend_seacave, shadow: false, label: "The Sea Cave, open at low tide", "on": "░"}
@@ -7346,7 +7346,7 @@ bz_7_2:
     ng_nest: {foes: [{monster: skorpikis}, {monster: skorpikis}], text: "Skorpikis come up out of the buried house, tails high."}
     ng_hourglass: {foes: [{monster: duneWyrm}], peaceFlags: [ng_hourglass_led], loot: hourglass_belly, text: "The Glass Field heaves. The Hourglass comes up, and through its glass belly you can see a book-cart."}
     ng_looters: {foes: [{template: bandit}, {template: bandit}, {monster: looter}], docile: true, text: "\"Our dig. Assay chit says so.\""}
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
     - {w: 3, levels: [1, 3], foes: [{monster: smuggler, "n": 2}], text: "Two smugglers with a pack mule turn round, reaching for knives."}
@@ -7470,7 +7470,7 @@ bz_7_3:
   sites: [{name: Esana, box: [-2, -2, 10, 10]}, {name: Udhavab, box: [1, 23, 10, 10]}]
   encounters:
     herd1: {foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
-    herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd2: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
     stand1: {foes: [{monster: sarnak, "n": 1}], text: "Two sarnak rise from the scrub, crests flared."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -7590,7 +7590,7 @@ bz_7_4:
     "Ṡ": {kind: stairs, to: bz_8_4, at: "Ṅ", edge: true, sprite: none, label: "South, to The Hills", "on": ","}
     "κ": {kind: monster, encounter: stand1, label: Bandits, "on": "░"}
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
     stand1: {foes: [{template: bandit, "n": 1, level: 3}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
   wandering:
     - {w: 4, levels: [1, 4], foes: [{template: bandit, "n": 2}], text: "Bandits step out of cover, weapons ready. Nobody is hurrying."}
@@ -7764,7 +7764,7 @@ bz_7_5:
   pockets: [{at: [54, 35], level: 2, r: 12, fade: 24}]
   sites: [{name: Nombangom, box: [47, 28, 14, 14]}, {name: Molagago, box: [43, 49, 10, 10]}, {name: Teten, box: [62, 4, 10, 10]}]
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
     stand1: {foes: [{monster: gnomeWarrior, "n": 1}], text: "Two gnomes with picks block the way, scowling."}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
@@ -8323,7 +8323,7 @@ bz_7_9:
     "ז": {kind: enter, location: sharjavar_inn, town: sharjavar, sprite: hu_inn_sign, label: "The inn on the Draw", "on": ","}
     "ח": {kind: enter, location: sharjavar_assay, town: sharjavar, sprite: hu_stall_blue, label: "The Assay", "on": ","}
     "ק": {kind: prop, sprite: ropepost, label: "The gallows nobody uses, on the Weighing Stone, facing the Assay's door", "on": ","}
-    "צ": {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy; the toll to the Assayer. The Assayer weighs every coin. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If anyone proves the Assayer's scale false, the Assayer hangs.", "on": ","}
+    "צ": {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy and the toll to the Assayer. The Assayer weighs every coin. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If anyone proves the Assayer's scale false, the Assayer hangs.", "on": ","}
     "ר": {kind: npc, npc: kesvar_daap, sprite: {kind: wizard, tint: "#8a8a92"}, label: "Kesvar Daap, the Assayer", "on": ","}
     "ש": {kind: npc, npc: tarat_kel, sprite: {art: "warrior-woman", kind: knight}, label: "Marshal Tarat Kel, a tin star on her coat", "on": ","}
     "ס": {kind: prop, sprite: hu_lantern_post, label: "A coloured glass lantern on a post", "on": ","}
@@ -8348,7 +8348,7 @@ bz_7_9:
     "t": {kind: prop, sprite: campfire, label: "A cookfire", "on": ","}
     "F": {kind: npc, npc: favzhil, sprite: {art: "orc-brute", kind: orc_warrior, tint: "#7a8a6a"}, label: "Captain Favzhil, tattooed with the valley's ridgeline", "on": ","}
     "k": {kind: prop, sprite: stakes, label: "The pen fence", "on": ","}
-    "Y": {kind: note, label: "The slave pens", text: "Stakes and a chained gate. The frogloks are down in the mine galleries by day; their pens are below, and the pen-sergeant has the one key.", "on": ","}
+    "Y": {kind: note, label: "The slave pens", text: "Stakes and a chained gate. The frogloks work the mine galleries by day and sleep in the pens below. The pen-sergeant has the one key.", "on": ","}
     "G": {kind: stairs, to: orc_castle, at: S, sprite: gate, label: "The Camp's gate and drawbridge (raised at dusk)", "on": "="}
     "L": {kind: monster, encounter: legion, label: "Legionnaires about their fire", "on": ","}
     "A": {kind: prop, sprite: gatehouse, solid: false, label: "The Debt-Gate", "on": ","}
@@ -8507,7 +8507,7 @@ bz_7_10:
     "k": {kind: monster, encounter: carriers, label: "Carriers at the racks", "on": ","}
     "X": {kind: prop, sprite: bones, label: "Bone heaps, sorted by kind and age", "on": ","}
     "L": {kind: monster, encounter: hollow, label: "The Laughing Hollow: twenty gnolls sit here at dusk", requires: {part: [dusk, night]}, "on": "░"}
-    "y": {kind: note, label: "The sky-thing", sets: [griffon_found], text: "Under the oldest heap, a whole skeleton: a griffon, wings and all. The Ring of Scale would buy it quietly; the Ibrati Lodge would mount it.", "on": ","}
+    "y": {kind: note, label: "The sky-thing", sets: [griffon_found], text: "Under the oldest heap, a whole skeleton: a griffon, wings and all. The Ring of Scale would buy it in secret, and the Ibrati Lodge would mount it.", "on": ","}
     "c": {kind: prop, sprite: cairn, label: "A bone-toll cairn: leave a carcass or a coin", "on": ","}
     "v": {kind: prop, sprite: cauldron, label: "A boiling vat", "on": ","}
     "g": {kind: monster, encounter: cairn, label: "Gnoll scouts by the cairns, watching", "on": ","}
@@ -8681,7 +8681,7 @@ bz_8_1:
     "S": {kind: stairs, to: bz_9_1, at: "N", edge: true, sprite: none, label: "South, to Migbo", "on": "{"}
     "Š": {kind: stairs, to: bz_9_1, at: "Ň", edge: true, sprite: none, label: "South, to Migbo", "on": "∵"}
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
   wandering:
     - {w: 2, levels: [1, 3], foes: [{monster: constrictor}], text: "Something thick uncoils from the branches ahead."}
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
@@ -9210,7 +9210,7 @@ bz_8_5:
     "ϟ": {kind: monster, encounter: stand1, label: "Gnome miners", "on": ","}
   sites: [{name: Numbazimu, box: [17, 4, 10, 10]}]
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
     stand1: {foes: [{monster: gnomeWarrior, "n": 1}], text: "Two gnomes with picks block the way, scowling."}
   wandering:
     - {w: 2, levels: [2, 5], foes: [{monster: gnomeWarrior, "n": 2}], text: "Two gnomes with picks block the way, scowling."}
@@ -10192,7 +10192,7 @@ bz_9_3:
     "Ě": {kind: stairs, to: bz_9_4, at: "Ẃ", edge: true, sprite: none, label: "East, to Little Lion Lake", "on": "{"}
     "Ẹ": {kind: stairs, to: bz_9_4, at: "Ẅ", edge: true, sprite: none, label: "East, to Little Lion Lake", "on": "⋍"}
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
   wandering:
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}
     - {w: 1, levels: [4, 6], foes: [{monster: alligator, "n": 2}], text: "Two alligators heave out of the shallows."}
@@ -10344,7 +10344,7 @@ bz_9_4:
     "Ẹ": {kind: stairs, to: bz_9_5, at: "Ẉ", edge: true, sprite: none, label: "East, to Old Sea", "on": "⋍"}
     "ϫ": {kind: monster, encounter: stand1, label: Raptors, "on": "∵"}
   encounters:
-    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+    herd1: {foes: [{monster: guar, "n": 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
     stand1: {foes: [{monster: raptor, "n": 2}], text: "Raptors, low and quick, fan out through the growth toward you."}
   wandering:
     - {w: 2, levels: [2, 4], foes: [{monster: alligator}], text: "The water by the track bursts open: an alligator, jaws wide."}

@@ -714,7 +714,7 @@ test('a blocked power swing breaks a shield of equal or softer material and driv
   };
   const wood = await run('wood', 'standard');
   assert.strictEqual(wood.shield, 0);
-  assert.match(wood.log, /BREAKS it/);
+  assert.match(wood.log, /power blow breaks it/);
   assert.match(wood.log, /drives through the shield/);
   const master = await run('steel', 'masterwork');
   assert.ok(master.shield > 0, 'a masterwork steel shield survives');

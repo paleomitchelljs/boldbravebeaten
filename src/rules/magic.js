@@ -938,10 +938,10 @@
     if (!at) return;
     const distance = G.Combat.dist(from, at);
     // A name: only one whose name the caster knows.
-    if (s.named && (!d.target || !knowsName(a, chars[d.target]))) return log(`${a.name}'s ${o.label} fizzles — the name means nothing.`, 'fizzle');
-    if (distance > o.maxRange || distance < (o.target === 'ally' || o.target === 'any' ? 0 : o.minRange)) return log(`${a.name}'s ${o.label} fizzles — out of range.`, 'fizzle');
+    if (s.named && (!d.target || !knowsName(a, chars[d.target]))) return log(`${a.name}'s ${o.label} fizzles, because the name means nothing.`, 'fizzle');
+    if (distance > o.maxRange || distance < (o.target === 'ally' || o.target === 'any' ? 0 : o.minRange)) return log(`${a.name}'s ${o.label} fizzles, because the target is out of range.`, 'fizzle');
     // Blink needs no line (it goes through); everything else does.
-    if (distance >= 2 && s.shape !== 'blink' && G.Terrain.lineCheck(enc, from, at, 'missile').blocked) return log(`${a.name}'s ${o.label} fizzles — no clear line.`, 'fizzle');
+    if (distance >= 2 && s.shape !== 'blink' && G.Terrain.lineCheck(enc, from, at, 'missile').blocked) return log(`${a.name}'s ${o.label} fizzles with no clear line.`, 'fizzle');
     // Spells for one kind (Command Undead: the undead; Banish: outsiders) have no hold on others.
     const t0 = d.target ? chars[d.target] : null;
     if (t0 && s.only && !fits(t0, s.only)) return log(`${a.name}'s ${o.label} has no hold on ${t0.name}.`, 'fizzle');
@@ -1081,7 +1081,7 @@
       case 'revive': {
         // Call Back: one who died in this fight, still in the window, is called back.
         const t = chars[d.target];
-        if (!t || !revivable(enc, t) || !enc.pos[t.id]) return log(`${a.name}'s ${o.label} fizzles — no one to call back.`, 'fizzle');
+        if (!t || !revivable(enc, t) || !enc.pos[t.id]) return log(`${a.name}'s ${o.label} fizzles with no one to call back.`, 'fizzle');
         log(`${a.name} casts ${o.label} on the body of ${t.name}.`, 'defend');
         return log(revive(t), 'defend');
       }
@@ -1098,7 +1098,7 @@
         return log(`${a.name} casts ${o.label}: ${what} wraps ${t === a ? 'them' : t.name} (${s.beats} beats).`, 'defend');
       }
       case 'blink': {
-        if (!G.Terrain.passable(enc, at.x, at.y) || occupied(enc, chars, at.x, at.y)) return log(`${a.name}'s ${o.label} fizzles — no room there.`, 'fizzle');
+        if (!G.Terrain.passable(enc, at.x, at.y) || occupied(enc, chars, at.x, at.y)) return log(`${a.name}'s ${o.label} fizzles for lack of room there.`, 'fizzle');
         // A step through space: walls, pits and grips don't hold you.
         if (G.Combat.releaseAll) G.Combat.releaseAll(chars, a);
         if (G.Conditions) for (const x of G.Conditions.list(a).slice()) if ((CONFIG.conditions[x.key] || {}).noMove) G.Conditions.remove(a, x.key);
@@ -1107,7 +1107,7 @@
         return log(`${a.name} blinks to (${at.x + 1}, ${at.y + 1}).`, 'defend');
       }
       case 'summon': {
-        if (!G.Terrain.passable(enc, at.x, at.y) || occupied(enc, chars, at.x, at.y)) return log(`${a.name}'s ${o.label} fizzles — no room.`, 'fizzle');
+        if (!G.Terrain.passable(enc, at.x, at.y) || occupied(enc, chars, at.x, at.y)) return log(`${a.name}'s ${o.label} fizzles for lack of room.`, 'fizzle');
         // Called from inside the caster's own summoning circle (OVERHAUL.md M7): bound, and twice as long.
         const circle = (enc.circles || []).find((q) => q.kind === 'summoning' && q.owner === a.id && enc.pos[a.id] && G.Combat.dist(enc.pos[a.id], q) <= q.r);
         const ss = circle ? Object.assign({}, s, { bound: true, beats: (s.beats || 4) * 2 }) : s;
@@ -1178,7 +1178,7 @@
       }
       case 'raise': {
         const c = raise(enc, chars, a, s, at);
-        if (!c) return log(`${a.name}'s ${o.label} fizzles — no body to raise there.`, 'fizzle');
+        if (!c) return log(`${a.name}'s ${o.label} fizzles with no body to raise there.`, 'fizzle');
         const p = enc.pos[c.id];
         return log(`${a.name} casts ${o.label}: ${c.name} rises at (${p.x + 1}, ${p.y + 1}).`, 'hit');
       }

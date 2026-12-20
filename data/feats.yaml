@@ -93,7 +93,7 @@
   branches:
     - {id: striker, name: "Striker", blurb: "Fists and feet, fast and hard."}
     - {id: wrestler, name: "Wrestler", blurb: "Clinch, hold, pin and break.", skill: athletics}
-    - {id: scrapper, name: "Scrapper", blurb: "Put them on the floor; take what they hold.", skill: athletics}
+    - {id: scrapper, name: "Scrapper", blurb: "Put them on the floor and take what they hold.", skill: athletics}
   feats:
     quick_hands:
       name: Quick Hands
@@ -169,7 +169,7 @@
   branches:
     - {id: fencer, name: "Fencer", blurb: "Parry, beat and answer."}
     - {id: duelist, name: "Duelist", blurb: "Speed and deceit: the thrust they never read."}
-    - {id: assassin, name: "Assassin", blurb: "The gap in the armor; the knife in the down."}
+    - {id: assassin, name: "Assassin", blurb: "Find the gap in the armor and knife the fallen."}
   feats:
     quick_thrust:
       name: Quick Thrust
@@ -615,7 +615,7 @@
   group: exploring
   skill: perception
   branches:
-    - {id: watcher, name: "Watcher", blurb: "Read the blow before it comes; nothing surprises you.", skill: anticipation}
+    - {id: watcher, name: "Watcher", blurb: "Read each blow before it comes.", skill: anticipation}
     - {id: wilds, name: "Wilds", blurb: "Trails and beasts.", skill: nature}
     - {id: arcane, name: "Arcane eye", blurb: "Hear the words of a spell.", skill: arcane}
   feats:

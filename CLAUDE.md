@@ -18,7 +18,7 @@ Browser party RPG: old first-person CRPG feel, tabletop rules. No dependencies, 
 (`git log -1 --format=%h`) and rewrite its "Next step" so a fresh session can act on it with no other prompt.
 Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track; add it to `FILES.md`.
 
-**Writing:** terse, direct, non-explanatory. Lists and tables. Detail goes in reports. User-facing text: active voice; "own" only for a person's property.
+**Writing:** terse, direct, non-explanatory. Lists and tables. Detail goes in reports. Player-facing text: the style guide in auto-memory `writing_style.md` (plain peer prose, real subjects, active voice, direct claims, few em-dashes, no listed tics).
 
 **Git:** commit and push without asking (the user, 2026-11-29: personal project, commits revert).
 

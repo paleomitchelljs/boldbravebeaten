@@ -212,7 +212,7 @@ regions:
       gap: 9
       clear: 3
       list:
-        - {w: 3, label: "Guar grazing", foes: [{monster: guar, n: 2}], text: "The guar lift their heads, chewing. One hisses and stamps; neither runs."}
+        - {w: 3, label: "Guar grazing", foes: [{monster: guar, n: 2}], text: "The guar lift their heads, chewing. One hisses and stamps, and neither runs."}
         - {w: 1, label: "A guar", foes: [{monster: guar}], text: "The guar stops chewing and backs off a step, hissing."}
         - {w: 2, label: "An Eolambia grazing", foes: [{monster: eolambia}], text: "The Eolambia swings round, tail low, and bellows."}
         - {w: 1, label: "Eolambia grazing", foes: [{monster: eolambia, n: 2}], text: "The pair bellow and turn to face you, tails sweeping the grass."}
@@ -1193,7 +1193,7 @@ sites:
       ע: {kind: prop, sprite: is_house_s, label: "The Hollow Market", on: "·"}
       פ: {kind: prop, sprite: is_tower, label: "The Marshal's Office", on: "·"}
       ק: {kind: prop, sprite: ropepost, label: "The gallows nobody uses, on the Weighing Stone, facing the Assay's door", on: "·"}
-      צ: {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy; the toll to the Assayer. The Assayer weighs every coin. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If anyone proves the Assayer's scale false, the Assayer hangs.", on: "·"}
+      צ: {kind: note, label: "The Charter Board", text: "Nine lines. The road belongs to the Crown of Barjiy and the toll to the Assayer. The Assayer weighs every coin. Steel inside the markers is peace-bound. Duels at noon on the Level, taxed a tenth. A debt in the Ledger is good against anyone. No one hangs for debt. No faction's quarrel crosses the markers. The marshal keeps the peace. If anyone proves the Assayer's scale false, the Assayer hangs.", on: "·"}
       ר: {kind: npc, npc: kesvar_daap, sprite: {kind: wizard, tint: "#8a8a92"}, label: "Kesvar Daap, the Assayer", on: "·"}
       ש: {kind: npc, npc: tarat_kel, sprite: {art: warrior-woman, kind: knight}, label: "Marshal Tarat Kel, a tin star on her coat", on: "·"}
       ת: {kind: prop, sprite: hu_shrine, label: "Gods' Alley: a shed for every faith, rented by the month", on: "·"}
@@ -1250,7 +1250,7 @@ sites:
       m: {kind: note, label: "The rendering-pit musk", sets: [musk], text: "You roll in the rendering-pit muck until you stink like the pack. The nose-hunters will take you for one of them. Nobody in a town will sit near you for days.", on: "·"}
       b: {kind: monster, encounter: pits, label: "Spear-gnolls by the vats", on: "·"}
       X: {kind: prop, sprite: bones, label: "Bone heaps, sorted by kind and age", on: "·"}
-      y: {kind: note, label: "The sky-thing", sets: [griffon_found], text: "Under the oldest heap, a whole skeleton: a griffon, wings and all. The Ring of Scale would buy it quietly; the Ibrati Lodge would mount it.", on: "·"}
+      y: {kind: note, label: "The sky-thing", sets: [griffon_found], text: "Under the oldest heap, a whole skeleton: a griffon, wings and all. The Ring of Scale would buy it in secret, and the Ibrati Lodge would mount it.", on: "·"}
       o: {kind: prop, sprite: entry_gnoll_burrows, label: "A burrow mouth (a short tunnel)", on: "·"}
       T: {kind: npc, npc: old_tally, sprite: {art: gnoll, artScale: 0.7, artTint: "#a89a80", kind: orc_warrior, scale: 0.75}, label: "Old Tally, cords on every finger", on: "·"}
       K: {kind: prop, sprite: forge, label: "A clay bone-ash kiln", on: "·"}
@@ -1311,7 +1311,7 @@ sites:
       u: {kind: npc, npc: umezi, sprite: {art: froglok-plain, kind: rogue}, label: "Umezi, a stonecutter from Ixiu, in chains", on: "·"}
       V: {kind: note, label: "The quarry", text: "Froglok captives from Ixiumu's shore villages cut stone under the lash. None look up.", on: "·"}
       s: {kind: monster, encounter: slaver, label: "A slaver watching the work", on: "·"}
-      Y: {kind: note, label: "The slave pens", text: "Stakes and a chained gate. The frogloks are down in the mine galleries by day; their pens are below, and the pen-sergeant has the one key.", on: "·"}
+      Y: {kind: note, label: "The slave pens", text: "Stakes and a chained gate. The frogloks work the mine galleries by day and sleep in the pens below. The pen-sergeant has the one key.", on: "·"}
       k: {kind: prop, sprite: stakes, label: "The pen fence", on: "·"}
       P: {kind: monster, encounter: mudpit, label: "The pit champion in the mud", on: "⌧"}
       K: {kind: locked, sprite: cage, label: "A cage behind the mud pits", text: "An orc in the cage, tag stripped: Kalavar, unpaid, and shamed for it. He watches the pits.", key: pen_key, tn: 13, forceTn: 15, sets: [kalavar_freed], standing: {orc_company: 10}, on: "·"}
@@ -1506,7 +1506,7 @@ sites:
       л: {kind: npc, npc: tuku, label: "Tuku, by the fire", on: "·"}
       м: {kind: npc, npc: old_mazi, label: "Old Mazi, the Speaker", on: "·"}
       н: {kind: npc, npc: ijuba, label: "Ijuba, ear to the stone", on: "·"}
-      о: {kind: note, sprite: lz_basin, label: "The water-door", on: "·", text: "A stone sluice under the pyramid's foot. The dead go down it to the Mother, sung. The water that comes up beside it should steam. This year it barely does."}
+      о: {kind: note, sprite: lz_basin, label: "The water-door", on: "·", text: "A stone sluice under the pyramid's foot. The dead go down it to the Mother, sung. The water that comes up beside it should steam, and this year it barely does."}
       э: {kind: prop, sprite: lz_shrine, label: "The Listener's niche", on: "·"}
       п: {kind: monster, encounter: watch, label: "A watch-post of the youngest clutch", on: "·"}
       р: {kind: npc, npc: ntaba_villager, label: "Ntaba villagers at work", on: "·"}
@@ -1626,8 +1626,8 @@ sites:
       γ: {kind: monster, encounter: tide, label: "The Market of Shells: figures standing knee-deep, trading", on: "_"}
       δ: {kind: note, sprite: ruinwall, label: "The Bell-House", text: "A drowned bronze bell hung in a half-sunk tower. The Unslept ring it at dusk. Rung at noon, the settlers say, it calls the Herald up.", on: ";"}
       ε: {kind: monster, encounter: nest, label: "The scouts' house: a smell of old meat", on: ";"}
-      ζ: {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. No warm lake does that. Somebody's summer froze here.", on: "⊕"}
-      η: {kind: note, sprite: ruinwall, label: "Iyenja's last stand", text: "A drowned house. On the lintel, a blood-mark in the shape of a hand. The sea master fell here; her body went below.", on: ";"}
+      ζ: {kind: note, sprite: rubble, sets: [ice_split_seen], label: "The Ice-Split", text: "Blocks of the old dyke split clean by ice-heave. A warm lake can't do that, so something froze this water in summer.", on: "⊕"}
+      η: {kind: note, sprite: ruinwall, label: "Iyenja's last stand", text: "A drowned house. On the lintel, a blood-mark in the shape of a hand. The sea master fell here, and her body went below.", on: ";"}
       θ: {kind: monster, encounter: eels, label: "The eel-pens: fish-pens gone wild", on: "_"}
       ι: {kind: stairs, to: ingouma_silt, at: U, sprite: blend_wellstair, shadow: false, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", on: "_"}
       κ: {kind: monster, encounter: sluice, label: "The drowned sluice: an old culvert under the wall", on: "⫼"}
@@ -1691,7 +1691,7 @@ sites:
       ᛏ: {kind: note, label: "A street of the twelfth Keeping", text: "Roof-lines under your feet. Coins in the drift: twelve Keepings' worth, if you dig. The bell above you tolls when the wind gets up.", on: "⊗"}
       ᛎ: {kind: note, label: "The buried market", text: "Stall-frames under the sand, and tracks: many legs, coming and going from the house to the north-west.", on: "⊗"}
       ᛈ: {kind: monster, encounter: ng_hourglass, label: "The Glass Field: the sand moves under it", on: "⊙"}
-      ᛉ: {kind: note, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. Good footing; the dunes round it are not. Something thirty steps long sleeps under the field.", on: "⊙"}
+      ᛉ: {kind: note, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. It makes good footing, unlike the dunes round it. Something thirty steps long sleeps under the field.", on: "⊙"}
       ᛊ: {kind: drop, to: ng_strata, at: S, damage: 2, text: "The dune gives way and pours you down into the dark.", label: "A dune with a hollow in its lee", on: "∾"}
       ᛋ: {kind: monster, encounter: ng_looters, label: "The looters' camp", on: "∾"}
       ᛌ: {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", on: "░"}
@@ -1772,7 +1772,7 @@ sites:
       ᛘ: {kind: stairs, to: sg_hall, at: U, sprite: blend_gatehouse, shadow: false, label: "The stair up to the Green Hall", on: "⊕"}
       ᛙ: {kind: note, label: "Dead households keeping their day", text: "A family of dead lizardfolk sweeping rainwater from their court, setting a table with nothing on it. The eldest nods to you. You nod back, if you know the custom.", on: "⊕"}
       ᛚ: {kind: monster, encounter: sg_street, label: "A street of the dead, going about their hours", on: "⊕"}
-      ᛛ: {kind: note, label: "The 9725 breach", text: "Where Emagrip's rams broke the Ninth Wall. Never repaired. Nobody watches it.", on: ";"}
+      ᛛ: {kind: note, label: "The 9725 breach", text: "Emagrip's rams broke the Ninth Wall here. Nobody repaired it, and nobody watches it.", on: ";"}
       ᛜ: {kind: note, label: "Hunters' bones", text: "Muzhelula bounty hunters, by their gear: silver-tipped spears, Emagad's bounty chit. They came inside the wall at night.", on: "⊝"}
       ᛝ: {kind: monster, encounter: sg_pair, label: "Two of the pack, lying up in the rain", on: "⊝"}
     encounters:
@@ -1852,12 +1852,12 @@ sites:
     legend:
       ᚠ: {kind: note, sprite: pyramid, label: "The Spear House", text: "A stepped shrine on the crest, over the place the dragon fell. Pilgrim offerings on every step: spear-heads, salt, coins. A bronze plate: THE NINE STRUCK, AND THE FIRST SLAIN FELL.", on: "⊕"}
       ᚡ: {kind: npc, npc: luwofesho, label: "Keeper Luwofesho at the Spear House steps", on: "⊕"}
-      ᚢ: {kind: prop, sprite: stakes, label: "Spear-shafts, salt-whitened and leaning; some tied with red cords", on: "{"}
+      ᚢ: {kind: prop, sprite: stakes, label: "Spear-shafts, salt-whitened and leaning, some tied with red cords", on: "{"}
       ᚣ: {kind: stairs, to: rm_drain, at: U, sprite: minemouth, label: "A crack in the hill's north face, wet with brine", on: "{"}
       ᚵ: {kind: monster, encounter: rm_patrol, label: "Shrine Guard on the north road", on: "{"}
       ᚤ: {kind: monster, encounter: rm_barracks, label: "The Shrine Guard's barracks: Captain Thawazhome", on: "⁘"}
       ᚦ: {kind: npc, npc: odo_farzil, label: "Odo Farzil's counting table: the Assay's moneychanger", on: "⊕"}
-      ᚰ: {kind: note, label: "Relic stalls", text: "Relic salt from the dragon's grave, a copper a pinch. It is salt from the pans. One stallholder sells it with a wink; the rest believe it.", on: "⊕"}
+      ᚰ: {kind: note, label: "Relic stalls", text: "Relic salt from the dragon's grave, a copper a pinch. It is salt from the pans. One stallholder sells it with a wink, and the rest believe in it.", on: "⊕"}
       ᚱ: {kind: prop, sprite: inn, label: "A pilgrims' inn", on: "⊕"}
       ᚧ: {kind: npc, npc: enyo, label: "The Quiet House: Brother Enyo of the Patient", on: "⊕"}
       ᚨ: {kind: npc, npc: yozha, label: "The Mourners' camp: Mother Yozha", on: "⁘"}
@@ -1873,7 +1873,7 @@ sites:
       ᚯ: {kind: monster, encounter: rm_pilgrims, label: "Pilgrims of the Rite, planting spears and singing the killing", on: "{"}
       ᚴ: {kind: pickup, good: salve, text: "An offering bowl at the shrine's side: a salve-pot among the coins.", label: "Offerings", on: "⊕"}
       ᚽ: {kind: note, label: "The jungle edge", text: "The Guard keep a post here facing the trees, not the pans. The record counts a great-beast lair within a hundred leagues. Something big has broken the canopy, not long ago.", on: "⁘"}
-      ᚾ: {kind: note, sets: [raking_song_heard], label: "Rakers on the pans", text: "Salt workers raking in a line, singing. Nine verses, each a name and a stroke of the rake, then round again. Nobody can tell you what the names are; they are just the song.", on: "⁘"}
+      ᚾ: {kind: note, sets: [raking_song_heard], label: "Rakers on the pans", text: "Salt workers raking in a line, singing. Nine verses, each a name and a stroke of the rake, then round again. Nobody can tell you whose names they are. To the rakers they are just the song.", on: "⁘"}
     encounters:
       rm_patrol: {foes: [{monster: shrineGuard}, {monster: shrineGuard}], docile: true, text: "\"Pilgrims keep to the road.\" The Guard does not lower its spears."}
       rm_barracks: {foes: [{monster: shrineGuard, sprite: {art: lizardfolk-knight}}, {monster: shrineGuard}, {monster: shrineGuard}], docile: true, parley: thawazhome, text: "Captain Thawazhome looks up from the duty roll."}
@@ -1943,7 +1943,7 @@ sites:
       ǚ: {kind: note, sets: [crown_regalia_seen], label: "The palace treasury", text: "Burnt and rebuilt eleven times. In a cracked strongbox, a lizard regalia crown with an empty socket for a scale, and a ledger page, half burnt, with a line naming who prised it out.", on: "⊕"}
       ǜ: {kind: monster, encounter: market, label: "The market square: ghosts of the ninth sack's last stand", on: "⊕"}
       ḃ: {kind: note, label: "The plague pits", text: "Sealed with lime and stones in 9350. Quiet. Somebody has scratched a twelfth mark beside the eleven on the capstone.", on: "⊕"}
-      ḋ: {kind: note, label: "The Pickers' great dig", text: "A shaft going down through the layers toward the First Crown. Ladders, a windlass, and a sign: KETTA'S. NO ENTRY. (Not built.)", on: "⊕"}
+      ḋ: {kind: note, label: "The Pickers' great dig", text: "A shaft going down through the layers toward the First Crown. Ladders, a windlass, and a sign: KETTA'S. NO ENTRY.", on: "⊕"}
       ḟ: {kind: stairs, to: ih_culvert, at: B, up: true, sprite: minemouth, label: "A culvert-mouth at the silted harbour", on: "·"}
       ṁ: {kind: monster, encounter: tollparty, label: "Goblins with a toll-rope across the south road", on: "⌧"}
     encounters:
@@ -1978,7 +1978,7 @@ sites:
       B: {kind: stairs, to: ibrati_ribhall, at: U, sprite: rubble, label: "The Rib Hall: a barrow roofed by a dragon's ribs", on: "⊙"}
       G: {kind: monster, encounter: griffons, label: "Griffons nesting in the pelvis arch", on: "⊙"}
       r: {kind: npc, npc: ring_cell, label: "Diggers with a sledge and a rib, working fast", on: "⊙"}
-      c: {kind: note, label: "Green glass", text: "The dragon's death-fire glazed the field. The glass cuts boots to ribbons; the Lodge has marked a path with white stones.", on: "⊙"}
+      c: {kind: note, label: "Green glass", text: "The dragon's death-fire glazed the field. The glass cuts boots to ribbons, so the Lodge has marked a path with white stones.", on: "⊙"}
       w: {kind: npc, npc: lodge_warden, label: "The Lodge's warden-house", on: "·"}
       ե: {kind: monster, encounter: lodgeguard, label: "Lodge garrison and pilgrims at the oath-stone", on: "·"}
     encounters:
@@ -2077,8 +2077,8 @@ sites:
       - "···D·X···"
       - " ······· "
     legend:
-      D: {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. A party could break it.", on: "·"}
-      X: {kind: note, sets: [banks_restored], label: "Break the dam", text: "You pull the timbers loose. The earth gives, then the water does the rest — a brown flood pouring east through the gap, filling channels that have been dry for years. Somewhere below, something croaks. It sounds like a greeting.", on: "·"}
+      D: {kind: note, sets: [found_dam], label: "An earth dam across the stream", text: "A wall of packed earth and timber between the pools, holding back the water that should flow east to the nesting grounds. It is old work, cracked and green with moss, but still sound. A party with tools could pull it apart.", on: "·"}
+      X: {kind: note, sets: [banks_restored], label: "Break the dam", text: "You pull the timbers loose. The earth gives, and a brown flood pours east through the gap, filling channels that have been dry for years. Somewhere below, a froglok croaks a greeting.", on: "·"}
 
 # What the tiles still draw badly that the generator cannot count (copied into the gap report), for the next art pass.
 gaps:

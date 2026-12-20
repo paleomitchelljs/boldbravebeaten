@@ -54,7 +54,7 @@ events:
     night: true
   new_moon_night:
     name: New-moon night
-    note: Black barges to Shegambea; Weighing Night at Sharjavar.
+    note: Black barges sail to Shegambea, and Sharjavar holds Weighing Night.
     rule: { moon: new }
     night: true
   ihizingo_night_1:  { name: "Ihizingo, first night", note: "First sack, west ramp", rule: { every: 11, offset: 0 },  night: true }
@@ -64,6 +64,6 @@ events:
   ihizingo_night_11: { name: "Ihizingo, last night", note: "Palace stair burning", rule: { every: 11, offset: 10 }, night: true }
   assay_sale:
     name: Assay salvage sale
-    note: Drowned Ingouma. Edembe raids follow the sale nights. Every seventh day, a draft.
+    note: Drowned Ingouma. The Edembe raid after the sale nights, and the Assay drafts workers every seventh day.
     rule: { every: 7, offset: 4 }
     night: true

@@ -9,7 +9,7 @@
 
 wolf:
   name: Wolf
-  blurb: "Fast; its bite drags you down. Dangerous in numbers."
+  blurb: "It runs fast, its bite drags you down, and a pack is dangerous."
   faction: wilds
   xp: 18
   glyph: "🐺"
@@ -41,7 +41,7 @@ alphaWolf:
 # the grasslands and fight only if attacked: a `docile` creature never starts a fight, tools/worldgen.js scatters herds).
 chokidai:
   name: Chokidai
-  blurb: "A dog-sized lizard with a ridge of plates down its back. Fast; its bite drags you down. Hunts in packs."
+  blurb: "A dog-sized lizard with a ridge of plates down its back. It runs fast, hunts in packs, and its bite drags you down."
   faction: wilds
   xp: 18
   parts: {chokidai_hide: [0, 1]}
@@ -79,7 +79,7 @@ chokidaiPack:
   group: [chokidaiAlpha, chokidai, chokidai]
 guar:
   name: Guar
-  blurb: "A squat, two-legged grazing lizard, kept as a pack beast where it is tame. Placid until cornered; then it bites and kicks."
+  blurb: "A squat, two-legged grazing lizard, kept as a pack beast where it is tame. Placid until cornered, then it bites and kicks."
   faction: wilds
   xp: 20
   docile: true
@@ -97,7 +97,7 @@ guar:
   feats: {}
 eolambia:
   name: Eolambia
-  blurb: "A long-tailed grazer twice a man's height at the hip, in herds on the open grass. It ignores you unless you give it reason; its tail can break a leg."
+  blurb: "A long-tailed grazer twice a man's height at the hip, in herds on the open grass. It ignores you unless you give it reason, and its tail can break a leg."
   faction: wilds
   xp: 45
   docile: true
@@ -166,7 +166,7 @@ fireSprite:
   feats: {}
 ratPack:
   name: Rat swarm
-  blurb: "Six giant rats. Each bite is nothing; a dozen is something."
+  blurb: "Six giant rats. One bite does little harm, but a dozen add up."
   group: [rat, rat, rat, rat, rat, rat]
 wolfPack:
   name: Wolf pack
@@ -187,7 +187,7 @@ rustBeetle:
   feats: {toughness: 1}
 mirageCat:
   name: Mirage cat
-  blurb: "Seen where it isn't. Arrows mostly strike an illusion. Fast, with long tentacles."
+  blurb: "It appears where it isn't, and arrows mostly strike the illusion. Fast, with long tentacles."
   faction: wilds
   xp: 70
   glyph: "🐈"
@@ -200,7 +200,7 @@ mirageCat:
   feats: {}
 giantSpider:
   name: Giant spider
-  blurb: "Spits webs, then closes for venomous bites. Armor keeps the fangs out; bare skin doesn't."
+  blurb: "Spits webs, then closes for venomous bites. Armor keeps the fangs out, but bare skin doesn't."
   faction: wilds
   xp: 55
   glyph: "🕷"
@@ -299,7 +299,7 @@ mirageCatPair:
   group: [mirageCat, mirageCat]
 skeleton:
   name: Skeleton
-  blurb: "Bones and a rusty sword. Arrows and thrusts pass between the ribs; slashing chips; a mace breaks it. Never tires."
+  blurb: "Bones and a rusty sword. Arrows and thrusts pass between its ribs, slashes chip it, and a mace breaks it. It never tires."
   faction: grave_cult
   xp: 22
   parts: {bone_dust: [1, 2]}
@@ -317,7 +317,7 @@ skeleton:
   keepUnarmed: true
 lizardSkeleton:
   name: Lizard skeleton
-  blurb: "A guard of lizard Beitijava, bricked in with the family it kept. Rotted harness, a bronze spear. Thrusts pass through; a mace breaks it."
+  blurb: "A guard of lizard Beitijava, bricked in with the family it kept. Rotted harness, a bronze spear. Thrusts pass through it, and a mace breaks it."
   faction: grave_cult
   xp: 16
   parts: {bone_dust: [1, 2]}
@@ -339,7 +339,7 @@ skeletonSquad:
   group: [skeleton, skeleton, skeleton]
 zombie:
   name: Zombie
-  blurb: "Slow, grabbing, biting. Piercing does half as much; no stamina to run down. Never tires."
+  blurb: "It moves slowly, grabs and bites. Piercing weapons do half damage, and it has no stamina to wear down, so it never tires."
   faction: grave_cult
   xp: 25
   glyph: "🧟"
@@ -356,7 +356,7 @@ zombieHorde: {name: Zombie horde, blurb: Four zombies., group: [zombie, zombie, 
 # kill you. A shell of force or a ward of Death keeps it off.
 ghost:
   name: Ghost
-  blurb: "A cold shape of someone dead. Swords pass through it; its touch passes through armor and drains the strength to stand, but never wounds."
+  blurb: "A cold shape of someone dead. Swords pass through it. Its touch passes through armor and drains the strength to stand, but never wounds."
   faction: grave_cult
   xp: 40
   glyph: "👻"
@@ -372,7 +372,7 @@ ghost:
 # PROVISIONAL (the user, 2026-11-08): the best of the raised (Raise + Death with Raise the Wrapped Dead).
 mummy:
   name: Mummy
-  blurb: "A wrapped corpse, dried hard: slow, very strong, its grip crushing. Blades bite poorly into it; fire takes it well."
+  blurb: "A wrapped corpse, dried hard: slow, very strong, its grip crushing. Blades bite poorly into it, but fire burns it well."
   faction: grave_cult
   xp: 60
   glyph: "🧟"
@@ -387,7 +387,7 @@ mummy:
 # slashing and blunt and weak (×1.5) to the third; all are immune to mind and life magic. Reach-2 fists.
 clayGolem:
   name: Clay golem
-  blurb: "A construct of clay: blades bite deep, hammers and fire do nothing. Slow, tireless; its long fists crush shields. Mind and life magic don't touch it."
+  blurb: "A construct of clay: blades bite deep, hammers and fire do nothing. Slow and tireless, it crushes shields with its long fists. Mind and life magic don't touch it."
   faction: grave_cult
   xp: 120
   parts: {golem_clay: [1, 2]}
@@ -403,7 +403,7 @@ clayGolem:
   feats: {}
 stoneGolem:
   name: Stone golem
-  blurb: "A construct of stone: blades and fire do nothing, but hammers crack it. Slow, tireless; its long fists crush shields. Mind and life magic don't touch it."
+  blurb: "A construct of stone: blades and fire do nothing, but hammers crack it. Slow and tireless, it crushes shields with its long fists. Mind and life magic don't touch it."
   faction: grave_cult
   xp: 120
   parts: {golem_stone: [1, 2]}
@@ -419,7 +419,7 @@ stoneGolem:
   feats: {}
 ironGolem:
   name: Iron golem
-  blurb: "A construct of iron: blades and hammers do nothing; fire softens it, and a point can find a seam. Slow, tireless; its long fists crush shields. Mind and life magic don't touch it."
+  blurb: "A construct of iron: blades and hammers do nothing, but fire softens it and a point can find a seam. Slow and tireless, it crushes shields with its long fists. Mind and life magic don't touch it."
   faction: grave_cult
   xp: 120
   parts: {golem_core: 1}
@@ -591,7 +591,7 @@ scaleward:
 scalewardPair: {name: Suracayl warriors, blurb: Two Suracayl warriors., group: [scaleward, scaleward]}
 suracaylSkink:
   name: Suracayl skink
-  blurb: "Quick Suracayl of the labyrinth. Raking claws, slick scales. Weak alone; they come in threes."
+  blurb: "Quick Suracayl of the labyrinth. Raking claws, slick scales. Each is weak alone, so they hunt together."
   faction: ntaba
   xp: 30
   parts: {suracayl_scale: [0, 1]}
@@ -609,7 +609,7 @@ suracaylSkink:
 suracaylSkinkPair: {name: Suracayl skinks, blurb: Two Suracayl skinks., group: [suracaylSkink, suracaylSkink]}
 suracaylVaranus:
   name: Suracayl varanus
-  blurb: "Heavy monitor-folk of the pyramid. Claws, bite, tail. Carries nothing; needs nothing."
+  blurb: "Heavy monitor-folk of the pyramid. It fights with claws, bite and tail, and carries nothing."
   faction: ntaba
   xp: 60
   parts: {suracayl_scale: [1, 2]}
@@ -729,7 +729,7 @@ revenantKnight:
     - half_swording
 spectre:
   name: Spectre
-  blurb: "Only spells and enchanted weapons hurt it. Its scythe drinks life; its wail panics the living."
+  blurb: "Only spells and enchanted weapons hurt it. Its scythe drains life, and its wail panics the living."
   faction: grave_cult
   xp: 320
   glyph: "👻"
@@ -769,7 +769,7 @@ revenantCourt:
   group: [revenantKnight, skeleton, skeleton]
 raptor:
   name: Raptor
-  blurb: "A small, quick hunter in feathers: a sickle claw and a bite, never alone. Fast enough to get round the line; thin-skinned."
+  blurb: "A small, quick hunter in feathers: a sickle claw and a bite, never alone. It is fast enough to get round the line, but thin-skinned."
   faction: wilds
   xp: 25
   parts: {raptor_claw: [0, 1]}
@@ -786,7 +786,7 @@ raptor:
 raptorPack: {name: Raptor pack, blurb: Three raptors., group: [raptor, raptor, raptor]}
 alligator:
   name: Alligator
-  blurb: "Lies still in the sewer water, then seizes one victim and rolls with it, crushing (as the constrictor). Thick hide; slow on land."
+  blurb: "Lies still in the sewer water, then seizes one victim and rolls with it, crushing (as the constrictor). It has a thick hide and moves slowly on land."
   faction: wilds
   xp: 60
   parts: {gator_hide: 1}
@@ -1152,7 +1152,7 @@ clockworkGnome:
   feats: {}
 clockworkSpider:
   name: Bronze clockwork spider
-  blurb: "Bronze, dog-sized, ticking. Built to run the narrow seams; bites like a pick."
+  blurb: "Bronze, dog-sized, ticking. Its makers built it to run the narrow seams, and it bites like a pick."
   faction: deep_gnomes
   xp: 45
   parts: {clockwork_gear: 1}
@@ -1246,7 +1246,7 @@ fireGiantWarlord:
   feats: {power_swing: 1, shield_breaker: 1, toughness: 3}
 fireGiantWizard:
   name: Fire giant wizard
-  blurb: "Crimson robes, a staff of black iron and violet crystal. The old fire magic — a shadow of what it was, and still enough."
+  blurb: "Crimson robes, a staff of black iron and violet crystal. It casts the old fire magic, weaker than it was and still deadly."
   faction: fire_giants
   xp: 360
   parts: {giant_blood: [1, 2]}
@@ -1821,7 +1821,7 @@ gnollDaughter:
   craft: average
 gnollCarrier:
   name: Gnoll carrier
-  blurb: "A grown male, thin, fed last. A hide-scraper for a weapon. Would rather talk; will fight if a daughter is watching."
+  blurb: "A grown male, thin, fed last. A hide-scraper for a weapon. He prefers talking, but he fights if a daughter is watching."
   faction: carriers
   xp: 15
   parts: {}
@@ -1896,7 +1896,7 @@ tollBreaker:
 # ---- Lost temple (docs/world/dungeons/lost_temple.md). Breath (Statues inert between surges) not built: awake always.
 breathingStatue:
   name: Breathing Statue
-  blurb: "A hollow guardian of clay, driven by the temple's steam through pipes and hide bladders. Blades skid; hammers and picks crack it. Slow."
+  blurb: "A hollow guardian of clay, driven by the temple's steam through pipes and hide bladders. Blades skid off it, hammers and picks crack it, and it moves slowly."
   faction: grave_cult
   xp: 90
   parts: {golem_clay: [0, 1]}
@@ -2193,7 +2193,7 @@ mujugaziRider:
   craft: average
 saltCrab:
   name: Salt crab
-  blurb: "A crab the size of a shield, white as the pans. Lies in the brine pools; pincers that crack a shin."
+  blurb: "A crab the size of a shield, white as the pans. It lies in the brine pools, and its pincers crack a shin."
   faction: wilds
   xp: 30
   parts: {beetle_chitin: [0, 1]}
@@ -2242,7 +2242,7 @@ saltMummy:
   policy: {grappler: true}
 slayerNine:
   name: One of the Nine
-  blurb: "A slayer of the First Slain, salt-mummified in a niche beside the bones. A stone spear that once killed a dragon. Back at dawn."
+  blurb: "A slayer of the First Slain, salt-mummified in a niche beside the bones. It carries a stone spear that once killed a dragon, and it rises again at dawn."
   faction: slayers_nine
   xp: 200
   tier: 4
@@ -2257,7 +2257,7 @@ slayerNine:
   feats: {}
 brineWarden:
   name: Brine warden
-  blurb: "A salt golem the Mujumbua priests set on the tomb floor: rock salt and old iron. Blades and fire do nothing; a hammer splits it."
+  blurb: "A salt golem the Mujumbua priests set on the tomb floor: rock salt and old iron. Blades and fire do nothing to it, but a hammer splits it."
   faction: slayers_nine
   xp: 140
   parts: {golem_stone: [1, 2]}
@@ -2322,7 +2322,7 @@ looter:
   craft: average
 skorpikis:
   name: Skorpikis
-  blurb: "A scorpion-bodied hunter of the buried houses, the size of a pony. Pincers hold; the tail does the rest."
+  blurb: "A scorpion-bodied hunter of the buried houses, the size of a pony. Its pincers hold you while the tail stings."
   faction: wilds
   xp: 70
   tier: 3
@@ -2399,7 +2399,7 @@ shelfWight:
   feats: {}
 plagueWailer:
   name: Plague wailer
-  blurb: "A spectre of the Plague Layer: what the fevers of Keepings 9 and 10 left. Blades and hammers half find it; its wail panics the living."
+  blurb: "A spectre of the Plague Layer: what the fevers of Keepings 9 and 10 left. Blades and hammers do half damage to it, and its wail panics the living."
   faction: grave_cult
   xp: 120
   tier: 2
@@ -2415,7 +2415,7 @@ plagueWailer:
 # ---- Shegambea (docs/world/dungeons/shegambea.md): the pack, the city's dead, the bone guard.
 werewolf:
   name: Werewolf
-  blurb: "One of Ishamar's clearers, cursed in 9730: a wolf the size of a man, Emagrip steel still on a cord round its neck. Silver hurts it; little else for long."
+  blurb: "One of Ishamar's clearers, cursed in 9730: a wolf the size of a man, Emagrip steel still on a cord round its neck. Silver hurts it, and little else hurts it for long."
   faction: wilds
   xp: 120
   tier: 3
@@ -2430,7 +2430,7 @@ werewolf:
   feats: {}
 cityDead:
   name: City dead
-  blurb: "One of Shegambea's nine thousand dead, hide gone dark and soft in the rain. Courteous, slow, frail alone; a street of them is not."
+  blurb: "One of Shegambea's nine thousand dead, hide gone dark and soft in the rain. Courteous, slow and frail alone, but dangerous by the streetful."
   faction: grave_cult
   xp: 15
   parts: {bone_dust: [1, 2]}
@@ -2608,7 +2608,7 @@ snowElemental:
   feats: {}
 whiteDragon:
   name: Mueluzhulu, the White
-  blurb: "Vast and heavy-shouldered; white scales shading to glacier-blue; a crown of pale gold horns; eyes a hot, fevered red. When it breathes, the air rings."
+  blurb: "Vast and heavy-shouldered, with white scales shading to glacier-blue, a crown of pale gold horns, and hot, fevered red eyes. When it breathes, the air rings."
   faction: wilds
   xp: 2000
   parts: {dragon_scale: [2, 4]}
@@ -2658,7 +2658,7 @@ motherOfHorns:
   feats: {power_swing: 1, toughness: 4}
 patientNecromancer:
   name: Patient necromancer
-  blurb: "One of Venril's living servants, in grey, digging the Tithe Road toward the Mother's art. Speaks softly; raises what it kills."
+  blurb: "One of Venril's living servants, in grey, digging the Tithe Road toward the Mother's art. It speaks softly and raises what it kills."
   faction: grave_cult
   xp: 120
   tier: 1

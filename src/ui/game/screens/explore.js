@@ -156,7 +156,7 @@
   function toggleSneak(game) {
     const ex = game.world.explore;
     ex.sneak = !ex.sneak;
-    World.logLine(game.world, ex.sneak ? 'You move quietly (slower). Heavy armor will still ring.' : 'You walk normally.', 'info');
+    World.logLine(game.world, ex.sneak ? 'You move softly and slowly. Heavy armor still rings.' : 'You walk normally.', 'info');
     game.render();
   }
 

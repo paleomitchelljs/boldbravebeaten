@@ -435,7 +435,7 @@
     for (const l of enc.log.slice(prev.log)) {
       const id = who(l.text);
       if (!id) continue;
-      if (l.cls === 'defend') { const verb = (l.text.slice(chars[id].name.length + 1).split(' ')[0] || ''); if (DEFEND[verb]) mv.popup(id, /SHATTERS|BREAKS|destroyed/.test(l.text) ? 'Shield broken' : DEFEND[verb], '#9fd1ff', delay[id] != null ? delay[id] : last); }
+      if (l.cls === 'defend') { const verb = (l.text.slice(chars[id].name.length + 1).split(' ')[0] || ''); if (DEFEND[verb]) mv.popup(id, /shield shatters|power blow breaks it|shield breaks|destroyed/.test(l.text) ? 'Shield broken' : DEFEND[verb], '#9fd1ff', delay[id] != null ? delay[id] : last); }
       else if (l.cls === 'fizzle' && /astray|illusion/.test(l.text)) mv.popup(id, 'Miss', '#cfd6da', last);
     }
     // Numbers: stamina for those struck, wounds and falls for anyone.
