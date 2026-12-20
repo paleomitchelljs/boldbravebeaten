@@ -141,7 +141,7 @@ const thingText = (th) => {
     case 'stage': return `${questRef(th.quest)}, stage ${th.i + 1}`;
     case 'start': return 'the start of the game';
     case 'peace': return `${placeRef(th.place)}: the ${tex(th.enc)} fight ended without blood`;
-    case 'good': return `the ${tex(goodName(th.good))}${goodFrom[th.good] ? ' (' + [...goodFrom[th.good]].join('; ') + ')' : ''}`;
+    case 'good': return `${tex(goodName(th.good))}${goodFrom[th.good] ? ' (' + [...goodFrom[th.good]].join('; ') + ')' : ''}`;
     default: return '';
   }
 };
