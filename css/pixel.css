@@ -449,6 +449,7 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 .pan-pad .pan-btn { padding: 0; font-size: 0.8rem; line-height: 1; min-height: 0; background: rgba(10, 15, 19, 0.82); }
 .pan-pad .n { grid-column: 2; grid-row: 1; } .pan-pad .w { grid-column: 1; grid-row: 2; } .pan-pad .c { grid-column: 2; grid-row: 2; }
 .pan-pad .e { grid-column: 3; grid-row: 2; } .pan-pad .s { grid-column: 2; grid-row: 3; }
+.pan-pad .auto { grid-column: 3; grid-row: 3; font-size: 0.55rem !important; letter-spacing: 0; } .pan-pad .auto.on { color: var(--brass); border-color: var(--brass); }
 .pan-pad.off .c { color: var(--brass); }
 .stage.clean .pan-pad { display: none; }
 

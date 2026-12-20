@@ -1,5 +1,5 @@
 /*
- * Exploring: the dungeon seen from above. Arrow keys or WASD walk, a click on a square walks there, a click on
+ * Exploring: the dungeon seen from above. Arrow keys or WASD walk (R: auto move, a direction walks on until changed), a click on a square walks there, a click on
  * a person or thing next to you deals with it, a click on a party member opens their sheet. Everything else is
  * an icon with a tooltip; prompts are small cards over the map.
  */
@@ -116,6 +116,35 @@
     };
     next();
     return true;
+  }
+
+  // Auto move (game.ui.auto): with it on, a direction walks that way, a step every STEP_MS, until another direction,
+  // auto move turned off, a click elsewhere, or anything that stops a walk (a wall, a prompt, an overlay).
+  function autoWalk(game, d) {
+    stopWalk(game);
+    const run = { timer: null };
+    game.ui.walk = run;
+    const next = () => {
+      if (game.ui.walk !== run || !game.ui.auto || game.screen !== 'explore' || game.overlay) { if (game.ui.walk === run) game.ui.walk = null; return; }
+      const moved = step(game, d);
+      if (game.ui.walk !== run) return;
+      if (!moved || game.ui.prompt) { game.ui.walk = null; return; }
+      run.timer = setTimeout(next, STEP_MS);
+    };
+    next();
+  }
+
+  // A direction from the keys or the pad: one step, or with auto move on, a walk that way.
+  function press(game, d) {
+    stopWalk(game);
+    if (game.ui.auto) autoWalk(game, d); else step(game, d);
+  }
+
+  function toggleAuto(game) {
+    game.ui.auto = !game.ui.auto;
+    if (!game.ui.auto) stopWalk(game);
+    toast(game.ui.auto ? 'Auto move on' : 'Auto move off');
+    game.render();
   }
 
   function interact(game) {
@@ -540,11 +569,13 @@
   };
 
   // A pad to walk by on a touch screen (F18; css shows it only for a coarse pointer): a step a tap, as the arrow keys;
-  // the middle deals with what is in front, as F.
+  // the middle deals with what is in front, as F; the corner turns auto move on and off, as R.
   function walkPad(game) {
-    const b = (label, aria, dir, cls) => h('button', { class: 'pan-btn ' + cls, type: 'button', 'aria-label': aria, title: aria, onclick: () => { stopWalk(game); if (dir == null) interact(game); else step(game, dir); } }, label);
+    const b = (label, aria, dir, cls) => h('button', { class: 'pan-btn ' + cls, type: 'button', 'aria-label': aria, title: aria, onclick: () => { if (dir == null) { stopWalk(game); interact(game); } else press(game, dir); } }, label);
+    const on = !!game.ui.auto;
     return h('div', { class: 'pan-pad walk-pad', role: 'group', 'aria-label': 'Walk' },
-      b('▲', 'North', 0, 'n'), b('◀', 'West', 3, 'w'), b('✋', 'Deal with what is in front', null, 'c'), b('▶', 'East', 1, 'e'), b('▼', 'South', 2, 's'));
+      b('▲', 'North', 0, 'n'), b('◀', 'West', 3, 'w'), b('✋', 'Deal with what is in front', null, 'c'), b('▶', 'East', 1, 'e'), b('▼', 'South', 2, 's'),
+      h('button', { class: 'pan-btn auto' + (on ? ' on' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': 'Auto move (R)', title: 'Auto move (R)', onclick: () => toggleAuto(game) }, 'Auto'));
   }
 
   // ---- Keys ---------------------------------------------------------------------------------------------------------
@@ -557,8 +588,8 @@
       if (document.querySelector('#modal-root .modal-backdrop')) return;
       const k = e.key.toLowerCase();
       const dir = { w: 0, arrowup: 0, d: 1, arrowright: 1, s: 2, arrowdown: 2, a: 3, arrowleft: 3 }[k];
-      if (dir != null) { e.preventDefault(); stopWalk(game); step(game, dir); return; }
-      const map = { f: () => interact(game), ' ': () => interact(game), x: () => search(game), c: () => camp(game), h: () => toggleSneak(game), m: () => game.openOverlay('map'), v: () => Bits.toggleCleanMap(game), escape: () => { stopWalk(game); if (game.ui.prompt && !locked(game)) { game.ui.prompt = null; game.render(); } } };
+      if (dir != null) { e.preventDefault(); if (!e.repeat || !game.ui.auto) press(game, dir); return; }
+      const map = { f: () => interact(game), ' ': () => interact(game), x: () => search(game), c: () => camp(game), h: () => toggleSneak(game), m: () => game.openOverlay('map'), r: () => toggleAuto(game), v: () => Bits.toggleCleanMap(game), escape: () => { stopWalk(game); if (game.ui.prompt && !locked(game)) { game.ui.prompt = null; game.render(); } } };
       if (map[k]) { e.preventDefault(); map[k](); return; }
       const n = Number(k);
       if (n >= 1 && n <= 9) { const b = document.querySelectorAll('.screen-explore .popcard button.act')[n - 1]; if (b) { e.preventDefault(); b.click(); } return; }
@@ -583,5 +614,5 @@
     });
   }
 
-  UI.ExploreActions = { step, walkTo, interact, search, viewShape };
+  UI.ExploreActions = { step, walkTo, interact, search, viewShape, press, toggleAuto };
 })(globalThis.BBB);
