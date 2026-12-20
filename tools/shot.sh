@@ -1,7 +1,7 @@
 #!/bin/sh
 # Screenshot the game in headless Chrome, after running some JavaScript in the page (BBB is the game).
 #   tools/shot.sh out.png "Game.newGame(BBB.World.presetParty()); Game.travel({to: 'temple_court', arrive: '<'});"
-# SIZE=w,h sets the window (default 1280,900), e.g. SIZE=500,860 for a phone (headless Chrome will not go narrower than 500).
+# BUDGET=ms of virtual time (default 10000; more for a big window). SIZE=w,h sets the window (default 1280,900), e.g. SIZE=500,860 for a phone (headless Chrome will not go narrower than 500).
 # CHROME=path picks the browser (default: Google Chrome on a Mac, else the pre-installed Chromium, else chromium on PATH).
 # Serves this folder on port 8765 (starts a server if none is there). Its temporaries (a page and a script, named by
 # the process id so shots can run side by side) go in tmp/shot/, which git ignores, and are removed after, even on a
@@ -24,5 +24,5 @@ trap 'rm -rf "$prof" "$tmp/$$.html" "$tmp/$$.js"' EXIT
 # Runs once the content is in (polled; a fixed wait lost the race on big windows), at least 1.5 s after load.
 printf '(function go(t) { const ok = window.BBB && BBB.UI && BBB.UI.Game && BBB.Content && BBB.Content.world && BBB.Content.world.places && Object.keys(BBB.Content.world.places).length; if (!ok || t < 1500) return setTimeout(() => go(t + 250), 250); const Game = BBB.UI.Game; %s; Game.render(); })(0);\n' "$js" > "$tmp/$$.js"
 { echo '<!doctype html>'; echo '<base href="/">'; tail -n +2 index.html; echo "<script src=\"$tmp/$$.js\"></script>"; } > "$tmp/$$.html"
-"$CHROME" --headless=new --disable-gpu --no-sandbox --user-data-dir="$prof" --window-size="${SIZE:-1280,900}" --virtual-time-budget=10000 --screenshot="$out" "http://localhost:8765/$tmp/$$.html" 2>/dev/null
+"$CHROME" --headless=new --disable-gpu --no-sandbox --user-data-dir="$prof" --window-size="${SIZE:-1280,900}" --virtual-time-budget="${BUDGET:-10000}" --screenshot="$out" "http://localhost:8765/$tmp/$$.html" 2>/dev/null
 echo "$out"

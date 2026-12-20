@@ -20,6 +20,10 @@ Rewritten 2026-11-30 (PLAN 3.9). History: `git log -- docs/world/METHOD.md`.
 1. Terrain classes: region by smoothed biome shares under a domain warp; highland above `terrain.upland`; escarpment
    rim; relief tiers (hill, mountain, ledge, summit; `terrain.relief` km); rivers (Strahler ≥ 3) and lakes; swamp on low, flat, wet land;
    dry grass by aridity; canopy in 2 × 2 masses only.
+1b. Tiers (`tiers:`, the east): height cut into steps on 2x2 blocks; risers are cliffs (terrace edges topped with the
+   level's ground, `tools/terrace.py`), north-only drops walkable slopes; ramps every `ramp.gap` blocks (some left
+   out); small tops no ramp reaches are bare granite peaks. Terrace edges set by block before the settle loop; short
+   pieces become slopes. One-way drops (rope posts) laid after the roads.
 2. Canyons: passes and gorges carved into raised rock, sealed.
 3. Sites: stamps (towns from `makeTown` or a plan, mazes, marks), `fitLand` under each, `town.margin` of plain ground.
 4. `keep:` places copied from the old output; `bands:` (snow, glacier, ice, coast dunes, salt, cenotes, sinkholes;

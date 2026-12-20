@@ -288,6 +288,15 @@ game:
     "▩": {name: Sandstone, wall: true, tile: mesa, color: "#8a4a2a"}
     # The open world (assets/world/w1-layout.yaml): dry, bare ground on the plateau (the canyon's soil).
     "∴": {name: Dry ground, tile: soil, color: "#c8a878"}
+    "⊼": {name: Terrace edge, wall: true, tile: terr-grass, color: "#5a6a3a"}
+    "⊻": {name: Terrace edge, wall: true, tile: terr-dry, color: "#9a8a4a"}
+    "⊽": {name: Terrace edge, wall: true, tile: terr-dirt, color: "#6a5646"}
+    "⋏": {name: Terrace edge, wall: true, tile: terr-lava, color: "#4e4452"}
+    "⋎": {name: Terrace edge, wall: true, tile: terr-sand, color: "#c8a878"}
+    "⌆": {name: Terrace edge, wall: true, tile: terr-snow, color: "#d8e4ea"}
+    "⌅": {name: Terrace edge, wall: true, tile: terr-floor, color: "#4a3a28"}
+    "⌤": {name: Terrace edge, wall: true, tile: terr-moss, color: "#4a6a2a"}
+    "⍓": {name: Terrace edge, wall: true, tile: terr-red, color: "#9a6a40"}
     # The open world's own grounds (data/tilesets.yaml w1): rivers apart from lakes (reeds along their banks), the
     # jungle's dark swamp water, bog in the grassland, beach and desert sand, the jungle floor, dry grass, the jungle's
     # rises and mossy crags, the black basalt of a caldera's rim and the red rock of the labyrinth and the desert.

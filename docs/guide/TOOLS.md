@@ -17,6 +17,8 @@
 ## World
 - `node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json]` -> `data/outdoors.yaml`,
   `assets/world/w1-gaps.md`. Method: `docs/world/METHOD.md`.
+- `~/.venvs/worldsim/bin/python -I tools/terrace.py`: terrace-edge sheets (`ov/terr-*.png`: the granite cliff topped with a ground's fill) for worldgen `tiers`.
+- `tools/bigshot.sh PLACE X Y OUT.png [COLS ROWS]`: a wide in-game view (default 45×31 squares), cropped to the map. `BUDGET=ms` on `tools/shot.sh` for big windows.
 - `~/.venvs/worldsim/bin/python tools/w1plan.py`: region plan types per cell (bible GIS, local) -> `assets/world/w1-plan.csv`; then worldgen.
 - `node tools/worldpage.js w.json out.html`: the world preview page (`--json` of worldgen; reference
   `notes/bible/gis/preview-ref.json`, local; register from `OVERWORLD.md`). Template `tools/worldpage.html`.
