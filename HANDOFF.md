@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 9e505cda
+Last updated at commit: 9f0f8713
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
 `docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
@@ -30,7 +30,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
    credits kept for re-rolls after P16.
 6. Action grid, autopilot, auto aim, phone pass, compact pane built: wait on P11, then N7's companion AI pass.
 7. Action bar built 2026-12-19 (`docs/melee/ACTION-BAR.md`): wait on P21 (the user plays it); then A8 (a bar outside fights).
-8. Region plan built into worldgen 2026-12-19 (`plan:` in `w1-layout.yaml`; `region_plan.tex` section 5): wait on P22 (the user looks at the world); then the not-built items there (lava pools, oasis strips, shore sand).
+8. Region plan and tiers built into worldgen 2026-12-19 (`plan:`, `tiers:` in `w1-layout.yaml`): wait on P22, P23 (the user looks: `tools/bigshot.sh`); then the High Road pass in tiers, oasis strips, lava pools.
 
 ## Tracks
 | Track | Build | State |
