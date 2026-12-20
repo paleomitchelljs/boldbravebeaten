@@ -2698,7 +2698,7 @@
           const k = await knockdownCheck(roller, a, t, (C.rank(a, 'trip') ? CONFIG.maneuver.tripFeatBonus : 0) + (kd ? kd.bonus : 0), 'Knockdown');
           if (k.margin >= (kd ? kd.margin : CONFIG.maneuver.kickKnockdownMargin)) {
             knockDown(enc, t);
-            log(enc, `${t.name} goes down prone (${k.a} vs ${k.b}).`, 'hit');
+            log(enc, `${t.name} falls prone (${k.a} vs ${k.b}).`, 'hit');
           }
         }
         return;

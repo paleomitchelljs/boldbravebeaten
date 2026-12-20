@@ -749,7 +749,7 @@ old_tally:
       tag: stories
       text: "(He listens with his eyes shut, fingers moving. When you finish he ties a knot.) Good. True, mostly. Now ask me something."
     - id: wardens
-      label: "Who met murder on this road?"
+      label: "Who did they murder on this road?"
       need: 3
       kind: info
       requires: {flag: told_tally}
@@ -3280,7 +3280,7 @@ asmshara:
   greeting: "Forty here, and every one chose it. Speak low."
   topics:
     - {id: fever, label: "Where does the fever come from?", need: 4, kind: quest, starts: fever_road, text: "From under the dunes, they say, from the old Keepings. From Omomi, before the sea took it. From the beds under this hall. I would like to know which, before I nurse another."}
-    - {id: why, label: "Why do they come here?", need: 1, kind: info, text: "Because nobody here goes. They die, and they stay. Do you believe in the Long Peace? They will each ask you."}
+    - {id: why, label: "Why do they come here?", need: 1, kind: info, text: "Because nobody here leaves. They die, and they stay. Do you believe in the Long Peace? They will each ask you."}
     - {id: gardens, label: "What is below?", need: 6, kind: secret, requires: {flag: sg_heir_named}, once: true, sets: [sg_gardens_known], text: "The Fever Gardens. The stair is behind the hall. I tell myself the fever is a mercy. I heard him name his heir just now, and he has never forgiven anyone. Go down, if you mean to."}
 sg_dying:
   name: One of the forty

@@ -1316,7 +1316,7 @@
     if (u.cure === 'poison') {
       if (!conds.some((x) => POISONS.includes(x.key))) return { ok: false, reason: 'Not poisoned.' };
       if (apply) c.status.conds = conds.filter((x) => !POISONS.includes(x.key));
-      return { ok: true, line: `${c.name} comes clean` };
+      return { ok: true, line: `${c.name} is clean again` };
     }
     return { ok: false, reason: 'Nothing to drink it for.' };
   }

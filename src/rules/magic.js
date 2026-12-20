@@ -606,7 +606,7 @@
       const k = await contest(roller, caster, target, 'STR', 'knockdown');
       if (!k.resisted) {
         target.status.prone = true;
-        logger(enc)(`${target.name} goes down flat (${k.a} vs ${k.b}).`, 'hit');
+        logger(enc)(`${target.name} falls flat (${k.a} vs ${k.b}).`, 'hit');
       }
     }
   }
