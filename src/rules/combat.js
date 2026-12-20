@@ -2312,7 +2312,7 @@
     const big = G2.bigMargin;
     const L = linkOf(a);
     const withT = L && L.partner === t.id;
-    const fizzle = (why) => log(enc, `${a.name}'s ${ACTIONS[d.type].name.toLowerCase()} fizzles (${why}).`, 'fizzle');
+    const fizzle = (why) => log(enc, `${a.name}'s ${ACTIONS[d.type].name.toLowerCase()} fails (${why}).`, 'fizzle');
     const show = (o) => `(${o.a} vs ${o.b})`;
     if (d.type === 'clinch') {
       if (L || linkOf(t)) return fizzle('someone is already tangled up');
@@ -2484,7 +2484,7 @@
     if (ATTACK_TYPES.includes(d.type)) {
       if (!t) return;
       if (!d.targetWasDown && !C.isActive(t)) {
-        log(enc, `${a.name}'s ${d.type === 'strike' ? d.option.label : d.type} fizzles, because ${t.name} is already down.`, 'fizzle');
+        log(enc, `${t.name} is already down.`, 'fizzle');
         if (d.type === 'strike') await sweepOn(enc, chars, a, t, d, io, posAtStart, 'passes over');
         return;
       }
@@ -2495,16 +2495,16 @@
       const distance = dist(posAtStart[d.actor], posAtStart[d.target]);
       const label = d.type === 'strike' ? d.option.label : d.type;
       if (distance > (band.maxRange != null ? band.maxRange : band.reach)) {
-        log(enc, `${a.name}'s ${label} fizzles, because ${t.name} is out of reach.`, 'fizzle');
+        log(enc, `${t.name} is out of reach.`, 'fizzle');
         return;
       }
       if (distance < (band.minRange || 1)) {
-        log(enc, `${a.name}'s ${label} fizzles, because ${t.name} is too close.`, 'fizzle');
+        log(enc, `${t.name} is too close.`, 'fizzle');
         return;
       }
       const inHand = d.option && (d.option.offhand ? (C.offhandWeapon(a) || {}).id === d.option.weaponId : a.wield === d.option.weaponId);
       if (d.type === 'strike' && d.option.weaponId && !d.option.natural && (!inHand || a.status.dropped.includes(d.option.weaponId))) {
-        log(enc, `${a.name} no longer holds that weapon; the strike fizzles.`, 'fizzle');
+        log(enc, `${a.name} no longer holds that weapon.`, 'fizzle');
         return;
       }
       if (d.type === 'strike' && d.option.ranged && d.option.weaponId && !d.option.natural) {
@@ -2735,7 +2735,7 @@
       case 'readIntent': {
         if (!t || !C.isActive(t)) break;
         const R = CONFIG.social;
-        if (dist(posAtStart[a.id], posAtStart[t.id]) > R[d.type].range) { log(enc, `${a.name}'s ${ACTIONS[d.type].name.toLowerCase()} fizzles, because ${t.name} is too far.`, 'fizzle'); break; }
+        if (dist(posAtStart[a.id], posAtStart[t.id]) > R[d.type].range) { log(enc, `${t.name} is too far.`, 'fizzle'); break; }
         if (d.type === 'bait') {
           const o = await opposed(roller, a, Math.floor(C.attr(a, 'CHA') / 2) + feintScore(a), 'Bait', t, Math.floor(C.attr(t, 'WIS') / 2) + readScore(t), 'See through it');
           if (o.margin > 0) {
