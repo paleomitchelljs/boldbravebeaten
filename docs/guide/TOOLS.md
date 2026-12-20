@@ -12,6 +12,7 @@
 - Editors: `node tools/editor.js [--port 8790] [--no-open]` opens `editor.html` in Chrome (127.0.0.1). Map: an overworld cell or a dungeon in the game's renderer; paint, rect, fill, pick, erase decor, new decor, legend letters; saves the place's `map` and `legend` (an outdoors place joins the layout's `keep`). Characters: NPCs, townsfolk, foes, monsters, heroes, recruits: sprite, fields, the body built at a level; saves changed fields only (`src/data/yamledit.js`). Review with `git diff`.
 - `node tools/bundle.js`: `data/bundle.js` for opening from disk.
 - `tools/shot.sh out.png "<js>"`: headless Chrome (runs the js once the content is in). Cloud: `node tools/shot-pw.js out.png "<js>"` (`SIZE=w,h`).
+- `node tools/questguide.js [out.tex]`: the dialogue and quest guide (default `notes/questguide/guide.tex`, local): every quest traced through its flags to its people, places, journeys, fights and items; quest links; all dialogue; places; items; flag index. Build: `lualatex guide.tex` twice (in `/Library/TeX/texbin`).
 - `tools/questbook.sh [pdf | shots names...]`: quest booklets (`notes/questbooks/`, local): shots, crop (`tools/questcrop.py`), `latexmk`. TeX in `/Library/TeX/texbin`.
 
 ## World
