@@ -15,7 +15,10 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
-0. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
+0. Art revision (`docs/world/ART-REVISION.md`, the user 2026-12-20: tiling seams, small village houses, flat towns and walls):
+   do T1-T7 (free: `tools/seams.js`, plan pairs, sites on the fill, region leftovers, patch shape, road verges, re-census
+   and shots); D1's default (interim pairs) unless the user says otherwise. G, V, B, W wait on the hold, the refill and D4.
+0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
    XP 200 and split, Arvir dropped, Sharjavar and Moelra re-laid, blurbs, §6 levels, 6.7 closed, R22, F17). Each is its own
    commit; revert any not wanted. P19 (cold) and P8's new lines (bobbing, phone tree/orders/reaction card, walk pad,
    fight camera) want a real browser.

@@ -32,6 +32,7 @@ Every doc, by category. Add new docs here.
 | `docs/world/ZONES.md` | EQ zone redesign (2026-12-16): zone to slots, grounds, props, density. |
 | `docs/world/region_plan.tex` | Region plan (2026-12-19, LaTeX): W1 terrain map by region from the bible GIS, 14 EQ-modelled terrain types, tiles, transitions, slot table. |
 | `docs/world/EQ-DUNGEONS.md` | EQ dungeon redraws (2026-12-17): zone to dungeon, tools, quests, linking narratives. |
+| `docs/world/ART-REVISION.md` | Art revision (2026-12-20): ground seams, ground families, village and town buildings, city walls; order, budget, decisions. |
 | `docs/world/ART-IMPROVEMENT.md` | Art improvement plan (brief 2026-12-08): ground, cliffs, towns, renderer; items, budget, log. |
 | `assets/wip/pass2/README.md` | Tile pass 2 (ART.md 18): ids, log, what is wired. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |

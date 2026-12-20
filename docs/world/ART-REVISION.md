@@ -1,0 +1,125 @@
+# Art revision (ground seams, villages, towns, walls)
+
+The user, 2026-12-20: tiling "profoundly busted" (bz_8_9 shots: many grounds in close proximity); village buildings
+too small; town buildings and walls are "giant flat rectangles with smaller flat rectangles substituting for detail".
+Builds on `ART-IMPROVEMENT.md` (Standards, QA, Decisions still hold). Paid phases wait on the art hold (the user's
+new guidelines) and the 2026-12-24 refill. Phase 0 is free.
+
+**Session use:** first open item in "Order"; do it; set its State; Log line (date, item, spend, result).
+
+## Diagnosis (2026-12-20)
+Measured by one-off scripts over `data/outdoors.yaml` and the w1 sheets; T1 makes them a tool.
+
+| # | Fault | Measure | Cause |
+|---|---|---|---|
+| 1 | Third-ground seams | 46% of ground edges in the open world (30,689) have no sheet for their pair | Every w1 ground has one sheet, nearly all "over grass". A pair with no sheet draws the nearest sheet's lower ground (grass, savanna, ash) as a strip between them: the green halos round dry grass on frozen dirt |
+| 2 | Plan pairs that can't meet | 5 of 12 plan types: KD savanna/soil, FB sand/badlands, RC badlands/sand, DL dreaddirt/savanna, LS lavarock/crust | `plan.types` chose fill and patch by look, not by sheets |
+| 3 | Grass boxes | Isdi's outskirts, every village off grassland | Sites stamp the region's grass; the plan pass skips stamped squares (FIX). Square outline |
+| 4 | Grass road seams | Road (`path`) has one sheet, over grass | Every road through a non-grass fill |
+| 5 | Region leftovers | Jungle floor, moss, hill, jhill in ~half the busy views | Stamped, PLAIN, woods and hill squares keep region letters under the plan |
+| 6 | Blocky patches | L-shapes, one-square necks (bz_8_9 shot 1) | Thresholded noise on whole squares; no smoothing after the `clear` cut and road cuts |
+| 7 | Rock reads as paving | `crag` (canyon rock) grey slabs (P14) | Plateau tile is flagstone-like at scale |
+| 8 | Grounds per view | 11x16 views: median 3, p90 6, max 12 (plan's aim: fill, patch, road) | 1-6 together |
+| 9 | Small village houses | longhut 150x140, cottage 136x121, hu_inn 119x113: ~2 squares; a hero is ~1.4 squares tall | Front-view props from early packs, drawn 1:1 |
+| 10 | Flat towns | Kit buildings: one roof plane of repeated tile, one wall plane of repeated brick, 2-3 small window rects; walls a 2-square brick band (Isdi, Iitanii shots, `artpass/shots/eqb1`) | `tools/buildings.py` lays kit pieces round a footprint and nothing else: no massing, eaves, ridge light, trim, base, weathering, clutter |
+
+## Aims
+| Aim | Test |
+|---|---|
+| Every pair that touches has art | `seams.js`: 0 sheetless pairs, bar a listed allowlist (water joins the renderer cuts) |
+| Few grounds a view | p90 ≤ 4, max ≤ 6 in 11x16 views (road and water not counted) |
+| Patches read as land, not tiles | No patch under 8 squares, no neck under 2 wide, no straight run over 6 squares |
+| Buildings at figure scale | A one-storey house's eaves ≥ 1.5 heroes high; footprint ≥ 3x2 squares; a hero beside a door reads as able to walk in |
+| Buildings read as built | Every building: roof lit by one light (upper left), eave shadow, trim at corners and base, varied openings, ground contact. No facade a flat repeat over 3 squares |
+| Walls read as fortifications | Towers at corners and every 8-12 squares, crenellated walk, plinth, staining; gates as gatehouses |
+
+## Order
+State: open, doing, done, dropped (reason in Log).
+
+### T: ground seams, free (code and data; now)
+| # | Item | State |
+|---|---|---|
+| T1 | `tools/seams.js`: per open place, sheetless ground pairs (count, squares) and the grounds-per-view census (11x16; median, p90, max, worst views). In `validate.js` as a warning; an error once T and G are done | open |
+| T2 | Worldgen refuses a plan type whose fill and patch share no sheet (`plan.types`, message names the pair). Interim pairs from sheets that exist (D1): DL dreaddirt + grass or none, KD savanna + grass, FB and RC badlands over savanna, LS lavarock alone | open |
+| T3 | Sites on the fill: a village's and a town's outside ground is its type's fill; grass only inside a town's walls or as a yard the site asks for (`town.yard`). Site outline rounded by noise, not a box | open |
+| T4 | Region leftovers to the plan: stamped open squares, PLAIN, hills (`hill` by type, done for some) and woods' floor take the plan type's grounds | open |
+| T5 | Patch shape: after `pick`, close then open (3x3, two passes) on each patch mask; drop patches under `minPatch`; patches clear of roads by 2 (so road meets fill only) | open |
+| T6 | Road ground by type (`plan.types.<t>.road`): the road letter whose sheet is over the fill; where none exists yet, a 1-square grass verge each side as a deliberate strip (decor-edged), until G2 | open |
+| T7 | Re-census, shots at the bz_8_9 spots and `spots.txt`; send the user before and after | open |
+
+### G: ground family, paid (after the hold; pro flat sets, 25 each)
+Each plan type is a family: fill, patch, road, verge, town yard. Every pair in a family that touches gets a sheet,
+chained to the fill so the fill is one tile everywhere (Standards: chaining, cut edges). Sets made pro, 64 px,
+`boundary_amplitude` 0.15-0.25 (meandering edges, fault 6), style image = the fill's plain tile.
+
+| # | Item | Est. |
+|---|---|---|
+| G1 | Fill/patch pairs as planned: KD savanna/soil, FB sand/bone earth, RC badlands/sand, DL dreaddirt/dry tussock, LS lavarock/crust. Revert T2's interim pairs | 5 x 25 |
+| G2 | Road over each non-grass fill: savanna, dreaddirt, lavarock, snow, badlands, moss (sand fills keep sand roads) | 6 x 25 |
+| G3 | The census's top joins left after T (by edges; now: jhill/moss 1443, hill/savanna 869, floor/swampgrass 1129, marsh/moss 635, limestone/sand 460, leafmold/marsh 388): art for those over 300 edges, a worldgen buffer for the rest | ~6 x 25 |
+| G4 | Canyon and plateau rock (fault 7): crag top as broken rock, boulders and scree (unwalkable look), in the mountain-tier family (`ART-IMPROVEMENT.md` Mountains) | 1-2 x 25 |
+| G5 | Fill variety: 3 plain variants per new fill (`tools/plainvar.py`); per-type decor scatter (tufts, stones, litter) so no 64 px repeat shows | ~15 per fill |
+| G6 | Wire, `seams.js` to 0, shots, QA (`ART-IMPROVEMENT.md` QA); merge | free |
+
+Risk: our fills were relifted after generation (`relift`, E pass), so a pro set chained on PixelLab's base tile won't
+match byte for byte. Fix in the pull: replace the set's all-fill area with our tile and dither its 8 px ring
+(`plainvar.py`'s method).
+
+### V: village buildings (decor props), paid (~1-2 a map object)
+Village and hamlet houses stay single props (legend `sprite`), made bigger and given footprints.
+
+| # | Item | Est. |
+|---|---|---|
+| V1 | Scale targets (D3). Draft: hut 3x2 squares (192x160 px), house 3x3 (192x224), longhouse 5x3 (320x224), inn 4x3 (256x256), hall 5x4 (320x320). Not `propScale` upscales: 1.5x blurs, 2x doubles the pixel and clashes with the 1:1 ground | free |
+| V2 | Footprints: a building prop blocks its footprint (anchor square + `none` squares, as kit buildings do); door square marked, path to it; worldgen site stamps leave room (lots, not single squares) | free |
+| V3 | Regenerate by culture (human, orc, froglok, saurian, sarnak, frontier timber): 3-4 houses + inn + hall each, `create_map_object` basic, 1:1 at V1's sizes, view and light per D2, muted to the ground (`bldgrade.py`) | ~40 objects |
+| V4 | Yards and clutter as decor: fences, woodpiles, gardens, drying racks, carts, well; laid per house by a village recipe (data), not hand-placed | ~20 objects |
+| V5 | Re-lay villages (hamlets ≥ 3 houses in a loose cluster with a lane; `G7` setbacks); shots; QA | free |
+
+### B: town buildings, paid and code
+From whole-building blits of kit planes to assembled buildings: massing, then roof, facade, base, contact, each a
+layer `tools/buildings.py` composes from kit textures plus a decor library.
+
+| # | Item | Est. |
+|---|---|---|
+| B1 | Massing: footprint split into a main block and wings (L, T, ell) by size; storeys vary along a street (C3 heights kept); roof ridge by the long side; neighbours differ in height or ridge | free |
+| B2 | Roof pass: two planes per gable (lit and shaded, one light upper left), hips and ridges from the kit's ridge pieces, eave overhang 8-12 px with a cast shadow on the facade, tile-course jitter and patching so no plane repeats | free |
+| B3 | Decor library per kit culture (`create_map_object` at kit scale): chimneys (3), dormers (2), windows (4 sizes, shutters, boxes), doors with surrounds and steps, awnings, signs, balconies, timber framing overlays, quoins, string courses, buttresses, downpipes, moss and grime decals | ~25 per culture x 6 |
+| B4 | Facade pass: bays by width; per bay a window or door from the library in a rhythm (ground floor different from upper); framing or quoins at corners; plinth band; grime gradient up from the base | free |
+| B5 | Ground contact: soft shadow (`mapview.js` sun already), drip line, clutter by use (crates at a store, barrels at the inn, anvil at the smithy) | free |
+| B6 | Landmarks bespoke: temple, keep, hall, guild, market hall per walked city (3-6 each) as `create_map_object` up to 400x400, footprint in the plan | ~40 objects |
+| B7 | Roof fade: a figure behind a building shows through (roof and wall alpha near the party, or an outline). Taller buildings need it (none now: `mapview.js`) | free |
+| B8 | Pilot Isdi (one street, inn square); shots beside `eqb1/isdi-in`; the user looks; then roll out by kit | free |
+
+### W: city walls, paid and code
+From the `wall_h_l|m|r`, `wall_v_n|m` band to placed pieces.
+
+| # | Item | Est. |
+|---|---|---|
+| W1 | Wall plan in `citygen.js`: the wall line as segments; towers at corners and every 8-12 squares; gates as gatehouses (2 towers + arch); the walk kept walkable on top | free |
+| W2 | Pieces per wall material (7 walls): curtain run x3 (plain, buttressed, patched), square tower, round tower, corner tower, gatehouse, wall end/breach. Face 2 squares with plinth, string course, arrow slits; crenel decor along both edges of the walk | ~9 x 7 objects |
+| W3 | Foot of the wall: talus, grass and weeds, a drain or two; top: walk boards or flags, a brazier now and then | ~6 objects |
+| W4 | Pilot Isdi's wall and gate; then the rest | free |
+
+## Budget (draft, D4)
+| Phase | Est. |
+|---|---|
+| T | 0 |
+| G | ~425 (17 sets) + variants ~75 |
+| V | ~60-120 |
+| B | ~190-230 |
+| W | ~70 |
+| Total | ~820-920, after the refill; check in at each phase's pilot |
+
+## Decisions wanted (U)
+| # | Question | Default if unanswered |
+|---|---|---|
+| D1 | Interim plan pairs now (T2: the dread steppe, Karana dry, bone field, red canyon, lava lose their designed patches until G1), or keep the plan and live with seams until G1? | interim pairs now |
+| D2 | Building view: kit view (ground at 90°, walls at 48°, as towns) for village houses too, or front 3/4 as the old props? | kit view, so towns and villages match |
+| D3 | V1 sizes | as drafted |
+| D4 | Budget for G, V, B, W after the refill | none spent until set |
+
+## Log
+| Date | Item | Spend | Result |
+|---|---|---|---|
+| 2026-12-20 | Plan written from the bz_8_9 shots, the census and the Isdi, Iitanii shots | 0 | |
