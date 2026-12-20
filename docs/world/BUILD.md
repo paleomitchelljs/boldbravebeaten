@@ -31,7 +31,7 @@ Goals: `docs/GOALS.md` "World". Open items: `docs/ISSUES.md`. Full step text to 
 | 6.10 | EQ dungeons (`EQ-DUNGEONS.md`, the user, 2026-12-17, ≤ 500): six dungeons to six EQ zones (maps, tilesets, props), a quest a zone from two ways in, three linking quests, zone book. Waits on the user's look (P18); pace on the traced maps open | doing |
 | 6.8 | EQ biome pass (`ART-IMPROVEMENT.md` E, ≤ 600): E1-E3, E7, E8 done (jungle floor, desert sand, grass, road, hill, slate, 15 objects); E4-E6, E9 open; structure F1-F3 done (groves, clean edges, building grade), F4 replaced by granite cliffs (2026-12-16), F5-F6 open | doing |
 | 6.11 | Art revision (`ART-REVISION.md`, the user 2026-12-20): planned; implementation from the 2026-12-24 refill, no stopgaps | open |
-| 6.12 | Notes (`NOTES.md`, the user 2026-12-20): `note` split into read, look, event and prop actions; 109 faulted notes rewritten, facts moved to people and writing (N1-N7, free) | open |
+| 6.12 | Notes (`NOTES.md`, the user 2026-12-20): `note` split into read, look, event and act; all 180 rewritten | done 2026-12-20 (P24: the user to look) |
 
 Per dungeon build pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks
 in 2-thick walls); interiors relinked and repopulated per the bible; maps kept unless broken; NPCs for the court;

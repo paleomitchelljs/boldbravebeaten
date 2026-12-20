@@ -33,9 +33,9 @@ faults cluster in scene text.
 | Kind | What | Title | Drawn | Fires | Rule |
 |---|---|---|---|---|---|
 | `read` | A made thing someone wrote, cut or painted: sign, inscription, ledger, letter, slate, mural, mosaic | "You read" | Its `sprite` (board, stone, book), never a loose scroll unless it is one | On facing it and acting (F), as other objects; again whenever wanted | Has `by` (who made it) and `for` (why) in data, never shown. Text is what it says, plus one line of what it is. No diaries (memory `feedback-no-diaries`) |
-| `look` | What the party sees, hears, smells here | The label | Nothing of its own | On first stepping into sight of it (as now) | Present tense; only what is in front of them now. No history, dates, customs, unseen names, hearsay without a speaker, deductions, others' opinions |
-| `event` | Something that happens to the party here | The label | Nothing | On stepping on it (as now) | Second person, what happens and what they feel; no explanation |
-| action | Something the party may do | (the facing prompt) | The thing's sprite | F, with a choice ("Pull the timbers loose", "Leave it") | A legend `act` on an existing kind (a `prop` with `act {label, text, sets}`), not a note |
+| `look` | What the party sees, hears, smells here | The label | Nothing of its own | On first stepping onto its square (as before) | Present tense; only what is in front of them now. No history, dates, customs, unseen names, hearsay without a speaker, deductions, others' opinions |
+| `event` | Something that happens to the party here | The label | Nothing | On stepping on it; `when` a condition (`{part: dusk}`) | Second person, what happens and what they feel; no explanation |
+| `act` | Something the party may do | The label | The thing's sprite; solid | Faced: `see`, then the `act` button; `text` on doing it, `after` once done | Its own legend kind (`act`), `requires` a condition |
 
 ### Where unearned facts go
 Each K fact moves to one source the party can reach, or is cut:
@@ -47,15 +47,15 @@ A clue a quest needs (`sets` read by a quest) must keep at least one source; `to
 read-never-set flags after the move.
 
 ### Engine and data steps
-| # | Step | Free |
+| # | Step | State |
 |---|---|---|
-| N1 | `read`, `look`, `event` kinds in `explore.js` (fire rules above); `act` on props via the facing prompt; titles in the UI; no scroll for `look`/`event` | yes |
-| N2 | `validate.js`: `note` is an error; `read` needs `by`, `for`, `sprite` (or `sprite: none` for writing on a wall drawn by the map); text with `(` … `)` dev notes is an error; `look` text with a date (four digits), "says", "would", "every … would" is a warning to read | yes |
-| N3 | Re-kind and rewrite the 180 by the table below, in `w1-layout.yaml` (then worldgen) and `places.yaml`. Player text to the writing style (memory `writing_style.md`) | yes |
-| N4 | New parley topics and `read` objects for moved facts; `tools/flags.js` clean | yes |
-| N5 | D rows: the unbuilt mechanics go to ISSUES §4 (not built); the text loses the note | yes |
-| N6 | Tests: a `look` shows its label; a `read` fires on F only; an action needs the choice; `tests/` for the dam and the lever | yes |
-| N7 | DATA.md: the three kinds and `act`; this doc's rules | yes |
+| N1 | `read`, `look`, `event` kinds in `explore.js` (fire rules above); `act` on props via the facing prompt; titles in the UI; no scroll for `look`/`event` | done 2026-12-20 |
+| N2 | `validate.js`: `note` is an error; `read` needs `by`, `for`, `sprite` (or `sprite: none` for writing on a wall drawn by the map); text with `(` … `)` dev notes is an error; `look` or `event` text with a date (four digits), "says" or "would" is an error | done 2026-12-20 |
+| N3 | Re-kind and rewrite the 180 by the table below, in `w1-layout.yaml` (then worldgen) and `places.yaml`. Player text to the writing style (memory `writing_style.md`) | done 2026-12-20 |
+| N4 | New parley topics and `read` objects for moved facts; `tools/flags.js` clean | done 2026-12-20 |
+| N5 | D rows: the unbuilt mechanics go to ISSUES §4 (not built); the text loses the note | done 2026-12-20 |
+| N6 | Tests: a `look` shows its label; a `read` fires on F only; an action needs the choice; `tests/` for the dam and the lever | done 2026-12-20 |
+| N7 | DATA.md: the three kinds and `act`; this doc's rules | done 2026-12-20 |
 
 All free; one commit per step, N3 by area (open world, then each dungeon group).
 
@@ -185,7 +185,22 @@ Rows not listed (70): sound; they take `read` (signs, inscriptions, ledgers, let
 128, 134, 136, 137, 144, 146, 150, 152, 162, 170), with `by`/`for` added to each `read`. Numbers are the audit's order
 (`data/outdoors.yaml` then `data/places.yaml`, legend order).
 
+## Built (2026-12-20)
+- `src/game/explore.js` (`WORDS`, `standing`, `words`; `read` and `act` in `cell`, `describe`, `act`), UI title from the
+  event, scroll only for `sprite: scroll`, standing reads and acts drawn as props (`mapview.js`).
+- `src/data/content.js`: `note` an error; `read` needs `by`, `for`, `sprite`; `act` needs `act`, `sprite`; dev notes in
+  text an error. `tests/words.test.js`.
+- All 180 rewritten in `places.yaml`, `outdoors.yaml` and `w1-layout.yaml` (its own `on` letters kept).
+- Differences from the table: each "look + read" split became one entry (a `read` whose first line says what the thing
+  is, or a `look` with the writing cut); no new map squares. Moved facts already had a source (Umezi: the pens' key;
+  Old Tally, the guest-rite, the ship without lights, the Lamp-Men, Umuze: the ring and the Making), so N4 added no
+  topics. A road's end is now `end: true` (ember_citadel `N`), not "a note drawn as nothing".
+- Solid now (prop drawn): bz_4_2 bounty board (on the road: walk round), bz_5_8 cairns, bz_5_10 Kings' Stair,
+  bz_7_9 Charter Board, bz_6_9 dam timbers, bz_7_10 rendering-pit, ember_castle lever. Not looked at in a browser.
+- `assets/wip/ember/places.py` (the Ember seed, superseded by `data/`) still says `note`.
+
 ## Log
 | Date | Step | Result |
 |---|---|---|
 | 2026-12-20 | Audit | 180 read; 109 faulted (K 83, N 23, A 3, E 7, D 3; some two) |
+| 2026-12-20 | N1-N7 | Built; 465 tests pass; `tools/flags.js` output unchanged |
