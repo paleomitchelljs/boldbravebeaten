@@ -113,13 +113,26 @@ for (const [pid, p] of Object.entries(P)) {
     const th = { type: 'enc', place: pid, enc: eid, def: e };
     things.push(th);
     (e.flags || []).forEach((f) => addTo(flagSet, f, th));
-    (e.peaceFlags || []).forEach((f) => addTo(flagRead, f, th));
+    (e.peaceFlags || []).forEach((f) => { addTo(flagRead, f, th); addTo(flagSet, f, { type: 'peace', place: pid, enc: eid, def: e }); });
   }
 }
+// Goods that set flags when read or taken (a contract, a letter), and where each good comes from.
+const goodFrom = {};
+const goodPlaces = {};
+const from = (g, s, pid) => { (goodFrom[g] = goodFrom[g] || new Set()).add(s); if (pid) (goodPlaces[g] = goodPlaces[g] || new Set()).add(pid); };
+for (const [pid, p] of Object.entries(P)) {
+  for (const d of Object.values(p.legend || {})) {
+    if (d.kind === 'pickup') from(d.good, `lies in ${placeRef(pid)}`, pid);
+    if (d.kind === 'chest') for (const e of TABLES[d.loot] || []) if (e.good) from(e.good, `${tex(d.label || 'a chest')} in ${placeRef(pid)}`, pid);
+  }
+  for (const [eid, e] of Object.entries(p.encounters || {})) if (e.loot) for (const x of TABLES[e.loot] || []) if (x.good) from(x.good, `the ${tex(eid)} fight's loot in ${placeRef(pid)}`, pid);
+}
+for (const [nid, n] of Object.entries(N)) for (const t of n.topics || []) if (t.gives && t.gives.good) from(t.gives.good, `given by ${npcRef(nid)}`);
+for (const [gid, g] of Object.entries(GOODS)) for (const f of [...(g.sets || []), ...(g.flags || [])]) addTo(flagSet, f, { type: 'good', good: gid });
 for (const [qid, q] of Object.entries(Q)) (q.stages || []).forEach((s, i) => condFlags(s.done_when).forEach((f) => addTo(flagRead, f, { type: 'stage', quest: qid, i })));
 for (const f of (W.start && W.start.flags) || []) addTo(flagSet, f, { type: 'start' });
 
-const thingPlaces = (th) => (th.type === 'topic' ? (npcAt[th.npc] || []).map((m) => m.place) : th.place ? [th.place] : []);
+const thingPlaces = (th) => (th.type === 'topic' ? (npcAt[th.npc] || []).map((m) => m.place) : th.type === 'good' ? [...(goodPlaces[th.good] || [])] : th.place ? [th.place] : []);
 const thingText = (th) => {
   switch (th.type) {
     case 'topic': return `${npcRef(th.npc)}: ${LQ}${tex(th.topic.label)}''`;
@@ -127,6 +140,8 @@ const thingText = (th) => {
     case 'enc': return `${placeRef(th.place)}: the ${tex(th.enc)} fight${th.def.peaceFlags ? '' : ''}`;
     case 'stage': return `${questRef(th.quest)}, stage ${th.i + 1}`;
     case 'start': return 'the start of the game';
+    case 'peace': return `${placeRef(th.place)}: the ${tex(th.enc)} fight ended without blood`;
+    case 'good': return `the ${tex(goodName(th.good))}${goodFrom[th.good] ? ' (' + [...goodFrom[th.good]].join('; ') + ')' : ''}`;
     default: return '';
   }
 };
