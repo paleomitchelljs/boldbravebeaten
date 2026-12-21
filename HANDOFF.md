@@ -15,6 +15,9 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
+00. Dialogue: voice pass on `data/npcs.yaml` done 2026-12-21 (ISSUES D11); wait on the user's read of the guide
+   (`node tools/questguide.js`, then lualatex twice). Then, from the same review: quest completions (peaceful ends for
+   the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), blurbs, town placeholders.
 0. Art revision (`docs/world/ART-REVISION.md`; D1-D4 answered 2026-12-20): no temporary patches; plan only until the
    2026-12-24 refill. Then: set phase caps with the user; T1, T4, T5 (free, solid alone); G1+G2 with T2, T3, T6; V pilot
    (sizes from the door rule: door ≥ tallest hero sprite) shown before rollout; B8, W4 pilots on Isdi.

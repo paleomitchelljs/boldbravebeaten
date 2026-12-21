@@ -18,6 +18,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | D8 | R25 on its Rec: `xpBase` 60 → 200; a party above three splits XP (each 3 ÷ size). Hall → warrens: L3.0 → L2.0 coming in (FINDINGS "XP base 200") | rules.yaml, `World.grantXP` |
 | D9 | R22 on its Rec: the "most get up" collapse target dropped; R3 and finishing kept | — |
 | D10 | F17 closed as stale: title, creation, parley, pack, journal and standing already draw in the pixel theme (headless shots 2026-12-19); left over: parley's person card is flat beside the bevelled panels. Name anything else in P20 | — |
+| D11 | Dialogue voice pass, 2026-12-21 (the user: the draft was unreadable): every reply and greeting in `npcs.yaml` rewritten (full sentences, answers the question, names explained, one speech habit a speaker). Ids, labels, gates, flags unchanged. Small facts invented (Kasra's warden Jori, Lodge's knight, the Mourner's Ombo) are free to change. Town placeholders (`citizens.yaml`) and quest blurbs not touched | npcs |
 
 ## 1. Rulings wanted (U)
 ### Magic
