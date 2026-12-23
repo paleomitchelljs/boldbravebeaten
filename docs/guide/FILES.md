@@ -34,6 +34,7 @@ Every doc, by category. Add new docs here.
 | `docs/world/EQ-DUNGEONS.md` | EQ dungeon redraws (2026-12-17): zone to dungeon, tools, quests, linking narratives. |
 | `docs/world/NOTES.md` | Notes audit (2026-12-20): read, look, event kinds and actions; who wrote each; unearned facts moved to sources; per-note fixes. |
 | `docs/world/ART-REVISION.md` | Art revision (2026-12-20): ground seams, ground families, village and town buildings, city walls; order, budget, decisions. |
+| `docs/world/ART-PLAN.md` | Art audit and consolidated plan (2026-12-22): world, figures, pipeline findings; rules review; phases B, R, W, G, F, H, P; rulings X1-X6. Supersedes the open items of ART-REVISION and ART-IMPROVEMENT. |
 | `docs/world/ART-IMPROVEMENT.md` | Art improvement plan (brief 2026-12-08): ground, cliffs, towns, renderer; items, budget, log. |
 | `assets/wip/pass2/README.md` | Tile pass 2 (ART.md 18): ids, log, what is wired. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |

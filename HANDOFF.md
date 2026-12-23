@@ -18,9 +18,9 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 00. Dialogue: voice pass on `data/npcs.yaml` done 2026-12-21 (ISSUES D11); wait on the user's read of the guide
    (`node tools/questguide.js`, then lualatex twice). Then, from the same review: quest completions (peaceful ends for
    the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), blurbs, town placeholders.
-0. Art revision (`docs/world/ART-REVISION.md`; D1-D4 answered 2026-12-20): no temporary patches; plan only until the
-   2026-12-24 refill. Then: set phase caps with the user; T1, T4, T5 (free, solid alone); G1+G2 with T2, T3, T6; V pilot
-   (sizes from the door rule: door ≥ tallest hero sprite) shown before rollout; B8, W4 pilots on Isdi.
+0. Art (`docs/world/ART-PLAN.md`, audit 2026-12-22; supersedes ART-REVISION's open items): the user rules X1-X6 (ISSUES R50).
+   Free work that needs no ruling: B1 (artbuild), B2 (master palette), B3 (artqa). Then R1-R4 pilot shots for X2.
+   Paid phases (G, F, H, P) after the 2026-12-24 refill and the user's caps.
 0a. Notes done 2026-12-20 (`docs/world/NOTES.md` Built): wait on P24 (the user tries the act/read squares and auto move).
 0b. The user's review0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
    XP 200 and split, Arvir dropped, Sharjavar and Moelra re-laid, blurbs, §6 levels, 6.7 closed, R22, F17). Each is its own

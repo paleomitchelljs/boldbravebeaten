@@ -1,5 +1,7 @@
 # Art improvement (world ground, cliffs, towns, renderer)
 
+**Superseded 2026-12-22 by `ART-PLAN.md`** (open items moved there; this file is history and logs).
+
 From the user's art-direction brief (2026-12-08, "Comprehensive World Art & Rendering Overhaul Plan"). Supersedes the
 overhaul's wave 3 and phase 2 tail (`ART.md` "Ground overhaul") and the town art pass's open items 1-5, 7 (`ART.md`
 "Town art pass"). Earlier state, pipeline and lessons: `ART.md` "Phase 1 state", "Renderer (tiler) items".

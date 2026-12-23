@@ -56,6 +56,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ### World and art
 | # | Item | Ref |
 |---|---|---|
+| R50 | Art plan rulings X1-X6 (ground-pure cut sheets, compositor pilot, remake the 20 December figures, whole-building objects, ≤ 30 grounds, phase caps) | `docs/world/ART-PLAN.md` §6 |
 | R40 | Moelra's Clean Wall face (Emagrip civic kit, corrugated white): re-roll the kit or another kit | ART-IMPROVEMENT "Playtest bugs" |
 | R42 | 6.5 sprites rows 3-4 (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures: rank and budget | SPRITES.md, bestiary |
 | R44 | Hero art? `warrior-woman`, `hooded-knight`, `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` | SPRITES.md |

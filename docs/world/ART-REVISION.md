@@ -1,5 +1,7 @@
 # Art revision (ground seams, villages, towns, walls)
 
+**Superseded 2026-12-22 by `ART-PLAN.md`** (open items moved there; this file is history and logs).
+
 The user, 2026-12-20: tiling "profoundly busted" (bz_8_9 shots: many grounds in close proximity); village buildings
 too small; town buildings and walls are "giant flat rectangles with smaller flat rectangles substituting for detail".
 Builds on `ART-IMPROVEMENT.md` (Standards, QA, Decisions still hold).
