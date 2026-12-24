@@ -363,7 +363,6 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 .battle-screen .hit-box small { font-size: 0.58rem; color: var(--muted); }
 /* The reaction card: title, choices with AP (and a defence's odds), the AP left. */
 .popcard.react { gap: 6px; }
-.popcard.react { width: min(290px, calc(100% - 24px)); }
 .react-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; }
 .react-head .to { grid-column: 1 / -1; font-size: 0.85rem; color: #ffb3a8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .react-head h3 { margin: 0; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -373,16 +372,10 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 .popcard.react .act .num { text-align: right; }
 .popcard.react .act .odds { color: #9fd1ff; }
 /* Step 7: what each reaction risks, under its name. */
-.popcard.react .act .react-line, .modal .act .react-line { grid-column: 2 / -1; display: block; font-size: 0.7rem; line-height: 1.25; color: var(--muted); white-space: normal; }
-.modal .act .react-line { margin-top: 2px; flex-basis: 100%; } .modal .act { flex-wrap: wrap; }
 /* The odds line in the command panel: lands · harm · drops; the breakdown on hover or the (i). */
-.battle-screen .cmd-preview.odds .odds-line { color: #ffd9a8; font-size: 0.8rem; line-height: 1.3; }
-.battle-screen .cmd-preview.odds.good .odds-line { color: #ffb3a8; }
 /* Wounds and collapse on the fighters' cards. */
 .init-up { position: absolute; left: 1px; bottom: 7px; font-size: 0.6rem; line-height: 1; padding: 1px 2px; background: rgba(5, 8, 11, 0.9); color: #ffd36b; }
-.init-wound { position: absolute; right: 1px; bottom: 7px; font-size: 0.6rem; line-height: 1; padding: 1px 2px; background: rgba(5, 8, 11, 0.9); color: #ff8a7a; }
 .chip.wound-chip { color: #ff8a7a; border-color: #6e2b2b; font-size: 0.7rem; }
-.rname .wound-note { color: #ff8a7a; } .rname .down-note { color: #ffd36b; }
 
 /* Item icons (data/icons.yaml): pixel art, never smoothed. */
 .itemicon { display: inline-block; flex: 0 0 auto; vertical-align: middle; image-rendering: pixelated; background-repeat: no-repeat; margin-right: 6px; }
@@ -438,7 +431,6 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
   /* A phone's map is short: the card sits on the screen's foot, over the action pane, never up past the top (F16). */
   .popcard.react { position: fixed; z-index: 40; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 60vh; overflow-y: auto; }
   .popcard.react .act { padding: 3px 6px; gap: 2px 6px; }
-  .popcard.react .act .react-line { font-size: 0.64rem; }
 }
 
 /* The pad over the battle map: pan the view by hand (arrow keys too; the middle button goes back to whoever acts). */

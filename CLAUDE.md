@@ -42,6 +42,9 @@ Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track
 - Before finishing: `node --test`, `node tools/validate.js`. Didn't look at a CSS/view change: say so.
 - Departures from design docs: `data/rules.yaml` or `src/rules/config.js`, TUNED or PROVISIONAL, in
   `CONFIG.provisional`, evidence in `sim/FINDINGS.md`. Specifics tests use `asWritten()`.
+- UI: intuitive over numerical (the user, 2026-10-25, restated 2026-12-23). No lines of odds, harm or breakdowns on
+  screen; a number only where it decides a choice (a cost, one chance), detail on hover. Older docs that ask for more
+  (`archive/docs/melee/history/` REVIEW Risk 2, PLAN-tuning Prompt 7) are superseded.
 - AI sees only what its character sees. Weapons via `Items.weaponStats`. Tune fundamentals, not single monsters.
 - PixelLab: never `create_character`; animate only per `docs/guide/ANIMATION-LEDGER.md`; spend only in a set budget.
 - Settlements are open-world clusters of buildings (kits, streets, walls), walked on the overworld itself: no separate

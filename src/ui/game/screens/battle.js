@@ -69,10 +69,8 @@
     return h('section', { class: 'popcard react' },
       h('div', { class: 'react-head', 'data-hint': tip }, h('h3', null, m.from), h('span', { class: 'ap-pill num' }, `+${m.ahead}`), h('span', { class: 'to' }, m.to)),
       h('div', { class: 'react-list' },
-        m.choices.map((c, i) => h('button', { class: 'act', 'data-hint': c.hint || null, onclick: () => answer(game, c.value) }, h('kbd', null, String(i + 1)), h('span', { class: 'nm' }, c.label), h('span', { class: 'num odds' }, c.odds || ''), h('span', { class: 'num' }, c.cost),
-          c.line ? h('span', { class: 'react-line' }, c.line) : null)),
-        h('button', { class: 'act none', onclick: () => answer(game, null) }, h('kbd', null, 'Esc'), h('span', { class: 'nm' }, m.none.label), h('span', null, ''), h('span', null, ''),
-          m.none.line ? h('span', { class: 'react-line' }, m.none.line) : null)));
+        m.choices.map((c, i) => h('button', { class: 'act', 'data-hint': c.hint || null, onclick: () => answer(game, c.value) }, h('kbd', null, String(i + 1)), h('span', { class: 'nm' }, c.label), h('span', { class: 'num odds' }, c.odds || ''), h('span', { class: 'num' }, c.cost))),
+        h('button', { class: 'act none', onclick: () => answer(game, null) }, h('kbd', null, 'Esc'), h('span', { class: 'nm' }, m.none.label), h('span', null, ''), h('span', null, ''))));
   }
 
   // At a beat, a party no foe can come at has got away (Battle.onBeat stops the fight: phase 'away').
@@ -506,8 +504,7 @@
       it.d ? h('span', { class: 'tl-lands num', title: `${what} lands in ${lands}` }, `in ${lands}`) : null,
       waits ? h('span', { class: 'tl-wait', title: 'Waiting' }, '…') : null,
       !it.up && !c.status.dead && C.collapsed(c) ? h('span', { class: 'init-up num' }, `up b${(Combat.comesRoundAt(enc, c) || 0) + 1}`) : null,
-      C.isDying(c) && c.status.dying != null && !c.hero ? h('span', { class: 'init-up num', title: 'Dying: beats left to tend the mortal wound' }, `dying ${c.status.dying}`) : null,
-      wounds ? h('span', { class: 'init-wound num', title: 'Wound boxes filled' }, `${C.woundLoad(c)}/${C.boxes(c)}`) : null));
+      C.isDying(c) && c.status.dying != null && !c.hero ? h('span', { class: 'init-up num', title: 'Dying: beats left to tend the mortal wound' }, `dying ${c.status.dying}`) : null));
     }
     if (!beatShown) out.push(h('span', { class: 'tl-beat', title: `The beat at tick ${enc.nextBeat}` }, `beat +${beatAt}`));
     return h('nav', { class: 'initbar timeline', 'aria-label': 'Timeline: who acts next' }, out);

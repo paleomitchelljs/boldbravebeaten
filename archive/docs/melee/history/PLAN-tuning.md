@@ -252,6 +252,9 @@ Finish as CLAUDE.md says. The sims here are long: run them one at a time, never 
 
 ## Prompt 7: the battle panel tells you the odds
 
+**Superseded (the user, 2026-12-23).** It went against the UI streamlining of 2026-10-25 to 10-31 (less text, no
+numerical detail). Its odds lines, aim table and reaction lines are removed; only `Combat.foresee` stays, for the AI.
+
 ```text
 Read archive/docs/melee/history/PLAN-tuning.md (this step). Step 7 only: UI, no rule changes.
 
