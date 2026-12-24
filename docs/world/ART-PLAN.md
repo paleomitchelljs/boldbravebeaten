@@ -152,3 +152,4 @@ State: open, doing, done, dropped.
 |---|---|---|---|
 | 2026-12-22 | Audit and plan | 0 | Fringe census (37 of 153 cut sheets), figure census (20 December figures low top-down), pipeline review |
 | 2026-12-23 | X1-X6 answered | 0 | W1 dropped; F1, F2 on the user's call; SPRITES.md figure rule |
+| 2026-12-23 | Free work (overnight) | 0 | R1: fringe sheets 20 to 6. R3 on. W2 T5: patches under 8 squares 2,867 to 2,515, necks 4,520 to 4,311. W3: 33 knoll blocks flattened; stumps (artqa raised) 392 unchanged: terrace-edge fragments need their own rule. H5 on. Chunk cache sized to the view (was repainting every frame). Pilots R2, B2. Review page (HANDOFF). Tests 465/465 |

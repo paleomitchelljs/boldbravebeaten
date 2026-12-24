@@ -18,9 +18,11 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 00. Dialogue: voice pass on `data/npcs.yaml` done 2026-12-21 (ISSUES D11); wait on the user's read of the guide
    (`node tools/questguide.js`, then lualatex twice). Then, from the same review: quest completions (peaceful ends for
    the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), blurbs, town placeholders.
-0. Art (`docs/world/ART-PLAN.md`; rulings X1-X6 answered 2026-12-23): B1 (artbuild), B2 (master palette), B3 (artqa),
-   then R1-R4 and send the R4 shots for X2 (ISSUES R50). Paid phases (G, H, P) after the 2026-12-24 refill; Claude
-   sets each cap from the plan's estimate, checks in at each pilot. No figure remakes without the user's call.
+0. Art (`docs/world/ART-PLAN.md`): free work done 2026-12-23 (R1 cut sheets, R3 variation, W2 T5, W3 knolls, H5 roof
+   fade, artbuild, artqa; pilots R2 `compose` and B2 palette). Wait on the user's look at the review page (link below):
+   X2 (keep R1 + R3, or turn on `compose`), X7 (palette). Then paid phases after the 2026-12-24 refill (G by X2, H, P);
+   caps from the plan's estimates. Open free: stump rule for terrace-edge fragments (artqa raised 392), the bz_7_8 view
+   that hangs headless with `macro` on (ISSUES), W3 rounded outlines, W4 props. No figure remakes without the user.
 0a. Notes done 2026-12-20 (`docs/world/NOTES.md` Built): wait on P24 (the user tries the act/read squares and auto move).
 0b. The user's review0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
    XP 200 and split, Arvir dropped, Sharjavar and Moelra re-laid, blurbs, §6 levels, 6.7 closed, R22, F17). Each is its own
@@ -53,4 +55,5 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 - Zone book (EQ dungeons): https://claude.ai/artifact/6gHnbbdg7u5YwVFRqp47m5 (`tools/zonebook.js notes/zonebook/book.js notes/zonebook/shots out.html`).
 - Action bar mockup (the draft, now built): https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (source `assets/wip/actionbar/action-bar.html`; `docs/melee/ACTION-BAR.md`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`).
+- Art pilot review (2026-12-23): https://claude.ai/artifact/Mspr17iCB7WHVPvLJHsaea (`assets/wip/artplan/page.py`; shots local).
 - PixelLab balance 904 (refill 2026-12-24); ledger `docs/guide/ANIMATION-LEDGER.md`.
