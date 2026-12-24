@@ -858,7 +858,7 @@ smugglerBoss:
   feats: {quick_thrust: 1, riposte: 1}
   keepUnarmed: true
 
-# ---- The fire-goblin mine (archive/docs/world/exeomo-build-notes.md). Art is stand-in until the user makes the figures: the orange
+# ---- The fire-goblin mine (exeomo-build-notes.md (git history)). Art is stand-in until the user makes the figures: the orange
 # goblin for fire goblins, the green one for miners, the orc warrior for the champions, the golem in fire colours for
 # the elementals, the avatar in fire colours for the efreet, the old man for gnomes, Singe for the drake.
 fireGoblin:
@@ -1166,7 +1166,7 @@ clockworkSpider:
   armorItem: {type: leather, coverage: full}
   traits: {tireless: true, golem: true, resist: {fire: 0.5, mind: 0, life: 0}}
   feats: {}
-# The deep mine (archive/docs/world/exeomo-build-notes.md §5): the fire giants' basalt citadel round the dragon's lair. First guesses;
+# The deep mine (exeomo-build-notes.md (git history) §5): the fire giants' basalt citadel round the dragon's lair. First guesses;
 # encounter tuning is deferred. The giants fight bare-fisted unless armed; every one of them shrugs off fire.
 fireGiant:
   name: Fire giant
@@ -1339,7 +1339,7 @@ dragonLord:
   pouch: false  # a beast: no pouch
   traits: {tempo: 1.8, size: 4, flying: true, dragon: true, grip: 6, resist: {fire: 0, mind: 0.5}}
   feats: {toughness: 4}
-# The orc valley (archive/docs/world/orc-valley-build-notes.md): the legion, its officers and its court. First guesses: encounter tuning
+# The orc valley (orc-valley-build-notes.md (git history)): the legion, its officers and its court. First guesses: encounter tuning
 # is deferred.
 orcLegionnaire:
   name: Orc legionnaire

@@ -1,7 +1,7 @@
 # Dungeons (phases 4-5)
 
 Plans in `dungeons/<id>.md` from the template. Bible: `notes/bible/drafts/`. Prototype notes (archived):
-`archive/docs/world/{temple,exeomo,orc-valley}-build-notes.md`.
+temple, exeomo, orc-valley build notes (git history).
 
 Order: Isdi ring, then re-themes, then Zhomelonga and Iitanii rings (salt caves; Ihizingo, salted fields), then by tier.
 

@@ -1,7 +1,7 @@
 # Issues
 
 Every open item, all tracks (audit 2026-12-12; replaces the track HANDOFFs, archived in
-`archive/docs/plans-2026-12-12/`). Close an item by deleting it; note the fix in the commit.
+plans-2026-12-12/ (git history)). Close an item by deleting it; note the fix in the commit.
 
 Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling needed). Size: S small, M medium, L large.
 
@@ -40,10 +40,10 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ### Melee
 | # | Item | Ref |
 |---|---|---|
-| R20 | "What survives" table, item by item | `archive/docs/melee/combat-enhancement.md` III C |
+| R20 | "What survives" table, item by item | combat-enhancement.md (git history) III C |
 | R21 | Step F: words; beat 14; Quick feats a tick a rank; leads, overreach 10, moves ≤ 14 ticks, surprise 10 | |
 | R23 | Half steps round bonuses away (Quick Thrust II, Quick Hands I/III, mail 0.2). Rec: a whole half a rank | |
-| R24 | Feats F1-F13 (F1 Toughness, F3 number feats, F5 capstones, F10 XP, F11 Arcane) | `archive/docs/melee/FEATS-AUDIT.md` §8 |
+| R24 | Feats F1-F13 (F1 Toughness, F3 number feats, F5 capstones, F10 XP, F11 Arcane) | FEATS-AUDIT.md (git history) §8 |
 | R26 | Flanking −2 does nothing measurable; walls behind no help. Stronger rule? | |
 | R27 | Opportunity strikes ignore walls; two plate Berens time out (no grapple finish) | |
 | R28 | Heroes no longer pick an aim (2026-12-14): every hero blow takes `bestAim`. Is `bestAim` good enough to be the only aim (it once contradicted the aim table's columns)? Drop aiming from the rules too? | |

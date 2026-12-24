@@ -2,7 +2,7 @@
 
 2026-11-29, list final (2.1). Generations: pro set 25, kit ≈10, 256-px object 10. Budget 745 (2.2). Existing:
 `assets/wip/w1/README.md` (sheets in `assets/wip/w1/sheets/`); gaps: `assets/world/w1-gaps.md`; old list:
-`archive/docs/world/ART-WANTED-OLD.md`. Priority: A = Isdi ring (walked first), B = other start rings, C = rest.
+ART-WANTED-OLD.md (git history). Priority: A = Isdi ring (walked first), B = other start rings, C = rest.
 
 ## Ground (classes: `OVERWORLD.md` §5)
 | # | Need | For | Existing | Est. | Pri |

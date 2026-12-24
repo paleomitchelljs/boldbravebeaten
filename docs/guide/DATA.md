@@ -272,7 +272,7 @@ court, a lamp-lit hall): no circle. Otherwise under a roof or ground the party s
 A fight on the map keeps the map's ground (water, shallows, rubble), and every other group that is awake, within
 `game.joinDistance` of the party or of the group fought, in sight, and inside the slice joins it from where it stood.
 
-**A trap** (a `trap` legend entry, or a chest's `trap`; PROVISIONAL, archive/docs/melee/OVERHAUL.md step C; numbers in `rules.yaml
+**A trap** (a `trap` legend entry, or a chest's `trap`; PROVISIONAL, OVERHAUL.md (git history) step C; numbers in `rules.yaml
 game.traps`). It is one object exploring and fighting:
 
 ```yaml

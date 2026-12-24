@@ -1,8 +1,8 @@
 # Melee build
 
-Goals: `docs/GOALS.md` "Melee". Open items: `docs/ISSUES.md`. Sources: `archive/docs/melee/OVERHAUL.md` (A-K),
-`archive/docs/melee/combat-enhancement.md` (review; Part III "What survives"), `archive/docs/melee/FEATS-AUDIT.md`
-(F1-F13). Reports: `archive/docs/melee/reports/`.
+Goals: `docs/GOALS.md` "Melee". Open items: `docs/ISSUES.md`. Sources: OVERHAUL.md (git history) (A-K),
+combat-enhancement.md (git history) (review; Part III "What survives"), FEATS-AUDIT.md (git history)
+(F1-F13). Reports: melee/reports/ (git history).
 
 Each step: one branch, one report, PROVISIONAL numbers with `sim/FINDINGS.md` evidence, tests and validate pass, AI
 taught the new choice.

@@ -1,5 +1,5 @@
 /*
- * Standing orders for reactions (archive/docs/melee/history/PLAN-tuning.md step 8). A hero's reactions (a block, parry or dodge when a blow comes, a
+ * Standing orders for reactions (PLAN-tuning.md (git history) step 8). A hero's reactions (a block, parry or dodge when a blow comes, a
  * free strike at a foe passing, covering an ally) were each a pop-up. Now each hero carries orders (c.orders), set
  * before or during a fight, that answer for them; the player is asked only for a blow that matters.
  *
@@ -9,7 +9,7 @@
  *   opportunity  'strike' | 'ask' | 'off'      the free blow at a foe closing, leaving or passing (and a riposte)
  *   ask          'matters' | 'every' | 'never' when to ask: only for a blow that could drop you (`drop`), every time, or not
  *                                              at all
- *   drop         the chance a blow, if nothing stops it, drops you, from which it matters (step 7's odds: Combat.foresee)
+ *   drop         the chance a blow, if nothing stops it, drops you, from which it matters (Combat.foresee)
  *
  * Several orders may fit a blow: the one with the best odds is taken. Each reaction's ticks go on the hero's clock (the
  * engine offers none to a hero too far ahead to react). An order never takes a defence they can only make spent (out of

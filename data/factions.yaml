@@ -124,7 +124,7 @@ fire_giants:
   enemies: []
   ranks: [[-20, Trespasser]]
   perks: []
-# The orc valley off the East Tarnvale (archive/docs/world/orc-valley-build-notes.md).
+# The orc valley off the East Tarnvale (orc-valley-build-notes.md (git history)).
 # --- The High Road pass (docs/world/dungeons/high_road_pass.md; one faction per bible leader, ruled 2026-12-05) ---
 old_den:
   name: The Old Den
