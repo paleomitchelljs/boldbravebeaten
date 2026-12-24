@@ -357,6 +357,32 @@ if (TIERS_) {
     }
     LV.set(next);
   }
+  // Knolls (ART-PLAN W3): a plateau (four-way blocks of one level) of fewer than `minTop` blocks with no neighbour as
+  // high goes down to its highest neighbour's level, until none is left: a one- or two-block rise is all riser, a
+  // stump of cliff with no top to stand on.
+  {
+    const MINTOP = TIERS_.minTop ?? 0;
+    let flat = 0;
+    for (let round = 0; round < 4 && MINTOP; round++) {
+      const seen = new Uint8Array(BW * BH); let changed = 0;
+      for (let s = 0; s < BW * BH; s++) {
+        if (seen[s] || LV[s] === NB) continue;
+        const l = LV[s], q = [s], list = [s]; seen[s] = 1;
+        while (q.length) { const k = q.pop(), x = k % BW, y = Math.floor(k / BW);
+          for (const [dx, dy] of N4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= BW || ny >= BH) continue; const j = B(nx, ny); if (seen[j] || LV[j] !== l) continue; seen[j] = 1; q.push(j); list.push(j); } }
+        if (list.length >= MINTOP) continue;
+        let top = NB, higher = false;
+        for (const k of list) { const x = k % BW, y = Math.floor(k / BW);
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= BW || ny >= BH) continue; const v = LV[B(nx, ny)]; if (v === NB || v === l) continue; if (v > l) higher = true; else top = Math.max(top, v); } }
+        if (higher || top === NB) continue;
+        for (const k of list) LV[k] = top;
+        changed += list.length;
+      }
+      flat += changed;
+      if (!changed) break;
+    }
+    if (MINTOP) console.log(`tiers: ${flat} knoll blocks flattened (tops under ${MINTOP} blocks)`);
+  }
   const lvAt = (bx, by) => bx < 0 || by < 0 || bx >= BW || by >= BH ? NB : LV[B(bx, by)];
   // Risers: open blocks above a lower neighbour (no step at all below the base: the lowlands stay as they are).
   const RISER = new Uint8Array(BW * BH), PEAKB = new Uint8Array(BW * BH);
@@ -1475,7 +1501,7 @@ if (PLAN) {
   }
   for (let h = 0; h < q.length; h++) { const i = q[h], x = i % GW, y = Math.floor(i / GW); if (EDGE[i] >= clear) continue;
     for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (EDGE[j] > EDGE[i] + 1) { EDGE[j] = EDGE[i] + 1; q.push(j); } } }
-  const count = {};
+  const count = {}, PICKED = new Uint8Array(GW * GH);
   for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
     const i = I(gx, gy), t = PLANT[i]; if (t < 0 || !zoneAt(gx, gy) || FIX[i] || SEAL[i] || RIM[i]) continue;
     const T = PLAN.types[PTYPES[t]], k = CLS[i];
@@ -1483,6 +1509,7 @@ if (PLAN) {
     const pick = () => {
       if (T.patch && EDGE[i] >= clear && fbm(gx / scale, gy / scale, 700 + t, 2) < 0.5 + (T.patch[2] - 0.5) * (PS.spread ?? 0.45)) { CLS[i] = T.patch[0]; CH[i] = T.patch[1]; }
       else fill();
+      PICKED[i] = 1;
       count[PTYPES[t]] = (count[PTYPES[t]] || 0) + 1;
     };
     if (BLOCKS.has(k)) {
@@ -1498,6 +1525,36 @@ if (PLAN) {
     else if (WET.has(k)) CH[i] = chOf(i, k);
   }
   console.log('plan: ' + Object.entries(count).map(([k, v]) => `${k} ${v}`).join(', '));
+  // Patch shape (ART-PLAN W2, REVISION T5): over the squares the plan picked, a patch square with at most `patch.keep`
+  // patch neighbours (of eight, same type) goes to the fill and a fill square with `patch.grow` or more goes to the
+  // patch (`patch.passes` rounds: necks and spurs out, notches filled); then patches under `terrain.minPatch` squares
+  // go to the fill.
+  {
+    const isP = (i) => { const T = PLAN.types[PTYPES[PLANT[i]]]; return T && T.patch && CH[i] === T.patch[1]; };
+    const keepN = PS.keep ?? 2, growN = PS.grow ?? 6, MINP = TER.minPatch ?? 8;
+    let shaved = 0, grown = 0, dropped = 0;
+    for (let pass = 0; pass < (PS.passes ?? 2); pass++) {
+      const flip = [];
+      for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+        const i = I(gx, gy); if (!PICKED[i]) continue;
+        const T = PLAN.types[PTYPES[PLANT[i]]]; if (!T.patch) continue;
+        let np = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const j = I(gx + dx, gy + dy); if (PLANT[j] === PLANT[i] && isP(j)) np++; }
+        if (isP(i) && np <= keepN) flip.push([i, 0]);
+        else if (!isP(i) && np >= growN && EDGE[i] >= clear) flip.push([i, 1]);
+      }
+      for (const [i, on] of flip) { const T = PLAN.types[PTYPES[PLANT[i]]]; if (on) { CLS[i] = T.patch[0]; CH[i] = T.patch[1]; grown++; } else { CLS[i] = T.fill[0]; CH[i] = T.fill[1]; shaved++; } }
+    }
+    const seen = new Uint8Array(GW * GH);
+    for (let s0 = 0; s0 < GW * GH; s0++) {
+      if (seen[s0] || !PICKED[s0] || !isP(s0)) continue;
+      const comp = [s0], q = [s0]; seen[s0] = 1;
+      while (q.length) { const i = q.pop(), x = i % GW; for (const d of [1, -1, GW, -GW]) { const j = i + d; if (j < 0 || j >= GW * GH || seen[j] || Math.abs((j % GW) - x) > 1 || !isP(j) || PLANT[j] !== PLANT[s0]) continue; seen[j] = 1; comp.push(j); q.push(j); } }
+      if (comp.length >= MINP) continue;
+      for (const i of comp) { if (!PICKED[i]) continue; const T = PLAN.types[PTYPES[PLANT[i]]]; CLS[i] = T.fill[0]; CH[i] = T.fill[1]; dropped++; }
+    }
+    console.log(`plan patches: ${shaved} squares shaved, ${grown} filled in, ${dropped} in patches under ${MINP} dropped`);
+  }
 }
 
 // ---- Falls: where a river or a stream drops `terrain.falls.drop` km or more from one cell to the next, flowing south (the

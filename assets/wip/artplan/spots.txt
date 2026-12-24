@@ -1,0 +1,10 @@
+# ART-PLAN pilot views (R4): name place x y [small]; wide shots (24 x 16 squares) by assets/wip/artplan/shoot.sh;
+# `small`: the game's own view size (Isdi hangs headless Chrome at the wide size).
+seams bz_8_9 29 18
+mixed bz_7_8 30 20
+ash bz_5_8 9 20
+isdi bz_8_8 33 25 small
+mesa bz_4_5 43 32
+saltfort bz_2_7 31 56
+dread bz_6_6 32 32
+savanna bz_7_3 54 50

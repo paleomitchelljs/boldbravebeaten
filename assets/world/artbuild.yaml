@@ -1,0 +1,102 @@
+# Art build (docs/world/ART-PLAN.md B1): derived art and how each file is made, so a source change rebuilds by
+# `node tools/artbuild.js` instead of a hand-run chain. `--check` rebuilds into a scratch dir and lists files that differ.
+# Sources (uncut sheets, plain tiles) are frozen: committed after the in-place passes of 2026-11/12 (F9), no recipe.
+# Steps: purecut (tools/purecut.py: a ground-pure cut sheet from its uncut sheet; ART-PLAN R1).
+w1:
+  dir: art/worldtiles/w1/
+  derive:
+    - {out: plain/jungle-marsh-cut.png, from: plain/jungle-marsh.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # floor over marsh
+    - {out: plain/jdune-cut.png, from: plain/jdune.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # floor over sand
+    - {out: plain/streamfloor-cut.png, from: plain/streamfloor.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # floor over shallows
+    - {out: plain/jungle-jungle-trail-cut.png, from: plain/jungle-jungle-trail.png, step: purecut, corners: "LLUL,LULU,ULUU,LLUU,ULLU,LUUU,UUUU,UUUL,LULL,UULL,UULU,ULUL,LLLL,LLLU,LUUL,ULLL"}  # trail over floor
+    - {out: ov/moss-floor-cut.png, from: ov/moss-floor.png, step: purecut}  # moss over floor
+    - {out: plain/dune-cut.png, from: plain/dune.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # grass over sand
+    - {out: ov/grass-floor-cut.png, from: ov/grass-floor.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # grass over floor
+    - {out: plain/marsh-cut.png, from: plain/marsh.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # grass over bog
+    - {out: plain/grassmoss-cut.png, from: plain/grassmoss.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # grass over moss
+    - {out: ov/grass-shallows-cut.png, from: ov/grass-shallows.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # grass over shallows
+    - {out: ov/savanna-grass-cut.png, from: ov/savanna-grass.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # savanna over grass
+    - {out: thorn-cut.png, from: thorn.png, step: purecut}  # thorn over savanna
+    - {out: ov/snow-grass-cut.png, from: ov/snow-grass.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # snow over grass
+    - {out: snowcliff-cut.png, from: snowcliff.png, step: purecut}  # glacier over snow
+    - {out: glass-cut.png, from: glass.png, step: purecut}  # glass over grass
+    - {out: ov/dunes-sand-cut.png, from: ov/dunes-sand.png, step: purecut}  # dunes over sand
+    - {out: ov/salt-sand-cut.png, from: ov/salt-sand.png, step: purecut}  # salt over sand
+    - {out: ov/heath-grass-cut.png, from: ov/heath-grass.png, step: purecut}  # heath over grass
+    - {out: mud-cut.png, from: mud.png, step: purecut}  # mud over sand
+    - {out: erg-cut.png, from: erg.png, step: purecut}  # erg over sand
+    - {out: ash-cut.png, from: ash.png, step: purecut, corners: "LLUL,LULU,ULUU,LLUU,ULLU,LUUU,UUUU,UUUL,LULL,UULL,UULU,ULUL,LLLL,LLLU,LUUL,ULLL,UUUU,UUUU,UUUU,UUUU"}  # ash over grass
+    - {out: crust-cut.png, from: crust.png, step: purecut}  # crust over ash
+    - {out: obsidian-cut.png, from: obsidian.png, step: purecut}  # obsidian over ash
+    - {out: ov/tundra-snow-cut.png, from: ov/tundra-snow.png, step: purecut}  # tundra over snow
+    - {out: rocks-cut.png, from: rocks.png, step: purecut}  # rocks over sand
+    - {out: oakwood-cut.png, from: oakwood.png, step: purecut}  # oakwood over grass
+    - {out: pinewood-cut.png, from: pinewood.png, step: purecut}  # pinewood over grass
+    - {out: snowwood-cut.png, from: snowwood.png, step: purecut}  # snowwood over snow
+    - {out: ov/badlands-savanna-cut.png, from: ov/badlands-savanna.png, step: purecut}  # badlands over savanna
+    - {out: peat-cut.png, from: peat.png, step: purecut}  # peat over marsh
+    - {out: plain/pave-saurian-cut.png, from: plain/pave-saurian.png, step: purecut}  # pave-saurian over grass
+    - {out: plain/cobble-cut.png, from: plain/cobble.png, step: purecut}  # pave-granite over grass
+    - {out: plain/lane-cut.png, from: plain/lane.png, step: purecut}  # lane over grass
+    - {out: plain/pave-brick-cut.png, from: plain/pave-brick.png, step: purecut}  # pave-brick over grass
+    - {out: plain/pave-limestone-cut.png, from: plain/pave-limestone.png, step: purecut}  # pave-limestone over grass
+    - {out: pave-sandstone-cut.png, from: pave-sandstone.png, step: purecut}  # pave-sandstone over sand
+    - {out: pave-basalt-cut.png, from: pave-basalt.png, step: purecut}  # pave-basalt over path
+    - {out: ov/limestone-floor-cut.png, from: ov/limestone-floor.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # limestone over floor
+    - {out: ov/limestone-grass-cut.png, from: ov/limestone-grass.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # limestone over grass
+    - {out: ov/limestone-savanna-cut.png, from: ov/limestone-savanna.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU"}  # limestone over savanna
+    - {out: plain/west-road-cut.png, from: plain/west-road.png, step: purecut, corners: "LLUL,LULU,ULUU,LLUU,ULLU,LUUU,UUUU,UUUL,LULL,UULL,UULU,ULUL,LLLL,LLLU,LUUL,ULLL,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU"}  # path over grass
+    - {out: plain/west-soil-cut.png, from: plain/west-soil.png, step: purecut, corners: "LLUL,LULU,ULUU,LLUU,ULLU,LUUU,UUUU,UUUL,LULL,UULL,UULU,ULUL,LLLL,LLLU,LUUL,ULLL,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU"}  # soil over grass
+    - {out: ov/hill-grass-cut.png, from: ov/hill-grass.png, step: purecut}  # hill over grass
+    - {out: ov/jhill-floor-cut.png, from: ov/jhill-floor.png, step: purecut}  # jhill over floor
+    - {out: plain/vale-scree-cut.png, from: plain/vale-scree.png, step: purecut, corners: "UULU,ULUL,LULL,UULL,LUUL,ULLL,LLLL,LLLU,ULUU,LLUU,LLUL,LULU,UUUU,UUUL,ULLU,LUUU,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU,UUUU"}  # scree over grass
+    - {out: ov/rock-grass-cut.png, from: ov/rock-grass.png, step: purecut}  # bedrock over grass
+    - {out: ov/charred-grass-cut.png, from: ov/charred-grass.png, step: purecut}  # charred over grass
+    - {out: ov/wakemoss-grass-cut.png, from: ov/wakemoss-grass.png, step: purecut}  # wakemoss over grass
+    - {out: ov/dreaddirt-grass-cut.png, from: ov/dreaddirt-grass.png, step: purecut}  # dreaddirt over grass
+    - {out: ov/lavarock-grass-cut.png, from: ov/lavarock-grass.png, step: purecut}  # lavarock over grass
+    - {out: ov/leafmold-floor-cut.png, from: ov/leafmold-floor.png, step: purecut}  # leafmold over floor
+    - {out: ov/swampgrass-marsh-cut.png, from: ov/swampgrass-marsh.png, step: purecut}  # swampgrass over marsh
+    - {out: plain/jring-cut.png, from: plain/jring.png, step: purecut}  # jring over jslope
+    - {out: plain/basalt-cut.png, from: plain/basalt.png, step: purecut}  # basalt over grass
+  # Cut sheets kept as committed, with the reason.
+  kept:
+    - {cut: ov/sea-tint.png, why: "tint (cut is the sheet)"}
+    - {cut: ov/swampwater-water-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: swamplake-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: plain/streamlake-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: plain/streamswamp-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: ov/marsh-swampwater-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: ov/sand-water-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: plain/jbeach-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: ov/grass-water-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: ice-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: mangrove-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: deep-cut.png, why: "over moving water: the cut draws the shore"}
+    - {cut: mesa-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/chalk2-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: cenote-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/granite-cliff-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-grass-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-dry-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-dirt-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-lava-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-sand-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-snow-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-floor-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-moss-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: ov/terr-red-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/jcliff-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/redcliff-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/forest-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/jforest-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/jungle-canopy-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/jcanopy-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/citywall-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/wall_zhomelonga-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/wall_iitanii-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/wall_edhavab-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/wall_insoma-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/wall_muulautlu-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/wall_ixiumu-cut.png, why: "cliff set (rimstrip, cutclean)"}
+    - {cut: plain/wall_moelra-cut.png, why: "cliff set (rimstrip, cutclean)"}

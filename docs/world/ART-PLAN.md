@@ -75,25 +75,25 @@ State: open, doing, done, dropped.
 ### B: pipeline first (free)
 | # | Item | State |
 |---|---|---|
-| B1 | `tools/artbuild.py` + `assets/world/artbuild.yaml`: per sheet, its raw and its steps (the 14 tools become steps, not commands). Rebuild into a scratch dir; byte-compare with `art/worldtiles/w1/`; a sheet that can't be rebuilt gets its committed file frozen as its raw (listed) | open |
-| B2 | Master palette: ramps per material (grass, earth, sand, rock, snow, ash, water, wood, foliage), ~64 colours, from the reference figures and the kept grounds. Last build step maps every ground sheet to it; every new generation passes `palette` | open |
-| B3 | `tools/artqa.js`: per open place and per view, sheetless pairs (REVISION T1), fringe census (§1 A1), grounds a view, patch shape (area, necks, straight runs), raised tops under the minimum, repeat score (64-px autocorrelation), figure/ground value contrast, prop scale. `validate.js` warns; errors once the phase that fixes each lands | open |
+| B1 | `tools/artbuild.py` + `assets/world/artbuild.yaml`: per sheet, its raw and its steps (the 14 tools become steps, not commands). Rebuild into a scratch dir; byte-compare with `art/worldtiles/w1/`; a sheet that can't be rebuilt gets its committed file frozen as its raw (listed) | done 2026-12-23: `tools/artbuild.js` (node; steps in Python), `assets/world/artbuild.yaml`: 54 cut sheets derived by `purecut`, 39 kept with the reason; uncut sheets are the frozen sources |
+| B2 | Master palette: ramps per material (grass, earth, sand, rock, snow, ash, water, wood, foliage), ~64 colours, from the reference figures and the kept grounds. Last build step maps every ground sheet to it; every new generation passes `palette` | pilot 2026-12-23: `tools/palette.py` (k-means in Lab, 64 colours; ground 0.7, props 0.15, figures 0.15), `assets/world/palette.json`; mapped copy shot as round r5, not applied (X7) |
+| B3 | `tools/artqa.js`: per open place and per view, sheetless pairs (REVISION T1), fringe census (§1 A1), grounds a view, patch shape (area, necks, straight runs), raised tops under the minimum, repeat score (64-px autocorrelation), figure/ground value contrast, prop scale. `validate.js` warns; errors once the phase that fixes each lands | done 2026-12-23 in part: `tools/artqa.js` (cut corners by pair, grounds a view, small patches, necks, stumps, fractional prop scales; ~2 min, so not in `validate.js`). Fringe census: `purecut`'s check. Repeat score, figure contrast: not built |
 | B4 | Retire the in-place tools into B1 steps; prune `assets/wip/artpass/shots` to the kept rounds (P5) | open |
 
 ### R: ground render (free; pilot decides)
 | # | Item | State |
 |---|---|---|
-| R1 | Ground-pure cut sheets: the 37 fringe sheets' transition pixels to the upper ground's own ramp or to alpha (rimstrip's method, all sheets), as a B1 step. Walls only where they stand off grass | open |
-| R2 | Compositor pilot: each ground a seamless texture; boundaries from a world-space noise field at 2-px clusters (organic, any pair, not tied to squares); a per-ground fringe (grass tufts, sand dither, rock lip with shadow). Baked per 16x16-square chunk. Same views as R1 | open |
-| R3 | Macro variation: a low-frequency value/hue field per ground (6-16 squares, ±5% value) over the ground layer | open |
-| R4 | Pilot shots (bz_8_9 spots, mix-ash, big-7_8, Isdi): before, R1, R1+R3, R2+R3. The user picks (X2). If R2: pair sheets retire, ground art becomes textures | open |
+| R1 | Ground-pure cut sheets: the 37 fringe sheets' transition pixels to the upper ground's own ramp or to alpha (rimstrip's method, all sheets), as a B1 step. Walls only where they stand off grass | done 2026-12-23: `tools/purecut.py` (flood, then peel: nearer the lower palette, far from every common upper colour, or a colour 4x more common along the cut than inside); fringe sheets 20 to 6 (woods, glass, limestone: green by nature). Sheets over moving water, cliffs, walls kept |
+| R2 | Compositor pilot: each ground a seamless texture; boundaries from a world-space noise field at 2-px clusters (organic, any pair, not tied to squares); a per-ground fringe (grass tufts, sand dither, rock lip with shadow). Baked per 16x16-square chunk. Same views as R1 | pilot 2026-12-23: `src/ui/game/compose.js`, tileset key `compose` (off); per ground fringe is one lip shade for now; squares beside water, cliffs, walls and roads keep their sheets |
+| R3 | Macro variation: a low-frequency value/hue field per ground (6-16 squares, ±5% value) over the ground layer | done 2026-12-23: `mapview.js` `macroVary`, w1 `macro: {scale: 9, amp: 0.07, octaves: 2, warm: 0.25}` (one field over all ground, not per ground) |
+| R4 | Pilot shots (bz_8_9 spots, mix-ash, big-7_8, Isdi): before, R1, R1+R3, R2+R3. The user picks (X2). If R2: pair sheets retire, ground art becomes textures | done 2026-12-23: `assets/wip/artplan/` (rounds r0 r1 r3 r5 r2 r6), review page (HANDOFF link) |
 
 ### W: worldgen shape (free)
 | # | Item | State |
 |---|---|---|
 | W1 | Ground merge (≤ 30 grounds) | dropped |
-| W2 | `ART-REVISION` T3-T6 (sites on the fill, leftovers to the plan, patch smoothing, road by type); T2 tied to the art as ruled | open |
-| W3 | Tiers: tops under 4x4 squares become slope or ground; tier outlines rounded by noise at the block level | open |
+| W2 | `ART-REVISION` T3-T6 (sites on the fill, leftovers to the plan, patch smoothing, road by type); T2 tied to the art as ruled | T5 done 2026-12-23 (`plan.patch.keep, grow, passes`; patches under `minPatch` to the fill). T3, T6 wait on road art (D1); T4 open (hills by type change relief art: look first) |
+| W3 | Tiers: tops under 4x4 squares become slope or ground; tier outlines rounded by noise at the block level | done in part 2026-12-23: knolls under `tiers.minTop` (4) blocks flattened before risers. Rounded outlines open |
 | W4 | Props: Poisson spacing with clumps and glades; ≥ 5 kinds a zone, two sizes each; saturated outliers to the palette | open |
 
 ### G: ground art (paid; after R4)
@@ -116,7 +116,7 @@ State: open, doing, done, dropped.
 | H2 | `buildings.py` becomes a placer: picks a house to fit each lot, footprint from the object (anchor + `none` squares), door square marked; villages and towns share it (REVISION V2, V5) | free |
 | H3 | Yard clutter and street props per house type (REVISION V4, B5) | ~20 |
 | H4 | Landmarks per walked city (REVISION B6) | ~40 |
-| H5 | Roof fade near the party (REVISION B7) | free |
+| H5 | Roof fade near the party (REVISION B7) | done 2026-12-23: a party figure under a tall prop drawn after it is drawn again at 0.45 (`mapview.js` GHOST) |
 | H6 | Walls: REVISION W1-W4 (towers, gatehouses, pieces per material): modular, one piece set per material, any length or plan (X4) | ~70 |
 | H7 | Pilot: Isdi one street and inn square, one village; the user looks before rollout | free |
 
@@ -145,6 +145,7 @@ State: open, doing, done, dropped.
 | X4 | Whole-building objects (H1) for kit assembly? | Yes, with exceptions: city walls stay modular, reusable, sized per city |
 | X5 | Ground cap ≤ 30 (W1)? | No |
 | X6 | Phase caps for G, H, P | Set as needed (Claude, from the estimates; check in at each pilot) |
+| X7 | (open) The master palette (B2): map the w1 sheets to it and pass it on new generations? | Look at round r5 |
 
 ## Log
 | Date | Item | Spend | Result |

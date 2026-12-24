@@ -1,0 +1,20 @@
+<h2>What happened overnight</h2>
+<p>All free work from the plan that needs no PixelLab credits and no call from you. Applied means it is committed and on in the game; pilot means it sits behind a flag or in a local copy until you choose.</p>
+<ul>
+  <li><b>Applied: clean edges (R1).</b> 54 cut sheets rebuilt by <code>tools/purecut.py</code> so each holds only its own ground. Sheets with a grass fringe went from 20 to 6, and the 6 left are woods, glass and limestone, which are green or tufted by nature. Built by <code>node tools/artbuild.js</code> from <code>assets/world/artbuild.yaml</code>, so any future change to an uncut sheet rebuilds its cut sheet the same way.</li>
+  <li><b>Applied: large-scale variation (R3).</b> A soft light and dark field over the open world's ground, about 9 squares a cycle, ±7% value. Tileset key <code>macro</code>; set it to null to turn it off.</li>
+  <li><b>Applied: worldgen shape (W2, W3).</b> Knolls of fewer than 4 blocks with nothing higher beside them are flattened (<code>tiers.minTop</code>; 33 blocks). Plan patches are smoothed and patches under 8 squares dropped (<code>plan.patch.keep, grow, passes</code>; 1,012 squares shaved, 416 dropped). Small cliff pieces did not fall (392 both ways): the stumps you see are mostly terrace-edge fragments, which need their own rule.</li>
+  <li><b>Fixed: ground cache.</b> The map kept 28 painted chunks, fewer than a view plus its prefetch ring, so it repainted a couple of chunks every frame (more at wide zoom). It now keeps what the view needs.</li>
+  <li><b>Applied: roof fade (H5).</b> A party member hidden behind a house or a tall tree is drawn again on top at 45% opacity.</li>
+  <li><b>Pilot: blending renderer (R2).</b> Flat ground drawn from each ground's own plain tile, with borders from a noise field, so any two grounds meet without a sheet for the pair. Off by default; your call (X2).</li>
+  <li><b>Pilot: master palette (B2).</b> 64 colours from the reference figures and the ground tiles (<code>assets/world/palette.json</code>). Shown as the <i>R3 + palette</i> round on a local mapped copy; nothing in the game uses it yet. Mean change per pixel 4.9 Lab.</li>
+  <li><b>Tools.</b> <code>tools/artqa.js</code> (the measures below), <code>tools/purecut.py</code>, <code>tools/artbuild.js</code>, <code>tools/palette.py</code>, and the pilot shot scripts in <code>assets/wip/artplan/</code>.</li>
+</ul>
+<h2>What to look at</h2>
+<ul>
+  <li><b>X2:</b> R2 blending against R1 plus R3. Look at the seams, mixed and dread views.</li>
+  <li><b>Palette:</b> whether the R3 + palette round reads as one set or as flattened. If you like it, the next generations pass it to PixelLab and the build maps the old sheets.</li>
+  <li><b>Variation strength:</b> the R3 rounds use ±7%; it can go up or down.</li>
+  <li><b>Side effect of R1:</b> a ground with no shore sheet now meets water with no bank (the old grass rim stood in for one). Shore art is in the paid ground phase.</li>
+  <li><b>Not shot:</b> the mixed view (bz_7_8) times out headless with the variation layer on, in every round but before and R1. Likely a chunk there never finishes loading and repaints each frame; logged, not chased.</li>
+</ul>

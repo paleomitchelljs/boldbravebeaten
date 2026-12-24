@@ -1,0 +1,212 @@
+{
+ "places": 74,
+ "corners": {
+  "total": 77045,
+  "cut": 36505,
+  "share": 0.474,
+  "pairs": [
+   [
+    "badlands / sand",
+    5232
+   ],
+   [
+    "soil / savanna",
+    3071
+   ],
+   [
+    "dreaddirt / savanna",
+    2385
+   ],
+   [
+    "jhill / moss",
+    1692
+   ],
+   [
+    "savanna / sand",
+    1685
+   ],
+   [
+    "sand / sea",
+    1592
+   ],
+   [
+    "swampgrass / floor",
+    1266
+   ],
+   [
+    "path / savanna",
+    1060
+   ],
+   [
+    "hill / savanna",
+    1047
+   ],
+   [
+    "floor / water",
+    1034
+   ],
+   [
+    "limestone / cenote",
+    962
+   ],
+   [
+    "moss / marsh",
+    692
+   ]
+  ]
+ },
+ "perView": {
+  "windows": 13468,
+  "median": 3,
+  "p90": 4,
+  "max": 8,
+  "worst": [
+   "bz_3_5 56,37 (8: grass moss badlands floor savanna jhill hill soil)",
+   "bz_3_5 56,41 (8: savanna floor grass moss badlands jhill hill soil)",
+   "bz_3_5 52,49 (8: soil savanna badlands grass hill floor sand dreaddirt)",
+   "bz_3_5 56,49 (8: soil savanna badlands grass hill floor sand dreaddirt)",
+   "bz_5_9 28,33 (8: dreaddirt badlands grass sand savanna moss hill jhill)"
+  ]
+ },
+ "patches": {
+  "total": 5015,
+  "under": 2867,
+  "minPatch": 8,
+  "byGround": [
+   [
+    "grass",
+    633
+   ],
+   [
+    "sand",
+    428
+   ],
+   [
+    "floor",
+    403
+   ],
+   [
+    "hill",
+    232
+   ],
+   [
+    "savanna",
+    220
+   ],
+   [
+    "moss",
+    174
+   ],
+   [
+    "dreaddirt",
+    134
+   ],
+   [
+    "jhill",
+    123
+   ],
+   [
+    "leafmold",
+    108
+   ],
+   [
+    "badlands",
+    93
+   ],
+   [
+    "soil",
+    88
+   ],
+   [
+    "marsh",
+    52
+   ]
+  ],
+  "necks": 4520
+ },
+ "raised": {
+  "minRaised": 16,
+  "under": 392,
+  "byTerrain": [
+   [
+    "terr-grass",
+    72
+   ],
+   [
+    "terr-moss",
+    67
+   ],
+   [
+    "terr-sand",
+    56
+   ],
+   [
+    "terr-dirt",
+    47
+   ],
+   [
+    "wall",
+    46
+   ],
+   [
+    "terr-lava",
+    16
+   ],
+   [
+    "terr-dry",
+    12
+   ],
+   [
+    "fort",
+    10
+   ],
+   [
+    "terr-floor",
+    10
+   ],
+   [
+    "redcliff",
+    10
+   ],
+   [
+    "ledge",
+    9
+   ],
+   [
+    "crag",
+    9
+   ],
+   [
+    "cledge",
+    6
+   ],
+   [
+    "terr-red",
+    5
+   ],
+   [
+    "summit",
+    5
+   ],
+   [
+    "jslope",
+    4
+   ],
+   [
+    "csummit",
+    3
+   ],
+   [
+    "terr-snow",
+    3
+   ],
+   [
+    "chalk",
+    2
+   ]
+  ]
+ },
+ "props": {
+  "scaledNotWhole": 32
+ }
+}

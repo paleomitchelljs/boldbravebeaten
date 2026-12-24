@@ -56,7 +56,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ### World and art
 | # | Item | Ref |
 |---|---|---|
-| R50 | Art plan X2: pick R1 (wang sheets, ground-pure cuts) or R2 (compositor) on the R4 shots, when sent | `docs/world/ART-PLAN.md` R4 |
+| R50 | Art plan X2: R1 + R3 (applied) or R2 blending (pilot, `compose`) on the review page (HANDOFF link); X7: the master palette (round r5) | `docs/world/ART-PLAN.md` §6 |
 | R40 | Moelra's Clean Wall face (Emagrip civic kit, corrugated white): re-roll the kit or another kit | ART-IMPROVEMENT "Playtest bugs" |
 | R42 | 6.5 sprites rows 3-4 (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures: rank and budget | SPRITES.md, bestiary |
 | R44 | Hero art? `warrior-woman`, `hooded-knight`, `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` | SPRITES.md |
@@ -97,7 +97,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 |---|---|---|
 | F-EQ4 | Ice doors (bz_7_7 `ᚠ`, `ᚡ`): the open-world glacier (`◇`, `snowcliff.png`) is a flat top with a low lip, no face, so a door's wall appears only inside its decal; the ice hole came out a third of a hero's height. Tried 2026-12-18: glacier as the Ice fortress wall cliff set (free) reads as grey quarry rock, reverted. Fix: a glacier face cliff set chained on the current glacier top (pro, 25), then both doors repainted into it at hero scale (2 × 6). No credits until 2026-12-24 |
 | F-EQ3 | Quarry Scar drain door (`blend_drain`, bz_2_8 `ᛕ`): an upright arch painted on flat paving reads as both vertical and horizontal. Move `ᛕ` to the foot of a wall or the scar's cut face and repaint (6 credits; none left until 2026-12-24) |
-| F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna | M |
+| F10 | Missing joins: hill/savanna, path/savanna, crag/hill, crag/floor, marsh/sand, floor/water, sand/savanna. Since R1 (2026-12-23) a ground with no shore sheet meets water with no bank at all (jhill by a pond, bz_7_8): shore art in ART-PLAN G | M |
 | F11 | Liquid against walls has no rim (needs a wall-foot piece per liquid) | M |
 | F12 | Old sets: sewer wall tops light, sewer diagonals, lava blobs on a 3-grid, citadel floor light, grey strip north of south hills, trail ends straight at swamp east exit, Tarnhold overlook low; `lift: false` cliffs, towers small, road won't join paving; ember_hall, ember_warrens edges unreviewed | M |
 | F14 | `orc_castle` rooms read empty at bible size; Lost temple interiors not redrawn to the bible's sizes | L |

@@ -106,8 +106,12 @@
   let liftScratch = null;
   // A planTiles plan painted: ground, corners, floor decor, bridges, then `lift` (raising the wall faces, which copies
   // them upward), then the pieces hung on the faces, so the lift doesn't copy them a second time.
-  function paintPlan(ctx, tp, ts, env, lift) {
-    for (const k of ['base', 'corner', 'decor', 'over']) for (const c of tp[k]) if (!(k === 'decor' && c.face)) Tilemap.paintTiles(ctx, c, ts, env, k);
+  // `mid` (ART-PLAN R2, the compositor): run after the ground and corners, before decor.
+  function paintPlan(ctx, tp, ts, env, lift, mid) {
+    for (const k of ['base', 'corner', 'decor', 'over']) {
+      if (k === 'decor' && mid) mid();
+      for (const c of tp[k]) if (!(k === 'decor' && c.face)) Tilemap.paintTiles(ctx, c, ts, env, k);
+    }
     lift();
     for (const c of tp.decor) if (c.face) Tilemap.paintTiles(ctx, c, ts, env, 'decor');
   }
@@ -243,9 +247,12 @@
     }
     // A tileset prop with an offset [.., dx, dy] is laid at that many art pixels from its square's top-left corner (a
     // doorway cut to fit the wall around it) instead of standing on the square's bottom.
-    if (p[6] != null) blit(ctx, p[0], sx, p[2], p[3], p[4], Math.round(x - (T * S) / 2 + p[6] * S * k), Math.round(y - T * S + p[7] * S * k), w, p[4] * S * k);
-    else blit(ctx, p[0], sx, p[2], p[3], p[4], Math.round(opts.anchor === 'left' ? x : x - w / 2), Math.round(y - p[4] * S * k), w, p[4] * S * k);
+    let r;
+    if (p[6] != null) r = [Math.round(x - (T * S) / 2 + p[6] * S * k), Math.round(y - T * S + p[7] * S * k)];
+    else r = [Math.round(opts.anchor === 'left' ? x : x - w / 2), Math.round(y - p[4] * S * k)];
+    blit(ctx, p[0], sx, p[2], p[3], p[4], r[0], r[1], w, p[4] * S * k);
     ctx.restore();
+    return { x: r[0], y: r[1], w, h: p[4] * S * k };
   }
 
   // ---- Standing things (layer 5) ----------------------------------------------------------------------------------
@@ -257,7 +264,7 @@
       case 'chest': prop(ctx, st.opened ? 'chest_open' : 'chest', cx, feet - S * 1, S); break;
       case 'shrine': prop(ctx, 'statue', cx, feet - S * 1, S, { scale: 0.8 }); break;
       // A building's door in the streets: its sign (`sprite`), if it has one; the party can stand on it.
-      case 'enter': if (d.sprite && propDef(d.sprite)) prop(ctx, d.sprite, cx, feet - S, S); break;
+      case 'enter': if (d.sprite && propDef(d.sprite)) return prop(ctx, d.sprite, cx, feet - S, S); break;
       case 'read': case 'act': case 'prop': {
         const key = d.sprite || 'crate';
         if (key === 'none') break; // the rest of something drawn from another square (a building's footprint)
@@ -265,7 +272,7 @@
         // a grove's trees don't line up in a grid (the user, 2026-12-15).
         const jx = d.scatter ? ((hash(mx || 0, my || 0, 11) % 1000) / 1000 - 0.5) * 0.5 * size : 0;
         const jy = d.scatter ? ((hash(mx || 0, my || 0, 13) % 1000) / 1000 - 0.5) * 0.3 * size : 0;
-        if (propDef(key)) { prop(ctx, key, cx + Math.round(jx), feet + Math.round(jy) - S * (d.lift || 1), S, { scale: d.scale || 1, phase: hash(mx || 0, my || 0, 5) % 7 }); break; }
+        if (propDef(key)) return prop(ctx, key, cx + Math.round(jx), feet + Math.round(jy) - S * (d.lift || 1), S, { scale: d.scale || 1, phase: hash(mx || 0, my || 0, 5) % 7 });
         // No art for it yet: a stone block with a dark top, so it reads as something in the way.
         ctx.fillStyle = '#8a7e66'; ctx.fillRect(X + size * 0.18, Y + size * 0.3, size * 0.64, size * 0.6);
         ctx.fillStyle = '#05070a'; ctx.fillRect(X + size * 0.26, Y + size * 0.36, size * 0.48, size * 0.3);
@@ -583,6 +590,8 @@
     // raised faces copy from the square below) and only its inside is copied out. The scene's `tileKey` says when
     // the place's state has changed; a chunk painted while any of its images was still loading is painted again.
     const CHUNK = 8, CHUNKS_KEPT = 28;
+    // A party figure hidden by a tall prop drawn after it (a house, a tree) is drawn again over it at this opacity.
+    const GHOST = 0.45;
     view.chunks = { key: null, map: new Map() };
     function paintChunk(sc, ts, env, cx, cy, size, old) {
       const cv = old ? old.canvas : document.createElement('canvas');
@@ -594,8 +603,40 @@
       const look = (n) => { const o = img(n); if (!o.ok && !o.failed) loading = true; return o; };
       const env2 = Object.assign({}, env, { ox: ox2, oy: oy2, img: look, imgAt: look });
       const tp = Tilemap.planTiles(sc, ts, X0 - 1, Y0 - 1, X0 + CHUNK + 2, Y0 + CHUNK + 2);
-      paintPlan(c2, tp, ts, env2, () => { if (ts.raw.tallFaces !== false) liftFaces(c2, sc, ts, X0, Y0, ox2, oy2, size); baseShadows(c2, sc, ts, X0, Y0, ox2, oy2, size); });
+      const mid = ts.raw.compose && G.UI.Compose ? () => G.UI.Compose.paint(c2, sc, ts, X0, Y0, CHUNK + 2, size, env2) : null;
+      paintPlan(c2, tp, ts, env2, () => { if (ts.raw.tallFaces !== false) liftFaces(c2, sc, ts, X0, Y0, ox2, oy2, size); baseShadows(c2, sc, ts, X0, Y0, ox2, oy2, size); }, mid);
+      if (ts.raw.macro) macroVary(c2, sc, ts.raw.macro, X0, Y0, CHUNK + 2, size);
       return { canvas: cv, loading };
+    }
+    // Large-scale variation (ART-PLAN R3): the ground lighter and darker over several squares, so a wide field of one
+    // tile doesn't read as a carpet. Value noise in open-world squares (`scale` squares a cycle, `octaves`), one sample a
+    // square, smoothed between squares, laid `soft-light` over what the chunk holds (masked to its pixels, so the moving
+    // water under its clear squares is untouched). `amp`: the grey's swing from mid (0.06 = about ±6% value); `warm`:
+    // the lighter parts a little warmer, the darker cooler (0 to 1). Tileset key `macro: {scale, amp, octaves, warm}`.
+    let macroScratch = null;
+    function macroVary(c2, sc, m, X0, Y0, n, size) {
+      const wx = sc.worldAt ? sc.worldAt.x : 0, wy = sc.worldAt ? sc.worldAt.y : 0;
+      const scale = m.scale || 8, amp = m.amp == null ? 0.06 : m.amp, oct = m.octaves || 2, warm = m.warm || 0;
+      if (!macroScratch) macroScratch = { s: document.createElement('canvas'), t: document.createElement('canvas') };
+      const s = macroScratch.s, t = macroScratch.t, k = n + 2;
+      s.width = s.height = k;
+      const sx = s.getContext('2d'), id = sx.createImageData(k, k);
+      for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) {
+        const x = wx + X0 - 1 + i, y = wy + Y0 - 1 + j;
+        let v = 0, a = 1, tot = 0;
+        for (let o = 0; o < oct; o++) { v += a * Tilemap.noise(x / (scale / (1 << o)) + o * 17.3, y / (scale / (1 << o)) - o * 9.1); tot += a; a /= 2; }
+        const d = (v / tot - 0.5) * 2 * amp, g = 128 + 255 * d, q = (i + j * k) * 4;
+        id.data[q] = Math.max(0, Math.min(255, g + 255 * d * warm)); id.data[q + 1] = Math.max(0, Math.min(255, g)); id.data[q + 2] = Math.max(0, Math.min(255, g - 255 * d * warm)); id.data[q + 3] = 255;
+      }
+      sx.putImageData(id, 0, 0);
+      t.width = t.height = n * size;
+      const tx = t.getContext('2d');
+      tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high';
+      // Sample i sits at the centre of square X0 - 1 + i (canvas x (i - 0.5) * size): shift by one square.
+      tx.drawImage(s, 0, 0, k, k, -size, -size, k * size, k * size);
+      tx.globalCompositeOperation = 'destination-in';
+      tx.drawImage(c2.canvas, 0, 0);
+      c2.save(); c2.globalCompositeOperation = 'soft-light'; c2.drawImage(t, 0, 0); c2.restore();
     }
     // A new key (another place, a door opened) drops the painted chunks; into the place beside (view.shift) the chunks
     // already painted, past the old edge too, keep, renamed, so a crossing repaints nothing.
@@ -630,7 +671,10 @@
           break ring;
         }
       }
-      while (cache.map.size > CHUNKS_KEPT) cache.map.delete(cache.map.keys().next().value);
+      // Keep at least the view and its ring (a wide view needs more than CHUNKS_KEPT; fewer kept, the ring painted one
+      // chunk a frame would evict and repaint chunks forever).
+      const kept = Math.max(CHUNKS_KEPT, (cx1 - cx0 + 3) * (cy1 - cy0 + 3) + 4);
+      while (cache.map.size > kept) cache.map.delete(cache.map.keys().next().value);
     }
 
     // Moving terrain (a tileset terrain with `anim`, lava): drawn each frame under the cached ground, which leaves those
@@ -776,17 +820,25 @@
       }
       for (const a of sc.actors || []) { const v = view.vis[a.id]; list.push({ y: v.y + 1, fig: { a, v } }); }
       list.sort((p, q) => p.y - q.y);
+      const party = [];
       for (const it of list) {
         if (it.massif) { const m = it.massif, mx = ox + m.x * size + size / 2 + m.jx * size; ctx.save(); if (m.flip) { ctx.translate(mx, 0); ctx.scale(-1, 1); ctx.translate(-mx, 0); } prop(ctx, m.key, mx, oy + (m.y + 1) * size + m.jy * size, S, { scale: m.k, noShadow: true }); ctx.restore(); continue; }
         if (it.prop) {
           const i = it.prop;
           // A double door is two squares of one location: one sign, on the west square (the critique of 2026-12-07).
           if (i.c.kind === 'enter' && i.c.def && i.c.def.location) { const wx = i.x - 1, wc = wx >= 0 && i.y >= 0 && wx < sc.w && i.y < sc.h ? sc.cell(wx, i.y) : sc.outside && sc.outside(wx, i.y); if (wc && wc.kind === 'enter' && wc.def && wc.def.location === i.c.def.location) continue; }
-          drawObject(ctx, i.c, ox + i.x * size, oy + i.y * size, S, i.x, i.y); continue;
+          const r = drawObject(ctx, i.c, ox + i.x * size, oy + i.y * size, S, i.x, i.y);
+          // Roof fade (ART-PLAN H5): a tall thing drawn over a party figure it hides; the figure is drawn again, faint,
+          // on top once the rest is down.
+          if (r && r.h > size * 1.2) for (const f of party) if (!f.ghost && r.x < f.x1 && r.x + r.w > f.x0 && r.y < f.y1 && r.y + r.h > f.y0) f.ghost = true;
+          continue;
         }
         const [dx, dy] = offsetOf(it.fig.a.id, clock());
-        drawActor(ctx, it.fig.a, dx || dy ? { x: it.fig.v.x + dx, y: it.fig.v.y + dy, run: it.fig.v.run, travel: it.fig.v.travel, flip: it.fig.v.flip, dir: it.fig.v.dir } : it.fig.v, ox, oy, S, view.tick);
+        const fv = dx || dy ? { x: it.fig.v.x + dx, y: it.fig.v.y + dy, run: it.fig.v.run, travel: it.fig.v.travel, flip: it.fig.v.flip, dir: it.fig.v.dir } : it.fig.v;
+        drawActor(ctx, it.fig.a, fv, ox, oy, S, view.tick);
+        if (it.fig.a.tag === 'party') party.push({ a: it.fig.a, v: fv, x0: ox + (fv.x + 0.2) * size, x1: ox + (fv.x + 0.8) * size, y0: oy + (fv.y - 0.3) * size, y1: oy + (fv.y + 0.9) * size });
       }
+      for (const f of party) if (f.ghost) drawActor(ctx, Object.assign({}, f.a, { alpha: GHOST, ring: null }), f.v, ox, oy, S, view.tick);
       for (const it of overhead) { const i = it.prop; drawObject(ctx, i.c, ox + i.x * size, oy + i.y * size, S, i.x, i.y); }
       // Fog: unlit squares fade; what has been seen but is out of the light is dim. One radial gradient round the
       // light, so the falloff has no square steps (it was filled square by square: bands a square wide). UI.noFog

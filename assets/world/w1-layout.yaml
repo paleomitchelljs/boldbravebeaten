@@ -63,6 +63,7 @@ tiers:
   smooth: 2
   minRun: 3                   # cliff runs shorter than this (blocks) are slopes
   minEdge: 16                 # terrace-edge pieces the later cuts leave under this (squares) are slopes
+  minTop: 4                   # a rise of fewer blocks with nothing higher beside it is flattened (ART-PLAN W3: stumps)
   edges: {",": "⊼", "∵": "⊻", "⊜": "⊽", "⌬": "⋏", "░": "⋎", "❄": "⌆", "∷": "⌅", "∻": "⌤", "⌓": "⍓"}   # terrace edge by the plan fill above it
   ramp: {gap: 6, keep: 0.85}
   peak: 8
@@ -76,7 +77,7 @@ tiers:
 plan:
   cells: assets/world/w1-plan.csv
   noise: 0.3
-  patch: {scale: 9, spread: 0.45, clear: 5}   # no patch within `clear` squares of another type
+  patch: {scale: 9, spread: 0.45, clear: 5, keep: 2, grow: 6, passes: 2}   # no patch within `clear` squares of another type; keep, grow, passes: shape (ART-PLAN W2)
   open: [ground, moss, dry, heath, flowers, tallgrass, mud, erg, dune, sand, badlands, ash, crust, obsidian, charred, leafmold, wakemoss, dreaddirt, lavarock, thorn, soil, scree]
   types:
     EJ:   # jungle canopy (Emerald Jungle): root floor, vine patches
