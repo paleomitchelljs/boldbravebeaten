@@ -5,7 +5,7 @@ established rules as suggestions; one consolidated plan. Supersedes the open ite
 `ART-IMPROVEMENT.md` (kept as history and logs); `ZONES.md` keeps its mapping. Figures: the pre-December aggregate is
 the reference (the user, 2026-12-22), not any single old sprite (Tevax is an outlier).
 
-**Session use:** settle open rulings (§6) first; then the first open item in §5; set its State; Log line.
+**Session use:** the first open item in §5; set its State; Log line.
 
 ## 1. World art: findings
 Evidence: `assets/wip/artpass/shots/rp6/mix-ash.png`, `eqb1/isdi-in.png`, `assets/wip/levels/big-7_8.png`,
@@ -57,16 +57,16 @@ outline. Mismatched: all 20 December figures (angle, proportion); the late-Nov 8
 | One light, upper left; no mirroring of baked shade (IMPROVEMENT) | Keep | |
 | Clean cut edges for a set on another ground (IMPROVEMENT F) | Extend to every ground | A1: every cut sheet carries only its own ground; the lip is the upper ground's, so it reads over any neighbour |
 | Chain a set to the ground it really meets (IMPROVEMENT) | Change: chain to the family's fill; pair sheets only for the top joins by edge count | A2: pairs grow with the square of the grounds |
-| No temporary patches (REVISION D1) | Keep, with a definition: a fix that is the lasting render of a case is not a stopgap | Ground-pure cut sheets are how any un-arted pair is drawn for good; pair art later replaces them where it is made. Ruling X1 |
+| No temporary patches (REVISION D1) | Keep, with a definition: a fix that is the lasting render of a case is not a stopgap (X1, the user, 2026-12-23) | Ground-pure cut sheets are how any un-arted pair is drawn for good; pair art later replaces them where it is made |
 | Tiling tests use whole sheet tiles (memory) | Keep for judging a sheet; derived sheets (cut, palette-mapped) and renderer masks judged in the views | |
-| Near-same grounds as decor (IMPROVEMENT) | Extend: grounds ≤ 30 in w1 (now ~60) | Fewer grounds, fewer pairs, fewer per view |
+| Near-same grounds as decor (IMPROVEMENT) | Keep as is; no ground cap (X5, the user, 2026-12-23) | The ground list stays; R1/R2 carry the pairs |
 | Door ≥ tallest hero (REVISION D2) | Keep; measure on high top-down figures | |
-| Village houses in the kit view (D2) | Keep the view; change the method: whole-building map objects for houses in villages and towns | A10: tiled kit planes stay flat; a map object is ~1 gen and painted whole (massing, eaves, light) |
+| Village houses in the kit view (D2) | Keep the view; change the method: whole-building map objects for houses in villages and towns (X4, 2026-12-23), with exceptions: city walls stay modular pieces, reused and sized per city; a building that must stretch or repeat (a long hall, a row) may stay kit-built | A10: tiled kit planes stay flat; a map object is ~1 gen and painted whole (massing, eaves, light) |
 | Facade height by storeys (C3) | Keep | |
 | `propScale` upscales | Drop | A8: regenerate at size |
 | Material words, not game names, in prompts | Keep | |
 | EQ zones as references | Keep, through the master palette (B2) | |
-| Figures | New: high top-down, 64 canvas, ~57 px figure, ~35 colours, heavy outline (the reference group); no low top-down | §2 |
+| Figures | New figures only: high top-down, 64 canvas, ~57 px figure, ~35 colours, heavy outline; style from named references of the Oct to mid-Nov group that fit it (Beren, Spawnee, Jabiku, Venril, Xalgoz and the like), never outliers (Tevax, Warrior_Woman, Farmer, Old_Man). Existing figures are not remade without the user's call (X3, 2026-12-23) | §2 |
 | Budget per phase, pilot first, check in | Keep | |
 
 ## 5. Plan
@@ -91,7 +91,7 @@ State: open, doing, done, dropped.
 ### W: worldgen shape (free)
 | # | Item | State |
 |---|---|---|
-| W1 | Ground merge: near-same grounds to decor or one ground (≤ 30) | open |
+| W1 | Ground merge (≤ 30 grounds) | dropped |
 | W2 | `ART-REVISION` T3-T6 (sites on the fill, leftovers to the plan, patch smoothing, road by type); T2 tied to the art as ruled | open |
 | W3 | Tiers: tops under 4x4 squares become slope or ground; tier outlines rounded by noise at the block level | open |
 | W4 | Props: Poisson spacing with clumps and glades; ≥ 5 kinds a zone, two sizes each; saturated outliers to the palette | open |
@@ -102,12 +102,12 @@ State: open, doing, done, dropped.
 | G1 | If R2: textures for grounds that fail B3 (rock tops first: A5; then lava rock, dread dirt, ash): `create_tiles_pro` style mode, `palette`, segmentation, + 3 variants | ~10-15 grounds x 15 |
 | G2 | If R1 only: pair sets for the top joins after W1-W2 (by edge count, over 300), chained to the fill, `boundary_amplitude` 0.2, `palette` | ~8-11 x 25 |
 
-### F: figures (ledger work; X3)
+### F: figures (X3: no remakes without the user's call)
 | # | Item | Est. |
 |---|---|---|
-| F1 | The 20 December figures remade to the reference (high top-down, 64, ~57 px, mannequin, heavy outline; the reference group as style images where the tool takes them), kept names and keys; animate per the ledger | per ledger |
-| F2 | Late-Nov 8: check beside the reference in a town view; remake only those that stand out | |
-| F3 | `SPRITES.md`: the figure rule (§4) for all new figures | free |
+| F1 | The 20 December figures: remake only on the user's call, per figure | per ledger |
+| F2 | Late-Nov 8: as F1 | |
+| F3 | `SPRITES.md`: the figure rule (§4) for all new figures | done |
 
 ### H: buildings and walls (paid)
 | # | Item | Est. |
@@ -117,7 +117,7 @@ State: open, doing, done, dropped.
 | H3 | Yard clutter and street props per house type (REVISION V4, B5) | ~20 |
 | H4 | Landmarks per walked city (REVISION B6) | ~40 |
 | H5 | Roof fade near the party (REVISION B7) | free |
-| H6 | Walls: REVISION W1-W4 (towers, gatehouses, pieces per material) | ~70 |
+| H6 | Walls: REVISION W1-W4 (towers, gatehouses, pieces per material): modular, one piece set per material, any length or plan (X4) | ~70 |
 | H7 | Pilot: Isdi one street and inn square, one village; the user looks before rollout | free |
 
 ### P: props (paid)
@@ -131,22 +131,23 @@ State: open, doing, done, dropped.
 |---|---|
 | B, R, W | 0 |
 | G | ~150-275 (by R4) |
-| F | per ledger (the user sets) |
+| F | none planned (X3) |
 | H | ~170 |
 | P | ~30 |
-| Total (bar F) | ~350-475, against ~820-920 in `ART-REVISION` (R1/R2 do the pair work free) |
+| Total | ~350-475, against ~820-920 in `ART-REVISION` (R1/R2 do the pair work free). Caps: Claude sets each phase's from its estimate, checks in at the pilot (X6) |
 
-## 6. Rulings
-| # | Question | Default if unanswered |
+## 6. Rulings (the user, 2026-12-23)
+| # | Question | Answer |
 |---|---|---|
-| X1 | Ground-pure cut sheets (R1) as the lasting render of un-arted pairs, not a stopgap? | Yes |
-| X2 | R4's pick: R1 (keep wang sheets) or R2 (compositor) | Decide on the shots |
-| X3 | Remake the 20 December figures to the reference (F1)? Who makes them (Claude per the ledger, or the user)? | Wait |
-| X4 | Whole-building objects (H1) in place of kit assembly (REVISION B1-B5)? | Yes, pilot first |
-| X5 | Ground cap ≤ 30 (W1)? | Yes |
-| X6 | Phase caps for G, H, P | Wait |
+| X1 | Ground-pure cut sheets (R1) the lasting render of un-arted pairs, not a stopgap? | Yes |
+| X2 | R4's pick: R1 (keep wang sheets) or R2 (compositor) | The user decides on the R4 shots |
+| X3 | Remake the December figures? | No remakes without the user's call. New figures take style from the reference group (Beren, Spawnee, Jabiku, Venril, Xalgoz, others of that vintage that fit), not outliers |
+| X4 | Whole-building objects (H1) for kit assembly? | Yes, with exceptions: city walls stay modular, reusable, sized per city |
+| X5 | Ground cap ≤ 30 (W1)? | No |
+| X6 | Phase caps for G, H, P | Set as needed (Claude, from the estimates; check in at each pilot) |
 
 ## Log
 | Date | Item | Spend | Result |
 |---|---|---|---|
 | 2026-12-22 | Audit and plan | 0 | Fringe census (37 of 153 cut sheets), figure census (20 December figures low top-down), pipeline review |
+| 2026-12-23 | X1-X6 answered | 0 | W1 dropped; F1, F2 on the user's call; SPRITES.md figure rule |

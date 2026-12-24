@@ -3,6 +3,13 @@
 Character sprites wanted, and what stands in now. PixelLab rules and budget: `PIXELLAB.md`. Never
 `create_character` without the user; animate per `ANIMATION-LEDGER.md`.
 
+## Style (the user, 2026-12-23; `docs/world/ART-PLAN.md` §2)
+- New figures: `high top-down`, 64 canvas, figure ~57 px, ~35 colours, heavy dark outline, stocky (head ~1/4).
+- Style references: the Oct to mid-Nov figures that fit together (Beren, Spawnee, Jabiku, Venril, Xalgoz and the like).
+  Never an outlier (Tevax, Warrior_Woman, Farmer, Old_Man), whatever its age.
+- Off-style now: the 20 figures of 2026-12-12 (`low top-down`, taller, front-on) and the late-Nov 8 (detail). Not
+  remade without the user's call.
+
 ## Rule (the user, 2026-12-07)
 - Hero art is one hero's own. No NPC, citizen, foe or monster wears it; no two heroes share it.
 - Hero art: `data/art.yaml` entries with `hero: <name>` (tevax, beren, cyrus, lorc, krump, spawnee, gowra, jabiku,
