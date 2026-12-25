@@ -80,7 +80,7 @@ sprite: {art: lizardfolk-warrior-tan}}`; the fight and the crowd on the map squa
 People who carry gear come from `foes.yaml` templates: `{template: bandit, level: 2, n: 3}`.
 
 **A weapon** (`weapons.yaml`): give it a `phys` block and a `reach` and the engine works out the rest. A new kind of
-face, motion or trait still needs rules code; a new sword, mace or spear does not.
+face, motion or trait still needs rules code; a new sword, mace or spear does not. `motions`: which blows it has: `thrust`, `swing` (one-handed), `twoHanded` (the swing with both hands; a weapon with both swings takes the two-handed one when the off hand is free), `shoot`. Every thrust and swing comes Quick, plain and Powerful (`CONFIG.blowModes`); there is no power motion.
 
 **An item's tags.** Every weapon, armor piece and shield is a type plus the same tags, wherever gear is written
 (loot, shop stock, monsters): `material` (materials.yaml; armor only those its type lists), `origin` (origins.yaml),
@@ -291,7 +291,7 @@ S: {kind: trap, tn: 9, disarm: 7, trigger: wire, knownTo: [ntaba],
 | `tn` | The Perception target. A passing party looks once from `game.traps.notice` squares off (in sight) and once more beside it, at −`passivePenalty`; a search looks at +`searchBonus`. The margin gives a degree (`game.traps.find`): the **tell** (the `tell` text, no square: the party walks on wary, and whoever sets it off gets a get-clear roll), the **square** (it stands in the way), the square and its **working** (`how`, and what the effect does, and every way past). |
 | `reveal` | A condition (a flag from lore or a parley topic): while it holds the party knows the trap to the last degree without a roll. |
 | `trigger` | `step`, `wire`, `plate` or `lid` (a chest's). Which ways of springing it from a distance work (`game.traps.ways.*.triggers`). |
-| `effect.blow` | A weapon option: `damage [P, S, B]`, `motion` (weapons' motions), `punch`, `aim` (a location; none = rolled), `wound {kind, vital, bleed}`, `venom {con, beats}`, `name`. Resolved by `Combat.applyHit` on the victim, so armor and location count; `block: false` if a shield can't take it (a pit, spikes from below). |
+| `effect.blow` | A weapon option: `damage [P, S, B]`, `motion` (thrust, swing, twoHanded), `mode` (quick, normal, power: its side of the contest, conversion, push through a shield; damage as given), `punch`, `aim` (a location; none = rolled), `wound {kind, vital, bleed}`, `venom {con, beats}`, `name`. Resolved by `Combat.applyHit` on the victim, so armor and location count; `block: false` if a shield can't take it (a pit, spikes from below). |
 | `effect.element` | `{elem, mag, name}`: a spell element's blow, as a hazard's (`Magic.elementBlow`). |
 | `effect.terrain` | What it leaves in a fight (`CONFIG.terrain`: `pit`, `hot`, `miasma`…), over `terrainRadius` squares for `beats`. |
 | `effect.to`, `at` | A drop to another place (exploring; in a fight it is a pit). |

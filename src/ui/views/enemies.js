@@ -10,7 +10,7 @@
     bandit: 'Light armor, clubs and daggers, quick on their feet.',
     militia: 'Padded armor and round shields; they block and hold.',
     sellsword: 'Mail, longsword and shield; trained to parry.',
-    brute: 'Big two-handers and power swings, no shield.',
+    brute: 'Big two-handers and Powerful blows, no shield.',
     duelist: 'Rapier and feints; dangerous to the unarmored.',
     brawler: 'Grapples, trips, and a dagger for the finish.',
     manAtArms: 'Mail or scale, maces, heater shield.',

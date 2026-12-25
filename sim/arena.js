@@ -116,7 +116,7 @@ if (arg('keys', null)) { const only = arg('keys').split(','); for (const k of on
 // ---- Event counting from the fight log ---------------------------------------
 const EVENTS = {
   // Tested against the text after the acting character's name.
-  windUps: /^ begins .*: it lands at tick/, windLost: /^'s .* is spoiled \(/, powerHits: /^'s Power swing .* hits /,
+  windUps: /^ begins .*: it lands at tick/, windLost: /^'s .* is spoiled \(/, powerHits: /^'s Powerful (swing|thrust) .* hits /,
   shots: /^'s Shoot \(arrow\) /, shotHits: /^'s Shoot \(arrow\) hits /,
   spells: /^'s (Attack|Launch) \+ /, spellHits: /^'s (Attack|Launch) \+ .* hits /,
   noPower: /^ can't draw enough power/,

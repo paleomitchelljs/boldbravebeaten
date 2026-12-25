@@ -511,6 +511,12 @@ kbd { font: 600 0.72rem var(--font-mono); padding: 0 4px; border: 1px solid var(
 
 /* ---- Action bar (docs/melee/ACTION-BAR.md; src/ui/views/battle.js barView) ---------------------------------------- */
 .ab-row { display: flex; gap: 8px; align-items: flex-start; }
+/* Quick and Powerful over the blows; More folds the hero's own slots (the user, 2026-12-25). */
+.battle-screen .mode-row, .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px; }
+.mode-tog { padding: 3px 6px; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted); border-style: dashed; }
+.mode-tog.on { color: #ffd36b; border-style: solid; border-color: #ffd36b; background: rgba(255, 211, 107, 0.12); }
+.mode-tog.mode-power.on { color: #ff9b5a; border-color: #ff9b5a; background: rgba(255, 155, 90, 0.12); }
+.ab-more { display: block; margin: 4px 0 0 auto; padding: 2px 8px; font-size: 0.7rem; }
 .ab-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; flex: 1; min-width: 0; }
 .ab-ctx { flex: none; }
 .ab-slot { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-width: 44px; height: 48px; padding: 0; background: var(--surface-2); border: var(--px) solid var(--edge); box-shadow: inset var(--px) var(--px) 0 var(--hi); color: var(--ink); }

@@ -459,7 +459,6 @@
       thrust: X.str.thrustBase + X.str.thrustWidth * Math.min(1, width / 5),
       swing: swingMult(grip),
       twoHanded: swingMult(X.grip),
-      power: swingMult(X.grip),
       shoot: 0,
     };
     // Natural weapons are the body itself: STR counts in full, and the effort is the creature's

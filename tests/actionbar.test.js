@@ -12,7 +12,7 @@ test('action bar: every hero\'s default holds the lists and Move, a caster\'s Ca
     for (const r of AB.ESSENTIAL) assert.ok(bar.includes(r), `${c.name}: ${r}`);
     if ((c.spells || []).length) { assert.ok(bar.includes('group:cast'), c.name); assert.ok(bar.some((r) => /^spell:/.test(r || '')), c.name); }
     const main = (c.weapons || []).find((x) => x.id === c.wield);
-    if (main) for (const m of B.DATA.WEAPONS[main.type].motions || []) assert.ok(bar.includes('motion:' + m), `${c.name}: ${m}`);
+    if (main) for (const m of B.DATA.WEAPONS[main.type].motions || []) assert.ok(bar.includes('motion:' + (m === 'twoHanded' ? 'swing' : m)), `${c.name}: ${m}`);
   }
 });
 

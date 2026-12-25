@@ -41,7 +41,7 @@ function actionOf(o) {
   if (o.unarmed === 'kick' || o.unarmed === 'punch') return o.unarmed;
   if (o.unarmed) return 'other';
   if (o.natural) return 'natural';
-  if (['thrust', 'swing', 'twoHanded', 'power', 'shoot'].includes(o.motion)) return o.motion;
+  if (['thrust', 'swing', 'twoHanded', 'shoot'].includes(o.motion)) return o.mode && o.mode !== 'normal' ? `${o.mode} ${o.motion}` : o.motion;
   return 'other';
 }
 
@@ -335,7 +335,7 @@ function newTempo() {
 const zeroTime = () => ({ avail: 0, own: 0, react: 0, wait: 0, idle: 0, cut: 0 });
 
 // Heavy: a two-handed or power blow, or one that commits the fighter exposed (a drawn bow, a gathered spell).
-const isHeavy = (o) => !!o && (!!o.exposes || o.motion === 'twoHanded' || o.motion === 'power');
+const isHeavy = (o) => !!o && (!!o.exposes || o.motion === 'twoHanded' || o.mode === 'power');
 
 // What tempo counts:
 //   time            per side, the ticks of own actions, reactions, deliberate waits and idle waits (tickClock)

@@ -3,7 +3,7 @@
  * turn against what the hero can do (the battle pane, src/ui/views/battle.js). Only refs are stored (c.bar); a ref
  * that resolves to nothing shows hollow, so a planned bar survives a respec. No DOM.
  *
- *   motion:<thrust|swing|twoHanded|power|shoot>   the weapon chosen in the pane's chips
+ *   motion:<thrust|swing|shoot>   the weapon chosen in the pane's chips, in the Quick/Powerful mode the toggles set
  *   action:<type>          data ACTIONS: kick, shieldBash, shove, bait, rally, bandage...
  *   spell:<id>             spells.yaml
  *   item:<good>            Drink of that good
@@ -14,9 +14,11 @@
   'use strict';
   const SLOTS = 10;
   const GROUPS = ['thrust', 'swing', 'shoot', 'cast', 'maneuver', 'gear', 'other'];
-  const MOTIONS = ['thrust', 'swing', 'twoHanded', 'power', 'shoot'];
+  const MOTIONS = ['thrust', 'swing', 'shoot'];
+  // A two-handed swing is the Swing of a weapon held in both hands.
+  const blowOf = (m) => (m === 'twoHanded' ? 'swing' : m);
   // Reactions and the clock's own steps are not set on the bar (Wait sits under it; reactions are orders).
-  const NOT_ON_BAR = ['parry', 'offParry', 'dodge', 'block', 'move', 'wait'];
+  const NOT_ON_BAR = ['parry', 'offParry', 'dodge', 'block', 'move', 'wait', 'ready'];
   // Today's 8 buttons (the Classic preset), in their order.
   const CLASSIC = ['group:thrust', 'group:swing', 'group:shoot', 'group:cast', 'group:maneuver', 'group:gear', 'group:other', 'move'];
   // Who reaches the bar: every legal action through a group or move, whatever else the default holds.
@@ -41,7 +43,7 @@
     const specific = [];
     const add = (r) => { if (r && !specific.includes(r)) specific.push(r); };
     const main = wielded(c);
-    for (const m of (main && main.motions) || []) add('motion:' + m);
+    for (const m of (main && main.motions) || []) if (MOTIONS.includes(blowOf(m))) add('motion:' + blowOf(m));
     if (weaponsOf(c).some((w) => (w.motions || []).includes('shoot'))) add('motion:shoot');
     if (c.shield) add('action:shieldBash');
     const tail = ESSENTIAL.slice();
@@ -72,7 +74,7 @@
     const kind = (t) => (['kick', 'punch', 'shieldBash', 'shove', 'trip', 'disarm', 'clinch', 'grapple', 'pin', 'throw', 'break', 'release', 'tearFree'].includes(t) ? 'body'
       : ['bait', 'readIntent', 'demoralize', 'nameWeakness', 'feign', 'vanish'].includes(t) ? 'wits'
       : ['rally', 'command', 'rouse'].includes(t) ? 'lead' : 'self');
-    const motions = MOTIONS.filter((m) => weaponsOf(c).some((w) => (w.motions || []).includes(m)));
+    const motions = MOTIONS.filter((m) => weaponsOf(c).some((w) => (w.motions || []).map(blowOf).includes(m)));
     const out = { blow: motions.map((m) => 'motion:' + m), body: [], wits: [], lead: [], self: ['move'], spell: [], group: GROUPS.map((g) => 'group:' + g) };
     for (const t of Object.keys(A)) if (!NOT_ON_BAR.includes(t)) out[kind(t)].push('action:' + t);
     for (const s of c.spells || []) out.spell.push('spell:' + s);

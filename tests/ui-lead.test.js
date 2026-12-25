@@ -63,6 +63,7 @@ test('ui: the action bar: ten slots from the kit, Classic is the old eight, a ta
   await fight(null, (app, enc, id, c, ui) => {
     // Classic (today's bar): the same 8 buttons in the same order, then 2 empty slots.
     c.bar = B.ActionBar.preset(c, 'classic');
+    ui.more = { [id]: true };   // the hero's own slots, under More
     Game.render();
     let slots = all('.ab-bar .ab-slot');
     assert.equal(slots.length, 10, 'ten slots');
@@ -79,7 +80,7 @@ test('ui: the action bar: ten slots from the kit, Classic is the old eight, a ta
     assert.ok(slots.every((b) => b.querySelector('svg') || /empty/.test(b.className)), 'a symbol on every set slot');
     for (const r of B.ActionBar.ESSENTIAL) assert.ok(B.ActionBar.barOf(c).includes(r), r);
     const model = Game.ui.bs.sync.model;
-    const k = B.ActionBar.barOf(c).findIndex((r) => /^motion:/.test(r || '') && (() => { const ws = model.martial.filter((e) => !e.option.unarmed && e.option.motion === r.slice(7) && (!ui.cmd.weapon || !e.weapon || e.weapon.id === ui.cmd.weapon)); return ws.length === 1 && ws[0].affordable; })());
+    const k = B.ActionBar.barOf(c).findIndex((r) => /^motion:/.test(r || '') && (() => { const m = r.slice(7), ws = (m === 'swing' ? model.by.swing : model.martial).filter((e) => !e.option.unarmed && (e.option.motion === m || (m === 'swing' && e.option.motion === 'twoHanded')) && (e.option.mode || 'normal') === 'normal' && (!ui.cmd.weapon || !e.weapon || e.weapon.id === ui.cmd.weapon)); return ws.length === 1 && ws[0].affordable; })());
     if (k < 0) { find('.cmd-foot .end').click(); return; }
     const before = enc.decls.length + (ui.lastDecl ? Object.keys(ui.lastDecl).length : 0);
     slots[k].click();
@@ -97,6 +98,7 @@ test('ui: the action bar: a right-click opens the palette, a symbol sets the slo
   let done = false;
   await fight(null, (app, enc, id, c, ui) => {
     c.bar = B.ActionBar.preset(c, 'empty');
+    ui.more = { [id]: true };
     Game.render();
     all('.ab-bar .ab-slot')[3].dispatch('contextmenu');
     Game.render();

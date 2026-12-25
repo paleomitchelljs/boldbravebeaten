@@ -58,8 +58,9 @@
   const MOTIONS = {
     thrust: { name: 'Thrust', ticks: 5, lead: 0, stamina: 3, faces: ['point', 'butt'] },
     swing: { name: 'Swing', ticks: 10, lead: 0.3, stamina: 6, faces: ['edge', 'head', 'beak', 'hilt'] },
-    twoHanded: { name: 'Two-handed swing', ticks: 15, lead: 0.4, stamina: 9, faces: ['edge', 'head', 'beak', 'hilt'], twoHands: true },
-    power: { name: 'Power swing', ticks: 15, lead: 0.5, stamina: 12, faces: ['edge', 'head', 'beak'], requiresFeat: 'power_swing' },
+    // The swing with both hands on the weapon: the Swing of a two-handed weapon, or of a hand-and-a-half one with the off
+    // hand free. Each blow is Quick, plain or Powerful (CONFIG.blowModes).
+    twoHanded: { name: 'Swing', ticks: 15, lead: 0.4, stamina: 9, faces: ['edge', 'head', 'beak', 'hilt'], twoHands: true },
     shoot: { name: 'Shoot', ticks: 10, lead: 0.3, stamina: 3, faces: ['arrow'] }, // a bow's own shootTicks and draw (the lead)
   };
 
@@ -109,6 +110,8 @@
     readyPrimary: { name: 'Draw main weapon', ticks: 1.25, stamina: 0 },
     // Waiting is an action (Combat.wait): to just after a named fighter's next action, or by a number of ticks.
     wait: { name: 'Wait', ticks: 0, stamina: 0 },
+    // Ready (the user, 2026-12-25): a wait with a blow set, struck free of asking at the first foe to step into reach.
+    ready: { name: 'Ready', ticks: 0, stamina: 0 },
   };
 
   const RARITY = ['common', 'uncommon', 'rare', 'very rare', 'unique'];

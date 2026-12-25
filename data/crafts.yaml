@@ -3,7 +3,7 @@
 #   durability  multiplies maximum durability
 #   wear        multiplies every point of wear the item takes (blows on armor, parries, blocks, deflected points)
 #   break       shields: multiplies the threshold a blow must pass before it can shatter the shield
-#   unbreakable shields: a power blow cannot shatter it outright (CONFIG.shieldShatter)
+#   unbreakable shields: a Powerful blow cannot shatter it outright (CONFIG.shieldShatter)
 #   value       price multiplier
 # The old quality names still name a craft where code takes one (Items.craftId): crude → poor; standard and fine →
 # average; masterwork and legendary → master. An old save's item `quality` is upgraded to `craft` on load (save.js).

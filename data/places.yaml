@@ -260,7 +260,7 @@ karvar_breach:
     r: {kind: monster, encounter: raiders, label: "Red Daughters in the tunnel"}
     c: {kind: npc, npc: carrier, label: "A carrier with a sack of cellar loot"}
     v: {kind: prop, sprite: bones, label: "Gnawed bones"}
-    T: {kind: trap, tn: 9, disarm: 12, trigger: plate, label: "A loose roof over raw earth", tell: "clods drop from the roof when anything moves", how: "The gnolls dug fast and propped nothing.", effect: {blow: {name: "The roof", damage: [0, 0, 10], motion: power, aim: head}}, bypass: [edge, mark], text: "The roof slumps in on you."}
+    T: {kind: trap, tn: 9, disarm: 12, trigger: plate, label: "A loose roof over raw earth", tell: "clods drop from the roof when anything moves", how: "The gnolls dug fast and propped nothing.", effect: {blow: {name: "The roof", damage: [0, 0, 10], motion: swing, mode: power, aim: head}}, bypass: [edge, mark], text: "The roof slumps in on you."}
   encounters:
     raiders: {foes: [{monster: gnollDaughter}, {monster: gnollScout}], peaceFlags: [den_audience, musk], text: "Two gnolls coming up the tunnel stop, sniff, and start to laugh."}
   secrets: []
@@ -590,7 +590,7 @@ hr_den:
     r: {kind: monster, encounter: marrow, label: "The marrow-hall: a fight for rank"}
     t: {kind: prop, sprite: bones, label: "Cracked marrow-bones"}
     v: {kind: prop, sprite: bones, label: "A heap of bones"}
-    A: {kind: trap, tn: 9, disarm: 12, trigger: plate, label: "Rotten props under a sagging roof", tell: "the props here are black and soft, and grit trickles from the roof when anything moves", how: "An old silver-lead adit, where a footfall on the loose boards brings the roof down.", effect: {blow: {name: "The roof", damage: [0, 0, 14], motion: power, aim: head}}, bypass: [edge, mark], text: "The props give and the roof comes down."}
+    A: {kind: trap, tn: 9, disarm: 12, trigger: plate, label: "Rotten props under a sagging roof", tell: "the props here are black and soft, and grit trickles from the roof when anything moves", how: "An old silver-lead adit, where a footfall on the loose boards brings the roof down.", effect: {blow: {name: "The roof", damage: [0, 0, 14], motion: swing, mode: power, aim: head}}, bypass: [edge, mark], text: "The props give and the roof comes down."}
     c: {kind: prop, sprite: minecart, label: "An ore cart from failed Beitjavar, its wheels rusted to the rail"}
     T: {kind: prop, sprite: scaffold, label: "Rotten props"}
   encounters:

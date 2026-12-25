@@ -38,6 +38,7 @@ test('ui: a strike at a foe out of reach moves into reach and then strikes', asy
         const far = e.targets.find((t) => !t.inReach && !t.unseen && t.distance > 1 && app.state.characters[t.id].side !== 'party');
         if (far) {
           ui.cmd.target = far.id;
+          ui.more = { [id]: true };   // the hero's own slots, under More
           Game.render();
           // The button of this blow (a tap does it), or its line in the button's list.
           const model = sync.model, k = model.types.findIndex(([x]) => x !== 'move' && model.list(x).includes(e));

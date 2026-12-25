@@ -747,25 +747,40 @@
     return Math.floor((attr(c, 'STR') - CONFIG.strBonusPivot) / CONFIG.strBonusDivisor);
   }
 
-  function weaponDamage(c, weapon, face, motion) {
+  // A blow's mode (CONFIG.blowModes): quick, normal or power; null for a shot, a fist or a spell.
+  function modeOf(o) { return (o && CONFIG.blowModes && CONFIG.blowModes[o.mode]) || null; }
+
+  function weaponDamage(c, weapon, face, motion, mode) {
     const def = Items.weaponStats(weapon);
     const raw = def.faces[face];
     let mult = CONFIG.motionMultiplier[motion] || 1;
     // Table model only: the physical model already counts mass.
     if (def.model === 'table' && def.weight === 'heavy') mult += CONFIG.heavyMultiplierAdjust[motion] || 0;
-    const v = raw.map((x) => Math.round(x * mult));
+    // The blow's mode (CONFIG.blowModes) scales the weapon's own force by type, as the motion does: effort helps blunt
+    // most, a point least; haste costs blunt most. STR's bonus is added after, unscaled.
+    const M = mode && CONFIG.blowModes && CONFIG.blowModes[mode];
+    const v = raw.map((x, i) => Math.round(x * mult * (M && M.damage && M.damage['PSB'[i]] != null ? M.damage['PSB'[i]] : 1)));
     const main = mainIndex(raw);
     // STR counts for as much as the blow needs it: little behind a sharp point, a lot behind a
     // mace (physical model; the table model adds it in full).
     const str = Math.trunc(strBonus(c) * (def.strMult[motion] != null ? def.strMult[motion] : 1));
     let bonus = motion === 'shoot' && !CONFIG.archery.strBonus ? 0 : str;
     if (isLightWeapon(weapon) && motion !== 'shoot') bonus += rank(c, 'precision');
-    if (motion === 'twoHanded' || motion === 'power') bonus += rank(c, 'weight_of_the_blow');
+    if (motion === 'twoHanded' || mode === 'power') bonus += rank(c, 'weight_of_the_blow');
     // An arm wound (wounds.places.arms.damage) weakens the blow.
     v[main] = Math.max(0, v[main] + bonus - woundEffect(c, 'arms', 'damage'));
     // A worn weapon (CONFIG.weaponWear) hits softer: a dull edge, a bent point, a loose head.
     const eff = weapon.natural ? 1 : Items.weaponEfficacy(weapon);
     return eff < 1 ? v.map((x) => Math.round(x * eff)) : v;
+  }
+
+  // The modes a thrust or swing is struck in (CONFIG.blowModes); a shot has none.
+  const MODES = ['normal', 'quick', 'power']; // the plain blow first
+  function modesFor(motion) { return motion === 'shoot' || !CONFIG.blowModes ? [null] : MODES; }
+  // A weapon's blows (weapons.yaml motions). A hand-and-a-half weapon has both swings; the pane's Swing button takes
+  // the two-handed one when it can (src/ui/views/battle.js commandModel).
+  function blowMotions(c, motions) {
+    return (motions || []).filter((m) => MOTIONS[m]);
   }
 
   // ---- Action catalog for one character --------------------------------
@@ -784,12 +799,12 @@
       const def = Items.weaponStats(w);
       const usable = !grappling || def.grappleUsable;
       if (usable) {
-        for (const motion of def.motions) {
+        for (const motion of blowMotions(c, def.motions)) {
           const m = MOTIONS[motion];
           if (m.requiresFeat && !rank(c, m.requiresFeat)) continue;
           if (motion === 'shoot' && (tangled || st.prone)) continue;
           // Lean: no two-handed attacks while carrying a shield.
-          const twoHands = m.twoHands || (motion === 'power' && def.hands > 1) || def.hands === 2;
+          const twoHands = m.twoHands || def.hands === 2;
           if (twoHands && c.shield && c.shield.durability > 0 && def.hands !== 2) continue;
           if (twoHands && tangled) continue;
           for (const face of m.faces) {
@@ -800,7 +815,7 @@
               const heads = Object.values(CONFIG.archery.heads);
               const carried = heads.filter((hd) => (c.inventory && c.inventory[hd.ammo]) > 0);
               for (const hd of carried.length ? carried : heads.slice(0, 1)) opts.push(arrowOption(c, strikeOption(c, w, face, motion), hd));
-            } else opts.push(strikeOption(c, w, face, motion));
+            } else for (const mode of modesFor(motion)) opts.push(strikeOption(c, w, face, motion, 0, mode));
           }
         }
         if (def.sword && rank(c, 'half_swording') && !grappling) {
@@ -830,11 +845,11 @@
       const def = WEAPONS[type] && Items.weaponStats(type);
       if (!def || (grappling && !def.grappleUsable)) continue;
       const pseudo = { id: 'nat-' + type, type, craft: 'average', natural: true };
-      for (const motion of def.motions) {
+      for (const motion of (def.motions || []).filter((x) => MOTIONS[x])) {
         const m = MOTIONS[motion];
         if (m.requiresFeat && !rank(c, m.requiresFeat)) continue;
-        if (tangled && (m.twoHands || motion === 'power')) continue;
-        for (const face of m.faces) if (def.faces[face]) opts.push(strikeOption(c, pseudo, face, motion));
+        if (tangled && m.twoHands) continue;
+        for (const face of m.faces) if (def.faces[face]) for (const mode of modesFor(motion)) opts.push(strikeOption(c, pseudo, face, motion, 0, mode));
       }
     }
     if (!c.noUnarmed) {
@@ -851,7 +866,7 @@
     if (rank(c, 'flurry')) {
       for (const o of opts.slice()) {
         const w = o.weaponId && !o.offhand && c.weapons.find((x) => x.id === o.weaponId);
-        if (w && o.motion === 'thrust' && !o.halfSword && isLightWeapon(w)) opts.push(Object.assign({}, o, { flurry: true, label: 'Flurry', ticks: Math.round(o.ticks * 1.5), stamina: o.stamina * 2 }));
+        if (w && o.motion === 'thrust' && !o.halfSword && o.mode === 'normal' && isLightWeapon(w)) opts.push(Object.assign({}, o, { flurry: true, label: 'Flurry', ticks: Math.round(o.ticks * 1.5), stamina: o.stamina * 2 }));
       }
     }
     // Whirlwind (Reaper capstone, CONFIG.whirlwind): a two-handed weapon's swung edge or head, struck at every foe it reaches.
@@ -859,7 +874,7 @@
       const K = CONFIG.whirlwind;
       for (const o of opts.slice()) {
         const w = o.weaponId && !o.offhand && c.weapons.find((x) => x.id === o.weaponId);
-        if (w && WEAPONS[w.type].hands === 2 && ['swing', 'twoHanded'].includes(o.motion) && (o.face === 'edge' || o.face === 'head') && !o.unarmed && !o.natural && !o.spell && !o.ranged) {
+        if (w && WEAPONS[w.type].hands === 2 && o.mode === 'normal' && ['swing', 'twoHanded'].includes(o.motion) && (o.face === 'edge' || o.face === 'head') && !o.unarmed && !o.natural && !o.spell && !o.ranged) {
           opts.push(Object.assign({}, o, { whirlwind: true, sweep: true, label: 'Whirlwind', ticks: Math.round(o.ticks * K.ticks), lead: Math.round(o.lead * K.ticks), stamina: Math.ceil(o.stamina * K.stamina) }));
         }
       }
@@ -899,11 +914,11 @@
     return [o.weaponId || o.spellKey || o.unarmed || '', o.motion, o.face || '', o.label].join('|');
   }
 
-  // A committed fighter can't block or parry while a power blow, a drawn bow or a gathered (Strong) spell is in its
+  // A committed fighter can't block or parry while a Powerful blow, a drawn bow or a gathered (Strong) spell is in its
   // lead (CONFIG.clock.exposes).
-  function exposesMotion(motion, drawn) {
+  function exposesMotion(motion, drawn, mode) {
     const E = CONFIG.clock.exposes || {};
-    return (E.motions || []).includes(motion) || (drawn && !!E.bows);
+    return (E.motions || []).includes(motion) || (!!mode && (E.modes || []).includes(mode)) || (drawn && !!E.bows);
   }
 
   // How hard this weapon is for this wielder in this motion: load / capacity (1 = at the limit
@@ -913,14 +928,16 @@
     const X = CONFIG.weaponPhysics;
     if (def.model !== 'physical' || def.natural || !def.load || !X.strain) return 0;
     const raw = G.DATA.WEAPONS[w.type] || {};
-    const twoHands = raw.hands === 2 || motion === 'twoHanded' || motion === 'power';
+    const twoHands = raw.hands === 2 || motion === 'twoHanded';
     const cap = Math.max(0.1, attr(c, 'STR')) * X.strain.kgPerStr * (twoHands ? X.grip : 1) * (1 + X.strain.perTraining * rank(c, 'heavy_weapon_training'));
     return (motion === 'thrust' ? def.load.thrust : def.load.swing) / cap;
   }
 
-  function strikeOption(c, w, face, motion, extra) {
+  function strikeOption(c, w, face, motion, extra, mode) {
     const def = Items.weaponStats(w);
     const m = MOTIONS[motion];
+    if (!mode && motion !== 'shoot' && CONFIG.blowModes) mode = 'normal';
+    const M = (mode && CONFIG.blowModes && CONFIG.blowModes[mode]) || null;
     // A bow's shot is drawn (its lead: `draw.ticks`, exposed), then loosed.
     const draw = motion === 'shoot' && def.draw ? def.draw : null;
     let base = motion === 'shoot' && def.shootTicks ? def.shootTicks : m.ticks;
@@ -935,12 +952,14 @@
       }
     } else if (def.weight === 'very light' && (motion === 'thrust' || motion === 'swing')) base -= CONFIG.clock.veryLight;
     base += extra || 0;
-    const quick = motion === 'thrust' ? 'quick_thrust' : motion === 'twoHanded' || motion === 'power' ? 'heavy_tempo' : draw ? 'quick_draw' : null;
+    if (M) base *= M.ticks;
+    const quick = motion === 'thrust' ? 'quick_thrust' : motion === 'twoHanded' || mode === 'power' ? 'heavy_tempo' : draw ? 'quick_draw' : null;
     const ticks = ticksFor(c, base, { speed, quick, weapon: w.natural ? null : w, arms: true });
-    const lead = leadOf(ticks, draw ? draw.ticks / base : m.lead);
+    const lead = leadOf(ticks, draw ? draw.ticks / base : M && M.lead != null ? M.lead : Math.min(0.9, m.lead + ((M && M.leadAdd) || 0)));
     let red = 0;
     if (isLightWeapon(w) && (motion === 'thrust' || motion === 'swing')) red += rank(c, 'light_touch');
-    const stamina = Math.round(strainF * Math.max(CONFIG.minStrikeStamina || 0, staminaCost(c, Math.max(0, baseSt), effectiveWeight(c, w), red)));
+    const stMult = !M ? 1 : mode === 'power' && M.featStamina != null && rank(c, 'power_swing') ? M.featStamina : M.stamina;
+    const stamina = Math.round(strainF * Math.max(CONFIG.minStrikeStamina || 0, staminaCost(c, Math.max(0, baseSt * stMult), effectiveWeight(c, w), red)));
     // Range band: the motion's reach (weapons.yaml), cramped inside reach.min; in a clinch, cramped
     // unless the weapon is closeOK (computeHit).
     let minRange = Items.reachMin(def), maxRange = Items.reachOf(def, motion === 'thrust' ? 'thrust' : 'swing') || 1, closePenalty = false, ranged = false;
@@ -966,18 +985,23 @@
     // puts the body behind a hand-driven point (not behind an arrow).
     let punch = (def.punch && def.punch[face]) || 0;
     if (punch && motion !== 'shoot') {
-      punch *= (CONFIG.motionMultiplier[motion] || 1) * Math.max(0.5, 1 + ((CONFIG.pierce && CONFIG.pierce.strPer) || 0) * strBonus(c));
+      punch *= (CONFIG.motionMultiplier[motion] || 1) * ((M && M.damage && M.damage.P) || 1) * Math.max(0.5, 1 + ((CONFIG.pierce && CONFIG.pierce.strPer) || 0) * strBonus(c));
       if (face === 'point' && def.punch.pointMax != null) punch = Math.min(punch, def.punch.pointMax);
       punch = Math.round(punch * Items.weaponEfficacy(w) * 100) / 100;
     }
     return {
-      kind: 'strike', weaponId: w.id, weaponType: w.type, face, motion, ticks, lead, exposes: exposesMotion(motion, !!draw), stamina, punch, clinchPenalty,
+      kind: 'strike', weaponId: w.id, weaponType: w.type, face, motion, mode: mode || null, ticks, lead, exposes: exposesMotion(motion, !!draw, mode), stamina, punch, clinchPenalty,
       natural: !!def.natural, knockdown: trait.knockdown || null, venom: trait.venom || null, sap: trait.sap || null, rust: trait.rust || null, shieldCrush: !!trait.shieldCrush, web: trait.web || null,
       reach: maxRange, minRange, maxRange, closePenalty, ranged, longRange: ranged ? def.ranged.long : null,
       strain: Math.round(strain * 100) / 100, tooHeavy: strain > CONFIG.weaponPhysics.strain.max,
-      damage: weaponDamage(c, w, face, motion), wound: def.wound[face] || null,
-      label: def.natural ? `${def.name}${motion === 'power' ? ' (power)' : ''}` : m.name,
+      damage: weaponDamage(c, w, face, motion, mode), wound: def.wound[face] || null,
+      label: blowLabel(M, def.natural ? def.name : m.name),
     };
+  }
+
+  // "Quick thrust", "Swing", "Powerful bite".
+  function blowLabel(M, name) {
+    return M && M.name ? `${M.name} ${name.charAt(0).toLowerCase()}${name.slice(1)}` : name;
   }
 
   // A shot with a particular arrowhead.
@@ -1091,6 +1115,7 @@
       case 'move':
         return { ticks: (extra && extra.ticks) || moveTicks(c, 1), lead: 0, stamina: staminaCost(c, stBase, null, rank(c, 'light_on_your_feet')) + web };
       case 'wait':
+      case 'ready':
         return { ticks: Math.max(0, Math.round((extra && extra.ticks) || 0)), lead: 0, stamina: 0 };
       case 'dropWeapon':
         return { ticks: 0, lead: 0, stamina: 0 };
@@ -1405,7 +1430,7 @@
     newCharacter, normalize, freshStatus,
     rank, skill, skillBudget, skillsSpent, skillsLeft, canRaiseSkill, canLowerSkill, raiseSkill, lowerSkill, attackSkill, defenseSkill, featSkill, featCount, featBudget, treeCount, tierCount, tierName, canTakeFeat, closedBy, parseReq, reqMet, canRemoveFeat, addFeat, removeFeat, reqText, roman,
     conditioning, attr, attrMax, combatAttr, armorInfo, armorPieces, armorAt, armorUniform, shieldInfo, shieldReady, wieldedWeapon, offhandWeapon,
-    maxStamina, clampStamina, freshStamina, wearyBeat, wearyTime, coldLeft, coldWear, regen, fatigueShare, spdFactor, armorTicks, quickTicks, tempo, ticksFor, leadOf, moveTicks, squaresIn, pace, exposesMotion, handsBusy, castingHands, weaponStrain, inRange, optionKey, strOffset, staminaCost, effectiveWeight, isLightWeapon,
+    maxStamina, clampStamina, freshStamina, wearyBeat, wearyTime, coldLeft, coldWear, regen, fatigueShare, spdFactor, armorTicks, quickTicks, tempo, ticksFor, leadOf, moveTicks, squaresIn, pace, exposesMotion, modeOf, blowLabel, handsBusy, castingHands, weaponStrain, inRange, optionKey, strOffset, staminaCost, effectiveWeight, isLightWeapon,
     strBonus, weaponDamage, mainIndex, attackOptions, actionCost, ammoLeft, gearWarnings, tireless, webTax,
     sizeOf, wounds, boxes, woundLoad, mortalSev, destroySev, maxSevFrom, isDying, dyingBeats, severityOf, bleeding, bleedLoss, grit, painAt, woundEffect, worstAt, cannotStand, isDown, addWound, harm, mendWounds, bindWounds, potionUse, healAll, describeWounds,
     updateCondition, isActive, collapsed, comeRound, beatRegen,

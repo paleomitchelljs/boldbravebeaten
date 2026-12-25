@@ -20,8 +20,6 @@ scroll: 63
 actions:
   "motion:thrust": [ab_thrust, blow]
   "motion:swing": [ab_swing, blow]
-  "motion:twoHanded": [ab_twohand, blow]
-  "motion:power": [ab_power, blow]
   "motion:shoot": [ab_shoot, blow]
   "action:punch": [ab_punch, body]
   "action:kick": [ab_kick, body]

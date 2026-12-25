@@ -155,10 +155,10 @@ test('costs in ticks (step F): a one-handed swing is 10 at SPD 5; a point of SPD
 test('lead and recovery: quick things happen now, heavy ones commit the fighter for a lead (step F)', () => {
   const c = armed('Heavy', 'greatsword');
   c.feats.power_swing = 1;
-  const o = (m) => opt(c, (x) => x.motion === m);
+  const o = (m) => opt(c, (x) => (m === 'power' ? x.mode === 'power' && x.motion === 'twoHanded' : x.motion === m && x.mode !== 'quick'));
   assert.strictEqual(o('thrust').lead, 0, 'a thrust happens now');
   assert.ok(o('twoHanded').lead > 0 && o('twoHanded').lead < o('twoHanded').ticks, 'a two-handed swing has a real lead');
-  assert.ok(o('power').lead >= o('twoHanded').lead && o('power').exposes, 'a power blow leads longest and leaves block and parry closed');
+  assert.ok(o('power').lead >= o('twoHanded').lead && o('power').exposes, 'a Powerful blow leads longest and leaves block and parry closed');
   assert.ok(!o('twoHanded').exposes);
   const archer = armed('Archer', 'longbow');
   const shot = opt(archer, (x) => x.motion === 'shoot');
@@ -261,16 +261,16 @@ test('a committed heavy blow lands when its lead is up; a quick blow lands insid
   enc.pos[a.id] = { x: 0, y: 0 }; enc.pos[b.id] = { x: 1, y: 0 };
   await start(enc, chars);
   actNow(enc, a.id);
-  const power = Combat.legalActions(enc, chars, a.id).attacks.find((o) => o.motion === 'power');
+  const power = Combat.legalActions(enc, chars, a.id).attacks.find((o) => o.mode === 'power' && o.motion !== 'thrust');
   await Combat.submit(enc, chars, { actor: a.id, type: 'strike', option: power, target: b.id }, io(4));
   assert.ok(enc.committed[a.id], 'committed');
-  assert.ok(enc.log.some((l) => /Heavy begins power swing at Quick: it lands at tick \d+, no block or parry/.test(l.text)));
+  assert.ok(enc.log.some((l) => /Heavy begins powerful swing at Quick: it lands at tick \d+, no block or parry/i.test(l.text)));
   assert.strictEqual(Combat.defenseUnavailable(a, 'parry', null, chars, enc), 'Committed', 'exposed while it leads');
   assert.strictEqual(Combat.currentActor(enc), b.id, 'the quick one acts inside the lead');
   // B knocks A down (scripted): the blow is spoiled.
   Combat.knockDown(enc, a);
   assert.ok(!enc.committed[a.id] && enc.pending.length === 0, 'spoiled');
-  assert.ok(enc.log.some((l) => /power swing fails \(knocked down\)/.test(l.text)));
+  assert.ok(enc.log.some((l) => /powerful swing fails \(knocked down\)/i.test(l.text)));
 });
 
 test('waiting is an action: by a number of ticks, or until a named fighter has acted (step F)', async () => {
@@ -694,8 +694,8 @@ test('a bow is drawn and loosed: the draw is the lead, a longbow\'s longer than 
   assert.strictEqual(a.inventory.arrows, 4, 'loosed when the draw was done');
 }));
 
-test('a blocked power swing breaks a shield of equal or softer material and drives through', async () => {
-  const run = async (material, quality) => {
+test('a blocked Powerful swing breaks a shield of equal or softer material and drives through', async () => {
+  const run = async (material, quality, plain) => {
     const a = armed('Heavy', 'greatsword');
     a.base.STR = 7; // a greatsword wants a strong wielder (weapon strain)
     a.feats.power_swing = 1;
@@ -704,7 +704,7 @@ test('a blocked power swing breaks a shield of equal or softer material and driv
     b.shield = Items.makeShield('round', material, quality);
     b.stamina = C.maxStamina(b);
     const { enc, chars } = await duel(a, b);
-    const power = C.attackOptions(a).find((o) => o.motion === 'power');
+    const power = C.attackOptions(a).find((o) => (plain ? o.mode === 'normal' : o.mode === 'power') && o.motion === 'twoHanded');
     const staminaBefore = b.stamina;
     // B blocks (d10 = 10 holds it), and the blow still breaks or drives through.
     const x = io(2, [10], (req) => (req.kind === 'defend' && req.actor === b.id ? 'block' : null));
@@ -714,9 +714,10 @@ test('a blocked power swing breaks a shield of equal or softer material and driv
   };
   const wood = await run('wood', 'standard');
   assert.strictEqual(wood.shield, 0);
-  assert.match(wood.log, /power blow breaks it/);
+  assert.match(wood.log, /Powerful blow breaks it/);
   assert.match(wood.log, /drives through the shield/);
-  const master = await run('steel', 'masterwork');
+  // A masterwork steel shield takes a plain two-handed swing (2026-12-25: a Powerful one, blunt ×1.6, can break it).
+  const master = await run('steel', 'masterwork', true);
   assert.ok(master.shield > 0, 'a masterwork steel shield survives');
 });
 
@@ -1112,9 +1113,10 @@ test('parries and dodges are opposed rolls; a power blow cannot be parried', () 
   const gs = opt(g, (o) => o.motion === 'thrust');
   const big = opt(g, (o) => o.motion === 'twoHanded');
   assert.ok(Combat.defenseOdds(d, 'parry', 'twoHanded', g, big) < Combat.defenseOdds(d, 'parry', 'thrust', human, opt(human, (o) => o.motion === 'thrust')));
-  // No parrying a power blow.
-  const power = { type: 'strike', actor: g.id, option: Object.assign({}, gs, { motion: 'power' }) };
-  assert.strictEqual(Combat.defenseUnavailable(d, 'parry', power, { [g.id]: g }, null), "Can't parry a power blow");
+  // No parrying a Powerful swing (a Powerful thrust can be turned aside).
+  const power = { type: 'strike', actor: g.id, option: Object.assign({}, big, { mode: 'power' }) };
+  assert.strictEqual(Combat.defenseUnavailable(d, 'parry', power, { [g.id]: g }, null), "Can't parry a Powerful swing");
+  assert.strictEqual(Combat.defenseUnavailable(d, 'parry', { type: 'strike', actor: g.id, option: Object.assign({}, gs, { mode: 'power' }) }, { [g.id]: g }, null), null);
   assert.strictEqual(Combat.defenseUnavailable(d, 'dodge', power, { [g.id]: g }, null), null);
 });
 
@@ -2031,7 +2033,7 @@ test('the user\'s armor research: picks rupture plate, rondels burst mail, mail 
     a.feats.power_swing = 1;
     const t = fighter('T');
     if (armorType) t.armor = Items.makeArmor(armorType, 'full', 'average', tags);
-    const o = opt(a, (x) => x.motion === motion && (!face || x.face === face));
+    const o = opt(a, (x) => (motion === 'power' ? x.mode === 'power' && x.motion !== 'thrust' : x.motion === motion && x.mode !== 'quick' && x.mode !== 'power') && (!face || x.face === face));
     return Combat.computeHit(a, t, o, { distance: o.maxRange, location: 'torso', margin: 0 });
   };
   // 1. The warhammer's beak: a two-handed blow needs no margin against iron plate, a strong power blow little against

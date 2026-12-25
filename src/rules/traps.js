@@ -30,7 +30,7 @@
     const b = effect(def).blow;
     if (!b) return null;
     return {
-      kind: 'strike', trap: true, label: b.name || def.label || 'The trap', motion: b.motion || 'thrust', face: b.face || null,
+      kind: 'strike', trap: true, label: b.name || def.label || 'The trap', motion: b.motion || 'thrust', mode: b.mode || null, face: b.face || null,
       damage: b.damage.slice(), punch: b.punch || 0, wound: b.wound || null, venom: b.venom || null,
       ap: 0, stamina: 0, reach: 1, minRange: 1, maxRange: 1,
     };

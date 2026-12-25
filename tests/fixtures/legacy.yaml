@@ -195,7 +195,7 @@ places:
       K: {kind: monster, encounter: knight, label: "The knight under the hill"}
       C: {kind: chest, label: "Crypt chest", loot: barrow_hoard, tn: 11}
       H: {kind: chest, label: "The knight's hoard", loot: barrow_hoard, tn: 8}
-      T: {kind: trap, tn: 11, disarm: 11, trigger: plate, label: "Crushing slab", tell: "a seam in the ceiling", effect: {blow: {name: "The slab", damage: [0, 0, 12], motion: power, aim: head}}, text: "A slab drops from the ceiling."}
+      T: {kind: trap, tn: 11, disarm: 11, trigger: plate, label: "Crushing slab", tell: "a seam in the ceiling", effect: {blow: {name: "The slab", damage: [0, 0, 12], motion: swing, mode: power, aim: head}}, text: "A slab drops from the ceiling."}
       "!": {kind: read, label: "Wall paintings", by: "the shrine's keepers", for: "worship", sprite: none, text: "Wall paintings of a knight kneeling before a closed eye. Someone has scratched out the eye."}
       D:
         kind: locked

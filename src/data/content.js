@@ -401,6 +401,7 @@
         const b = E.blow;
         if (!Array.isArray(b.damage) || b.damage.length !== 3 || !b.damage.every(num)) err(`${at}: blow.damage is [P, S, B]`);
         if (b.motion && !has(D.MOTIONS, b.motion)) err(`${at}: blow.motion "${b.motion}" unknown`);
+        if (b.mode && !has(G.CONFIG.blowModes || {}, b.mode)) err(`${at}: blow.mode "${b.mode}" unknown (quick, normal, power)`);
         if (b.aim && !((G.CONFIG.locations || {}).order || []).includes(b.aim)) err(`${at}: blow.aim "${b.aim}" is not a location (rules.yaml locations.order)`);
         if (b.wound && !['P', 'S', 'B'].includes(b.wound.kind)) err(`${at}: blow.wound.kind is P, S or B`);
       }

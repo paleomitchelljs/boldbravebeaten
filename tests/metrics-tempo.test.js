@@ -61,7 +61,7 @@ test('tempo: the tick clock books all the time it sees, and the counts hold toge
 
 test('tempo: isHeavy names the actions with a lead', () => {
   assert.equal(Metrics.isHeavy({ motion: 'twoHanded' }), true);
-  assert.equal(Metrics.isHeavy({ motion: 'power' }), true);
+  assert.equal(Metrics.isHeavy({ motion: 'swing', mode: 'power' }), true);
   assert.equal(Metrics.isHeavy({ motion: 'shoot', exposes: true }), true);
   assert.equal(Metrics.isHeavy({ motion: 'thrust' }), false);
   assert.equal(Metrics.isHeavy(null), false);

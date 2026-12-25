@@ -36,7 +36,7 @@ if (ONLY) {
   B.Character.attackOptions = function (c, ...rest) {
     const opts = base.call(this, c, ...rest);
     if (c.side !== 'party') return opts;
-    return opts.filter((o) => o.unarmed || o.ranged || o.spell || (ONLY === 'swing' ? ['swing', 'twoHanded', 'power'].includes(o.motion) : o.motion === ONLY));
+    return opts.filter((o) => o.unarmed || o.ranged || o.spell || (ONLY === 'swing' ? ['swing', 'twoHanded'].includes(o.motion) : o.motion === ONLY));
   };
 }
 const beren = World.heroes().find((h) => h.id === 'beren');
@@ -45,7 +45,7 @@ const kits = {
   'sword alone': Object.assign({}, beren, { weaponItems: [{ weapon: WEAPON, material: 'steel' }, { weapon: 'dagger' }], shieldItem: null }),
 };
 const armors = { none: null, padded: 'padded', mail: 'mail' };
-const SWINGS = new Set(['swing', 'twoHanded', 'power']);
+const SWINGS = new Set(['swing', 'twoHanded']);
 
 async function fight(spec, armor, n) {
   const w = World.create([spec], { log: false });

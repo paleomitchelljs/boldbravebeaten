@@ -1,5 +1,11 @@
 # Simulation findings
 
+## Blow modes (2026-12-25; ISSUES P25, T10; PROVISIONAL, `config.js blowModes`)
+- No sim yet: the user asked for mechanics first, numbers later. Values are guesses.
+- Checked: longsword Quick/plain/Powerful thrust 3/6/9 ticks, two-handed swing 9/15/23 (23 stamina Powerful); mace
+  swing blunt 3/6/10. Powerful conversion ×1.3 (×2 broke a masterwork steel shield on a plain greatsword hit's worth).
+- Parry force (`parryForce`) counts plain blows only, else a Powerful option inflates every parry.
+
 ## XP base 200 (2026-12-19; R25, ISSUES D8; PROVISIONAL, `rules.yaml game.xpBase`, `xpShare`)
 
 `node sim/crawl.js ember_hall ember_warrens --campaign --party 3 --n 10 --seed 4242` (`--set game.xpBase=60` for the old):
