@@ -15,8 +15,8 @@ HANDOFF-to-2026-11-29.md (git history).
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
-000. Blows (the user, 2026-12-25; ISSUES P25, T10, N10; melee BUILD): built on `claude/hopeful-mccarthy-yl5edl`, not
-   merged. Wait on the user's play and their word to merge to main. Then: the AI readies (score a Ready against a foe
+000. Blows (the user, 2026-12-25; ISSUES P25, T10, N10; melee BUILD): merged to main 2026-12-25. Wait on the
+   user's play. Then: the AI readies (score a Ready against a foe
    closing), a readied blow shown on the map and timeline, then a tuning pass on `CONFIG.blowModes` (`duels.js`).
 00. Dialogue: voice pass on `data/npcs.yaml` done 2026-12-21 (ISSUES D11); wait on the user's read of the guide
    (`node tools/questguide.js`, then lualatex twice). Then, from the same review: quest completions (peaceful ends for
