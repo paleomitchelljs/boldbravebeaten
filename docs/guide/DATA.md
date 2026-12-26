@@ -231,7 +231,12 @@ slots' names and blurbs (`slots`: `name` shown, the English of the land's word o
 (`sites`: a `stamp` or a `maze` at `at` [lon, lat], with its `legend`, `encounters`, `road: [site...]`, a caldera `ring`,
 door `marks`, `parity` for a stamp with cliff letters, a legend `sealed: true` for scenery nobody reaches (a city's
 buildings behind its wall: not walked by the generator's joins nor the reachability test); in a stamp `·` is the region's ground, `+` its road, a space keeps
-the terrain, `1`-`8` are recruits' squares; a legend `on: "·"` stands on the region's ground). A `pass` or a `gorge` is a
+the terrain, `1`-`8` are recruits' squares; a legend `on: "·"` stands on the region's ground). A site's `town` lays a settlement: `{plan}` a street plan
+of `assets/world/towns/`, or `{kit, side}` a village of whole-picture houses (`kits`: its houses, inn, hall, ground, clutter,
+`doorSprites`; `like` another kit; `side` in squares, even, 10 or more) with `record` (the town record whose locations get a house each),
+`rows`, `own: [{picture, label, door, by}]` (a house more, `by` the legend letter beside its door), `pictures` and `by` by location,
+`stand` (legend letters to stand on the green). A stamp's legend entry with `picture:` (one, or a list taken in turn) is a house filling
+its footprint, the letter its bottom-left square. A `pass` or a `gorge` is a
 canyon that may run through several places, in the world's squares ([gx, gy]): a floor along its `routes` (smoothed
 lines, a loop where one ends where it began) and round its `rooms` (widenings, their `marks` offsets from the centre)
 and `ponds`, walled by rock `walls` squares deep over the open land round it, open at its `mouths`; a pass's routes carry

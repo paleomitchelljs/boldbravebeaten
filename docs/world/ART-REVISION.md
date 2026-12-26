@@ -26,7 +26,8 @@ The user's rulings (2026-12-20):
 Any two dry grounds meet: each has a `clean` sheet, its own fill with a transparent outside, so no pair needs its own art
 (replaces G1-G3, T2, T6). No ground edge in the open world lacks a sheet (`seams.js` 0 of 51,318). Every ground has a cliff of its own rock. All nine plan
 towns have whole-picture buildings, figure-size doors, open ground round every house, and walls of one stone (the user's go-ahead
-2026-12-26, from Isdi's pilot). 1195 of 2500 spent (balance 8805, stop 7500). Next: the villages (V).
+2026-12-26, from Isdi's pilot). So have all villages and hamlets, Karvar, the orcs' hovels and the lost temple's clutch-houses,
+from the towns' own pictures. 1195 of 2500 spent (balance 8805, stop 7500). The user looks (ISSUES P28); then F22, F11, F12.
 
 ## Diagnosis (2026-12-20)
 Measured by one-off scripts over `data/outdoors.yaml` and the w1 sheets; T1 makes them a tool.
@@ -86,8 +87,10 @@ Risk: our fills were relifted after generation (`relift`, E pass), so a pro set 
 match byte for byte. Fix in the pull: replace the set's all-fill area with our tile and dither its 8 px ring
 (`plainvar.py`'s method).
 
-### V: village buildings (decor props), paid (~1-2 a map object)
-Village and hamlet houses stay single props (legend `sprite`), made bigger and given footprints.
+### V: village buildings: done 2026-12-26, free
+Built from the towns' whole pictures by culture, not new props (V3, V4 dropped: nothing bought). `makeTown` (`tools/worldgen.js`): two rows
+of houses on their footprints, a lane two wide, a green with a well and clutter, a marker beside each door; kits in
+`w1-layout.yaml` `kits`. Roads go round a yard and enter by its own street.
 
 | # | Item | Est. |
 |---|---|---|
@@ -156,3 +159,5 @@ The user, 2026-12-26: ≤ 2500 (stop at balance 7500), no character or NPC sprit
 | 2026-12-26 | The user's fourth note: shadows from the wall's foot; no building against a wall or another in any of the 9 plan towns (7 re-laid by the rule, Moelra's streets moved a row); quick taps no longer zoom the page (`Bits.padTap`, `touch-action`). Also Isdi's shrine placed, its kings in stone (were the temple's lizard), Zhomelonga's buildings listed once | 2 | 12 views and a phone emulation viewed; zoom itself not tried on a phone |
 | 2026-12-26 | Roll-out (the user's go-ahead): 8 towns given Isdi's work: ~60 whole pictures, 7 wall stones, doors, markers, open ground round every house, Zhomelonga's pyramid from its own kit, trodden yards with frayed outlines, no two alike side by side. | 271 | all nine towns viewed whole |
 | 2026-12-26 | Ground: clean sheets for glass, mangrove, rocks, a rubble ground; sea, shoals and reeds are soft tints over one moving water; fort, Muulautlu, forest and canopy walls lost the fringe of their old ground; cliff shadows start at the drawn foot; ferries land where open water lies south, barge on the water; map planning 2.5 times faster, same result | 0 | 26 views viewed |
+| 2026-12-26 | V: every village and hamlet re-laid from the towns' pictures (10 kits by culture), Karvar from a hand stamp to a kit, orcs' hovels and clutch-houses; 7 sites moved for room; desert roads the plain path, not sand on sand; roads keep out of yards | 0 | every site viewed |
+| 2026-12-26 | Decor: no land plants in the shoals (69 stood there); stepping stones and sea rocks lose their pale ring; a cenote's rim is topped with the limestone round it, its stray white bar gone | 0 | 4 views viewed |

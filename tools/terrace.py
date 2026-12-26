@@ -25,8 +25,21 @@ CLIFFS = {
     'snowwood': (R + 'sheets/cliff-snowwood.png', S('cliff-snowwood'), F('cliff-snowwood'), S('cliff-snowwood'), 2),
     'ice': (R + 'sheets/cliff-ice.png', S('cliff-ice'), F('cliff-ice'), S('cliff-ice'), 7),
 }
+# Rims over water, whose foot stays as drawn: only the top is laid with the ground's fill (sheet, its own top, the new one).
+RETOP = {k: (R + f'sheets/{k}.png', S('cenote'), E('limestone')) for k in ('cenote', 'cenote-cut')}
 def tile(ref):
     f, cx, cy = ref; return Image.open(f).convert('RGBA').crop((cx * C, cy * C, cx * C + C, cy * C + C)).load()
+def retop(name):
+    src, top, new = RETOP[name]; im = Image.open(src).convert('RGBA'); px = im.load(); T, N = tile(top), tile(new)
+    old = Image.open(src).convert('RGBA').load()
+    for y in range(72, 80):                     # a stray pale bar on the water under one wall: the water below it
+        for x in range(25):
+            if sum(old[x, y][:3]) > 300: px[x, y] = old[x, y + 24]
+    for y in range(im.height):
+        for x in range(im.width):
+            cx, cy = x // C * C, y // C * C; q = [(a, b) for b in range(max(cy, y - 2), min(cy + C, y + 3)) for a in range(max(cx, x - 2), min(cx + C, x + 3))]
+            if px[x, y] == old[x, y] and old[x, y][3] and 2 * sum(old[a, b][:3] == T[a % C, b % C][:3] for a, b in q) > len(q): px[x, y] = N[x % C, y % C]
+    return im
 def build(name):
     src, top, foot, new, peel = CLIFFS[name]; im = Image.open(src).convert('RGBA'); px = im.load(); W, H = im.size
     T, L, N = tile(top), tile(foot), tile(new)
@@ -84,6 +97,7 @@ def build(name):
     os.makedirs(D + 'cliff', exist_ok=True); im.save(D + f'cliff/{name}.png', optimize=True); return name
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
-    want = [a for a in sys.argv[1:] if a in CLIFFS] or [n for n, v in CLIFFS.items() if os.path.exists(v[0])]
+    want = [a for a in sys.argv[1:] if a in CLIFFS] or ([] if sys.argv[1:] else [n for n, v in CLIFFS.items() if os.path.exists(v[0])])
     with ProcessPoolExecutor(4) as ex:
         for n in ex.map(build, want): print('cliff/' + n)
+    for n in [a for a in sys.argv[1:] if a in RETOP] or ([] if sys.argv[1:] else RETOP): retop(n).save(D + f'{n}.png', optimize=True); print(n)

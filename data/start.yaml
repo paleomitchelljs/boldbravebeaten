@@ -127,7 +127,7 @@ recruits:
     name: Jadier
     blurb: "Dragonkin. Two blades, restless, spoiling for a fight."
     place: bz_2_7
-    at: [60, 32]
+    at: [59, 31]
     pitch: "I've been sitting in this village since the rains, and if I fight one more rat I'll start biting back. Take me somewhere that bleeds."
     kit: rapier
     level: 1

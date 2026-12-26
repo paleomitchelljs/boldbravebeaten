@@ -2918,7 +2918,6 @@ w1:
     hu_bench: [human.png, 589, 0, 55, 54]
     hu_hay_bale: [human.png, 648, 0, 54, 48]
     # Nombangom's temple over the catacombs (2026-12-12): Edhavab's dark stone shrine, its door centred on the stair square.
-    nb_temple: [../../towns/edhavab/ed_shrine.png, 0, 0, 294, 219, -115, -162, 1, 0, 19, 275]
     hu_shrine: [human.png, 706, 0, 44, 61]
     hu_milestone: [human.png, 754, 0, 26, 41]
     # Beside the doors of places that heal, train and post bounties (assets/wip/rev objects mk-*, 2026-12-26).

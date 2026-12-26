@@ -19,7 +19,7 @@
 ## World
 - `node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json]` -> `data/outdoors.yaml`,
   `assets/world/w1-gaps.md`. Method: `docs/world/METHOD.md`.
-- `python3 tools/terrace.py [name...]`: cliff sheets (`w1/cliff/*.png`), each a PixelLab set of its own rock, topped with its ground's fill. After any fill change.
+- `python3 tools/terrace.py [name...]`: cliff sheets (`w1/cliff/*.png`), each a PixelLab set of its own rock, topped with its ground's fill; the cenote's rim (`cenote`, `cenote-cut`) topped with limestone. After any fill change.
 - `python3 tools/cleanedge.py assets/wip/rev/edges.json [name...]`: a ground's `clean` sheet (`w1/edge/*.png`): its fill cut to an outline, clear outside, so any two dry grounds meet.
 - `python3 tools/cutrim.py CUT.png OUT.png green|tan|lime [depth]`: a cliff set's cut sheet without the fringe of its old ground, for `alwaysCut`.
 - `node tools/worldgen.js ... --census`: which plan grounds the squares take, and what is left on region letters.

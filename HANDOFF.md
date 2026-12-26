@@ -28,10 +28,10 @@ HANDOFF-to-2026-11-29.md (git history).
 0c. Info dumps (the user, 2026-12-26; CLAUDE.md Rules): done. Start map, hero blurbs on hover, entry and building lines
    only what is seen, Standing only who is met (`Factions.known`). Wait on P27. New place or building `blurb`: DATA.md.
 0. Art revision (`docs/world/ART-REVISION.md`, State; the user 2026-12-26: ≤ 2500, stop at balance 7500, no character or NPC
-   sprites; balance 8805): ground, cliffs and all nine plan towns done; wait on P28 for the look. Next: the villages (V):
-   `kits` in `assets/world/w1-layout.yaml` still stand on small early props, signs in doorways, houses overlapping
-   (`node tools/artshots-pw.js R town:Chirtavi town:Umu town:Kajam town:Ighumu`). Reuse the towns' pictures by culture, give each its
-   footprint in `makeTown` (`tools/worldgen.js`), hold the user's door, marker and open-ground rulings. Then ISSUES F22, F11, F12.
+   sprites; balance 8805): ground, cliffs, all nine plan towns, villages and hamlets done; wait on P28 for the look. Next, free:
+   ISSUES F22 (Insoma's barge off the boardwalk; the toll house and the pilgrims' inn as whole pictures with a footprint,
+   legend `picture:`), then F12 set by set (`node tools/walls.js`, shots with `tools/artshots-pw.js`), then F11 (a wall-foot
+   piece per liquid: may need art, inside the budget).
 0a. Notes done 2026-12-20 (`docs/world/NOTES.md` Built): wait on P24 (the user tries the act/read squares and auto move).
 0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
    XP 200 and split, Arvir dropped, Sharjavar and Moelra re-laid, blurbs, §6 levels, 6.7 closed, R22, F17). Each is its own

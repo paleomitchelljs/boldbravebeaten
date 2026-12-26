@@ -272,7 +272,7 @@ regions:
       edge: {J: {mossoak: 0.03, ferns: 0.04}, G: {oak: 0.01, grass_tuft: 0.03}}
   D:
     look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28}
-    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: "░", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼", charred: "⊛", leafmold: "⋇", wakemoss: "⊹", dreaddirt: "⊜", lavarock: "⌬", swampgrass: "⋮", snowwoods: "⍊"}
+    chars: {ocean: "≊", lake: "~", river: "∽", stream: "_", swamp: ",", ground: "░", dry: "░", woods: "░", forest: "░", hill: "░", mountain: "▧", ledge: "▧", summit: "▧", sand: "░", road: ".", bridge: "=", ford: "≠", rim: "▧", thorn: "⁂", snow: "❄", glacier: "◇", ice: "⌗", dune: "∾", cenote: "⊚", limestone: "⊝", salt: "⁘", heath: "♧", flowers: "✿", tallgrass: "⫶", mud: "⌧", erg: "∿", mangrove: "⧖", ash: "⁖", crust: "⁙", obsidian: "◆", tundra: "⸙", rocks: "⁜", deep: "▓", oakwood: "♣", pinewood: "♠", snowwood: "⍋", badlands: "⌓", peat: "≀", mesa: "⊓", chalk: "⊔", reedbed: "⫼", charred: "⊛", leafmold: "⋇", wakemoss: "⊹", dreaddirt: "⊜", lavarock: "⌬", swampgrass: "⋮", snowwoods: "⍊"}
     # Wanderers and standing foes (tools/worldgen.js "Wanderers"): where no band with its own list lies.
     standing: {per: 4, gap: 12, clear: 5}
     wander:
@@ -835,97 +835,113 @@ slots:
 # Register: OVERWORLD.md §2 (sites), §3 (tiers, sides), §7 (doors). Laid 2026-11-29 (PLAN 3.1). Doors marked "phase 5"
 # lead nowhere yet. `C` in five towns: the old walked or menu map, until 3.4 lays the town on the overworld.
 
-# Kits: a culture's letters for tools/worldgen.js makeTown. Interim buildings (front.png's) until citygen lays the kits'
-# own (PLAN 3.4). Letters: Armenian and Georgian, clear of the grounds and the scatter's pool.
-# What shows a building's use, by its location's first service kind: in a village the `enter` square's `sprite`, in front of
-# the house; in a plan town a prop on the ground beside the door, never in it; a kit's or a town's
-# `doorSprites` overrides these. Plan towns (Zhomelonga) take these.
+# What shows a place's use, by its location's first service kind: a prop on the ground beside its door, never in it. A kit's
+# or a town's `doorSprites` overrides these.
 doorSprites: {inn: hu_inn_sign, shop: hu_stall_red, healer: hu_votive, trainer: hu_training, bounty: hu_notice, default: hu_lantern_post}
+# Kits: what a village is built of (tools/worldgen.js makeTown): the plan towns' pictures (assets/world/cities.yaml
+# `pictures`), by culture. `inn`, `shop`, `healer`, `trainer`, `bounty`: the building of a location of that kind (a list: the
+# least used). `like`: another kit's fields where this one names none.
 kits:
-  human:
-    doorSprites: {inn: hu_inn_sign, shop: hu_stall_red, healer: hu_votive, trainer: hu_training, bounty: hu_notice, default: hu_lantern_post}
-    house: [ա, բ, գ]
-    big: [դ, ե, զ]
-    well: է
-    green: ը
-    clutter: [ի, լ, խ, ծ, կ, հ]   # no stalls: a stall marks a shop door
-    gate: ձ
-    legend:
-      ա: {kind: prop, sprite: cottage, label: "A house", on: "·"}
-      բ: {kind: prop, sprite: cabin, label: "A timber house", on: "·"}
-      գ: {kind: prop, sprite: longhut, label: "A long house", on: "·"}
-      դ: {kind: prop, sprite: hu_inn, label: "An inn", on: "·"}
-      ե: {kind: prop, sprite: hu_market_hall, label: "The market hall", on: "·"}
-      զ: {kind: prop, sprite: hu_toll_house, label: "A toll house", on: "·"}
-      է: {kind: prop, sprite: hu_well, label: "A well", on: "·"}
-      ը: {kind: prop, sprite: hu_green, solid: false, label: "The green", on: "·"}
-      թ: {kind: prop, sprite: hu_stall_red, label: "A stall", on: "·"}
-      ժ: {kind: prop, sprite: hu_stall_blue, label: "A stall", on: "·"}
-      ի: {kind: prop, sprite: hu_barrels, label: "Barrels", on: "·"}
-      լ: {kind: prop, sprite: hu_crates, label: "Crates", on: "·"}
-      խ: {kind: prop, sprite: hu_hand_cart, label: "A hand cart", on: "·"}
-      ծ: {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", on: "·"}
-      կ: {kind: prop, sprite: hu_bench, solid: false, label: "A bench", on: "·"}
-      հ: {kind: prop, sprite: hu_trough, label: "A trough", on: "·"}
-      ձ: {kind: prop, sprite: hu_gate, solid: false, label: "The gate", on: "·"}
-  lizard:
+  barjiy:      # the High Road's villages: Isdi's granite and timber
+    inn: is_house_jetty
+    shop: is_house_arch
+    healer: is_shrine
+    trainer: is_smithy
+    bounty: is_house_stone
+    house: [is_cot_stone, is_cot_white, is_cot_plain, is_cot_timber, is_house_timber]
+    well: {sprite: hu_well, label: "A well"}
+    clutter:
+      - {sprite: hu_firewood, label: "Firewood"}
+      - {sprite: hu_barrels, label: "Barrels"}
+      - {sprite: hu_hand_cart, label: "A hand cart"}
+      - {sprite: hu_hay_bale, label: "Hay"}
+      - {sprite: hu_trough, label: "A trough"}
+      - {sprite: hu_bench, label: "A bench", solid: false}
+      - {sprite: hu_crates, label: "Crates"}
+      - {sprite: hu_lantern_post, label: "A lantern on a post"}
+  plain:       # the Plain: Iitanii's brick and limestone
+    like: barjiy
+    inn: ii_inn
+    shop: ii_dyeworks
+    healer: ii_chapel
+    trainer: ii_smithy
+    bounty: ii_office
+    house: [ii_cot_lime, ii_cot_stone, ii_cot_storey, ii_house_lime, ii_house_brick]
+  adom:        # Adom's colony: brick
+    like: plain
+    shop: ii_house_storey
+    house: [ii_cot_storey, ii_house_brick, ii_cot_stone]
+  emagrip:     # Emagrip's colonies: Moelra's whitewash
+    like: barjiy
+    inn: mo_inn
+    shop: mo_house_balcony
+    healer: mo_chapel
+    trainer: mo_barracks
+    bounty: mo_office
+    house: [mo_house_shutter, mo_house_quoin, mo_shanty_plank, mo_shanty_gable]
+  freecities:  # the Free Cities: Edhavab's round earth houses
+    like: barjiy
+    inn: ed_inn
+    shop: ed_shed
+    healer: ed_chapel
+    trainer: ed_office
+    bounty: ed_office
+    house: [ed_house_clay, ed_house_tan, ed_house_brick, ed_house_dome]
+  range:       # the Southern Range: cold stone
+    like: barjiy
+    inn: is_house_stone
+    shop: zh_house_slab
+    trainer: is_smithy
+    house: [is_cot_plain, is_cot_stone, zh_house_slab, is_house_arch]
+  hegemony:    # the Hegemony's lizardfolk: Zhomelonga's stone, plaster and thatch
     doorSprites: {inn: lz_inn_sign, shop: lz_stall_fruit, healer: lz_basin, trainer: lz_brazier, bounty: lz_stele, default: lz_chilli_mat}
-    house: [ղ, ճ]
-    big: [մ, յ]
-    well: ն
-    clutter: [չ, պ, ջ, ռ, ս]   # no stalls: a stall marks a shop door
-    gate: վ
-    legend:
-      ղ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
-      ճ: {kind: prop, sprite: cabin, label: "A house", on: "·"}
-      մ: {kind: prop, sprite: tavern, label: "A tavern", on: "·"}
-      յ: {kind: prop, sprite: keep, label: "A hall", on: "·"}
-      ն: {kind: prop, sprite: lz_well, label: "A well", on: "·"}
-      շ: {kind: prop, sprite: lz_stall_fruit, label: "A fruit stall", on: "·"}
-      ո: {kind: prop, sprite: lz_stall_cloth, label: "A cloth stall", on: "·"}
-      չ: {kind: prop, sprite: lz_brazier, label: "A brazier", on: "·"}
-      պ: {kind: prop, sprite: lz_jars, label: "Jars", on: "·"}
-      ջ: {kind: prop, sprite: lz_salt_cart, label: "A salt cart", on: "·"}
-      ռ: {kind: prop, sprite: lz_potted_palm, label: "A palm in a pot", on: "·"}
-      ս: {kind: prop, sprite: lz_serpent_statue, label: "A serpent in stone", on: "·"}
-      վ: {kind: prop, sprite: lz_gate, solid: false, label: "The gate", on: "·"}
-  froglok:
+    inn: zh_inn
+    shop: [zh_workshop, zh_shed]
+    healer: zh_temple
+    trainer: zh_house_tall
+    bounty: zh_office
+    house: [zh_house_lime, zh_house_green, zh_house_red, zh_house_slab, zh_house_frame]
+    well: {sprite: lz_well, label: "A well"}
+    clutter:
+      - {sprite: lz_jars, label: "Jars"}
+      - {sprite: lz_salt_cart, label: "A salt cart"}
+      - {sprite: lz_potted_palm, label: "A palm in a pot"}
+      - {sprite: lz_serpent_statue, label: "A serpent in stone"}
+      - {sprite: lz_bamboo, label: "Cut bamboo"}
+      - {sprite: lz_crates, label: "Crates"}
+      - {sprite: lz_bench, label: "A bench", solid: false}
+      - {sprite: lz_chilli_mat, label: "Chillies drying", solid: false}
+  lizard_range:   # lizardfolk of the Southern Range: stone under slab roofs
+    like: hegemony
+    inn: zh_house_frame
+    healer: zh_temple
+    house: [zh_house_slab, zh_house_green, zh_house_tall]
+  mixed:       # Kherba: lizardfolk and Plain folk
+    like: hegemony
+    healer: ii_chapel
+    trainer: ii_smithy
+    house: [zh_house_lime, ii_cot_lime, zh_house_red, ii_cot_stone]
+  froglok:     # Insoma's reed
     doorSprites: {inn: fr_inn_sign, shop: fr_stall_jars, healer: fr_offering_bowl, trainer: fr_rope_oars, bounty: fr_frog_idol, default: fr_pots}
-    house: [տ, ր]
-    big: [ց]
-    well: ւ
-    clutter: [փ, ք, օ, ֆ]
-    gate: ა
-    legend:
-      տ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
-      ր: {kind: prop, sprite: cabin, label: "A house", on: "·"}
-      ց: {kind: prop, sprite: roadinn, label: "An inn", on: "·"}
-      ւ: {kind: prop, sprite: fr_well, label: "A well", on: "·"}
-      փ: {kind: prop, sprite: fr_stall_fish, label: "A fish stall", on: "·"}
-      ք: {kind: prop, sprite: fr_nets, label: "Nets drying", on: "·"}
-      օ: {kind: prop, sprite: fr_pots, label: "Pots", on: "·"}
-      ֆ: {kind: prop, sprite: fr_frog_idol, label: "An idol", on: "·"}
-      ა: {kind: prop, sprite: fr_gate, solid: false, label: "The gate", on: "·"}
-  sarnak:
-    doorSprites: {inn: sa_inn_sign, shop: sa_stall_spice, healer: sa_shrine, trainer: sa_spear_rack, bounty: sa_ink_banner, default: sa_stele}
-    house: [ბ, გ]
-    big: [დ]
-    well: ე
-    clutter: [ზ, თ, ი]   # no stalls: a stall marks a shop door
-    gate: კ
-    legend:
-      ბ: {kind: prop, sprite: longhut, label: "A house", on: "·"}
-      გ: {kind: prop, sprite: cabin, label: "A house", on: "·"}
-      დ: {kind: prop, sprite: keep, label: "A hall", on: "·"}
-      ე: {kind: prop, sprite: sa_well, label: "A well", on: "·"}
-      ვ: {kind: prop, sprite: sa_stall_spice, label: "A spice stall", on: "·"}
-      ზ: {kind: prop, sprite: sa_amphorae, label: "Amphorae", on: "·"}
-      თ: {kind: prop, sprite: sa_spear_rack, label: "A spear rack", on: "·"}
-      ი: {kind: prop, sprite: sa_date_palm, label: "A date palm", on: "·"}
-      კ: {kind: prop, sprite: sa_gate, solid: false, label: "The gate", on: "·"}
+    inn: fr_inn
+    shop: fr_hall
+    healer: fr_shrine
+    trainer: fr_hut
+    bounty: fr_office
+    house: [fr_house_round, fr_house_stilt, fr_house_bowed, fr_house_braced]
+    well: {sprite: fr_well, label: "A well"}
+    clutter:
+      - {sprite: fr_nets, label: "Nets drying"}
+      - {sprite: fr_pots, label: "Pots"}
+      - {sprite: fr_reed_bundles, label: "Cut reeds"}
+      - {sprite: fr_eel_basket, label: "An eel basket"}
+      - {sprite: fr_frog_idol, label: "An idol"}
+      - {sprite: fr_fish_trap, label: "A fish trap"}
+      - {sprite: fr_crates, label: "Crates"}
+      - {sprite: fr_bench, label: "A bench", solid: false}
 
 sites:
-  # ---- Walked cities (§3: side 22 ≥ 60k, 18 25-60k, 14 < 25k; walled `fort` until ART.md 17 is bought) ----
+  # ---- Towns on the overworld: walked cities have a street `plan`; the rest a `kit` and a `side` (villages 16-24, small ones 12-14, hamlets 10) ----
   - id: isdi
     at: [-74.84, -18.6]       # moved ~1 deg north-west of the bible's point: the 58x50 plan would lie over Karvar and Beshwes
     town: {plan: isdi}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
@@ -944,7 +960,7 @@ sites:
     road: [mozhimonyo, nambawia]
   - id: numbagagu
     at: [-77.75, 10.25]
-    town: {kit: lizard, side: 22, record: numbagagu}          # no great wall (bible)
+    town: {kit: hegemony, side: 24, record: numbagagu}          # no great wall (bible)
     road: [ighumu, ritromgago]
   - id: edhavab
     at: [-104.75, -14.25]     # moved 0.5 deg east of the bible's point: the 46x42 plan clears Muulautlu's
@@ -966,147 +982,119 @@ sites:
     town: {plan: moelra}      # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [eimouch]
 
-  # ---- Menu towns (side 12 ≥ 25k, else 10), villages (8), hamlets (4) ----
-  # Karvar: the old Shiwgoiwo green and its services, moved (D3); the place `karvar` is its inn and yards. Its mill cellars go with it.
+  # ---- Menu towns (side 16 ≥ 25k, else 14), villages (12), hamlets (10) ----
+  # Karvar: the old Shiwgoiwo green and its services, moved (D3); the place `karvar` is its inn and yards. Its mill cellars go
+  # with it. `1`-`8`: the recruits on its green.
   - id: karvar
     at: [-73.25, -21.25]
     level: 1
     road: [dummar]
-    record: karvar        # its menu town: the doors א-ו are its six locations; `at` stands at stub
-    stub: [8, 5]
-    stamp:
-      - "······················"
-      - "·XXX····XXX·····XXX···"
-      - "·XIX····XKX·····XHX···"
-      - "·LאL····LבL·····LגL···"
-      - "··++++++++++++++++++··"
-      - "··+··1·V·+··2····+····"
-      - "הP+L·····+······L+M···"
-      - "··+···3··+··4····+····"
-      - "··+++++++A+++++ו++++··"
-      - "··+··5·ד·+···6···+····"
-      - "·XXX····XXX·7···XXX8··"
-      - "·XDX····XDX·····XDX···"
-      - "······················"
+    town: {kit: barjiy, side: 20, record: karvar, stand: "12345678A", by: {lantern_house: P, market: M}, pictures: {forge: is_smithy, market: is_house_arch, yard: is_house_timber, gatehouse: is_house_stone}}
     legend:
-      I: {kind: prop, sprite: hu_inn, label: "The Tilted Cask (the inn)", on: "·"}
-      א: {kind: enter, location: tilted_cask, town: karvar, sprite: hu_inn_sign, label: "The Tilted Cask", on: "+"}
-      ב: {kind: enter, location: forge, town: karvar, sprite: hu_stall_red, label: "Brannock's Forge", on: "+"}
-      ג: {kind: enter, location: market, town: karvar, sprite: hu_stall_red, label: "The Market Row", on: "+"}
-      ה: {kind: enter, location: lantern_house, town: karvar, sprite: hu_shrine, label: "The Lantern House", on: "·"}
-      ו: {kind: enter, location: gatehouse, town: karvar, sprite: hu_milestone, label: "The Gatehouse", on: "+"}
-      ד: {kind: enter, location: yard, town: karvar, sprite: hu_hay_bale, label: "The Training Yard", on: "·"}
-      K: {kind: prop, sprite: smithy, label: "The smithy", on: "·"}
-      H: {kind: prop, sprite: hu_market_hall, label: "The shop", on: "·"}
-      D: {kind: prop, sprite: cottage, label: "A cottage", on: "·"}
-      X: {kind: prop, sprite: none, on: "·"}
-      V: {kind: prop, sprite: hu_well, label: "The well", on: "·"}
-      L: {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", on: "·"}
-      A: {kind: prop, sprite: signpost, solid: false, label: "A signpost: Isdi, Dummar, the High Road", on: "."}
-      P: {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: karvar, location: lantern_house}, on: "·"}
-      M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: karvar, location: market}, on: "·"}
+      A: {kind: prop, sprite: signpost, solid: false, label: "A signpost: Isdi, Dummar, the High Road", on: "·"}
+      P: {kind: npc, npc: warden_ysa, sprite: wizard, label: "Warden Ysa, priest of the Lantern", services: {place: karvar, location: lantern_house}, on: "+"}
+      M: {kind: npc, npc: guildmaster_pell, sprite: rogue, label: "Guildmaster Pell, merchant", services: {place: karvar, location: market}, on: "+"}
   - id: umu
     at: [-70.25, -18.25]
-    town: {kit: froglok, side: 10, record: umu}
+    town: {kit: froglok, side: 14, record: umu}
     road: [high_road]
   - id: ighumu
-    at: [-76.25, 9.25]
-    town: {kit: lizard, side: 12, record: ighumu}
+    at: [-76.25, 8.25]       # moved 1 deg south, clear of Numbagagu and Shegambea
+    town: {kit: hegemony, side: 16, record: ighumu}
     road: [muzhelula]
   - id: nambawia
     at: [-92.25, 11.25]
-    town: {kit: lizard, side: 12, record: nambawia}
+    town: {kit: hegemony, side: 16, record: nambawia}
     road: [muawea]
   - id: yumbazhane
     at: [-85.25, 9.75]
-    town: {kit: lizard, side: 12, record: yumbazhane}
+    town: {kit: hegemony, side: 16, record: yumbazhane}
   - id: muawea
-    at: [-93.75, 10.25]
-    town: {kit: lizard, side: 12, record: muawea}
+    at: [-94.0, 10.0]         # moved a quarter deg south-west, clear of Nambawia
+    town: {kit: hegemony, side: 20, record: muawea}   # its six places
   - id: chirtavi
     at: [-101.25, -6.75]
-    town: {kit: human, side: 12, record: chirtavi}
+    town: {kit: plain, side: 16, record: chirtavi}
     road: [jisrau]
   - id: eimouch
-    at: [-85.25, -24.0]       # moved 1 deg east: Moelra's 46x40 plan covers the bible's point
-    town: {kit: human, side: 12, record: eimouch}
+    at: [-84.9, -24.0]        # moved 1.35 deg east: Moelra's 46x40 plan covers the bible's point
+    town: {kit: adom, side: 16, record: eimouch}
   - id: jisrau
     at: [-101.25, -8.25]
-    town: {kit: human, side: 12, record: jisrau}
+    town: {kit: plain, side: 16, record: jisrau}
     road: [sutan]
   - id: kherba
     at: [-102.75, 1.25]
-    town: {kit: lizard, side: 12, record: kherba}
+    town: {kit: mixed, side: 16, record: kherba}
   - id: shezheua
-    at: [-81.75, 10.75]            # was 11.75: its stamp lay over the south gate of Zhomelonga (60x50 squares)
-    town: {kit: lizard, side: 10, record: shezheua}
+    at: [-81.25, 10.75]            # moved 1 deg south, clear of Zhomelonga's south gate, and 0.5 east, of the salt caves
+    town: {kit: hegemony, side: 16, record: shezheua}
     road: [mozhimonyo]
   - id: migbo
     at: [-107.75, -23.75]
-    town: {kit: human, side: 14, record: migbo}   # was 10: room for its six doors
+    town: {kit: emagrip, side: 18, record: migbo}
     road: [kajam]
   - id: nombangom
     at: [-88.25, -15.25]
     level: 2
-    # The catacombs' temple (2026-12-12): its door the stair down, a dark stone hall drawn over a solid footprint (X).
-    town: {kit: human, side: 12, record: nombangom, marks: {K: [3, 3], X: [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [1, 3], [2, 3], [4, 3], [5, 3]], P: [2, 4]}}
+    # The catacombs' temple (2026-12-12): its door the stair down, a dark stone hall.
+    town: {kit: range, side: 16, record: nombangom, own: [{picture: ed_office, label: "The temple of the Bull", door: K, by: P}]}
     legend:
-      P: {kind: npc, npc: nb_priest, sprite: {kind: priest, tint: "#6a3a2a"}, label: "A priest of the Bull, at the temple door", on: "·"}
-      K: {kind: stairs, to: nb_catacombs, at: U, sprite: nb_temple, label: "The temple of the Bull: the catacombs' barred stair inside", on: "·"}
-      X: {kind: prop, sprite: none, label: "The temple of the Bull", on: "·"}
+      P: {kind: npc, npc: nb_priest, sprite: {kind: priest, tint: "#6a3a2a"}, label: "A priest of the Bull, at the temple door", on: "+"}
+      K: {kind: stairs, to: nb_catacombs, at: U, sprite: none, label: "The temple of the Bull: the catacombs' barred stair inside", on: "·"}
   - id: oumorigo
     at: [-111.75, -5.25]
-    town: {kit: froglok, side: 10, record: oumorigo}
+    town: {kit: froglok, side: 14, record: oumorigo}
     road: [omomi]
   - id: muzhelula
     at: [-71.25, 6.75]
-    town: {kit: lizard, side: 10, record: muzhelula}
+    town: {kit: hegemony, side: 16, record: muzhelula}
     road: [shegambea]
   - id: kajam
-    at: [-106.25, -23.75]
-    town: {kit: human, side: 10, record: kajam}
+    at: [-105.8, -23.75]      # moved ~0.45 deg east, clear of Migbo
+    town: {kit: emagrip, side: 14, record: kajam}
     road: [moelra]
   - id: sutan
     at: [-98.25, -10.75]
-    town: {kit: human, side: 10, record: sutan}
+    town: {kit: freecities, side: 14, record: sutan}
     road: [esana]
   - id: molagago
     at: [-88.75, -16.75]
-    town: {kit: lizard, side: 8, record: molagago}
+    town: {kit: lizard_range, side: 12, record: molagago}
   - id: esana
     at: [-102.25, -12.75]
-    town: {kit: human, side: 8, record: esana}
+    town: {kit: freecities, side: 12, record: esana}
     road: [udhavab]
   - id: teten
     at: [-87.25, -13.25]
-    town: {kit: human, side: 8, record: teten}
+    town: {kit: range, side: 12, record: teten}
   - id: mozhimonyo
     at: [-83.75, 11.25]
-    town: {kit: lizard, side: 8, record: mozhimonyo}
+    town: {kit: hegemony, side: 12, record: mozhimonyo}
     road: [yumbazhane]
   - id: udhavab
     at: [-102.0, -14.75]      # moved ~1.8 deg east: Edhavab's plan covers the bible's point
-    town: {kit: human, side: 8, record: udhavab}
+    town: {kit: freecities, side: 12, record: udhavab}
     road: [edhavab]
   - id: biyiniy
     at: [-100.25, -2.75]
-    town: {kit: human, side: 8, record: biyiniy}
+    town: {kit: plain, side: 12, record: biyiniy}
   - id: numbazimu
     at: [-90.75, -18.25]
-    town: {kit: lizard, side: 8, record: numbazimu}
+    town: {kit: lizard_range, side: 12, record: numbazimu}
   - id: tsitnii
     at: [-79.25, -21.75]
-    town: {kit: human, side: 8, record: tsitnii}
+    town: {kit: barjiy, side: 12, record: tsitnii}
   - id: beshwes
     at: [-71.75, -19.75]
-    town: {kit: human, side: 8, record: beshwes}
+    town: {kit: barjiy, side: 12, record: beshwes}
     road: [benijim]
   - id: dummar
     at: [-70.75, -21.25]
-    town: {kit: human, side: 4}
+    town: {kit: barjiy, side: 10}
   - id: benijim
     at: [-70.25, -19.75]
-    town: {kit: human, side: 4}
+    town: {kit: barjiy, side: 10}
     road: [umu]
 
   # ---- Dungeons (§2, §7) ----
@@ -1288,15 +1276,15 @@ sites:
       - "       ···++++++++++··············      "
       - "     q····+·~~~~~~~~~~~~~~~~·······     "
       - "   s··u···+·~~~~~~~~~~~~~~~~········    "
-      - "   ·····V·+·~~@@@@@@@@@@@@~~···h·····   "
-      - "   ·q·····+·~~@@@@@@@@@@@@~~··········  "
-      - "   ·······+·~~@@@@@@@@@@@@~C······h···  "
+      - "   ·····V·+·~~@@@@@@@@@@@@~~·········   "
+      - "   ·q·····+·~~@@@@@@@@@@@@~~·h········  "
+      - "   ·······+·~~@@@@@@@@@@@@~C··········  "
       - "  ········+·~~@@@@@@@@@@@@~~··t··F····· "
-      - "  ·k·k····+·~~@@@@@@@@@@@@~~····h······ "
-      - "  ··Y·····+·~~@@@@@@@@@@@@~~·······h··· "
+      - "  ·k·k····+·~~@@@@@@@@@@@@~~·······h··· "
+      - "  ··Y·····+·~~@@@@@@@@@@@@~~··········· "
       - "  ········+·~~~~~~~G~~~~~~~~············"
       - " ·········+·~~~~~~~==~~~~~~~············"
-      - " ·········+········+··················· "
+      - " ·········+········+·········h········· "
       - "  ········+········+··················· "
       - "   ····L··+········+··················A "
       - "   ·⌧⌧⌧⌧⌧·+++++++++++++++++++++++++++D++"
@@ -1322,7 +1310,7 @@ sites:
       K: {kind: locked, sprite: cage, label: "A cage behind the mud pits", text: "An orc in the cage, tag stripped: Kalavar, unpaid, and shamed for it. He watches the pits.", key: pen_key, tn: 13, forceTn: 15, sets: [kalavar_freed], standing: {orc_company: 10}, on: "·"}
       x: {kind: prop, sprite: ropepost, label: "A chain post", on: "·"}
       L: {kind: monster, encounter: legion, label: "Legionnaires about their fire", on: "·"}
-      h: {kind: prop, sprite: cabin, label: "A valley-born hovel: a garden, children who have never seen the sea", on: "·"}
+      h: {kind: prop, picture: [mo_shanty_plank, mo_shanty_gable], label: "A valley-born hovel: a garden, children who have never seen the sea", on: "·"}
       F: {kind: npc, npc: favzhil, sprite: {art: orc-brute, kind: orc_warrior, tint: "#7a8a6a"}, label: "Captain Favzhil, tattooed with the valley's ridgeline", on: "·"}
       t: {kind: prop, sprite: campfire, label: "A cookfire", on: "·"}
       T: {kind: monster, encounter: drill, label: "Legionnaires at drill on the muster ground", on: "·"}
@@ -1466,8 +1454,8 @@ sites:
       - "    ◰◰·············э·но·················◰◰                  "
       - "    ◰◰··································◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝"
       - "    ◰◰··································◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝⊝"
-      - "    ◰◰····ззз··ззз·······д·м····ззз·ззз·◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
-      - "    ◰◰····зез··зез··············зез·зез·◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
+      - "    ◰◰···················д·м············◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
+      - "    ◰◰····е····е················е···е···◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
       - "    ◰◰··································◰◰⊚⊚⊚⊚~~~~~~~~~~⊚⊚⊚⊚"
       - "    ◰◰··················р···············◰◰⊚⊚⊚⊚~~~~~~~~~~⊚⊚⊚⊚"
       - "    ◰◰··································◰◰⊚⊚~~~~~~~~~~~~~~⊚⊚"
@@ -1478,8 +1466,8 @@ sites:
       - "    ◰◰······································~~~~~~~~~~~~~~⊚⊚"
       - "    ◰◰··············р···················◰◰⊚⊚~~~~~~~~~~~~~~⊚⊚"
       - "    ◰◰······················р···········◰◰⊚⊚~~~~~~~~~~~~~~⊚⊚"
-      - "    ◰◰····ззз······················ззз··◰◰⊚⊚⊚ю~~~~~~~~~~⊚⊚⊚⊚"
-      - "    ◰◰····зез······················зез··◰◰⊚⊚⊚⊚~~~~~~~~~~⊚⊚⊚⊚"
+      - "    ◰◰··································◰◰⊚⊚⊚ю~~~~~~~~~~⊚⊚⊚⊚"
+      - "    ◰◰····е························е····◰◰⊚⊚⊚⊚~~~~~~~~~~⊚⊚⊚⊚"
       - "    ◰◰··································◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
       - "    ◰◰·············⫶⫶⫶⫶⫶···⫶⫶⫶⫶⫶········◰◰⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚⊚"
       - "    ◰◰·············⫶⫶⫶⫶⫶···⫶⫶⫶⫶⫶········◰◰⊝⊝⊝⊝⊝⊝⊝⊝⊝ф⊝⊝⊝⊝⊝⊝⊝⊝"
@@ -1504,8 +1492,7 @@ sites:
       б: {kind: stairs, to: temple_maze, at: N, sprite: blend_fearface, shadow: false, label: "The maze gate, barred from this side", on: "·"}
       в: {kind: stairs, to: temple_sewer, at: G, sprite: blend_cistern, shadow: false, label: "The sewer grate: rungs down into warm steam", on: "·"}
       д: {kind: look, label: "The Long Stone", sprite: standing_stone, text: "A tall stone, and lines scored in the paving where its shadow goes. Two are cut deeper than the rest. Between them somebody has begun a third, and stopped.", "on": "·"}
-      е: {kind: prop, sprite: longhut, label: "A clutch-house: thatch on old foundations", on: "·"}
-      з: {kind: prop, sprite: none, on: "·"}
+      е: {kind: prop, picture: [zh_house_red, zh_house_lime], label: "A clutch-house: thatch on old foundations", on: "·"}
       и: {kind: prop, sprite: egg_nest, label: "A sand nest on the pool's rim. The eggs are cold.", on: "·"}
       к: {kind: prop, sprite: campfire, label: "Tuku's fire", on: "·"}
       л: {kind: npc, npc: tuku, label: "Tuku, by the fire", on: "·"}
@@ -1788,7 +1775,7 @@ sites:
       sg_street: {foes: [{monster: cityDead}, {monster: cityDead}], docile: true, peaceFlags: [sg_customs_known], text: "The dead stop sweeping."}
       sg_pair: {foes: [{monster: werewolf}, {monster: werewolf}], text: "They were asleep. Now they are not."}
   - id: inggomi
-    at: [-105.9, -4.75]        # moved east from -106.75: bz_5_1 does not exist, the stamp must start in bz_5_2
+    at: [-105.9, -4.5]         # moved east from -106.75 (the stamp must start in bz_5_2) and 0.25 north, clear of Insoma
     level: 4
     # bible I1 grid, one square per cell (Ruling 7): the Lantern post and camp outside, the Burn inside. Walls are
     # burned rubble (walkable), the Reed Quarter ash.
@@ -2017,7 +2004,7 @@ sites:
       lampmen2: {foes: [{monster: lampMan}, {monster: lampMan}, {monster: lampMan}], text: "On the narrow footing, the wreckers come at you one at a time."}
 
   - id: namba
-    at: [-91.45, 11.25]
+    at: [-91.2, 11.25]
     stamp: ["·····", "··B··", "·····"]
     legend:
       B: {kind: prop, sprite: entry_namba, label: "A door into the hill (phase 5)", on: "·"}
