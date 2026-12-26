@@ -11,6 +11,11 @@ The user's rulings (2026-12-20):
 
 **Session use:** first open item in "Order"; do it; set its State; Log line (date, item, spend, result).
 
+## State (2026-12-26)
+Any two dry grounds meet: each has a `clean` sheet, its own fill with a transparent outside, so no pair needs its own art
+(replaces G1-G3, T2, T6). Every ground has a cliff of its own rock. Isdi is the pilot for walls and buildings: **the user looks,
+then the roll-out** (7 wall materials, buildings by culture, village houses). 880 of 2500 spent.
+
 ## Diagnosis (2026-12-20)
 Measured by one-off scripts over `data/outdoors.yaml` and the w1 sheets; T1 makes them a tool.
 
@@ -43,13 +48,13 @@ State: open, doing, done, dropped (reason in Log).
 ### T: ground seams, free (code and data; from 2026-12-24)
 | # | Item | State |
 |---|---|---|
-| T1 | `tools/seams.js`: per open place, sheetless ground pairs (count, squares) and the grounds-per-view census (11x16; median, p90, max, worst views). In `validate.js` as a warning; an error once T and G are done | open |
-| T2 | Worldgen refuses a plan type whose grounds (fill, patch, road, yard) include a pair with no sheet; the message names the pair. Lands with G1 and G2, when the five types pass | open |
+| T1 | `tools/seams.js`: per open place, sheetless ground pairs (count, squares) and the grounds-per-view census (11x16; median, p90, max, worst views). In `validate.js` as a warning; an error once T and G are done | done; the `validate.js` warning open |
+| T2 | Worldgen refuses a plan type whose grounds (fill, patch, road, yard) include a pair with no sheet; the message names the pair. Lands with G1 and G2, when the five types pass | dropped (clean sheets: any pair meets) |
 | T3 | Sites on the fill: a village's and a town's outside ground is its type's fill; grass only inside a town's walls or as a yard the site asks for (`town.yard`). Site outline rounded by noise, not a box. Lands with G2 (roads over each fill), so no new seam appears | open |
 | T4 | Region leftovers to the plan: stamped open squares, PLAIN, hills (`hill` by type, done for some) and woods' floor take the plan type's grounds | open |
-| T5 | Patch shape: after `pick`, close then open (3x3, two passes) on each patch mask; drop patches under `minPatch`; patches clear of roads by 2 (so road meets fill only) | open |
-| T6 | Road ground by type (`plan.types.<t>.road`): the road letter whose sheet is over the fill. Lands with G2 | open |
-| T7 | Re-census, shots at the bz_8_9 spots and `spots.txt`; send the user before and after | open |
+| T5 | Patch shape: after `pick`, close then open (3x3, two passes) on each patch mask; drop patches under `minPatch`; patches clear of roads by 2 (so road meets fill only) | done; clear of roads open |
+| T6 | Road ground by type (`plan.types.<t>.road`): the road letter whose sheet is over the fill. Lands with G2 | dropped (the road has a clean sheet) |
+| T7 | Re-census, shots at the bz_8_9 spots and `spots.txt`; send the user before and after | done 2026-12-26 |
 
 ### G: ground family, paid (after the hold; pro flat sets, 25 each)
 Each plan type is a family: fill, patch, road, verge, town yard. Every pair in a family that touches gets a sheet,
@@ -58,12 +63,12 @@ chained to the fill so the fill is one tile everywhere (Standards: chaining, cut
 
 | # | Item | Est. |
 |---|---|---|
-| G1 | Fill/patch pairs as planned: KD savanna/soil, FB sand/bone earth, RC badlands/sand, DL dreaddirt/dry tussock, LS lavarock/crust | 5 x 25 |
-| G2 | Road over each non-grass fill: savanna, dreaddirt, lavarock, snow, badlands, moss (sand fills keep sand roads) | 6 x 25 |
-| G3 | The census's top joins left after T (by edges; now: jhill/moss 1443, hill/savanna 869, floor/swampgrass 1129, marsh/moss 635, limestone/sand 460, leafmold/marsh 388): art for those over 300 edges, a worldgen buffer for the rest | ~6 x 25 |
-| G4 | Canyon and plateau rock (fault 7): crag top as broken rock, boulders and scree (unwalkable look), in the mountain-tier family (`ART-IMPROVEMENT.md` Mountains) | 1-2 x 25 |
-| G5 | Fill variety: 3 plain variants per new fill (`tools/plainvar.py`); per-type decor scatter (tufts, stones, litter) so no 64 px repeat shows | ~15 per fill |
-| G6 | Wire, `seams.js` to 0, shots, QA (`ART-IMPROVEMENT.md` QA); merge | free |
+| G1 | Fill/patch pairs as planned: KD savanna/soil, FB sand/bone earth, RC badlands/sand, DL dreaddirt/dry tussock, LS lavarock/crust **Dropped (clean sheets).** | 5 x 25 |
+| G2 | Road over each non-grass fill: savanna, dreaddirt, lavarock, snow, badlands, moss (sand fills keep sand roads) **Dropped (clean sheets).** | 6 x 25 |
+| G3 | The census's top joins left after T (by edges; now: jhill/moss 1443, hill/savanna 869, floor/swampgrass 1129, marsh/moss 635, limestone/sand 460, leafmold/marsh 388): art for those over 300 edges, a worldgen buffer for the rest **Done by clean sheets; left: 269 edges, 10 pairs (reedbed, glass, mangrove, rocks).** | ~6 x 25 |
+| G4 | Canyon and plateau rock (fault 7): crag top as broken rock, boulders and scree (unwalkable look), in the mountain-tier family (`ART-IMPROVEMENT.md` Mountains) **Done: broken rock, a granite set, stones and moss on top.** | 1-2 x 25 |
+| G5 | Fill variety: 3 plain variants per new fill (`tools/plainvar.py`); per-type decor scatter (tufts, stones, litter) so no 64 px repeat shows **Done: variant rows, 41 grounds of small things.** | ~15 per fill |
+| G6 | Wire, `seams.js` to 0, shots, QA (`ART-IMPROVEMENT.md` QA); merge **Done.** | free |
 
 Risk: our fills were relifted after generation (`relift`, E pass), so a pro set chained on PixelLab's base tile won't
 match byte for byte. Fix in the pull: replace the set's all-fill area with our tile and dither its 8 px ring
@@ -74,7 +79,7 @@ Village and hamlet houses stay single props (legend `sprite`), made bigger and g
 
 | # | Item | Est. |
 |---|---|---|
-| V1 | Sizes from the door rule. Tallest hero sprite now 93 px (lizardfolk, 1.45 squares; re-measure every hero and follower sprite first). Door opening ≥ that, so ≥ 96 px (1.5 squares), as the kits' doorways; the wall above it to the eaves at least a lintel more, so a storey's front wall is 128 px (2 squares, the kit storey). Width at least door plus a bay each side. Each type's footprint is set from those minima and its use, then shown to the user on the pilot (D3) before rollout. Not `propScale` upscales: 1.5x blurs, 2x doubles the pixel and clashes with the 1:1 ground | free |
+| V1 | Sizes from the door rule. Tallest hero sprite now 93 px (lizardfolk, 1.45 squares; re-measure every hero and follower sprite first). Door opening ≥ that, so ≥ 96 px (1.5 squares), as the kits' doorways; the wall above it to the eaves at least a lintel more, so a storey's front wall is 128 px (2 squares, the kit storey). Width at least door plus a bay each side. Each type's footprint is set from those minima and its use, then shown to the user on the pilot (D3) before rollout. Not `propScale` upscales: 1.5x blurs, 2x doubles the pixel and clashes with the 1:1 ground **Sizes as the Isdi pilot: houses 3-5 squares wide, doors ≥ 96 px; the user looks.** | free |
 | V2 | Footprints: a building prop blocks its footprint (anchor square + `none` squares, as kit buildings do); door square marked, path to it; worldgen site stamps leave room (lots, not single squares) | free |
 | V3 | Regenerate by culture (human, orc, froglok, saurian, sarnak, frontier timber): 3-4 houses + inn + hall each, `create_map_object` basic, 1:1 at V1's sizes, kit view (ground 90°, walls 48.19°, as `create_building_kit`), one light upper left, muted to the ground (`bldgrade.py`) | ~40 objects |
 | V4 | Yards and clutter as decor: fences, woodpiles, gardens, drying racks, carts, well; laid per house by a village recipe (data), not hand-placed | ~20 objects |
@@ -86,28 +91,28 @@ layer `tools/buildings.py` composes from kit textures plus a decor library.
 
 | # | Item | Est. |
 |---|---|---|
-| B1 | Massing: footprint split into a main block and wings (L, T, ell) by size; storeys vary along a street (C3 heights kept); roof ridge by the long side; neighbours differ in height or ridge | free |
-| B2 | Roof pass: two planes per gable (lit and shaded, one light upper left), hips and ridges from the kit's ridge pieces, eave overhang 8-12 px with a cast shadow on the facade, tile-course jitter and patching so no plane repeats | free |
-| B3 | Decor library per kit culture (`create_map_object` at kit scale): chimneys (3), dormers (2), windows (4 sizes, shutters, boxes), doors with surrounds and steps, awnings, signs, balconies, timber framing overlays, quoins, string courses, buttresses, downpipes, moss and grime decals | ~25 per culture x 6 |
-| B4 | Facade pass: bays by width; per bay a window or door from the library in a rhythm (ground floor different from upper); framing or quoins at corners; plinth band; grime gradient up from the base | free |
+| B1 | Massing: footprint split into a main block and wings (L, T, ell) by size; storeys vary along a street (C3 heights kept); roof ridge by the long side; neighbours differ in height or ridge **Dropped (whole pictures).** | free |
+| B2 | Roof pass: two planes per gable (lit and shaded, one light upper left), hips and ridges from the kit's ridge pieces, eave overhang 8-12 px with a cast shadow on the facade, tile-course jitter and patching so no plane repeats **Dropped (whole pictures).** | free |
+| B3 | Decor library per kit culture (`create_map_object` at kit scale): chimneys (3), dormers (2), windows (4 sizes, shutters, boxes), doors with surrounds and steps, awnings, signs, balconies, timber framing overlays, quoins, string courses, buttresses, downpipes, moss and grime decals **Dropped (whole pictures).** | ~25 per culture x 6 |
+| B4 | Facade pass: bays by width; per bay a window or door from the library in a rhythm (ground floor different from upper); framing or quoins at corners; plinth band; grime gradient up from the base **Dropped (whole pictures).** | free |
 | B5 | Ground contact: soft shadow (`mapview.js` sun already), drip line, clutter by use (crates at a store, barrels at the inn, anvil at the smithy) | free |
-| B0 | Door rule audit: every kit doorway, closed-door art and landmark door ≥ the tallest hero sprite; list failures, re-roll in B3 | free |
-| B6 | Landmarks bespoke: temple, keep, hall, guild, market hall per walked city (3-6 each) as `create_map_object` up to 400x400, footprint in the plan | ~40 objects |
+| B0 | Door rule audit: every kit doorway, closed-door art and landmark door ≥ the tallest hero sprite; list failures, re-roll in B3 **Done for Isdi (`housepic.py`).** | free |
+| B6 | Landmarks bespoke: temple, keep, hall, guild, market hall per walked city (3-6 each) as `create_map_object` up to 400x400, footprint in the plan **Isdi done: hall, cathedral, keep, office, inn, shrine.** | ~40 objects |
 | B7 | Roof fade: a figure behind a building shows through (roof and wall alpha near the party, or an outline). Taller buildings need it (none now: `mapview.js`) | free |
-| B8 | Pilot Isdi (one street, inn square); shots beside `eqb1/isdi-in`; the user looks; then roll out by kit | free |
+| B8 | Pilot Isdi (one street, inn square); shots beside `eqb1/isdi-in`; the user looks; then roll out by kit **Pilot built 2026-12-26; the user looks.** | free |
 
 ### W: city walls, paid and code
 From the `wall_h_l|m|r`, `wall_v_n|m` band to placed pieces.
 
 | # | Item | Est. |
 |---|---|---|
-| W1 | Wall plan in `citygen.js`: the wall line as segments; towers at corners and every 8-12 squares; gates as gatehouses (2 towers + arch); the walk kept walkable on top | free |
-| W2 | Pieces per wall material (7 walls): curtain run x3 (plain, buttressed, patched), square tower, round tower, corner tower, gatehouse (passage ≥ the door rule), wall end/breach. Face 2 squares with plinth, string course, arrow slits; crenel decor along both edges of the walk | ~9 x 7 objects |
+| W1 | Wall plan in `citygen.js`: the wall line as segments; towers at corners and every 8-12 squares; gates as gatehouses (2 towers + arch); the walk kept walkable on top **Corners, T-joints, gate towers and arch done; towers along a run open.** | free |
+| W2 | Pieces per wall material (7 walls): curtain run x3 (plain, buttressed, patched), square tower, round tower, corner tower, gatehouse (passage ≥ the door rule), wall end/breach. Face 2 squares with plinth, string course, arrow slits; crenel decor along both edges of the walk **Done in one set a material (25), Isdi; 6 materials left.** | ~9 x 7 objects |
 | W3 | Foot of the wall: talus, grass and weeds, a drain or two; top: walk boards or flags, a brazier now and then | ~6 objects |
-| W4 | Pilot Isdi's wall and gate; then the rest | free |
+| W4 | Pilot Isdi's wall and gate; then the rest **Pilot built 2026-12-26; the user looks.** | free |
 
 ## Budget
-No credits until the 2026-12-24 refill. Estimates, for setting each phase's cap then:
+The user, 2026-12-26: ≤ 2500 (stop at balance 7500), no character or NPC sprites. Estimates of 2026-12-20:
 
 | Phase | Est. |
 |---|---|
@@ -124,10 +129,12 @@ No credits until the 2026-12-24 refill. Estimates, for setting each phase's cap 
 | D1 | Interim plan pairs before the art? | No temporary patches; fixes land whole (T2, T3, T6 land with G1, G2) |
 | D2 | Village houses in the kit view? | Yes. Door at least a hero sprite's height |
 | D3 | The drafted village sizes? | No. Sizes come from the door rule (V1); shown on the V pilot |
-| D4 | Budget | None until the 2026-12-24 refill; plan until then |
+| D4 | Budget | None until the 2026-12-24 refill; 2026-12-26: ≤ 2500 |
 
 ## Log
 | Date | Item | Spend | Result |
 |---|---|---|---|
 | 2026-12-20 | Plan written from the bz_8_9 shots, the census and the Isdi, Iitanii shots | 0 | |
 | 2026-12-20 | D1-D4 answered: no stopgaps (T2, T3, T6 tied to G), door rule, sizes from it, wait for the refill | 0 | |
+| 2026-12-26 | T1, T5, G4-G6: 41 clean ground sheets, 12 cliff sheets, new steppe, bare rock, cinder, leaf mould, mud, jungle floor, bog and thorn fills, 104 small things on 41 grounds. Sheetless edges 51% -> 1%. The caldera's rim and the snow pines laid in whole blocks (`walls.js` 0) | 880 with the next row | 68 views viewed |
+| 2026-12-26 | B8, W4 pilots, Isdi: 16 whole-building pictures, doors raised to 96 px; walls, corners, towers, gate arch and keep from one set | above | Waits on the user |

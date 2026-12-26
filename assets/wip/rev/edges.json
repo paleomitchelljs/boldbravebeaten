@@ -17,9 +17,9 @@
  },
  "floor": {
   "fill": [
-   "plain/jungle-marsh.png",
+   "assets/wip/rev/import/floor-tone.png",
    0,
-   3
+   0
   ],
   "edge": "ground"
  },
@@ -83,9 +83,9 @@
  },
  "mud": {
   "fill": [
-   "mud.png",
+   "assets/wip/rev/import/mud-new.png",
    0,
-   3
+   0
   ],
   "edge": "ground"
  },
@@ -171,9 +171,9 @@
  },
  "jhill": {
   "fill": [
-   "ov/jhill-floor.png",
+   "assets/wip/rev/import/jhill-tone.png",
    0,
-   3
+   0
   ],
   "edge": "ground"
  },
@@ -235,9 +235,9 @@
  },
  "swampgrass": {
   "fill": [
-   "ov/swampgrass-marsh.png",
+   "assets/wip/rev/import/swampgrass-tone.png",
    0,
-   3
+   0
   ],
   "edge": "ground"
  },
@@ -318,5 +318,21 @@
   ],
   "edge": "paved",
   "rim": 0.3
+ },
+ "bog": {
+  "fill": [
+   "assets/wip/rev/import/bog-fill.png",
+   0,
+   0
+  ],
+  "edge": "ground"
+ },
+ "thorn": {
+  "fill": [
+   "assets/wip/rev/import/thorn-tone.png",
+   0,
+   0
+  ],
+  "edge": "ground"
  }
 }

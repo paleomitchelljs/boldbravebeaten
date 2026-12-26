@@ -22,6 +22,7 @@ CLIFFS = {
     'lava': cliff('cliff-basalt', 'lavarock', 7), 'dirt': cliff('cliff-dread', 'dreaddirt', 7),
     'moss': cliff('cliff-jungle', 'moss', 7), 'floor': cliff('cliff-jungle', 'floor', 7),
     'snow': cliff('cliff-snow', 'snow', 7), 'dry': cliff('cliff-ochre', 'savanna', 7),
+    'snowwood': (R + 'sheets/cliff-snowwood.png', S('cliff-snowwood'), F('cliff-snowwood'), S('cliff-snowwood'), 2),
     'ice': (R + 'sheets/cliff-ice.png', S('cliff-ice'), F('cliff-ice'), S('cliff-ice'), 7),
 }
 def tile(ref):

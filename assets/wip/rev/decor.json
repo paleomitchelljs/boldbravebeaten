@@ -1,0 +1,1037 @@
+{
+ "packs": {
+  "steppe": {
+   "dir": "assets/wip/rev/decor/dec-steppe",
+   "ground": "edge/badlands.png",
+   "mix": 0.18,
+   "sat": 0.85
+  },
+  "rock": {
+   "dir": "assets/wip/rev/decor/dec-rock",
+   "ground": "edge/bedrock.png",
+   "mix": 0.15,
+   "sat": 0.85
+  },
+  "cinder": {
+   "dir": "assets/wip/rev/decor/dec-cinder",
+   "ground": "edge/lavarock.png",
+   "mix": 0.12,
+   "sat": 0.85
+  },
+  "desert": {
+   "dir": "assets/wip/rev/decor/dec-desert",
+   "ground": "edge/sand.png",
+   "mix": 0.18,
+   "sat": 0.85
+  },
+  "red": {
+   "dir": "assets/wip/rev/decor/dec-desert",
+   "ground": "edge/badlands.png",
+   "mix": 0.2,
+   "sat": 0.85
+  },
+  "jungle": {
+   "dir": "assets/wip/rev/decor/dec-jungle",
+   "ground": "edge/floor.png",
+   "mix": 0.15,
+   "sat": 0.8
+  },
+  "damp": {
+   "dir": "assets/wip/rev/decor/dec-jungle",
+   "ground": "edge/swampgrass.png",
+   "mix": 0.28,
+   "sat": 0.7
+  },
+  "litter": {
+   "dir": "assets/wip/rev/decor/dec-jungle",
+   "ground": "edge/leafmold.png",
+   "mix": 0.22,
+   "sat": 0.75
+  },
+  "snow": {
+   "dir": "assets/wip/rev/decor/dec-snow",
+   "ground": "edge/snow.png",
+   "mix": 0.12,
+   "sat": 0.85
+  }
+ },
+ "sets": {
+  "steppe": {
+   "small": [
+    [
+     "steppe",
+     2
+    ],
+    [
+     "steppe",
+     3
+    ],
+    [
+     "steppe",
+     3
+    ],
+    [
+     "steppe",
+     9
+    ],
+    [
+     "steppe",
+     10
+    ],
+    [
+     "steppe",
+     13
+    ],
+    [
+     "steppe",
+     15
+    ]
+   ],
+   "big": [
+    [
+     "steppe",
+     0
+    ],
+    [
+     "steppe",
+     1
+    ],
+    [
+     "steppe",
+     4
+    ],
+    [
+     "steppe",
+     5
+    ],
+    [
+     "steppe",
+     6
+    ],
+    [
+     "steppe",
+     7
+    ],
+    [
+     "steppe",
+     8
+    ],
+    [
+     "steppe",
+     11
+    ],
+    [
+     "steppe",
+     14
+    ]
+   ],
+   "density": 0.45,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "soil": {
+   "small": [
+    [
+     "steppe",
+     2
+    ],
+    [
+     "steppe",
+     2
+    ],
+    [
+     "steppe",
+     3
+    ],
+    [
+     "steppe",
+     9
+    ]
+   ],
+   "big": [
+    [
+     "steppe",
+     1
+    ],
+    [
+     "steppe",
+     6
+    ],
+    [
+     "steppe",
+     7
+    ],
+    [
+     "steppe",
+     11
+    ],
+    [
+     "steppe",
+     14
+    ],
+    [
+     "steppe",
+     13
+    ]
+   ],
+   "density": 0.2,
+   "bigDensity": 0.035,
+   "clump": 5
+  },
+  "dread": {
+   "small": [
+    [
+     "steppe",
+     2
+    ],
+    [
+     "steppe",
+     9
+    ],
+    [
+     "steppe",
+     11
+    ],
+    [
+     "cinder",
+     12
+    ],
+    [
+     "cinder",
+     13
+    ]
+   ],
+   "big": [
+    [
+     "steppe",
+     4
+    ],
+    [
+     "steppe",
+     5
+    ],
+    [
+     "steppe",
+     6
+    ],
+    [
+     "steppe",
+     12
+    ],
+    [
+     "cinder",
+     7
+    ],
+    [
+     "cinder",
+     11
+    ],
+    [
+     "cinder",
+     14
+    ]
+   ],
+   "density": 0.35,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "cinder": {
+   "small": [
+    [
+     "cinder",
+     12
+    ],
+    [
+     "cinder",
+     12
+    ],
+    [
+     "cinder",
+     9
+    ],
+    [
+     "cinder",
+     6
+    ]
+   ],
+   "big": [
+    [
+     "cinder",
+     0
+    ],
+    [
+     "cinder",
+     1
+    ],
+    [
+     "cinder",
+     2
+    ],
+    [
+     "cinder",
+     3
+    ],
+    [
+     "cinder",
+     8
+    ],
+    [
+     "cinder",
+     10
+    ],
+    [
+     "cinder",
+     14
+    ]
+   ],
+   "density": 0.35,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "ash": {
+   "small": [
+    [
+     "cinder",
+     12
+    ],
+    [
+     "cinder",
+     4
+    ],
+    [
+     "cinder",
+     13
+    ]
+   ],
+   "big": [
+    [
+     "cinder",
+     7
+    ],
+    [
+     "cinder",
+     11
+    ],
+    [
+     "cinder",
+     9
+    ],
+    [
+     "cinder",
+     6
+    ]
+   ],
+   "density": 0.35,
+   "bigDensity": 0.04,
+   "clump": 5
+  },
+  "crust": {
+   "small": [
+    [
+     "cinder",
+     12
+    ],
+    [
+     "cinder",
+     9
+    ]
+   ],
+   "big": [
+    [
+     "cinder",
+     2
+    ],
+    [
+     "cinder",
+     3
+    ],
+    [
+     "cinder",
+     5
+    ],
+    [
+     "cinder",
+     10
+    ]
+   ],
+   "density": 0.3,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "obsidian": {
+   "small": [
+    [
+     "cinder",
+     12
+    ]
+   ],
+   "big": [
+    [
+     "cinder",
+     8
+    ],
+    [
+     "cinder",
+     8
+    ],
+    [
+     "cinder",
+     1
+    ]
+   ],
+   "density": 0.25,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "salt": {
+   "small": [
+    [
+     "desert",
+     7
+    ],
+    [
+     "desert",
+     2
+    ]
+   ],
+   "big": [
+    [
+     "desert",
+     9
+    ],
+    [
+     "desert",
+     6
+    ],
+    [
+     "desert",
+     12
+    ]
+   ],
+   "density": 0.22,
+   "bigDensity": 0.02,
+   "clump": 5
+  },
+  "dunes": {
+   "small": [
+    [
+     "desert",
+     13
+    ],
+    [
+     "desert",
+     2
+    ]
+   ],
+   "big": [
+    [
+     "desert",
+     4
+    ],
+    [
+     "desert",
+     5
+    ],
+    [
+     "desert",
+     6
+    ],
+    [
+     "desert",
+     9
+    ],
+    [
+     "desert",
+     14
+    ]
+   ],
+   "density": 0.16,
+   "bigDensity": 0.025,
+   "clump": 5
+  },
+  "sandrock": {
+   "small": [
+    [
+     "desert",
+     2
+    ],
+    [
+     "desert",
+     13
+    ],
+    [
+     "desert",
+     11
+    ]
+   ],
+   "big": [
+    [
+     "desert",
+     0
+    ],
+    [
+     "desert",
+     1
+    ],
+    [
+     "desert",
+     14
+    ]
+   ],
+   "density": 0.3,
+   "bigDensity": 0.04,
+   "clump": 5
+  },
+  "red": {
+   "small": [
+    [
+     "red",
+     2
+    ],
+    [
+     "red",
+     10
+    ],
+    [
+     "steppe",
+     3
+    ],
+    [
+     "steppe",
+     2
+    ]
+   ],
+   "big": [
+    [
+     "red",
+     8
+    ],
+    [
+     "red",
+     10
+    ],
+    [
+     "red",
+     9
+    ],
+    [
+     "steppe",
+     4
+    ]
+   ],
+   "density": 0.3,
+   "bigDensity": 0.04,
+   "clump": 5
+  },
+  "rock": {
+   "small": [
+    [
+     "rock",
+     4
+    ],
+    [
+     "rock",
+     4
+    ],
+    [
+     "rock",
+     15
+    ],
+    [
+     "rock",
+     6
+    ],
+    [
+     "rock",
+     9
+    ]
+   ],
+   "big": [
+    [
+     "rock",
+     1
+    ],
+    [
+     "rock",
+     2
+    ],
+    [
+     "rock",
+     5
+    ],
+    [
+     "rock",
+     7
+    ],
+    [
+     "rock",
+     8
+    ],
+    [
+     "rock",
+     10
+    ],
+    [
+     "rock",
+     11
+    ],
+    [
+     "rock",
+     14
+    ]
+   ],
+   "density": 0.3,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "scree": {
+   "small": [
+    [
+     "rock",
+     4
+    ],
+    [
+     "rock",
+     15
+    ],
+    [
+     "rock",
+     4
+    ],
+    [
+     "rock",
+     8
+    ]
+   ],
+   "big": [
+    [
+     "rock",
+     1
+    ],
+    [
+     "rock",
+     2
+    ],
+    [
+     "rock",
+     14
+    ]
+   ],
+   "density": 0.5,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "pale": {
+   "small": [
+    [
+     "rock",
+     4
+    ],
+    [
+     "rock",
+     6
+    ],
+    [
+     "desert",
+     2
+    ],
+    [
+     "desert",
+     13
+    ]
+   ],
+   "big": [
+    [
+     "rock",
+     2
+    ],
+    [
+     "rock",
+     5
+    ],
+    [
+     "rock",
+     8
+    ],
+    [
+     "rock",
+     10
+    ]
+   ],
+   "density": 0.3,
+   "bigDensity": 0.03,
+   "clump": 5
+  },
+  "snow": {
+   "small": [
+    [
+     "snow",
+     5
+    ],
+    [
+     "snow",
+     3
+    ],
+    [
+     "snow",
+     1
+    ]
+   ],
+   "big": [
+    [
+     "snow",
+     0
+    ],
+    [
+     "snow",
+     4
+    ],
+    [
+     "snow",
+     6
+    ],
+    [
+     "snow",
+     7
+    ],
+    [
+     "snow",
+     9
+    ],
+    [
+     "snow",
+     15
+    ],
+    [
+     "snow",
+     11
+    ]
+   ],
+   "density": 0.16,
+   "bigDensity": 0.035,
+   "clump": 5
+  },
+  "tundra": {
+   "small": [
+    [
+     "snow",
+     5
+    ],
+    [
+     "snow",
+     10
+    ],
+    [
+     "snow",
+     12
+    ],
+    [
+     "snow",
+     14
+    ]
+   ],
+   "big": [
+    [
+     "snow",
+     13
+    ],
+    [
+     "snow",
+     9
+    ],
+    [
+     "snow",
+     15
+    ],
+    [
+     "snow",
+     3
+    ],
+    [
+     "rock",
+     5
+    ]
+   ],
+   "density": 0.4,
+   "bigDensity": 0.04,
+   "clump": 5
+  },
+  "leaf": {
+   "small": [
+    [
+     "litter",
+     6
+    ],
+    [
+     "litter",
+     1
+    ],
+    [
+     "litter",
+     12
+    ],
+    [
+     "litter",
+     2
+    ]
+   ],
+   "big": [
+    [
+     "litter",
+     0
+    ],
+    [
+     "litter",
+     3
+    ],
+    [
+     "litter",
+     5
+    ],
+    [
+     "litter",
+     8
+    ],
+    [
+     "litter",
+     9
+    ],
+    [
+     "litter",
+     10
+    ],
+    [
+     "litter",
+     13
+    ]
+   ],
+   "density": 0.5,
+   "bigDensity": 0.06,
+   "clump": 5
+  },
+  "swamp": {
+   "small": [
+    [
+     "damp",
+     12
+    ],
+    [
+     "damp",
+     6
+    ],
+    [
+     "damp",
+     15
+    ],
+    [
+     "damp",
+     1
+    ]
+   ],
+   "big": [
+    [
+     "damp",
+     0
+    ],
+    [
+     "damp",
+     8
+    ],
+    [
+     "damp",
+     9
+    ],
+    [
+     "damp",
+     10
+    ],
+    [
+     "damp",
+     11
+    ]
+   ],
+   "density": 0.4,
+   "bigDensity": 0.04,
+   "clump": 5
+  },
+  "mud": {
+   "small": [
+    [
+     "damp",
+     6
+    ],
+    [
+     "damp",
+     12
+    ]
+   ],
+   "big": [
+    [
+     "damp",
+     11
+    ],
+    [
+     "damp",
+     0
+    ],
+    [
+     "damp",
+     4
+    ]
+   ],
+   "density": 0.25,
+   "bigDensity": 0.04,
+   "clump": 5
+  },
+  "thorn": {
+   "small": [
+    [
+     "steppe",
+     4
+    ],
+    [
+     "steppe",
+     13
+    ],
+    [
+     "steppe",
+     15
+    ],
+    [
+     "steppe",
+     3
+    ]
+   ],
+   "big": [
+    [
+     "steppe",
+     6
+    ],
+    [
+     "steppe",
+     8
+    ],
+    [
+     "steppe",
+     12
+    ]
+   ],
+   "density": 0.6,
+   "bigDensity": 0.05,
+   "clump": 5
+  },
+  "jungletop": {
+   "small": [
+    [
+     "jungle",
+     12
+    ],
+    [
+     "jungle",
+     1
+    ],
+    [
+     "jungle",
+     6
+    ]
+   ],
+   "big": [
+    [
+     "jungle",
+     3
+    ],
+    [
+     "jungle",
+     10
+    ],
+    [
+     "jungle",
+     5
+    ],
+    [
+     "jungle",
+     14
+    ]
+   ],
+   "density": 0.35,
+   "bigDensity": 0.04,
+   "clump": 5
+  },
+  "heath": {
+   "small": [
+    [
+     "snow",
+     14
+    ],
+    [
+     "snow",
+     10
+    ],
+    [
+     "rock",
+     4
+    ]
+   ],
+   "big": [
+    [
+     "rock",
+     2
+    ],
+    [
+     "rock",
+     5
+    ],
+    [
+     "rock",
+     10
+    ]
+   ],
+   "density": 0.4,
+   "bigDensity": 0.03,
+   "clump": 5
+  }
+ },
+ "grounds": {
+  "badlands": "steppe",
+  "soil": "soil",
+  "dreaddirt": "dread",
+  "lavarock": "cinder",
+  "salt": "salt",
+  "dunes": "dunes",
+  "erg": "dunes",
+  "snow": "snow",
+  "limestone": "pale",
+  "leafmold": "leaf",
+  "tundra": "tundra",
+  "mud": "mud",
+  "swampgrass": "swamp",
+  "thorn": "thorn",
+  "peat": "mud",
+  "ash": "ash",
+  "charred": "ash",
+  "heath": "heath",
+  "crust": "crust",
+  "obsidian": "obsidian",
+  "scree": "scree",
+  "bedrock": "rock",
+  "wakemoss": "tundra",
+  "crag": "rock",
+  "cledge": "rock",
+  "csummit": "rock",
+  "wall": "rock",
+  "terr-grass": "steppe",
+  "terr-dry": "steppe",
+  "terr-dirt": "dread",
+  "terr-lava": "cinder",
+  "terr-sand": "sandrock",
+  "terr-snow": "snow",
+  "terr-floor": "jungletop",
+  "terr-moss": "jungletop",
+  "terr-red": "red",
+  "jslope": "jungletop",
+  "jring": "jungletop",
+  "basalt": "cinder",
+  "redcliff": "red",
+  "glacier": "snow"
+ }
+}

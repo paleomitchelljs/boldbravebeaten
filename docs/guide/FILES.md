@@ -34,7 +34,7 @@ Every doc, by category. Add new docs here.
 | `docs/world/EQ-DUNGEONS.md` | EQ dungeon redraws (2026-12-17): zone to dungeon, tools, quests, linking narratives. |
 | `docs/world/VOICES.md` | How each people and major figure talks (2026-12-26): transcript counts, guarded answers, humor, lore rule, check. |
 | `docs/world/NOTES.md` | Notes audit (2026-12-20): read, look, event kinds and actions; who wrote each; unearned facts moved to sources; per-note fixes. |
-| `docs/world/ART-REVISION.md` | Art revision (2026-12-20): ground seams, ground families, village and town buildings, city walls; order, budget, decisions. |
+| `docs/world/ART-REVISION.md` | Art revision (2026-12-20): ground seams, ground families, village and town buildings, city walls; order, state, budget, decisions. Its PixelLab manifest and raw art: `assets/wip/rev/`. |
 | `docs/world/ART-IMPROVEMENT.md` | Art improvement plan (brief 2026-12-08): ground, cliffs, towns, renderer; items, budget, log. |
 | `assets/wip/pass2/README.md` | Tile pass 2 (ART.md 18): ids, log, what is wired. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |

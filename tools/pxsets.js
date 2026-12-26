@@ -63,6 +63,20 @@ const baseOf = (spec) => {
     let left = 0;
     for (const [n, r] of Object.entries(ids)) {
       if (names.length && !names.includes(n)) continue;
+      // An object pack: every candidate selected (free), each saved as DIR/decor/<name>/<frame>.png.
+      if (r.tool === 'create_1_direction_object') {
+        const pd = path.join(dir, 'decor', n);
+        if (!r.items) {
+          if (cmd === 'status' || !/status: review/.test(call('get_object', { object_id: r.id }).text)) { left++; continue; }
+          const t = call('select_object_frames', { object_id: r.id, indices: [...Array(16).keys()] }).text, list = (/new_ids: (.*)/.exec(t) || [])[1];
+          if (!list) { console.log(n, 'not selected:', t.slice(0, 200)); left++; continue; }
+          r.items = list.split(', '); save('ids.json', ids);
+        }
+        fs.mkdirSync(pd, { recursive: true }); let miss = 0;
+        r.items.forEach((id, i) => { const f = path.join(pd, i + '.png'); if (!fs.existsSync(f) && (cmd === 'status' || !curl(`https://api.pixellab.ai/mcp/objects/${id}/download`, f))) miss++; });
+        if (miss) left++; else if (cmd === 'fetch' && !r.done) { r.done = true; save('ids.json', ids); console.log(n, 'ok'); }
+        continue;
+      }
       const d = path.join(dir, out[r.tool] || 'objects'); fs.mkdirSync(d, { recursive: true });
       const f = path.join(d, n + (['kits', 'tiles'].includes(path.basename(d)) ? '.zip' : '.png'));
       if (fs.existsSync(f)) continue;

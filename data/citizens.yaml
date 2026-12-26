@@ -477,8 +477,8 @@ zhomelonga_27_miyshen:
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One of the old trees is left. I won't say where."}
 
-isdi_01_javarro:
-  name: "Javarro"
+isdi_01_jomek:
+  name: "Jomek"
   title: "Innkeeper"
   faction: "barjiy_guild"
   sprite: {art: "innkeeper", kind: "knight"}
@@ -496,8 +496,8 @@ isdi_01_javarro:
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
   home: {place: "isdi", location: "iron_crown"}
-isdi_02_taratva:
-  name: "Taratva"
+isdi_02_farrat:
+  name: "Farrat"
   title: "Stall-keeper"
   faction: "barjiy_guild"
   sprite: {art: "stall-keeper", kind: "knight"}
@@ -514,8 +514,8 @@ isdi_02_taratva:
   greeting: "Grey wool, and it's been counted twice. Once by me and once by the sheep."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
-isdi_03_majatir:
-  name: "Majatir"
+isdi_03_betir:
+  name: "Betir"
   title: "Stall-keeper"
   faction: "barjiy_guild"
   sprite: {art: "stall-keeper", kind: "knight"}
@@ -532,8 +532,8 @@ isdi_03_majatir:
   greeting: "Blue dye, river blue. It'll outlast the coat and whoever's in it."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
-isdi_04_jomezil:
-  name: "Jomezil"
+isdi_04_naasjare:
+  name: "Naasjare"
   title: "Stall-keeper"
   faction: "barjiy_guild"
   sprite: {art: "stall-keeper", kind: "knight"}
@@ -550,8 +550,8 @@ isdi_04_jomezil:
   greeting: "Glass, all sound. Knock on it. If it sings you pay me, and if it cracks you pay me as well."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The King sends the Hegemony a gift every year. It's a funny thing, but it's the same weight every year."}
-isdi_05_jatir:
-  name: "Jatir"
+isdi_05_sarrivta:
+  name: "Sarrivta"
   title: "Priest of the Rite"
   faction: "barjiy_cathedral"
   sprite: {art: "ambassador", kind: "knight"}
@@ -568,8 +568,8 @@ isdi_05_jatir:
   greeting: "Water that runs is clean. Stand where it runs and say it there."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
-isdi_06_majah:
-  name: "Majah"
+isdi_06_enta:
+  name: "Enta"
   title: "Priest of the Rite"
   faction: "barjiy_cathedral"
   sprite: {art: "ambassador", kind: "knight"}
@@ -586,8 +586,8 @@ isdi_06_majah:
   greeting: "Have you said what you came to say? Then let it go down the river, and don't follow it."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
-isdi_07_aratm:
-  name: "Aratm"
+isdi_07_jamro:
+  name: "Jamro"
   title: "Watchman"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
@@ -604,8 +604,8 @@ isdi_07_aratm:
   greeting: "Your sponsor, stranger. And your cord."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. If yours did, tip it out, and don't look in it first."}
-isdi_08_shelelo:
-  name: "Shelelo"
+isdi_08_sarmoglo:
+  name: "Sarmoglo"
   title: "Watchman"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
@@ -622,8 +622,8 @@ isdi_08_shelelo:
   greeting: "That cord's Counting House blue. Do they know how far you've walked on it?"
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a light on the old mole at Omomi again. We've had no boats in from there since."}
-isdi_09_kasm:
-  name: "Kasm"
+isdi_09_naar:
+  name: "Naar"
   title: "Man-at-arms"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
@@ -640,8 +640,8 @@ isdi_09_kasm:
   greeting: "The Spearhouse is shut to strangers. Say your business, or go down."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assayer has his scale tested every spring, with everyone looking. My cousin would like to test it in the autumn."}
-isdi_10_enmogra:
-  name: "Enmogra"
+isdi_10_javar:
+  name: "Javar"
   title: "Man-at-arms"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
@@ -658,8 +658,8 @@ isdi_10_enmogra:
   greeting: "My brother went up the pass with the levy. You didn't meet a levy, did you, on your way?"
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
-isdi_11_jamrat:
-  name: "Jamrat"
+isdi_11_farzilra:
+  name: "Farzilra"
   title: "Smith"
   faction: "barjiy_guild"
   sprite: {art: "smith", kind: "knight"}
@@ -676,8 +676,8 @@ isdi_11_jamrat:
   greeting: "Iron, and some steel, and a fire you're welcome to stand by for as long as you're buying."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
-isdi_12_farvar:
-  name: "Farvar"
+isdi_12_ensh:
+  name: "Ensh"
   title: "Smith"
   faction: "barjiy_guild"
   sprite: {art: "smith", kind: "knight"}
@@ -694,8 +694,8 @@ isdi_12_farvar:
   greeting: "Shut the door. Cold hands make bad rivets."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
-isdi_13_mark:
-  name: "Mark"
+isdi_13_sartir:
+  name: "Sartir"
   title: "Caravan hand"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
@@ -711,8 +711,8 @@ isdi_13_mark:
   greeting: "Every road north goes out by this yard. Sharjavar in ten days, if the pass holds. Eleven, if you get my mule."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The King sends the Hegemony a gift every year. It's a funny thing, but it's the same weight every year."}
-isdi_14_aram:
-  name: "Aram"
+isdi_14_moelozil:
+  name: "Moelozil"
   title: "Caravan hand"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
@@ -728,8 +728,8 @@ isdi_14_aram:
   greeting: "If you're stopping at Mir Well, don't play cards there."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
-isdi_15_moelozil:
-  name: "Moelozil"
+isdi_15_moelom:
+  name: "Moelom"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
@@ -745,8 +745,8 @@ isdi_15_moelozil:
   greeting: "Step over the runnel. Over it. You'll learn."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
-isdi_16_moelom:
-  name: "Moelom"
+isdi_16_mirzil:
+  name: "Mirzil"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
@@ -762,8 +762,8 @@ isdi_16_moelom:
   greeting: "Twenty years the river's been good to us. My mother keeps a boat in the loft."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. If yours did, tip it out, and don't look in it first."}
-isdi_17_mirzil:
-  name: "Mirzil"
+isdi_17_naarme:
+  name: "Naarme"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
@@ -779,8 +779,8 @@ isdi_17_mirzil:
   greeting: "Those are the Duelling Steps. They're washed every morning, needed or not."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a light on the old mole at Omomi again. We've had no boats in from there since."}
-isdi_18_naarme:
-  name: "Naarme"
+isdi_18_kaslo:
+  name: "Kaslo"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
@@ -796,8 +796,8 @@ isdi_18_naarme:
   greeting: "You've walked a long way to be this cold."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assayer has his scale tested every spring, with everyone looking. My cousin would like to test it in the autumn."}
-isdi_19_kaslo:
-  name: "Kaslo"
+isdi_19_besh:
+  name: "Besh"
   title: "Townsfolk"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
@@ -813,8 +813,8 @@ isdi_19_kaslo:
   greeting: "If the Counting House pours you a cup, ask who's paying for the water."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
-isdi_20_mueluhe:
-  name: "Mueluhe"
+isdi_20_mualowomsa:
+  name: "Mualowomsa"
   title: "Tributary"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
@@ -830,8 +830,8 @@ isdi_20_mueluhe:
   greeting: "We keep our counsel down here, and we carry no blades."
   topics:
     - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Upstream washes first and we drink after. The reeve says it's the same water. I asked him to try it."}
-isdi_21_erzihuwa:
-  name: "Erzihuwa"
+isdi_21_buawera:
+  name: "Buawera"
   title: "Tributary"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true

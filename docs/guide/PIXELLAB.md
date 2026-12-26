@@ -6,6 +6,9 @@
 - Free tools: `pixelart_workbench(argv=['describe','start'])`, `vfx_workbench`.
 - Jobs async: start, `wait_for_jobs`. Pull: `node tools/pixellab-pull.js` or `assets/wip/<set>/fetch.sh`/`pull.sh`
   (ids in `ids.txt`).
+- Cloud sessions: `node tools/pixellab.js TOOL '{json}'` (HTTP; the environment holds the key as a network secret for `api.pixellab.ai`,
+  so send no header). In bulk: `tools/pxsets.js` with a manifest and a stop. Pictures come from `api.pixellab.ai/mcp/.../download`;
+  the `backblaze` links in replies are not reachable there and not needed.
 - Output ours to publish (terms 3.3); not for training other models.
 
 ## Rules
@@ -19,7 +22,7 @@
   big props 256-px `create_1_direction_object`.
 
 ## Budget
-Allowance 10,000 a cycle. Resets 2026-12-24.
+Allowance 10,000 a cycle. Last reset 2026-12-24.
 
 | Date | Budget | Spent | Balance |
 |---|---|---|---|
@@ -47,6 +50,7 @@ Allowance 10,000 a cycle. Resets 2026-12-24.
 | 2026-12-15 | F4 mountain tiers: foot, slope x2, snow (pro sets) | 100 | 904 |
 | 2026-12-16 | Granite mountains (the user): bare rock over grass x2 (`granite-rock`, `granite-rock2`, kept); 110 more since 904 not this session's (the granite cliff, ledge, stairs WIP) | 50 | 744 |
 | 2026-12-16 | Zones: 7 ground sets (6 kept), 41 map objects (39 kept) | 216 | 528 |
+| 2026-12-26 | Art revision (the user: ≤ 2500, no characters; stop 7500): clean ground and cliff sets, fills, 6 decor packs, Isdi's wall and 40 building pictures | 880 | 9120 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
@@ -67,3 +71,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **Zones (the user, 2026-12-16):** ≤ 500, `docs/world/ZONES.md`. Spent 216 (balance 528).
 **EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 175 (balance 904).
 **EQ dungeons (the user, 2026-12-17):** ≤ 500, `docs/world/EQ-DUNGEONS.md`. 10 pro sets, 91 objects, 14 doors: 347 spent (balance 528 → 181). Permafrost (2026-12-18, the remainder): 3 sets, 22 objects, 97 (balance 84). Door blends: 12 inpaints, 72; 2 repaints, 12 (balance 0; 12 over the ≈157 the user set). Refill 2026-12-24.
+**Art revision (the user, 2026-12-26):** ≤ 2500, world art and tiling only (no character or NPC sprites); stop at 7500. Spent 880 (balance 9120); 1620 left for the roll-out after the Isdi pilot is seen (`ART-REVISION.md`).

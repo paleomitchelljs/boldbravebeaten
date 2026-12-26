@@ -578,8 +578,8 @@
         }
         if (m !== 15 && w.over && !w.apart) {
           const low = lowOf(up, x, y, w);
-          // Any dry ground under it: the clean sheet, which shows what lies there. Water alone keeps the drawn shore.
-          if (w.cleanSheet && low.some((t) => !(ts.raw.wet || []).includes(t))) { c.clean = true; out.corner.push(c); continue; }
+          // Any dry ground under it, or only cliffs: the clean sheet, which shows what lies there. Water alone keeps the drawn shore.
+          if (w.cleanSheet && (!low.length || low.some((t) => !(ts.raw.wet || []).includes(t)))) { c.clean = true; out.corner.push(c); continue; }
           const k = pickSheet(w, low), s = w.sheets[k];
           if (k) c.s = k;
           const odd = low.find((t) => t !== s.over);

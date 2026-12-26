@@ -22,14 +22,18 @@ const up = () => new Promise((res) => http.get('http://localhost:8765/index.html
   const work = async () => {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: +(process.env.SCALE || 1) });
     page.on('pageerror', (e) => console.log('page error: ' + e.message));
+    // Every request answered, and none new for a while: Playwright's `networkidle` fires with most pictures still coming.
+    let open = 0, last = Date.now(); const now = (d) => () => { open += d; last = Date.now(); };
+    page.on('request', now(1)); page.on('requestfinished', now(-1)); page.on('requestfailed', now(-1));
+    const loaded = async () => { for (const t0 = Date.now(); Date.now() - t0 < 40000 && !(open <= 0 && Date.now() - last > 700);) await page.waitForTimeout(100); };
     for (let v; (v = todo.shift());) {
-      const [name, place, x, y] = v;
+      const [name, place, x, y] = v; open = 0;
       await page.goto('http://localhost:8765/index.html');   // a fresh page each view: a second new game in one page draws nothing
       await page.waitForFunction(() => window.BBB && BBB.UI && BBB.UI.Game && BBB.Content.world && Object.keys(BBB.Content.world.places || {}).length, null, { timeout: 30000 });
       await page.evaluate(({ place, x, y, hour }) => { const Game = BBB.UI.Game; BBB.UI.noFog = !hour; Game.newGame(BBB.World.presetParty()); BBB.Explore.enter(Game.world, place, { x, y }); Game.world.peaceful = true; if (hour) Game.world.minutes = Math.floor(Game.world.minutes / 1440) * 1440 + hour[0] * 60 + hour[1]; Game.go('explore'); Game.render(); }, { place, x: +x, y: +y, hour });
-      await page.waitForLoadState('networkidle').catch(() => {});
-      await page.waitForTimeout(1200);
-      await page.screenshot({ path: path.join(out, name + '.png') });
+      await page.waitForTimeout(500); await loaded(); await page.waitForTimeout(400);
+      const file = path.join(out, name + '.png');
+      for (let t = 0; t < 4; t++) { await page.screenshot({ path: file }); if (fs.statSync(file).size > w * h / 6) break; await page.waitForTimeout(1500); }   // not drawn yet: again
     }
     await page.close();
   };

@@ -461,6 +461,771 @@
    },
    "est": 25,
    "lower": "floor"
+  },
+  "floor2": {
+   "args": {
+    "lower_description": "mossy green grass",
+    "upper_description": "dark jungle floor: deep brown damp leaf litter, small dead leaves lying at random in close shades of brown and olive, a few tiny green sprigs, fine and even texture. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 41,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "lower": "moss"
+  },
+  "swampgrass2": {
+   "args": {
+    "lower_description": "grey-green marsh ground",
+    "upper_description": "dark olive swamp grass, short wet blades in soft uneven clumps, small patches of dark mud showing between, fine and even texture. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 43,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "lower": "marsh"
+  },
+  "thorn2": {
+   "args": {
+    "lower_description": "dry straw-yellow savanna grass",
+    "upper_description": "dry thornscrub ground: low tangled grey-brown brambles and thorny twigs close to the earth over dusty brown soil, fine and even texture. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 45,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "lower": "savanna"
+  },
+  "cliff-snowwood": {
+   "args": {
+    "lower_description": "white snow",
+    "upper_description": "dense canopy of a dark fir forest seen from above, closely packed round-pointed fir crowns heavy with fresh snow, dark green-blue needles showing between, uneven sizes",
+    "transition_description": "the forest edge: a front row of tall snow-laden fir trees standing side by side, dark trunks and shadow beneath, jagged tree tops along the outline",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "snow"
+  },
+  "dec-steppe": {
+   "tool": "create_1_direction_object",
+   "args": {
+    "description": "Small natural ground details for a top-down pixel art RPG map, each lying flat or low on the ground, alone on a transparent background, muted natural colours, one soft light from the upper left, no thick outline, no base plate, no ground patch under it.",
+    "size": 64,
+    "view": "top-down",
+    "name": "dec-steppe",
+    "item_descriptions": [
+     "cluster of three weathered grey-brown boulders",
+     "flat cracked brown rock slab",
+     "spread of small brown pebbles",
+     "low dry tussock of straw grass",
+     "dead grey thornbush",
+     "sun-bleached antelope skull",
+     "broken dry branch",
+     "low mound of brown earth with a burrow",
+     "two brown stones and dry grass",
+     "patch of cracked dry mud",
+     "tall dry grass clump leaning in wind",
+     "scattered bone fragments",
+     "dead tree stump, grey",
+     "low grey-green sage bush",
+     "long half-buried brown boulder",
+     "thistle plant, dry"
+    ]
+   },
+   "est": 10
+  },
+  "dec-rock": {
+   "tool": "create_1_direction_object",
+   "args": {
+    "description": "Small natural ground details for a top-down pixel art RPG map, each lying flat or low on the ground, alone on a transparent background, muted natural colours, one soft light from the upper left, no thick outline, no base plate, no ground patch under it.",
+    "size": 64,
+    "view": "top-down",
+    "name": "dec-rock",
+    "item_descriptions": [
+     "cluster of angular grey granite boulders",
+     "pile of grey scree rubble",
+     "cracked flat granite slab",
+     "single tall grey standing rock",
+     "spread of small grey stones",
+     "patch of pale green lichen on stone",
+     "tuft of alpine grass in a crack",
+     "small purple mountain flowers",
+     "broken granite shards",
+     "low cushion of green moss",
+     "two stacked grey boulders",
+     "shallow rain puddle on rock",
+     "small cairn of flat stones",
+     "gnarled dwarf pine shrub",
+     "long jagged grey rock ridge",
+     "grey gravel patch"
+    ]
+   },
+   "est": 10
+  },
+  "dec-cinder": {
+   "tool": "create_1_direction_object",
+   "args": {
+    "description": "Small natural ground details for a top-down pixel art RPG map, each lying flat or low on the ground, alone on a transparent background, muted natural colours, one soft light from the upper left, no thick outline, no base plate, no ground patch under it.",
+    "size": 64,
+    "view": "top-down",
+    "name": "dec-cinder",
+    "item_descriptions": [
+     "cluster of black basalt boulders",
+     "broken hexagonal basalt columns, low",
+     "cooled black rope lava swirl, flat",
+     "crack in the ground with dim orange glow",
+     "low heap of grey ash",
+     "yellow sulphur crust patch",
+     "small black cinder mound",
+     "charred tree stump",
+     "sharp obsidian shards",
+     "red-black pumice stones",
+     "steaming small vent hole",
+     "burnt fallen branch",
+     "spread of black pebbles",
+     "scorched dead shrub",
+     "large rounded dark lava boulder",
+     "fire-red hardy weed"
+    ]
+   },
+   "est": 10
+  },
+  "dec-desert": {
+   "tool": "create_1_direction_object",
+   "args": {
+    "description": "Small natural ground details for a top-down pixel art RPG map, each lying flat or low on the ground, alone on a transparent background, muted natural colours, one soft light from the upper left, no thick outline, no base plate, no ground patch under it.",
+    "size": 64,
+    "view": "top-down",
+    "name": "dec-desert",
+    "item_descriptions": [
+     "cluster of tan sandstone boulders",
+     "flat layered sandstone slab",
+     "spread of small tan pebbles",
+     "round barrel cactus, small",
+     "low spiny aloe",
+     "dry tumbleweed",
+     "half-buried cattle ribcage",
+     "patch of cracked pale clay",
+     "wind-carved red rock",
+     "bleached driftwood branch",
+     "two red-brown stones",
+     "low desert shrub with tiny leaves",
+     "broken clay pot shards, half buried",
+     "dune grass tuft",
+     "small lizard-like fossil in stone",
+     "yellow desert flowers, small patch"
+    ]
+   },
+   "est": 10
+  },
+  "dec-jungle": {
+   "tool": "create_1_direction_object",
+   "args": {
+    "description": "Small natural ground details for a top-down pixel art RPG map, each lying flat or low on the ground, alone on a transparent background, muted natural colours, one soft light from the upper left, no thick outline, no base plate, no ground patch under it.",
+    "size": 64,
+    "view": "top-down",
+    "name": "dec-jungle",
+    "item_descriptions": [
+     "mossy fallen log, short",
+     "wide fern",
+     "cluster of brown mushrooms",
+     "mossy grey boulder",
+     "arching tree roots",
+     "broad-leaved taro plant",
+     "spread of fallen brown leaves",
+     "small red flowers with green leaves",
+     "rotten stump with shelf fungus",
+     "low tangle of vines",
+     "two mossy stones",
+     "shallow muddy puddle",
+     "tall swamp sedge tuft",
+     "lily-like white swamp flowers",
+     "carved mossy stone fragment",
+     "bamboo sprouts, small clump"
+    ]
+   },
+   "est": 10
+  },
+  "dec-snow": {
+   "tool": "create_1_direction_object",
+   "args": {
+    "description": "Small natural ground details for a top-down pixel art RPG map, each lying flat or low on the ground, alone on a transparent background, muted natural colours, one soft light from the upper left, no thick outline, no base plate, no ground patch under it.",
+    "size": 64,
+    "view": "top-down",
+    "name": "dec-snow",
+    "item_descriptions": [
+     "snow-covered grey boulder",
+     "low snowdrift mound",
+     "cluster of blue ice shards",
+     "frozen dry grass tuft poking through snow",
+     "snow-dusted small shrub",
+     "spread of small dark stones in snow",
+     "frozen puddle, pale blue",
+     "dead branch half buried in snow",
+     "snow-capped tree stump",
+     "two dark rocks with snow on top",
+     "red winter berries bush with snow",
+     "animal tracks in snow",
+     "frozen tundra moss cushion, brown",
+     "lichen-covered flat rock",
+     "low heather clump, frosted",
+     "bleached caribou antler"
+    ]
+   },
+   "est": 10
+  },
+  "wall-isdi": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "broad flat walkway on top of a city wall, worn pale grey stone flagstones, plain",
+    "transition_description": "tall grey stone city wall, large weathered ashlar blocks in level courses, a sloped plinth of bigger stones at the foot, a thin string course near the top, a row of square crenellated battlements standing along the edge of the walkway, straight clean edges, a little moss low down",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "grass"
+  },
+  "is-house_s_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Small narrow stone house, one storey, steep dark slate gable roof with a mossy patch and a stone chimney, one tall plank door at the middle right taller than a person, one shuttered window beside it. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 192,
+    "height": 288,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-house_s_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Small narrow house, grey fieldstone ground floor with a timber-framed plaster upper storey, blue-grey slate roof, a dormer window, one tall arched plank door taller than a person, a window with a flower box. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 192,
+    "height": 288,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-house_m_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Stone house of one storey with a wide steep slate roof, a big chimney at the left end, two dormer windows in the roof, one tall plank door right of the middle, taller than a person, with a stone lintel and step, three shuttered windows. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 256,
+    "height": 288,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-house_m_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Two-storey house, fieldstone below and dark timber framing with pale plaster above, jettied upper floor, patched grey slate roof with one chimney, one tall plank door right of the middle, taller than a person, windows with wooden shutters. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 256,
+    "height": 288,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-house_l_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Large two-storey merchant house of dressed grey stone, dark slate hipped roof with two chimneys and three dormers, stone quoins, a row of five tall windows above, one tall panelled door in the middle, taller than a person, with a carved surround. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 320,
+    "height": 288,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Large two-storey inn, stone ground floor, timber-framed plaster upper floor with a balcony, long slate roof with three chimneys and dormers, wide double doors in the middle, taller than a person, with a porch roof and a lantern each side, warm lit windows. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 384,
+    "height": 304,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-smithy": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Blacksmith workshop of soot-stained fieldstone, one storey, heavy slate roof with a broad square forge chimney, wide open double doors in the middle, taller than a person, glow of a forge inside, small barred windows. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 320,
+    "height": 288,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-tower": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Square stone city gate tower, tall and narrow, battlements on top around a flat roof, arrow slits, sloped plinth at the foot, large weathered grey ashlar blocks, no door. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 128,
+    "height": 320,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-gate": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG town, seen straight from the front and from above (3/4 view), front wall facing the viewer dead on, not turned, whole building in frame filling the picture edge to edge, transparent background, no ground, no fence. Northern grey port city. Stone gatehouse arch between two towers: a wide battlemented bridge of wall over one very wide tall open archway, the archway empty and see-through, raised iron portcullis teeth showing at the top of the arch, grey ashlar blocks. One soft light from the upper left. Muted natural colours, fine detail, thin dark outline.",
+    "width": 256,
+    "height": 288,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-s1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, narrow fieldstone cottage, steep slate gable roof seen from the front slope, stone chimney, door at the right, one small shuttered window at the left. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 200,
+    "height": 264,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-s2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, narrow cottage of dark timber frame and pale plaster on a stone base, mossy slate roof, door at the left, one shuttered window at the right. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 200,
+    "height": 264,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-s3": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, narrow cottage of whitewashed stone, patched grey slate roof with a dormer, blue-painted door at the right, small window at the left. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 200,
+    "height": 264,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-m1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, wide fieldstone house, broad slate roof with two small dormers and a chimney at the left end, door right of the middle, one window each side. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 264,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-m2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, wide timber-framed plaster house on a stone base, broad mossy slate roof with a big chimney, door left of the middle, one window each side with shutters. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 264,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-m3": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, wide house of dressed grey stone, broad blue-grey slate roof, two chimneys, door right of the middle with a small slate porch, one window each side. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 264,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-l1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: two storeys, tall ground floor with one HUGE panelled door nearly as tall as the ground floor, low upper floor with a row of windows, slate roof on top, merchant house of dressed grey stone with corner quoins, dormers, a chimney at each end, door in the middle. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 328,
+    "height": 328,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-l2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: two storeys, tall ground floor with one HUGE panelled door nearly as tall as the ground floor, low upper floor with a row of windows, slate roof on top, stone below, jettied timber-framed plaster above, big chimney, door in the middle, a small round shop sign on a bracket. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 328,
+    "height": 328,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-inn2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: two storeys, tall fieldstone ground floor with HUGE double doors nearly as tall as the ground floor under a small porch roof, a lantern each side, timber-framed plaster upper floor with a balcony, long slate roof with chimneys and dormers, warm lit windows, an inn. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 392,
+    "height": 340,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-smithy2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture, HUGE open double doors nearly as tall as that wall in the middle with a glowing forge inside, soot-stained fieldstone, heavy slate roof, one broad square smoking chimney, a blacksmith's workshop. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 328,
+    "height": 280,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-shed1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: only ONE storey, low slate roof, long plank-walled storehouse on a stone base, one HUGE plank cart door in the middle, nearly as tall as the wall, crates by it. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 200,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-gate2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: a stone gatehouse spanning a road: one very wide tall open archway taking up most of the front, empty and see-through, raised portcullis teeth at its top, a battlemented wall-walk above it, weathered grey ashlar blocks, no towers. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 300,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-tower2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, front view seen slightly from above, front wall flat to the viewer, not turned, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence. Chunky oversized proportions: a square stone gate tower, flat front wall, wide battlements round a flat roof at the top, two arrow slits one above the other, a string course, sloped plinth, weathered grey ashlar blocks, a small banner, no door. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 136,
+    "height": 328,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 1
+  },
+  "is-s4": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, narrow gable-fronted cottage of rough grey fieldstone, steep blue-grey slate roof, chimney at the left, door in the middle, one small window in the gable. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 340,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-s5": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, narrow cottage of dark timber frame and pale plaster on a stone base, mossy slate roof with the eaves to the front, brick chimney, door at the right, one shuttered window at the left. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 320,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-m4": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, wide timber-framed plaster house on a stone base, broad mossy slate hipped roof with a chimney, door in the middle, one window each side with shutters. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 344,
+    "height": 300,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-m5": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, wide fieldstone house, broad blue-grey slate roof with three small dormers and a chimney at the left end, door in the middle, one window each side. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 344,
+    "height": 300,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-m6": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture and one HUGE plank door nearly as tall as that wall stands in it, wide house of dressed grey stone with corner quoins, broad dark slate roof, a chimney at each end, door in the middle under a stone lintel, one window each side. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 344,
+    "height": 300,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-l3": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: two storeys, tall ground floor with one HUGE panelled door nearly as tall as the ground floor, low upper floor with a row of windows, slate roof on top, merchant house of dressed grey stone with corner quoins, dormers, a chimney at each end, door in the middle. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 392,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-inn3": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: two storeys, tall fieldstone ground floor with HUGE double doors nearly as tall as the ground floor, a lantern each side of them, timber-framed plaster upper floor with a balcony, slate roof with chimneys and dormers, warm lit windows, an inn. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 392,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-smithy3": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: only ONE storey, the front wall takes the lower half of the picture, HUGE open double doors nearly as tall as that wall in the middle with a glowing forge inside, soot-stained fieldstone, heavy slate roof with the eaves to the front, one broad square chimney, a blacksmith's workshop. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 344,
+    "height": 300,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-shed2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: only ONE storey, low slate roof with the eaves to the front, long plank-walled storehouse on a stone base, one HUGE plank double cart door in the middle, nearly as tall as the wall. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 344,
+    "height": 240,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-hall1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a broad two-storey civic hall of pale dressed granite, tall ground floor with HUGE iron-bound double doors under a round stone arch in the middle, tall narrow windows, corner quoins, a carved shield over the doors, long blue-grey slate roof. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 360,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-hall2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a broad covered market hall of pale dressed granite, three HUGE round arches along the ground floor, the middle one with double doors, a row of small windows above, long blue-grey slate roof with a small bell turret. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 360,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-cathedral1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a grey granite cathedral, HUGE pointed double doors in the middle under a big round rose window, a tall steep gabled front between two square bell towers with slate spires, buttresses, long tall stained glass windows. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 400,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-keep1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a massive square grey granite keep, three storeys, battlements round a flat roof, a square turret at each front corner, HUGE iron-bound double doors in the middle of the ground floor, narrow arrow slits, two long hanging blue banners. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 400,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-office1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a tall narrow two-storey counting house of pale dressed granite, tall ground floor with one HUGE panelled door in the middle, barred windows, corner quoins, a small clock in a stepped gable, blue-grey slate roof. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 372,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-shrine1": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a small one-storey river shrine of pale granite, one HUGE open round arch in the middle with a stone water basin and lit candles inside, carved wave band under the eaves, low blue-grey slate roof. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 272,
+    "height": 260,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-shed3": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. a tall plank barn-like storehouse, the front a high wall of grey weathered vertical planks on a low stone base, very tall plain vertical-plank double doors in the middle reaching almost to the eaves, two small high windows, low slate roof with the eaves to the front. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 344,
+    "height": 300,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-smithy4": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. a blacksmith's workshop, high front wall of soot-stained grey stone, very tall plain vertical-plank double doors in the middle reaching almost to the eaves, an anvil sign hanging over them, a small barred window each side with orange light, slate roof with the eaves to the front, one broad square chimney with soot. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 344,
+    "height": 340,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-shrine2": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a small narrow river shrine of pale dressed granite, one storey, a very tall plain vertical-plank door under a round stone arch in the middle, a carved band of waves over it, a stone water basin set in the wall each side, steep slate gable roof with a small open bell-cote. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 264,
+    "height": 300,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
   }
  }
 }

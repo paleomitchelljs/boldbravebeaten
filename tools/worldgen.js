@@ -774,7 +774,7 @@ const isLegend = (gx, gy) => { const z = zoneAt(gx, gy); return !!(z && legendOf
 // buildings behind its wall: scenery nobody reaches).
 const walk = (gx, gy) => { const z = zoneAt(gx, gy); if (!z) return false; const c = CH[I(gx, gy)]; if (legendOf[z.key] && legendOf[z.key][c]) return !legendOf[z.key][c].sealed; return walkCh(c); };
 
-// Cliff sets (forest, jungle, red rock, a fort) draw only shapes made of whole 2x2 blocks on the even grid: no one-row
+// Cliff sets (forest, snow pines, jungle, red rock, a fort) draw only shapes made of whole 2x2 blocks on the even grid: no one-row
 // steps, no one-square spurs or strips. So a block is all one cliff letter or none: a block mostly cliff over plain
 // ground is filled, the rest cleared. Every later cut clears whole blocks (layPath), and nothing later lays a cliff
 // letter.
@@ -782,7 +782,7 @@ const walk = (gx, gy) => { const z = zoneAt(gx, gy); if (!z) return false; const
 // 2026-12-15 to 12-16). Tiers count as the rock they stand on (CG); a canyon's sealed walls are left as they are (a
 // canyon's floor is its own shape).
 const TIEREDGE = new Set(Object.values((L.tiers || {}).edges || {}));
-const cliffLetters = new Set(['}', ']', '▧', '@', '▵', '#', ...Object.values((L.tiers || {}).edges || {})]);
+const cliffLetters = new Set(['}', ']', '⍋', '▧', '@', '▵', '#', ...Object.values((L.tiers || {}).edges || {})]);
 const TIERS = { '(': '#', '?': '#', '▴': '▵' };
 const CG = (ch) => TIERS[ch] || ch;
 const isCliff = (i) => cliffLetters.has(CG(CH[i])) && !SEAL[i];
@@ -830,6 +830,27 @@ function alignCliffs() {
     }
   }
   return n;
+}
+
+// A caldera's rim (`▪`, a cliff set since 2026-12-26) closes a crater in, so it is filled out to whole blocks, not cut
+// back: the plain open ground in a block it touches becomes rim. Doors, people, water, roads and stamps stay.
+function fillRim() {
+  for (let by = 0; by < GH; by += 2) for (let bx = 0; bx < GW; bx += 2) {
+    if (!zoneAt(bx, by)) continue;
+    const q = blockOf(I(bx, by)); if (!q.some((i) => CH[i] === '▪')) continue;
+    for (const i of q) if (!FIX[i] && !SEAL[i] && !isLegend(i % GW, Math.floor(i / GW)) && walkCh(CH[i]) && !['stream', 'ford', 'bridge', 'road'].includes(CLS[i])) { CH[i] = '▪'; CLS[i] = 'rim'; }
+  }
+}
+// A way cut through it takes the whole block, of the open ground most of the squares round the block are.
+function cutRim(i) {
+  const q = blockOf(i), x0 = q[0] % GW, y0 = Math.floor(q[0] / GW), cnt = {};
+  for (let r = 1; r <= 4 && !Object.keys(cnt).length; r++) for (let y = y0 - r; y <= y0 + 1 + r; y++) for (let x = x0 - r; x <= x0 + 1 + r; x++) {
+    if (x < 0 || y < 0 || x >= GW || y >= GH || !zoneAt(x, y) || isLegend(x, y)) continue;
+    const j = I(x, y); if (!walkCh(CH[j]) || wetCh(CH[j]) || ['stream', 'ford', 'bridge', 'road', 'swamp', 'shoal'].includes(CLS[j])) continue;
+    const k = CH[j] + CLS[j]; (cnt[k] = cnt[k] || { n: 0, ch: CH[j], cl: CLS[j] }).n++;
+  }
+  const best = Object.values(cnt).sort((u, v) => v.n - u.n)[0] || { ch: groundCh(i), cl: 'ground' };
+  for (const j of q) if (CH[j] === '▪' && !FIX[j] && !SEAL[j]) { CH[j] = best.ch; CLS[j] = best.cl; }
 }
 
 // ---- Towns: a site's open cluster of a culture's buildings along streets, walled or open (OVERWORLD.md §3) -----------
@@ -1609,6 +1630,7 @@ function layPath(p, how) {
   for (const i of p) {
     if (FIX[i]) continue;
     if (isCliff(i)) for (const j of blockOf(i)) if (!FIX[j] && isCliff(j)) clearSq(j);
+    if (CH[i] === '▪') { cutRim(i); RIM[i] = 0; if (how === 'ground') { if (!walkCh(CH[i])) CH[i] = groundCh(i); continue; } }
     const was = CLS[i];
     RIM[i] = 0;
     if (['river', 'lake', 'ocean'].includes(was) || wetCh(CH[i])) { CH[i] = BRIDGE_OVER[CH[i]] || chOf(i, 'bridge'); CLS[i] = 'bridge'; }
@@ -1843,7 +1865,13 @@ const HOMES = L.homes || [L.home];   // the starts; connectivity grows from the 
 for (const h of HOMES) if (!siteById[h]) throw new Error(`home ${h} is not a site`);
 const homeSite = siteById[HOMES[0]];
 const CARVE = { thorn: 1, snow: 1.5, ice: 2, glacier: 6, dune: 1, salt: 1, cenote: 8, ground: 1, gorge: 1, dry: 1, sand: 1, woods: 1, hill: 1, swamp: 1, road: 1, bridge: 1, ford: 1, forest: 2.5, river: 6, lake: 10, mountain: 8, ledge: 30, summit: 200, ocean: 80 };
-const carveCost = (x, y) => { const z = zoneAt(x, y); if (!z) return Infinity; const i = I(x, y); if (SEAL[i]) return Infinity; if (FIX[i]) return walk(x, y) && !isLegend(x, y) ? 1 : Infinity; return walk(x, y) ? 1 : (CARVE[CLS[i]] ?? 3) + (RIM[i] ? 40 : 0); };
+// The rim a cave mouth is set in (an entrance drawn into the rock up to four squares above it): a way goes round it.
+const mouthRock = (gx, gy) => {
+  if (CH[I(gx, gy)] !== '▪') return false;
+  for (let dy = 1; dy <= 4; dy++) for (let dx = -3; dx <= 3; dx++) { const z = zoneAt(gx + dx, gy + dy), d = z && legendOf[z.key] && legendOf[z.key][CH[I(gx + dx, gy + dy)]]; if (d && d.kind === 'stairs' && !d.edge) return true; }
+  return false;
+};
+const carveCost = (x, y) => { const z = zoneAt(x, y); if (!z) return Infinity; const i = I(x, y); if (SEAL[i]) return Infinity; if (mouthRock(x, y)) return 1000; if (FIX[i]) return walk(x, y) && !isLegend(x, y) ? 1 : Infinity; return walk(x, y) ? 1 : (CARVE[CLS[i]] ?? 3) + (RIM[i] ? 40 : 0); };
 let carved = 0, filled = 0;
 // In each place, pieces cut off from its largest: a small one by water becomes water; the rest are joined to the
 // largest by the cheapest way within the place. Returns how many pieces it dealt with.
@@ -1934,6 +1962,7 @@ function alignCanyon(openOnly) {
 }
 applyOverlays();
 alignCanyon();
+fillRim();
 alignCliffs();
 // Each step can undo another's work (opening a block makes a corner elsewhere; a way cut leaves a piece): until still.
 let settle = 0;
@@ -2222,6 +2251,21 @@ for (const z of Object.values(zones)) for (const [d, dx, dy] of [['E', 1, 0], ['
   for (const pr of pairs) if (!pr.skip) { CH[pr[0]] = pr.ch0; CH[pr[1]] = pr.ch1; (exitsOf[z.key] = exitsOf[z.key] || []).push(pr.ch0); (exitsOf[o.key] = exitsOf[o.key] || []).push(pr.ch1); }
 }
 checkKept();
+// A person, beast or sign standing where a wood's trees or a cliff were stands on the open ground beside it: its square is
+// drawn as that ground, not as a lone square of the cliff.
+for (let i = 0; i < GW * GH; i++) {
+  const x = i % GW, y = Math.floor(i / GW); if (!zoneAt(x, y) || !isLegend(x, y)) continue;
+  const lg = legendOf[zoneAt(x, y).key], d = lg[CH[i]], g = d.on && groundOf(d.on); if (!g || !g.wall || ['prop', 'enter', 'stairs'].includes(d.kind)) continue;
+  const cnt = {}; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const j = I(x + dx, y + dy); if (zoneAt(x + dx, y + dy) === zoneAt(x, y) && !isLegend(x + dx, y + dy) && walkCh(CH[j])) cnt[CH[j]] = (cnt[CH[j]] || 0) + 1; }
+  const best = Object.entries(cnt).sort((u, v) => v[1] - u[1])[0]; if (best) lg[CH[i]] = { ...d, on: best[0] };
+}
+// Nor does half a block of wood stand round one (the wood sets draw whole 2x2 blocks): its trees go.
+for (let i = 0; i < GW * GH; i++) {
+  if (!['}', ']', '⍋'].includes(CH[i])) continue;
+  const q = blockOf(i), at = q.find((j) => isLegend(j % GW, Math.floor(j / GW))); if (at == null) continue;
+  const d = legendOf[zoneAt(at % GW, Math.floor(at / GW)).key][CH[at]]; if (!['look', 'read', 'npc', 'monster'].includes(d.kind)) continue;
+  const wood = CH[i]; for (const j of q) if (CH[j] === wood) { CH[j] = wood === '⍋' ? '❄' : groundCh(j); CLS[j] = 'ground'; }
+}
 
 // ---- Names, levels, blurbs ---------------------------------------------------------------------------------------------
 { const starts = HOMES.map((h) => zoneAt(...siteById[h].g)), dist = {}, q = [];   // multi-source: places to the nearest start

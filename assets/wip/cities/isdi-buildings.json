@@ -6,25 +6,323 @@
  "kits": {
   "barjiy_civic": {
    "dir": "assets/wip/cities/barjiy/civic3/z",
-   "windows": "none"
+   "windows": "none",
+   "wallset": "assets/wip/rev/sheets/wall-isdi.png"
   },
   "barjiy_house": {
    "dir": "assets/wip/cities/barjiy/house3/z",
    "windows": "none"
   }
  },
+ "pictures": {
+  "is_inn": {
+   "src": "assets/wip/rev/objects/is-inn3.png",
+   "crop": [
+    15,
+    296
+   ],
+   "door": [
+    103,
+    176
+   ],
+   "add": 35,
+   "doorband": [
+    39,
+    55
+   ],
+   "wallband": [
+    14,
+    23
+   ]
+  },
+  "is_hall": {
+   "src": "assets/wip/rev/objects/is-hall1.png",
+   "door": [
+    121,
+    215
+   ],
+   "add": 9,
+   "doorband": [
+    42,
+    55
+   ],
+   "wallband": [
+    14,
+    23
+   ],
+   "tone": [
+    0.45,
+    0.88
+   ]
+  },
+  "is_cathedral": {
+   "src": "assets/wip/rev/objects/is-cathedral1.png",
+   "erase": [
+    [
+     128,
+     0,
+     146,
+     70
+    ]
+   ],
+   "door": [
+    107,
+    171
+   ],
+   "add": 40,
+   "doorband": [
+    28,
+    38
+   ],
+   "wallband": [
+    28,
+    39
+   ]
+  },
+  "is_smithy": {
+   "src": "assets/wip/rev/objects/is-smithy4.png",
+   "crop": [
+    76,
+    226
+   ],
+   "door": [
+    26,
+    123
+   ],
+   "add": 38,
+   "doorband": [
+    38,
+    56
+   ],
+   "wallband": [
+    3,
+    60
+   ]
+  },
+  "is_office": {
+   "src": "assets/wip/rev/objects/is-office1.png",
+   "door": [
+    88,
+    146
+   ],
+   "add": 19,
+   "doorband": [
+    16,
+    34
+   ],
+   "wallband": [
+    15,
+    26
+   ],
+   "tone": [
+    0.6,
+    0.95
+   ]
+  },
+  "is_house_arch": {
+   "src": "assets/wip/rev/objects/is-m6.png",
+   "door": [
+    95,
+    175
+   ],
+   "add": 21,
+   "doorband": [
+    8,
+    28
+   ],
+   "wallband": [
+    6,
+    30
+   ]
+  },
+  "is_house_stone": {
+   "src": "assets/wip/rev/objects/is-m5.png",
+   "door": [
+    106,
+    178
+   ],
+   "add": 37,
+   "doorband": [
+    32,
+    45
+   ],
+   "wallband": [
+    62,
+    84
+   ],
+   "tone": [
+    0.7,
+    0.95
+   ]
+  },
+  "is_cot_white": {
+   "src": "assets/wip/rev/objects/is-s3.png",
+   "door": [
+    42,
+    123
+   ],
+   "add": 25,
+   "doorband": [
+    44,
+    55
+   ],
+   "wallband": [
+    46,
+    90
+   ],
+   "copy": [
+    [
+     10,
+     38,
+     0,
+     50,
+     123
+    ],
+    [
+     10,
+     26,
+     0,
+     50,
+     139
+    ]
+   ],
+   "tone": [
+    0.3,
+    0.86
+   ]
+  },
+  "is_cot_stone": {
+   "src": "assets/wip/rev/objects/is-s4.png",
+   "door": [
+    61,
+    139
+   ],
+   "add": 28,
+   "doorband": [
+    42,
+    66
+   ],
+   "wallband": [
+    24,
+    83
+   ]
+  },
+  "is_cot_timber": {
+   "src": "assets/wip/rev/objects/is-s2.png",
+   "door": [
+    44,
+    113
+   ],
+   "add": 42,
+   "doorband": [
+    39,
+    50
+   ],
+   "wallband": [
+    16,
+    60
+   ]
+  },
+  "is_cot_plain": {
+   "src": "assets/wip/rev/objects/is-s1.png",
+   "door": [
+    47,
+    100
+   ],
+   "add": 47,
+   "doorband": [
+    29,
+    46
+   ],
+   "wallband": [
+    12,
+    61
+   ]
+  },
+  "is_house_timber": {
+   "src": "assets/wip/rev/objects/is-m4.png",
+   "door": [
+    74,
+    134
+   ],
+   "add": 33,
+   "doorband": [
+    36,
+    54
+   ],
+   "wallband": [
+    22,
+    62
+   ]
+  },
+  "is_house_jetty": {
+   "src": "assets/wip/rev/objects/is-l2.png",
+   "door": [
+    76,
+    126
+   ],
+   "add": 25,
+   "doorband": [
+    2,
+    30
+   ],
+   "wallband": [
+    3,
+    30
+   ]
+  },
+  "is_merchant": {
+   "src": "assets/wip/rev/objects/is-l3.png",
+   "door": [
+    102,
+    164
+   ],
+   "add": 26,
+   "doorband": [
+    12,
+    26
+   ],
+   "wallband": [
+    17,
+    26
+   ]
+  },
+  "is_shed": {
+   "src": "assets/wip/rev/objects/is-shed3.png",
+   "door": [
+    94,
+    200
+   ]
+  }
+ },
  "sprites": {
-  "is_wall_h_l": {
+  "is_wall_h_lb": {
    "kit": "barjiy_civic",
-   "wall": "wall_h_l"
+   "wall": "wall_h_lb"
   },
   "is_wall_h_m": {
    "kit": "barjiy_civic",
    "wall": "wall_h_m"
   },
+  "is_wall_h_s": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_s"
+  },
   "is_wall_h_r": {
    "kit": "barjiy_civic",
    "wall": "wall_h_r"
+  },
+  "is_wall_h_l": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_l"
+  },
+  "is_wall_h_rb": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_rb"
+  },
+  "is_wall_g4": {
+   "kit": "barjiy_civic",
+   "wall": "wall_g4"
   },
   "is_tower": {
    "kit": "barjiy_civic",
@@ -32,11 +330,19 @@
    "d": 2,
    "door": "none",
    "variant": 0,
-   "storeys": 2
+   "of": "tower"
   },
-  "is_wall_v_n": {
+  "is_wall_h_lc": {
    "kit": "barjiy_civic",
-   "wall": "wall_v_n"
+   "wall": "wall_h_lc"
+  },
+  "is_wall_h_t": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_t"
+  },
+  "is_wall_h_rc": {
+   "kit": "barjiy_civic",
+   "wall": "wall_h_rc"
   },
   "is_wall_v_m": {
    "kit": "barjiy_civic",
@@ -44,34 +350,35 @@
   },
   "is_inn": {
    "kit": "barjiy_house",
-   "w": 6,
+   "w": 5,
    "d": 2,
-   "door": "double",
+   "door": "single",
    "variant": 0,
-   "storeys": 2
+   "picture": "is_inn"
   },
   "is_hall": {
    "kit": "barjiy_civic",
-   "w": 6,
+   "w": 5,
    "d": 2,
-   "door": "double",
+   "door": "single",
    "variant": 0,
-   "storeys": 2
+   "picture": "is_hall"
   },
   "is_cathedral": {
    "kit": "barjiy_civic",
-   "w": 8,
+   "w": 5,
    "d": 2,
-   "door": "double",
+   "door": "single",
    "variant": 0,
-   "storeys": 2
+   "picture": "is_cathedral"
   },
   "is_smithy": {
    "kit": "barjiy_house",
-   "w": 5,
+   "w": 3,
    "d": 2,
-   "door": "double",
-   "variant": 0
+   "door": "single",
+   "variant": 0,
+   "picture": "is_smithy"
   },
   "is_keep": {
    "kit": "barjiy_civic",
@@ -79,87 +386,119 @@
    "d": 3,
    "door": "double",
    "variant": 0,
-   "storeys": 3
+   "of": "keep"
   },
   "is_office": {
    "kit": "barjiy_civic",
    "w": 4,
    "d": 2,
-   "door": "single",
+   "door": "double",
    "variant": 0,
-   "storeys": 2
+   "picture": "is_office"
   },
-  "is_house_m_1": {
+  "is_house_m_2": {
    "kit": "barjiy_house",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 1
+   "door": "double",
+   "variant": 2,
+   "picture": "is_house_arch"
+  },
+  "is_house_l_2": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 2,
+   "picture": "is_house_stone"
   },
   "is_house_s_1": {
    "kit": "barjiy_house",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 1
-  },
-  "is_house_m_2": {
-   "kit": "barjiy_house",
-   "w": 4,
-   "d": 2,
-   "door": "single",
-   "variant": 2
+   "variant": 1,
+   "picture": "is_cot_white"
   },
   "is_house_s": {
    "kit": "barjiy_house",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "picture": "is_cot_stone"
+  },
+  "is_house_s_3": {
+   "kit": "barjiy_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 3,
+   "picture": "is_cot_timber"
   },
   "is_house_s_2": {
    "kit": "barjiy_house",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 2
-  },
-  "is_house_l_1": {
-   "kit": "barjiy_house",
-   "w": 5,
-   "d": 2,
-   "door": "single",
-   "variant": 1,
-   "storeys": 2
+   "variant": 2,
+   "picture": "is_cot_plain"
   },
   "is_house_m": {
    "kit": "barjiy_house",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 0
+   "door": "double",
+   "variant": 0,
+   "picture": "is_house_timber"
+  },
+  "is_house_l_1": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 1,
+   "picture": "is_house_jetty"
+  },
+  "is_house_m_1": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 1,
+   "picture": "is_house_stone"
+  },
+  "is_house_m_3": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 3,
+   "picture": "is_house_jetty"
+  },
+  "is_house_l": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 0,
+   "picture": "is_merchant"
   },
   "is_shed_l": {
-   "kit": "barjiy_house",
-   "w": 6,
-   "d": 1,
-   "door": "single",
-   "variant": 0
-  },
-  "is_house_l_2": {
    "kit": "barjiy_house",
    "w": 5,
    "d": 2,
    "door": "single",
-   "variant": 2,
-   "storeys": 2
+   "variant": 0,
+   "picture": "is_shed"
   },
-  "is_shed_1": {
+  "is_shed": {
    "kit": "barjiy_house",
-   "w": 4,
-   "d": 1,
+   "w": 5,
+   "d": 2,
    "door": "single",
-   "variant": 1
+   "variant": 0,
+   "picture": "is_shed"
   }
  }
 }

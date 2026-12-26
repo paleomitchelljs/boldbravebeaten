@@ -153,5 +153,374 @@
   "id": "e8bfb7f8-9aa4-4bda-bd8b-7899b4a48910",
   "tool": "create_topdown_tileset",
   "est": 25
+ },
+ "thorn2": {
+  "id": "5ef69fc5-d38b-467c-a65b-f08cae2aa743",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "dec-rock": {
+  "id": "f082520a-b964-4344-bdd3-0c1e425755fc",
+  "tool": "create_1_direction_object",
+  "est": 10,
+  "items": [
+   "feada0f4-f12b-4026-864c-1b5a399cb37d",
+   "e1e022c3-827e-4159-8906-9990ad55976b",
+   "a10c20a5-6202-4977-b7a3-fc4ba66b0504",
+   "5465a74f-c5e2-4ee9-8f03-8e643c6d2428",
+   "215be0c1-cbee-4ce5-8df3-27b7faff3502",
+   "de575e90-b2d2-470a-b915-ccc2229453fb",
+   "5efc4e2f-a45d-4878-975d-30e99de82f1e",
+   "6cb95b8c-1af0-455a-bdeb-3dc171c8c22d",
+   "311b0674-e119-4179-b73f-c5896f1eb69a",
+   "7f0683f4-7daa-4ce3-afb7-89144901fb51",
+   "4f75bb64-f530-44a3-8e62-8d93f772d5b5",
+   "5371d5c7-7c9d-4946-a406-b00f48c91331",
+   "73710ece-294a-406c-808a-cc9c76035403",
+   "09bb41d7-a74a-4a17-b5ec-2af71de7fd2a",
+   "d576cc84-d73a-4aa1-a9ee-c44b6e3a1b7b",
+   "4ce68aac-94d9-4220-ab46-ee19a386f435"
+  ],
+  "done": true
+ },
+ "dec-steppe": {
+  "id": "a9cb763a-1b4f-411b-aa24-0cc5cc323a9b",
+  "tool": "create_1_direction_object",
+  "est": 10,
+  "items": [
+   "0777c215-8d0a-4ccc-8a17-5a210f2e831f",
+   "11ec8785-93c8-46c5-b4c0-a5f01ed726db",
+   "35c6239e-26e9-434e-8c16-ad83f39b19a0",
+   "cfa5fb66-62dd-42cd-868d-da67f269f013",
+   "724de67a-a38b-48de-b134-b09c51ee3e54",
+   "03a037bf-071d-4233-a935-563c92c9ec92",
+   "d7ac07fd-a5c1-4cc6-8f63-de8fa8926e3d",
+   "9ed0252d-59b0-486d-b6a4-ba3162524e6e",
+   "a845e9e1-3f7c-4ad5-a3ba-25fd72b830c4",
+   "76ca076a-eb6e-48c6-b03c-6f37def473e2",
+   "fbbbac23-3625-4fe6-8cf2-40a2abf0be2c",
+   "4aaa6837-6267-465d-b706-8148bccb7ebf",
+   "65b8a302-8c94-4e5a-a33f-1a003af2a477",
+   "0c13ea84-e573-4e2c-8018-cdbdaac0684f",
+   "3f3feeb5-7656-46fc-9084-04447d558c38",
+   "83feb786-411e-46d8-ad15-61c036001737"
+  ],
+  "done": true
+ },
+ "dec-desert": {
+  "id": "44bdbfbe-cda2-48a1-b97b-1fef26bd963c",
+  "tool": "create_1_direction_object",
+  "est": 10,
+  "items": [
+   "a46f2eec-1687-4eec-8647-3c317ca89c37",
+   "21cd73d9-4d29-4c30-b006-03b8d9267056",
+   "669fcadd-e215-46db-8c47-380c831d23b1",
+   "dd31a76a-3ccb-461e-8526-98d744ffa57e",
+   "c2e5c60e-1a6e-489d-829c-1bae9ce69d17",
+   "ba78d3c3-bd21-4919-b975-44a66a09cfe4",
+   "d03b76a2-39dd-439f-8eaf-b71cf41768c0",
+   "96a5d4da-cad0-4654-af82-f82d91e0c4c4",
+   "bd961854-8163-4299-8563-a887036e7c1b",
+   "befca128-bda4-4b90-8e95-d76b5f644ed7",
+   "8e4bc7f1-d3f9-4fa4-bb90-b15453fe7f94",
+   "53c5ab81-a13b-4617-88cf-1598bf8f03c5",
+   "de6c87b1-f08d-4e48-a9e3-470c0adf9c80",
+   "cdd7aa3c-f195-4b32-bd5f-29ca61d2b18c",
+   "6ee115f4-aed8-4817-8c1f-b966c7de8a90",
+   "861211ca-45a5-4393-8ee1-bdd9f533139d"
+  ],
+  "done": true
+ },
+ "dec-snow": {
+  "id": "f37dcd13-3f72-4a1a-af1a-ab2ffef79779",
+  "tool": "create_1_direction_object",
+  "est": 10,
+  "items": [
+   "9d605c1c-440c-4cf3-a8ff-6ce8454860b3",
+   "707e1894-e301-480b-99f6-1b233e6f8798",
+   "73e0892c-0f7b-403d-a140-fe06cb803b18",
+   "cf09f0dd-9245-4fbc-a628-6fb9bf245fe1",
+   "c6c21e51-0d61-44e0-83c1-6fcff3af2ae0",
+   "8e5554df-8940-472c-86db-0136a30a09ec",
+   "94862741-5cf8-4b5a-957a-6ff8f7ce4a5c",
+   "ef569214-bfd1-43f8-9b89-c14184e01091",
+   "563b1daf-dbbd-4180-b5bf-adedbf7931ff",
+   "a1e3bc94-0a78-4a6e-8fc2-bb52ff118a21",
+   "87876571-50c5-415e-aa97-5bf9cee8895b",
+   "874d04ec-716d-4607-a325-a5375411a0bc",
+   "1792b641-4f99-4395-af0d-9822e41c46e9",
+   "1f3af157-0d80-413f-993f-10f465379ef8",
+   "e2005761-7835-4f1f-9134-3fd88392d961",
+   "5ecfdb4c-5fad-4bf7-99ca-34e5415df998"
+  ],
+  "done": true
+ },
+ "dec-cinder": {
+  "id": "a164a0f5-af97-4da5-a12f-7098f976869c",
+  "tool": "create_1_direction_object",
+  "est": 10,
+  "items": [
+   "31f991aa-e426-48cf-9335-2570d62e0b1b",
+   "b2842f60-d8a4-4d85-a852-b269ff86e98e",
+   "441e0693-8c08-4e7e-a3a3-3e627342e36e",
+   "9d248a48-04a4-4e8d-b575-9c274e65756b",
+   "a24c633a-2851-4260-bc41-8e615484cd60",
+   "e11b6020-9172-4284-b8b9-d9d66ad7f277",
+   "28628d84-092d-46a5-9b5b-438b7e1604f3",
+   "9ed27304-c594-456c-8cdb-3eef6fb4796e",
+   "f414e8f5-6478-4148-8129-45d3986a2cdb",
+   "1156d512-ba27-41eb-a3bc-b46585b46379",
+   "b0adfd97-a436-4da8-a39a-f62a67fb5cdc",
+   "2ea136db-a5a2-44da-b720-652ed06ec5d1",
+   "66fe32cb-f2e6-4a2d-bd75-a8c834cd9e35",
+   "60b48082-55e2-4f0f-a5b4-c0c812d78ed3",
+   "b8f8840d-cdb1-4267-9679-d6ea9cf95169",
+   "24624db1-328e-4a07-8fcd-b307c0b61897"
+  ],
+  "done": true
+ },
+ "dec-jungle": {
+  "id": "197f347a-af77-472f-8852-6030e6851381",
+  "tool": "create_1_direction_object",
+  "est": 10,
+  "items": [
+   "776b4974-422c-4d40-9e3e-36bbaabb977a",
+   "3be80c1c-ee7b-4b2e-9df1-1dcd090c870a",
+   "3422c617-8156-435e-b94d-3e5b4a123284",
+   "79642347-ff37-405e-a1f0-dc71b5d0538f",
+   "8fac01ba-2a6d-42dc-9c1d-b3a57958be01",
+   "24f19b05-61c9-42d4-9956-2edb941c5760",
+   "78e18a66-88f5-4854-93ec-641781f35647",
+   "0b9307ff-265c-4e10-8821-a36b8b1d6778",
+   "9db493ba-6e0e-4a05-a1fd-8f2945745241",
+   "1ec2c8bb-2675-4306-bbd4-29120b7f8e9f",
+   "fe34c799-2b2a-4de5-a48a-4f6a95c4efae",
+   "5d16db88-8b31-40b2-8734-93ab03d4c395",
+   "d1f12be3-6dfc-471d-b8d1-fb6d2449da25",
+   "29906879-9084-436e-a0a3-91fbce52a4a9",
+   "d4b8e277-877e-4ed9-b9a0-65c82f13c5f6",
+   "4f72b37d-c967-4a93-94c9-215262fa900a"
+  ],
+  "done": true
+ },
+ "cliff-snowwood": {
+  "id": "f051eacd-208c-4cbc-aed0-20b79841776f",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "floor2": {
+  "id": "4d58c95b-4ee6-49e2-89a3-8df1a37a2351",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "swampgrass2": {
+  "id": "3f76c9c5-6053-48c4-94cd-cf550a7283c6",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "is-gate": {
+  "id": "5249e378-498d-45f1-9b30-213670a2d043",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-inn": {
+  "id": "0f7736e1-da78-41fe-a34d-aa53be92bc3a",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-tower": {
+  "id": "34d2272e-8be8-4d37-acc8-638cbaa26d92",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-house_l_a": {
+  "id": "a1063386-5027-43aa-89ee-961756024dbf",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-house_s_a": {
+  "id": "e45fec9a-9639-41c0-9518-61ed76388f19",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-house_m_a": {
+  "id": "86e24949-cf8b-49df-a2bc-af5fd9b83e6c",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-house_s_b": {
+  "id": "f4b7b1e6-fa96-41a6-b9b2-afd509e6ee59",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-house_m_b": {
+  "id": "09e694eb-08fc-45ff-a001-0b448aa35c5a",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "wall-isdi": {
+  "id": "0f77fbde-0e9a-49a8-afa1-7a529313f60d",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "is-smithy": {
+  "id": "83b75225-93c1-432e-9f8c-3c370d75775d",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-s1": {
+  "id": "8e74c677-7485-4daf-83ba-ac1592c6abbc",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-s2": {
+  "id": "8bf4de5d-d04f-46ae-989e-f2ab7d5a6f8b",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-gate2": {
+  "id": "d252783c-89c8-4948-ba9a-75fe409a486e",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-inn2": {
+  "id": "636383a9-396e-422b-bc09-82518a8bce6b",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-s3": {
+  "id": "b5940771-b553-4cab-aa59-55e05d14e381",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-smithy2": {
+  "id": "e4cff090-43c9-460d-9cc8-b56e02472b4b",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-m2": {
+  "id": "d29180b7-d948-476c-aa2b-f19f95233b71",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-shed1": {
+  "id": "dab4215c-3f7d-4ee0-8096-dd94c75dd780",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-m3": {
+  "id": "e055188e-c9a6-4929-b114-e0fca958681d",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-m1": {
+  "id": "80f6b388-32eb-477b-bfb6-8599fe8e23a0",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-l1": {
+  "id": "5403efed-f8cb-4c8e-9d5a-ebac703df04a",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-l2": {
+  "id": "6f3835e1-336d-412d-9456-d5533057bbb0",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-tower2": {
+  "id": "5d5008dc-51d5-4d0b-823a-14130fc42d3a",
+  "tool": "create_map_object",
+  "est": 1
+ },
+ "is-inn3": {
+  "id": "f7c15982-4be6-4283-bf98-3eddf267f25a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-m4": {
+  "id": "df34efca-3438-4de2-a155-e2c112998e07",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-s4": {
+  "id": "f486fe2a-573b-4e46-86f3-f18b83faa399",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-m5": {
+  "id": "a0216913-b5ec-4d4e-b56f-15fbeae50663",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-s5": {
+  "id": "26e9a893-74a3-4279-b094-0ec31fb6c77f",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-l3": {
+  "id": "cff54b22-481e-46a1-97e0-d33744b66965",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-m6": {
+  "id": "f3d4ec56-63d2-4935-acdf-ead725034119",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-smithy3": {
+  "id": "3cba650a-2ebe-4adb-9ae8-215c5d8e0716",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-shed2": {
+  "id": "45a939d6-0dd1-44f2-ad0f-8d0abd3b8ba7",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-cathedral1": {
+  "id": "fe9a2cc1-38d4-488b-83b0-05832ecc9d3a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-hall1": {
+  "id": "f0388b83-2fd5-432f-8c85-6ccc52ba6704",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-hall2": {
+  "id": "61457654-25e2-4592-9f51-bdd5a01621c0",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-keep1": {
+  "id": "901b97f0-47ba-4db8-9b36-c6a35ae3056b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-office1": {
+  "id": "32987f46-e7b5-4865-90a2-d8f29d4931f0",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-shrine1": {
+  "id": "3353e33f-2bea-4b54-846f-d0c3a8ce277f",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-shed3": {
+  "id": "c07a441e-9d0b-4aa5-9e43-3e2a7a676501",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-smithy4": {
+  "id": "5914537a-5ee7-4111-8be0-4b98f87c6e11",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-shrine2": {
+  "id": "1fdf3651-3c77-4fe7-9e99-cb13d3a7ff8d",
+  "tool": "create_map_object",
+  "est": 4
  }
 }

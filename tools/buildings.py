@@ -11,9 +11,13 @@
 # wall's height: the picture covers d+2 rows, the roof above and the front wall below, as the map's squares do.
 # Doors: `single` (one square, the halves of the kit's two doorway pieces), `double` (both), `none`; a closed door from DOORS fills the opening. A kit's `roof` (a kit folder) takes the roof pieces from another kit. Windows are
 # painted on the front wall by the kit's style (`slit`, `arch`, `none`: the kit's own). City walls: `wall_h_l|m|r` (a run's west end, middle,
-# east end: the walk over a two-square face) and `wall_v_n|m` (a north-south run's north end and middle: the walk).
+# east end: the walk over a two-square face) and `wall_v_n|m` (a north-south run's north end and middle: the walk). A kit with a
+# `wallset` (a PixelLab cliff set of its wall) has them cut from that instead, with corners, a gate arch, towers and a keep
+# (tools/wallcut.py). A sprite with a `picture` is one PixelLab picture of the whole building (tools/housepic.py).
 import json, os, re, sys
 from PIL import Image, ImageDraw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import housepic, wallcut
 
 CELL, LIFT, FX, FY = 64, 128, 19, 163          # square size, wall height, floor origin on a piece's canvas
 # Piece indices (the kit's placement rules).
@@ -256,6 +260,15 @@ def wall(kit, which):
     if which == 'wall_v_n': dr.line([0, 0, CELL - 1, 0], fill=(30, 34, 30, 255), width=3)
     return img, 0, CELL
 
+wallsets = {}
+def grounded(pic):
+    """The picture with a soft shadow on the ground at its foot."""
+    out = Image.new('RGBA', (pic.width, pic.height + 7)); a = pic.load(); o = out.load()
+    for x in range(pic.width):
+        if a[x, pic.height - 1][3]:
+            for i in range(7): o[x, pic.height + i] = (0, 0, 0, int(80 * (1 - i / 7)))
+    out.alpha_composite(pic); return out
+
 def main(spec_path):
     S = json.load(open(spec_path))
     art, kits = S['art'], S['kits']
@@ -263,8 +276,16 @@ def main(spec_path):
     props = []
     for name, sp in sorted(S['sprites'].items()):
         kit = kits[sp['kit']]
-        if 'wall' in sp:
-            img, left, bottom = wall(kit, sp['wall'])
+        if 'picture' in sp:                    # a whole building from one picture (tools/housepic.py), its door over the door's square
+            pic, dc = housepic.picture(S['pictures'][sp['picture']])
+            left, bottom = dc - sp['w'] * CELL // 2, pic.height; img = grounded(pic); box = (0, 0, img.width, img.height)
+        elif 'wall' in sp or sp.get('of') in ('tower', 'keep'):
+            if 'wallset' in kit:               # cut from a PixelLab set of the wall (tools/wallcut.py)
+                ws = wallsets.setdefault(kit['wallset'], None) or wallsets.__setitem__(kit['wallset'], wallcut.Set(kit['wallset'])) or wallsets[kit['wallset']]
+                door = Image.open(os.path.join(DOORS, 'double.png')).convert('RGBA')
+                pic = ws.keep(sp['w'], 192, door.crop(door.getbbox())) if sp.get('of') == 'keep' else ws.piece('wall_tower' if sp.get('of') else sp['wall'])
+                left, bottom = 0, pic.height; img = pic if sp.get('wall', '').startswith('wall_v') else grounded(pic)
+            else: img, left, bottom = wall(kit, sp['wall'])
             box = (0, 0, img.width, img.height)
         else:
             img, left, bottom = building(kit, sp['w'], sp['d'], sp.get('door', 'single'), sp.get('variant', 0), sp.get('storeys', 1))
