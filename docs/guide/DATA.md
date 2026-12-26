@@ -193,7 +193,7 @@ card), `voice` (a key of `voices.yaml`), `says` (this person's own stock replies
 **Conditions** (`requires`, `hide`, `reveal`, `done_when`, `req` on stock): `flag`, `noflag`, `item`, `gold`,
 `quest` (`id` or `id:stage`), `standing: {faction, min, max}`, `level`, `renown`, `notoriety`, `day`, `any: [...]`,
 `not: {...}`. All keys given must hold. A legend `npc` square takes one as `when`: the person stands there only while it
-holds, and the square is floor otherwise.
+holds, and the square is floor otherwise. Never by the hour or the moon inside a dungeon (`docs/world/CALENDAR.md`).
 
 **A quest** (`quests.yaml`): `stages` each with a `text` and a `done_when` condition; the last stage completes it and pays
 `reward` (`gold, xp, standing, renown, notoriety, good, flags`). `exclusive` closes the others when this one starts.

@@ -122,6 +122,25 @@ test('validator: bad calendar data and conditions are reported', () => {
   } finally { Content.world.calendar = saved; }
 });
 
+test('validator: inside a dungeon nobody comes, goes or talks by the hour; on the open world they may', () => {
+  const P = Content.world.places, N = Content.world.npcs, said = () => Content.validate().join('\n');
+  const V = Object.values(P.sg_hall.legend).find((d) => d.npc === 'venril_npc'), t = N.venril_npc.topics[0], old = t.requires;
+  const open = Object.values(P).find((p) => p.open && Object.values(p.legend || {}).some((d) => d.kind === 'npc'));
+  const O = Object.values(open.legend).find((d) => d.kind === 'npc');
+  const hourly = /day and night don't matter/;
+  assert.doesNotMatch(said(), hourly);
+  try {
+    for (const c of [{ part: 'night' }, { night: false }, { moon: 'full' }, { calendar: 'moon_night' }, { any: [{ flag: 'x' }, { not: { night: true } }] }]) {
+      V.when = c; assert.match(said(), hourly, JSON.stringify(c));
+    }
+    V.when = { flag: 'x' }; assert.doesNotMatch(said(), hourly);
+    delete V.when;
+    t.requires = { night: true }; assert.match(said(), /venril_npc\.rest turns on the hour/);
+    t.requires = old;
+    O.when = { night: true }; assert.doesNotMatch(said(), hourly);
+  } finally { delete V.when; delete O.when; t.requires = old; }
+});
+
 test('the clock: a camp or inn rest advances the day; a long march does too', async () => {
   const w = World.create([{ name: 'A', origin: 'human' }], { log: false });
   const d0 = w.day;

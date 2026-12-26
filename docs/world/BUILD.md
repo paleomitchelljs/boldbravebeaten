@@ -32,7 +32,7 @@ world-PLAN.md (git history).
 | 6.8 | EQ biome pass (`ART-IMPROVEMENT.md` E, ≤ 600): E1-E3, E7, E8 done (jungle floor, desert sand, grass, road, hill, slate, 15 objects); E4-E6, E9 open; structure F1-F3 done (groves, clean edges, building grade), F4 replaced by granite cliffs (2026-12-16), F5-F6 open | doing |
 | 6.11 | Art revision (`ART-REVISION.md`, the user 2026-12-20): planned; implementation from the 2026-12-24 refill, no stopgaps | open |
 | 6.12 | Notes (`NOTES.md`, the user 2026-12-20): `note` split into read, look, event and act; all 180 rewritten | done 2026-12-20 (P24: the user to look) |
-| 6.13 | Voices (`VOICES.md`, the user 2026-12-26): peoples and major speakers told apart from transcript counts, history hinted at, Venril rare | done 2026-12-26 (P26: the user to read) |
+| 6.13 | Voices (`VOICES.md`, the user 2026-12-26): peoples and major speakers told apart from transcript counts, history hinted at; Venril only in the Green Hall, always there (no day or night in dungeons, `CALENDAR.md`) | done 2026-12-26 (P26: the user to read) |
 
 Per dungeon build pattern: overworld marks on the layout site (`@` blocks on the even grid, `parity: 0`; 2x2 door blocks
 in 2-thick walls); interiors relinked and repopulated per the bible; maps kept unless broken; NPCs for the court;

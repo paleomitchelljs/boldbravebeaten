@@ -18,7 +18,9 @@ HANDOFF-to-2026-11-29.md (git history).
 000. Blows (the user, 2026-12-25; ISSUES P25, T10, N10; melee BUILD): merged to main 2026-12-25. Wait on the
    user's play. Then: the AI readies (score a Ready against a foe
    closing), a readied blow shown on the map and timeline, then a tuning pass on `CONFIG.blowModes` (`duels.js`).
-00. Voices (the user, 2026-12-26; `docs/world/VOICES.md`, ISSUES D11, P26): done; wait on the user's read. Where the bible
+00. Voices (the user, 2026-12-26; `docs/world/VOICES.md`, ISSUES D11, P26): merged to main 2026-12-26; wait on the user's read. No day or
+   night inside dungeons (the user, 2026-12-26; `docs/world/CALENDAR.md`): done, validator holds it; ISSUES N11 (night
+   on the overworld: `requires` read on standing monsters, night groups in wandering tables) is free to build. Where the bible
    is at hand, check names and small invented details against it. Then, from the 2026-12-21 review: quest completions
    (peaceful ends for the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), in voice.
 0. Art revision (`docs/world/ART-REVISION.md`; D1-D4 answered 2026-12-20): no temporary patches; plan only until the

@@ -31,6 +31,12 @@ Status: built; names, month lengths ruled fine (the user, 2026-11-30); start dat
 
 API: `Calendar.dateOf`, `moonOf`, `partOf`, `isNight`, `cycleOf(world, id)`, `event(world, id)`, `eventsNow`, `nextEvent(world, id)` (days; 0 = today or tonight), `dateText`, `describe`.
 
+## Where day and night count (the user, 2026-12-26)
+| Where | Rule |
+|---|---|
+| Dungeon (a place without `open`) | No day or night: people and monsters are always there, always as they are (a werewolf is a werewolf). The validator refuses `night`, `part`, `moon` and night events on a legend `npc` or `monster`, and on its topics. `cycle` and `day` stay |
+| Overworld | May: vampires and werewolves only at night, more undead and livelier ones at night (ISSUES N11) |
+
 ## UI
 Date in the game bar (tooltip: moon and any named night), the camp notice, the journal header.
 
@@ -41,6 +47,6 @@ Date in the game bar (tooltip: moon and any named night), the camp notice, the j
 | `new_moon_night` | `shegambea.md` (black barges), `high_road_pass.md` (Weighing Night) | new moon, night | |
 | `ihizingo_night_1/4/7/9/11` + cycle `ihizingo_night` | `dungeons/ihizingo.md` | every 11 days; night index = cycle | the other six nights use `{cycle: ihizingo_night:n}` |
 | `assay_sale` | `dungeons/drowned_ingouma.md` | every 7th day, night (draft) | Edembe's raids; salvage purchases need not set it |
-| (none) | `nombangom_catacombs.md` dawn door | `{part: dawn}` | door `opensWhen` |
-| (none) | `ritromgago.md` Nine respawn | `{part: dawn}` or a day counter | dungeon logic |
+| (none) | `nombangom_catacombs.md` dawn door | `{part: dawn}` | door `opensWhen`; a door, not a person, but inside: ask before building |
+| (none) | `ritromgago.md` Nine respawn | a day counter (not `part`: inside) | dungeon logic |
 | (none) | `omomi.md` stormy night | wants weather | open |

@@ -114,9 +114,9 @@ their own people do (`talk` in `cities.yaml`).
 ## 6. Major figures
 | Rule | |
 |---|---|
-| Seen late, once, on conditions | Venril: Green Hall, night, after the Archive is read (legend npc `when`) |
+| Seen in one place, and always there | Venril: beside the throne in the Green Hall, any hour, the Archive read or not (the user, 2026-12-26: no day or night inside a dungeon) |
 | Named by few | Others say "he", "the governor", or stop. Jabiku uses the name |
-| Hour hinted, never told | Zhaneyumba, Isandu, Asmshara, the throne, the hall's blurb, the quest's last stage |
+| Place hinted, name held back | Zhaneyumba, Isandu, Asmshara, the throne, the hall's blurb, the quest's last stage |
 | Asks more than he answers | Short, no figures of speech, no threats, answers the question behind the one asked |
 | Motive never stated | Only what he did, and people who disagree about it |
 

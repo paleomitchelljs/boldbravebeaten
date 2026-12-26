@@ -2031,7 +2031,7 @@ ember_kobolds:
   encounters:
     firstguard: {foes: [{monster: koboldHunter}, {monster: koboldHunter}, {monster: koboldShaman}], text: "Two kobolds by the tunnel mouth are watching it, and the others drop their dice. A shaman among them lifts a skull on a staff."}
     watchers: {foes: [{monster: koboldHunter}, {monster: koboldSpearman}, {monster: koboldShaman}], text: "They were listening for you choking in the tunnel. They come round the corner fast."}
-    workers: {foes: [{monster: koboldWorker}, {monster: koboldWorker}, {monster: koboldShaman}], text: "Most of the dens are empty by day. The shaman watching over them, and two who stayed behind, are not."}
+    workers: {foes: [{monster: koboldWorker}, {monster: koboldWorker}, {monster: koboldShaman}], text: "Most of the dens are empty. The shaman watching over them, and two who stayed behind, are not."}
     hunters: {foes: [{monster: koboldHunter}, {monster: koboldHuntLeader}], text: "Hunters skinning the day's kill look up, and reach for their bows."}
     pit: {foes: [{monster: gorgeHound}, {monster: gorgeHound}, {monster: koboldHunter}], text: "Two great red hounds come off their chains' ends at you, and their keeper runs the other way, shouting."}
     lessons: {foes: [{monster: koboldShaman}, {monster: koboldElder}], text: "The pups scatter. Two shamans step between you and them."}
@@ -4365,7 +4365,7 @@ ih_culvert:
 ig_quiet:
   name: The Quiet House
   kind: dungeon
-  blurb: "A temple-hospice, swept and silent. They lie in rows, with their hands folded. At dusk a choir sings, and it doesn't do to be here when it stops."
+  blurb: "A temple-hospice, swept and silent. They lie in rows, with their hands folded. Somewhere a choir is singing, and it doesn't do to be here when it stops."
   level: 4
   look: {wall: "#5a5650", floor: "#6a665e", ceiling: "#1a1816", fog: "#060606", torch: 1, tileset: ember_masonry}
   map:
@@ -5173,7 +5173,7 @@ ng_house:
 sg_hall:
   name: The Green Hall
   kind: dungeon
-  blurb: "The governors' palace. Green-veined marble under a roof of living vine, rain running down channels cut in the walls. It's quiet by day. The lamps are trimmed for the night."
+  blurb: "The governors' palace. Green-veined marble under a roof of living vine, rain running down channels cut in the walls. It's very quiet. The lamps are never let go out."
   level: 8
   look: {wall: "#5a7a62", floor: "#7a9480", ceiling: "#1a2a1e", fog: "#060a08", torch: 1, tileset: eq_mist}
   map:
@@ -5225,7 +5225,7 @@ sg_hall:
     - "####################################################################################"
   legend:
     U: {kind: stairs, to: bz_2_8, at: ᛘ, up: true, sprite: none, label: "The hall gate, down to the First Wall"}
-    V: {kind: npc, npc: venril_npc, when: {flag: sg_archive_read, part: night}, label: "Somebody is standing beside the throne"}
+    V: {kind: npc, npc: venril_npc, label: "Somebody is standing beside the throne"}
     T: {kind: look, label: "The Throne of the Long Peace", text: "Green marble, too large for anyone who ever governed here. There's dust on the seat and none on the steps. On the left-hand side one flagstone is worn into two shallow hollows, where somebody stands."}
     c: {kind: monster, encounter: court, label: "The court's dead servants"}
     A: {kind: npc, npc: asmshara, label: "The Hospice: Asmshara among the dying"}
@@ -5235,7 +5235,7 @@ sg_hall:
     e: {kind: npc, npc: sg_herald, label: "The Envoys' Gallery: a herald, dripping on the marble"}
     j: {kind: look, label: "An envoy's empty chair", text: "An empty chair with a place-card in a language from over the hills. A shovel leans against it. On the seat, a hooded brass lantern of the sort the Order carries."}
     D: {kind: stairs, to: sg_gardens, at: U, sprite: none, label: "The stair down through ossuary rock, to the Fever Gardens"}
-    a: {kind: read, label: "The Archive of the Dead", sprite: "none", by: "Venril", for: "a count of every sack, from the dead who saw them", text: "Every sack of every city, set down as the people who were in it told it. All in one hand. Four of the cities were sacked by the man who is writing. He has asked their dead the same questions as the others, and he has written down what they called him. The lamp here is a night-lamp, and the chair is still pushed back.", sets: [sg_archive_read]}
+    a: {kind: read, label: "The Archive of the Dead", sprite: "none", by: "Venril", for: "a count of every sack, from the dead who saw them", text: "Every sack of every city, set down as the people who were in it told it. All in one hand. Four of the cities were sacked by the man who is writing. He has asked their dead the same questions as the others, and he has written down what they called him. The lamp here is still warm, and the chair is pushed back.", sets: [sg_archive_read]}
     ⓐ: {kind: prop, sprite: mist_throne, label: "The Throne of the Long Peace, empty"}
     ⓑ: {kind: prop, sprite: mist_rug, label: "A faded red rug", solid: False}
     ⓒ: {kind: prop, sprite: mist_table, label: "A table set for envoys who do not eat"}

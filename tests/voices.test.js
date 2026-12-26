@@ -1,5 +1,5 @@
-// Voices (docs/world/VOICES.md): a people's stock replies (data/voices.yaml), a person who is only sometimes there (a
-// legend npc with `when`), and a place's words on first coming in.
+// Voices (docs/world/VOICES.md): a people's stock replies (data/voices.yaml), who stands where (a legend npc, with or
+// without `when`), and a place's words on first coming in.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const B = require('./load.js');
@@ -10,7 +10,7 @@ const world = () => World.create(World.presetParty(), { log: false });
 const at = (w, hour) => { w.minutes = Math.floor(w.minutes / 1440) * 1440 + hour * 60; };
 const squareOf = (pid, npc) => {
   const p = W.places[pid], ch = Object.keys(p.legend).find((k) => p.legend[k].npc === npc), y = p.map.findIndex((r) => r.includes(ch));
-  return { x: [...p.map[y]].indexOf(ch), y };
+  return { x: [...p.map[y]].indexOf(ch), y, ch };
 };
 // What an npc says to a party it is done with for the day.
 const refusal = (id) => {
@@ -31,16 +31,22 @@ test('voices: every generated townsperson has one', () => {
   for (const [id, n] of Object.entries(W.npcs)) if (n.placeholder) { assert.ok(W.voices[n.voice], id); assert.ok(!/placeholder/i.test(n.look), id); }
 });
 
-test('Venril stands in the Green Hall only at night, and only for a party that has read the Archive', () => {
+test('Venril is always in the Green Hall, whatever the hour', () => {
   const w = world(), { x, y } = squareOf('sg_hall', 'venril_npc');
   Explore.enter(w, 'sg_hall', 'U');
-  const there = () => Explore.peek(w, x, y).kind === 'npc';
-  at(w, 12); assert.ok(!there(), 'noon');
-  at(w, 23); assert.ok(!there(), 'night, the Archive unread');
-  w.flags.sg_archive_read = true;
-  assert.ok(there(), 'night, the Archive read');
-  at(w, 12); assert.ok(!there(), 'noon again');
-  assert.equal(Explore.peek(w, x, y).solid, false, 'and his square is floor');
+  for (const h of [0, 6, 12, 19, 23]) { at(w, h); assert.equal(Explore.peek(w, x, y).kind, 'npc', `${h}:00`); }
+});
+
+test('a legend npc with `when` is there only while it holds; the square is floor otherwise', () => {
+  const w = world(), { x, y, ch } = squareOf('sg_hall', 'venril_npc'), def = W.places.sg_hall.legend[ch];
+  def.when = { flag: 'test_here' };
+  try {
+    Explore.enter(w, 'sg_hall', 'U');
+    assert.equal(Explore.peek(w, x, y).kind, 'floor');
+    assert.equal(Explore.peek(w, x, y).solid, false);
+    w.flags.test_here = true;
+    assert.equal(Explore.peek(w, x, y).kind, 'npc');
+  } finally { delete def.when; }
 });
 
 test("a place's words are said once, on first coming in", () => {

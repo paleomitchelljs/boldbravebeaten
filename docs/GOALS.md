@@ -12,6 +12,7 @@ What each track is for. Game aims: `CLAUDE.md` "Aims". Steps: each track's `BUIL
 | 2026-12-05 | Take each plan's defaults without asking; world built and populated first, encounters and quests later |
 | 2026-12-07 | Hero art only on heroes (`docs/guide/SPRITES.md`) |
 | 2026-12-12 | Reagents: one trait each by default; rare and potent ones several |
+| 2026-12-26 | No day or night inside dungeons: people and monsters always there, always as they are. Overworld: vampires and werewolves only at night, more undead then (`docs/world/CALENDAR.md`) |
 
 ## World (`docs/world/`)
 - W1 drawn to the bible: regions, sites, roads, terrain from its GIS layers (`OVERWORLD.md`).

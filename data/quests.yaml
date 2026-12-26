@@ -176,12 +176,12 @@ false_lights:
 the_audience:
   name: The Audience
   giver: lantern_watcher
-  summary: "In Shegambea they talk about a guest, and lower their voices. He keeps late hours. The Green Hall is reached by the Petition Gate and its customs, or up the old drains through the Fever Gardens."
+  summary: "In Shegambea they talk about a guest, and lower their voices. He never goes out, they say. The Green Hall is reached by the Petition Gate and its customs, or up the old drains through the Fever Gardens."
   stages:
     - {text: "Get into the Green Hall: the Petition Gate's customs, the Marshal's Right, or up the drains through the Fever Gardens.", done_when: {any: [{flag: sg_customs_known}, {flag: sg_marshal_right}, {flag: sg_gardens_seen}]}}
     - {text: "Gain an audience: guest-right from the Governor or the Marshal, or a Patient's token.", done_when: {any: [{flag: sg_guest}, {flag: sg_patient_token}]}}
     - {text: "Read the Archive in the hall, and see whose hand it's in.", done_when: {flag: sg_archive_read}}
-    - {text: "Wait in the hall for dark. Somebody comes to stand beside the throne. Answer him: serve, name the heir, name the Register, keep the Compact, or take the mother-culture.", done_when: {any: [{flag: sg_serves_venril}, {flag: sg_heir_named}, {flag: sg_register_named}, {flag: sg_compact}, {flag: sg_culture_taken}]}}
+    - {text: "Somebody stands beside the throne in the hall. Answer him: serve, name the heir, name the Register, keep the Compact, or take the mother-culture.", done_when: {any: [{flag: sg_serves_venril}, {flag: sg_heir_named}, {flag: sg_register_named}, {flag: sg_compact}, {flag: sg_culture_taken}]}}
   reward: {xp: 700, renown: 4}
 
 # Linking narratives.
@@ -205,7 +205,7 @@ rite_of_rest:
     - {text: "Take the Drowned's names from the Wall of Names under Ingouma.", done_when: {any: [{flag: ig_wall_names}, {flag: ig_wall_copied}]}}
     - {text: "Sing the Drowned down, hall by hall, or Quxamba himself.", done_when: {any: [{flag: ig_drowned_sung}, {flag: ig_king_rests}]}}
     - {text: "Find a roll for Shegambea's dead: the Archive of the Dead in the Green Hall.", done_when: {any: [{flag: sg_archive_read}, {flag: sg_register_named}]}}
-    - {text: "Offer the Rite in the Green Hall, to the one who stands there at night.", done_when: {flag: sg_rest_offered}}
+    - {text: "Offer the Rite in the Green Hall, to the one who stands beside the throne.", done_when: {flag: sg_rest_offered}}
   reward: {xp: 1000, standing: {ingouma_drowned: 15}, renown: 6}
 
 fever_road:
@@ -216,7 +216,7 @@ fever_road:
     - {text: "Find where the fever sleeps: the Plague Layer of Ngoumigami.", done_when: {any: [{flag: ng_fever_dust}, {flag: ng_fever_known}]}}
     - {text: "Read Omomi's plague list in the drowned temple-house.", done_when: {flag: omo_temple_read}}
     - {text: "Find the Fever Gardens under Shegambea's Green Hall.", done_when: {flag: sg_gardens_seen}}
-    - {text: "Take the mother-culture (a weapon, or the start of a cure), or ask, in the hall, at night, what was sent.", done_when: {any: [{flag: sg_culture_taken}, {flag: fever_venril_asked}]}}
+    - {text: "Take the mother-culture (a weapon, or the start of a cure), or ask the one beside the throne what was sent.", done_when: {any: [{flag: sg_culture_taken}, {flag: fever_venril_asked}]}}
   reward: {xp: 800, renown: 5}
 
 rivers_winter:

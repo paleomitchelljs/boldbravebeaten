@@ -564,6 +564,6 @@ venril:
   bought: ["(He turns the coin over, and gives it back.)"]
   enough: ["(He listens to the rain.)"]
   insulted: ["Whose face is that? ... No. After my time."]
-  refused: ["Not tonight."]
+  refused: ["Not now."]
   unwelcome: ["You may go down the way you came."]
-  locked: ["That is not a guest's question.", "Ask me another night."]
+  locked: ["That is not a guest's question.", "Ask me another time."]

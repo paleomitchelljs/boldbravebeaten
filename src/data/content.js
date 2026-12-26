@@ -279,6 +279,10 @@
       for (const a of c.any || []) condOk(where, a);
       if (c.not) condOk(where, c.not);
     };
+    // Day and night stop at a dungeon's door (the user, 2026-12-26): inside, who is there and what they'll say never
+    // turns on the hour or the moon. The open world may.
+    const byHour = (c) => !!c && (c.night != null || c.part != null || c.moon != null
+      || [].concat(c.calendar || []).some((e) => ((CAL.events || {})[e] || {}).night) || (c.any || []).some(byHour) || byHour(c.not));
 
     for (const [id, m] of Object.entries(G.Enemies.MONSTERS)) {
       if (m.group) { for (const k of m.group) if (!has(G.Enemies.MONSTERS, k)) err(`monsters.${id}: group member "${k}" is not a monster`); continue; }
@@ -460,6 +464,11 @@
           if (def.kind === 'monster' && !(p.encounters && def.encounter in p.encounters) && !has(G.Enemies.MONSTERS, def.encounter)) err(`${at}: encounter "${def.encounter}" unknown`);
           if (def.kind === 'npc' && (def.npc != null || !def.services) && !has(npcs, def.npc)) err(`${at}: npc "${def.npc}" unknown`);
           if (def.kind === 'npc' && def.when) condOk(at, def.when);
+          if (!p.open && (def.kind === 'npc' || def.kind === 'monster')) {
+            if (byHour(def.when) || byHour(def.requires)) err(`${at}: here only at some hours; inside a dungeon day and night don't matter (docs/world/CALENDAR.md)`);
+            const who = def.kind === 'npc' ? def.npc : ((p.encounters || {})[def.encounter] || {}).parley;
+            for (const t of (npcs[who] || {}).topics || []) if (byHour(t.requires) || byHour(t.hide)) err(`${at}: ${who}.${t.id} turns on the hour; inside a dungeon day and night don't matter (docs/world/CALENDAR.md)`);
+          }
           if (def.kind === 'enter') {
             const town = def.town ? places[def.town] : p;   // `town`: the record the door opens, when this place is the overworld
             if (def.town && (!town || town.kind !== 'town')) err(`${at}: door into unknown town "${def.town}"`);

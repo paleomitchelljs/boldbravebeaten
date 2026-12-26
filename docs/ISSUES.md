@@ -18,7 +18,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | D8 | R25 on its Rec: `xpBase` 60 → 200; a party above three splits XP (each 3 ÷ size). Hall → warrens: L3.0 → L2.0 coming in (FINDINGS "XP base 200") | rules.yaml, `World.grantXP` |
 | D9 | R22 on its Rec: the "most get up" collapse target dropped; R3 and finishing kept | — |
 | D10 | F17 closed as stale: title, creation, parley, pack, journal and standing already draw in the pixel theme (headless shots 2026-12-19); left over: parley's person card is flat beside the bevelled panels. Name anything else in P20 | — |
-| D11 | Voices (the user, 2026-12-26; replaces the 2026-12-21 pass): all 131 written people, the townsfolk and every blurb rewritten (`docs/world/VOICES.md`). Ids, gates, flags unchanged. Written without the bible or `writing_style.md` (both local): small details in rumours, looks and blurbs are free to change. Venril only at night, after the Archive; not under `ntaba` on his card. `look` now shown on the parley card | npcs, voices, cities, places |
+| D11 | Voices (the user, 2026-12-26; replaces the 2026-12-21 pass): all 131 written people, the townsfolk and every blurb rewritten (`docs/world/VOICES.md`). Ids, gates, flags unchanged. Written without the bible or `writing_style.md` (both local): small details in rumours, looks and blurbs are free to change. Venril always in the Green Hall (the user, 2026-12-26); not under `ntaba` on his card. `look` now shown on the parley card | npcs, voices, cities, places |
 
 ## 1. Rulings wanted (U)
 ### Magic
@@ -90,7 +90,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P15 | Editors (2026-12-16, `node tools/editor.js`): try the map and character editors; wanted: tile thumbnails in the palette, monsters placed from the map, a region (rect) copy/paste? |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
-| P26 | Voices (2026-12-26, `docs/world/VOICES.md`): read a few in play. Start with Marta (Karvar), Kasra (Barjiy), Asmshara, a gnoll, an official, Quxamba. Can you tell the people without the name? Too oblique anywhere to know where to go next? Does Venril's hour come across (quest The Audience)? |
+| P26 | Voices (2026-12-26, `docs/world/VOICES.md`): read a few in play. Start with Marta (Karvar), Kasra (Barjiy), Asmshara, a gnoll, an official, Quxamba. Can you tell the people without the name? Too oblique anywhere to know where to go next? |
 | P25 | Blows (the user, 2026-12-25; melee BUILD): Thrust and Swing, Quick and Powerful toggles (Z, X), Ready, the hero's slots under More (M). Play it. Calls made: a hand-and-a-half weapon swings two-handed when the off hand is free (one Swing button); a Powerful swing can't be parried, a Powerful thrust can; Quick is harder to meet, Powerful easier; Ready holds till the next beat and strikes the first foe to step into reach, unasked |
 
 ## 3. Fixes (C)
@@ -113,7 +113,8 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | N4 | World | Monsters don't patrol; no hiring, restocking, hunger; torches don't burn down; no light spell; festivals, weather |
 | N5 | World | Namba's door leads nowhere; Nsouga camp-town, Eirenoumbe not laid; Sharjavar stockade; city walls (`ART.md` 17) beyond `fort`; Thysgnon's home |
 | N6 | World | Web chasm, vestibule statue traps, kobold queen, mine furniture, slave-cabin quest, desert people, inns, Tarnhold |
-| N9 | World | From the notes audit (`NOTES.md` D rows): the Quiet Barge's landing (ig_cistern `B`) opening on a revisit; the far door's dawn clock (nb_catacombs `F`); the Kingless Ward barring a party carrying regalia (ng_house `K`) |
+| N9 | World | From the notes audit (`NOTES.md` D rows): the Quiet Barge's landing (ig_cistern `B`) opening on a revisit; the far door's dawn clock (nb_catacombs `F`; inside a dungeon, so ask first: no day or night there); the Kingless Ward barring a party carrying regalia (ng_house `K`) |
+| N11 | World | Night on the overworld (the user, 2026-12-26): vampires and werewolves only at night, undead more numerous and active then. No clock on standing monsters or wandering tables yet: a legend monster's `requires` is never read (the Laughing Hollow's gnolls, bz_7_10 `L`, stand there at noon) |
 | N7 | Melee | Autopilot: companion AI pass (follow the lead, roles, no kiting into the dark; sim companion-run v player-run); real-time driver if P11 wants it. BUILD steps 1-10; feats outside a fight (`auto: false`); capstones (Striker, Fencer, Assassin, Technique, Runner, Charmer, Menace, Wilds); running off a fight's edge; cover in the AI's footing; companion-choice screen; hero mode doesn't scale auras, constriction, traps, condition damage; harm as a list |
 | N10 | Melee | Ready: the AI never readies; a readied blow isn't drawn on the map or timeline; gm.html has no toggles (its 8 fixed buttons list every mode) |
 | N8 | Magic | Ethereal, Counterspell, Reflect; Mysticism's unlocking and foresight; reagent books, an Alchemy read; kind lists following traits; crafting; epics; foes laying runes; runes seen by Perception |
