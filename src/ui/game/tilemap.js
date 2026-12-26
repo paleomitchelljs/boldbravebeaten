@@ -373,6 +373,8 @@
         else indexSheet(s);
         t.sheets.push(s);
       }
+      // `clean` (tools/cleanedge.py): the ground's fill cut to an outline, for its edge on any dry ground listed before it.
+      if (t.clean && raw.clean) { t.cleanSheet = { wang: t.clean, cut: t.clean, corners: raw.clean.corners, vary: raw.clean.vary == null ? 0.75 : raw.clean.vary }; indexSheet(t.cleanSheet); }
       terrains[n] = t;
     });
     const out = { id, raw, cell: raw.cell || 16, dir: raw.dir || 'art/worldtiles/', terrains, floor: raw.floor || names[0], wall: raw.wall || 'wall', props: raw.props || {} };
@@ -575,7 +577,10 @@
           if (f) c.f = f;
         }
         if (m !== 15 && w.over && !w.apart) {
-          const low = lowOf(up, x, y, w), k = pickSheet(w, low), s = w.sheets[k];
+          const low = lowOf(up, x, y, w);
+          // Any dry ground under it: the clean sheet, which shows what lies there. Water alone keeps the drawn shore.
+          if (w.cleanSheet && low.some((t) => !(ts.raw.wet || []).includes(t))) { c.clean = true; out.corner.push(c); continue; }
+          const k = pickSheet(w, low), s = w.sheets[k];
           if (k) c.s = k;
           const odd = low.find((t) => t !== s.over);
           if (odd) { if (s.cut) c.cut = true; else c.foreign = odd; }
@@ -712,7 +717,7 @@
       ctx.fillStyle = t.color || '#555'; ctx.fillRect(X, Y, size, size);
       ctx.restore();
     } else if (kind === 'corner') {
-      const t = ts.terrains[p.t], sh = (p.s && t.sheets && t.sheets[p.s]) || t, X = env.ox + (p.x - 0.5) * size, Y = env.oy + (p.y - 0.5) * size;
+      const t = ts.terrains[p.t], sh = (p.clean && t.cleanSheet) || (p.s && t.sheets && t.sheets[p.s]) || t, X = env.ox + (p.x - 0.5) * size, Y = env.oy + (p.y - 0.5) * size;
       // Over a moving terrain the corner tiles come from `cut`, the sheet with that terrain cut away, so it shows through.
       const overAnim = env.animGround && !t.cliffTiles && sh.cut && ts.terrains[sh.over] && ts.terrains[sh.over].anim;
       const im = env.imgAt(ts.dir + (p.cut || overAnim ? sh.cut : sh.wang)), vs = sh.variants && sh.variants[p.m];

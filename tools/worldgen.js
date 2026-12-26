@@ -1476,13 +1476,31 @@ if (PLAN) {
   for (let h = 0; h < q.length; h++) { const i = q[h], x = i % GW, y = Math.floor(i / GW); if (EDGE[i] >= clear) continue;
     for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (EDGE[j] > EDGE[i] + 1) { EDGE[j] = EDGE[i] + 1; q.push(j); } } }
   const count = {};
+  // Patches as blobs (T5, ART-REVISION.md): the squares a patch may take (OPENSQ) and those its noise wants (WANT), then
+  // closed and opened (3x3, `passes` times: no notch, neck or spur under three wide), then pieces under `min` squares
+  // dropped. A square no patch may take counts as neither.
+  const OPENSQ = new Uint8Array(GW * GH), WANT = new Uint8Array(GW * GH);
+  const around = (A, i, v) => { const x = i % GW, y = Math.floor(i / GW); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (OPENSQ[j] && PLANT[j] === PLANT[i] && A[j] === v) return true; } return false; };
+  const morph = (v) => { const B = WANT.slice(); for (let i = 0; i < GW * GH; i++) if (OPENSQ[i] && B[i] !== v && around(B, i, v)) WANT[i] = v; };
+  const shapePatches = () => {
+    for (let n = 0; n < (PS.passes ?? 2); n++) { morph(1); morph(0); morph(0); morph(1); }   // close, then open
+    const seen = new Uint8Array(GW * GH); let cut = 0;
+    for (let s0 = 0; s0 < GW * GH; s0++) {
+      if (!WANT[s0] || seen[s0]) continue;
+      const comp = [s0]; seen[s0] = 1;
+      for (let h = 0; h < comp.length; h++) for (const [dx, dy] of NEAR4) { const x = comp[h] % GW + dx, y = Math.floor(comp[h] / GW) + dy; if (x < 0 || y < 0 || x >= GW || y >= GH) continue; const j = I(x, y); if (WANT[j] && !seen[j] && PLANT[j] === PLANT[s0]) { seen[j] = 1; comp.push(j); } }
+      if (comp.length < (PS.min ?? 8)) { for (const i of comp) WANT[i] = 0; cut++; }
+    }
+    for (let i = 0; i < GW * GH; i++) if (OPENSQ[i] && WANT[i]) { const T = PLAN.types[PTYPES[PLANT[i]]]; CLS[i] = T.patch[0]; CH[i] = T.patch[1]; }
+    return cut;
+  };
   for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
     const i = I(gx, gy), t = PLANT[i]; if (t < 0 || !zoneAt(gx, gy) || FIX[i] || SEAL[i] || RIM[i]) continue;
     const T = PLAN.types[PTYPES[t]], k = CLS[i];
     const fill = () => { CLS[i] = T.fill[0]; CH[i] = T.fill[1]; };
     const pick = () => {
-      if (T.patch && EDGE[i] >= clear && fbm(gx / scale, gy / scale, 700 + t, 2) < 0.5 + (T.patch[2] - 0.5) * (PS.spread ?? 0.45)) { CLS[i] = T.patch[0]; CH[i] = T.patch[1]; }
-      else fill();
+      fill();
+      if (T.patch && EDGE[i] >= clear) { OPENSQ[i] = 1; if (fbm(gx / scale, gy / scale, 700 + t, 2) < 0.5 + (T.patch[2] - 0.5) * (PS.spread ?? 0.45)) WANT[i] = 1; }
       count[PTYPES[t]] = (count[PTYPES[t]] || 0) + 1;
     };
     if (BLOCKS.has(k)) {
@@ -1497,7 +1515,8 @@ if (PLAN) {
     if (OPEN.has(k) || (!T.wet && WET.has(k))) pick();
     else if (WET.has(k)) CH[i] = chOf(i, k);
   }
-  console.log('plan: ' + Object.entries(count).map(([k, v]) => `${k} ${v}`).join(', '));
+  const small = shapePatches();
+  console.log(`plan: ${small} small patches dropped; ` + Object.entries(count).map(([k, v]) => `${k} ${v}`).join(', '));
 }
 
 // ---- Falls: where a river or a stream drops `terrain.falls.drop` km or more from one cell to the next, flowing south (the

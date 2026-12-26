@@ -1,0 +1,466 @@
+{
+ "stop": 7500,
+ "sets": {
+  "rock-grass": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "bare weathered granite bedrock, smooth worn grey stone, fine grit and faint mottling, a few tiny pale lichen specks; one unbroken surface, not paving, not separate stones. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 3,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "grass",
+    "bedrock"
+   ],
+   "lower": "grass",
+   "style": "rock.png"
+  },
+  "dread-savanna": {
+   "args": {
+    "lower_description": "dry straw-yellow savanna grass",
+    "upper_description": "dry grey-brown steppe dirt, packed and dusty, fine grit, faint mottling, a few tiny pebbles and wisps of dead grass; one unbroken surface, not cracked, not stones. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 5,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "savanna",
+    "dreaddirt"
+   ],
+   "lower": "savanna",
+   "style": "dread.png"
+  },
+  "lava-grass": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "dark volcanic cinder ground, charcoal with a faint warm purple cast, fine gritty ash and tiny cinders, faint mottling; one unbroken surface. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 7,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "grass",
+    "lavarock"
+   ],
+   "lower": "grass",
+   "style": "lava.png"
+  },
+  "mold-floor": {
+   "args": {
+    "lower_description": "dark jungle floor of leaf litter and roots",
+    "upper_description": "deep soft layer of fallen jungle leaves and low creeping vines, muted dark green and olive brown, small irregular leaves in no pattern. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 9,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "floor",
+    "leafmold"
+   ],
+   "lower": "floor",
+   "style": "mold.png"
+  },
+  "soil-savanna": {
+   "args": {
+    "lower_description": "dry straw-yellow savanna grass",
+    "upper_description": "bare pale dry soil",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 11,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "savanna",
+    "soil"
+   ],
+   "lower": "savanna",
+   "upper": "soil",
+   "style": "soil.png"
+  },
+  "badlands-sand": {
+   "args": {
+    "lower_description": "pale tan desert sand",
+    "upper_description": "bare red badland earth",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 13,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "sand",
+    "badlands"
+   ],
+   "lower": "sand",
+   "upper": "badlands",
+   "style": "badlands.png"
+  },
+  "path-savanna": {
+   "args": {
+    "lower_description": "dry straw-yellow savanna grass",
+    "upper_description": "packed brown dirt road",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.15,
+    "boundary_seed": 15,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "savanna",
+    "path"
+   ],
+   "lower": "savanna",
+   "upper": "path",
+   "style": "path.png"
+  },
+  "swampgrass-floor": {
+   "args": {
+    "lower_description": "dark jungle floor of leaf litter and roots",
+    "upper_description": "rank dark green swamp grass",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 17,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "pair": [
+    "floor",
+    "swampgrass"
+   ],
+   "lower": "floor",
+   "upper": "swampgrass",
+   "style": "swampgrass.png"
+  },
+  "cliff-sand": {
+   "args": {
+    "lower_description": "orange-tan dune sand",
+    "upper_description": "pale tan desert sand",
+    "transition_description": "tall tan sandstone cliff face, weathered horizontal strata in stacked ledges, wind-worn hollows, uneven broken lip at the top, fallen rubble at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "dunes",
+   "upper": "sand",
+   "style": "c-sand.png"
+  },
+  "cliff-red": {
+   "args": {
+    "lower_description": "pale tan desert sand",
+    "upper_description": "red badland earth",
+    "transition_description": "tall red mesa cliff face, stacked bands of rust and ochre rock, eroded gullies, uneven broken lip at the top, fallen rubble at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "sand",
+   "upper": "badlands",
+   "style": "c-red.png"
+  },
+  "cliff-basalt": {
+   "args": {
+    "lower_description": "charred dark ground",
+    "upper_description": "dark volcanic cinder ground",
+    "transition_description": "tall black basalt cliff face of tight hexagonal columns, a few thin dull red glowing seams low down, uneven broken lip at the top, fallen rubble at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "charred",
+   "upper": "set:lava-grass:upper",
+   "style": "c-basalt.png"
+  },
+  "cliff-jungle": {
+   "args": {
+    "lower_description": "dark jungle floor of leaf litter",
+    "upper_description": "mossy grass",
+    "transition_description": "tall dark mossy rock cliff face, hanging roots and vines, ferns in the cracks, damp stone, uneven broken lip at the top, fallen rubble at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "floor",
+   "upper": "moss",
+   "style": "c-jungle.png"
+  },
+  "cliff-snow": {
+   "args": {
+    "lower_description": "brown frozen tundra",
+    "upper_description": "white snow",
+    "transition_description": "tall frosted blue-grey rock cliff face, snow on its ledges, icicles under the lip, uneven broken lip at the top, fallen rubble at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "tundra",
+   "upper": "snow",
+   "style": "c-snow.png"
+  },
+  "cliff-ice": {
+   "args": {
+    "lower_description": "white snow",
+    "upper_description": "pale blue glacier ice",
+    "transition_description": "tall sheer glacier face, blue ice in vertical fluted slabs with deep blue cracks, icicles at the lip, broken ice blocks at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "snow",
+   "upper": "glacier",
+   "style": "c-ice.png"
+  },
+  "cliff-dread": {
+   "args": {
+    "lower_description": "dry straw-yellow savanna grass",
+    "upper_description": "dry grey-brown steppe dirt",
+    "transition_description": "tall crumbling brown shale cliff face, thin tilted slabs and deep dry gullies, uneven broken lip at the top, fallen rubble at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "savanna",
+   "upper": "set:dread-savanna:upper",
+   "style": "c-dread.png"
+  },
+  "cliff-ochre": {
+   "args": {
+    "lower_description": "bare pale dry soil",
+    "upper_description": "dry straw-yellow savanna grass",
+    "transition_description": "tall ochre earth and pale stone bluff, packed soil with stones set in it, dry roots under the lip, uneven broken lip at the top, fallen rubble at the foot",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "soil",
+   "upper": "savanna",
+   "style": "c-ochre.png"
+  },
+  "jhill-floor": {
+   "args": {
+    "lower_description": "dark jungle floor of leaf litter and roots",
+    "upper_description": "warm brown laterite hillside soil, crumbly and uneven, with a few low dull-green tufts scattered at random Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 21,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "lower": "floor",
+   "style": "jhill.png"
+  },
+  "mud-grass": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "wet brown mud, smooth and soft, faint puddle sheen and a few shallow footprints; one unbroken surface, not cracked Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no repeated slabs.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 23,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "lower": "grass",
+   "style": "mud.png"
+  },
+  "var-bedrock": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same bare grey granite rock ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "bedrock-new.png"
+  },
+  "var-dreaddirt": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same dry grey-brown steppe dirt ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "dreaddirt-new.png"
+  },
+  "var-lavarock": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same dark volcanic cinder ground ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "lavarock-new.png"
+  },
+  "var-badlands": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same red badland earth ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "badlands-fill.png"
+  },
+  "var-moss": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same mossy green grass ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "moss-fill.png"
+  },
+  "var-hill": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same pale green hill grass ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "hill-fill.png"
+  },
+  "var-dunes": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same orange dune sand ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "dunes-fill.png"
+  },
+  "var-salt": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same white salt crust ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "salt-fill.png"
+  },
+  "var-tundra": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same brown frozen tundra ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "tundra-fill.png"
+  },
+  "var-swampgrass": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same dark green swamp grass ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "swampgrass-fill.png"
+  },
+  "var-marsh": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same grey-green marsh ground ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "marsh-fill.png"
+  },
+  "var-soil": {
+   "tool": "create_tiles_pro",
+   "args": {
+    "description": "16 plain variations of this same pale dry soil ground tile, same colours and same small details in different places, a few with one small extra detail (pebbles, a tuft, a twig, a stain), seamless, no border",
+    "outline_mode": "segmentation"
+   },
+   "est": 15,
+   "tile_style": "soil-fill.png"
+  },
+  "jhill-floor2": {
+   "args": {
+    "lower_description": "dark jungle floor of leaf litter and roots",
+    "upper_description": "bare rust-brown laterite earth of a jungle hillside, crumbly soil with small darker clods and a few tiny pebbles, very sparse. Flat ground seen from straight above, soft muted colours, low contrast, no outlines, no grid, no grass.",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 0,
+    "boundary_amplitude": 0.24,
+    "boundary_seed": 31,
+    "roundness": 1,
+    "view": "high top-down",
+    "detail": "medium detail",
+    "shading": "basic shading"
+   },
+   "est": 25,
+   "lower": "floor"
+  }
+ }
+}

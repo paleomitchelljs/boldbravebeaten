@@ -1,0 +1,322 @@
+{
+ "marsh": {
+  "fill": [
+   "ov/marsh-swampwater.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "sand": {
+  "fill": [
+   "ov/sand-water.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "floor": {
+  "fill": [
+   "plain/jungle-marsh.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "moss": {
+  "fill": [
+   "ov/moss-floor.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "grass": {
+  "fill": [
+   "ov/grass-water.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "savanna": {
+  "fill": [
+   "ov/savanna-grass.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "snow": {
+  "fill": [
+   "ov/snow-grass.png",
+   0,
+   3
+  ],
+  "edge": "ground",
+  "rim": 0.1
+ },
+ "dunes": {
+  "fill": [
+   "ov/dunes-sand.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "salt": {
+  "fill": [
+   "ov/salt-sand.png",
+   0,
+   3
+  ],
+  "edge": "ground",
+  "rim": 0.1
+ },
+ "heath": {
+  "fill": [
+   "ov/heath-grass.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "mud": {
+  "fill": [
+   "mud.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "erg": {
+  "fill": [
+   "erg.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "ash": {
+  "fill": [
+   "ash.png",
+   2,
+   1
+  ],
+  "edge": "ground"
+ },
+ "crust": {
+  "fill": [
+   "crust.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "obsidian": {
+  "fill": [
+   "obsidian.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "tundra": {
+  "fill": [
+   "ov/tundra-snow.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "badlands": {
+  "fill": [
+   "ov/badlands-savanna.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "peat": {
+  "fill": [
+   "peat.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "limestone": {
+  "fill": [
+   "ov/limestone-floor.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "soil": {
+  "fill": [
+   "plain/west-soil.png",
+   2,
+   1
+  ],
+  "edge": "ground"
+ },
+ "hill": {
+  "fill": [
+   "ov/hill-grass.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "jhill": {
+  "fill": [
+   "ov/jhill-floor.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "scree": {
+  "fill": [
+   "plain/vale-scree.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "bedrock": {
+  "fill": [
+   "assets/wip/rev/import/bedrock-new.png",
+   0,
+   0
+  ],
+  "edge": "ground"
+ },
+ "charred": {
+  "fill": [
+   "ov/charred-grass.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "wakemoss": {
+  "fill": [
+   "ov/wakemoss-grass.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "dreaddirt": {
+  "fill": [
+   "assets/wip/rev/import/dreaddirt-new.png",
+   0,
+   0
+  ],
+  "edge": "ground"
+ },
+ "lavarock": {
+  "fill": [
+   "assets/wip/rev/import/lavarock-new.png",
+   0,
+   0
+  ],
+  "edge": "ground"
+ },
+ "leafmold": {
+  "fill": [
+   "assets/wip/rev/import/leafmold-tone.png",
+   0,
+   0
+  ],
+  "edge": "ground"
+ },
+ "swampgrass": {
+  "fill": [
+   "ov/swampgrass-marsh.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "path": {
+  "fill": [
+   "plain/west-road.png",
+   2,
+   1
+  ],
+  "edge": "worn"
+ },
+ "trail": {
+  "fill": [
+   "plain/jungle-jungle-trail.png",
+   2,
+   1
+  ],
+  "edge": "worn"
+ },
+ "lane": {
+  "fill": [
+   "plain/lane.png",
+   0,
+   3
+  ],
+  "edge": "worn"
+ },
+ "pave-saurian": {
+  "fill": [
+   "plain/pave-saurian.png",
+   0,
+   3
+  ],
+  "edge": "paved",
+  "rim": 0.3
+ },
+ "pave-granite": {
+  "fill": [
+   "plain/cobble.png",
+   0,
+   3
+  ],
+  "edge": "paved",
+  "rim": 0.3
+ },
+ "pave-brick": {
+  "fill": [
+   "plain/pave-brick.png",
+   0,
+   3
+  ],
+  "edge": "paved",
+  "rim": 0.3
+ },
+ "pave-limestone": {
+  "fill": [
+   "plain/pave-limestone.png",
+   0,
+   3
+  ],
+  "edge": "paved",
+  "rim": 0.3
+ },
+ "pave-sandstone": {
+  "fill": [
+   "pave-sandstone.png",
+   0,
+   3
+  ],
+  "edge": "paved",
+  "rim": 0.3
+ },
+ "pave-basalt": {
+  "fill": [
+   "pave-basalt.png",
+   0,
+   3
+  ],
+  "edge": "paved",
+  "rim": 0.3
+ }
+}

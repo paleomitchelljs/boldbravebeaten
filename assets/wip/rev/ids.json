@@ -1,0 +1,157 @@
+{
+ "rock-grass": {
+  "id": "6b15d8d3-b4bf-4d14-87aa-fe0c48d28dac",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "lava-grass": {
+  "id": "b1a3e19e-f2b2-4e18-85ce-ca590f9a1cf8",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "dread-savanna": {
+  "id": "0d68daf6-8ee7-4020-94f2-4afacda64686",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "mold-floor": {
+  "id": "6696ae15-da7e-420f-9398-423e121e9591",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "swampgrass-floor": {
+  "id": "c9af2ee1-68e8-4d53-b5bc-9d3a1f086a4a",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "soil-savanna": {
+  "id": "1a52f1b4-6f84-4961-ace8-75fbfa7a8ec5",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "path-savanna": {
+  "id": "afaf9859-2f5b-441c-8962-1f1dfe8eb334",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "badlands-sand": {
+  "id": "36133f0a-4770-449f-84c6-33240761eff9",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "var-badlands": {
+  "id": "ad4cb0b2-fece-4f29-b48f-1a01d8204ea7",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-salt": {
+  "id": "89cfdcba-59c1-4347-9081-e84a7e3937d8",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-dunes": {
+  "id": "7be912f1-262e-40b4-b5d5-99adcc7542bf",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-tundra": {
+  "id": "fb4aee13-ccc1-4a1c-92dc-e30a834d6a17",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-moss": {
+  "id": "af095757-88c1-4da5-bda6-1670a3843777",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-dreaddirt": {
+  "id": "ef75d35b-8957-41a8-a54e-0eace276edac",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-hill": {
+  "id": "2d33f6cb-7879-43df-9f19-e23ebd92dfb0",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-lavarock": {
+  "id": "f93c257f-f541-446f-8c95-997891b175d4",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-bedrock": {
+  "id": "ae76b4e9-ec8f-4ba4-a1e7-9cda811d33d7",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-swampgrass": {
+  "id": "f3f0bc04-e196-489c-8412-3d54511fc469",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-marsh": {
+  "id": "d0ead9d4-e1ec-4a3c-b719-4796d0e120af",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "var-soil": {
+  "id": "6bbb42dd-c100-4085-8ba4-00a97b6ff0f8",
+  "tool": "create_tiles_pro",
+  "est": 15
+ },
+ "jhill-floor": {
+  "id": "229bde6e-b6ee-4bfe-a14d-4f0f1104204f",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-ice": {
+  "id": "fd3ffb66-aadf-406a-8eed-3da0efd4a5ea",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "mud-grass": {
+  "id": "c0402add-dcdd-4230-a08e-722637844e43",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-jungle": {
+  "id": "09acd8d6-6c1b-40bb-a8f6-06f160b5a5f4",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-ochre": {
+  "id": "360acc0e-c452-4f97-89a3-2c940376769f",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-dread": {
+  "id": "c9882c8f-bc77-4738-9595-a23284c4c738",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-basalt": {
+  "id": "67d9b7d4-aa04-400c-9ef3-e9920f4ae45e",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-sand": {
+  "id": "b7bd8527-2c70-4e13-8fd2-5fe3c8743a7f",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-red": {
+  "id": "7801c1f4-3478-47fe-ae76-d33a34730fa6",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "cliff-snow": {
+  "id": "92e651e8-0ed7-45dc-a3f5-0001ba8ce985",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "jhill-floor2": {
+  "id": "e8bfb7f8-9aa4-4bda-bd8b-7899b4a48910",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ }
+}
