@@ -7,110 +7,115 @@ gate: [22, 37]
 sea: none
 street: "⊗"
 rows:
-  - "·,,,,,,,,,,·+++·······························"
-  - "·,,蘀,,,蘀,,,·+++·······························"
-  - "·,,,,蘁,,,蘁,·+++·······························"
-  - "·,,,,,,,,,,·+++·······························"
-  - "··蘂蘂蘂蘂蘂蘂····+++蘃蘃蘃··蘃蘃蘃蘃·蘃蘃蘃蘃······蘃蘃蘃·蘃蘃蘃蘃···"
-  - "··蘂蘂蘂蘂蘂蘂····+++蘃蘃蘃··蘃蘃蘃蘃·蘃蘃蘃蘃·蘄蘄蘄蘄·蘃蘃蘃·蘃蘃蘃蘃···"
-  - "··蘂蘂蘂蘂蘂蘂···蘅+++蘃蘃蘃蘆·蘃蘃蘃蘃·蘃蘃蘃蘃·蘄蘄蘄蘄·蘃蘃蘃·蘃蘃蘃蘃···"
-  - "··蘇蘂蘈蘈蘉蘂····+++蘊蘃蘃··蘋蘃蘃蘃·蘌蘃蘃蘃·蘍蘎蘎蘏·蘐蘃蘃·蘌蘃蘃蘃···"
-  - "··蘑·····+++++++++++++++++++++++++++++++·······"
-  - "········+蘒+++++++++++++++++++++++++蘓+++·······"
-  - "········++··+++蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔·····++········"
-  - "········++··+++蘕蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘔蘕·····++········"
-  - "········++··+++蘖蘗蘗蘗蘗蘗蘗蘗蘗蘗蘗蘗蘗蘗蘗蘖·····++········"
-  - "········++··+++蘖··············蘖·····++········"
-  - "·蘃蘃蘃····++··+++蘖·蘘蘘蘘蘘····蘙蘙蘙蘙·蘖·····++蘚蘚蘚蘚蘚蘚··"
-  - "·蘃蘃蘃····++··+++蘖·蘘蘘蘘蘘····蘙蘙蘙蘙·蘖·····++蘚蘚蘚蘚蘚蘚··"
-  - "·蘃蘃蘃蘛···++··+++蘖·蘘蘘蘘蘘····蘙蘙蘙蘙·蘖·····++蘚蘚蘚蘚蘚蘚··"
-  - "·蘊蘃蘃····++··+++蘖·蘜蘘蘘蘘····蘝蘙蘙蘙·蘖·····++蘞蘚蘟蘟蘠蘚··"
-  - "+++++++++++++++蘖······+++·····蘖+++++++++++++++"
-  - "+++++++++++++++蘖·,蘡,,,+++,,,,·蘖+++++++++蘢+++++"
-  - "········++·····蘖·,,,,,+蘣+,,,,·蘖·····++··蘤蘥····"
-  - "········++·····蘖·,蘦,,,+++,,蘦,·蘖·····++········"
-  - "········++·····蘖·,,蘧蘦,+++蘦,,,·蘖·····++········"
-  - "········++·····蘖·,,,,,+++,,,,·蘖·····++····蘢···"
-  - "·蘃蘃蘃·蘃蘃蘃++·····蘖······+++·····蘖·····++········"
-  - "·蘃蘃蘃·蘃蘃蘃++·····蘖···蘨蘨·+++蘨蘨···蘖·····++蘩蘩蘩蘩····"
-  - "·蘃蘃蘃·蘃蘃蘃++·····蘔蘔蘔蘔蘨蘨·+++蘨蘨蘔蘔蘔蘔·····++蘩蘩蘩蘩····"
-  - "·蘪蘃蘃·蘪蘃蘃++·蘫···蘔蘔蘔蘔蘨蘨·+++蘨蘨蘔蘔蘔蘔···蘫·++蘬蘩蘩蘩····"
-  - "········+++++++蘭蘗蘗蘗蘮蘨蘯+++蘮蘨蘗蘗蘗蘰++++++++····蘱··"
-  - "·蘲······+++++++++++++++++++++++++++++++·······"
-  - "········++··········蘳·+++蘴蘳···················"
-  - "·蘃蘃蘃·蘃蘃蘃+蘵蘵蘵蘵·蘃蘃蘃·蘃蘃蘃·+++·蘶蘶蘶蘶蘶蘶·蘷蘷蘷蘷蘷蘷·蘃蘃蘃···"
-  - "·蘃蘃蘃·蘃蘃蘃+蘵蘵蘵蘵·蘃蘃蘃·蘃蘃蘃·+++·蘶蘶蘶蘶蘶蘶·蘷蘷蘷蘷蘷蘷·蘃蘃蘃···"
-  - "·蘃蘃蘃·蘃蘃蘃+蘵蘵蘵蘵·蘃蘃蘃·蘃蘃蘃·+++·蘶蘶蘶蘶蘶蘶·蘷蘷蘷蘷蘷蘷·蘃蘃蘃···"
-  - "·蘊蘃蘃·蘐蘃蘃+蘸蘵蘹蘺·蘪蘃蘃·蘐蘃蘃·+++·蘻蘶蘶蘶蘶蘶·蘼蘷蘽蘽蘾蘷·蘊蘃蘃···"
+  - "···,,,,,,,,,+++·······························"
+  - "··,蘀,,,蘀,,,·+++·······························"
+  - "·,,,,蘁,,,蘁··+++·······························"
+  - ",,,,,,,,,,··+++·······························"
+  - "·,蘂蘂蘃蘃蘃蘃····+++蘄蘄蘄·蘄蘄蘄·蘄蘄蘄····蘅蘅蘅·蘄蘄蘄·蘄蘄蘄·蘄蘄蘄·"
+  - "··蘃蘃蘃蘃蘃蘃····+++蘄蘄蘄·蘄蘄蘄·蘄蘄蘄····蘅蘅蘅·蘄蘄蘄·蘄蘄蘄·蘄蘄蘄·"
+  - "··蘃蘃蘃蘃蘃蘃····+++蘄蘄蘄·蘄蘄蘄·蘄蘄蘄····蘅蘅蘅·蘄蘄蘄·蘄蘄蘄·蘄蘄蘄·"
+  - "··蘆蘃蘇蘇蘈蘃····+++蘉蘄蘄·蘊蘄蘄·蘋蘄蘄····蘌蘍蘎·蘋蘄蘄·蘉蘄蘄·蘊蘄蘄·"
+  - "··蘏····蘐蘑++++++++++++++++++++++++++++++·······"
+  - "········++++++++++++++++++++++++蘒++++++·······"
+  - "········++··+++蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓·····++········"
+  - "········++··+++蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓蘓·····++········"
+  - "········++··+++蘔蘕蘕蘖蘕蘕蘕蘖蘕蘕蘕蘖蘕蘕蘕蘗·····++········"
+  - "········++··+++蘘··············蘘·····++········"
+  - "·蘄蘄蘄·蘄蘄蘄++··+++蘘·蘙蘙蘙蘙····蘚蘚蘚蘚·蘘·····++·蘛蘛蘛蘛···"
+  - "·蘄蘄蘄·蘄蘄蘄++··+++蘘·蘙蘙蘙蘙····蘚蘚蘚蘚·蘘·····++·蘛蘛蘛蘛···"
+  - "·蘄蘄蘄·蘄蘄蘄++··+++蘘·蘙蘙蘙蘙····蘚蘚蘚蘚·蘘·····++·蘛蘛蘛蘛···"
+  - "·蘊蘄蘄·蘉蘄蘄++··+++蘘·蘜蘙蘙蘙····蘝蘚蘚蘚·蘘·····++·蘞蘟蘟蘠···"
+  - "+++++++++++++++蘘··,,蘡·+++·····蘘+++++++++++++++"
+  - "+++++++++++++++蘘·,,,,·+++,····蘘++++++蘢++蘣+++++"
+  - "········++·····蘘·,蘤,,,+++,,,,·蘘·····++·蘥······"
+  - "········++·····蘘,,蘦,蘧,+++,,蘦,·蘘·····++········"
+  - "········++·····蘘,,,,蘦,+++蘦,,,·蘘·····++········"
+  - "········++·····蘘··,,,,+++,,,,·蘘·····++····蘨···"
+  - "·蘄蘄蘄·蘄蘄蘄++·····蘘······+++,,,,·蘘·····++蘩蘩蘩蘩····"
+  - "·蘄蘄蘄·蘄蘄蘄++·····蘘····蘪蘪+++蘪蘪·,·蘘·····++蘩蘩蘩蘩····"
+  - "·蘄蘄蘄·蘄蘄蘄++·····蘓蘓蘓蘓蘓蘪蘪+++蘪蘪蘓蘓蘓蘓·····++蘩蘩蘩蘩····"
+  - "·蘋蘄蘄·蘉蘄蘄++·蘫···蘓蘓蘓蘓蘓蘪蘪+++蘪蘪蘓蘓蘓蘓···蘫·++蘬蘩蘩蘩····"
+  - "·······蘭++++蘮++蘯蘰蘰蘱蘰蘲蘳蘴++蘲蘳蘰蘰蘰蘵++++++++·······"
+  - "········+++++++++++++++++++++++++++++++···蘶···"
+  - "········++··········蘷·+++·蘷···················"
+  - "·蘄蘄蘄··蘸·++蘹蘹蘹蘹·蘄蘄蘄····+++·蘺蘺蘺蘺蘺蘺·蘻蘻蘻蘻···蘄蘄蘄···"
+  - "·蘄蘄蘄····++蘹蘹蘹蘹·蘄蘄蘄····+++·蘺蘺蘺蘺蘺蘺·蘻蘻蘻蘻·蘼·蘄蘄蘄···"
+  - "·蘄蘄蘄····++蘹蘹蘹蘹·蘄蘄蘄····+++·蘺蘺蘺蘺蘺蘺·蘻蘻蘻蘻···蘄蘄蘄···"
+  - "·蘉蘄蘄····++蘽蘾蘾蘿·蘋蘄蘄····+++·虀蘺蘺蘺蘺蘺·虁虂虂虃···蘊蘄蘄···"
   - "++++++++++++++++++++++++++++++++++++++++++++++"
-  - "+++++蘿+++++蘫+++++++++++++蘫++++++++++++++++++++"
+  - "+++++++++++虄+++++++++++++虄++++++++++++++++++++"
   - "······················+++·····················"
   - "······················+++·····················"
   - "~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~"
   - "~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~"
-  - ",,,,,,,,,,,,,,,,,,,,,,+++,,,,,,,,,,,,,,,,,,,,,"
+  - "··,,,··,,,,······,,,,·+++,···,,,,,··,,,,··,,,,"
 legend:
   "蘀": {kind: "prop", sprite: "hu_trough", label: "A trough at the Horse Fair", "on": ","}
   "蘁": {kind: "prop", sprite: "hu_hay_bale", label: "Fodder for the corrals", "on": ","}
-  "蘂": {kind: "prop", sprite: "none", label: "The Horse Fair", "on": "·"}
-  "蘃": {kind: "prop", sprite: "none", label: "A round house under felt and turf", "on": "·"}
-  "蘄": {kind: "prop", sprite: "none", label: "The Voices' Chapel", "on": "·"}
-  "蘅": {kind: "npc", npc: "edhavab_08_ishatvar", label: "Ishatvar, rider", "on": "·"}
-  "蘆": {kind: "prop", sprite: "hu_firewood", "on": "·"}
-  "蘇": {kind: "prop", sprite: "ed_hall", label: "The Horse Fair", "on": "·"}
-  "蘈": {kind: "enter", location: "edhavab_yard", label: "The Horse Fair", "on": "·", town: "edhavab"}
-  "蘉": {kind: "prop", sprite: "none", label: "The Horse Fair", signFor: "edhavab_yard", "on": "·"}
-  "蘊": {kind: "prop", sprite: "ed_house_s_1", label: "A round house under felt and turf", "on": "·"}
-  "蘋": {kind: "prop", sprite: "ed_house_m", label: "A round house under felt and turf", "on": "·"}
-  "蘌": {kind: "prop", sprite: "ed_house_m_2", label: "A round house under felt and turf", "on": "·"}
-  "蘍": {kind: "prop", sprite: "ed_shrine", label: "The Voices' Chapel", "on": "·"}
-  "蘎": {kind: "enter", location: "edhavab_temple", label: "The Voices' Chapel", "on": "·", town: "edhavab"}
-  "蘏": {kind: "prop", sprite: "none", label: "The Voices' Chapel", signFor: "edhavab_temple", "on": "·"}
-  "蘐": {kind: "prop", sprite: "ed_house_s_2", label: "A round house under felt and turf", "on": "·"}
-  "蘑": {kind: "npc", npc: "edhavab_07_daap", label: "Daap, rider", "on": "·"}
-  "蘒": {kind: "npc", npc: "edhavab_06_sheri", label: "Sheri, rider", "on": "·"}
-  "蘓": {kind: "npc", npc: "edhavab_09_naashra", label: "Naashra, voice", "on": "·"}
-  "蘔": {kind: "prop", sprite: "none", label: "The lizard fortress", "on": "·"}
-  "蘕": {kind: "prop", sprite: "ed_wall_v_n", label: "The lizard fortress", "on": "·"}
-  "蘖": {kind: "prop", sprite: "ed_wall_v_m", label: "The lizard fortress", "on": "·"}
-  "蘗": {kind: "prop", sprite: "ed_wall_h_m", label: "The lizard fortress", "on": "·"}
-  "蘘": {kind: "prop", sprite: "none", label: "The chambers of the Foundation Folk", "on": "·"}
-  "蘙": {kind: "prop", sprite: "none", label: "The First Speaker's house, cut into the wall", "on": "·"}
-  "蘚": {kind: "prop", sprite: "none", label: "The Glass Kilns", "on": "·"}
-  "蘛": {kind: "prop", sprite: "hu_hay_bale", "on": "·"}
+  "蘂": {kind: "prop", sprite: "none", label: "The Horse Fair", "on": ","}
+  "蘃": {kind: "prop", sprite: "none", label: "The Horse Fair", "on": "·"}
+  "蘄": {kind: "prop", sprite: "none", label: "A round house of rammed earth", "on": "·"}
+  "蘅": {kind: "prop", sprite: "none", label: "The Voices' Chapel", "on": "·"}
+  "蘆": {kind: "prop", sprite: "ed_hall", label: "The Horse Fair", "on": "·"}
+  "蘇": {kind: "enter", location: "edhavab_yard", label: "The Horse Fair", "on": "·", town: "edhavab"}
+  "蘈": {kind: "prop", sprite: "none", label: "The Horse Fair", signFor: "edhavab_yard", "on": "·"}
+  "蘉": {kind: "prop", sprite: "ed_house_s_2", label: "A round house of rammed earth", "on": "·"}
+  "蘊": {kind: "prop", sprite: "ed_house_s", label: "A round house of rammed earth", "on": "·"}
+  "蘋": {kind: "prop", sprite: "ed_house_s_1", label: "A round house of rammed earth", "on": "·"}
+  "蘌": {kind: "prop", sprite: "ed_shrine", label: "The Voices' Chapel", "on": "·"}
+  "蘍": {kind: "enter", location: "edhavab_temple", label: "The Voices' Chapel", "on": "·", town: "edhavab"}
+  "蘎": {kind: "prop", sprite: "none", label: "The Voices' Chapel", signFor: "edhavab_temple", "on": "·"}
+  "蘏": {kind: "npc", npc: "edhavab_08_sarmoglo", label: "Sarmoglo, rider", "on": "·"}
+  "蘐": {kind: "npc", npc: "edhavab_06_shamra", label: "Shamra, rider", "on": "·"}
+  "蘑": {kind: "npc", npc: "edhavab_07_arizil", label: "Arizil, rider", "on": "+"}
+  "蘒": {kind: "npc", npc: "edhavab_09_daapm", label: "Daapm, voice", "on": "+"}
+  "蘓": {kind: "prop", sprite: "none", label: "The lizard fortress", "on": "·"}
+  "蘔": {kind: "prop", sprite: "ed_wall_h_lc", label: "The lizard fortress", "on": "·"}
+  "蘕": {kind: "prop", sprite: "ed_wall_h_m", label: "The lizard fortress", "on": "·"}
+  "蘖": {kind: "prop", sprite: "ed_wall_h_s", label: "The lizard fortress", "on": "·"}
+  "蘗": {kind: "prop", sprite: "ed_wall_h_rc", label: "The lizard fortress", "on": "·"}
+  "蘘": {kind: "prop", sprite: "ed_wall_v_m", label: "The lizard fortress", "on": "·"}
+  "蘙": {kind: "prop", sprite: "none", label: "The chambers of the Foundation Folk", "on": "·"}
+  "蘚": {kind: "prop", sprite: "none", label: "The First Speaker's house, cut into the wall", "on": "·"}
+  "蘛": {kind: "prop", sprite: "none", label: "The Glass Kilns", "on": "·"}
   "蘜": {kind: "prop", sprite: "ed_office", label: "The chambers of the Foundation Folk", "on": "·"}
-  "蘝": {kind: "prop", sprite: "ed_house_m_2", label: "The First Speaker's house, cut into the wall", "on": "·"}
-  "蘞": {kind: "prop", sprite: "ed_hall", label: "The Glass Kilns", "on": "·"}
+  "蘝": {kind: "prop", sprite: "ed_house_m", label: "The First Speaker's house, cut into the wall", "on": "·"}
+  "蘞": {kind: "prop", sprite: "ed_shed", label: "The Glass Kilns", "on": "·"}
   "蘟": {kind: "enter", location: "edhavab_market", label: "The Glass Kilns", "on": "·", town: "edhavab"}
   "蘠": {kind: "prop", sprite: "none", label: "The Glass Kilns", signFor: "edhavab_market", "on": "·"}
-  "蘡": {kind: "npc", npc: "edhavab_10_enozema", label: "Enozema, foundation elder", "on": ","}
-  "蘢": {kind: "prop", sprite: "lz_brazier", label: "A glass kiln, smoking", "on": "·"}
-  "蘣": {kind: "npc", npc: "edhavab_05_jamhat", label: "Jamhat, speaker", "on": "·"}
-  "蘤": {kind: "npc", npc: "edhavab_03_moelora", label: "Moelora, glassblower", services: {place: "edhavab", location: "edhavab_market"}, "on": "·"}
-  "蘥": {kind: "npc", npc: "edhavab_02_naarlo", label: "Naarlo, glassblower", services: {place: "edhavab", location: "edhavab_market"}, "on": "·"}
+  "蘡": {kind: "npc", npc: "edhavab_10_mulo", label: "Mulo, foundation elder", "on": ","}
+  "蘢": {kind: "npc", npc: "edhavab_03_naastir", label: "Naastir, glassblower", services: {place: "edhavab", location: "edhavab_market"}, "on": "+"}
+  "蘣": {kind: "prop", sprite: "lz_brazier", label: "A glass kiln, smoking", "on": "+"}
+  "蘤": {kind: "npc", npc: "edhavab_04_avar", label: "Avar, speaker", "on": ","}
+  "蘥": {kind: "npc", npc: "edhavab_02_tarat", label: "Tarat, glassblower", services: {place: "edhavab", location: "edhavab_market"}, "on": "·"}
   "蘦": {kind: "prop", sprite: "lz_stele", label: "One of the Stones, the Speakers' seats", "on": ","}
-  "蘧": {kind: "npc", npc: "edhavab_04_betir", label: "Betir, speaker", "on": ","}
-  "蘨": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
+  "蘧": {kind: "npc", npc: "edhavab_05_amoglo", label: "Amoglo, speaker", "on": ","}
+  "蘨": {kind: "prop", sprite: "lz_brazier", label: "A glass kiln, smoking", "on": "·"}
   "蘩": {kind: "prop", sprite: "none", label: "A kiln shed", "on": "·"}
-  "蘪": {kind: "prop", sprite: "ed_house_s", label: "A round house under felt and turf", "on": "·"}
+  "蘪": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
   "蘫": {kind: "prop", sprite: "hu_lantern_post", label: "A bottle-glass lantern", "on": "·"}
-  "蘬": {kind: "prop", sprite: "ed_shed_1", label: "A kiln shed", "on": "·"}
-  "蘭": {kind: "prop", sprite: "ed_wall_h_l", label: "The lizard fortress", "on": "·"}
-  "蘮": {kind: "prop", sprite: "ed_tower", label: "A gate tower", "on": "·"}
-  "蘯": {kind: "npc", npc: "edhavab_12_jamvar", label: "Jamvar, townsfolk", "on": "·"}
-  "蘰": {kind: "prop", sprite: "ed_wall_h_r", label: "The lizard fortress", "on": "·"}
-  "蘱": {kind: "npc", npc: "edhavab_15_farra", label: "Farra, townsfolk", "on": "·"}
-  "蘲": {kind: "npc", npc: "edhavab_14_naastir", label: "Naastir, townsfolk", "on": "·"}
-  "蘳": {kind: "prop", sprite: "lz_serpent_statue", label: "A plastered lizard face, fallen from the fortress gate", "on": "·"}
-  "蘴": {kind: "npc", npc: "edhavab_11_shamrat", label: "Shamrat, townsfolk", "on": "·"}
-  "蘵": {kind: "prop", sprite: "none", label: "The Writing House", "on": "·"}
-  "蘶": {kind: "prop", sprite: "none", label: "The House of Rememberers", "on": "·"}
-  "蘷": {kind: "prop", sprite: "none", label: "The Quorum", "on": "·"}
-  "蘸": {kind: "prop", sprite: "ed_office", label: "The Writing House", "on": "·"}
-  "蘹": {kind: "enter", location: "council_hall", label: "The Writing House", "on": "·", town: "edhavab"}
-  "蘺": {kind: "prop", sprite: "none", label: "The Writing House", signFor: "council_hall", "on": "·"}
-  "蘻": {kind: "prop", sprite: "ed_hall", label: "The House of Rememberers", "on": "·"}
-  "蘼": {kind: "prop", sprite: "ed_inn", label: "The Quorum", "on": "·"}
-  "蘽": {kind: "enter", location: "edhavab_inn", label: "The Quorum", "on": "·", town: "edhavab"}
-  "蘾": {kind: "prop", sprite: "none", label: "The Quorum", signFor: "edhavab_inn", "on": "·"}
-  "蘿": {kind: "npc", npc: "edhavab_13_maylo", label: "Maylo, townsfolk", "on": "·"}
+  "蘬": {kind: "prop", sprite: "ed_shed", label: "A kiln shed", "on": "·"}
+  "蘭": {kind: "npc", npc: "edhavab_11_naashra", label: "Naashra, townsfolk", "on": "·"}
+  "蘮": {kind: "npc", npc: "edhavab_15_daapzil", label: "Daapzil, townsfolk", "on": "+"}
+  "蘯": {kind: "prop", sprite: "ed_wall_h_lb", label: "The lizard fortress", "on": "+"}
+  "蘰": {kind: "prop", sprite: "ed_wall_h_m", label: "The lizard fortress", "on": "+"}
+  "蘱": {kind: "prop", sprite: "ed_wall_h_s", label: "The lizard fortress", "on": "+"}
+  "蘲": {kind: "prop", sprite: "ed_tower", label: "A gate tower", "on": "+"}
+  "蘳": {kind: "prop", sprite: "none", label: "A gate tower", "on": "+"}
+  "蘴": {kind: "prop", sprite: "ed_wall_g3", solid: false, label: "The gate", "on": "+"}
+  "蘵": {kind: "prop", sprite: "ed_wall_h_rb", label: "The lizard fortress", "on": "+"}
+  "蘶": {kind: "npc", npc: "edhavab_14_iriv", label: "Iriv, townsfolk", "on": "·"}
+  "蘷": {kind: "prop", sprite: "lz_serpent_statue", label: "A plastered lizard face, fallen from the fortress gate", "on": "·"}
+  "蘸": {kind: "npc", npc: "edhavab_13_betir", label: "Betir, townsfolk", "on": "·"}
+  "蘹": {kind: "prop", sprite: "none", label: "The Writing House", "on": "·"}
+  "蘺": {kind: "prop", sprite: "none", label: "The House of Rememberers", "on": "·"}
+  "蘻": {kind: "prop", sprite: "none", label: "The Quorum", "on": "·"}
+  "蘼": {kind: "npc", npc: "edhavab_12_moemoglo", label: "Moemoglo, townsfolk", "on": "·"}
+  "蘽": {kind: "prop", sprite: "ed_office", label: "The Writing House", "on": "·"}
+  "蘾": {kind: "enter", location: "council_hall", label: "The Writing House", "on": "·", town: "edhavab"}
+  "蘿": {kind: "prop", sprite: "none", label: "The Writing House", signFor: "council_hall", "on": "·"}
+  "虀": {kind: "prop", sprite: "ed_hall", label: "The House of Rememberers", "on": "·"}
+  "虁": {kind: "prop", sprite: "ed_inn", label: "The Quorum", "on": "·"}
+  "虂": {kind: "enter", location: "edhavab_inn", label: "The Quorum", "on": "·", town: "edhavab"}
+  "虃": {kind: "prop", sprite: "none", label: "The Quorum", signFor: "edhavab_inn", "on": "·"}
+  "虄": {kind: "prop", sprite: "hu_lantern_post", label: "A bottle-glass lantern", "on": "+"}

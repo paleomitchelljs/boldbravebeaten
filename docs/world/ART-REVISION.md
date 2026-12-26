@@ -24,8 +24,9 @@ The user's rulings (2026-12-20):
 
 ## State (2026-12-26)
 Any two dry grounds meet: each has a `clean` sheet, its own fill with a transparent outside, so no pair needs its own art
-(replaces G1-G3, T2, T6). Every ground has a cliff of its own rock. Isdi is the pilot for walls and buildings: **the user looks,
-then the roll-out** (7 wall materials, buildings by culture, village houses). 924 of 2500 spent.
+(replaces G1-G3, T2, T6). No ground edge in the open world lacks a sheet (`seams.js` 0 of 51,318). Every ground has a cliff of its own rock. All nine plan
+towns have whole-picture buildings, figure-size doors, open ground round every house, and walls of one stone (the user's go-ahead
+2026-12-26, from Isdi's pilot). 1195 of 2500 spent (balance 8805, stop 7500). Next: the villages (V).
 
 ## Diagnosis (2026-12-20)
 Measured by one-off scripts over `data/outdoors.yaml` and the w1 sheets; T1 makes them a tool.
@@ -59,10 +60,10 @@ State: open, doing, done, dropped (reason in Log).
 ### T: ground seams, free (code and data; from 2026-12-24)
 | # | Item | State |
 |---|---|---|
-| T1 | `tools/seams.js`: per open place, sheetless ground pairs (count, squares) and the grounds-per-view census (11x16; median, p90, max, worst views). In `validate.js` as a warning; an error once T and G are done | done; the `validate.js` warning open |
+| T1 | `tools/seams.js`: per open place, sheetless ground pairs (count, squares) and the grounds-per-view census (11x16; median, p90, max, worst views). In `validate.js` as a warning; an error once T and G are done | done; `validate.js` warns |
 | T2 | Worldgen refuses a plan type whose grounds (fill, patch, road, yard) include a pair with no sheet; the message names the pair. Lands with G1 and G2, when the five types pass | dropped (clean sheets: any pair meets) |
-| T3 | Sites on the fill: a village's and a town's outside ground is its type's fill; grass only inside a town's walls or as a yard the site asks for (`town.yard`). Site outline rounded by noise, not a box. Lands with G2 (roads over each fill), so no new seam appears | open |
-| T4 | Region leftovers to the plan: stamped open squares, PLAIN, hills (`hill` by type, done for some) and woods' floor take the plan type's grounds | open |
+| T3 | Sites on the fill: a village's and a town's outside ground is its type's fill; grass only inside a town's walls or as a yard the site asks for (`town.yard`). Site outline rounded by noise, not a box. Lands with G2 (roads over each fill), so no new seam appears | done 2026-12-26 (plan towns; villages with V5) |
+| T4 | Region leftovers to the plan: stamped open squares, PLAIN, hills (`hill` by type, done for some) and woods' floor take the plan type's grounds | done 2026-12-26 |
 | T5 | Patch shape: after `pick`, close then open (3x3, two passes) on each patch mask; drop patches under `minPatch`; patches clear of roads by 2 (so road meets fill only) | done; clear of roads open |
 | T6 | Road ground by type (`plan.types.<t>.road`): the road letter whose sheet is over the fill. Lands with G2 | dropped (the road has a clean sheet) |
 | T7 | Re-census, shots at the bz_8_9 spots and `spots.txt`; send the user before and after | done 2026-12-26 |
@@ -153,3 +154,5 @@ The user, 2026-12-26: ≤ 2500 (stop at balance 7500), no character or NPC sprit
 | 2026-12-26 | Isdi's doors 10-20% smaller (the user); in all 9 plan towns the marker in each doorway moved to the wall beside it; notice board, votive candles and training post for bounties, healers and trainers; Isdi's keeps are entered where their door is drawn | 6 | 9 views viewed |
 | 2026-12-26 | The user's third note: markers out on the ground in all 9 plan towns; wall between doors and windows (timber house, 2 cottages, smithy, cathedral); inn's chimney and smithy's eaves whole; seams mended on 7 more; hall's door a plain round arch | 0 | all 16 pictures at 3-6x, 7 views viewed |
 | 2026-12-26 | The user's fourth note: shadows from the wall's foot; no building against a wall or another in any of the 9 plan towns (7 re-laid by the rule, Moelra's streets moved a row); quick taps no longer zoom the page (`Bits.padTap`, `touch-action`). Also Isdi's shrine placed, its kings in stone (were the temple's lizard), Zhomelonga's buildings listed once | 2 | 12 views and a phone emulation viewed; zoom itself not tried on a phone |
+| 2026-12-26 | Roll-out (the user's go-ahead): 8 towns given Isdi's work: ~60 whole pictures, 7 wall stones, doors, markers, open ground round every house, Zhomelonga's pyramid from its own kit, trodden yards with frayed outlines, no two alike side by side. | 271 | all nine towns viewed whole |
+| 2026-12-26 | Ground: clean sheets for glass, mangrove, rocks, a rubble ground; sea, shoals and reeds are soft tints over one moving water; fort, Muulautlu, forest and canopy walls lost the fringe of their old ground; cliff shadows start at the drawn foot; ferries land where open water lies south, barge on the water; map planning 2.5 times faster, same result | 0 | 26 views viewed |

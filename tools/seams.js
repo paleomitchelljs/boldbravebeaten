@@ -14,7 +14,7 @@ const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i
 const has = (k) => { const i = argv.indexOf(k); return i >= 0 ? !!argv.splice(i, 1) : false; };
 function census(G, places, o = {}) {
   const Tm = G.UI.Tilemap, GROUND = G.CONFIG.game.ground;
-  const VW = 16, VH = 11, pairs = {}, views = [], per = {}; let edges = 0, bad = 0;
+  const VW = 16, VH = 11, pairs = {}, views = [], per = {}; let edges = 0, bad = 0; const bare = {};   // bare: grounds with no terrain in the tileset (a flat colour)
   for (const [id, pl] of Object.entries(places)) {
     if (!pl.map || !pl.look || !pl.look.tileset) continue;
     const ts = Tm.tileset(pl.look.tileset), W = pl.map[0].length, H = pl.map.length;
@@ -24,7 +24,7 @@ function census(G, places, o = {}) {
       let gr = GROUND[ch]; const d = (pl.legend || {})[ch];
       if (d) gr = GROUND[d.on] || null;
       if (gr && gr.under) gr = GROUND[gr.under] || null;
-      const t = gr && ts.terrains[gr.tile]; return (memo[ch] = t ? (t.as || t.name) : null); };
+      const t = gr && ts.terrains[gr.tile]; if (gr && gr.tile && !t && !gr.rise) (bare[gr.tile] = bare[gr.tile] || new Set()).add(id); return (memo[ch] = t ? (t.as || t.name) : null); };
     const rows = pl.map.map((r) => [...r].map(letter)), at = (x, y) => (rows[y] || [])[x];
     const flat = (n) => { const t = n && ts.terrains[n]; return t && (o.cliffs || (!t.cliffTiles && !t.anim)) ? t : null; };
     const joins = (a, b) => { const hi = a.rank > b.rank ? a : b, lo = hi === a ? b : a; if (hi.cleanSheet) return true; const w = ts.raw.wet || []; if (w.includes(a.name) || w.includes(b.name)) return hi.sheets.some((s) => w.includes(s.over) && s.cut); return a.sheets.some((s) => s.over === b.name) || b.sheets.some((s) => s.over === a.name); };
@@ -44,7 +44,7 @@ function census(G, places, o = {}) {
   }
   views.sort((a, b) => b.n - a.n);
   const q = (f) => (views.length ? views[Math.floor((views.length - 1) * (1 - f))].n : 0);
-  return { edges, bad, pairs: Object.entries(pairs).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => ({ pair: k, n: v.n, eg: v.eg })), per, views: { median: q(0.5), p90: q(0.9), max: q(1), worst: views.slice(0, 8) } };
+  return { edges, bad, bare: Object.entries(bare).map(([n, ids]) => `${n} (${[...ids].slice(0, 3).join(', ')})`), pairs: Object.entries(pairs).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => ({ pair: k, n: v.n, eg: v.eg })), per, views: { median: q(0.5), p90: q(0.9), max: q(1), worst: views.slice(0, 8) } };
 }
 module.exports = { census };
 if (require.main === module) {
@@ -57,6 +57,7 @@ if (require.main === module) {
   if (json) console.log(JSON.stringify(c, null, 1));
   else {
     console.log(`${c.bad} of ${c.edges} ground edges have no sheet for their pair (${Math.round(100 * c.bad / (c.edges || 1))}%), ${c.pairs.length} pairs`);
+    if (c.bare.length) console.log(`no terrain in the tileset, drawn a flat colour: ${c.bare.join('; ')}`);
     for (const p of c.pairs.slice(0, top)) console.log(`  ${String(p.n).padStart(5)}  ${p.pair}  e.g. ${p.eg.join('  ')}`);
     console.log(`grounds a view (16x11): median ${c.views.median}, p90 ${c.views.p90}, max ${c.views.max}`);
     for (const v of c.views.worst) console.log(`  ${v.n}  ${v.id} ${v.x},${v.y}  ${v.s.join(' ')}`);

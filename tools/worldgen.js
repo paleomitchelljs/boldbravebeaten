@@ -3,7 +3,7 @@
 // one place per land slot of a grid laid over the raster, every walkable square that meets one across a shared edge a
 // way across, the layout's sites stamped on, roads between them, and the places written to data/outdoors.yaml.
 // It also writes a gap report (what the art still lacks) beside the layout.
-//   node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json] [--out data/outdoors.yaml]
+//   node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json] [--out data/outdoors.yaml] [--census]
 // The world named by the layout is content: this tool names none.
 //
 // Every place draws from one tileset, so land runs on across a place's edge as it lies: each square's ground is its
@@ -692,7 +692,10 @@ for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (dx || dy) 
   }
 }
 const chOf = (i, k) => RG[REG[i]].chars[k] || RG[REG[i]].chars.ground;
-const groundCh = (i) => RG[REG[i]].chars.ground;
+const regionCh = (i) => RG[REG[i]].chars.ground;
+// Plain ground: the square's plan type's fill (T3, T4 of ART-REVISION.md: never the region's grass back on the lava), else its region's.
+const planOf = (i) => (PLAN && PLANT[i] >= 0 ? PLAN.types[PTYPES[PLANT[i]]] : null);
+const groundCh = (i) => { const T = planOf(i); return T ? T.fill[1] : regionCh(i); };
 function letter(i, gx, gy) {
   const k = CLS[i];
   if (RIM[i]) return RG[REG[i]].chars.rim;
@@ -1178,7 +1181,7 @@ function stampSite(s) {
   // letters that land there).
   const legendIn = (zz, k) => { const lgz = (legendOf[zz.key] = legendOf[zz.key] || {}), d = (s.legend || {})[k]; if (!d) return lgz;
     // (The same entry may stand on another ground where an earlier mark of it set `·` to its own.)
-    const same = (a, b) => JSON.stringify({ ...a, on: 0 }) === JSON.stringify({ ...b, on: 0 }) && (a.on === b.on || a.on === '·' || b.on === '·');
+    const same = (a, b) => JSON.stringify({ ...a, on: 0 }) === JSON.stringify({ ...b, on: 0 }) && (a.on === b.on || ['·', '+'].includes(a.on) || ['·', '+'].includes(b.on));
     if (lgz[k] && !same(lgz[k], d)) throw new Error(`site ${s.id}: legend "${k}" is taken in ${zz.id}`);
     if (!lgz[k]) lgz[k] = { ...d }; zz.encounters = Object.assign(zz.encounters || {}, s.encounters || {}); return lgz; };
   const stamp = s.maze ? makeMaze(s.maze) : s.stamp;
@@ -1208,16 +1211,25 @@ function stampSite(s) {
     }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (st[y][x] !== ' ') OWNER[I(x0 + x, y0 + y)] = s.id;
     fitLand(s, x0, y0, w, h, st);
+    // `·` is one ground over the whole site: `yard` (the site's or its town's), else the fill most of its squares have.
+    const most = {}; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (st[y][x] !== ' ') { const g = groundCh(I(x0 + x, y0 + y)); most[g] = (most[g] || 0) + 1; }
+    const yard = s.yard || (s.town && s.town.yard) || (Object.entries(most).sort((a, b) => b[1] - a[1])[0] || [])[0];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const gx = x0 + x, gy = y0 + y, i = I(gx, gy), zz = zoneAt(gx, gy);
       let c = st[y][x]; if (c === ' ') continue;
       const lgz = legendIn(zz, c);
-      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: groundCh(i) });
+      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: yard });
       if (lgz[c] && lgz[c].on === '+') { lgz[c] = Object.assign({}, lgz[c], { on: s.street || chOf(i, 'road') }); CLS[i] = 'road'; }
       if (c === '+') { c = s.street || chOf(i, 'road'); anchors.push([gx, gy]); CLS[i] = 'road'; }   // `street`: the town's paving
-      else if (c === '·') c = groundCh(i);
-      if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: zz.id, at: [gx - zz.c * N, gy - zz.r * N] }); c = groundCh(i); }
+      else if (c === '·') c = yard;
+      // Past a town's walls its lawns and yards run out raggedly into the land's own ground, not to a ruled line.
+      if (s.town && s.town.plan && !lgz[c] && c !== s.street && walkCh(c) && c !== '=') {
+        const d = Math.min(x, w - 1 - x, y, h - 1 - y);
+        if (d < 4 && d < 4.5 * vnoise(gx / 2.6, gy / 2.6, 87) - 0.6) c = groundCh(i);
+      }
+      if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: zz.id, at: [gx - zz.c * N, gy - zz.r * N] }); c = yard; }
       CH[i] = c; FIX[i] = 1;
+      if (['lake', 'ocean', 'river', 'stream', 'swamp'].includes(CLS[i]) && !lgz[c] && c !== '=' && walkCh(c) && !wetCh(c)) CLS[i] = 'ground';   // dry ground laid over water is land (a ferry landed at one)
     }
   }
   for (const m of s.marks || []) { const gx = s.g[0] + m.at[0], gy = s.g[1] + m.at[1]; CH[I(gx, gy)] = m.char; FIX[I(gx, gy)] = 1; anchors.push([gx, gy]);
@@ -1230,9 +1242,9 @@ function stampSite(s) {
   if (cv) {
     for (const [gx, gy, c, litter] of cv.placed) {
       const i = I(gx, gy);
-      if (litter && CH[i] !== groundCh(i)) continue;
+      if (litter && CH[i] !== regionCh(i)) continue;          // (a canyon's floor is its region's, whatever the plan)
       const lgz = legendIn(zoneAt(gx, gy), c);
-      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: groundCh(i) });
+      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: regionCh(i) });
       CH[i] = c; FIX[i] = 1;
     }
     anchors.push(...cv.mouths);
@@ -1534,7 +1546,7 @@ if (PLAN) {
     if (k === 'woods') { CH[i] = T.fill[1]; continue; }
     if (PLAIN[i]) { if (OPEN.has(k) || k === 'hill' || WET.has(k)) fill(); continue; }
     if ((k === 'sand' && COAST[i] <= 2) || (k === 'dune' && COAST[i] <= 6)) continue;
-    if (k === 'hill') { if (T.hill === 'fill') fill(); else CH[i] = T.hill || chOf(i, k); continue; }
+    if (k === 'hill') { if (T.hill === 'fill') fill(); else CH[i] = T.hill || RG[T.region].chars.hill; continue; }
     if (OPEN.has(k) || (!T.wet && WET.has(k))) pick();
     else if (WET.has(k)) CH[i] = chOf(i, k);
   }
@@ -1653,15 +1665,27 @@ for (const s of sites) for (const t of s.road || []) {
 
 // ---- Ferries: a landing at each end (a `stairs` to the other's place, arriving on its landing); OVERWORLD.md §4 -------
 const WATER = new Set(['river', 'lake', 'ocean']);
+// Open water, not a pool in the swamp: 60 squares or more in one piece.
+const poolSize = new Map();
+const openWater = (x, y) => {
+  if (!zoneAt(x, y) || !WATER.has(CLS[I(x, y)])) return false;
+  if (!poolSize.has(I(x, y))) {
+    const q = [I(x, y)], seen = new Set(q);
+    for (let h = 0; h < q.length; h++) { const cx = q[h] % GW, cy = Math.floor(q[h] / GW); for (const [dx, dy] of NEAR4) { const j = I(cx + dx, cy + dy); if (!seen.has(j) && zoneAt(cx + dx, cy + dy) && WATER.has(CLS[j])) { seen.add(j); q.push(j); } } }
+    for (const j of q) poolSize.set(j, q.length);
+  }
+  return poolSize.get(I(x, y)) >= 60;
+};
 for (const f of L.ferries || []) {
   const ends = f.ends.map((id, k) => {
     const s = siteById[id]; if (!s) throw new Error(`ferry: unknown site ${id}`);
-    // The walkable square nearest the site, outside every stamp, with water beside it.
+    // The walkable square nearest the site, outside every stamp, with open water south of it: the barge's picture is a
+    // dock with the boat below, so it hangs over the water (`lift`).
     const seen = new Set(), q = siteAnchor[id].map(([x, y]) => I(x, y));
     for (const i of q) seen.add(i);
     for (let h = 0; h < q.length; h++) {
       const i = q[h], x = i % GW, y = Math.floor(i / GW);
-      if (!FIX[i] && walk(x, y) && !isLegend(x, y) && CLS[i] !== 'road' && NEAR4.some(([dx, dy]) => WATER.has(CLS[I(x + dx, y + dy)]))) return { s, i, x, y, z: zoneAt(x, y), ch: f.letters[k] };
+      if (!FIX[i] && walk(x, y) && !isLegend(x, y) && x % N && y % N && x % N < N - 1 && y % N < N - 1 && CLS[i] !== 'road' && [[0, 1], [-1, 1], [1, 1], [0, 2], [-1, 2], [1, 2]].every(([dx, dy]) => openWater(x + dx, y + dy) && !FIX[I(x + dx, y + dy)])) return { s, i, x, y, z: zoneAt(x, y), ch: f.letters[k] };
       for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy, j = I(nx, ny); if (!seen.has(j) && zoneAt(nx, ny) && (walk(nx, ny) || FIX[j])) { seen.add(j); q.push(j); } }
     }
     throw new Error(`ferry: no landing by water near ${id}`);
@@ -1669,10 +1693,19 @@ for (const f of L.ferries || []) {
   ends.forEach((e, k) => {
     const o = ends[1 - k], lg = (legendOf[e.z.key] = legendOf[e.z.key] || {});
     if (lg[e.ch]) throw new Error(`ferry: the letter ${e.ch} is taken in ${e.z.id}`);
-    lg[e.ch] = { kind: 'stairs', to: o.z.id, at: o.ch, sprite: f.sprite, label: f.label, on: CH[e.i] };
+    lg[e.ch] = { kind: 'stairs', to: o.z.id, at: o.ch, sprite: f.sprite, lift: f.lift, label: f.label, on: CH[e.i] };
     CH[e.i] = e.ch; FIX[e.i] = 1;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx || dy) FIX[I(e.x + dx, e.y + dy)] = FIX[I(e.x + dx, e.y + dy)] || 1;   // no tree in the landing's way
     console.log(`ferry: ${e.s.id} landing ${e.z.id} [${e.x % N},${e.y % N}]`);
   });
+}
+
+// ---- A lone stream square in the swamp (blue in the green water) is marsh -----------------------------------------------
+for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+  const i = I(gx, gy);
+  if (CH[i] !== '_' || FIX[i] || !zoneAt(gx, gy)) continue;
+  const near = NEAR4.map(([dx, dy]) => CH[I(gx + dx, gy + dy)]);
+  if (near.includes('≋') && !near.some((c) => c === '_' || c === '~')) CH[i] = '≈';
 }
 
 // ---- Dry buffers (ART-IMPROVEMENT.md G5) -------------------------------------------------------------------------------
@@ -2292,7 +2325,7 @@ for (let i = 0; i < GW * GH; i++) {
 // record; the explore screen names the site the party stands in.
 for (const s of sites) {
   if (!s.origin || !s.size) continue;
-  const name = s.name || (s.town && s.town.record ? townRecord(s.town.record).name : null);
+  const rec = (s.town && s.town.record) || s.planTown, name = s.name || (rec ? townRecord(rec).name : null);
   if (!name) continue;
   const [x0, y0] = s.origin, [w, h] = s.size;
   for (const z of Object.values(zones)) {
@@ -2372,6 +2405,25 @@ const unnamed = [];
   }
 }
 for (const z of Object.values(zones)) for (const d of Object.values(legendOf[z.key] || {})) if (d.label && d.label.includes('{{name:')) d.label = d.label.replace(/\{\{name:([0-9,]+)\}\}/, (_, k) => zones[k].name);
+
+// ---- Census: the open ground that is neither its plan type's fill nor its patch (ART-REVISION.md T3, T4) -------------------------
+if (PLAN && argv.includes('--census')) {
+  const n = {}, eg = {}, tot = {};
+  for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+    const i = I(gx, gy), t = PLANT[i], z = zoneAt(gx, gy); if (t < 0 || !z) continue;
+    const T = PLAN.types[PTYPES[t]], lg = (legendOf[z.key] || {})[CH[i]], ch = lg ? lg.on || '.' : CH[i], G1 = GROUND[ch];
+    if (!G1 || G1.wall || G1.walk === false || WATER.has(CLS[i]) || ['road', 'bridge', 'ford'].includes(CLS[i])) continue;
+    tot[PTYPES[t]] = (tot[PTYPES[t]] || 0) + 1;
+    if (ch === T.fill[1] || (T.patch && ch === T.patch[1]) || ch === T.hill) continue;
+    const k = `${PTYPES[t]} ${ch} ${G1.name} (${CLS[i]}${OWNER[i] ? ', site' : FIX[i] ? ', set' : ''}${PLAIN[i] ? ', margin' : ''})`;
+    n[k] = (n[k] || 0) + 1; (eg[k] = eg[k] || []).push(`${z.id}:${gx % N},${gy % N}`);
+  }
+  const own = {}; for (let i = 0; i < GW * GH; i++) { const T = OWNER[i] && planOf(i), z = T && zoneAt(i % GW, Math.floor(i / GW)); if (!z) continue; const lg = (legendOf[z.key] || {})[CH[i]], ch = lg ? lg.on || '.' : CH[i]; if (ch === ',' && T.fill[1] !== ',') own[OWNER[i]] = (own[OWNER[i]] || 0) + 1; }
+  console.log('census: grass laid by a site off the grassland: ' + Object.entries(own).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', '));
+  const all = Object.values(n).reduce((a, b) => a + b, 0), of = Object.values(tot).reduce((a, b) => a + b, 0);
+  console.log(`census: ${all} of ${of} open squares off their type's fill and patch (${Math.round(100 * all / of)}%)`);
+  for (const [k, v] of Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 70)) console.log(`  ${String(v).padStart(6)}  ${k}  ${eg[k][0]} ${eg[k][eg[k].length >> 1]}`);
+}
 
 // ---- Write ----------------------------------------------------------------------------------------------------------------
 const q = (s) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';

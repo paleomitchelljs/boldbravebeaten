@@ -6,7 +6,9 @@
  "kits": {
   "froglok_basalt": {
    "dir": "assets/wip/cities/froglok/basalt2/z",
-   "windows": "slit"
+   "windows": "slit",
+   "wallset": "assets/wip/rev/sheets/wall-froglok.png",
+   "wallgain": 1.25
   },
   "froglok_civic": {
    "dir": "assets/wip/cities/froglok/civic/z",
@@ -17,7 +19,325 @@
    "windows": "slit"
   }
  },
- "pictures": {},
+ "pictures": {
+  "fr_throne": {
+   "src": "assets/wip/rev/objects/fr-throne.png",
+   "door": [
+    130,
+    207
+   ],
+   "add": 12,
+   "doorband": [
+    9,
+    28
+   ],
+   "wallband": [
+    76,
+    88
+   ],
+   "mend": [
+    [
+     129,
+     131,
+     27,
+     34,
+     "0d1418"
+    ],
+    [
+     131,
+     140,
+     26,
+     28,
+     "dfb055"
+    ]
+   ]
+  },
+  "fr_inn": {
+   "src": "assets/wip/rev/objects/fr-inn.png",
+   "door": [
+    92,
+    159
+   ],
+   "add": 18,
+   "doorband": [
+    8,
+    19
+   ],
+   "wallband": [
+    3,
+    22
+   ]
+  },
+  "fr_hall": {
+   "src": "assets/wip/rev/objects/fr-hall.png",
+   "erase": [
+    [
+     0,
+     180,
+     18,
+     254
+    ],
+    [
+     248,
+     180,
+     264,
+     254
+    ]
+   ],
+   "copy": [
+    [
+     46,
+     68,
+     36,
+     40,
+     30,
+     36
+    ],
+    [
+     46,
+     68,
+     22,
+     36,
+     30
+    ],
+    [
+     18,
+     30,
+     54,
+     68,
+     18,
+     22
+    ]
+   ],
+   "foot": 22,
+   "door": [
+    87,
+    175
+   ],
+   "add": -10,
+   "doorband": [
+    66,
+    98
+   ],
+   "wallband": [
+    54,
+    76
+   ]
+  },
+  "fr_shrine": {
+   "src": "assets/wip/rev/objects/fr-shrine2-a.png",
+   "base": [
+    [
+     0,
+     125
+    ],
+    [
+     59,
+     120
+    ],
+    [
+     59,
+     64
+    ],
+    [
+     104,
+     42
+    ],
+    [
+     118,
+     44
+    ],
+    [
+     165,
+     44
+    ],
+    [
+     176,
+     42
+    ],
+    [
+     225,
+     64
+    ],
+    [
+     225,
+     120
+    ],
+    [
+     284,
+     125
+    ]
+   ],
+   "bow": [
+    11,
+    178
+   ],
+   "door": [
+    67,
+    121
+   ],
+   "add": 14,
+   "doorband": [
+    8,
+    28
+   ],
+   "wallband": [
+    4,
+    60
+   ]
+  },
+  "fr_office": {
+   "src": "assets/wip/rev/objects/fr-office.png",
+   "erase": [
+    [
+     0,
+     143,
+     8,
+     243
+    ],
+    [
+     238,
+     143,
+     246,
+     243
+    ]
+   ],
+   "foot": 20,
+   "door": [
+    85,
+    157
+   ],
+   "add": 17,
+   "doorband": [
+    58,
+    74
+   ],
+   "wallband": [
+    32,
+    46
+   ]
+  },
+  "fr_hut": {
+   "src": "assets/wip/rev/objects/fr-hut2-a.png",
+   "door": [
+    53,
+    116
+   ],
+   "add": 24,
+   "doorband": [
+    36,
+    48
+   ],
+   "wallband": [
+    24,
+    50
+   ]
+  },
+  "fr_house_braced": {
+   "src": "assets/wip/rev/objects/fr-house_b2-a.png",
+   "door": [
+    61,
+    131
+   ],
+   "add": 26,
+   "doorband": [
+    34,
+    48
+   ],
+   "wallband": [
+    5,
+    17
+   ]
+  },
+  "fr_house_round": {
+   "src": "assets/wip/rev/objects/fr-house_a2-a.png",
+   "erase": [
+    [
+     0,
+     167,
+     9,
+     229
+    ],
+    [
+     161,
+     167,
+     170,
+     229
+    ]
+   ],
+   "door": [
+    55,
+    115
+   ],
+   "add": 16,
+   "doorband": [
+    8,
+    26
+   ],
+   "wallband": [
+    5,
+    14
+   ]
+  },
+  "fr_house_bowed": {
+   "src": "assets/wip/rev/objects/fr-house_a2-b.png",
+   "reach": [
+    30,
+    137,
+    10,
+    60,
+    14,
+    32,
+    2
+   ],
+   "door": [
+    46,
+    118
+   ],
+   "add": 12,
+   "doorband": [
+    14,
+    32
+   ],
+   "wallband": [
+    6,
+    60
+   ]
+  },
+  "fr_house_stilt": {
+   "src": "assets/wip/rev/objects/fr-house_d2-b.png",
+   "copy": [
+    [
+     140,
+     156,
+     8,
+     22,
+     122
+    ]
+   ],
+   "erase": [
+    [
+     120,
+     216,
+     140,
+     224
+    ]
+   ],
+   "door": [
+    67,
+    122
+   ],
+   "add": 24,
+   "doorband": [
+    36,
+    48
+   ],
+   "wallband": [
+    40,
+    52
+   ]
+  }
+ },
  "doors": {
   "framed": {
    "src": "assets/wip/rev/objects/door-cot_white-b.png",
@@ -221,31 +541,152 @@
      "060404"
     ]
    }
+  },
+  "grand_slate": {
+   "src": "assets/wip/rev/objects/door-hall-e.png",
+   "clear": [
+    [
+     0,
+     19,
+     88,
+     110
+    ],
+    [
+     71,
+     90,
+     88,
+     110
+    ],
+    [
+     19,
+     40,
+     93,
+     110
+    ],
+    [
+     51,
+     71,
+     93,
+     110
+    ],
+    [
+     40,
+     51,
+     95,
+     110
+    ]
+   ],
+   "cols": [
+    [
+     24,
+     42,
+     -5
+    ],
+    [
+     53,
+     71,
+     -5
+    ]
+   ],
+   "rows": [
+    [
+     42,
+     62,
+     -12
+    ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "080c14",
+     "7e8f98",
+     "a9b9bd",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "080c14"
+    ],
+    "right": [
+     "080c14",
+     "46545f",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "46545f",
+     "080c14"
+    ]
+   }
+  },
+  "plank": {
+   "src": "assets/wip/rev/objects/mo-shanty_a2-a.png",
+   "crop": [
+    61,
+    129,
+    0,
+    84
+   ],
+   "clear": [
+    [
+     0,
+     2,
+     0,
+     75
+    ],
+    [
+     66,
+     68,
+     0,
+     75
+    ]
+   ]
   }
  },
  "sprites": {
-  "in_wall_h_l": {
+  "in_wall_h_lb": {
    "kit": "froglok_basalt",
-   "wall": "wall_h_l"
+   "wall": "wall_h_lb"
   },
   "in_wall_h_m": {
    "kit": "froglok_basalt",
    "wall": "wall_h_m"
   },
+  "in_wall_h_s": {
+   "kit": "froglok_basalt",
+   "wall": "wall_h_s"
+  },
   "in_wall_h_r": {
    "kit": "froglok_basalt",
    "wall": "wall_h_r"
+  },
+  "in_wall_h_l": {
+   "kit": "froglok_basalt",
+   "wall": "wall_h_l"
+  },
+  "in_wall_h_rb": {
+   "kit": "froglok_basalt",
+   "wall": "wall_h_rb"
+  },
+  "in_wall_g2": {
+   "kit": "froglok_basalt",
+   "wall": "wall_g2"
   },
   "in_tower": {
    "kit": "froglok_basalt",
    "w": 2,
    "d": 2,
    "door": "none",
-   "variant": 0
+   "variant": 0,
+   "of": "tower"
   },
-  "in_wall_v_n": {
+  "in_wall_h_lc": {
    "kit": "froglok_basalt",
-   "wall": "wall_v_n"
+   "wall": "wall_h_lc"
+  },
+  "in_wall_h_rc": {
+   "kit": "froglok_basalt",
+   "wall": "wall_h_rc"
   },
   "in_wall_v_m": {
    "kit": "froglok_basalt",
@@ -253,66 +694,83 @@
   },
   "in_throne": {
    "kit": "froglok_civic",
-   "w": 8,
+   "w": 5,
    "d": 3,
-   "door": "double",
-   "variant": 0
+   "door": "single",
+   "variant": 0,
+   "picture": "fr_throne"
   },
   "in_inn": {
    "kit": "froglok_reed",
-   "w": 6,
+   "w": 4,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "picture": "fr_inn"
   },
   "in_hall": {
    "kit": "froglok_civic",
-   "w": 6,
+   "w": 4,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "picture": "fr_hall"
   },
   "in_shrine": {
    "kit": "froglok_civic",
-   "w": 4,
-   "d": 1,
-   "door": "double",
-   "variant": 0
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0,
+   "picture": "fr_shrine"
   },
   "in_office": {
    "kit": "froglok_civic",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 0
+   "door": "double",
+   "variant": 0,
+   "picture": "fr_office"
   },
   "in_hut": {
    "kit": "froglok_reed",
    "w": 3,
-   "d": 1,
+   "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "picture": "fr_hut"
   },
   "in_house_s_2": {
    "kit": "froglok_reed",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 2
-  },
-  "in_house_s_1": {
-   "kit": "froglok_reed",
-   "w": 3,
-   "d": 2,
-   "door": "single",
-   "variant": 1
+   "variant": 2,
+   "picture": "fr_house_braced"
   },
   "in_house_s": {
    "kit": "froglok_reed",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "picture": "fr_house_round"
+  },
+  "in_house_s_1": {
+   "kit": "froglok_reed",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 1,
+   "picture": "fr_house_bowed"
+  },
+  "in_house_s_3": {
+   "kit": "froglok_reed",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 3,
+   "picture": "fr_house_stilt"
   }
  }
 }

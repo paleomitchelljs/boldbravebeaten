@@ -133,7 +133,7 @@
   function decal(out, c, x, y, g) {
     const st = c.st || {};
     switch (c.kind) {
-      case 'stairs': out.decor.push({ t: 'stairs', x, y, sprite: c.def.sprite || null, scale: c.def.scale || null, noShadow: c.def.shadow === false, side: openSide(g, x, y), up: c.def.up != null ? !!c.def.up : c.def.at === '>' || ((G.Content.world.places[c.def.to] || {}).kind === 'town') }); break;
+      case 'stairs': out.decor.push({ t: 'stairs', x, y, sprite: c.def.sprite || null, scale: c.def.scale || null, lift: c.def.lift || 0, noShadow: c.def.shadow === false, side: openSide(g, x, y), up: c.def.up != null ? !!c.def.up : c.def.at === '>' || ((G.Content.world.places[c.def.to] || {}).kind === 'town') }); break;
       case 'drop': out.decor.push({ t: 'drop', x, y, sprite: c.def.sprite || null }); break;
       case 'trap': if (st.found || st.sprung || st.disarmed) out.decor.push({ t: 'trap', x, y, sprite: c.def.sprite || null, state: st.disarmed ? 'off' : st.sprung ? 'sprung' : 'armed' }); break;
       case 'pickup': if (!st.done) out.decor.push({ t: 'twinkle', x, y, good: c.def.good }); break;
@@ -283,7 +283,7 @@
         if (cmd.sprite === 'none') break;
         const spr = cmd.sprite === 'door' && env.tileProp && env.tileProp(`door_${cmd.side}`) ? `door_${cmd.side}` : cmd.sprite;
         // `shadow: false` on the legend: no ground shadow (a door decal painted into its ground, EQ-DUNGEONS.md)
-        if (spr && env.hasProp(spr)) { env.prop(ctx, spr, cx, Y + size, S, cmd.scale || cmd.noShadow ? { scale: cmd.scale || undefined, noShadow: cmd.noShadow } : undefined); break; }
+        if (spr && env.hasProp(spr)) { env.prop(ctx, spr, cx, Y + size - S * cmd.lift, S, cmd.scale || cmd.noShadow ? { scale: cmd.scale || undefined, noShadow: cmd.noShadow } : undefined); break; }
         env.prop(ctx, 'stairs', cx, Y + size, S, { flipY: cmd.up });
         ctx.fillStyle = 'rgba(255,230,150,0.9)';
         ctx.font = `${S * 6}px "Pixelify Sans", monospace`;
@@ -426,8 +426,13 @@
   // bridges. Pure, like plan().
   function planTiles(sc, ts, x0, y0, x1, y1) {
     at0(sc.worldAt);
-    const at = {};
-    const T_ = (x, y) => { const k = x + ',' + y; return at[k] || (at[k] = terrainOf(sc, ts, x, y)); };
+    // Each square's terrain once, in a flat array: asked for thousands of times a chunk.
+    const AW = x1 - x0 + 17, AH = y1 - y0 + 17, at = new Array(AW * AH), names = new Set();
+    const T_ = (x, y) => {
+      const i = x - x0 + 8, j = y - y0 + 8;
+      if (i < 0 || j < 0 || i >= AW || j >= AH) return terrainOf(sc, ts, x, y);
+      return at[j * AW + i] || (at[j * AW + i] = terrainOf(sc, ts, x, y));
+    };
     const out = { base: [], corner: [], decor: [], over: [], misfit: sc.misfits ? [] : null };
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       let t = tdef(ts, T_(x, y).t);
@@ -475,8 +480,8 @@
         }
         let clear = true;
         // With `edge`, the pieces may also lie where it meets anything drawn under it (ferns spilling onto grass), or,
-        // for a terrain drawn `as` another, that other.
-        const ok = (q) => !q.over && ((q.d || q.t) === me || (d.edge && (tdef(ts, q.t).rank < rk || (here.d && q.t === here.t))));
+        // for a terrain drawn `as` another, that other. With `any`, beside any ground (reeds in a strip under a bank).
+        const ok = (q) => !q.over && (d.any || (q.d || q.t) === me || (d.edge && (tdef(ts, q.t).rank < rk || (here.d && q.t === here.t))));
         for (let dy = -1; dy <= 1 && clear; dy++) for (let dx = -1; dx <= 1; dx++) if (!ok(T_(x + dx, y + dy))) { clear = false; break; }
         if (clear) scatter(layers[li] = layers[li] || [], d, x, y, 'square', ts.cell, li * 100);
       });
@@ -493,6 +498,9 @@
     const upOf = (w) => (xx, yy) => {
       const t = T_(xx, yy).t, d = tdef(ts, t);
       if (d.rank < w.rank) return false;
+      // A tint over moving water (the sea, a shoal, reeds) lies on its own squares and runs on under a shore, not under
+      // other water: two tints that meet fade out into each other.
+      if (w.animUnder && t !== w.name && (d.anim || d.animUnder)) return false;
       // A deck (`apart`) is only its own squares and the wall it runs under: it is not the ground under what is listed later.
       if (w.apart && !w.cliffTiles) return t === w.name || (t === ts.wall && !!d.cliffTiles);
       // An `alwaysCut` cliff draws none of its own lower ground: flat ground runs on under it (in a strict tileset only
@@ -555,13 +563,26 @@
       // squares is that ground, so the sand and the jungle floor ranked between water and grass don't draw their own
       // edge along every grass shore.
       const strict = !!ts.raw.strict && !w.apart;
+      if (strict) {   // not on this piece of the map: nothing to draw
+        if (!names.size) for (let y = y0 - 1; y <= y1 + 1; y++) for (let x = x0 - 1; x <= x1 + 1; x++) names.add(T_(x, y).t);
+        if (!names.has(w.name)) continue;
+      }
       for (let y = y0; y <= y1 + 1; y++) for (let x = x0; x <= x1 + 1; x++) {
+        if (strict && T_(x - 1, y - 1).t !== w.name && T_(x, y - 1).t !== w.name && T_(x - 1, y).t !== w.name && T_(x, y).t !== w.name) continue;
         const up = upOf(w);
-        const m = (up(x - 1, y - 1) ? 8 : 0) | (up(x, y - 1) ? 4 : 0) | (up(x - 1, y) ? 2 : 0) | (up(x, y) ? 1 : 0);
+        // Under a cliff that shows the ground beside it (`alwaysCut`), each square carries on the ground above or below
+        // it in this corner, else beside it, so two grounds that meet at its foot or lip don't end in a square cut.
+        const under = strict ? (xx, yy) => {
+          const cl = (a, b) => { const d = tdef(ts, T_(a, b).t); return !!(d.cliffTiles && d.alwaysCut); };
+          if (!cl(xx, yy)) return up(xx, yy);
+          const ox = 2 * x - 1 - xx, oy = 2 * y - 1 - yy;
+          for (const [a, b] of [[xx, oy], [ox, yy], [ox, oy]]) if (!cl(a, b)) return up(a, b);
+          return true;
+        } : up;
+        const m = (under(x - 1, y - 1) ? 8 : 0) | (under(x, y - 1) ? 4 : 0) | (under(x - 1, y) ? 2 : 0) | (under(x, y) ? 1 : 0);
         if (!m) continue;
         // A moving terrain's own inside is its ground, moving; only its edges are corners.
         if (m === 15 && w.anim) continue;
-        if (strict && T_(x - 1, y - 1).t !== w.name && T_(x, y - 1).t !== w.name && T_(x - 1, y).t !== w.name && T_(x, y).t !== w.name) continue;
         // A wall drawn as a slope (a corner set, not a cliff) takes its cut sheet where a built wall runs under it.
         const c = { x, y, t: w.name, m, cut: !!(w.cut && w.name === ts.wall && cutAt(x, y)) };
         // A third ground in a lower quarter (oasis grass, drawn over sand, beside water): the sheet would lay its own

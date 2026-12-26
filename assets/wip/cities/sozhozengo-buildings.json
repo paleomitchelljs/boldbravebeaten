@@ -6,18 +6,232 @@
  "kits": {
   "saurian_civic": {
    "dir": "assets/wip/cities/saurian/civic/z",
-   "windows": "slit"
+   "windows": "slit",
+   "wallset": "assets/wip/rev/sheets/wall-saurian.png"
   },
   "freecities_basalt": {
    "dir": "assets/wip/cities/freecities/basalt/z",
-   "windows": "slit"
+   "windows": "slit",
+   "wallset": "assets/wip/rev/sheets/wall-edhavab.png"
   },
   "sozhozengo_arcade": {
    "dir": "assets/wip/cities/sozhozengo/arcade/z",
    "windows": "arch"
   }
  },
- "pictures": {},
+ "pictures": {
+  "sz_palace": {
+   "src": "assets/wip/rev/objects/sz-palace2-b.png",
+   "door": [
+    139,
+    180
+   ],
+   "add": 16,
+   "doorband": [
+    30,
+    42
+   ],
+   "wallband": [
+    18,
+    50
+   ],
+   "newdoor": {
+    "door": "grand_slate",
+    "at": [
+     159,
+     0
+    ]
+   }
+  },
+  "sz_hall": {
+   "src": "assets/wip/rev/objects/sz-hall.png",
+   "door": [
+    83,
+    171
+   ],
+   "add": 14,
+   "doorband": [
+    8,
+    20
+   ],
+   "wallband": [
+    3,
+    12
+   ]
+  },
+  "sz_arcade": {
+   "src": "assets/wip/rev/objects/sz-arcade.png",
+   "door": [
+    92,
+    176
+   ],
+   "foot": 8
+  },
+  "sz_office": {
+   "src": "assets/wip/rev/objects/sz-office.png",
+   "erase": [
+    [
+     0,
+     160,
+     5,
+     240
+    ],
+    [
+     239,
+     160,
+     244,
+     240
+    ]
+   ],
+   "foot": 17,
+   "door": [
+    88,
+    157
+   ],
+   "add": 12,
+   "doorband": [
+    54,
+    74
+   ],
+   "wallband": [
+    35,
+    41
+   ]
+  },
+  "sz_shrine": {
+   "src": "assets/wip/rev/objects/sz-shrine.png",
+   "erase": [
+    [
+     86,
+     0,
+     114,
+     15
+    ]
+   ],
+   "door": [
+    68,
+    131
+   ],
+   "add": 11,
+   "doorband": [
+    12,
+    34
+   ],
+   "wallband": [
+    6,
+    72
+   ]
+  },
+  "sz_inn": {
+   "src": "assets/wip/rev/objects/sz-inn.png",
+   "reach": [
+    136,
+    205,
+    18,
+    96,
+    25,
+    31,
+    10
+   ],
+   "foot": 10,
+   "door": [
+    136,
+    205
+   ]
+  },
+  "sz_house_ochre": {
+   "src": "assets/wip/rev/objects/sz-house_a.png",
+   "door": [
+    60,
+    138
+   ]
+  },
+  "sz_house_cream": {
+   "src": "assets/wip/rev/objects/sz-house_d.png",
+   "copy": [
+    [
+     58,
+     73,
+     2,
+     24,
+     75
+    ],
+    [
+     178,
+     193,
+     2,
+     24,
+     168
+    ]
+   ],
+   "reach": [
+    88,
+    169,
+    18,
+    118,
+    26,
+    50,
+    2
+   ],
+   "foot": 2,
+   "door": [
+    88,
+    169
+   ],
+   "add": -20,
+   "doorband": [
+    24,
+    60
+   ],
+   "wallband": [
+    26,
+    100
+   ]
+  },
+  "sz_house_arcs": {
+   "src": "assets/wip/rev/objects/sz-house_e.png",
+   "door": [
+    92,
+    162
+   ]
+  },
+  "sz_house_mint": {
+   "src": "assets/wip/rev/objects/sz-house_c.png",
+   "door": [
+    72,
+    151
+   ],
+   "add": -19,
+   "doorband": [
+    8,
+    34
+   ],
+   "wallband": [
+    14,
+    60
+   ],
+   "tone": [
+    0.6,
+    0.95
+   ]
+  },
+  "sz_house_rose": {
+   "src": "assets/wip/rev/objects/sz-house_b.png",
+   "door": [
+    46,
+    124
+   ],
+   "add": -4,
+   "doorband": [
+    8,
+    24
+   ],
+   "wallband": [
+    30,
+    60
+   ]
+  }
+ },
  "doors": {
   "framed": {
    "src": "assets/wip/rev/objects/door-cot_white-b.png",
@@ -221,27 +435,144 @@
      "060404"
     ]
    }
+  },
+  "grand_slate": {
+   "src": "assets/wip/rev/objects/door-hall-e.png",
+   "clear": [
+    [
+     0,
+     19,
+     88,
+     110
+    ],
+    [
+     71,
+     90,
+     88,
+     110
+    ],
+    [
+     19,
+     40,
+     93,
+     110
+    ],
+    [
+     51,
+     71,
+     93,
+     110
+    ],
+    [
+     40,
+     51,
+     95,
+     110
+    ]
+   ],
+   "cols": [
+    [
+     24,
+     42,
+     -5
+    ],
+    [
+     53,
+     71,
+     -5
+    ]
+   ],
+   "rows": [
+    [
+     42,
+     62,
+     -12
+    ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "080c14",
+     "7e8f98",
+     "a9b9bd",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "080c14"
+    ],
+    "right": [
+     "080c14",
+     "46545f",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "46545f",
+     "080c14"
+    ]
+   }
+  },
+  "plank": {
+   "src": "assets/wip/rev/objects/mo-shanty_a2-a.png",
+   "crop": [
+    61,
+    129,
+    0,
+    84
+   ],
+   "clear": [
+    [
+     0,
+     2,
+     0,
+     75
+    ],
+    [
+     66,
+     68,
+     0,
+     75
+    ]
+   ]
   }
  },
  "sprites": {
-  "sz_wall_h_l": {
+  "sz_wall_h_lb": {
    "kit": "saurian_civic",
-   "wall": "wall_h_l"
+   "wall": "wall_h_lb"
   },
   "sz_wall_h_m": {
    "kit": "saurian_civic",
    "wall": "wall_h_m"
   },
+  "sz_wall_h_s": {
+   "kit": "saurian_civic",
+   "wall": "wall_h_s"
+  },
   "sz_wall_h_r": {
    "kit": "saurian_civic",
    "wall": "wall_h_r"
+  },
+  "sz_wall_h_l": {
+   "kit": "saurian_civic",
+   "wall": "wall_h_l"
+  },
+  "sz_wall_h_rb": {
+   "kit": "saurian_civic",
+   "wall": "wall_h_rb"
+  },
+  "sz_wall_g4": {
+   "kit": "saurian_civic",
+   "wall": "wall_g4"
   },
   "sz_tower": {
    "kit": "saurian_civic",
    "w": 2,
    "d": 2,
    "door": "none",
-   "variant": 0
+   "variant": 0,
+   "of": "tower"
   },
   "sz_wall_v_n": {
    "kit": "saurian_civic",
@@ -253,94 +584,99 @@
   },
   "sz_keep": {
    "kit": "freecities_basalt",
-   "w": 7,
+   "w": 6,
    "d": 3,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "picture": "sz_palace"
   },
   "sz_hall": {
    "kit": "saurian_civic",
-   "w": 6,
+   "w": 4,
    "d": 2,
    "door": "double",
-   "variant": 0
-  },
-  "sz_arcade_1": {
-   "kit": "sozhozengo_arcade",
-   "w": 4,
-   "d": 1,
-   "door": "none",
-   "variant": 1
+   "variant": 0,
+   "picture": "sz_hall"
   },
   "sz_arcade": {
    "kit": "sozhozengo_arcade",
    "w": 4,
-   "d": 1,
+   "d": 2,
    "door": "none",
-   "variant": 0
+   "variant": 0,
+   "picture": "sz_arcade"
   },
   "sz_office": {
    "kit": "saurian_civic",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 0
+   "door": "double",
+   "variant": 0,
+   "picture": "sz_office"
   },
   "sz_shrine": {
    "kit": "saurian_civic",
-   "w": 4,
-   "d": 1,
-   "door": "double",
-   "variant": 0
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0,
+   "picture": "sz_shrine"
   },
   "sz_inn": {
    "kit": "sozhozengo_arcade",
    "w": 6,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "picture": "sz_inn"
   },
   "sz_fort": {
    "kit": "saurian_civic",
    "w": 6,
    "d": 3,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "of": "keep"
   },
   "sz_house_s": {
    "kit": "sozhozengo_arcade",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 0
-  },
-  "sz_house_m_2": {
-   "kit": "sozhozengo_arcade",
-   "w": 4,
-   "d": 2,
-   "door": "single",
-   "variant": 2
+   "variant": 0,
+   "picture": "sz_house_ochre"
   },
   "sz_house_m_1": {
    "kit": "sozhozengo_arcade",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 1
+   "door": "double",
+   "variant": 1,
+   "picture": "sz_house_cream"
+  },
+  "sz_house_m_2": {
+   "kit": "sozhozengo_arcade",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 2,
+   "picture": "sz_house_arcs"
+  },
+  "sz_house_m": {
+   "kit": "sozhozengo_arcade",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 0,
+   "picture": "sz_house_mint"
   },
   "sz_house_s_1": {
    "kit": "sozhozengo_arcade",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 1
-  },
-  "sz_house_s_2": {
-   "kit": "sozhozengo_arcade",
-   "w": 3,
-   "d": 2,
-   "door": "single",
-   "variant": 2
+   "variant": 1,
+   "picture": "sz_house_rose"
   }
  }
 }

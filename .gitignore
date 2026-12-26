@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
+__pycache__/
 data/bundle.js
 
 # ---- Art (see art/README.md and assets/README.md) -------------------------------------------------

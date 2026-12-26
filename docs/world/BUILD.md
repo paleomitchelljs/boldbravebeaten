@@ -32,7 +32,7 @@ world-PLAN.md (git history).
 | 6.9 | Zones (`ZONES.md`, the user, 2026-12-16, ≤ 500): 23 EQ zones as bands, canopies walkable, 6 grounds, 40 props; 216 spent. Waits on the user's look (P16) | doing |
 | 6.10 | EQ dungeons (`EQ-DUNGEONS.md`, the user, 2026-12-17, ≤ 500): six dungeons to six EQ zones (maps, tilesets, props), a quest a zone from two ways in, three linking quests, zone book. Waits on the user's look (P18); pace on the traced maps open | doing |
 | 6.8 | EQ biome pass (`ART-IMPROVEMENT.md` E, ≤ 600): E1-E3, E7, E8 done (jungle floor, desert sand, grass, road, hill, slate, 15 objects); E4-E6, E9 open; structure F1-F3 done (groves, clean edges, building grade), F4 replaced by granite cliffs (2026-12-16), F5-F6 open | doing |
-| 6.11 | Art revision (`ART-REVISION.md`, the user 2026-12-20, 2026-12-26 ≤ 2500): ground and cliffs done; Isdi pilot (walls, buildings) built; roll-out to 8 towns and the villages waits on P28 | pilot done 2026-12-26 |
+| 6.11 | Art revision (`ART-REVISION.md`, the user 2026-12-20, 2026-12-26 ≤ 2500): ground, cliffs and all nine plan towns done; villages (V) next | towns done 2026-12-26 |
 | 6.12 | Notes (`NOTES.md`, the user 2026-12-20): `note` split into read, look, event and act; all 180 rewritten | done 2026-12-20 (P24: the user to look) |
 | 6.13 | Voices (`VOICES.md`, the user 2026-12-26): peoples and major speakers told apart from transcript counts, history hinted at; Venril only in the Green Hall, always there (no day or night in dungeons, `CALENDAR.md`) | done 2026-12-26 (P26: the user to read) |
 

@@ -10,159 +10,176 @@ rows:
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=~~~~=~~~~~~~~~~~~=~~~~"
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=~~~~=~~~~~~~~~~~~=~~~~"
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=~~~~=~~~~~~~~~~~~=~~~~"
-  - "A,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,+··BC·DFBGDH·~~~I··C·B····"
-  - "J,K,,,K,,K,,{{{{{{{{{{{{{{{{{{{{K,+LLLLL·······~~~M·········"
-  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+LLLLL·······~~~M·OOO·OOOO"
-  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+LLLLL··PPPP·~~~M·OOO·OOOO"
-  - "J,,,,,,,,,,,{∴∴{{{{{{{{{{{{{{∴∴{,,+LLLLLQ·PPPP·~~~M·OOO·OOOO"
-  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+RLLLL··TPPP·~~~M·UOO·VOOO"
-  - "J,XXXXXXX,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+··Y········Z~~~M·········"
-  - "J,XXXXXXX,a,{∴∴{░░{{{{{{{{░░{∴∴{,a+············~~~M·········"
-  - "J,XXXXXXX,,,{∴∴{░░{∴bbbb∴{░░{∴∴{,,+············~~~M·OOOO·OOO"
-  - "J,XXXXXXX,,,{∴∴{░░{∴bbbbc{░░{∴∴{,,+PPPP·PPPP···~~~M·OOOO·OOO"
-  - "J,dXXXXXX,,,{∴∴{░e{∴fggh∴{░░{∴∴{,,+PPPP·PPPP···~~~M·OOOO·OOO"
-  - "J,,,,,,i,,,,{∴∴{░░{j∴∴∴∴j{░░{∴∴{,,+TPPP·TPPP···~~~M·kOOO·lOO"
-  - "J,,m,,,,,,,,{∴∴{░░{{{{{{{{░░{∴∴{,,+·········Y··~~~M·········"
-  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+····n······Z~~~M·········"
-  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,K+·ooooo······~~~M···p·····"
-  - "J,,,,,,,,K,,{∴∴{{{{{{{{{{{{{{∴∴{,,+·ooooo··q···~~~M·········"
-  - "J,K,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+·ooooo·PPPP·~~~M··rrrrr··"
-  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+·ooooo·PPPP·~~~M··rrrrr··"
-  - "J,,,,,,,,K,,{{{{{{{{{{{{{{{{{{{{K,+·sttuo·TPPP·~~~M··rrrrr··"
-  - "J···············v·w·++++·w··x·····+·····yz·y···~~~M··Αrrrr··"
-  - "J++++++++++++++++++++++++++++++++++++++++++++++===··········"
-  - "J++++++++++++++++++++++++++ΒΓ++++++++++++++++++===········Δ·"
-  - "J·ΕΕΕΕΕΕ·ΖΖΖΖ·ΗΗΗΗΗΗ++++·ΘΘΘΘΘΘ·ΙΙΙΙ·ΚΚΚΚΚΚ····~~~I·OOO·OOO·"
-  - "J·ΕΕΕΕΕΕ·ΖΖΖΖ·ΗΗΗΗΗΗ++++·ΘΘΘΘΘΘ·ΙΙΙΙ·ΚΚΚΚΚΚ····~~~M·OOO·OOO·"
-  - "J·ΕΕΕΕΕΕ·ΖΖΖΖ·ΗΗΗΗΗΗ++++·ΘΘΘΘΘΘ·ΙΙΙΙ·ΚΚΚΚΚΚ····~~~M·OOO·OOO·"
-  - "J·ΛΕΜΜΝΕ·ΞΖΖΖ·ΟΗΠΠΡΗ++++·ΣΘΤΤΥΘ·ΦΙΙΙ·ΧΚΨΨΩΚ····~~~M·lOO·αOO·"
-  - "J+++++++++++++++++++++++++++++++++++++++++++++·~~~M·········"
-  - "J+++++β+++β++++β++++++++++β+++β++++β++++β+++++·~~~M·········"
-  - "J+++γ+++++++++++++++δ++++ε++++++++++++++++++++·~~~M·OOO·OOOO"
-  - "J·ζζζ·ζζζ··ζζζ··ζζζζη+++··ζζζζ·ζζζ··ζζζζζ··ζζζ·~~~M·OOO·OOOO"
-  - "J·ζζζ·ζζζ··ζζζ··ζζζζθ++θ··ζζζζ·ζζζ··ζζζζζ··ζζζ·~~~M·OOO·OOOO"
-  - "J·ζζζ·ζζζ··ζζζι·ζζζζ++++··ζζζζ·ζζζθ·ζζζζζ··ζζζ·~~~M·lOO·VOOO"
-  - "J·κζζ·λζζ··μζζ··νζζζ++++··νζζζ·κζζ··ξζζζζ··μζζ·~~~M·ο·······"
-  - "J⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶·~~~M·········"
-  - "J⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶·~~~M,,,,π,,,,"
-  - "Jρζζζ·ζζζζ··ζζζζ····++++··ζζζζ·ζζζζ·ζζζ·ζζζ····~~~M,,,,,,,,,"
-  - "J·ζζζ·ζζζζ··ζζζζ····θ++θ··ζζζζ·ζζζζ·ζζζ·ζζζ····~~~Mσ,,,,,,,,"
-  - "J·ζζζ·ζζζζ··ζζζζ····τ+++υ·ζζζζ·ζζζζ·ζζζ·ζζζ····~~~M,,,,,,,,,"
-  - "J·λζζ·φζζζ··χζζζ····++++··φζζζ·νζζζ·κζζ·λζζ····~~~ψψψψψψψψψψ"
-  - "J+++++++++++++++++++++++++++++++++++++++++++++·~~~ψψψψψψψψψψ"
-  - "J+++++++++++++++++ωω+Б+Гωω++Д+++++++++++++++++·~~~ЖЗЗЗЗЗЗЗЗИ"
-  - "ЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЛЛ++++ЛЛЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙ~~~,,,,,,,,,,"
-  - "ЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЛЛ++++ЛЛЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙ~~~,,,,,,,,,,"
-  - "ПФФФФФФФФФФФФФФФФФЦЛ++++ЦЛФФФФФФФФФФФФФФФФФФФФЧ~~~,,,,,,,,,,"
+  - "退,,,,··,,,,,,,,···,,,,,,,,······,·+··送适·逃逄送逅逃逆·~~~逇··适·送····"
+  - "逈,选,,,选,,选,,逊逋逋逋逋逋逋逋逋逋逋逋逋逋逋逋逋逋逋逌选,+············~~~逍·········"
+  - "逈·,,,,,,,,,,逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透,,+逐逐逐逐·逑逑逑逑···~~~逍·递递递··递递递"
+  - "逈·,,,,,,,,,,逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透,,+逐逐逐逐·逑逑逑逑···~~~逍·递递递··递递递"
+  - "逈·,,,,,,,,,,逎⊡⊡逊逋逋逋逋逋逋逋逋逋逋逋逋逌⊡⊡透,,+逐逐逐逐·逑逑逑逑···~~~逍·递递递逓·递递递"
+  - "逈·,,,,,,,,,,逎⊡⊡逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透⊡⊡透,,+途逐逐逐·逕逑逑逑···~~~逍逖逗递递··逘递递"
+  - "逈,這這這這這這,,,,逎⊡⊡逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透⊡⊡透,,+··通········逛~~~逍·········"
+  - "逜,這這這這這這,,逝,逎⊡⊡逎⊡⊡逊逋逋逋逋逋逋逌⊡⊡透⊡⊡透,逝+············~~~逍·········"
+  - "逜,這這這這這這,,,,逎⊡⊡逎⊡⊡逎⊡逞逞逞逞⊡透⊡⊡透⊡⊡透,,+逑逑逑逑·速速速速·造·~~~逍·递递递·递递递·"
+  - "逈,這這這這這這,,,,逎⊡⊡逎⊡⊡逎⊡逞逞逞逞逡透⊡⊡透⊡⊡透,,+逑逑逑逑·速速速速···~~~逍·递递递·递递递·"
+  - "逈·逢這這這這這,,,,逎⊡⊡逎⊡⊡逎⊡逞逞逞逞⊡透⊡⊡透⊡⊡透,,+逑逑逑逑·速速速速逃··~~~逍·递递递·递递递·"
+  - "逈·,,,,,,,,,,逎⊡⊡逎⊡⊡逎連逤逥逥逦連透逧⊡透⊡⊡透,,+逕逑逑逑·逨速速速···~~~逍·逘递递·逩递递·"
+  - "逈·,,逪逫,,,,,,逎⊡⊡逎⊡⊡逬逭逭逮逯逭逭逰⊡⊡透⊡⊡透,,+·········通··~~~逍·········"
+  - "逈,,,,,,,,,,,逎⊡⊡逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透⊡⊡透,,+,··········逛~~~逍··週······"
+  - "逈·,,,,,,,,,,逎⊡⊡逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透⊡⊡透,选+·····進······~~~逍·········"
+  - "逈·,,,,,,,选,,逎⊡⊡逬逭逭逭逭逭逮逯逭逭逭逭逭逰⊡⊡透,,+·逳逳逳逳·逐逐逐逐··~~~逍·········"
+  - "逈·选,,,,,,,,,逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透,·+·逳逳逳逳·逐逐逐逐··~~~逍··逴逴逴·递递递"
+  - "逈,,,,,,,,,,,逎⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡⊡透,·+·逳逳逳逳·逐逐逐逐··~~~逍··逴逴逴·递递递"
+  - "逈,,,,,,,,选,,逬逭逭逭逭逭逭逭逭逮逯逭逭逭逭逭逭逭逭逰选·+·逵逶逶逷·逸逐逐逐··~~~逍··逴逴逴·递递递"
+  - "逈···,,,,,,,·····逹·逺·++++·逺,,逻·····+·····逼逽·逼···~~~逍··逾逴逴·逗递递"
+  - "逈++++++++++++++++++++++++++++++++++++++++++++++===··········"
+  - "逈++++++++++++++++++逿++遀++++++++++++++++++++++++===······遁···"
+  - "逈·遂遂遂遂遂··遃遃遃遃·遄遄遄遄遄·++++·遅遅遅遅遅··遆遆遆遆·遇遇遇遇遇·····~~~逇·递递递遈·递递递"
+  - "逈·遂遂遂遂遂··遃遃遃遃·遄遄遄遄遄·++++·遅遅遅遅遅··遆遆遆遆·遇遇遇遇遇·····~~~逍·递递递··递递递"
+  - "逈·遂遂遂遂遂··遃遃遃遃·遄遄遄遄遄·++++·遅遅遅遅遅··遆遆遆遆·遇遇遇遇遇·····~~~逍·递递递··递递递"
+  - "逈·遉遂遊運遂··遌遃遃遃·遍遄過遏遄·++++·遐遅遑遒遅··道遆遆遆·達遇違遖遇·····~~~逍·逩递递··逘递递"
+  - "逈+++++++++++++++++++++++++++++++++++++++++++++·~~~逍·········"
+  - "逈+++++遗+++遗++++遗++++++++++遗+++遗++++遗++++遗+++++·~~~逍·········"
+  - "逈+++++++++++++++++++++遘遙++++++遚遛++++++++++++++·~~~逍·递递递递·递递递"
+  - "逈·逐逐逐·逐逐逐逐·逐逐逐逐··逐逐逐++++··逐逐逐逐··逐逐逐逐·逐逐逐逐·逐逐逐逐·~~~逍·递递递递·递递递"
+  - "逈·逐逐逐·逐逐逐逐·逐逐逐逐··逐逐逐遜++遜··逐逐逐逐··逐逐逐逐·逐逐逐逐·逐逐逐逐·~~~逍·递递递递遝递递递"
+  - "逈遞逐逐逐·逐逐逐逐·逐逐逐逐遟·逐逐逐++++··逐逐逐逐··逐逐逐逐·逐逐逐逐·逐逐逐逐·~~~逍·遠递递递·逗递递"
+  - "逈·遡逐逐·途逐逐逐·逸逐逐逐遢·遣逐逐++++··逸逐逐逐··遤逐逐逐·途逐逐逐·遤逐逐逐·~~~逍········,"
+  - "逈⊶⊶⊶⊶⊶遥⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶·~~~逍·····,,,,"
+  - "逈⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶·~~~逍·,···,,,,"
+  - "逈·逐逐逐·逐逐逐·逐逐逐逐·逐逐逐··++++··逐逐逐·逐逐逐逐·逐逐逐·逐逐逐·逐逐逐·~~~逍·,,·,,,,,"
+  - "逈·逐逐逐·逐逐逐·逐逐逐逐·逐逐逐··遜++遜··逐逐逐·逐逐逐逐·逐逐逐·逐逐逐·逐逐逐·~~~逍·,,,,,,,,"
+  - "逈·逐逐逐·逐逐逐·逐逐逐逐·逐逐逐··++++··逐逐逐·逐逐逐逐·逐逐逐·逐逐逐·逐逐逐·~~~逍·,,,,···,"
+  - "逈·遡逐逐·遣逐逐·遤逐逐逐·遦逐逐··++++··遦逐逐·途逐逐逐·遣逐逐·遡逐逐·遦逐逐·~~~遧遧遧遨遨遨遧遧遧遧"
+  - "逈+++++++++++++++++++++++++++++++++++++++++++++·~~~遧遧遧遧遧遧遧遧遧遧"
+  - "逈+++++++++++++++++適適++遪遫適適++++++遬+++++++++++++·~~~遭遮遮遮遯遮遰遰遱遲"
+  - "遳遳遴遴遴遴遴遴遴遴遴遴遴遳遳遴遴遴遵遵++++遶遵遳遳遳遳遳遳遴遴遴遴遴遴遴遴遴遴遴遴遴遳遳~~~,,,,,,,,,,"
+  - "遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遶遶++++遶遶遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴遴~~~,,,,,,,,,,"
+  - "遷選遹選選選遹選選選遹選選選遹選選選遺遶遻+++遺遶遹選選選遹選選選遹選選選遹選選選遹選選選遼~~~,,,,,,,,,,"
   - ",,,,,,,,,,,,,,,,,,,,++++,,,,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,,,,"
   - ",,,,,,,,,,,,,,,,,,,,++++,,,,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,,,,"
   - ",,,,,,,,,,,,,,,,,,,,++++,,,,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,,,,"
 legend:
-  "A": {kind: "prop", sprite: "zh_wall_v_n", label: "The city wall", "on": "·"}
-  "B": {kind: "prop", sprite: "ropepost", label: "A mooring post", "on": "·"}
-  "C": {kind: "prop", sprite: "barrels", "on": "·"}
-  "D": {kind: "prop", sprite: "crates", "on": "·"}
-  "F": {kind: "npc", npc: "zhomelonga_16_juwa", label: "Juwa, sailor", "on": "·"}
-  "G": {kind: "npc", npc: "zhomelonga_15_buazira", label: "Buazira, sailor", "on": "·"}
-  "H": {kind: "npc", npc: "zhomelonga_22_daap", label: "Daap, foreign merchant", "on": "·"}
-  "I": {kind: "prop", sprite: "zh_wall_v_n", label: "The wall of the elves' quarter", "on": "·"}
-  "J": {kind: "prop", sprite: "zh_wall_v_m", label: "The city wall", "on": "·"}
-  "K": {kind: "prop", sprite: "palm", "on": ","}
-  "L": {kind: "prop", sprite: "none", label: "A workshop", "on": "·"}
-  "M": {kind: "prop", sprite: "zh_wall_v_m", label: "The wall of the elves' quarter", "on": "·"}
-  "O": {kind: "prop", sprite: "none", label: "An elven house", "on": "·"}
-  "P": {kind: "prop", sprite: "none", label: "A storehouse", "on": "·"}
-  "Q": {kind: "prop", sprite: "liz_fishrack", "on": "·"}
-  "R": {kind: "prop", sprite: "zh_workshop", label: "A workshop", "on": "·"}
-  "T": {kind: "prop", sprite: "zh_shed_2", label: "A storehouse", "on": "·"}
-  "U": {kind: "prop", sprite: "zh_elf_s", label: "An elven house", "on": "·"}
-  "V": {kind: "prop", sprite: "zh_elf_m_1", label: "An elven house", "on": "·"}
-  "X": {kind: "prop", sprite: "none", label: "The Hegemon's palace", "on": ","}
-  "Y": {kind: "prop", sprite: "ore", label: "Copper ore from the hills", "on": "·"}
-  "Z": {kind: "prop", sprite: "liz_fishrack", label: "Fish drying on a rack", "on": "·"}
-  "a": {kind: "prop", sprite: "statue", label: "A carved serpent-king", "on": ","}
-  "b": {kind: "prop", sprite: "none", label: "Temple of the Fire-Tongue", "on": "∴"}
-  "c": {kind: "npc", npc: "zhomelonga_05_thawalo", label: "Thawalo, priest of the fire-tongue", "on": "∴"}
-  "d": {kind: "prop", sprite: "zh_hall_l", label: "The Hegemon's palace", "on": ","}
-  "e": {kind: "npc", npc: "zhomelonga_06_buawekha", label: "Buawekha, priest of the fire-tongue", "on": "░"}
-  "f": {kind: "prop", sprite: "zh_shrine", label: "Temple of the Fire-Tongue", "on": "∴"}
-  "g": {kind: "enter", location: "fire_tongue_temple", label: "Temple of the Fire-Tongue", "on": "∴", town: "zhomelonga"}
-  "h": {kind: "prop", sprite: "none", label: "Temple of the Fire-Tongue", signFor: "fire_tongue_temple", "on": "∴"}
-  "i": {kind: "npc", npc: "zhomelonga_11_yumnoga", label: "Yumnoga, palace guard", "on": ","}
-  "j": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "∴"}
-  "k": {kind: "prop", sprite: "zh_elf_m_2", label: "An elven house", "on": "·"}
-  "l": {kind: "prop", sprite: "zh_elf_s_2", label: "An elven house", "on": "·"}
-  "m": {kind: "npc", npc: "zhomelonga_12_lahahe", label: "Lahahe, palace guard", "on": ","}
-  "n": {kind: "npc", npc: "zhomelonga_13_enoho", label: "Enoho, smelter", "on": "·"}
-  "o": {kind: "prop", sprite: "none", label: "The Master Forge", "on": "·"}
-  "p": {kind: "npc", npc: "zhomelonga_24_kongitonga", label: "Kongitonga, elf", "on": "·"}
-  "q": {kind: "npc", npc: "zhomelonga_14_mueho", label: "Mueho, smelter", "on": "·"}
-  "r": {kind: "prop", sprite: "none", label: "The elves' meeting house", "on": "·"}
-  "s": {kind: "prop", sprite: "zh_workshop", label: "The Master Forge", "on": "·"}
-  "t": {kind: "enter", location: "master_forge", label: "The Master Forge", "on": "·", town: "zhomelonga"}
-  "u": {kind: "prop", sprite: "none", label: "The Master Forge", signFor: "master_forge", "on": "·"}
-  "v": {kind: "prop", sprite: "liz_totem", label: "A totem of the Hegemony", "on": "·"}
-  "w": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "·"}
-  "x": {kind: "prop", sprite: "stakes", label: "The stake where the city answers heresy", "on": "·"}
-  "y": {kind: "prop", sprite: "cauldron", label: "A vat of dye", "on": "·"}
-  "z": {kind: "prop", sprite: "forge", label: "A smelter's hearth, glowing copper-red", "on": "·"}
-  "Α": {kind: "prop", sprite: "zh_elf_hall", label: "The elves' meeting house", "on": "·"}
-  "Β": {kind: "npc", npc: "zhomelonga_07_sumaho", label: "Sumaho, scribe of the hegemony", "on": "·"}
-  "Γ": {kind: "npc", npc: "zhomelonga_08_muuyanzha", label: "Muuyanzha, scribe of the hegemony", "on": "·"}
-  "Δ": {kind: "npc", npc: "zhomelonga_23_miyshen", label: "Miyshen, elder of the elves", "on": "·"}
-  "Ε": {kind: "prop", sprite: "none", label: "The Grand Market", "on": "·"}
-  "Ζ": {kind: "prop", sprite: "none", label: "The tribute office", "on": "·"}
-  "Η": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", "on": "·"}
-  "Θ": {kind: "prop", sprite: "none", label: "The Gate of Laws", "on": "·"}
-  "Ι": {kind: "prop", sprite: "none", label: "The scribes' archive", "on": "·"}
-  "Κ": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", "on": "·"}
-  "Λ": {kind: "prop", sprite: "zh_hall", label: "The Grand Market", "on": "·"}
-  "Μ": {kind: "enter", location: "grand_market", label: "The Grand Market", "on": "·", town: "zhomelonga"}
-  "Ν": {kind: "prop", sprite: "none", label: "The Grand Market", signFor: "grand_market", "on": "·"}
-  "Ξ": {kind: "prop", sprite: "zh_office", label: "The tribute office", "on": "·"}
-  "Ο": {kind: "prop", sprite: "zh_inn", label: "The Sovereign's Rest", "on": "·"}
-  "Π": {kind: "enter", location: "sovereigns_rest", label: "The Sovereign's Rest", "on": "·", town: "zhomelonga"}
-  "Ρ": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", signFor: "sovereigns_rest", "on": "·"}
-  "Σ": {kind: "prop", sprite: "zh_hall", label: "The Gate of Laws", "on": "·"}
-  "Τ": {kind: "enter", location: "gate_of_laws", label: "The Gate of Laws", "on": "·", town: "zhomelonga"}
-  "Υ": {kind: "prop", sprite: "none", label: "The Gate of Laws", signFor: "gate_of_laws", "on": "·"}
-  "Φ": {kind: "prop", sprite: "zh_office", label: "The scribes' archive", "on": "·"}
-  "Χ": {kind: "prop", sprite: "zh_hall", label: "The Hegemon's Yard", "on": "·"}
-  "Ψ": {kind: "enter", location: "hegemons_yard", label: "The Hegemon's Yard", "on": "·", town: "zhomelonga"}
-  "Ω": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", signFor: "hegemons_yard", "on": "·"}
-  "α": {kind: "prop", sprite: "zh_elf_s_1", label: "An elven house", "on": "·"}
-  "β": {kind: "prop", sprite: "stall", label: "A market stall", "on": "·"}
-  "γ": {kind: "npc", npc: "zhomelonga_04_mallu", label: "Mallu, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
-  "δ": {kind: "npc", npc: "zhomelonga_03_malgo", label: "Malgo, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
-  "ε": {kind: "npc", npc: "zhomelonga_02_muzhema", label: "Muzhema, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
-  "ζ": {kind: "prop", sprite: "none", label: "A house", "on": "·"}
-  "η": {kind: "npc", npc: "zhomelonga_17_buzhedma", label: "Buzhedma, townsfolk", "on": "·"}
-  "θ": {kind: "prop", sprite: "palm", "on": "·"}
-  "ι": {kind: "prop", sprite: "liz_urns", "on": "·"}
-  "κ": {kind: "prop", sprite: "zh_house_s_1", label: "A house", "on": "·"}
-  "λ": {kind: "prop", sprite: "zh_house_s_2", label: "A house", "on": "·"}
-  "μ": {kind: "prop", sprite: "zh_house_s", label: "A house", "on": "·"}
-  "ν": {kind: "prop", sprite: "zh_house_m_2", label: "A house", "on": "·"}
-  "ξ": {kind: "prop", sprite: "zh_house_l", label: "A house", "on": "·"}
-  "ο": {kind: "npc", npc: "zhomelonga_26_thorthe", label: "Thorthe, elf", "on": "·"}
-  "π": {kind: "npc", npc: "zhomelonga_25_sowekhur", label: "Sowekhur, elf", "on": ","}
-  "ρ": {kind: "npc", npc: "zhomelonga_19_muuzelo", label: "Muuzelo, townsfolk", "on": "·"}
-  "σ": {kind: "npc", npc: "zhomelonga_27_jewami", label: "Jewami, elf", "on": ","}
-  "τ": {kind: "npc", npc: "zhomelonga_18_nggawomra", label: "Nggawomra, townsfolk", "on": "·"}
-  "υ": {kind: "npc", npc: "zhomelonga_20_muze", label: "Muze, townsfolk", "on": "·"}
-  "φ": {kind: "prop", sprite: "zh_house_m_1", label: "A house", "on": "·"}
-  "χ": {kind: "prop", sprite: "zh_house_m", label: "A house", "on": "·"}
-  "ψ": {kind: "prop", sprite: "none", label: "The wall of the elves' quarter", "on": "·"}
-  "ω": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
-  "Б": {kind: "npc", npc: "zhomelonga_09_muunoga", label: "Muunoga, gate guard", "on": "·"}
-  "Г": {kind: "npc", npc: "zhomelonga_10_eshwekha", label: "Eshwekha, gate guard", "on": "·"}
-  "Д": {kind: "npc", npc: "zhomelonga_21_yozhazba", label: "Yozhazba, townsfolk", "on": "·"}
-  "Ж": {kind: "prop", sprite: "zh_wall_h_l", label: "The wall of the elves' quarter", "on": "·"}
-  "З": {kind: "prop", sprite: "zh_wall_h_m", label: "The wall of the elves' quarter", "on": "·"}
-  "И": {kind: "prop", sprite: "zh_wall_h_r", label: "The wall of the elves' quarter", "on": "·"}
-  "Й": {kind: "prop", sprite: "none", label: "The city wall", "on": ","}
-  "Л": {kind: "prop", sprite: "none", label: "A gate tower", "on": ","}
-  "П": {kind: "prop", sprite: "zh_wall_h_l", label: "The city wall", "on": ","}
-  "Ф": {kind: "prop", sprite: "zh_wall_h_m", label: "The city wall", "on": ","}
-  "Ц": {kind: "prop", sprite: "zh_tower", label: "A gate tower", "on": ","}
-  "Ч": {kind: "prop", sprite: "zh_wall_h_r", label: "The city wall", "on": ","}
+  "退": {kind: "prop", sprite: "zh_wall_v_n", label: "The city wall", "on": "·"}
+  "送": {kind: "prop", sprite: "ropepost", label: "A mooring post", "on": "·"}
+  "适": {kind: "prop", sprite: "barrels", "on": "·"}
+  "逃": {kind: "prop", sprite: "crates", "on": "·"}
+  "逄": {kind: "npc", npc: "zhomelonga_15_muuzelo", label: "Muuzelo, sailor", "on": "·"}
+  "逅": {kind: "npc", npc: "zhomelonga_16_muze", label: "Muze, sailor", "on": "·"}
+  "逆": {kind: "npc", npc: "zhomelonga_22_shamk", label: "Shamk, foreign merchant", "on": "·"}
+  "逇": {kind: "prop", sprite: "zh_wall_v_n", label: "The wall of the elves' quarter", "on": "·"}
+  "逈": {kind: "prop", sprite: "zh_wall_v_m", label: "The city wall", "on": "·"}
+  "选": {kind: "prop", sprite: "palm", "on": ","}
+  "逊": {kind: "prop", sprite: "zh_pyr_nw", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "逋": {kind: "prop", sprite: "zh_pyr_n", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "逌": {kind: "prop", sprite: "zh_pyr_ne", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "逍": {kind: "prop", sprite: "zh_wall_v_m", label: "The wall of the elves' quarter", "on": "·"}
+  "逎": {kind: "prop", sprite: "zh_pyr_w", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "透": {kind: "prop", sprite: "zh_pyr_e", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "逐": {kind: "prop", sprite: "none", label: "A house", "on": "·"}
+  "逑": {kind: "prop", sprite: "none", label: "A workshop", "on": "·"}
+  "递": {kind: "prop", sprite: "none", label: "An elven house", "on": "·"}
+  "逓": {kind: "prop", sprite: "kapok", "on": "·"}
+  "途": {kind: "prop", sprite: "zh_house_m_2", label: "A house", "on": "·"}
+  "逕": {kind: "prop", sprite: "zh_workshop", label: "A workshop", "on": "·"}
+  "逖": {kind: "npc", npc: "zhomelonga_25_weshen", label: "Weshen, elf", "on": "·"}
+  "逗": {kind: "prop", sprite: "zh_elf_s", label: "An elven house", "on": "·"}
+  "逘": {kind: "prop", sprite: "zh_elf_s_2", label: "An elven house", "on": "·"}
+  "這": {kind: "prop", sprite: "none", label: "The Hegemon's palace", "on": ","}
+  "通": {kind: "prop", sprite: "ore", label: "Copper ore from the hills", "on": "·"}
+  "逛": {kind: "prop", sprite: "liz_fishrack", label: "Fish drying on a rack", "on": "·"}
+  "逜": {kind: "prop", sprite: "zh_wall_v_m", label: "The city wall", "on": ","}
+  "逝": {kind: "prop", sprite: "statue", label: "A carved serpent-king", "on": ","}
+  "逞": {kind: "prop", sprite: "none", label: "Temple of the Fire-Tongue", "on": "⊡"}
+  "速": {kind: "prop", sprite: "none", label: "A storehouse", "on": "·"}
+  "造": {kind: "npc", npc: "zhomelonga_13_buzhedma", label: "Buzhedma, smelter", "on": "·"}
+  "逡": {kind: "npc", npc: "zhomelonga_05_muunoga", label: "Muunoga, priest of the fire-tongue", "on": "⊡"}
+  "逢": {kind: "prop", sprite: "zh_hall_l", label: "The Hegemon's palace", "on": ","}
+  "連": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "⊡"}
+  "逤": {kind: "prop", sprite: "zh_shrine", label: "Temple of the Fire-Tongue", "on": "⊡"}
+  "逥": {kind: "enter", location: "fire_tongue_temple", label: "Temple of the Fire-Tongue", "on": "⊡", town: "zhomelonga"}
+  "逦": {kind: "prop", sprite: "none", label: "Temple of the Fire-Tongue", signFor: "fire_tongue_temple", "on": "⊡"}
+  "逧": {kind: "npc", npc: "zhomelonga_06_eshwekha", label: "Eshwekha, priest of the fire-tongue", "on": "⊡"}
+  "逨": {kind: "prop", sprite: "zh_shed", label: "A storehouse", "on": "·"}
+  "逩": {kind: "prop", sprite: "zh_elf_s_1", label: "An elven house", "on": "·"}
+  "逪": {kind: "npc", npc: "zhomelonga_12_juwa", label: "Juwa, palace guard", "on": ","}
+  "逫": {kind: "npc", npc: "zhomelonga_11_buazira", label: "Buazira, palace guard", "on": ","}
+  "逬": {kind: "prop", sprite: "zh_pyr_sw", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "逭": {kind: "prop", sprite: "zh_pyr_s", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "逮": {kind: "prop", sprite: "zh_pyr_stl", label: "Steps up the pyramid of the Fire-Tongue", solid: false, flat: true, "on": "⊡"}
+  "逯": {kind: "prop", sprite: "zh_pyr_str", label: "Steps up the pyramid of the Fire-Tongue", solid: false, flat: true, "on": "⊡"}
+  "逰": {kind: "prop", sprite: "zh_pyr_se", label: "The pyramid of the Fire-Tongue", flat: true, "on": "⊡"}
+  "週": {kind: "npc", npc: "zhomelonga_27_thekasi", label: "Thekasi, elf", "on": "·"}
+  "進": {kind: "npc", npc: "zhomelonga_14_nggawomra", label: "Nggawomra, smelter", "on": "·"}
+  "逳": {kind: "prop", sprite: "none", label: "The Master Forge", "on": "·"}
+  "逴": {kind: "prop", sprite: "none", label: "The elves' meeting house", "on": "·"}
+  "逵": {kind: "prop", sprite: "zh_workshop", label: "The Master Forge", "on": "·"}
+  "逶": {kind: "enter", location: "master_forge", label: "The Master Forge", "on": "·", town: "zhomelonga"}
+  "逷": {kind: "prop", sprite: "none", label: "The Master Forge", signFor: "master_forge", "on": "·"}
+  "逸": {kind: "prop", sprite: "zh_house_m_1", label: "A house", "on": "·"}
+  "逹": {kind: "prop", sprite: "liz_totem", label: "A totem of the Hegemony", "on": "·"}
+  "逺": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "·"}
+  "逻": {kind: "prop", sprite: "stakes", label: "The stake where the city answers heresy", "on": "·"}
+  "逼": {kind: "prop", sprite: "cauldron", label: "A vat of dye", "on": "·"}
+  "逽": {kind: "prop", sprite: "forge", label: "A smelter's hearth, glowing copper-red", "on": "·"}
+  "逾": {kind: "prop", sprite: "zh_elf_hall", label: "The elves' meeting house", "on": "·"}
+  "逿": {kind: "npc", npc: "zhomelonga_07_yumnoga", label: "Yumnoga, scribe of the hegemony", "on": "+"}
+  "遀": {kind: "npc", npc: "zhomelonga_08_lahahe", label: "Lahahe, scribe of the hegemony", "on": "+"}
+  "遁": {kind: "npc", npc: "zhomelonga_23_giyra", label: "Giyra, elder of the elves", "on": "·"}
+  "遂": {kind: "prop", sprite: "none", label: "The Grand Market", "on": "·"}
+  "遃": {kind: "prop", sprite: "none", label: "The tribute office", "on": "·"}
+  "遄": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", "on": "·"}
+  "遅": {kind: "prop", sprite: "none", label: "The Gate of Laws", "on": "·"}
+  "遆": {kind: "prop", sprite: "none", label: "The scribes' archive", "on": "·"}
+  "遇": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", "on": "·"}
+  "遈": {kind: "npc", npc: "zhomelonga_26_rayara", label: "Rayara, elf", "on": "·"}
+  "遉": {kind: "prop", sprite: "zh_hall", label: "The Grand Market", "on": "·"}
+  "遊": {kind: "enter", location: "grand_market", label: "The Grand Market", "on": "·", town: "zhomelonga"}
+  "運": {kind: "prop", sprite: "none", label: "The Grand Market", signFor: "grand_market", "on": "·"}
+  "遌": {kind: "prop", sprite: "zh_office", label: "The tribute office", "on": "·"}
+  "遍": {kind: "prop", sprite: "zh_inn", label: "The Sovereign's Rest", "on": "·"}
+  "過": {kind: "enter", location: "sovereigns_rest", label: "The Sovereign's Rest", "on": "·", town: "zhomelonga"}
+  "遏": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", signFor: "sovereigns_rest", "on": "·"}
+  "遐": {kind: "prop", sprite: "zh_hall", label: "The Gate of Laws", "on": "·"}
+  "遑": {kind: "enter", location: "gate_of_laws", label: "The Gate of Laws", "on": "·", town: "zhomelonga"}
+  "遒": {kind: "prop", sprite: "none", label: "The Gate of Laws", signFor: "gate_of_laws", "on": "·"}
+  "道": {kind: "prop", sprite: "zh_office", label: "The scribes' archive", "on": "·"}
+  "達": {kind: "prop", sprite: "zh_hall", label: "The Hegemon's Yard", "on": "·"}
+  "違": {kind: "enter", location: "hegemons_yard", label: "The Hegemon's Yard", "on": "·", town: "zhomelonga"}
+  "遖": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", signFor: "hegemons_yard", "on": "·"}
+  "遗": {kind: "prop", sprite: "stall", label: "A market stall", "on": "+"}
+  "遘": {kind: "npc", npc: "zhomelonga_03_sumaga", label: "Sumaga, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "+"}
+  "遙": {kind: "npc", npc: "zhomelonga_02_eshwema", label: "Eshwema, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "+"}
+  "遚": {kind: "npc", npc: "zhomelonga_21_buzhedsa", label: "Buzhedsa, townsfolk", "on": "+"}
+  "遛": {kind: "npc", npc: "zhomelonga_04_muuyanzha", label: "Muuyanzha, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "+"}
+  "遜": {kind: "prop", sprite: "palm", "on": "+"}
+  "遝": {kind: "npc", npc: "zhomelonga_24_kakasi", label: "Kakasi, elf", "on": "·"}
+  "遞": {kind: "npc", npc: "zhomelonga_19_buzhedyo", label: "Buzhedyo, townsfolk", "on": "·"}
+  "遟": {kind: "prop", sprite: "liz_urns", "on": "·"}
+  "遠": {kind: "prop", sprite: "zh_elf_m", label: "An elven house", "on": "·"}
+  "遡": {kind: "prop", sprite: "zh_house_s_2", label: "A house", "on": "·"}
+  "遢": {kind: "npc", npc: "zhomelonga_20_malkhazema", label: "Malkhazema, townsfolk", "on": "·"}
+  "遣": {kind: "prop", sprite: "zh_house_s", label: "A house", "on": "·"}
+  "遤": {kind: "prop", sprite: "zh_house_m", label: "A house", "on": "·"}
+  "遥": {kind: "npc", npc: "zhomelonga_18_mutwa", label: "Mutwa, townsfolk", "on": "⊶"}
+  "遦": {kind: "prop", sprite: "zh_house_s_1", label: "A house", "on": "·"}
+  "遧": {kind: "prop", sprite: "none", label: "The wall of the elves' quarter", "on": "·"}
+  "遨": {kind: "prop", sprite: "none", label: "The wall of the elves' quarter", "on": ","}
+  "適": {kind: "prop", sprite: "none", label: "A gate tower", "on": "+"}
+  "遪": {kind: "npc", npc: "zhomelonga_09_enoho", label: "Enoho, gate guard", "on": "+"}
+  "遫": {kind: "npc", npc: "zhomelonga_10_mueho", label: "Mueho, gate guard", "on": "+"}
+  "遬": {kind: "npc", npc: "zhomelonga_17_yozhazba", label: "Yozhazba, townsfolk", "on": "+"}
+  "遭": {kind: "prop", sprite: "zh_wall_h_lb", label: "The wall of the elves' quarter", "on": "·"}
+  "遮": {kind: "prop", sprite: "zh_wall_h_m", label: "The wall of the elves' quarter", "on": "·"}
+  "遯": {kind: "prop", sprite: "zh_wall_h_s", label: "The wall of the elves' quarter", "on": "·"}
+  "遰": {kind: "prop", sprite: "zh_wall_h_m", label: "The wall of the elves' quarter", "on": ","}
+  "遱": {kind: "prop", sprite: "zh_wall_h_s", label: "The wall of the elves' quarter", "on": ","}
+  "遲": {kind: "prop", sprite: "zh_wall_h_r", label: "The wall of the elves' quarter", "on": ","}
+  "遳": {kind: "prop", sprite: "none", label: "The city wall", "on": "·"}
+  "遴": {kind: "prop", sprite: "none", label: "The city wall", "on": ","}
+  "遵": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
+  "遶": {kind: "prop", sprite: "none", label: "A gate tower", "on": ","}
+  "遷": {kind: "prop", sprite: "zh_wall_h_lb", label: "The city wall", "on": ","}
+  "選": {kind: "prop", sprite: "zh_wall_h_m", label: "The city wall", "on": ","}
+  "遹": {kind: "prop", sprite: "zh_wall_h_s", label: "The city wall", "on": ","}
+  "遺": {kind: "prop", sprite: "zh_tower", label: "A gate tower", "on": ","}
+  "遻": {kind: "prop", sprite: "zh_wall_g4", solid: false, label: "The gate", "on": "+"}
+  "遼": {kind: "prop", sprite: "zh_wall_h_r", label: "The city wall", "on": ","}

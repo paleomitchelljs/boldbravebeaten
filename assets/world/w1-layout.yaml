@@ -17,7 +17,7 @@ level: {base: 1, per: 0.6, max: 10, pocket: {r: 12, fade: 24}}   # a site's `lev
 keep: []                    # places copied unchanged from data/outdoors.yaml (neighbours' edges meet them), e.g. [bz_8_8]
 overlays: []                # hand edits laid over a place after generation: [{place: bz_8_8, at: [x, y], rows: [...], legend: {...}}]
 ferries:                    # a landing at each end by the nearest water: walk on, come off at the other (ruled 2026-11-30)
-  - {ends: [zhomelonga, numbagagu], letters: ["ⓑ", "Ⓑ"], sprite: fr_barge, label: "A barge landing: passage by river to the other town"}
+  - {ends: [zhomelonga, numbagagu], letters: ["ⓑ", "Ⓑ"], sprite: fr_barge, lift: -22, label: "A barge landing: passage by river to the other town"}
 
 tileset: w1                 # every place draws from it, so land runs on across a place's edge as it lies
 
@@ -82,6 +82,7 @@ plan:
     EJ:   # jungle canopy (Emerald Jungle): root floor, vine patches
       wet: true
       region: J
+      hill: "⋇"            # vines on a slope
       fill: [ground, "∷"]
       patch: [leafmold, "⋇", 0.3]
       scatter:
@@ -89,6 +90,7 @@ plan:
     JE:   # jungle edge: mossy grass, bare floor in patches
       wet: true
       region: J
+      hill: "∷"            # bare floor on a slope
       fill: [moss, "∻"]
       patch: [ground, "∷", 0.25]
       scatter:
@@ -103,6 +105,7 @@ plan:
     KD:   # Karana dry: straw grass, more bare dirt
       wet: true
       region: G
+      hill: "∴"            # bare dirt slopes, the type's own patch ground (T4)
       fill: [dry, "∵"]
       patch: [soil, "∴", 0.28]
       scatter:
@@ -115,6 +118,7 @@ plan:
     NK:   # Nektulos pine: dark grass, shady moss, pines
       wet: true
       region: H
+      hill: "∻"            # moss
       fill: [ground, ","]
       patch: [moss, "∻", 0.2]
       scatter:
@@ -928,7 +932,7 @@ sites:
     road: [beshwes, karvar, dummar, tsitnii]
   - id: zhomelonga
     at: [-80.25, 13.75]
-    town: {plan: zhomelonga}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
+    town: {plan: zhomelonga, yard: "≡"}   # yards of trodden earth, not the jungle's floor; the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [sozhozengo, shezheua, numbagagu]
   - id: iitanii
     at: [-102.66, -3.66]       # moved ~1.1 deg north: the plan is 40x52, and Insoma, Chirtavi and Biyiniy lie close round the bible point
@@ -936,7 +940,7 @@ sites:
     road: [insoma, chirtavi, kherba, biyiniy]
   - id: sozhozengo
     at: [-85.25, 14.75]       # moved 0.5 deg west of the bible's point: the 50x44 plan would touch Zhomelonga's
-    town: {plan: sozhozengo}   # the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
+    town: {plan: sozhozengo, yard: "≡"}   # yards of trodden earth, not the jungle's floor; the street plan of assets/world/towns/ (tools/citygen.js), laid on the land
     road: [mozhimonyo, nambawia]
   - id: numbagagu
     at: [-77.75, 10.25]

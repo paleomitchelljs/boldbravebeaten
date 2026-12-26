@@ -88,10 +88,19 @@ function build(id, T) {
   const want = {};       // sprite -> what tools/buildings.py is to draw
   const doorsOf = [];    // [{x, y}] squares in front of doors, kept clear
   const notes = [];
-  const streetSq = new Set();   // squares of the streets (a stamp lays them as road)
+  const streetSq = new Set(), laneSq = new Set();   // squares of the streets (a stamp lays them as road), and of its dirt lanes
 
   // Ground.
   for (const p of T.paint || []) { const [x0, y0, x1, y1] = p.rect; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, p.ground); }
+  // Where two painted grounds meet, the line wanders a square or so: a lawn's edge is not ruled (water keeps its banks).
+  const soft = (ch) => ch !== '~' && ch !== '=' && !(GROUND[ch] && (GROUND[ch].wall || GROUND[ch].walk === false));
+  const h01 = (x, y, k) => { let n = Math.imul(x + 311 * k + (T.seed || 0), 374761393) ^ Math.imul(y + 57 * k, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+  const wave = (x, y, k) => { const fx = Math.floor(x), fy = Math.floor(y), u = x - fx, v = y - fy, m = (a, b, t) => a + (b - a) * t * t * (3 - 2 * t); return m(m(h01(fx, fy, k), h01(fx + 1, fy, k), u), m(h01(fx, fy + 1, k), h01(fx + 1, fy + 1, k), u), v); };
+  const ruled = grid.map((row) => row.slice());
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const sx = Math.max(0, Math.min(W - 1, x + Math.round((wave(x / 2.7, y / 2.7, 1) - 0.5) * 4))), sy = Math.max(0, Math.min(H - 1, y + Math.round((wave(x / 2.7, y / 2.7, 2) - 0.5) * 4)));
+    if (soft(ruled[y][x]) && soft(ruled[sy][sx])) grid[y][x] = ruled[sy][sx];
+  }
   if (T.sea) {
     const S = T.sea;
     for (let x = 0; x < W; x++) { const d = S.depth + (S.wobble ? r.int(S.wobble + 1) * ((x >> 2) % 2) : 0); for (let k = 0; k < d; k++) set(x, S.side === 'south' ? H - 1 - k : k, '~'); }
@@ -111,7 +120,7 @@ function build(id, T) {
   for (const rv of T.rivers || []) line(rv.path, rv.width || 3, (x, y) => set(x, y, '~'));
   // A street with `ground` (a ground letter: `⊶` a dirt lane, ART-IMPROVEMENT.md G7) is laid in it, not the paving,
   // except where it crosses a paved street.
-  for (const st of T.streets || []) line(st.path, st.width || 2, (x, y) => { if (!inside(x, y) || (st.ground && streetSq.has(x + ',' + y))) return; if (grid[y][x] !== '~' && !st.ground) streetSq.add(x + ',' + y); set(x, y, grid[y][x] === '~' ? '=' : (st.ground || T.ground || '.')); });
+  for (const st of T.streets || []) line(st.path, st.width || 2, (x, y) => { if (!inside(x, y) || (st.ground && streetSq.has(x + ',' + y))) return; const wet = '~='.includes(grid[y][x]); if (!wet && !st.ground) streetSq.add(x + ',' + y); if (st.ground) laneSq.add(x + ',' + y); set(x, y, wet ? '=' : (st.ground || T.ground || '.')); });   // (a walk crossing a walk is boards still)
   for (const [x, y0, y1] of T.piers || []) for (let y = y0; y <= y1; y++) if (inside(x, y) && grid[y][x] === '~') set(x, y, '=');
 
   // The pyramid: risers (^) round terraces two squares wide, each a tier higher, the top a platform; a stair up the
@@ -122,6 +131,17 @@ function build(id, T) {
       const ring = Math.min(x - x0, x1 - x, y - y0, y1 - y);
       const k = Math.floor(ring / 3), onRiser = ring % 3 === 0;
       const top = Math.floor((Math.min(x1 - x0, y1 - y0) / 2) / 3);
+      if (P.kit) {
+        // Built of the kit's wall set (tools/wallcut.py `pyr_*`): each tier paved, a coping round it, a face to the south
+        // with its stair, the one way up.
+        set(x, y, P.ground);
+        if (!onRiser || k > top) continue;
+        const v = y === y0 + ring ? 'n' : y === y1 - ring ? 's' : '', e = x === x0 + ring ? 'w' : x === x1 - ring ? 'e' : '';
+        const stair = v === 's' && !e && (x === P.stairs ? 'stl' : x === P.stairs + 1 ? 'str' : null), s = 'pyr_' + (stair || v + e);
+        want[sprite(s)] = { kit: P.kit, wall: s };
+        put(x, y, { kind: 'prop', sprite: sprite(s), label: stair ? 'Steps up ' + P.label.replace(/^The /, 'the ') : P.label, ...(stair ? { solid: false } : {}), flat: true });
+        continue;
+      }
       set(x, y, onRiser && k <= top ? '^' : tiers[Math.min(k, tiers.length - 1)]);
       if (!T.stamp && onRiser && k <= top && y === y1 - ring && (x === P.stairs || x === P.stairs + 1) && k < 4) {
         put(x, y, { kind: 'prop', sprite: `pyr_stair_${x === P.stairs ? 'l' : 'r'}${k + 1}`, solid: false, on: '^', label: `Steps up ${P.label ? P.label.replace(/^The /, 'the ') : 'the pyramid'}` });
@@ -141,6 +161,8 @@ function build(id, T) {
 
   // A building: its squares from (x, bottom) up, its picture on the bottom-left square, its door in the bottom row.
   const placed = [];
+  const hidden = new Set();   // squares under a gate's arch or right behind a building: nobody waits where they can't be seen
+  const neighbour = (x, bottom) => placed.filter((b) => b.bottom === bottom && x - (b.x + b.w) < 5 && x > b.x).pop();   // the building to its left in the row
   function building(type, x, bottom, extra) {
     const t = T.types[type];
     if (!t) throw new Error(`${id}: building type "${type}" unknown`);
@@ -148,6 +170,8 @@ function build(id, T) {
     const label = (extra && extra.label) || t.label || type;
     for (let y = bottom - h + 1; y <= bottom; y++) for (let xx = x; xx < x + t.w; xx++) if (!free(xx, y)) return null;
     const part = !!(extra && extra.wall);
+    // Nor on a street or a lane.
+    if (!part) for (let y = bottom - h + 1; y <= bottom; y++) for (let xx = x; xx < x + t.w; xx++) if (streetSq.has(xx + ',' + y) || laneSq.has(xx + ',' + y)) { if (!(extra && extra.at)) return null; if (xx === x) notes.push(`${type} at ${extra.at}: on the street at ${xx},${y}`); }
     if (!part) { const t2 = touches(x, bottom, t.w, h); if (t2) { if (extra && extra.at) throw new Error(`${id}: ${type} at ${extra.at} touches ${t2}`); return null; } }
     const cols = door === 'none' ? [] : door === 'double' ? [x + Math.floor(t.w / 2) - 1, x + Math.floor(t.w / 2)] : [x + Math.floor(t.w / 2)];
     const loc = extra && extra.location;
@@ -158,9 +182,13 @@ function build(id, T) {
     // Houses of one type come in `variants` (a roof a shade darker, lighter, warmer), picked at random.
     // `pictures`: one whole picture each (cities.yaml `pictures`), in place of the kit.
     // Never the picture of the house before it in the row: three alike side by side look stamped.
-    let v = t.pictures ? r.int(t.pictures.length) : t.variants ? r.int(t.variants) : 0;
-    const near = placed.filter((b) => b.bottom === bottom && x - (b.x + b.w) < 5 && x > b.x).pop();
-    if (t.pictures && t.pictures.length > 1 && near && near.picture === t.pictures[v]) v = (v + 1) % t.pictures.length;
+    // Of the rest, one of those the town has fewest of, so none runs through it.
+    let v = t.variants ? r.int(t.variants) : 0;
+    if (t.pictures) {
+      const near = neighbour(x, bottom), had = (p) => placed.filter((b) => b.picture === p).length;
+      const ok = t.pictures.map((p, i) => i).filter((i) => t.pictures.length === 1 || !(near && near.picture === t.pictures[i])), few = Math.min(...ok.map((i) => had(t.pictures[i])));
+      const pick = ok.filter((i) => had(t.pictures[i]) === few); v = pick[r.int(pick.length)];
+    }
     const spr = sprite(type) + (v ? '_' + v : '');
     put(x, bottom, { kind: 'prop', sprite: spr, label: name });
     for (const c of cols) {
@@ -174,6 +202,7 @@ function build(id, T) {
     if (t.pictures) want[spr].picture = t.pictures[v];
     if (t.of) want[spr].of = t.of;   // `tower`, `keep`: built of the kit's wall set (tools/wallcut.py)
     if (t.storeys > 1) want[spr].storeys = t.storeys;   // ART-IMPROVEMENT.md C3: a taller front wall
+    for (let xx = x; xx < x + t.w; xx++) hidden.add(xx + ',' + (bottom - h));
     placed.push({ type, picture: t.pictures && t.pictures[v], x, bottom, w: t.w, h, location: loc || null });
     return true;
   }
@@ -206,6 +235,7 @@ function build(id, T) {
         put(ax, y, { kind: 'prop', sprite: kitOf((y === ay && !(cut && (T.walls || []).some((q) => q.from[1] === q.to[1] && q.from[1] === ay - 3 && q.from[0] <= ax && q.to[0] >= ax))) || inGap(y - 1) ? 'wall_v_n' : 'wall_v_m'), label });
       }
     }
+    if (horiz) for (const [a, b] of gaps) for (let x = a; x <= b; x++) for (let k = 0; k < 3; k++) hidden.add(x + ',' + (ay + k));
     if (cut && horiz) for (const [a, b] of gaps) put(a, ay + 2, { kind: 'prop', sprite: kitOf('wall_g' + (b - a + 1)), solid: false, label: 'The gate' });
     if (wl.towers && horiz) for (const [a, b] of gaps) {
       const tw = T.types[wl.towers].w;
@@ -222,13 +252,17 @@ function build(id, T) {
     const [x0, y0, x1] = D.rect, rows = [...D.rows].sort((a, b) => b - a);
     rows.forEach((front, i) => {
       const next = rows[i + 1];
-      const maxH = next == null ? front - y0 + 1 : front - (next + 2);
+      const maxH = next == null ? front - y0 + 1 : front - (next + (D.tight ? 1 : 2));   // `tight`: one row between the rows, not two
       const fits = Object.fromEntries(Object.entries(D.types).filter(([k]) => T.types[k].d + 2 <= maxH));
       let x = x0;
       while (x <= x1) {
         if (!free(x, front)) { x++; continue; }
-        const choice = Object.fromEntries(Object.entries(fits).filter(([k]) => x + T.types[k].w - 1 <= x1));
-        if (!Object.keys(choice).length) break;
+        const room = Object.entries(fits).filter(([k]) => x + T.types[k].w - 1 <= x1);
+        if (!room.length) break;
+        // A type of one picture is not drawn beside its like.
+        const beside = neighbour(x, front), other = room.filter(([k]) => !(beside && beside.picture && T.types[k].pictures && T.types[k].pictures.length === 1 && T.types[k].pictures[0] === beside.picture));
+        if (!other.length) { x++; continue; }
+        const choice = Object.fromEntries(other);
         const type = r.weighted(choice);
         if (building(type, x, front)) {
           x += T.types[type].w;
@@ -292,7 +326,7 @@ function build(id, T) {
       if (R.home) continue;
       const [x0, y0, x1, y1] = R.rect;
       const spots = [];
-      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (free(x, y) && !doorFront.has(x + ',' + y) && grid[y][x] !== '=') spots.push([x, y]);
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (free(x, y) && !doorFront.has(x + ',' + y) && !hidden.has(x + ',' + y) && grid[y][x] !== '=') spots.push([x, y]);
       let ok = false;
       for (let t = 0; t < 40 && spots.length; t++) {
         const k = r.int(spots.length), [x, y] = spots.splice(k, 1)[0];
@@ -316,7 +350,8 @@ function build(id, T) {
     if (!m) return SM && ch === '.' && streetSq.has(x + ',' + y) ? '+' : gm(ch);
     const def = Object.assign({}, m);
     if (!def.on && (ch in GROUND || SM)) def.on = ch;
-    if (SM) { def.on = gm(def.on); if (def.kind === 'enter') def.town = id; }
+    // (what stands in a street stands on its paving)
+    if (SM) { def.on = def.on === '.' && streetSq.has(x + ',' + y) ? '+' : gm(def.on); if (def.kind === 'enter') def.town = id; }
     const key = flow(def);
     // The way out is '<', where a party coming in arrives.
     if (!letters.has(key) && def.kind === 'stairs') { letters.set(key, '<'); legend['<'] = def; }

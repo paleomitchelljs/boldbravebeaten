@@ -12,23 +12,23 @@
 # pieces unpacked as p<index>.png in `dir` (tools/buildings.py names the roles).
 kits:
   saurian_house: {dir: assets/wip/cities/saurian/house/z, windows: slit}    # grey-green stone, jade band, reed thatch
-  saurian_civic: {dir: assets/wip/cities/saurian/civic/z, windows: slit}    # dressed stone, serpent frieze, green tiles
+  saurian_civic: {dir: assets/wip/cities/saurian/civic/z, windows: slit, wallset: assets/wip/rev/sheets/wall-saurian.png}    # dressed stone, serpent frieze, green tiles
   elven: {dir: assets/wip/cities/saurian/elven/z, windows: arch}            # lime plaster on timber, mossy shingles
   barjiy_house: {dir: assets/wip/cities/barjiy/house3/z, windows: none}     # rough granite ashlar, plain face, grey slate shingles (ART-IMPROVEMENT.md C1, 2026-12-09; house2 had slit pairs in its pieces)
   barjiy_civic: {dir: assets/wip/cities/barjiy/civic3/z, windows: none, wallset: assets/wip/rev/sheets/wall-isdi.png}    # pale granite ashlar, wave bands, muted slate-blue tile (C1, 2026-12-09; civic2 cobalt)
   iitanii_house: {dir: assets/wip/cities/iitanii/house2/z, windows: slit}   # red brick below, cream limestone above (2026-11-30 retry; first try `house` read all red)
-  iitanii_civic: {dir: assets/wip/cities/iitanii/civic2/z, windows: slit}    # warm honey limestone over red brick, red clay tiles (civic2, C7 2026-12-09; civic read lavender)
+  iitanii_civic: {dir: assets/wip/cities/iitanii/civic2/z, windows: slit, wallset: assets/wip/rev/sheets/wall-iitanii.png}    # warm honey limestone over red brick, red clay tiles (civic2, C7 2026-12-09; civic read lavender)
   emagrip_house: {dir: assets/wip/cities/emagrip/house-g/z, roof: assets/wip/cities/emagrip/civic3/z, windows: arch}    # whitewashed plaster, arcades, white terrace; `-g`: whites pulled down and warmed (ART-IMPROVEMENT.md C6)
-  emagrip_civic: {dir: assets/wip/cities/emagrip/civic-g/z, roof: assets/wip/cities/emagrip/civic3/z, windows: slit}    # white dressed stone, colonnade piers; `roof`: the roof pieces' kit, civic3's terracotta (C7, 2026-12-09; was flat grey slate)
+  emagrip_civic: {dir: assets/wip/cities/emagrip/civic-g/z, roof: assets/wip/cities/emagrip/civic3/z, windows: slit, wallset: assets/wip/rev/sheets/wall-emagrip.png}    # white dressed stone, colonnade piers; `roof`: the roof pieces' kit, civic3's terracotta (C7, 2026-12-09; was flat grey slate)
   sozhozengo_arcade: {dir: assets/wip/cities/sozhozengo/arcade/z, windows: arch}  # cream lime stucco over round arcades, ochre and teal bands, terracotta
   froglok_reed: {dir: assets/wip/cities/froglok/reed/z, windows: slit}        # bundled golden reed ribs on stilts, reed thatch
   froglok_civic: {dir: assets/wip/cities/froglok/civic/z, windows: slit}      # bundled reed on timber stilts, copper bands, verdigris dome
-  froglok_basalt: {dir: assets/wip/cities/froglok/basalt2/z, windows: slit}   # black basalt, castle signs, copper frames, green domes (2026-11-30)
+  froglok_basalt: {dir: assets/wip/cities/froglok/basalt2/z, windows: slit, wallset: assets/wip/rev/sheets/wall-froglok.png, wallgain: 1.25}   # black basalt, castle signs, copper frames, green domes (2026-11-30)
   froglok_basalt_old: {dir: assets/wip/cities/froglok/basalt/z, windows: slit}  # black basalt, carved signs, verdigris copper (2026-11-29)
   sarnak_house: {dir: assets/wip/cities/sarnak/house/z, windows: slit}        # ochre sandstone and white lime plaster
-  sarnak_civic: {dir: assets/wip/cities/sarnak/civic/z, windows: slit}        # ochre sandstone, glyph bands, lime panels, white roof
+  sarnak_civic: {dir: assets/wip/cities/sarnak/civic/z, windows: slit, wallset: assets/wip/rev/sheets/wall-sarnak.png}        # ochre sandstone, glyph bands, lime panels, white roof
   freecities_earth: {dir: assets/wip/cities/freecities/earth/z, windows: slit}  # rammed tan earth round houses, felt and turf
-  freecities_basalt: {dir: assets/wip/cities/freecities/basalt/z, windows: slit}  # black basalt, lizard faces, flaking plaster, felt and turf
+  freecities_basalt: {dir: assets/wip/cities/freecities/basalt/z, windows: slit, wallset: assets/wip/rev/sheets/wall-edhavab.png}  # black basalt, lizard faces, flaking plaster, felt and turf
 
 # Whole buildings, one PixelLab picture each (create_map_object, 3-4 generations; docs/world/ART-REVISION.md B, V): tools/housepic.py
 # reads them and says what each field is. A type with `pictures: [names]` is drawn from these, not from its kit.
@@ -50,12 +50,114 @@ pictures:
   is_shrine: {src: assets/wip/rev/objects/is-shrine2.png, foot: 12, door: [53, 105], top: 12, wide: [[62, 96, 40]], smear: [[29, 51, 56, 99, 52], [105, 130, 56, 95, 106], [105, 130, 95, 101, 130], [52, 105, 50, 125, 51]], mend: [[26, 29, 60, 88, 32], [26, 42, 60, 88, 32], [116, 134, 62, 97, "bab9a7"], [104, 134, 93, 97, "bab9a7"], [115, 120, 33, 44, 122]], newdoor: {door: stone_arch, at: [78, 12]}}
   is_office: {src: assets/wip/rev/objects/is-office1.png, door: [88, 146], newdoor: {door: panelled, at: [118, 0]}, tone: [0.6, 0.95], smear: [[87, 150, 0, 92, 85]], mend: [[144, 150, 0, 18, 88], [86, 89, 75, 79, 91]]}
 # Doors that go into any wall (tools/housepic.py `doors`): an opening a figure fits, about 50 x 76.
+  # >>> the other towns
+  # zhomelonga
+  zh_house_green: {src: assets/wip/rev/objects/zh-house_a2-b.png, door: [47, 116], add: 16, doorband: [38, 54], wallband: [4, 60]}
+  zh_house_red: {src: assets/wip/rev/objects/zh-house_b2-a.png, door: [56, 130], add: 28, doorband: [28, 45], wallband: [30, 75]}
+  zh_house_lime: {src: assets/wip/rev/objects/zh-house_b2-b.png, door: [47, 115], add: 22, doorband: [13, 17], wallband: [26, 60]}
+  zh_house_slab: {src: assets/wip/rev/objects/zh-house_c.png, door: [94, 175], add: 14, doorband: [38, 60], wallband: [4, 31]}
+  zh_house_frame: {src: assets/wip/rev/objects/zh-house_d.png, reach: [85, 172, 28, 100, 34, 52, 10], foot: 10, door: [85, 172], add: -6, doorband: [14, 32], wallband: [12, 30]}
+  zh_house_tall: {src: assets/wip/rev/objects/zh-house_e.png, door: [78, 170]}
+  zh_shed: {src: assets/wip/rev/objects/zh-shed.png, door: [90, 191]}
+  zh_workshop: {src: assets/wip/rev/objects/zh-workshop.png, door: [98, 183]}
+  zh_inn: {src: assets/wip/rev/objects/zh-inn.png, reach: [111, 181, 18, 100, 26, 50, 5], foot: 5, door: [111, 181], add: -8, doorband: [14, 40], wallband: [8, 24]}
+  zh_hall: {src: assets/wip/rev/objects/zh-hall.png, reach: [124, 199, 29, 104, 31, 44, 13], foot: 13, door: [124, 199]}
+  zh_office: {src: assets/wip/rev/objects/zh-office.png, reach: [82, 168, 22, 98, 26, 48, 6], foot: 6, door: [82, 168], tone: [0.5, 0.92]}
+  zh_temple: {src: assets/wip/rev/objects/zh-temple.png, reach: [103, 161, 33, 92, 36, 50, 12], foot: 12, door: [103, 161]}
+  zh_palace: {src: assets/wip/rev/objects/zh-palace2-b.png, foot: 46, door: [145, 206], newdoor: {door: grand_slate, at: [175, 46]}}
+  # the elves' quarter
+  el_cot_plain: {src: assets/wip/rev/objects/el-house_a2-a.png, erase: [[134, 118, 142, 172]], copy: [[108, 118, 94, 108, 124]], door: [41, 102], add: 14, doorband: [4, 22], wallband: [18, 70]}
+  el_cot_round: {src: assets/wip/rev/objects/el-house_a2-b.png, copy: [[14, 50, 46, 64, 14, 27], [14, 50, 46, 50, 14, 42], [7, 14, 46, 60, 7, 27, 2], [137, 145, 46, 60, 137, 27, 2]], smear: [[102, 138, 27, 100, "f5efcb"]], foot: 27, door: [44, 108], add: 19, doorband: [62, 76], wallband: [55, 80]}
+  el_cot_arch: {src: assets/wip/rev/objects/el-house_b2-b.png, erase: [[0, 170, 17, 260], [147, 172, 161, 260]], copy: [[110, 134, 27, 46, 29], [25, 29, 50, 70, 25, 27]], reach: [53, 110, 36, 93, 41, 43, 27], foot: 27, door: [50, 107], add: 20, doorband: [36, 38], wallband: [47, 80], top: 93, wide: [[64, 77, 10]]}
+  el_house: {src: assets/wip/rev/objects/el-house_c.png, base: [[0, 90], [12, 90], [12, 18], [234, 18], [234, 90], [246, 90]], door: [90, 157], add: 19, doorband: [32, 48], wallband: [13, 15]}
+  el_hall: {src: assets/wip/rev/objects/el-hall.png, reach: [50, 122, 40, 111, 60, 90, 18], foot: 18, door: [50, 122]}
+  # sozhozengo
+  sz_house_ochre: {src: assets/wip/rev/objects/sz-house_a.png, door: [60, 138]}
+  sz_house_rose: {src: assets/wip/rev/objects/sz-house_b.png, door: [46, 124], add: -4, doorband: [8, 24], wallband: [30, 60]}
+  sz_house_mint: {src: assets/wip/rev/objects/sz-house_c.png, door: [72, 151], add: -19, doorband: [8, 34], wallband: [14, 60], tone: [0.6, 0.95]}
+  sz_house_cream: {src: assets/wip/rev/objects/sz-house_d.png, copy: [[58, 73, 2, 24, 75], [178, 193, 2, 24, 168]], reach: [88, 169, 18, 118, 26, 50, 2], foot: 2, door: [88, 169], add: -20, doorband: [24, 60], wallband: [26, 100]}
+  sz_house_arcs: {src: assets/wip/rev/objects/sz-house_e.png, door: [92, 162]}
+  sz_shed: {src: assets/wip/rev/objects/sz-shed.png, erase: [[228, 0, 270, 243], [217, 158, 228, 243]], foot: 3, door: [71, 158]}
+  sz_inn: {src: assets/wip/rev/objects/sz-inn.png, reach: [136, 205, 18, 96, 25, 31, 10], foot: 10, door: [136, 205]}
+  sz_hall: {src: assets/wip/rev/objects/sz-hall.png, door: [83, 171], add: 14, doorband: [8, 20], wallband: [3, 12]}
+  sz_office: {src: assets/wip/rev/objects/sz-office.png, erase: [[0, 160, 5, 240], [239, 160, 244, 240]], foot: 17, door: [88, 157], add: 12, doorband: [54, 74], wallband: [35, 41]}
+  sz_shrine: {src: assets/wip/rev/objects/sz-shrine.png, erase: [[86, 0, 114, 15]], door: [68, 131], add: 11, doorband: [12, 34], wallband: [6, 72]}
+  sz_palace: {src: assets/wip/rev/objects/sz-palace2-b.png, door: [139, 180], add: 16, doorband: [30, 42], wallband: [18, 50], newdoor: {door: grand_slate, at: [159, 0]}}
+  sz_arcade: {src: assets/wip/rev/objects/sz-arcade.png, door: [92, 176], foot: 8}
+  # iitanii
+  ii_cot_stone: {src: assets/wip/rev/objects/ii-house_a.png, door: [51, 140], add: 21, doorband: [30, 50], wallband: [4, 52]}
+  ii_cot_storey: {src: assets/wip/rev/objects/ii-house_b2-a.png, door: [36, 108], add: 19, doorband: [36, 48], wallband: [5, 50]}
+  ii_cot_lime: {src: assets/wip/rev/objects/ii-house_b2-b.png, door: [44, 118], add: 14, doorband: [36, 58], wallband: [30, 70]}
+  ii_house_brick: {src: assets/wip/rev/objects/ii-house_c.png, door: [91, 173], add: 14, doorband: [38, 50], wallband: [4, 60]}
+  ii_house_lime: {src: assets/wip/rev/objects/ii-house_d.png, door: [77, 166]}
+  ii_house_storey: {src: assets/wip/rev/objects/ii-house_e.png, door: [87, 159]}
+  ii_shed: {src: assets/wip/rev/objects/ii-shed.png, door: [118, 203], add: 6, doorband: [14, 34], wallband: [2, 18]}
+  ii_dyeworks: {src: assets/wip/rev/objects/ii-dyeworks.png, door: [108, 194], add: 7, doorband: [10, 28], wallband: [2, 18]}
+  ii_smithy: {src: assets/wip/rev/objects/ii-smithy.png, door: [88, 177]}
+  ii_inn: {src: assets/wip/rev/objects/ii-inn.png, door: [90, 158], add: 17, doorband: [10, 26], wallband: [4, 26]}
+  ii_hall: {src: assets/wip/rev/objects/ii-hall.png, copy: [[76, 114, 29, 45, 76, 45, 5], [38, 76, 46, 126, 57], [95, 114, 29, 45, 38, 45, 5], [169, 208, 29, 45, 169, 45, 5], [210, 248, 46, 126, 190], [176, 196, 29, 45, 228, 45, 5]], door: [113, 171], add: 15, doorband: [2, 22], wallband: [24, 46], top: 74, wide: [[139, 145, 12]]}
+  ii_chapel: {src: assets/wip/rev/objects/ii-chapel.png, door: [49, 108], add: 12, doorband: [12, 27], wallband: [16, 64]}
+  ii_office: {src: assets/wip/rev/objects/ii-office.png, erase: [[0, 160, 22, 234], [219, 160, 241, 234]], foot: 18, door: [71, 135], add: 19, doorband: [52, 70], wallband: [23, 26]}
+  # edhavab
+  ed_house_tan: {src: assets/wip/rev/objects/ed-house_a2-a.png, bow: [2, 190], door: [62, 130], add: 22, doorband: [34, 50], wallband: [4, 30]}
+  ed_house_brick: {src: assets/wip/rev/objects/ed-house_b2-a.png, bow: [2, 192], door: [60, 134], add: 17, doorband: [37, 47], wallband: [4, 90]}
+  ed_house_clay: {src: assets/wip/rev/objects/ed-house_b2-b.png, bow: [2, 182], door: [51, 126], add: 17, doorband: [36, 56], wallband: [4, 40]}
+  ed_house_dome: {src: assets/wip/rev/objects/ed-house_c2-a.png, door: [74, 207], smear: [[139, 142, 5, 82, "2a1212"]]}
+  ed_house_burrow: {src: assets/wip/rev/objects/ed-house_d.png, door: [40, 121], add: 16, doorband: [36, 56], wallband: [40, 42]}
+  ed_inn: {src: assets/wip/rev/objects/ed-inn.png, door: [80, 178]}
+  ed_office: {src: assets/wip/rev/objects/ed-office.png, reach: [102, 163, 18, 80, 24, 44, 2], door: [90, 174]}
+  ed_shed: {src: assets/wip/rev/objects/ed-shed.png, door: [81, 170], add: 16, doorband: [32, 55], wallband: [4, 90]}
+  ed_hall: {src: assets/wip/rev/objects/ed-hall.png, door: [127, 209], add: 27, doorband: [35, 45], wallband: [10, 64], smear: [[136, 210, 109, 122, 134]]}
+  ed_chapel: {src: assets/wip/rev/objects/ed-chapel.png, erase: [[0, 70, 16, 251], [231, 70, 248, 251], [16, 125, 23, 251], [226, 125, 231, 251]], foot: 24, door: [67, 149]}
+  # insoma, ixiumu: the froglok
+  fr_hut: {src: assets/wip/rev/objects/fr-hut2-a.png, door: [53, 116], add: 24, doorband: [36, 48], wallband: [24, 50]}
+  fr_house_round: {src: assets/wip/rev/objects/fr-house_a2-a.png, erase: [[0, 167, 9, 229], [161, 167, 170, 229]], door: [55, 115], add: 16, doorband: [8, 26], wallband: [5, 14]}
+  fr_house_bowed: {src: assets/wip/rev/objects/fr-house_a2-b.png, reach: [30, 137, 10, 60, 14, 32, 2], door: [46, 118], add: 12, doorband: [14, 32], wallband: [6, 60]}
+  fr_house_braced: {src: assets/wip/rev/objects/fr-house_b2-a.png, door: [61, 131], add: 26, doorband: [34, 48], wallband: [5, 17]}
+  fr_house_pole: {src: assets/wip/rev/objects/fr-house_c.png, door: [89, 169], add: 10, doorband: [44, 64], wallband: [20, 29]}
+  fr_house_stilt: {src: assets/wip/rev/objects/fr-house_d2-b.png, copy: [[140, 156, 8, 22, 122]], erase: [[120, 216, 140, 224]], door: [67, 122], add: 24, doorband: [36, 48], wallband: [40, 52]}
+  fr_house_big: {src: assets/wip/rev/objects/fr-house_d2-a.png, erase: [[0, 160, 31, 249], [212, 160, 242, 249]], door: [66, 142]}
+  fr_inn: {src: assets/wip/rev/objects/fr-inn.png, door: [92, 159], add: 18, doorband: [8, 19], wallband: [3, 22]}
+  fr_office: {src: assets/wip/rev/objects/fr-office.png, erase: [[0, 143, 8, 243], [238, 143, 246, 243]], foot: 20, door: [85, 157], add: 17, doorband: [58, 74], wallband: [32, 46]}
+  fr_throne: {src: assets/wip/rev/objects/fr-throne.png, door: [130, 207], add: 12, doorband: [9, 28], wallband: [76, 88], mend: [[129, 131, 27, 34, "0d1418"], [131, 140, 26, 28, "dfb055"]]}
+  fr_hall: {src: assets/wip/rev/objects/fr-hall.png, erase: [[0, 180, 18, 254], [248, 180, 264, 254]], copy: [[46, 68, 36, 40, 30, 36], [46, 68, 22, 36, 30], [18, 30, 54, 68, 18, 22]], foot: 22, door: [87, 175], add: -10, doorband: [66, 98], wallband: [54, 76]}
+  fr_shrine: {src: assets/wip/rev/objects/fr-shrine2-a.png, base: [[0, 125], [59, 120], [59, 64], [104, 42], [118, 44], [165, 44], [176, 42], [225, 64], [225, 120], [284, 125]], bow: [11, 178], door: [67, 121], add: 14, doorband: [8, 28], wallband: [4, 60]}
+  fb_hall: {src: assets/wip/rev/objects/fb-hall.png, copy: [[185, 205, 6, 29, 100], [60, 74, 6, 29, 160]], reach: [106, 164, 28, 96, 34, 47, 6], foot: 6, door: [106, 164]}
+  fb_office: {src: assets/wip/rev/objects/fb-office.png, reach: [92, 152, 18, 88, 58, 76, 6], foot: 6, door: [92, 152]}
+  fb_shrine: {src: assets/wip/rev/objects/fb-shrine.png, reach: [104, 158, 25, 90, 28, 38, 7], foot: 7, door: [104, 158]}
+  # muulautlu: the sarnak
+  sa_house_stone: {src: assets/wip/rev/objects/sa-house_a.png, copy: [[0, 11, 62, 69, 0, 55], [189, 200, 62, 69, 189, 55]], foot: 57, door: [65, 134]}
+  sa_house_bays: {src: assets/wip/rev/objects/sa-house_b.png, foot: 57, door: [65, 135]}
+  sa_house_brick: {src: assets/wip/rev/objects/sa-house_c.png, door: [75, 155]}
+  sa_inn: {src: assets/wip/rev/objects/sa-inn.png, erase: [[0, 100, 18, 218], [278, 100, 293, 218]], copy: [[196, 218, 26, 64, 222]], foot: 28, door: [98, 163], add: 18, doorband: [33, 46], wallband: [57, 60]}
+  sa_baths: {src: assets/wip/rev/objects/sa-baths2-b.png, bow: [0, 250], door: [91, 164], add: 13, doorband: [8, 26], wallband: [4, 70]}
+  sa_hall: {src: assets/wip/rev/objects/sa-hall2-b.png, door: [97, 170], add: 9, doorband: [18, 32], wallband: [20, 46]}
+  sa_office: {src: assets/wip/rev/objects/sa-office.png, reach: [95, 157, 16, 101, 24, 40, 2], door: [84, 166], add: -14, doorband: [10, 40], wallband: [22, 44]}
+  # moelra
+  mo_barracks: {src: assets/wip/rev/objects/mo-barracks.png, erase: [[89, 0, 125, 34]], door: [51, 122], tone: [0.5, 0.92]}
+  mo_belltower: {src: assets/wip/rev/objects/mo-belltower.png, door: [46, 106], add: -10, doorband: [48, 80], wallband: [32, 80]}
+  mo_chapel: {src: assets/wip/rev/objects/mo-chapel.png, copy: [[36, 50, 12, 30, 50], [125, 139, 12, 30, 112], [130, 134, 30, 100, 119]], reach: [54, 119, 29, 118, 32, 50, 12], foot: 14, door: [53, 119], add: -14, doorband: [16, 50], wallband: [32, 100], tone: [0.5, 0.9]}
+  mo_hall: {src: assets/wip/rev/objects/mo-hall.png, door: [115, 184], add: 10, doorband: [10, 30], wallband: [12, 18]}
+  mo_house_quoin: {src: assets/wip/rev/objects/mo-house_a.png, door: [58, 140]}
+  mo_house_shutter: {src: assets/wip/rev/objects/mo-house_b.png, door: [56, 138]}
+  mo_house_balcony: {src: assets/wip/rev/objects/mo-house_c.png, foot: 19, door: [91, 172]}
+  mo_inn: {src: assets/wip/rev/objects/mo-inn.png, erase: [[0, 180, 15, 242], [213, 180, 228, 242]], foot: 20, door: [69, 137], add: 20, doorband: [26, 40], wallband: [31, 37]}
+  mo_office: {src: assets/wip/rev/objects/mo-office.png, erase: [[0, 190, 5, 237], [228, 190, 234, 237]], foot: 19, door: [82, 149], add: 16, doorband: [58, 74], wallband: [20, 32]}
+  mo_palace: {src: assets/wip/rev/objects/mo-palace.png, reach: [98, 165, 17, 86, 22, 40, 6], foot: 6, door: [98, 165]}
+  mo_shanty_plank: {src: assets/wip/rev/objects/mo-shanty_a2-a.png, door: [62, 130]}
+  mo_shanty_tin: {src: assets/wip/rev/objects/mo-shanty_a2-b.png, door: [49, 116], add: 22, doorband: [8, 40], wallband: [12, 68], newdoor: {door: plank, at: [82, 0]}}
+  mo_shanty_gable: {src: assets/wip/rev/objects/mo-shanty_b2-a.png, door: [66, 130], add: 22, doorband: [24, 44], wallband: [4, 50]}
+  mo_shanty_flat: {src: assets/wip/rev/objects/mo-shanty_b2-b.png, door: [48, 111], add: 24, doorband: [8, 40], wallband: [14, 50], newdoor: {door: plank, at: [79, 0]}}
+  # <<< the other towns
+
 doors:
   framed: {src: assets/wip/rev/objects/door-cot_white-b.png, rows: [[60, 76, -8], [24, 43, -8]], cols: [[32, 51, -12]]}
   stone_arch: {src: assets/wip/rev/objects/door-shrine-b.png, cols: [[40, 60, -10], [18, 30, -6], [54, 66, -6]], rows: [[14, 44, -12]]}
   grand: {src: assets/wip/rev/objects/door-hall-e.png, clear: [[0, 19, 88, 110], [71, 90, 88, 110], [19, 40, 93, 110], [51, 71, 93, 110], [40, 51, 95, 110]], cols: [[24, 42, -5], [53, 71, -5]], rows: [[42, 62, -12]], arch: {half: 27, spring: 57, crown: 84, left: ["08060a", "8f8678", "efe9dd", "b5ab9b", "b5ab9b", "9a9082", "08060a"], right: ["08060a", "6e6459", "b5ab9b", "b5ab9b", "9a9082", "8f8678", "08060a"]}}
   panelled: {src: assets/wip/rev/objects/door-office-e.png, crop: [0, 70, 0, 70], rows: [[2, 17, 8]], clear: [[0, 4, 0, 14], [67, 70, 0, 14]], cols: [[14, 26, -4], [40, 52, -4]]}
   gothic: {src: assets/wip/rev/objects/door-cathedral-d.png, rows: [[48, 76, 2]], arch: {half: 26, spring: 44, crown: 85, left: ["060404", "bdbaa4", "7c7c76", "838274", "060404", "bdbaa4", "9a9999", "060404"], right: ["060404", "656563", "43424f", "4f4f55", "060404", "7c7c76", "aca993", "060404"]}}
+  grand_slate: {src: assets/wip/rev/objects/door-hall-e.png, clear: [[0, 19, 88, 110], [71, 90, 88, 110], [19, 40, 93, 110], [51, 71, 93, 110], [40, 51, 95, 110]], cols: [[24, 42, -5], [53, 71, -5]], rows: [[42, 62, -12]], arch: {half: 27, spring: 57, crown: 84, left: ["080c14", "7e8f98", "a9b9bd", "6c7d88", "6c7d88", "56656f", "080c14"], right: ["080c14", "46545f", "6c7d88", "6c7d88", "56656f", "46545f", "080c14"]}}
+  plank: {src: assets/wip/rev/objects/mo-shanty_a2-a.png, crop: [61, 129, 0, 84], clear: [[0, 2, 0, 75], [66, 68, 0, 75]]}
 
 # Name roots for placeholder townsfolk, per people: two are joined, a syllable or two of each (Muzhumewe word list,
 # story bible gen_lang: water, river, sea, mountain, red, white, sun, moon, fire, iron, gold, horse, wolf, snake,
@@ -81,16 +183,17 @@ towns:
     tileset: w1
     propdir: ../../towns/zhomelonga/   # the props of w1 reach the art by this
     prefix: zh_                    # the town's sprites in its tileset: zh_<building type>
+    letters: 36864                 # from U+9000: clear of the sites' letters in the squares round it
     art: art/towns/zhomelonga      # where tools/buildings.py draws them
     light: 30
     people: saurian
     exit: {at: [21, 49], to: bz_1_7, arrive: C, label: "The road out of the great gate"}   # a stamp: the gate onto the land; no stairs
     # A stamp is laid into the overworld (assets/world/towns/<town>.yaml, by tools/worldgen.js), not walked as its own
     # map. `.` becomes the land's ground (`+` road on the streets); `map` turns the town's ground letters into w1's:
-    # the pyramid's tiers (not in w1) bands of soil and sand, its risers hillside (walkable; no stair props).
+    # the yards trodden earth, not the jungle's floor (its logs and toadstools).
     stamp:
       street: "⊡"                  # paving, 3.10d (pave-saurian)
-      map: {"-": "∴", ":": "░", "*": "∴", "&": "░", "^": "{"}
+      map: {}
     paint:
       - {rect: [0, 44, 59, 49], ground: ","}        # outside the walls
       - {rect: [8, 3, 33, 21], ground: ","}         # the precinct's lawn round the pyramid
@@ -111,28 +214,26 @@ towns:
       - {kit: saurian_civic, from: [0, 3], to: [0, 43], label: "The city wall"}
       - {kit: saurian_civic, from: [50, 3], to: [50, 40], gates: [[23, 2]], label: "The wall of the elves' quarter"}
       - {kit: saurian_civic, from: [50, 41], to: [59, 41], label: "The wall of the elves' quarter"}
-    pyramid: {rect: [12, 4, 31, 21], stairs: 21, label: "The pyramid of the Fire-Tongue"}
+    pyramid: {rect: [12, 4, 31, 21], stairs: 21, kit: saurian_civic, ground: "⊡", label: "The pyramid of the Fire-Tongue"}
     # Building types, drawn once each and used wherever they fit: kit, width, depth in squares (the roof; the front
     # wall adds two rows), and the door (`single`, `double`, `none`).
     types:
-      house_s: {kit: saurian_house, w: 3, d: 2, variants: 3, label: "A house"}
-      house_m: {kit: saurian_house, w: 4, d: 2, variants: 3, label: "A house"}
-      house_l: {kit: saurian_house, w: 5, d: 2, variants: 3, label: "A house"}
-      shed: {kit: saurian_house, w: 4, d: 1, variants: 3, label: "A storehouse"}
-      shed_l: {kit: saurian_house, w: 6, d: 1, label: "A warehouse"}
-      workshop: {kit: saurian_house, w: 5, d: 3, door: double, label: "A workshop"}
-      inn: {kit: saurian_house, w: 6, d: 2, door: double}
-      hall: {kit: saurian_civic, w: 6, d: 2, door: double}
-      hall_l: {kit: saurian_civic, w: 7, d: 3, door: double}
-      office: {kit: saurian_civic, w: 4, d: 2, label: "An office of the Hegemony"}
-      shrine: {kit: saurian_civic, w: 4, d: 1, door: double}
-      tower: {kit: saurian_civic, w: 2, d: 2, door: none, label: "A gate tower"}
-      elf_s: {kit: elven, w: 3, d: 2, variants: 3, label: "An elven house"}
-      elf_m: {kit: elven, w: 4, d: 2, variants: 3, label: "An elven house"}
-      elf_hall: {kit: elven, w: 5, d: 2, door: double, label: "The elves' meeting house"}
+      house_s: {kit: saurian_house, w: 3, d: 2, pictures: [zh_house_green, zh_house_red, zh_house_lime], label: "A house"}
+      house_m: {kit: saurian_house, w: 4, d: 2, door: double, pictures: [zh_house_slab, zh_house_frame, zh_house_tall], label: "A house"}
+      shed: {kit: saurian_house, w: 4, d: 2, door: double, pictures: [zh_shed], label: "A storehouse"}
+      workshop: {kit: saurian_house, w: 4, d: 2, door: double, pictures: [zh_workshop], label: "A workshop"}
+      inn: {kit: saurian_house, w: 5, d: 2, pictures: [zh_inn]}
+      hall: {kit: saurian_civic, w: 5, d: 2, pictures: [zh_hall]}
+      hall_l: {kit: saurian_civic, w: 6, d: 3, door: double, pictures: [zh_palace]}
+      office: {kit: saurian_civic, w: 4, d: 2, door: double, pictures: [zh_office], label: "An office of the Hegemony"}
+      shrine: {kit: saurian_civic, w: 4, d: 2, door: double, pictures: [zh_temple]}
+      tower: {kit: saurian_civic, w: 2, d: 2, door: none, of: tower, label: "A gate tower"}
+      elf_s: {kit: elven, w: 3, d: 2, pictures: [el_cot_plain, el_cot_round, el_cot_arch], label: "An elven house"}
+      elf_m: {kit: elven, w: 4, d: 2, door: double, pictures: [el_house], label: "An elven house"}
+      elf_hall: {kit: elven, w: 3, d: 2, pictures: [el_hall], label: "The elves' meeting house"}
     # Placed first: bottom-left square (the door's row), and a door into a location of the town.
     buildings:
-      - {type: shrine, at: [20, 13], location: fire_tongue_temple}
+      - {type: shrine, at: [20, 14], location: fire_tongue_temple}
       - {type: hall_l, at: [2, 13], label: "The Hegemon's palace"}
       - {type: hall, at: [2, 28], location: grand_market}
       - {type: inn, at: [14, 28], location: sovereigns_rest}
@@ -145,9 +246,9 @@ towns:
     # Filled with rows of buildings facing south: the bottom row of each band stands on `rows` (each the row above a
     # street), types drawn by weight, gaps between them sometimes holding a prop.
     districts:
-      - {rect: [1, 32, 19, 41], rows: [35, 41], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [palm, liz_urns, null, null], label: houses}
-      - {rect: [26, 32, 45, 41], rows: [35, 41], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [palm, liz_urns, null, null], label: houses}
-      - {rect: [35, 4, 45, 21], rows: [8, 14, 21], types: {shed: 2, shed_l: 1, workshop: 1}, gaps: [crates, barrels, liz_fishrack, null], label: crafts}
+      - {rect: [1, 32, 19, 41], rows: [35, 41], types: {house_s: 3, house_m: 4}, gaps: [palm, liz_urns, null, null], label: houses}
+      - {rect: [26, 32, 45, 41], rows: [35, 41], types: {house_s: 3, house_m: 4}, gaps: [palm, liz_urns, null, null], label: houses}
+      - {rect: [35, 4, 45, 21], rows: [8, 14, 21], types: {shed: 2, workshop: 2, house_m: 1}, gaps: [crates, barrels, liz_fishrack, null], label: crafts}
       - {rect: [51, 3, 59, 34], rows: [8, 14, 22, 28, 34], types: {elf_s: 3, elf_m: 2}, gaps: [kapok, flowerbush, null], label: elves}
     # Things set down: a sprite (a prop from any tileset) and where.
     props:
@@ -419,39 +520,37 @@ towns:
       - {kit: iitanii_civic, from: [0, 29], to: [39, 29], gates: [[18, 4]], towers: tower, label: "The wall of the Middle Ring"}
       - {kit: iitanii_civic, from: [0, 12], to: [39, 12], gates: [[18, 4]], towers: tower, label: "The wall of the Crown Ring"}
     types:
-      house_s: {kit: iitanii_house, w: 3, d: 2, variants: 3, label: "A house"}
-      house_m: {kit: iitanii_house, w: 4, d: 2, variants: 3, label: "A house"}
-      house_l: {kit: iitanii_house, w: 5, d: 2, variants: 3, label: "A house"}
-      shed: {kit: iitanii_house, w: 4, d: 1, variants: 3, label: "A storehouse"}
-      shed_l: {kit: iitanii_house, w: 6, d: 1, label: "A warehouse"}
-      dyeworks: {kit: iitanii_house, w: 6, d: 2, door: double, label: "A dye-works"}
-      smithy: {kit: iitanii_house, w: 5, d: 2, door: double, label: "A smithy"}
-      inn: {kit: iitanii_house, w: 6, d: 2, door: double}
-      hall: {kit: iitanii_civic, w: 6, d: 2, door: double}
-      chapel: {kit: iitanii_civic, w: 4, d: 2, door: double}
-      office: {kit: iitanii_civic, w: 4, d: 2, label: "An office of the Crown"}
-      keep: {kit: iitanii_civic, w: 7, d: 3, door: double, label: "The citadel"}
-      tower: {kit: iitanii_civic, w: 2, d: 2, door: none, label: "A gate tower"}
+      house_s: {kit: iitanii_house, w: 3, d: 2, pictures: [ii_cot_stone, ii_cot_storey, ii_cot_lime], label: "A house"}
+      house_m: {kit: iitanii_house, w: 4, d: 2, door: double, pictures: [ii_house_brick, ii_house_lime, ii_house_storey], label: "A house"}
+      shed: {kit: iitanii_house, w: 5, d: 2, pictures: [ii_shed], label: "A storehouse"}
+      dyeworks: {kit: iitanii_house, w: 4, d: 2, door: double, pictures: [ii_dyeworks], label: "A dye-works"}
+      smithy: {kit: iitanii_house, w: 4, d: 2, door: double, pictures: [ii_smithy], label: "A smithy"}
+      inn: {kit: iitanii_house, w: 4, d: 2, door: double, pictures: [ii_inn]}
+      hall: {kit: iitanii_civic, w: 5, d: 2, pictures: [ii_hall]}
+      chapel: {kit: iitanii_civic, w: 3, d: 2, pictures: [ii_chapel]}
+      office: {kit: iitanii_civic, w: 3, d: 2, pictures: [ii_office], label: "An office of the Crown"}
+      keep: {kit: iitanii_civic, w: 6, d: 3, door: double, of: keep, label: "The citadel"}
+      tower: {kit: iitanii_civic, w: 2, d: 2, door: none, of: tower, label: "A gate tower"}
     buildings:
       - {type: hall, at: [24, 43], location: frontier_post, label: "The Frontier Post"}
       - {type: smithy, at: [3, 37], location: smiths_row}
       - {type: dyeworks, at: [3, 43], label: "A dye-works"}
-      - {type: dyeworks, at: [10, 43], label: "A dye-works"}
+      - {type: dyeworks, at: [12, 43], label: "A dye-works"}
       - {type: inn, at: [23, 25], location: broken_yoke}
       - {type: hall, at: [3, 25], location: border_market}
       - {type: chapel, at: [30, 25], location: wayfarers_chapel}
       - {type: hall, at: [3, 19], location: militia_yard}
       - {type: office, at: [24, 19], label: "The Lodge"}
-      - {type: keep, at: [15, 9], label: "The citadel"}
+      - {type: keep, at: [17, 9], label: "The citadel"}
     districts:
       - {rect: [1, 40, 15, 43], rows: [43], types: {house_s: 3, house_m: 3, shed: 2}, gaps: [hu_lantern_post, hu_barrels, null, null], label: "the tributaries' quarter"}
       - {rect: [30, 40, 38, 43], rows: [43], types: {house_s: 3, house_m: 3, shed: 1}, gaps: [hu_lantern_post, hu_fish_rack, null], label: "the Lower Ring"}
       - {rect: [8, 34, 15, 37], rows: [37], types: {house_s: 3, house_m: 3, shed: 1}, gaps: [hu_lantern_post, hu_crates, null], label: "the Lower Ring"}
-      - {rect: [24, 34, 38, 37], rows: [37], types: {house_s: 3, house_m: 3, house_l: 2, shed: 1}, gaps: [hu_lantern_post, hu_crates, null], label: "the Lower Ring"}
-      - {rect: [1, 22, 15, 25], rows: [25], types: {house_m: 3, house_l: 2}, gaps: [hu_lantern_post, null, null], label: "the Middle Ring"}
+      - {rect: [24, 34, 38, 37], rows: [37], types: {house_s: 3, house_m: 4, shed: 1}, gaps: [hu_lantern_post, hu_crates, null], label: "the Lower Ring"}
+      - {rect: [1, 22, 15, 25], rows: [25], types: {house_s: 1, house_m: 3}, gaps: [hu_lantern_post, null, null], label: "the Middle Ring"}
       - {rect: [34, 22, 38, 25], rows: [25], types: {house_s: 3}, gaps: [hu_lantern_post, null], label: "the Middle Ring"}
       - {rect: [9, 16, 15, 19], rows: [19], types: {house_s: 3, house_m: 3}, gaps: [hu_lantern_post, null], label: "the Middle Ring"}
-      - {rect: [30, 16, 38, 19], rows: [19], types: {house_s: 3, house_m: 3, house_l: 2}, gaps: [hu_lantern_post, null], label: "the Middle Ring"}
+      - {rect: [30, 16, 38, 19], rows: [19], types: {house_s: 3, house_m: 4}, gaps: [hu_lantern_post, null], label: "the Middle Ring"}
     props:
       - {sprite: hu_stall_red, at: [[4, 28], [10, 28], [26, 28], [32, 28], [36, 28]], label: "A stall of the Border Market"}
       - {sprite: hu_stall_blue, at: [[7, 28], [13, 28], [29, 28], [34, 28], [15, 28]], label: "A stall of the Border Market"}
@@ -466,9 +565,9 @@ towns:
       - {sprite: pine, at: [[2, 4], [6, 4], [10, 8], [28, 4], [34, 8], [37, 4]]}
     roles:
       - {title: Innkeeper, home: broken_yoke, sprite: innkeeper, faction: iitanii_traders, temper: venal}
-      - {title: Stall-keeper, n: 3, rect: [3, 29, 37, 29], sprite: stall-keeper, faction: iitanii_traders, temper: venal, serves: border_market}
+      - {title: Stall-keeper, n: 3, rect: [3, 26, 37, 27], sprite: stall-keeper, faction: iitanii_traders, temper: venal, serves: border_market}
       - {title: Chaplain of the Watch, n: 1, rect: [28, 22, 36, 28], sprite: ambassador, faction: iitanii_chapel, temper: moral}
-      - {title: Militia guard, n: 3, rect: [15, 47, 24, 47], sprite: iitanii-militia, faction: iitanii_militia, temper: loyal}
+      - {title: Militia guard, n: 3, rect: [17, 44, 22, 45], sprite: iitanii-militia, faction: iitanii_militia, temper: loyal}
       - {title: Knight of the Crown Ring, n: 2, rect: [14, 10, 25, 11], sprite: crown-ring-knight, faction: iitanii_militia, temper: loyal}
       - {title: Duellist, n: 2, rect: [2, 16, 15, 18], sprite: warrior-woman, faction: iitanii_militia, temper: loyal}
       - {title: Smith, n: 1, rect: [1, 38, 10, 39], sprite: smith, temper: provincial}
@@ -547,29 +646,28 @@ towns:
       - {path: [[33, 3], [33, 36]], width: 2}       # the east quarter's spine
       - {path: [[31, 10], [48, 10]], width: 2}      # Mask Street
       - {path: [[31, 25], [48, 25]], width: 2}
-      - {path: [[31, 32], [48, 32]], width: 2}
+      - {path: [[31, 31], [40, 31]], width: 2}
       - {path: [[9, 25], [24, 25]], width: 2}       # the Crown's arcade walk
       - {path: [[9, 14], [24, 14]], width: 1}
     piers:
       - [20, 0, 3]                                  # the harbour mole
       - [21, 28, 31]                                # the Lagoon Pits' gangway
     walls:
-      - {kit: saurian_civic, from: [0, 40], to: [49, 40], gates: [[23, 4]], towers: tower, label: "The land wall"}
+      - {kit: saurian_civic, from: [0, 40], to: [49, 40], gates: [[24, 4]], towers: tower, label: "The land wall"}
       - {kit: saurian_civic, from: [0, 3], to: [0, 39], label: "The land wall"}
       - {kit: saurian_civic, from: [49, 3], to: [49, 39], label: "The land wall"}
     types:
-      house_s: {kit: sozhozengo_arcade, w: 3, d: 2, variants: 3, label: "A stucco house over an arcade"}
-      house_m: {kit: sozhozengo_arcade, w: 4, d: 2, variants: 3, label: "A stucco house over an arcade"}
-      house_l: {kit: sozhozengo_arcade, w: 5, d: 2, variants: 3, label: "A stucco house over an arcade"}
-      shed: {kit: sozhozengo_arcade, w: 4, d: 1, variants: 2, label: "A warehouse on the quay"}
-      arcade: {kit: sozhozengo_arcade, w: 4, d: 1, door: none, variants: 3, label: "The arcades of the Crown"}
-      inn: {kit: sozhozengo_arcade, w: 6, d: 2, door: double}
-      hall: {kit: saurian_civic, w: 6, d: 2, door: double}
-      office: {kit: saurian_civic, w: 4, d: 2}
-      shrine: {kit: saurian_civic, w: 4, d: 1, door: double}
-      keep: {kit: freecities_basalt, w: 7, d: 3, door: double, label: "The Old Palace"}
-      fort: {kit: saurian_civic, w: 6, d: 3, door: double, label: "The Fort of the Tally"}
-      tower: {kit: saurian_civic, w: 2, d: 2, door: none, label: "A gate tower"}
+      house_s: {kit: sozhozengo_arcade, w: 3, d: 2, pictures: [sz_house_ochre, sz_house_rose], label: "A stucco house"}
+      house_m: {kit: sozhozengo_arcade, w: 4, d: 2, door: double, pictures: [sz_house_mint, sz_house_cream, sz_house_arcs], label: "A stucco house"}
+      shed: {kit: sozhozengo_arcade, w: 4, d: 2, door: double, pictures: [sz_shed], label: "A warehouse on the quay"}
+      arcade: {kit: sozhozengo_arcade, w: 4, d: 2, door: none, pictures: [sz_arcade], label: "The arcades of the Crown"}
+      inn: {kit: sozhozengo_arcade, w: 6, d: 2, door: double, pictures: [sz_inn]}
+      hall: {kit: saurian_civic, w: 4, d: 2, door: double, pictures: [sz_hall]}
+      office: {kit: saurian_civic, w: 4, d: 2, door: double, pictures: [sz_office]}
+      shrine: {kit: saurian_civic, w: 3, d: 2, pictures: [sz_shrine]}
+      keep: {kit: freecities_basalt, w: 6, d: 3, door: double, pictures: [sz_palace], label: "The Old Palace"}
+      fort: {kit: saurian_civic, w: 6, d: 3, door: double, of: keep, label: "The Fort of the Tally"}
+      tower: {kit: saurian_civic, w: 2, d: 2, door: none, of: tower, label: "A gate tower"}
     buildings:
       - {type: keep, at: [13, 19], label: "The Old Palace"}
       - {type: hall, at: [9, 24], location: sozhozengo_market, label: "The Crown"}
@@ -581,25 +679,25 @@ towns:
       - {type: office, at: [36, 16], location: tribute_hall, label: "The Weighing House"}
       - {type: shrine, at: [42, 16], location: sozhozengo_temple, label: "The Shrine Arcades"}
       - {type: inn, at: [36, 24], location: sozhozengo_inn}
-      - {type: fort, at: [38, 36], label: "The Fort of the Tally"}
+      - {type: fort, at: [42, 36], label: "The Fort of the Tally"}
       - {type: hall, at: [3, 36], label: "The Returners' Hall"}
       - {type: hall, at: [19, 36], location: sozhozengo_yard, label: "The Lagoon Pits"}
     districts:
       - {rect: [19, 3, 30, 6], rows: [6], types: {house_s: 2, house_m: 1, shed: 1}, gaps: [lz_jars, null], label: "the north quay"}
-      - {rect: [35, 3, 48, 9], rows: [9], types: {house_s: 2, house_m: 2, house_l: 1}, gaps: [lz_stall_cloth, null], label: "Mask Street"}
+      - {rect: [35, 3, 48, 9], rows: [9], types: {house_s: 2, house_m: 3}, gaps: [lz_stall_cloth, null], label: "Mask Street"}
       - {rect: [35, 11, 48, 16], rows: [16], types: {house_s: 1}, gaps: [lz_potted_palm, null], label: houses}
       - {rect: [43, 18, 48, 24], rows: [24], types: {house_s: 2}, gaps: [lz_potted_palm, null], label: houses}
-      - {rect: [35, 26, 48, 31], rows: [31], types: {house_s: 3, house_m: 2, house_l: 1}, gaps: [lz_jars, lz_bench, null], label: houses}
-      - {rect: [31, 33, 37, 36], rows: [36], types: {house_s: 2}, gaps: [null], label: houses}
+      - {rect: [35, 27, 47, 30], rows: [30], types: {house_s: 3, house_m: 3}, gaps: [lz_jars, lz_bench, null], label: houses}
+      - {rect: [35, 33, 40, 36], rows: [36], types: {house_s: 1, house_m: 1}, gaps: [null], label: houses}
       - {rect: [10, 32, 15, 36], rows: [36], types: {house_s: 2}, gaps: [null], label: "the Ash Ward"}
-      - {rect: [28, 33, 31, 36], rows: [36], types: {house_s: 1}, gaps: [null], label: houses}
+      - {rect: [28, 33, 32, 36], rows: [36], types: {house_s: 1}, gaps: [null], label: houses}
     props:
       - {sprite: lz_stall_cloth, at: [[10, 26], [13, 26], [19, 26], [22, 26]], label: "A silk stall of the Crown"}
       - {sprite: lz_stall_fruit, at: [[11, 20], [22, 20]], label: "A stall of the Crown"}
       - {sprite: lz_basin, at: [[15, 26]], label: "The Bell of Oaths, under the south arch"}
       - {sprite: lz_brazier, at: [[12, 15], [21, 15]], label: "A lantern of the Crown"}
       - {sprite: lz_stall_cloth, at: [[37, 11], [41, 11], [45, 11]], label: "A mask stall: half-masks at every price"}
-      - {sprite: lz_serpent_statue, at: [[34, 4], [34, 31]], label: "A masked king of Mujumbua"}
+      - {sprite: lz_serpent_statue, at: [[34, 4], [32, 30]], label: "A masked king of Mujumbua"}
       - {sprite: fr_nets, at: [[22, 7], [26, 7]], label: "Nets drying on the quay"}
       - {sprite: fr_lantern_post, at: [[25, 16], [32, 16], [25, 26]], label: "A lantern over the water"}
       - {sprite: lz_potted_palm, at: [[2, 33], [9, 33], [44, 26]]}
@@ -684,30 +782,31 @@ towns:
       - {path: [[36, 8], [36, 28]], width: 2}
       - {path: [[0, 35], [45, 35]], width: 2}
     walls:
-      - {kit: freecities_basalt, from: [15, 26], to: [30, 26], gates: [[21, 4]], towers: tower, label: "The lizard fortress"}
+      - {kit: freecities_basalt, from: [15, 26], to: [30, 26], gates: [[22, 3]], towers: tower, label: "The lizard fortress"}
       - {kit: freecities_basalt, from: [15, 10], to: [30, 10], label: "The lizard fortress"}
-      - {kit: freecities_basalt, from: [15, 11], to: [15, 25], label: "The lizard fortress"}
-      - {kit: freecities_basalt, from: [30, 11], to: [30, 25], label: "The lizard fortress"}
+      - {kit: freecities_basalt, from: [15, 13], to: [15, 25], label: "The lizard fortress"}
+      - {kit: freecities_basalt, from: [30, 13], to: [30, 25], label: "The lizard fortress"}
     types:
-      house_s: {kit: freecities_earth, w: 3, d: 2, variants: 3, label: "A round house under felt and turf"}
-      house_m: {kit: freecities_earth, w: 4, d: 2, variants: 3, label: "A round house under felt and turf"}
-      shed: {kit: freecities_earth, w: 4, d: 1, variants: 2, label: "A kiln shed"}
-      inn: {kit: freecities_earth, w: 6, d: 2, door: double}
-      hall: {kit: freecities_basalt, w: 6, d: 2, door: double}
-      office: {kit: freecities_basalt, w: 4, d: 2}
-      shrine: {kit: freecities_basalt, w: 4, d: 1, door: double}
-      tower: {kit: freecities_basalt, w: 2, d: 2, door: none, label: "A fortress tower"}
+      house_s: {kit: freecities_earth, w: 3, d: 2, pictures: [ed_house_tan, ed_house_brick, ed_house_clay], label: "A round house of rammed earth"}
+      house_m: {kit: freecities_earth, w: 4, d: 2, door: double, pictures: [ed_house_dome], label: "A round house of rammed earth"}
+      burrow: {kit: freecities_earth, w: 5, d: 2, pictures: [ed_house_burrow], label: "A house under turf"}
+      shed: {kit: freecities_earth, w: 4, d: 2, door: double, pictures: [ed_shed], label: "A kiln shed"}
+      inn: {kit: freecities_earth, w: 4, d: 2, door: double, pictures: [ed_inn]}
+      hall: {kit: freecities_basalt, w: 6, d: 2, door: double, pictures: [ed_hall]}
+      office: {kit: freecities_basalt, w: 4, d: 2, door: double, pictures: [ed_office]}
+      shrine: {kit: freecities_basalt, w: 3, d: 2, pictures: [ed_chapel]}
+      tower: {kit: freecities_basalt, w: 2, d: 2, door: none, of: tower, label: "A fortress tower"}
     buildings:
       - {type: office, at: [17, 17], label: "The chambers of the Foundation Folk"}
       - {type: house_m, at: [25, 17], label: "The First Speaker's house, cut into the wall"}
       - {type: hall, at: [2, 7], location: edhavab_yard, label: "The Horse Fair"}
-      - {type: hall, at: [38, 17], location: edhavab_market, label: "The Glass Kilns"}
+      - {type: shed, at: [39, 17], location: edhavab_market, label: "The Glass Kilns"}
       - {type: shrine, at: [30, 7], location: edhavab_temple, label: "The Voices' chapel"}
-      - {type: office, at: [9, 34], location: council_hall, label: "The Writing House"}
+      - {type: office, at: [10, 34], location: council_hall, label: "The Writing House"}
       - {type: hall, at: [26, 34], label: "The House of Rememberers"}
       - {type: inn, at: [33, 34], location: edhavab_inn}
     districts:
-      - {rect: [15, 4, 29, 7], rows: [7], types: {house_s: 3, house_m: 2}, gaps: [hu_firewood, null], label: houses}
+      - {rect: [15, 4, 29, 7], rows: [7], types: {house_s: 3, house_m: 2, burrow: 2}, gaps: [hu_firewood, null], label: houses}
       - {rect: [34, 3, 44, 7], rows: [7], types: {house_s: 2, house_m: 1}, gaps: [null], label: houses}
       - {rect: [1, 12, 7, 17], rows: [17], types: {house_s: 2}, gaps: [hu_hay_bale, null], label: houses}
       - {rect: [1, 21, 7, 27], rows: [27], types: {house_s: 2}, gaps: [null], label: houses}
@@ -795,23 +894,25 @@ towns:
       - {path: [[12, 27], [13, 27]], width: 1}       # to the Scale Wharf
       - {path: [[26, 26], [26, 28]], width: 1}      # to the Copper Market
       - {path: [[21, 26], [21, 22]], width: 2}      # the royal landing, under the Old Wall's gate
+    piers:
+      - [17, 27, 28]                                # the royal landing
     walls:
-      - {kit: froglok_basalt, from: [15, 23], to: [28, 23], gates: [[20, 3]], towers: tower, label: "The Old Wall"}
+      - {kit: froglok_basalt, from: [15, 23], to: [28, 23], gates: [[21, 2]], towers: tower, label: "The Old Wall"}
       - {kit: froglok_basalt, from: [15, 7], to: [28, 7], label: "The Old Wall"}
-      - {kit: froglok_basalt, from: [15, 8], to: [15, 22], label: "The Old Wall"}
-      - {kit: froglok_basalt, from: [28, 8], to: [28, 22], label: "The Old Wall"}
+      - {kit: froglok_basalt, from: [15, 10], to: [15, 22], label: "The Old Wall"}
+      - {kit: froglok_basalt, from: [28, 10], to: [28, 22], label: "The Old Wall"}
     types:
-      house_s: {kit: froglok_reed, w: 3, d: 2, variants: 3, label: "A reed hall on stilts"}
-      house_m: {kit: froglok_reed, w: 4, d: 2, variants: 3, label: "A reed hall on stilts"}
-      hut: {kit: froglok_reed, w: 3, d: 1, variants: 2, label: "A refugee's reed hut"}
-      inn: {kit: froglok_reed, w: 6, d: 2, door: double}
-      hall: {kit: froglok_civic, w: 6, d: 2, door: double}
-      throne: {kit: froglok_civic, w: 8, d: 3, door: double, label: "The Reed Throne"}
-      office: {kit: froglok_civic, w: 4, d: 2}
-      shrine: {kit: froglok_civic, w: 4, d: 1, door: double}
-      tower: {kit: froglok_basalt, w: 2, d: 2, door: none, label: "A tower of the Old Wall"}
+      house_s: {kit: froglok_reed, w: 3, d: 2, pictures: [fr_house_round, fr_house_bowed, fr_house_braced, fr_house_stilt], label: "A reed hall on stilts"}
+      house_m: {kit: froglok_reed, w: 4, d: 2, door: double, pictures: [fr_house_pole, fr_house_big], label: "A reed hall on stilts"}
+      hut: {kit: froglok_reed, w: 3, d: 2, pictures: [fr_hut], label: "A refugee's hut"}
+      inn: {kit: froglok_reed, w: 4, d: 2, door: double, pictures: [fr_inn]}
+      hall: {kit: froglok_civic, w: 4, d: 2, door: double, pictures: [fr_hall]}
+      throne: {kit: froglok_civic, w: 5, d: 3, pictures: [fr_throne], label: "The Reed Throne"}
+      office: {kit: froglok_civic, w: 4, d: 2, door: double, pictures: [fr_office]}
+      shrine: {kit: froglok_civic, w: 3, d: 2, pictures: [fr_shrine]}
+      tower: {kit: froglok_basalt, w: 2, d: 2, door: none, of: tower, label: "A tower of the Old Wall"}
     buildings:
-      - {type: throne, at: [18, 18], label: "The Reed Throne"}
+      - {type: throne, at: [19, 18], label: "The Reed Throne"}
       - {type: inn, at: [37, 10], location: insoma_inn}
       - {type: hall, at: [37, 18], label: "The Lodge's chapter-house"}
       - {type: hall, at: [23, 30], location: insoma_market, label: "The Copper Market"}
@@ -819,11 +920,10 @@ towns:
       - {type: hall, at: [3, 28], location: insoma_yard, label: "The Scale Wharf"}
       - {type: office, at: [37, 31], location: breach_wall, label: "The Lantern Order's post"}
     districts:
-      - {rect: [2, 1, 10, 7], rows: [4, 7], types: {hut: 4}, gaps: [fr_reed_bundles, null], label: "the Mourning Reeds"}
+      - {rect: [2, 1, 10, 7], rows: [6], types: {hut: 3, house_s: 1}, gaps: [fr_reed_bundles, null], label: "the Mourning Reeds"}
       - {rect: [36, 0, 43, 5], rows: [5], types: {house_s: 2}, gaps: [null], label: "the Dry Quarter"}
       - {rect: [36, 21, 43, 25], rows: [25], types: {house_s: 2}, gaps: [null], label: "the Dry Quarter"}
       - {rect: [36, 33, 43, 36], rows: [36], types: {house_s: 2}, gaps: [null], label: "the Dry Quarter"}
-      - {rect: [5, 23, 11, 25], rows: [25], types: {hut: 1}, gaps: [fr_nets], label: "the Scale Wharf"}
     props:
       - {sprite: fr_frog_idol, at: [[17, 20], [26, 20]], label: "A frog of the Reed Throne"}
       - {sprite: fr_lantern_post, at: [[32, 16]], label: "A copper bell on a doorpost"}
@@ -831,7 +931,7 @@ towns:
       - {sprite: fr_stall_fish, at: [[29, 31]], label: "A fish raft"}
       - {sprite: fr_offering_bowl, at: [[3, 13], [9, 13]], label: "An offering at the Still Pools"}
       - {sprite: fr_eel_basket, at: [[10, 27]], label: "Eel baskets"}
-      - {sprite: fr_barge, at: [[21, 27]], label: "The king's barge at the royal landing"}
+      - {sprite: fr_barge, at: [[17, 28]], label: "The king's barge at the royal landing"}
     roles:
       - {title: Innkeeper, home: insoma_inn, sprite: innkeeper, temper: venal}
       - {title: Coppersmith, n: 2, rect: [21, 31, 30, 32], sprite: froglok-plain, temper: venal, serves: insoma_market}
@@ -902,12 +1002,12 @@ towns:
     walls:
       - {kit: sarnak_civic, from: [32, 0], to: [32, 21], gates: [[12, 2]], label: "The Long Shield"}
     types:
-      house_s: {kit: sarnak_house, w: 3, d: 2, variants: 3, label: "A thick-walled sandstone house under a low dome"}
-      house_m: {kit: sarnak_house, w: 4, d: 2, variants: 3, label: "A thick-walled sandstone house under a low dome"}
-      inn: {kit: sarnak_house, w: 6, d: 2, door: double}
-      hall: {kit: sarnak_civic, w: 6, d: 2, door: double}
-      hall_l: {kit: sarnak_civic, w: 7, d: 3, door: double}
-      office: {kit: sarnak_civic, w: 4, d: 2}
+      house_s: {kit: sarnak_house, w: 3, d: 2, pictures: [sa_house_stone, sa_house_bays], label: "A thick-walled sandstone house"}
+      house_m: {kit: sarnak_house, w: 4, d: 2, door: double, pictures: [sa_house_brick], label: "A thick-walled sandstone house"}
+      inn: {kit: sarnak_house, w: 4, d: 2, door: double, pictures: [sa_inn]}
+      hall: {kit: sarnak_civic, w: 4, d: 2, door: double, pictures: [sa_baths]}
+      hall_l: {kit: sarnak_civic, w: 5, d: 2, pictures: [sa_hall]}
+      office: {kit: sarnak_civic, w: 4, d: 2, door: double, pictures: [sa_office]}
     buildings:
       - {type: hall_l, at: [23, 10], label: "The House of the Tongue"}
       - {type: hall, at: [7, 10], location: muulautlu_temple, label: "The Baths"}
@@ -985,31 +1085,31 @@ towns:
       - {rect: [27, 2, 34, 5], ground: ","}         # the floating gardens
       - {rect: [4, 7, 8, 28], ground: "."}          # the west ring
       - {rect: [35, 7, 39, 28], ground: "."}        # the east ring
-      - {rect: [9, 30, 30, 32], ground: "."}        # the south ring
+      - {rect: [9, 30, 30, 34], ground: "."}        # the south ring
       - {rect: [33, 30, 43, 39], ground: "."}       # the Dry Quay
     streets:
       - {path: [[9, 6], [34, 6], [34, 29], [9, 29], [9, 6]], width: 1}   # the plank walk round the island
       - {path: [[21, 23], [21, 29]], width: 2}      # from the Gate of Signs
       - {path: [[41, 39], [41, 28], [34, 28]], width: 2}   # the Dry Quay's road
-      - {path: [[9, 33], [32, 33]], width: 1}       # the harbour walk
-      - {path: [[18, 33], [18, 38]], width: 1}      # the harbour pier
+      - {path: [[9, 35], [32, 35]], width: 1}       # the harbour walk
+      - {path: [[18, 35], [18, 38]], width: 1}      # the harbour pier
       - {path: [[22, 0], [22, 2]], width: 1}        # the Wet Road's landing
     walls:
       - {kit: froglok_basalt, from: [12, 24], to: [31, 24], gates: [[20, 4]], towers: tower, label: "The castle of fourteen castles"}
       - {kit: froglok_basalt, from: [12, 9], to: [31, 9], label: "The castle of fourteen castles"}
-      - {kit: froglok_basalt, from: [12, 10], to: [12, 23], label: "The castle of fourteen castles"}
-      - {kit: froglok_basalt, from: [31, 10], to: [31, 23], label: "The castle of fourteen castles"}
+      - {kit: froglok_basalt, from: [12, 12], to: [12, 23], label: "The castle of fourteen castles"}
+      - {kit: froglok_basalt, from: [31, 12], to: [31, 23], label: "The castle of fourteen castles"}
     types:
-      house_s: {kit: froglok_reed, w: 3, d: 2, variants: 3, label: "A house on piles"}
-      house_m: {kit: froglok_reed, w: 4, d: 2, variants: 3, label: "A house on piles"}
-      inn: {kit: froglok_reed, w: 6, d: 2, door: double}
-      hall: {kit: froglok_civic, w: 6, d: 2, door: double}
-      hall_l: {kit: froglok_basalt, w: 7, d: 3, door: double, label: "The Hall of Fourteen Stones"}
-      office: {kit: froglok_basalt, w: 4, d: 2}
-      shrine: {kit: froglok_basalt, w: 4, d: 1, door: double}
-      tower: {kit: froglok_basalt, w: 2, d: 2, door: none, label: "A seed-pod tower under green copper"}
+      house_s: {kit: froglok_reed, w: 3, d: 2, pictures: [fr_house_round, fr_house_bowed, fr_house_braced, fr_house_stilt], label: "A house on piles"}
+      house_m: {kit: froglok_reed, w: 4, d: 2, door: double, pictures: [fr_house_pole, fr_house_big], label: "A house on piles"}
+      inn: {kit: froglok_reed, w: 4, d: 2, door: double, pictures: [fr_inn]}
+      hall: {kit: froglok_civic, w: 4, d: 2, door: double, pictures: [fr_hall]}
+      hall_l: {kit: froglok_basalt, w: 5, d: 2, pictures: [fb_hall], label: "The Hall of Fourteen Stones"}
+      office: {kit: froglok_basalt, w: 4, d: 2, door: double, pictures: [fb_office]}
+      shrine: {kit: froglok_basalt, w: 4, d: 2, door: double, pictures: [fb_shrine]}
+      tower: {kit: froglok_basalt, w: 2, d: 2, door: none, of: tower, label: "A seed-pod tower under green copper"}
     buildings:
-      - {type: hall_l, at: [14, 17], label: "The Hall of Fourteen Stones"}
+      - {type: hall_l, at: [14, 16], label: "The Hall of Fourteen Stones"}
       - {type: office, at: [24, 16], label: "The Roll House"}
       - {type: hall, at: [24, 21], location: ixiumu_market, label: "The Salt Market"}
       - {type: shrine, at: [14, 21], location: ixiumu_temple, label: "The Hall of Ancestors"}
@@ -1018,15 +1118,15 @@ towns:
       - {type: office, at: [37, 38], location: net_house, label: "The Assay's lake office"}
     districts:
       - {rect: [17, 2, 26, 5], rows: [5], types: {house_s: 2, house_m: 1}, gaps: [null], label: "the pile-rings"}
-      - {rect: [4, 7, 8, 28], rows: [11, 16, 21, 27], types: {house_s: 4}, gaps: [null], label: "the pile-rings"}
-      - {rect: [35, 7, 39, 28], rows: [11, 16, 21, 27], types: {house_s: 4}, gaps: [null], label: "the pile-rings"}
-      - {rect: [9, 30, 30, 32], rows: [32], types: {house_s: 4, house_m: 1}, gaps: [fr_nets, null], label: "the pile-rings"}
+      - {rect: [4, 7, 8, 28], tight: true, rows: [11, 16, 21, 27], types: {house_s: 4}, gaps: [null], label: "the pile-rings"}
+      - {rect: [36, 7, 39, 28], tight: true, rows: [11, 16, 21, 27], types: {house_s: 4}, gaps: [null], label: "the pile-rings"}
+      - {rect: [9, 30, 30, 33], rows: [33], types: {house_s: 4, house_m: 1}, gaps: [fr_nets, null], label: "the pile-rings"}
     props:
-      - {sprite: fr_frog_idol, at: [[14, 18], [29, 17]], label: "A frog of the Mourning Pool, still and black"}
+      - {sprite: fr_frog_idol, at: [[18, 20], [29, 17]], label: "A frog of the Mourning Pool, still and black"}
       - {sprite: lz_stele, at: [[16, 27], [27, 27]], label: "A stone of an earlier castle, its sign carved on it"}
       - {sprite: fr_reed_bundles, at: [[28, 3], [31, 4], [33, 2]], label: "A floating reed garden"}
       - {sprite: fr_barge, at: [[18, 38]], label: "A reed-ship in the harbour"}
-      - {sprite: fr_lantern_post, at: [[40, 33], [10, 33]], label: "A floating lamp"}
+      - {sprite: fr_lantern_post, at: [[40, 33], [10, 34]], label: "A floating lamp"}
       - {sprite: fr_crates, at: [[39, 32]], label: "Salt from the south"}
     roles:
       - {title: Innkeeper, home: ixiumu_inn, sprite: froglok-plain, temper: venal}
@@ -1092,39 +1192,43 @@ towns:
       - {path: [[11, 12], [34, 12]], width: 1}
       - {path: [[11, 23], [34, 23]], width: 1}
       - {path: [[11, 28], [34, 28]], width: 1}
-      - {path: [[17, 8], [17, 29]], width: 1}
-      - {path: [[29, 8], [29, 29]], width: 1}
+      - {path: [[17, 12], [17, 28]], width: 1}
+      - {path: [[29, 12], [29, 28]], width: 1}
       - {path: [[0, 34], [42, 34], [42, 39]], width: 1}   # the Strand
     walls:
-      - {kit: emagrip_civic, from: [10, 5], to: [35, 5], gates: [[22, 2]], towers: tower, label: "The Clean Wall"}
+      - {kit: emagrip_civic, from: [10, 4], to: [35, 4], gates: [[22, 2]], towers: tower, label: "The Clean Wall"}
       - {kit: emagrip_civic, from: [10, 30], to: [35, 30], gates: [[22, 2]], towers: tower, label: "The Clean Wall"}
-      - {kit: emagrip_civic, from: [10, 8], to: [10, 29], gates: [[17, 2]], label: "The Clean Wall"}
-      - {kit: emagrip_civic, from: [35, 8], to: [35, 29], gates: [[17, 2]], label: "The Clean Wall"}
+      - {kit: emagrip_civic, from: [10, 7], to: [10, 29], gates: [[17, 2]], label: "The Clean Wall"}
+      - {kit: emagrip_civic, from: [35, 7], to: [35, 29], gates: [[17, 2]], label: "The Clean Wall"}
     types:
-      house_s: {kit: emagrip_house, w: 3, d: 1, variants: 3, label: "A whitewashed house, flat-roofed"}
-      house_m: {kit: emagrip_house, w: 4, d: 2, variants: 3, label: "A whitewashed house behind a colonnade"}
-      shanty: {kit: freecities_earth, w: 3, d: 1, variants: 2, label: "A shanty of the Strand"}
-      inn: {kit: emagrip_house, w: 4, d: 2, door: double}
-      hall_s: {kit: emagrip_civic, w: 5, d: 2, door: double}
-      office: {kit: emagrip_civic, w: 4, d: 2}
-      belltower: {kit: emagrip_civic, w: 3, d: 2, label: "The Bell Tower of Hours"}
-      tower: {kit: emagrip_civic, w: 2, d: 2, door: none, label: "A bastion of the Clean Wall"}
+      house_s: {kit: emagrip_house, w: 3, d: 2, pictures: [mo_house_quoin, mo_house_shutter], label: "A whitewashed house"}
+      house_m: {kit: emagrip_house, w: 4, d: 2, door: double, pictures: [mo_house_balcony], label: "A whitewashed house with a balcony"}
+      shanty: {kit: freecities_earth, w: 3, d: 2, pictures: [mo_shanty_plank, mo_shanty_tin, mo_shanty_gable, mo_shanty_flat], label: "A shanty of the Strand"}
+      inn: {kit: emagrip_house, w: 3, d: 2, pictures: [mo_inn]}
+      hall: {kit: emagrip_civic, w: 5, d: 2, pictures: [mo_hall]}
+      palace: {kit: emagrip_civic, w: 4, d: 2, door: double, pictures: [mo_palace]}
+      barracks: {kit: emagrip_civic, w: 3, d: 2, pictures: [mo_barracks]}
+      chapel: {kit: emagrip_civic, w: 3, d: 2, pictures: [mo_chapel]}
+      office: {kit: emagrip_civic, w: 4, d: 2, door: double, pictures: [mo_office]}
+      belltower: {kit: emagrip_civic, w: 3, d: 2, pictures: [mo_belltower], label: "The Bell Tower of Hours"}
+      tower: {kit: emagrip_civic, w: 2, d: 2, door: none, of: tower, label: "A bastion of the Clean Wall"}
     buildings:
       - {type: belltower, at: [18, 16], label: "The Bell Tower of Hours"}
-      - {type: hall_s, at: [24, 16], label: "The Charter Hall"}
-      - {type: hall_s, at: [12, 16], location: moelra_yard, label: "The barracks"}
-      - {type: hall_s, at: [12, 22], location: moelra_temple, label: "The Chapel of the Clearing"}
-      - {type: hall_s, at: [24, 22], location: governors_post, label: "The Governor's Palace"}
+      - {type: hall, at: [24, 16], label: "The Charter Hall"}
+      - {type: barracks, at: [13, 16], location: moelra_yard, label: "The barracks"}
+      - {type: chapel, at: [13, 22], location: moelra_temple, label: "The Chapel of the Clearing"}
+      - {type: palace, at: [24, 22], location: governors_post, label: "The Governor's Palace"}
       - {type: inn, at: [30, 22], location: moelra_inn}
-      - {type: hall_s, at: [12, 27], location: moelra_market, label: "The Salt Street bank"}
-      - {type: office, at: [18, 27], label: "The Gate House"}
-      - {type: hall_s, at: [24, 27], label: "The Grant Hall"}
+      - {type: office, at: [12, 27], location: moelra_market, label: "The Salt Street bank"}
+      - {type: barracks, at: [18, 27], label: "The Gate House"}
+      - {type: hall, at: [24, 27], label: "The Grant Hall"}
     districts:
-      - {rect: [11, 9, 34, 11], rows: [11], types: {house_s: 5}, gaps: [null], label: houses}
+      - {rect: [11, 8, 21, 11], rows: [11], types: {house_s: 3, house_m: 1}, gaps: [null], label: houses}
+      - {rect: [24, 8, 34, 11], rows: [11], types: {house_s: 3, house_m: 1}, gaps: [null], label: houses}
       - {rect: [30, 12, 34, 16], rows: [16], types: {house_m: 1}, gaps: [null], label: houses}
       - {rect: [30, 24, 34, 27], rows: [27], types: {house_m: 1}, gaps: [null], label: houses}
-      - {rect: [0, 21, 9, 33], rows: [23, 28, 33], types: {shanty: 5}, gaps: [hu_fish_rack, null], label: "the Strand"}
-      - {rect: [36, 21, 45, 33], rows: [23, 28, 33], types: {shanty: 5}, gaps: [hu_firewood, null], label: "the Strand"}
+      - {rect: [0, 19, 9, 33], tight: true, rows: [23, 28, 33], types: {shanty: 5}, gaps: [hu_fish_rack, null], label: "the Strand"}
+      - {rect: [36, 19, 45, 33], tight: true, rows: [23, 28, 33], types: {shanty: 5}, gaps: [hu_firewood, null], label: "the Strand"}
     props:
       - {sprite: hu_milestone, at: [[19, 22]], label: "The Clearer's plinth, his bronze sword toward the north. Chalk on it, some mornings"}
       - {sprite: hu_well, at: [[19, 20]], label: "The Parade's fountain"}

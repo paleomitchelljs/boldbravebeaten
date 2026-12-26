@@ -7,73 +7,78 @@ gate: [36, 19]
 sea: none
 street: "⊗"
 rows:
-  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾···········言,,,,,,,"
-  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訁訁訁·訁訁訁····訂,,,,,,,"
-  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訁訁訁·訁訁訁····訂,,,,,,,"
-  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訁訁訁·訁訁訁····訂,,,,,,,"
-  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訃訁訁·訃訁訁····訂,訄,,,,,"
-  - "·····++++++++++++++++···········訂,,,,,,,"
-  - "······訅·····訅···訆+訇····計計計計計計計··訂,,,,,,,"
-  - "~~~~~··訉訉訉訉訉訉···++訊訊訊訊·計計計計計計計··訂,,,,,,,"
-  - "~~~~~訋·訉訉訉訉訉訉···++訊訊訊訊·計計計計計計計··訂,,,,,訄,"
-  - "~~~~~··訉訉訉訉訉訉···++訊訊訊訊·計計計計計計計··訂,,,,,,,"
-  - "~~~~~··訌訉訍訍討訉···++訏訊訐訑·訒計計計計計計訓·訂,,,,,,,"
-  - "~~~~~·訔·········++··············訂,,,,,,,"
+  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾··········言,,,,,,,"
+  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訁訂訂·訂訂訂訂···訃,,,,,,,"
+  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訂訂訂·訂訂訂訂···訃,,,,,,,"
+  - "∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訂訂訂·訂訂訂訂···訃,,,,,,,"
+  - "∾∾∾···∾∾∾∾∾∾∾∾∾∾∾∾∾∾∾訄訂訂·訅訂訂訂···訃·訆,,,,,"
+  - "∾∾···++++++++++++++++···········訃·,,,,,,"
+  - "∾····訇計·····計···訉+··············訃·,,,,,,"
+  - "~~~~~··訊訊訊訊·····++訋訋訋訋·訌訌訌訌訌····訃,,,,,,,"
+  - "~~~~~訍·訊訊訊訊·····++訋訋訋訋·訌訌訌訌訌····討,,,,,訆,"
+  - "~~~~~··訊訊訊訊·····++訋訋訋訋·訌訌訌訌訌····討,,,,,,,"
+  - "~~~~~··訏訐訐訑·····++訒訓訓訔·訕訌訌訌訌··訖·討,,,,,,,"
+  - "~~~~~·····託·····++··············討,,,,,,,"
   - "=====+++++++++++++++++++++++++++++++++,,"
-  - "=====+訕++++++++++訖託+++++++++++記訙++++++,,"
-  - "~~=~~············訚··訚·訚··+··訕···言,,,++,,"
-  - "~~=~~····················+·訛··訓·訂,,,++,,"
-  - "~~=~~訜訜訜訜訜訜訜·訝··訞·······訟+·訠訠訠訠·訂,,,++,,"
-  - "~~=~~訜訜訜訜訜訜訜·訁訁訁··訡訡訡訡訡訡·訢·訠訠訠訠·訂,,,++,,"
-  - "~~=~~訜訜訜訜訜訜訜·訁訁訁··訡訡訡訡訡訡·+·訠訠訠訠·訂,訄,++,,"
-  - "~~~~~訜訜訜訜訜訜訜·訁訁訁··訡訡訡訡訡訡·+·訣訠訤訥·訂,,,++,,"
-  - "~~~~~訦訜訧訧訨訜訜·訩訁訁··訪訡訫訫訬訡·+······訂,,,++,,"
-  - "~~~~~+++++++++++++++++++++++++++訂,,,++,,"
-  - "~~~~~⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘·,,,++,,"
-  - "~~~~~⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘·,,,++,,"
+  - "=====+記++++++++++訙+++++訚+++++訛+訜++++++,,"
+  - "~~=~~············訝··訝·訝··+··訞·訟·訠,,,++,,"
+  - "~~=~~····················+····訖·討,,,++,,"
+  - "~~=~~······訡···········訢·+·訣訣訣訣,討,,,++,,"
+  - "~~=~~訤訤訤訤訤···訂訂訂訥·訦訦訦訦···+·訣訣訣訣·討,,,++,,"
+  - "~~=~~訤訤訤訤訤···訂訂訂··訦訦訦訦···+·訣訣訣訣·訃·訆,++,,"
+  - "~~~~~訤訤訤訤訤·訧·訂訂訂··訦訦訦訦···+·訨訩訩訪·訃·,,++,,"
+  - "~~~~~訫訤訬設訤···訮訂訂··訯訰訰許···+······訃·,,++,,"
+  - "~~~~~+++++++++++++++++++++++++++訃·,,++,,"
+  - "~~~~~·······⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘···⁘⁘⁘⁘·,,++,,"
+  - "~~~~~⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘⁘·,,++,,"
 legend:
   "言": {kind: "prop", sprite: "mu_wall_v_n", label: "The Long Shield", "on": "·"}
-  "訁": {kind: "prop", sprite: "none", label: "A thick-walled sandstone house under a low dome", "on": "·"}
-  "訂": {kind: "prop", sprite: "mu_wall_v_m", label: "The Long Shield", "on": "·"}
-  "訃": {kind: "prop", sprite: "mu_house_s", label: "A thick-walled sandstone house under a low dome", "on": "·"}
-  "訄": {kind: "prop", sprite: "sa_date_palm", "on": ","}
-  "訅": {kind: "prop", sprite: "sa_water_jar", label: "The sand-wardens' water", "on": "·"}
-  "訆": {kind: "npc", npc: "muulautlu_06_mongolelo", label: "Mongolelo, sand-warden", "on": "·"}
-  "訇": {kind: "npc", npc: "muulautlu_07_buma", label: "Buma, sand-warden", "on": "·"}
-  "計": {kind: "prop", sprite: "none", label: "The House of the Tongue", "on": "·"}
-  "訉": {kind: "prop", sprite: "none", label: "The Baths", "on": "·"}
-  "訊": {kind: "prop", sprite: "none", label: "The Scribes' Steps", "on": "·"}
-  "訋": {kind: "prop", sprite: "fr_nets", label: "Nets at the harbour", "on": "·"}
-  "訌": {kind: "prop", sprite: "mu_hall", label: "The Baths", "on": "·"}
-  "訍": {kind: "enter", location: "muulautlu_temple", label: "The Baths", "on": "·", town: "muulautlu"}
-  "討": {kind: "prop", sprite: "none", label: "The Baths", signFor: "muulautlu_temple", "on": "·"}
-  "訏": {kind: "prop", sprite: "mu_office", label: "The Scribes' Steps", "on": "·"}
-  "訐": {kind: "enter", location: "muulautlu_market", label: "The Scribes' Steps", "on": "·", town: "muulautlu"}
-  "訑": {kind: "prop", sprite: "none", label: "The Scribes' Steps", signFor: "muulautlu_market", "on": "·"}
-  "訒": {kind: "prop", sprite: "mu_hall_l", label: "The House of the Tongue", "on": "·"}
-  "訓": {kind: "prop", sprite: "sa_stele", label: "A wall written with law, in glyphs", "on": "·"}
-  "訔": {kind: "npc", npc: "muulautlu_08_mueluzemu", label: "Mueluzemu, bather", "on": "·"}
-  "訕": {kind: "prop", sprite: "sa_ink_banner", label: "A black ink-banner", "on": "·"}
-  "訖": {kind: "npc", npc: "muulautlu_02_naar", label: "Naar, scribe", services: {place: "muulautlu", location: "muulautlu_market"}, "on": "·"}
-  "託": {kind: "npc", npc: "muulautlu_03_tava", label: "Tava, scribe", services: {place: "muulautlu", location: "muulautlu_market"}, "on": "·"}
-  "記": {kind: "npc", npc: "muulautlu_05_betirrat", label: "Betirrat, shield guard", "on": "·"}
-  "訙": {kind: "prop", sprite: "sa_war_horn", label: "The Hot-Gate's horn", "on": "·"}
-  "訚": {kind: "prop", sprite: "sa_scribe_booth", label: "A scribe's booth: petitions, letters, and a forger if you ask politely", "on": "·"}
-  "訛": {kind: "npc", npc: "muulautlu_04_jomezil", label: "Jomezil, shield guard", "on": "·"}
-  "訜": {kind: "prop", sprite: "none", label: "The Ledger Hall", "on": "·"}
-  "訝": {kind: "npc", npc: "muulautlu_12_taratrat", label: "Taratrat, townsfolk", "on": "·"}
-  "訞": {kind: "npc", npc: "muulautlu_11_arorat", label: "Arorat, townsfolk", "on": "·"}
-  "訟": {kind: "npc", npc: "muulautlu_10_jammra", label: "Jammra, townsfolk", "on": "·"}
-  "訠": {kind: "prop", sprite: "none", label: "The Gate Tower", "on": "·"}
-  "訡": {kind: "prop", sprite: "none", label: "The Long Hall", "on": "·"}
-  "訢": {kind: "npc", npc: "muulautlu_09_markh", label: "Markh, townsfolk", "on": "·"}
-  "訣": {kind: "prop", sprite: "mu_office", label: "The Gate Tower", "on": "·"}
-  "訤": {kind: "enter", location: "muulautlu_yard", label: "The Gate Tower", "on": "·", town: "muulautlu"}
-  "訥": {kind: "prop", sprite: "none", label: "The Gate Tower", signFor: "muulautlu_yard", "on": "·"}
-  "訦": {kind: "prop", sprite: "mu_hall_l", label: "The Ledger Hall", "on": "·"}
-  "訧": {kind: "enter", location: "ancestors_wall", label: "The Ledger Hall", "on": "·", town: "muulautlu"}
-  "訨": {kind: "prop", sprite: "none", label: "The Ledger Hall", signFor: "ancestors_wall", "on": "·"}
-  "訩": {kind: "prop", sprite: "mu_house_s_2", label: "A thick-walled sandstone house under a low dome", "on": "·"}
-  "訪": {kind: "prop", sprite: "mu_inn", label: "The Long Hall", "on": "·"}
-  "訫": {kind: "enter", location: "muulautlu_inn", label: "The Long Hall", "on": "·", town: "muulautlu"}
-  "訬": {kind: "prop", sprite: "none", label: "The Long Hall", signFor: "muulautlu_inn", "on": "·"}
+  "訁": {kind: "prop", sprite: "none", label: "A thick-walled sandstone house", "on": "∾"}
+  "訂": {kind: "prop", sprite: "none", label: "A thick-walled sandstone house", "on": "·"}
+  "訃": {kind: "prop", sprite: "mu_wall_v_m", label: "The Long Shield", "on": "·"}
+  "訄": {kind: "prop", sprite: "mu_house_s_1", label: "A thick-walled sandstone house", "on": "·"}
+  "訅": {kind: "prop", sprite: "mu_house_m", label: "A thick-walled sandstone house", "on": "·"}
+  "訆": {kind: "prop", sprite: "sa_date_palm", "on": ","}
+  "訇": {kind: "npc", npc: "muulautlu_07_mueluzemu", label: "Mueluzemu, sand-warden", "on": "·"}
+  "計": {kind: "prop", sprite: "sa_water_jar", label: "The sand-wardens' water", "on": "·"}
+  "訉": {kind: "npc", npc: "muulautlu_06_buma", label: "Buma, sand-warden", "on": "+"}
+  "訊": {kind: "prop", sprite: "none", label: "The Baths", "on": "·"}
+  "訋": {kind: "prop", sprite: "none", label: "The Scribes' Steps", "on": "·"}
+  "訌": {kind: "prop", sprite: "none", label: "The House of the Tongue", "on": "·"}
+  "訍": {kind: "prop", sprite: "fr_nets", label: "Nets at the harbour", "on": "·"}
+  "討": {kind: "prop", sprite: "mu_wall_v_m", label: "The Long Shield", "on": ","}
+  "訏": {kind: "prop", sprite: "mu_hall", label: "The Baths", "on": "·"}
+  "訐": {kind: "enter", location: "muulautlu_temple", label: "The Baths", "on": "·", town: "muulautlu"}
+  "訑": {kind: "prop", sprite: "none", label: "The Baths", signFor: "muulautlu_temple", "on": "·"}
+  "訒": {kind: "prop", sprite: "mu_office", label: "The Scribes' Steps", "on": "·"}
+  "訓": {kind: "enter", location: "muulautlu_market", label: "The Scribes' Steps", "on": "·", town: "muulautlu"}
+  "訔": {kind: "prop", sprite: "none", label: "The Scribes' Steps", signFor: "muulautlu_market", "on": "·"}
+  "訕": {kind: "prop", sprite: "mu_hall_l", label: "The House of the Tongue", "on": "·"}
+  "訖": {kind: "prop", sprite: "sa_stele", label: "A wall written with law, in glyphs", "on": "·"}
+  "託": {kind: "npc", npc: "muulautlu_08_muzhego", label: "Muzhego, bather", "on": "·"}
+  "記": {kind: "prop", sprite: "sa_ink_banner", label: "A black ink-banner", "on": "+"}
+  "訙": {kind: "npc", npc: "muulautlu_02_tava", label: "Tava, scribe", services: {place: "muulautlu", location: "muulautlu_market"}, "on": "+"}
+  "訚": {kind: "npc", npc: "muulautlu_03_jomezil", label: "Jomezil, scribe", services: {place: "muulautlu", location: "muulautlu_market"}, "on": "+"}
+  "訛": {kind: "npc", npc: "muulautlu_04_betirrat", label: "Betirrat, shield guard", "on": "+"}
+  "訜": {kind: "prop", sprite: "sa_war_horn", label: "The Hot-Gate's horn", "on": "+"}
+  "訝": {kind: "prop", sprite: "sa_scribe_booth", label: "A scribe's booth: petitions, letters, and a forger if you ask politely", "on": "·"}
+  "訞": {kind: "prop", sprite: "sa_ink_banner", label: "A black ink-banner", "on": "·"}
+  "訟": {kind: "npc", npc: "muulautlu_05_naash", label: "Naash, shield guard", "on": "·"}
+  "訠": {kind: "prop", sprite: "mu_wall_v_n", label: "The Long Shield", "on": ","}
+  "訡": {kind: "npc", npc: "muulautlu_11_taratrat", label: "Taratrat, townsfolk", "on": "·"}
+  "訢": {kind: "npc", npc: "muulautlu_09_naar", label: "Naar, townsfolk", "on": "·"}
+  "訣": {kind: "prop", sprite: "none", label: "The Gate Tower", "on": "·"}
+  "訤": {kind: "prop", sprite: "none", label: "The Ledger Hall", "on": "·"}
+  "訥": {kind: "npc", npc: "muulautlu_10_aralo", label: "Aralo, townsfolk", "on": "·"}
+  "訦": {kind: "prop", sprite: "none", label: "The Long Hall", "on": "·"}
+  "訧": {kind: "npc", npc: "muulautlu_12_arolo", label: "Arolo, townsfolk", "on": "·"}
+  "訨": {kind: "prop", sprite: "mu_office", label: "The Gate Tower", "on": "·"}
+  "訩": {kind: "enter", location: "muulautlu_yard", label: "The Gate Tower", "on": "·", town: "muulautlu"}
+  "訪": {kind: "prop", sprite: "none", label: "The Gate Tower", signFor: "muulautlu_yard", "on": "·"}
+  "訫": {kind: "prop", sprite: "mu_hall_l", label: "The Ledger Hall", "on": "·"}
+  "訬": {kind: "enter", location: "ancestors_wall", label: "The Ledger Hall", "on": "·", town: "muulautlu"}
+  "設": {kind: "prop", sprite: "none", label: "The Ledger Hall", signFor: "ancestors_wall", "on": "·"}
+  "訮": {kind: "prop", sprite: "mu_house_s", label: "A thick-walled sandstone house", "on": "·"}
+  "訯": {kind: "prop", sprite: "mu_inn", label: "The Long Hall", "on": "·"}
+  "訰": {kind: "enter", location: "muulautlu_inn", label: "The Long Hall", "on": "·", town: "muulautlu"}
+  "許": {kind: "prop", sprite: "none", label: "The Long Hall", signFor: "muulautlu_inn", "on": "·"}

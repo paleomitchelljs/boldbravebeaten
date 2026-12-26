@@ -742,5 +742,640 @@
   "id": "ea668fbc-5267-4f5b-9932-11fd92042974",
   "tool": "create_map_object",
   "est": 2
+ },
+ "zh-inn": {
+  "id": "74800096-fea3-40e4-b8a3-47e84b61f653",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-hall": {
+  "id": "12843dc9-0b9a-470c-9c7e-9707691998e4",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-palace": {
+  "id": "42de17b0-e471-44b3-b276-fbbcc6ebfe2c",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-house_b": {
+  "id": "f187551d-8699-45ff-9433-3dce2e027fa9",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-hall": {
+  "id": "f32cb857-ba9f-46e2-bf0a-ebf98f1b77cc",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-hall": {
+  "id": "d7372a7f-d1f9-4726-9700-c6bd068599d8",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-workshop": {
+  "id": "d7a8a0db-a5ac-45e5-90fe-447a6c1e36fb",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-hall": {
+  "id": "5fc3bf49-631a-47fa-96a7-9db08aaf64d3",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-hall": {
+  "id": "54e343ce-2b5c-4c1a-bd45-d2dfa0c1d4eb",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-inn": {
+  "id": "db288a77-b510-449e-b36c-9bc36d4644ca",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-inn": {
+  "id": "1a2569f3-f659-45da-8ec0-da989dd3077d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-house_e": {
+  "id": "7a998c6c-e852-43e0-be7e-df7a93ccd028",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-shed": {
+  "id": "776909f1-40c8-49a6-84a9-ee638ececf0b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-barracks": {
+  "id": "a708103f-9496-4123-87d0-e48796aefca7",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-palace": {
+  "id": "55dc04ac-ebc8-4482-9529-89f9bd5d2beb",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-hall": {
+  "id": "1ca8ed65-2353-4e69-97c8-a6776cdca6c1",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-shed": {
+  "id": "2ffb60e7-90a0-45c7-abba-fe77af3f7e57",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_b": {
+  "id": "dfbe6dd0-1d39-4d07-93aa-a5aee6ad889f",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-hall": {
+  "id": "a57419b8-934d-4c34-ba7e-a234fb5f46fc",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_a": {
+  "id": "59a58ca0-3387-4474-937c-310033c15eff",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "wall-saurian": {
+  "id": "5097950b-d6db-4863-bfcd-cdd8d158ba8b",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "mo-belltower": {
+  "id": "68ffd9e6-4a90-4431-bbe2-b686cad39889",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-shed": {
+  "id": "6bc80bcb-da27-4659-92ea-eee4af527827",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-chapel": {
+  "id": "4a34fe2a-cba5-4ad9-bc98-ad74593374ff",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-shed": {
+  "id": "0f15d33f-0469-4623-988e-b156511b7370",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-baths": {
+  "id": "eba26cf6-099c-4208-85dd-f3c7d62998cc",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-hall": {
+  "id": "f4652299-a82b-4854-a5a7-96159caf65c3",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-house_a": {
+  "id": "1d5a33b2-f0f6-4fee-83dd-3670cf5cebd2",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-house_a": {
+  "id": "53a95b42-69ec-46f5-99cf-ddc10b87fc12",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-house_b": {
+  "id": "bed59d3e-76c4-481c-92b0-f89d9ef47fd4",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fb-hall": {
+  "id": "5c28e934-24b0-4fef-9d48-9f61efca9973",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-house_a": {
+  "id": "2771292a-c02c-475b-bbd9-24f24c68538b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "wall-iitanii": {
+  "id": "3339d012-9309-413e-99bd-29762e597dd8",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "sz-palace": {
+  "id": "97a61a27-323a-4586-acbc-e0aedb81fb75",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-house_a": {
+  "id": "42c6a349-8c9c-426d-b870-dd659b0f8656",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_a": {
+  "id": "6bff62c5-9328-4214-8386-46c962858d94",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-throne": {
+  "id": "f549db25-8ab1-4623-845d-c3ea4e0e8793",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-house_b": {
+  "id": "e6048a1a-e963-4d3d-a3e9-e891c9c70e9a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-house_b": {
+  "id": "8612386b-0b85-4cb3-814f-c1f242216ecc",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-dyeworks": {
+  "id": "3f3dc9a7-0e89-4dc6-8a43-4983914865d6",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-house_b": {
+  "id": "246f1e1a-f5a4-4933-850d-67730e61026d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-shanty_a": {
+  "id": "127533ae-346e-4ade-a515-9c7fd90edbdd",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_b": {
+  "id": "21c2c3a4-3131-46e6-887c-566f6b37a63f",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-inn": {
+  "id": "71e0674e-4d0c-4346-86dd-691ce6f72bb7",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-inn": {
+  "id": "ca136c07-cf43-493e-8475-270914102180",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_a": {
+  "id": "4fd0bee6-3088-48cb-bd30-b6732c4093d6",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_b": {
+  "id": "6e7baf42-9482-4898-b2c4-43908a5b9458",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-shanty_b": {
+  "id": "e7998807-f708-4621-9822-cf9b9915229c",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "wall-edhavab": {
+  "id": "8a775b02-0bf4-4209-8e35-cac4b33c1b34",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "wall-emagrip": {
+  "id": "b4b4cf84-7da5-4885-baa8-279c9bd86c98",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "wall-froglok": {
+  "id": "fff31b16-4999-41b6-aa74-1926130ade58",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "sa-inn": {
+  "id": "01227206-f267-458f-aeb3-f0f0227ee274",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-hut": {
+  "id": "fa827c81-1be0-4e5a-94ae-a07c89214853",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-house_a": {
+  "id": "5e7dc97b-a0a8-4ca6-ba29-5cdb6bba4bce",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "wall-sarnak": {
+  "id": "17b51c3f-0245-4f91-b600-2a1049e84b38",
+  "tool": "create_topdown_tileset",
+  "est": 25
+ },
+ "zh-house_c": {
+  "id": "e07c73f5-e553-40d0-a48c-97148a3aa6ab",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-office": {
+  "id": "aad363f6-0f3c-4d75-b625-67fb10b6aaff",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-chapel": {
+  "id": "302cac6d-b53c-430f-bbc1-38f24dea0380",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-shrine": {
+  "id": "b820ace9-d91b-457f-bc1c-3bc732d7cc1f",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-office": {
+  "id": "bb905e46-8060-490b-a985-20300e72f94c",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-office": {
+  "id": "96cecd7d-91d9-47ff-9b67-494167f6fe6b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-house_c": {
+  "id": "f591bb5b-353d-4ebc-909e-6cb1a5786d8b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_d": {
+  "id": "87b5e2ab-1e99-4953-a279-1edef1aa283d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-house_d": {
+  "id": "9f412d92-5d5d-494c-ba69-0577dd8e5be3",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-house_c": {
+  "id": "4816c2c8-b30d-4ac2-9873-da846d1340dd",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-office": {
+  "id": "1a804fe3-0350-43c1-bc05-66b19de5928b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-arcade": {
+  "id": "68bb7160-e29c-4394-b96b-9350d9980332",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-shrine": {
+  "id": "d5a6bc5e-ba9e-4028-b4c7-9e2453e4f207",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_c": {
+  "id": "8d4bb008-8cb7-46c3-8493-edc399f875fa",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_d": {
+  "id": "176c27a9-31eb-474c-9e71-7ac5130290a6",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-house_c": {
+  "id": "75b954ec-fb1d-48ad-be7a-be7bc140c47b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-office": {
+  "id": "a00a9da2-6577-4b33-8308-c9b0470aa6b4",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fb-office": {
+  "id": "a5d2bdad-58e4-4aee-9c20-9f843fcbb97e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-smithy": {
+  "id": "f1f73884-f87e-4fed-a2d2-520e0cf52e6e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_c": {
+  "id": "0dfc3f43-8909-4f46-9d9b-e5d728e0058e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-house_c": {
+  "id": "72fe3031-3077-4cdb-87de-b49ffaff660a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fb-shrine": {
+  "id": "4be626a7-68cd-436b-a708-06533852e25e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-house_d": {
+  "id": "3cd8dfb7-3a2c-439b-b505-87a11d46dcc4",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-office": {
+  "id": "a87c4b37-9870-4473-887d-a6e7e52741c3",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-house_e": {
+  "id": "218423fc-0ea1-4431-8506-b2c0ce8b8eb9",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-temple": {
+  "id": "02ba438c-a4ae-443b-bff8-cea2a3e30015",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-inn": {
+  "id": "412d0eeb-4258-4e57-9709-3d4952f3b53f",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-chapel": {
+  "id": "63be712f-8fc3-40a5-add4-354e6be620ed",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_d": {
+  "id": "a7f40b02-424c-48dd-908a-9c7e4690c428",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_e": {
+  "id": "bb8e8c7b-3551-4b6a-b988-8512428f767e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-office": {
+  "id": "eb20da4f-ae74-464b-85d7-3b8505977351",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-house_c": {
+  "id": "b462f815-cd1b-47b3-bc0b-4354c9522923",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-hall2-a": {
+  "id": "82adf0f8-347f-4eff-8bb7-b1e3e607fe94",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_a2-b": {
+  "id": "7c356126-5eb6-4158-84c5-6955d5a30e63",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-hut2-a": {
+  "id": "2f9096c4-3863-4d47-b58e-ef68551071d3",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-shanty_b2-b": {
+  "id": "35a36878-70a5-468a-b573-4177c540356e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-hall2-a": {
+  "id": "57a548b7-2f2f-415d-9729-3de3778fdb9a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-baths2-b": {
+  "id": "0937ccab-2288-494b-8ed2-e4888ee297a0",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-house_a2-a": {
+  "id": "999a78b6-1074-4c7d-bbe2-743a04f08057",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-house_a2-b": {
+  "id": "1aa28b97-13c6-4332-b6b2-ca05e39ce583",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-baths2-a": {
+  "id": "6d235a2d-b971-4217-820e-8cb754c20175",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-house_b2-a": {
+  "id": "16aecfd8-df4d-4f14-9567-39855651e7d1",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_a2-b": {
+  "id": "5a304265-8d3d-4261-a752-c70c10d3446b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_a2-a": {
+  "id": "41cb9f4b-9504-4c3f-af6c-97213e19fa19",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-shanty_b2-a": {
+  "id": "c80778d7-b7ed-4394-9182-90f6e2e01882",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_c2-a": {
+  "id": "8435595b-61ec-4430-9c61-394affbda149",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-house_b2-b": {
+  "id": "eac51394-ecce-4cc9-9297-075f1e61078b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_b2-a": {
+  "id": "06713b84-649e-4761-8fbb-0fea2f94225b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_d2-a": {
+  "id": "ebc46e9b-ba5f-45dc-a1b3-4604550139ba",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-hut2-b": {
+  "id": "abdf9296-c413-4386-abd7-5c0ed88bee1f",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_c2-b": {
+  "id": "ae117a13-6e6c-4af5-b7f5-71a9fb0db4da",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_a2-a": {
+  "id": "c0ba009f-66d7-443a-b040-d021ffefb0c5",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "el-house_b2-a": {
+  "id": "6377ade5-d859-42af-9255-3984529d529a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_b2-a": {
+  "id": "c98a07ff-d35c-4fb6-908b-7f80c7e550a3",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_a2-b": {
+  "id": "49d585ca-940f-4aa0-b8aa-84850830f9a1",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-palace2-b": {
+  "id": "3a604fa7-e857-48fe-8605-c84e4d990c44",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sa-hall2-b": {
+  "id": "91433f51-6cb1-40d9-b69f-a929fb4fbf72",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-palace2-b": {
+  "id": "f49d446f-fdd5-4179-9a5b-1b5b5fbbaeb7",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-shanty_a2-b": {
+  "id": "2491ec00-e811-4249-ba8d-bf3c873d33fa",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-house_b2-b": {
+  "id": "80b81f5c-412a-4d3b-8069-d590aba2af9c",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "zh-palace2-a": {
+  "id": "9860703c-0d23-421c-a1ff-8111db79fb03",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_d2-b": {
+  "id": "13a8ec31-061d-4fd5-a532-49becc7ccac6",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "sz-palace2-a": {
+  "id": "ffa8943e-f962-43f8-a215-bf6ae99bac35",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "mo-shanty_a2-a": {
+  "id": "7e0c66d8-14f2-4bbf-806a-8c308790b469",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-hall2-b": {
+  "id": "a370daa5-65af-443b-8c21-28fd0905566b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-shrine2-a": {
+  "id": "93fc1eab-0681-4418-ac08-b1e21a531051",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ii-house_b2-b": {
+  "id": "191b18cf-a0bd-4bf9-8e7e-89040bc3701a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-shrine2-b": {
+  "id": "abb00be6-b021-42df-a268-a4c26605f1db",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_b2-a": {
+  "id": "b7d534c4-5e7f-4395-b6fd-6db2d82f41a2",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "ed-house_b2-b": {
+  "id": "af11337c-302d-4aa1-88a8-57c650f9d663",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_a2-a": {
+  "id": "c70120bf-3b67-4368-bf79-eaa574164ed5",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "fr-house_b2-b": {
+  "id": "a672f6fc-12a5-40c2-af97-1af6f66362ab",
+  "tool": "create_map_object",
+  "est": 4
  }
 }

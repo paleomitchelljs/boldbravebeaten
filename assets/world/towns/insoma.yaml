@@ -8,100 +8,107 @@ sea: none
 street: "⊘"
 rows:
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++········"
-  - "~~,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~~·++········"
-  - "~~蠀蠀蠀,蠀蠀蠀,,~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁··蠁蠁蠁"
-  - "~~蠀蠀蠀,蠀蠀蠀,,~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁··蠁蠁蠁"
-  - "~~蠂蠀蠀蠃蠂蠀蠀,,===~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁··蠁蠁蠁"
-  - "~~,,,,,,,,,~~+================+~~·++蠄蠁蠁··蠅蠁蠁"
-  - "~~,,,,,,,,,~~=~~~~~~~~~~~~~~~~=~~·++········"
-  - "~~蠆,,,,,,,,~~=~蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇~=~~·++·蠈蠈蠈蠈蠈蠈·"
-  - "~~,,,,蠉,,,,~~=~蠊蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠇蠊~=~~·++·蠈蠈蠈蠈蠈蠈·"
-  - "~~~~~~~~~~~~~=~蠋蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠌蠋~=~~·++·蠈蠈蠈蠈蠈蠈·"
-  - "~~~~~~~~~~~~~=~蠋·蠍···蠎······蠋~=~~·++·蠏蠈蠐蠐蠑蠈·"
-  - "~~~~~~~~~~~~~=~蠋············蠋~=~~·++········"
-  - "~~,,,,,,,,,~~=~蠋············蠋~=~~·++········"
-  - "~~,蠒,,,,,蠒,~~=~蠋············蠋~=~~·++········"
-  - "~~,,,,,蠓,,,~~=~蠋··蠔蠔蠔蠔蠔蠔蠔蠔··蠋~=~~·++········"
-  - "~~,,蠕蠕蠕蠕,,,==+~蠋··蠔蠔蠔蠔蠔蠔蠔蠔··蠋~===+++·蠖蠖蠖蠖蠖蠖·"
-  - "~~,,蠕蠕蠕蠕,,,~~=~蠋··蠔蠔蠔蠔蠔蠔蠔蠔··蠋~==蠗+++·蠖蠖蠖蠖蠖蠖·"
-  - "~~,,蠘蠙蠙蠚,,,~~=~蠋··蠔蠔蠔蠔蠔蠔蠔蠔··蠋~=~~·++·蠖蠖蠖蠖蠖蠖·"
-  - "~~,,,,,,,,,~~=~蠋··蠛蠔蠔蠔蠔蠔蠔蠔··蠋~=~~·++·蠜蠖蠖蠖蠖蠖·"
-  - "~~~~~~~~~~~~~=~蠋············蠋~=~~·++········"
-  - "~~~~~~~~~~~~~=~蠋·蠝········蠝·蠋~=~~·++···蠞····"
-  - "~~~~~~~~~~~~~=~蠋············蠋~=~~·++········"
-  - "~~~~~~~~~~~~~=~蠋··蠟蠟·++蠟蠟···蠋~=~~蠠++蠁蠁蠁·蠁蠁蠁·"
-  - "~~··········~=~蠇蠇蠇蠟蠟·++蠟蠟蠇蠇蠇蠇~=~~·++蠁蠁蠁·蠁蠁蠁·"
-  - "~~··········~=~蠇蠇蠇蠟蠟·++蠟蠟蠇蠇蠇蠇~=~~·++蠁蠁蠁·蠁蠁蠁·"
-  - "~~·蠡蠡蠡蠡蠡蠡···~=~蠢蠌蠌蠣蠟·++蠣蠟蠌蠌蠌蠤~=~~·++蠅蠁蠁·蠥蠁蠁·"
-  - "~~·蠡蠡蠡蠡蠡蠡蠦··~+=======++===+===+~~·++蠧·······"
-  - "~~·蠡蠡蠡蠡蠡蠡·蠨·==~~~~~~~蠩·蠪蠪蠪蠪蠪蠪··~~·+蠫········"
-  - "~~·蠬蠡蠭蠭蠮蠡··蠯~~~~~~~~~··蠪蠪蠪蠪蠪蠪蠰·~~·++·蠱蠱蠱蠱···"
-  - "~~··········~~~~~~~~~··蠪蠪蠪蠪蠪蠪··~~·++·蠱蠱蠱蠱···"
-  - "~~~~~~~~~~~~~~~~~~~~~··蠲蠪蠳蠳蠴蠪··~~·++·蠱蠱蠱蠱···"
-  - "~~~~~~~~~~~~~~~~~~~~~·蠰······蠵·~~·++·蠶蠱蠷蠸···"
-  - "~~~~~~~~~~~~~~~~~~~~~蠹··蠺······~~·++········"
-  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁··蠁蠁蠁"
-  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁··蠁蠁蠁"
-  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁··蠁蠁蠁"
-  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠥蠁蠁··蠄蠁蠁"
+  - "~~,,,蠀,,,,,~~~~~~~~~~~~~~~~~~~~~~·++········"
+  - "~~,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~蠂蠂蠂,蠃蠃蠃,,~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~蠂蠂蠂,蠃蠃蠃,,===~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~蠂蠂蠂,蠃蠃蠃,,~~==================~~·++蠄蠁蠁·蠅蠁蠁·"
+  - "~~蠆蠂蠂,蠇蠃蠃,,~~=~~~~~~~~~~~~~~~~=~~·++········"
+  - "~~,,蠈,,,,,,~~=~蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉~=~~·++·蠊蠊蠊蠊···"
+  - "~~,,,,,蠋,,,~~=~蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉蠉~=~~·++·蠊蠊蠊蠊···"
+  - "~~~~~~~~~~~~~=~蠌蠍蠍蠎蠍蠍蠍蠎蠍蠍蠍蠎蠍蠏~=~~·++·蠊蠊蠊蠊···"
+  - "~~~~~~~~~~~~~=~蠐·蠑··········蠐~=~~·++·蠒蠓蠓蠔···"
+  - "~~~~~~~~~~~~~=~蠐············蠐~=~~·++········"
+  - "~~,,,,,,,,,~~=~蠐·········蠕··蠐~=~~·++········"
+  - "~~,蠖,,,,蠗蠖,~~=~蠐············蠐~=~~·++········"
+  - "~~,,蠘蠘蠘,,,,~~=~蠐···蠙蠙蠙蠙蠙····蠐~=~~·++········"
+  - "~~,,蠘蠘蠘,,,,===~蠐···蠙蠙蠙蠙蠙····蠐~===+++·蠚蠚蠚蠚···"
+  - "~~,,蠘蠘蠘,,,,~~=~蠐···蠙蠙蠙蠙蠙····蠐~==蠛+++·蠚蠚蠚蠚···"
+  - "~~,,蠜蠝蠞,,,,~~=~蠐···蠙蠙蠙蠙蠙····蠐~=~~·++·蠚蠚蠚蠚···"
+  - "~~,,,,,,,,,~~=~蠐···蠟蠙蠙蠙蠙····蠐~=~~·++·蠠蠚蠚蠚···"
+  - "~~~~~~~~~~~~~=~蠐············蠐~=~~·++········"
+  - "~~~~~~~~~~~~~=~蠐·蠡········蠡·蠐~=~~·++········"
+  - "~~~~~~~~~~~~~=~蠐············蠐~=~~·蠢+········"
+  - "~~~~~~~~~~~~~=~蠐···蠣蠣++蠣蠣···蠐~=~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~··········~=~蠉蠉蠉蠉蠣蠣++蠣蠣蠉蠉蠉蠉~=~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~··········~=~蠉蠉蠉蠉蠣蠣++蠣蠣蠉蠉蠉蠉~=~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~·蠤蠤蠤蠤·····~=~蠥蠍蠍蠎蠦蠣蠧+蠦蠣蠍蠎蠍蠨~=~~·++蠩蠁蠁·蠄蠁蠁蠪"
+  - "~~·蠤蠤蠤蠤·····~==================~~·++······蠫·"
+  - "~~·蠤蠤蠤蠤···蠬·==~~~=~~~··蠭蠭蠭蠮····~~·++········"
+  - "~~·蠯蠰蠰蠱·蠲蠳··~~~~~蠴~~~··蠭蠭蠭蠮··蠵·~~·++·蠶蠶蠶蠶···"
+  - "~~··········~~~~~~~~~··蠭蠭蠭蠭····~~·++·蠶蠶蠶蠶·蠷·"
+  - "~~~~~~~~~~~~~~~~~~~~~··蠸蠹蠹蠺····~~·++·蠶蠶蠶蠶···"
+  - "~~~~~~~~~~~~~~~~~~~~~·蠵蠻·····蠼·~~·++·蠽蠾蠾蠿···"
+  - "~~~~~~~~~~~~~~~~~~~~~··血·······~~·++········"
+  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠁蠁蠁·蠁蠁蠁·"
+  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++蠅蠁蠁·衁蠁蠁·"
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~·++········"
 legend:
-  "蠀": {kind: "prop", sprite: "none", label: "A refugee's reed hut", "on": ","}
+  "蠀": {kind: "npc", npc: "insoma_09_mutluzle", label: "Mutluzle, refugee", "on": ","}
   "蠁": {kind: "prop", sprite: "none", label: "A reed hall on stilts", "on": "·"}
-  "蠂": {kind: "prop", sprite: "in_hut", label: "A refugee's reed hut", "on": ","}
-  "蠃": {kind: "npc", npc: "insoma_07_muehe", label: "Muehe, refugee", "on": ","}
-  "蠄": {kind: "prop", sprite: "in_house_s_2", label: "A reed hall on stilts", "on": "·"}
+  "蠂": {kind: "prop", sprite: "none", label: "A refugee's hut", "on": ","}
+  "蠃": {kind: "prop", sprite: "none", label: "A reed hall on stilts", "on": ","}
+  "蠄": {kind: "prop", sprite: "in_house_s", label: "A reed hall on stilts", "on": "·"}
   "蠅": {kind: "prop", sprite: "in_house_s_1", label: "A reed hall on stilts", "on": "·"}
-  "蠆": {kind: "npc", npc: "insoma_08_zhohaze", label: "Zhohaze, refugee", "on": ","}
-  "蠇": {kind: "prop", sprite: "none", label: "The Old Wall", "on": "·"}
-  "蠈": {kind: "prop", sprite: "none", label: "The Sluice Perch", "on": "·"}
-  "蠉": {kind: "npc", npc: "insoma_09_mazheze", label: "Mazheze, refugee", "on": ","}
-  "蠊": {kind: "prop", sprite: "in_wall_v_n", label: "The Old Wall", "on": "·"}
-  "蠋": {kind: "prop", sprite: "in_wall_v_m", label: "The Old Wall", "on": "·"}
-  "蠌": {kind: "prop", sprite: "in_wall_h_m", label: "The Old Wall", "on": "·"}
-  "蠍": {kind: "npc", npc: "insoma_05_sozholo", label: "Sozholo, throne guard", "on": "·"}
-  "蠎": {kind: "npc", npc: "insoma_04_mongoma", label: "Mongoma, throne guard", "on": "·"}
-  "蠏": {kind: "prop", sprite: "in_inn", label: "The Sluice Perch", "on": "·"}
-  "蠐": {kind: "enter", location: "insoma_inn", label: "The Sluice Perch", "on": "·", town: "insoma"}
-  "蠑": {kind: "prop", sprite: "none", label: "The Sluice Perch", signFor: "insoma_inn", "on": "·"}
-  "蠒": {kind: "prop", sprite: "fr_offering_bowl", label: "An offering at the Still Pools", "on": ","}
-  "蠓": {kind: "npc", npc: "insoma_06_bukha", label: "Bukha, keeper of the still water", "on": ","}
-  "蠔": {kind: "prop", sprite: "none", label: "The Reed Throne", "on": "·"}
-  "蠕": {kind: "prop", sprite: "none", label: "The House of Still Water", "on": ","}
-  "蠖": {kind: "prop", sprite: "none", label: "The Lodge's chapter-house", "on": "·"}
-  "蠗": {kind: "prop", sprite: "fr_lantern_post", label: "A copper bell on a doorpost", "on": "="}
-  "蠘": {kind: "prop", sprite: "in_shrine", label: "The House of Still Water", "on": ","}
-  "蠙": {kind: "enter", location: "insoma_temple", label: "The House of Still Water", "on": ",", town: "insoma"}
-  "蠚": {kind: "prop", sprite: "none", label: "The House of Still Water", signFor: "insoma_temple", "on": ","}
-  "蠛": {kind: "prop", sprite: "in_throne", label: "The Reed Throne", "on": "·"}
-  "蠜": {kind: "prop", sprite: "in_hall", label: "The Lodge's chapter-house", "on": "·"}
-  "蠝": {kind: "prop", sprite: "fr_frog_idol", label: "A frog of the Reed Throne", "on": "·"}
-  "蠞": {kind: "npc", npc: "insoma_12_zhomera", label: "Zhomera, townsfolk", "on": "·"}
-  "蠟": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
-  "蠠": {kind: "npc", npc: "insoma_13_yozhazlo", label: "Yozhazlo, townsfolk", "on": "·"}
-  "蠡": {kind: "prop", sprite: "none", label: "The Scale Wharf", "on": "·"}
-  "蠢": {kind: "prop", sprite: "in_wall_h_l", label: "The Old Wall", "on": "·"}
-  "蠣": {kind: "prop", sprite: "in_tower", label: "A gate tower", "on": "·"}
-  "蠤": {kind: "prop", sprite: "in_wall_h_r", label: "The Old Wall", "on": "·"}
-  "蠥": {kind: "prop", sprite: "in_house_s", label: "A reed hall on stilts", "on": "·"}
-  "蠦": {kind: "npc", npc: "insoma_10_mutluzle", label: "Mutluzle, boatman", "on": "·"}
-  "蠧": {kind: "npc", npc: "insoma_14_munyoluzhu", label: "Munyoluzhu, townsfolk", "on": "·"}
-  "蠨": {kind: "prop", sprite: "fr_eel_basket", label: "Eel baskets", "on": "·"}
-  "蠩": {kind: "prop", sprite: "fr_barge", label: "The king's barge at the royal landing", "on": "·"}
-  "蠪": {kind: "prop", sprite: "none", label: "The Copper Market", "on": "·"}
-  "蠫": {kind: "npc", npc: "insoma_15_mualozha", label: "Mualozha, townsfolk", "on": "·"}
-  "蠬": {kind: "prop", sprite: "in_hall", label: "The Scale Wharf", "on": "·"}
-  "蠭": {kind: "enter", location: "insoma_yard", label: "The Scale Wharf", "on": "·", town: "insoma"}
-  "蠮": {kind: "prop", sprite: "none", label: "The Scale Wharf", signFor: "insoma_yard", "on": "·"}
-  "蠯": {kind: "npc", npc: "insoma_11_mazhelo", label: "Mazhelo, boatman", "on": "·"}
-  "蠰": {kind: "prop", sprite: "fr_stall_jars", label: "A coppersmith's raft-stall", "on": "·"}
-  "蠱": {kind: "prop", sprite: "none", label: "The Lantern Order's Post", "on": "·"}
-  "蠲": {kind: "prop", sprite: "in_hall", label: "The Copper Market", "on": "·"}
-  "蠳": {kind: "enter", location: "insoma_market", label: "The Copper Market", "on": "·", town: "insoma"}
-  "蠴": {kind: "prop", sprite: "none", label: "The Copper Market", signFor: "insoma_market", "on": "·"}
-  "蠵": {kind: "prop", sprite: "fr_stall_fish", label: "A fish raft", "on": "·"}
-  "蠶": {kind: "prop", sprite: "in_office", label: "The Lantern Order's Post", "on": "·"}
-  "蠷": {kind: "enter", location: "breach_wall", label: "The Lantern Order's Post", "on": "·", town: "insoma"}
-  "蠸": {kind: "prop", sprite: "none", label: "The Lantern Order's Post", signFor: "breach_wall", "on": "·"}
-  "蠹": {kind: "npc", npc: "insoma_02_erzima", label: "Erzima, coppersmith", services: {place: "insoma", location: "insoma_market"}, "on": "·"}
-  "蠺": {kind: "npc", npc: "insoma_03_lezhura", label: "Lezhura, coppersmith", services: {place: "insoma", location: "insoma_market"}, "on": "·"}
+  "蠆": {kind: "prop", sprite: "in_hut", label: "A refugee's hut", "on": ","}
+  "蠇": {kind: "prop", sprite: "in_house_s_2", label: "A reed hall on stilts", "on": ","}
+  "蠈": {kind: "npc", npc: "insoma_07_zhohaze", label: "Zhohaze, refugee", "on": ","}
+  "蠉": {kind: "prop", sprite: "none", label: "The Old Wall", "on": "·"}
+  "蠊": {kind: "prop", sprite: "none", label: "The Sluice Perch", "on": "·"}
+  "蠋": {kind: "npc", npc: "insoma_08_mazheze", label: "Mazheze, refugee", "on": ","}
+  "蠌": {kind: "prop", sprite: "in_wall_h_lc", label: "The Old Wall", "on": "·"}
+  "蠍": {kind: "prop", sprite: "in_wall_h_m", label: "The Old Wall", "on": "·"}
+  "蠎": {kind: "prop", sprite: "in_wall_h_s", label: "The Old Wall", "on": "·"}
+  "蠏": {kind: "prop", sprite: "in_wall_h_rc", label: "The Old Wall", "on": "·"}
+  "蠐": {kind: "prop", sprite: "in_wall_v_m", label: "The Old Wall", "on": "·"}
+  "蠑": {kind: "npc", npc: "insoma_04_sozholo", label: "Sozholo, throne guard", "on": "·"}
+  "蠒": {kind: "prop", sprite: "in_inn", label: "The Sluice Perch", "on": "·"}
+  "蠓": {kind: "enter", location: "insoma_inn", label: "The Sluice Perch", "on": "·", town: "insoma"}
+  "蠔": {kind: "prop", sprite: "none", label: "The Sluice Perch", signFor: "insoma_inn", "on": "·"}
+  "蠕": {kind: "npc", npc: "insoma_05_bukha", label: "Bukha, throne guard", "on": "·"}
+  "蠖": {kind: "prop", sprite: "fr_offering_bowl", label: "An offering at the Still Pools", "on": ","}
+  "蠗": {kind: "npc", npc: "insoma_06_muehe", label: "Muehe, keeper of the still water", "on": ","}
+  "蠘": {kind: "prop", sprite: "none", label: "The House of Still Water", "on": ","}
+  "蠙": {kind: "prop", sprite: "none", label: "The Reed Throne", "on": "·"}
+  "蠚": {kind: "prop", sprite: "none", label: "The Lodge's chapter-house", "on": "·"}
+  "蠛": {kind: "prop", sprite: "fr_lantern_post", label: "A copper bell on a doorpost", "on": "="}
+  "蠜": {kind: "prop", sprite: "in_shrine", label: "The House of Still Water", "on": ","}
+  "蠝": {kind: "enter", location: "insoma_temple", label: "The House of Still Water", "on": ",", town: "insoma"}
+  "蠞": {kind: "prop", sprite: "none", label: "The House of Still Water", signFor: "insoma_temple", "on": ","}
+  "蠟": {kind: "prop", sprite: "in_throne", label: "The Reed Throne", "on": "·"}
+  "蠠": {kind: "prop", sprite: "in_hall", label: "The Lodge's chapter-house", "on": "·"}
+  "蠡": {kind: "prop", sprite: "fr_frog_idol", label: "A frog of the Reed Throne", "on": "·"}
+  "蠢": {kind: "npc", npc: "insoma_12_yozhazlo", label: "Yozhazlo, townsfolk", "on": "+"}
+  "蠣": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
+  "蠤": {kind: "prop", sprite: "none", label: "The Scale Wharf", "on": "·"}
+  "蠥": {kind: "prop", sprite: "in_wall_h_lb", label: "The Old Wall", "on": "·"}
+  "蠦": {kind: "prop", sprite: "in_tower", label: "A gate tower", "on": "·"}
+  "蠧": {kind: "prop", sprite: "in_wall_g2", solid: false, label: "The gate", "on": "+"}
+  "蠨": {kind: "prop", sprite: "in_wall_h_rb", label: "The Old Wall", "on": "·"}
+  "蠩": {kind: "prop", sprite: "in_house_s_3", label: "A reed hall on stilts", "on": "·"}
+  "蠪": {kind: "npc", npc: "insoma_13_munyoluzhu", label: "Munyoluzhu, townsfolk", "on": "·"}
+  "蠫": {kind: "npc", npc: "insoma_14_mualozha", label: "Mualozha, townsfolk", "on": "·"}
+  "蠬": {kind: "prop", sprite: "fr_eel_basket", label: "Eel baskets", "on": "·"}
+  "蠭": {kind: "prop", sprite: "none", label: "The Copper Market", "on": "·"}
+  "蠮": {kind: "prop", sprite: "none", label: "The Copper Market", "on": "+"}
+  "蠯": {kind: "prop", sprite: "in_hall", label: "The Scale Wharf", "on": "·"}
+  "蠰": {kind: "enter", location: "insoma_yard", label: "The Scale Wharf", "on": "·", town: "insoma"}
+  "蠱": {kind: "prop", sprite: "none", label: "The Scale Wharf", signFor: "insoma_yard", "on": "·"}
+  "蠲": {kind: "npc", npc: "insoma_10_mazhelo", label: "Mazhelo, boatman", "on": "·"}
+  "蠳": {kind: "npc", npc: "insoma_11_zhomera", label: "Zhomera, boatman", "on": "·"}
+  "蠴": {kind: "prop", sprite: "fr_barge", label: "The king's barge at the royal landing", "on": "="}
+  "蠵": {kind: "prop", sprite: "fr_stall_jars", label: "A coppersmith's raft-stall", "on": "·"}
+  "蠶": {kind: "prop", sprite: "none", label: "The Lantern Order's Post", "on": "·"}
+  "蠷": {kind: "npc", npc: "insoma_15_yumlelo", label: "Yumlelo, townsfolk", "on": "·"}
+  "蠸": {kind: "prop", sprite: "in_hall", label: "The Copper Market", "on": "·"}
+  "蠹": {kind: "enter", location: "insoma_market", label: "The Copper Market", "on": "·", town: "insoma"}
+  "蠺": {kind: "prop", sprite: "none", label: "The Copper Market", signFor: "insoma_market", "on": "·"}
+  "蠻": {kind: "npc", npc: "insoma_03_mongoma", label: "Mongoma, coppersmith", services: {place: "insoma", location: "insoma_market"}, "on": "·"}
+  "蠼": {kind: "prop", sprite: "fr_stall_fish", label: "A fish raft", "on": "·"}
+  "蠽": {kind: "prop", sprite: "in_office", label: "The Lantern Order's Post", "on": "·"}
+  "蠾": {kind: "enter", location: "breach_wall", label: "The Lantern Order's Post", "on": "·", town: "insoma"}
+  "蠿": {kind: "prop", sprite: "none", label: "The Lantern Order's Post", signFor: "breach_wall", "on": "·"}
+  "血": {kind: "npc", npc: "insoma_02_eryo", label: "Eryo, coppersmith", services: {place: "insoma", location: "insoma_market"}, "on": "·"}
+  "衁": {kind: "prop", sprite: "in_house_s_2", label: "A reed hall on stilts", "on": "·"}

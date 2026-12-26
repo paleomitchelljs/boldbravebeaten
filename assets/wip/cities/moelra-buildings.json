@@ -7,7 +7,8 @@
   "emagrip_civic": {
    "dir": "assets/wip/cities/emagrip/civic-g/z",
    "roof": "assets/wip/cities/emagrip/civic3/z",
-   "windows": "slit"
+   "windows": "slit",
+   "wallset": "assets/wip/rev/sheets/wall-emagrip.png"
   },
   "emagrip_house": {
    "dir": "assets/wip/cities/emagrip/house-g/z",
@@ -19,7 +20,282 @@
    "windows": "slit"
   }
  },
- "pictures": {},
+ "pictures": {
+  "mo_belltower": {
+   "src": "assets/wip/rev/objects/mo-belltower.png",
+   "door": [
+    46,
+    106
+   ],
+   "add": -10,
+   "doorband": [
+    48,
+    80
+   ],
+   "wallband": [
+    32,
+    80
+   ]
+  },
+  "mo_hall": {
+   "src": "assets/wip/rev/objects/mo-hall.png",
+   "door": [
+    115,
+    184
+   ],
+   "add": 10,
+   "doorband": [
+    10,
+    30
+   ],
+   "wallband": [
+    12,
+    18
+   ]
+  },
+  "mo_barracks": {
+   "src": "assets/wip/rev/objects/mo-barracks.png",
+   "erase": [
+    [
+     89,
+     0,
+     125,
+     34
+    ]
+   ],
+   "door": [
+    51,
+    122
+   ],
+   "tone": [
+    0.5,
+    0.92
+   ]
+  },
+  "mo_chapel": {
+   "src": "assets/wip/rev/objects/mo-chapel.png",
+   "copy": [
+    [
+     36,
+     50,
+     12,
+     30,
+     50
+    ],
+    [
+     125,
+     139,
+     12,
+     30,
+     112
+    ],
+    [
+     130,
+     134,
+     30,
+     100,
+     119
+    ]
+   ],
+   "reach": [
+    54,
+    119,
+    29,
+    118,
+    32,
+    50,
+    12
+   ],
+   "foot": 14,
+   "door": [
+    53,
+    119
+   ],
+   "add": -14,
+   "doorband": [
+    16,
+    50
+   ],
+   "wallband": [
+    32,
+    100
+   ],
+   "tone": [
+    0.5,
+    0.9
+   ]
+  },
+  "mo_palace": {
+   "src": "assets/wip/rev/objects/mo-palace.png",
+   "reach": [
+    98,
+    165,
+    17,
+    86,
+    22,
+    40,
+    6
+   ],
+   "foot": 6,
+   "door": [
+    98,
+    165
+   ]
+  },
+  "mo_inn": {
+   "src": "assets/wip/rev/objects/mo-inn.png",
+   "erase": [
+    [
+     0,
+     180,
+     15,
+     242
+    ],
+    [
+     213,
+     180,
+     228,
+     242
+    ]
+   ],
+   "foot": 20,
+   "door": [
+    69,
+    137
+   ],
+   "add": 20,
+   "doorband": [
+    26,
+    40
+   ],
+   "wallband": [
+    31,
+    37
+   ]
+  },
+  "mo_office": {
+   "src": "assets/wip/rev/objects/mo-office.png",
+   "erase": [
+    [
+     0,
+     190,
+     5,
+     237
+    ],
+    [
+     228,
+     190,
+     234,
+     237
+    ]
+   ],
+   "foot": 19,
+   "door": [
+    82,
+    149
+   ],
+   "add": 16,
+   "doorband": [
+    58,
+    74
+   ],
+   "wallband": [
+    20,
+    32
+   ]
+  },
+  "mo_house_shutter": {
+   "src": "assets/wip/rev/objects/mo-house_b.png",
+   "door": [
+    56,
+    138
+   ]
+  },
+  "mo_house_quoin": {
+   "src": "assets/wip/rev/objects/mo-house_a.png",
+   "door": [
+    58,
+    140
+   ]
+  },
+  "mo_house_balcony": {
+   "src": "assets/wip/rev/objects/mo-house_c.png",
+   "foot": 19,
+   "door": [
+    91,
+    172
+   ]
+  },
+  "mo_shanty_flat": {
+   "src": "assets/wip/rev/objects/mo-shanty_b2-b.png",
+   "door": [
+    48,
+    111
+   ],
+   "add": 24,
+   "doorband": [
+    8,
+    40
+   ],
+   "wallband": [
+    14,
+    50
+   ],
+   "newdoor": {
+    "door": "plank",
+    "at": [
+     79,
+     0
+    ]
+   }
+  },
+  "mo_shanty_plank": {
+   "src": "assets/wip/rev/objects/mo-shanty_a2-a.png",
+   "door": [
+    62,
+    130
+   ]
+  },
+  "mo_shanty_gable": {
+   "src": "assets/wip/rev/objects/mo-shanty_b2-a.png",
+   "door": [
+    66,
+    130
+   ],
+   "add": 22,
+   "doorband": [
+    24,
+    44
+   ],
+   "wallband": [
+    4,
+    50
+   ]
+  },
+  "mo_shanty_tin": {
+   "src": "assets/wip/rev/objects/mo-shanty_a2-b.png",
+   "door": [
+    49,
+    116
+   ],
+   "add": 22,
+   "doorband": [
+    8,
+    40
+   ],
+   "wallband": [
+    12,
+    68
+   ],
+   "newdoor": {
+    "door": "plank",
+    "at": [
+     82,
+     0
+    ]
+   }
+  }
+ },
  "doors": {
   "framed": {
    "src": "assets/wip/rev/objects/door-cot_white-b.png",
@@ -223,105 +499,272 @@
      "060404"
     ]
    }
+  },
+  "grand_slate": {
+   "src": "assets/wip/rev/objects/door-hall-e.png",
+   "clear": [
+    [
+     0,
+     19,
+     88,
+     110
+    ],
+    [
+     71,
+     90,
+     88,
+     110
+    ],
+    [
+     19,
+     40,
+     93,
+     110
+    ],
+    [
+     51,
+     71,
+     93,
+     110
+    ],
+    [
+     40,
+     51,
+     95,
+     110
+    ]
+   ],
+   "cols": [
+    [
+     24,
+     42,
+     -5
+    ],
+    [
+     53,
+     71,
+     -5
+    ]
+   ],
+   "rows": [
+    [
+     42,
+     62,
+     -12
+    ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "080c14",
+     "7e8f98",
+     "a9b9bd",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "080c14"
+    ],
+    "right": [
+     "080c14",
+     "46545f",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "46545f",
+     "080c14"
+    ]
+   }
+  },
+  "plank": {
+   "src": "assets/wip/rev/objects/mo-shanty_a2-a.png",
+   "crop": [
+    61,
+    129,
+    0,
+    84
+   ],
+   "clear": [
+    [
+     0,
+     2,
+     0,
+     75
+    ],
+    [
+     66,
+     68,
+     0,
+     75
+    ]
+   ]
   }
  },
  "sprites": {
-  "mo_wall_h_l": {
+  "mo_wall_h_lc": {
    "kit": "emagrip_civic",
-   "wall": "wall_h_l"
+   "wall": "wall_h_lc"
   },
   "mo_wall_h_m": {
    "kit": "emagrip_civic",
    "wall": "wall_h_m"
   },
+  "mo_wall_h_s": {
+   "kit": "emagrip_civic",
+   "wall": "wall_h_s"
+  },
   "mo_wall_h_r": {
    "kit": "emagrip_civic",
    "wall": "wall_h_r"
+  },
+  "mo_wall_h_l": {
+   "kit": "emagrip_civic",
+   "wall": "wall_h_l"
+  },
+  "mo_wall_h_rc": {
+   "kit": "emagrip_civic",
+   "wall": "wall_h_rc"
+  },
+  "mo_wall_g2": {
+   "kit": "emagrip_civic",
+   "wall": "wall_g2"
   },
   "mo_tower": {
    "kit": "emagrip_civic",
    "w": 2,
    "d": 2,
    "door": "none",
-   "variant": 0
+   "variant": 0,
+   "of": "tower"
   },
-  "mo_wall_v_n": {
+  "mo_wall_h_lb": {
    "kit": "emagrip_civic",
-   "wall": "wall_v_n"
+   "wall": "wall_h_lb"
+  },
+  "mo_wall_h_rb": {
+   "kit": "emagrip_civic",
+   "wall": "wall_h_rb"
   },
   "mo_wall_v_m": {
    "kit": "emagrip_civic",
    "wall": "wall_v_m"
+  },
+  "mo_wall_v_n": {
+   "kit": "emagrip_civic",
+   "wall": "wall_v_n"
   },
   "mo_belltower": {
    "kit": "emagrip_civic",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "picture": "mo_belltower"
   },
-  "mo_hall_s": {
+  "mo_hall": {
    "kit": "emagrip_civic",
    "w": 5,
    "d": 2,
-   "door": "double",
-   "variant": 0
+   "door": "single",
+   "variant": 0,
+   "picture": "mo_hall"
   },
-  "mo_inn": {
-   "kit": "emagrip_house",
+  "mo_barracks": {
+   "kit": "emagrip_civic",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0,
+   "picture": "mo_barracks"
+  },
+  "mo_chapel": {
+   "kit": "emagrip_civic",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0,
+   "picture": "mo_chapel"
+  },
+  "mo_palace": {
+   "kit": "emagrip_civic",
    "w": 4,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "picture": "mo_palace"
+  },
+  "mo_inn": {
+   "kit": "emagrip_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0,
+   "picture": "mo_inn"
   },
   "mo_office": {
    "kit": "emagrip_civic",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 0
+   "door": "double",
+   "variant": 0,
+   "picture": "mo_office"
   },
-  "mo_house_s_2": {
+  "mo_house_s_1": {
    "kit": "emagrip_house",
    "w": 3,
-   "d": 1,
+   "d": 2,
    "door": "single",
-   "variant": 2
+   "variant": 1,
+   "picture": "mo_house_shutter"
   },
   "mo_house_s": {
    "kit": "emagrip_house",
    "w": 3,
-   "d": 1,
+   "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "picture": "mo_house_quoin"
   },
-  "mo_house_m_2": {
+  "mo_house_m": {
    "kit": "emagrip_house",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 2
+   "door": "double",
+   "variant": 0,
+   "picture": "mo_house_balcony"
   },
-  "mo_house_m_1": {
-   "kit": "emagrip_house",
-   "w": 4,
-   "d": 2,
-   "door": "single",
-   "variant": 1
-  },
-  "mo_shanty_1": {
+  "mo_shanty_3": {
    "kit": "freecities_earth",
    "w": 3,
-   "d": 1,
+   "d": 2,
    "door": "single",
-   "variant": 1
+   "variant": 3,
+   "picture": "mo_shanty_flat"
   },
   "mo_shanty": {
    "kit": "freecities_earth",
    "w": 3,
-   "d": 1,
+   "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "picture": "mo_shanty_plank"
+  },
+  "mo_shanty_2": {
+   "kit": "freecities_earth",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 2,
+   "picture": "mo_shanty_gable"
+  },
+  "mo_shanty_1": {
+   "kit": "freecities_earth",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 1,
+   "picture": "mo_shanty_tin"
   }
  }
 }

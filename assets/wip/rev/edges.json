@@ -334,5 +334,37 @@
    0
   ],
   "edge": "ground"
+ },
+ "rubble": {
+  "fill": [
+   "assets/wip/rev/import/rubble-tone.png",
+   0,
+   0
+  ],
+  "edge": "ground"
+ },
+ "glass": {
+  "fill": [
+   "glass.png",
+   0,
+   3
+  ],
+  "edge": "worn"
+ },
+ "mangrove": {
+  "fill": [
+   "mangrove.png",
+   0,
+   3
+  ],
+  "edge": "ground"
+ },
+ "rocks": {
+  "fill": [
+   "rocks.png",
+   0,
+   3
+  ],
+  "edge": "ground"
  }
 }

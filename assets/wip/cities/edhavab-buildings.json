@@ -6,14 +6,190 @@
  "kits": {
   "freecities_basalt": {
    "dir": "assets/wip/cities/freecities/basalt/z",
-   "windows": "slit"
+   "windows": "slit",
+   "wallset": "assets/wip/rev/sheets/wall-edhavab.png"
   },
   "freecities_earth": {
    "dir": "assets/wip/cities/freecities/earth/z",
    "windows": "slit"
   }
  },
- "pictures": {},
+ "pictures": {
+  "ed_office": {
+   "src": "assets/wip/rev/objects/ed-office.png",
+   "reach": [
+    102,
+    163,
+    18,
+    80,
+    24,
+    44,
+    2
+   ],
+   "door": [
+    90,
+    174
+   ]
+  },
+  "ed_house_dome": {
+   "src": "assets/wip/rev/objects/ed-house_c2-a.png",
+   "door": [
+    74,
+    207
+   ],
+   "smear": [
+    [
+     139,
+     142,
+     5,
+     82,
+     "2a1212"
+    ]
+   ]
+  },
+  "ed_hall": {
+   "src": "assets/wip/rev/objects/ed-hall.png",
+   "door": [
+    127,
+    209
+   ],
+   "add": 27,
+   "doorband": [
+    35,
+    45
+   ],
+   "wallband": [
+    10,
+    64
+   ],
+   "smear": [
+    [
+     136,
+     210,
+     109,
+     122,
+     134
+    ]
+   ]
+  },
+  "ed_shed": {
+   "src": "assets/wip/rev/objects/ed-shed.png",
+   "door": [
+    81,
+    170
+   ],
+   "add": 16,
+   "doorband": [
+    32,
+    55
+   ],
+   "wallband": [
+    4,
+    90
+   ]
+  },
+  "ed_chapel": {
+   "src": "assets/wip/rev/objects/ed-chapel.png",
+   "erase": [
+    [
+     0,
+     70,
+     16,
+     251
+    ],
+    [
+     231,
+     70,
+     248,
+     251
+    ],
+    [
+     16,
+     125,
+     23,
+     251
+    ],
+    [
+     226,
+     125,
+     231,
+     251
+    ]
+   ],
+   "foot": 24,
+   "door": [
+    67,
+    149
+   ]
+  },
+  "ed_inn": {
+   "src": "assets/wip/rev/objects/ed-inn.png",
+   "door": [
+    80,
+    178
+   ]
+  },
+  "ed_house_clay": {
+   "src": "assets/wip/rev/objects/ed-house_b2-b.png",
+   "bow": [
+    2,
+    182
+   ],
+   "door": [
+    51,
+    126
+   ],
+   "add": 17,
+   "doorband": [
+    36,
+    56
+   ],
+   "wallband": [
+    4,
+    40
+   ]
+  },
+  "ed_house_tan": {
+   "src": "assets/wip/rev/objects/ed-house_a2-a.png",
+   "bow": [
+    2,
+    190
+   ],
+   "door": [
+    62,
+    130
+   ],
+   "add": 22,
+   "doorband": [
+    34,
+    50
+   ],
+   "wallband": [
+    4,
+    30
+   ]
+  },
+  "ed_house_brick": {
+   "src": "assets/wip/rev/objects/ed-house_b2-a.png",
+   "bow": [
+    2,
+    192
+   ],
+   "door": [
+    60,
+    134
+   ],
+   "add": 17,
+   "doorband": [
+    37,
+    47
+   ],
+   "wallband": [
+    4,
+    90
+   ]
+  }
+ },
  "doors": {
   "framed": {
    "src": "assets/wip/rev/objects/door-cot_white-b.png",
@@ -217,31 +393,152 @@
      "060404"
     ]
    }
+  },
+  "grand_slate": {
+   "src": "assets/wip/rev/objects/door-hall-e.png",
+   "clear": [
+    [
+     0,
+     19,
+     88,
+     110
+    ],
+    [
+     71,
+     90,
+     88,
+     110
+    ],
+    [
+     19,
+     40,
+     93,
+     110
+    ],
+    [
+     51,
+     71,
+     93,
+     110
+    ],
+    [
+     40,
+     51,
+     95,
+     110
+    ]
+   ],
+   "cols": [
+    [
+     24,
+     42,
+     -5
+    ],
+    [
+     53,
+     71,
+     -5
+    ]
+   ],
+   "rows": [
+    [
+     42,
+     62,
+     -12
+    ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "080c14",
+     "7e8f98",
+     "a9b9bd",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "080c14"
+    ],
+    "right": [
+     "080c14",
+     "46545f",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "46545f",
+     "080c14"
+    ]
+   }
+  },
+  "plank": {
+   "src": "assets/wip/rev/objects/mo-shanty_a2-a.png",
+   "crop": [
+    61,
+    129,
+    0,
+    84
+   ],
+   "clear": [
+    [
+     0,
+     2,
+     0,
+     75
+    ],
+    [
+     66,
+     68,
+     0,
+     75
+    ]
+   ]
   }
  },
  "sprites": {
-  "ed_wall_h_l": {
+  "ed_wall_h_lb": {
    "kit": "freecities_basalt",
-   "wall": "wall_h_l"
+   "wall": "wall_h_lb"
   },
   "ed_wall_h_m": {
    "kit": "freecities_basalt",
    "wall": "wall_h_m"
   },
+  "ed_wall_h_s": {
+   "kit": "freecities_basalt",
+   "wall": "wall_h_s"
+  },
   "ed_wall_h_r": {
    "kit": "freecities_basalt",
    "wall": "wall_h_r"
+  },
+  "ed_wall_h_l": {
+   "kit": "freecities_basalt",
+   "wall": "wall_h_l"
+  },
+  "ed_wall_h_rb": {
+   "kit": "freecities_basalt",
+   "wall": "wall_h_rb"
+  },
+  "ed_wall_g3": {
+   "kit": "freecities_basalt",
+   "wall": "wall_g3"
   },
   "ed_tower": {
    "kit": "freecities_basalt",
    "w": 2,
    "d": 2,
    "door": "none",
-   "variant": 0
+   "variant": 0,
+   "of": "tower"
   },
-  "ed_wall_v_n": {
+  "ed_wall_h_lc": {
    "kit": "freecities_basalt",
-   "wall": "wall_v_n"
+   "wall": "wall_h_lc"
+  },
+  "ed_wall_h_rc": {
+   "kit": "freecities_basalt",
+   "wall": "wall_h_rc"
   },
   "ed_wall_v_m": {
    "kit": "freecities_basalt",
@@ -251,71 +548,73 @@
    "kit": "freecities_basalt",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 0
+   "door": "double",
+   "variant": 0,
+   "picture": "ed_office"
   },
-  "ed_house_m_2": {
+  "ed_house_m": {
    "kit": "freecities_earth",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 2
+   "door": "double",
+   "variant": 0,
+   "picture": "ed_house_dome"
   },
   "ed_hall": {
    "kit": "freecities_basalt",
    "w": 6,
    "d": 2,
    "door": "double",
-   "variant": 0
+   "variant": 0,
+   "picture": "ed_hall"
+  },
+  "ed_shed": {
+   "kit": "freecities_earth",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 0,
+   "picture": "ed_shed"
   },
   "ed_shrine": {
    "kit": "freecities_basalt",
-   "w": 4,
-   "d": 1,
-   "door": "double",
-   "variant": 0
-  },
-  "ed_inn": {
-   "kit": "freecities_earth",
-   "w": 6,
-   "d": 2,
-   "door": "double",
-   "variant": 0
-  },
-  "ed_house_s_1": {
-   "kit": "freecities_earth",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 1
+   "variant": 0,
+   "picture": "ed_chapel"
   },
-  "ed_house_m": {
+  "ed_inn": {
    "kit": "freecities_earth",
    "w": 4,
    "d": 2,
-   "door": "single",
-   "variant": 0
+   "door": "double",
+   "variant": 0,
+   "picture": "ed_inn"
   },
   "ed_house_s_2": {
    "kit": "freecities_earth",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 2
+   "variant": 2,
+   "picture": "ed_house_clay"
   },
   "ed_house_s": {
    "kit": "freecities_earth",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 0,
+   "picture": "ed_house_tan"
   },
-  "ed_shed_1": {
+  "ed_house_s_1": {
    "kit": "freecities_earth",
-   "w": 4,
-   "d": 1,
+   "w": 3,
+   "d": 2,
    "door": "single",
-   "variant": 1
+   "variant": 1,
+   "picture": "ed_house_brick"
   }
  }
 }

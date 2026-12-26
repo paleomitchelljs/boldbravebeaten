@@ -10,126 +10,127 @@ rows:
   - "~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   - "~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   - "~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-  - "萀···萁萁萁萁萁萁··~~~~~~~萂萂萂··萂萂萂萂·····++··············萀"
-  - "萃···萁萁萁萁萁萁··~~~~~~~萂萂萂··萂萂萂萂·····+萄··············萃"
-  - "萃···萁萁萁萁萁萁··~~~~~~~萂萂萂萅·萂萂萂萂·····++··············萃"
-  - "萃···萆萁萁萁萁萁··~~~~~~~萇萂萂··萈萂萂萂·····++萂萂萂·萂萂萂萂··萂萂萂·萃"
-  - "萃···········~~~~~~~···萉···萉·萊萋萌··++萂萂萂·萂萂萂萂··萂萂萂·萃"
-  - "萃··~~~~~~~~~~~~~~~~~~~~~~~~~~~~··++萂萂萂·萂萂萂萂··萂萂萂·萃"
-  - "萃··~~~~~~~~~~~~~~~~~~~~~~~~~~~~··++萇萂萂·萍萂萂萂··萎萂萂·萃"
-  - "萃··~~~~~··················~~~~~++++++++++++++++++萃"
-  - "萃··~~~~~·萏萏萏萏·萏萏萏萏··萏萏萏萏··~~~~~++++萐+萑+萒+萑+++萑+++萃"
+  - "萀···萁萁萁萁····~~~~~~~萂萂萂·萂萂萂萂······++··············萀"
+  - "萃···萁萁萁萁····~~~~~~~萂萂萂·萂萂萂萂······+萄··············萃"
+  - "萃···萁萁萁萁····~~~~~~~萂萂萂·萂萂萂萂······++··············萃"
+  - "萃···萅萁萁萁····~~~~~~~萆萂萂·萇萂萂萂······++萂萂萂萂·萂萂萂萂·····萃"
+  - "萃···········~~~~~~~···萈···萈·萉萊萋··++萂萂萂萂·萂萂萂萂·····萃"
+  - "萃··~~~~~~~~~~~~~~~~~~~~~~~~~~~~··++萂萂萂萂·萂萂萂萂萌····萃"
+  - "萃··~~~~~~~~~~~~~~~~~~~~~~~~~~~~··++萍萂萂萂·萎萂萂萂·····萃"
+  - "萃··~~~~~·萏萏萏萏·萏萏萏萏··萏萏萏萏··~~~~~++++++++++++++++++萃"
+  - "萃··~~~~~·萏萏萏萏·萏萏萏萏··萏萏萏萏··~~~~~+++++萐萑+++萑+++萑+萒+萃"
   - "萃··~~~~~·萏萏萏萏·萏萏萏萏··萏萏萏萏··~~~~~··++··············萃"
-  - "萃··~~~~~·萓萏萏萏·萓萏萏萏··萔萏萏萏··~~~~~··++·萕萕萕萕·········萃"
-  - "萃··~~~~~·++++++++++++++++·~~~~~··++·萕萕萕萕··萖萖萖萖···萃"
-  - "萃··~~~~~····萗萘萘萘萘萘萘萘·萗····~~~~~··++·萕萕萕萕··萖萖萖萖···萃"
-  - "萃··~~~~~·····萘萘萘萘萘萘萘·····萙~~~~~·萙++·萚萕萛萜··萝萞萞萟···萃"
-  - "萃··~~~~~·····萘萘萘萘萘萘萘·····+=====++++++++++++++++++萃"
-  - "萃··~~~~~·····萘萘萘萘萘萘萘·····+=====++++++++++++++++++萃"
-  - "萃··~~~~~·····萠萘萘萘萘萘萘······~~~~~··+萡··············萃"
-  - "萃··~~~~~···萢·萣········萢···~~~~~··++··············萃"
-  - "萃··~~~~~·萤萤萤萤萤萤·营·········~~~~~··++·萦萦萦萦萦萦·萂萂萂···萃"
-  - "萃··~~~~~·萤萤萤萤萤萤····萏萏萏萏···~~~~~··++·萦萦萦萦萦萦·萂萂萂···萃"
-  - "萃··~~~~~·萤萤萤萤萤萤····萏萏萏萏···~~~~~··++·萦萦萦萦萦萦·萂萂萂···萃"
-  - "萃··~~~~~·萧萤萨萨萩萤····萔萏萏萏···~~~~~··++·萪萦萫萫萬萦·萇萂萂···萃"
-  - "萃··~~~~~·++++++++++++++++·~~~~~++++++++++++萭+++++萃"
-  - "萃··~~~~~·+萮++萮+萯萰++萮+萱萮萲+萙~~~~~++++++++++++萳萴++++萃"
-  - "萃··~~~~~········+++·······~~~~~··++··············萃"
-  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~··++萂萂萂······萂萂萂··萃"
-  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~··++萂萂萂·萵····萂萂萂··萃"
-  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~··++萂萂萂萶萷····萂萂萂··萃"
-  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~··+萄萸萂萂······萇萂萂··萃"
-  - "萃,,,,,,,,,,,,···+++············+++++++萹萹萹萹萹萹+++++萃"
-  - "萃,萺萻萻萻萻萻萻萺萼萼萼···+++落落落落落落······萂萂萂++++萹萹萹萹萹萹+++++萃"
-  - "萃,,萻萻萻萻萻萻,萼萼萼···+++落落落落落落······萂萂萂+···萹萹萹萹萹萹·····萃"
-  - "萃,,萻萻萻萻萻萻,萼萼萼···+++落落落落落落······萂萂萂+···萹萹萹萹萹萹·····萃"
-  - "萃,,萾萻萻萻萻萻,萿萼萼···+++葀落葁葁葂落······萇萂萂+···葃萹萹萹萹萹·····萃"
-  - "萃++葄++++++++++++++++++++++++++++++++++++++葅++++++萃"
-  - "萃++++++++葆+++++++++++++++++++++++++++++++++葇+++++萃"
-  - "萃····················葈葈·+++葈葈····················萃"
-  - "葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葈葈·+++葈葈葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉葉"
-  - "葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葋葋·+++葈葋葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊葊"
-  - "葌葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葎葋·+++葏葋葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葍葐"
+  - "萃··~~~~~·萓萏萏萏·萓萏萏萏··萓萏萏萏··~~~~~··++·萔萔萔萔··萕萕萕····萃"
+  - "萃··~~~~~·++++++++++++++++·~~~~~··++·萔萔萔萔··萕萕萕····萃"
+  - "萃··~~~~~····萖萗萗萗萗萗萗··萖····~~~~~··++·萔萔萔萔··萕萕萕····萃"
+  - "萃··~~~~~·····萗萗萗萗萗萗······萘~~~~~·萘++·萙萚萚萛··萜萝萞····萃"
+  - "萃··~~~~~·····萗萗萗萗萗萗······+=====++++++++++++++++++萃"
+  - "萃··~~~~~·····萗萗萗萗萗萗······+=====++++++++++++++萟+++萃"
+  - "萃··~~~~~·····萠萗萗萗萗萗·······~~~~~··++··············萃"
+  - "萃··~~~~~···萡··萢·······萡···~~~~~··++··············萃"
+  - "萃··~~~~~·萣萣萣萣·····萤萏萏萏萏···~~~~~··++·营营营营营营·萂萂萂···萃"
+  - "萃··~~~~~·萣萣萣萣······萏萏萏萏···~~~~~··++·营营营营营营·萂萂萂···萃"
+  - "萃··~~~~~·萣萣萣萣······萏萏萏萏···~~~~~··++·营营营营营营·萂萂萂···萃"
+  - "萃··~~~~~·萦萧萧萨······萓萏萏萏···~~~~~··++·萩营萪萪萫营·萬萂萂·萭·萃"
+  - "萃··~~~~~·++++++++++++++++·~~~~~++++++++++++++++++萃"
+  - "萃··~~~~~·+萮++萮+萯+萰+萮萱+萮萲+萘~~~~~+++++++++++++萳++++萃"
+  - "萃··~~~~~········+++·······~~~~~··++萂萂萂··萂萂萂··萂萂萂·萃"
+  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~··++萂萂萂··萂萂萂··萂萂萂·萃"
+  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~··+萴萂萂萂萵·萂萂萂萵·萂萂萂·萃"
+  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~·萶++萬萂萂··萆萂萂·萷萬萂萂·萃"
+  - "萃··~~~~~~~~~~~~~===~~=~~~~~~~~~++++++++++········萃"
+  - "萃,··,,,,,,,,,···+++············++++++++++·萸萸萸萸萸萸·萃"
+  - "萃·萹萺萻萻萻,,萹萼萼萼···+++落落落落·····萂萂萂·萾++萂萂萂····萸萸萸萸萸萸·萃"
+  - "萃·,萻萻萻萻,,,萼萼萼···+++落落落落·····萂萂萂··++萂萂萂····萸萸萸萸萸萸·萃"
+  - "萃··萻萻萻萻,,,萼萂萼,··+++落落落落·····萂萂萂··++萂萂萂····萸萸萸萸萸萸·萃"
+  - "萃·,萿萻萺萺,,·萬萂萂···+++葀葁葁葂·····萆萂萂··++萆萂萂····葃萸萸萸萸萸·萃"
+  - "萃++葄+++++++++++++++++++++++++++++++++++++葅葆++++++萃"
+  - "萃++++葇+++++++++++++++++++++++++++++++++++++++++++萃"
+  - "萃·····················葈葈++++葈葈···················萃"
+  - "葉葉葊葊葊葉葉葊葊葊葊葊葊葊葊葊葊葊葉葉葉葊葈葈++++葈葋葉葊葊葊葊葊葊葊葊葊葉葉葉葊葊葊葊葊葉葉"
+  - "葉葉葉葉葉葉葉葉葊葊葊葊葊葉葉葉葊葉葉葉葉葉葈葈++++葋葋葉葉葊葊葉葉葉葊葊葉葉葉葉葉葉葊葊葉葉葉"
+  - "葌葍葎葍葍葍葎葍葍葍葎葍葍葍葎葍葍葍葎葍葍葍葏葋葐+++葏葋葎葍葍葍葎葍葍葍葎葍葍葍葎葍葍葍葎葍葍葑"
   - ",,,,,,,,,,,,,,,,,,,,,,,,++++,,,,,,,,,,,,,,,,,,,,,,"
 legend:
   "萀": {kind: "prop", sprite: "sz_wall_v_n", label: "The land wall", "on": "·"}
   "萁": {kind: "prop", sprite: "none", label: "The Coil", "on": "·"}
-  "萂": {kind: "prop", sprite: "none", label: "A stucco house over an arcade", "on": "·"}
+  "萂": {kind: "prop", sprite: "none", label: "A stucco house", "on": "·"}
   "萃": {kind: "prop", sprite: "sz_wall_v_m", label: "The land wall", "on": "·"}
-  "萄": {kind: "prop", sprite: "lz_serpent_statue", label: "A masked king of Mujumbua", "on": "·"}
-  "萅": {kind: "prop", sprite: "lz_jars", "on": "·"}
-  "萆": {kind: "prop", sprite: "sz_hall", label: "The Coil", "on": "·"}
-  "萇": {kind: "prop", sprite: "sz_house_s", label: "A stucco house over an arcade", "on": "·"}
-  "萈": {kind: "prop", sprite: "sz_house_m_2", label: "A stucco house over an arcade", "on": "·"}
-  "萉": {kind: "prop", sprite: "fr_nets", label: "Nets drying on the quay", "on": "·"}
-  "萊": {kind: "npc", npc: "sozhozengo_11_mongohuwa", label: "Mongohuwa, boatman", "on": "·"}
-  "萋": {kind: "prop", sprite: "lz_crates", label: "Cargo on the quay", "on": "·"}
-  "萌": {kind: "npc", npc: "sozhozengo_12_muuzelo", label: "Muuzelo, boatman", "on": "·"}
-  "萍": {kind: "prop", sprite: "sz_house_m_1", label: "A stucco house over an arcade", "on": "·"}
-  "萎": {kind: "prop", sprite: "sz_house_s_1", label: "A stucco house over an arcade", "on": "·"}
+  "萄": {kind: "prop", sprite: "lz_serpent_statue", label: "A masked king of Mujumbua", "on": "+"}
+  "萅": {kind: "prop", sprite: "sz_hall", label: "The Coil", "on": "·"}
+  "萆": {kind: "prop", sprite: "sz_house_s", label: "A stucco house", "on": "·"}
+  "萇": {kind: "prop", sprite: "sz_house_m_1", label: "A stucco house", "on": "·"}
+  "萈": {kind: "prop", sprite: "fr_nets", label: "Nets drying on the quay", "on": "·"}
+  "萉": {kind: "npc", npc: "sozhozengo_12_muzha", label: "Muzha, boatman", "on": "·"}
+  "萊": {kind: "prop", sprite: "lz_crates", label: "Cargo on the quay", "on": "·"}
+  "萋": {kind: "npc", npc: "sozhozengo_11_muuzelo", label: "Muuzelo, boatman", "on": "·"}
+  "萌": {kind: "prop", sprite: "lz_stall_cloth", "on": "·"}
+  "萍": {kind: "prop", sprite: "sz_house_m_2", label: "A stucco house", "on": "·"}
+  "萎": {kind: "prop", sprite: "sz_house_m", label: "A stucco house", "on": "·"}
   "萏": {kind: "prop", sprite: "none", label: "The arcades of the Crown", "on": "·"}
-  "萐": {kind: "npc", npc: "sozhozengo_10_mazhago", label: "Mazhago, mask-maker", "on": "·"}
-  "萑": {kind: "prop", sprite: "lz_stall_cloth", label: "A mask stall: half-masks at every price", "on": "·"}
-  "萒": {kind: "npc", npc: "sozhozengo_09_eshwelu", label: "Eshwelu, mask-maker", "on": "·"}
-  "萓": {kind: "prop", sprite: "sz_arcade_1", label: "The arcades of the Crown", "on": "·"}
-  "萔": {kind: "prop", sprite: "sz_arcade", label: "The arcades of the Crown", "on": "·"}
-  "萕": {kind: "prop", sprite: "none", label: "The Weighing House", "on": "·"}
-  "萖": {kind: "prop", sprite: "none", label: "The Shrine Arcades", "on": "·"}
-  "萗": {kind: "prop", sprite: "lz_brazier", label: "A lantern of the Crown", "on": "·"}
-  "萘": {kind: "prop", sprite: "none", label: "The Old Palace", "on": "·"}
-  "萙": {kind: "prop", sprite: "fr_lantern_post", label: "A lantern over the water", "on": "·"}
-  "萚": {kind: "prop", sprite: "sz_office", label: "The Weighing House", "on": "·"}
-  "萛": {kind: "enter", location: "tribute_hall", label: "The Weighing House", "on": "·", town: "sozhozengo"}
-  "萜": {kind: "prop", sprite: "none", label: "The Weighing House", signFor: "tribute_hall", "on": "·"}
-  "萝": {kind: "prop", sprite: "sz_shrine", label: "The Shrine Arcades", "on": "·"}
-  "萞": {kind: "enter", location: "sozhozengo_temple", label: "The Shrine Arcades", "on": "·", town: "sozhozengo"}
-  "萟": {kind: "prop", sprite: "none", label: "The Shrine Arcades", signFor: "sozhozengo_temple", "on": "·"}
+  "萐": {kind: "npc", npc: "sozhozengo_09_mazhago", label: "Mazhago, mask-maker", "on": "+"}
+  "萑": {kind: "prop", sprite: "lz_stall_cloth", label: "A mask stall: half-masks at every price", "on": "+"}
+  "萒": {kind: "npc", npc: "sozhozengo_10_mongohuwa", label: "Mongohuwa, mask-maker", "on": "+"}
+  "萓": {kind: "prop", sprite: "sz_arcade", label: "The arcades of the Crown", "on": "·"}
+  "萔": {kind: "prop", sprite: "none", label: "The Weighing House", "on": "·"}
+  "萕": {kind: "prop", sprite: "none", label: "The Shrine Arcades", "on": "·"}
+  "萖": {kind: "prop", sprite: "lz_brazier", label: "A lantern of the Crown", "on": "·"}
+  "萗": {kind: "prop", sprite: "none", label: "The Old Palace", "on": "·"}
+  "萘": {kind: "prop", sprite: "fr_lantern_post", label: "A lantern over the water", "on": "·"}
+  "萙": {kind: "prop", sprite: "sz_office", label: "The Weighing House", "on": "·"}
+  "萚": {kind: "enter", location: "tribute_hall", label: "The Weighing House", "on": "·", town: "sozhozengo"}
+  "萛": {kind: "prop", sprite: "none", label: "The Weighing House", signFor: "tribute_hall", "on": "·"}
+  "萜": {kind: "prop", sprite: "sz_shrine", label: "The Shrine Arcades", "on": "·"}
+  "萝": {kind: "enter", location: "sozhozengo_temple", label: "The Shrine Arcades", "on": "·", town: "sozhozengo"}
+  "萞": {kind: "prop", sprite: "none", label: "The Shrine Arcades", signFor: "sozhozengo_temple", "on": "·"}
+  "萟": {kind: "npc", npc: "sozhozengo_16_mutluzgo", label: "Mutluzgo, townsfolk", "on": "+"}
   "萠": {kind: "prop", sprite: "sz_keep", label: "The Old Palace", "on": "·"}
-  "萡": {kind: "npc", npc: "sozhozengo_17_mutluzgo", label: "Mutluzgo, townsfolk", "on": "·"}
-  "萢": {kind: "prop", sprite: "lz_stall_fruit", label: "A stall of the Crown", "on": "·"}
-  "萣": {kind: "npc", npc: "sozhozengo_06_buawa", label: "Buawa, masked hundred", "on": "·"}
-  "萤": {kind: "prop", sprite: "none", label: "The Crown", "on": "·"}
-  "营": {kind: "npc", npc: "sozhozengo_05_mume", label: "Mume, masked hundred", "on": "·"}
-  "萦": {kind: "prop", sprite: "none", label: "The Tally Mat", "on": "·"}
-  "萧": {kind: "prop", sprite: "sz_hall", label: "The Crown", "on": "·"}
-  "萨": {kind: "enter", location: "sozhozengo_market", label: "The Crown", "on": "·", town: "sozhozengo"}
-  "萩": {kind: "prop", sprite: "none", label: "The Crown", signFor: "sozhozengo_market", "on": "·"}
-  "萪": {kind: "prop", sprite: "sz_inn", label: "The Tally Mat", "on": "·"}
-  "萫": {kind: "enter", location: "sozhozengo_inn", label: "The Tally Mat", "on": "·", town: "sozhozengo"}
-  "萬": {kind: "prop", sprite: "none", label: "The Tally Mat", signFor: "sozhozengo_inn", "on": "·"}
-  "萭": {kind: "npc", npc: "sozhozengo_18_mazze", label: "Mazze, townsfolk", "on": "·"}
-  "萮": {kind: "prop", sprite: "lz_stall_cloth", label: "A silk stall of the Crown", "on": "·"}
-  "萯": {kind: "prop", sprite: "lz_basin", label: "The Bell of Oaths, under the south arch", "on": "·"}
-  "萰": {kind: "npc", npc: "sozhozengo_02_sozhoze", label: "Sozhoze, stall-keeper", services: {place: "sozhozengo", location: "sozhozengo_market"}, "on": "·"}
-  "萱": {kind: "npc", npc: "sozhozengo_03_sozholelo", label: "Sozholelo, stall-keeper", services: {place: "sozhozengo", location: "sozhozengo_market"}, "on": "·"}
-  "萲": {kind: "npc", npc: "sozhozengo_04_buzhedba", label: "Buzhedba, stall-keeper", services: {place: "sozhozengo", location: "sozhozengo_market"}, "on": "·"}
-  "萳": {kind: "npc", npc: "sozhozengo_15_mongowomsa", label: "Mongowomsa, townsfolk", "on": "·"}
-  "萴": {kind: "prop", sprite: "lz_potted_palm", "on": "·"}
-  "萵": {kind: "npc", npc: "sozhozengo_16_mazhe", label: "Mazhe, townsfolk", "on": "·"}
-  "萶": {kind: "prop", sprite: "lz_bench", "on": "·"}
-  "萷": {kind: "npc", npc: "sozhozengo_19_mutluzmu", label: "Mutluzmu, townsfolk", "on": "·"}
-  "萸": {kind: "prop", sprite: "sz_house_s_2", label: "A stucco house over an arcade", "on": "·"}
-  "萹": {kind: "prop", sprite: "none", label: "The Fort of the Tally", "on": "·"}
-  "萺": {kind: "prop", sprite: "lz_potted_palm", "on": ","}
+  "萡": {kind: "prop", sprite: "lz_stall_fruit", label: "A stall of the Crown", "on": "·"}
+  "萢": {kind: "npc", npc: "sozhozengo_05_buawa", label: "Buawa, masked hundred", "on": "·"}
+  "萣": {kind: "prop", sprite: "none", label: "The Crown", "on": "·"}
+  "萤": {kind: "npc", npc: "sozhozengo_06_buzma", label: "Buzma, masked hundred", "on": "·"}
+  "营": {kind: "prop", sprite: "none", label: "The Tally Mat", "on": "·"}
+  "萦": {kind: "prop", sprite: "sz_hall", label: "The Crown", "on": "·"}
+  "萧": {kind: "enter", location: "sozhozengo_market", label: "The Crown", "on": "·", town: "sozhozengo"}
+  "萨": {kind: "prop", sprite: "none", label: "The Crown", signFor: "sozhozengo_market", "on": "·"}
+  "萩": {kind: "prop", sprite: "sz_inn", label: "The Tally Mat", "on": "·"}
+  "萪": {kind: "enter", location: "sozhozengo_inn", label: "The Tally Mat", "on": "·", town: "sozhozengo"}
+  "萫": {kind: "prop", sprite: "none", label: "The Tally Mat", signFor: "sozhozengo_inn", "on": "·"}
+  "萬": {kind: "prop", sprite: "sz_house_s_1", label: "A stucco house", "on": "·"}
+  "萭": {kind: "npc", npc: "sozhozengo_17_mazze", label: "Mazze, townsfolk", "on": "·"}
+  "萮": {kind: "prop", sprite: "lz_stall_cloth", label: "A silk stall of the Crown", "on": "+"}
+  "萯": {kind: "prop", sprite: "lz_basin", label: "The Bell of Oaths, under the south arch", "on": "+"}
+  "萰": {kind: "npc", npc: "sozhozengo_04_mume", label: "Mume, stall-keeper", services: {place: "sozhozengo", location: "sozhozengo_market"}, "on": "+"}
+  "萱": {kind: "npc", npc: "sozhozengo_02_eshwewele", label: "Eshwewele, stall-keeper", services: {place: "sozhozengo", location: "sozhozengo_market"}, "on": "+"}
+  "萲": {kind: "npc", npc: "sozhozengo_03_buzhedba", label: "Buzhedba, stall-keeper", services: {place: "sozhozengo", location: "sozhozengo_market"}, "on": "+"}
+  "萳": {kind: "prop", sprite: "lz_potted_palm", "on": "+"}
+  "萴": {kind: "npc", npc: "sozhozengo_15_mazhe", label: "Mazhe, townsfolk", "on": "+"}
+  "萵": {kind: "prop", sprite: "lz_jars", "on": "·"}
+  "萶": {kind: "prop", sprite: "lz_serpent_statue", label: "A masked king of Mujumbua", "on": "·"}
+  "萷": {kind: "npc", npc: "sozhozengo_18_mutluzmu", label: "Mutluzmu, townsfolk", "on": "·"}
+  "萸": {kind: "prop", sprite: "none", label: "The Fort of the Tally", "on": "·"}
+  "萹": {kind: "prop", sprite: "lz_potted_palm", "on": ","}
+  "萺": {kind: "prop", sprite: "none", label: "The Returners' Hall", "on": "·"}
   "萻": {kind: "prop", sprite: "none", label: "The Returners' Hall", "on": ","}
-  "萼": {kind: "prop", sprite: "none", label: "A stucco house over an arcade", "on": ","}
+  "萼": {kind: "prop", sprite: "none", label: "A stucco house", "on": ","}
   "落": {kind: "prop", sprite: "none", label: "The Lagoon Pits", "on": "·"}
-  "萾": {kind: "prop", sprite: "sz_hall", label: "The Returners' Hall", "on": ","}
-  "萿": {kind: "prop", sprite: "sz_house_s", label: "A stucco house over an arcade", "on": ","}
+  "萾": {kind: "npc", npc: "sozhozengo_19_eshe", label: "Eshe, townsfolk", "on": "·"}
+  "萿": {kind: "prop", sprite: "sz_hall", label: "The Returners' Hall", "on": ","}
   "葀": {kind: "prop", sprite: "sz_hall", label: "The Lagoon Pits", "on": "·"}
   "葁": {kind: "enter", location: "sozhozengo_yard", label: "The Lagoon Pits", "on": "·", town: "sozhozengo"}
   "葂": {kind: "prop", sprite: "none", label: "The Lagoon Pits", signFor: "sozhozengo_yard", "on": "·"}
   "葃": {kind: "prop", sprite: "sz_fort", label: "The Fort of the Tally", "on": "·"}
-  "葄": {kind: "npc", npc: "sozhozengo_14_mutwa", label: "Mutwa, returner", "on": "·"}
-  "葅": {kind: "npc", npc: "sozhozengo_08_mutsa", label: "Mutsa, tally soldier", "on": "·"}
-  "葆": {kind: "npc", npc: "sozhozengo_13_muzha", label: "Muzha, returner", "on": "·"}
-  "葇": {kind: "npc", npc: "sozhozengo_07_buzma", label: "Buzma, tally soldier", "on": "·"}
+  "葄": {kind: "npc", npc: "sozhozengo_13_mutwa", label: "Mutwa, returner", "on": "+"}
+  "葅": {kind: "npc", npc: "sozhozengo_08_eshwelu", label: "Eshwelu, tally soldier", "on": "+"}
+  "葆": {kind: "npc", npc: "sozhozengo_07_mutsa", label: "Mutsa, tally soldier", "on": "+"}
+  "葇": {kind: "npc", npc: "sozhozengo_14_mongowomsa", label: "Mongowomsa, returner", "on": "+"}
   "葈": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
-  "葉": {kind: "prop", sprite: "none", label: "The land wall", "on": "·"}
-  "葊": {kind: "prop", sprite: "none", label: "The land wall", "on": ","}
+  "葉": {kind: "prop", sprite: "none", label: "The land wall", "on": ","}
+  "葊": {kind: "prop", sprite: "none", label: "The land wall", "on": "·"}
   "葋": {kind: "prop", sprite: "none", label: "A gate tower", "on": ","}
-  "葌": {kind: "prop", sprite: "sz_wall_h_l", label: "The land wall", "on": ","}
+  "葌": {kind: "prop", sprite: "sz_wall_h_lb", label: "The land wall", "on": ","}
   "葍": {kind: "prop", sprite: "sz_wall_h_m", label: "The land wall", "on": ","}
-  "葎": {kind: "prop", sprite: "sz_tower", label: "A gate tower", "on": ","}
-  "葏": {kind: "prop", sprite: "sz_tower", label: "A gate tower", "on": "·"}
-  "葐": {kind: "prop", sprite: "sz_wall_h_r", label: "The land wall", "on": ","}
+  "葎": {kind: "prop", sprite: "sz_wall_h_s", label: "The land wall", "on": ","}
+  "葏": {kind: "prop", sprite: "sz_tower", label: "A gate tower", "on": ","}
+  "葐": {kind: "prop", sprite: "sz_wall_g4", solid: false, label: "The gate", "on": "+"}
+  "葑": {kind: "prop", sprite: "sz_wall_h_rb", label: "The land wall", "on": ","}

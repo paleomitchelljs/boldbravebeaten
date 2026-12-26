@@ -111,9 +111,13 @@
     lift();
     for (const c of tp.decor) if (c.face) Tilemap.paintTiles(ctx, c, ts, env, 'decor');
   }
+  // A square of the scene, or past its edge the next place's (else open water north of the edge counted as rock, and a
+  // piece of the shore was raised).
+  const cellAt = (sc, x, y) => (sc.outside && sc.w && (x < 0 || y < 0 || x >= sc.w || y >= sc.h) && sc.outside(x, y)) || sc.cell(x, y);
+  const isSolid = (c) => !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall));
   function liftFaces(ctx, sc, ts, x0, y0, ox, oy, size) {
     if (typeof document === 'undefined' || !ctx.canvas) return;
-    const solid = (x, y) => { const c = sc.cell(x, y); return !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall)); };
+    const solid = (x, y) => isSolid(cellAt(sc, x, y));
     const sloped = (x, y) => { const t = ts.terrains[Tilemap.terrainAt(sc, ts, x, y)]; return !!(t && ((t.wang && !t.cliffTiles) || t.lift === false)); };
     const L = Math.max(1, Math.round(size * 6 / 64)), half = Math.round(size / 2);
     if (!liftScratch) liftScratch = document.createElement('canvas');
@@ -134,7 +138,7 @@
   // Over water, foam instead (B3, R4).
   function baseShadows(ctx, sc, ts, x0, y0, ox, oy, size) {
     if (!ctx.canvas) return;
-    const solid = (x, y) => { const c = sc.cell(x, y); return !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall)); };
+    const solid = (x, y) => isSolid(cellAt(sc, x, y));
     const cliff = (x, y) => { const t = ts.terrains[Tilemap.terrainAt(sc, ts, x, y)]; return !!(t && t.cliffTiles && t.lift !== false); };
     const h = Math.round(size * 0.24), half = Math.round(size / 2);
     // Water at a cliff's edge (the tileset's `foam`): a wet dark band at the foot of a face over water and a broken foam
@@ -152,7 +156,7 @@
     };
     for (let y = y0 - 1; y <= y0 + 1 + Math.ceil(ctx.canvas.height / size); y++) for (let x = x0 - 1; x <= x0 + 1 + Math.ceil(ctx.canvas.width / size); x++) {
       if (!solid(x, y) || !cliff(x, y)) continue;
-      const X = ox + x * size, Y0 = oy + y * size, Y = oy + (y + 1) * size + half, k = (x + HX) * 7919 + y + HY;
+      const X = ox + x * size, Y0 = oy + y * size, Y = oy + (y + 1) * size + half - Math.round(((ts.raw.foot || {})[Tilemap.terrainAt(sc, ts, x, y)] || 0) * size / ts.cell), k = (x + HX) * 7919 + y + HY;
       if (X + size < 0 || Y0 + 2 * size < 0 || X > ctx.canvas.width || Y0 - size > ctx.canvas.height) continue;
       if (fm) {
         const o = Math.round((fm.out || 0) * size);   // the drawn edge lies outside the square's (the sheet's lip)
@@ -755,7 +759,8 @@
       for (const c of plan.ground) {
         const cc = sc.cell(c.x, c.y);
         // A prop with `over: true` hangs overhead (a bridge between two towers): drawn after everyone, who walk beneath.
-        if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind) || (['read', 'act'].includes(cc.kind) && cc.solid)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + 0.99, prop: { c: cc, x: c.x, y: c.y } });
+        // One with `flat: true` lies on the ground (a pyramid's steps): under anyone near it.
+        if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind) || (['read', 'act'].includes(cc.kind) && cc.solid)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + (cc.def && cc.def.flat ? 0 : 0.99), prop: { c: cc, x: c.x, y: c.y } });
       }
       // Tall and wide props standing just off the view (a house whose front is below the bottom edge, a wide hall
       // anchored past a side): drawn too, so they slide in with the camera instead of popping in.

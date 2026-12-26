@@ -273,7 +273,7 @@ def main(spec_path):
             left, bottom = dc - sp['w'] * CELL // 2, pic.height; img = pic; box = (0, 0, img.width, img.height)
         elif 'wall' in sp or sp.get('of') in ('tower', 'keep'):
             if 'wallset' in kit:               # cut from a PixelLab set of the wall (tools/wallcut.py)
-                ws = wallsets.setdefault(kit['wallset'], None) or wallsets.__setitem__(kit['wallset'], wallcut.Set(kit['wallset'])) or wallsets[kit['wallset']]
+                ws = wallsets[kit['wallset']] = wallsets.get(kit['wallset']) or wallcut.Set(kit['wallset'], kit.get('wallgain', 1))
                 door = Image.open(os.path.join(DOORS, 'double.png')).convert('RGBA')
                 pic = ws.keep(sp['w'], 192, door.crop(door.getbbox())) if sp.get('of') == 'keep' else ws.piece('wall_tower' if sp.get('of') else sp['wall'])
                 left, bottom = 0, pic.height; img = pic

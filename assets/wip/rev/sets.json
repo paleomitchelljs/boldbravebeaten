@@ -1818,6 +1818,1778 @@
     "detail": "high detail"
    },
    "est": 2
+  },
+  "wall-saurian": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "broad flat walkway on top of a city wall, worn pale grey-green flagstones, plain",
+    "transition_description": "tall city wall of pale grey-green dressed stone, large smooth fitted blocks in level courses, a carved band of jade scales near the top, a sloped plinth of bigger stones at the foot, a row of square stepped battlements standing along the edge of the walkway, straight clean edges",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "grass"
+  },
+  "wall-iitanii": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "broad flat walkway on top of a city wall, worn pale honey limestone slabs, plain",
+    "transition_description": "tall city wall, dark red brick in level courses below, two courses of pale honey limestone blocks above it, a sloped limestone plinth at the foot, a row of square limestone battlements standing along the edge of the walkway, straight clean edges",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "grass"
+  },
+  "wall-edhavab": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "broad flat walkway on top of a city wall, worn dark basalt slabs dusted with sand, plain",
+    "transition_description": "tall ancient fortress wall of huge dark basalt blocks in level courses, patches of old pale plaster flaking off, a thin worn carved band near the top, a sloped plinth at the foot, a row of square blunt battlements standing along the edge of the walkway, straight clean edges",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "grass"
+  },
+  "wall-froglok": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "broad flat walkway on top of a city wall, worn dark blue-grey basalt slabs, plain",
+    "transition_description": "tall castle wall of dark blue-black basalt blocks in level courses, a green verdigris copper band near the top, a sloped plinth at the foot, a row of square battlements with green copper caps standing along the edge of the walkway, straight clean edges",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "grass"
+  },
+  "wall-emagrip": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "broad flat walkway on top of a city wall, pale sandy terracotta pavers, plain",
+    "transition_description": "tall clean city wall of whitewashed smooth stone, faint level courses, a thin terracotta string course near the top, a grey stone plinth at the foot, a row of square white battlements standing along the edge of the walkway, straight clean edges",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "grass"
+  },
+  "wall-sarnak": {
+   "args": {
+    "lower_description": "olive green meadow grass",
+    "upper_description": "broad flat walkway on top of a city wall, worn ochre sandstone slabs, plain",
+    "transition_description": "tall city wall of ochre sandstone blocks in level courses, a band of white lime plaster with carved glyphs near the top, a sloped plinth at the foot, a row of square stepped sandstone battlements standing along the edge of the walkway, straight clean edges",
+    "mode": "pro",
+    "tile_size": 64,
+    "transition_size": 1.0,
+    "view": "high top-down"
+   },
+   "est": 25,
+   "lower": "grass"
+  },
+  "zh-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a one-storey house of fitted grey-green stone blocks with a thin jade-green band under the eaves, steep golden reed thatch gable roof facing the viewer with crossed ridge poles. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a one-storey house of pale lime-washed stone with a red-ochre painted base, a thick rounded reed thatch roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a wide one-storey house of grey-green stone with corner posts of dark timber, broad hipped reed thatch roof with a bound ridge, one small square lattice window near each end. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey house, grey-green stone below, an upper storey of dark timber posts and woven reed panels with three small lattice windows, golden reed thatch roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_e": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey merchant house of dressed pale grey-green stone, a carved serpent band between the storeys, small square upper windows, dark green glazed tile roof with turned-up corners. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-shed": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long low storehouse, a base of grey-green stone, walls of woven reed matting between dark timber posts, broad reed thatch roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank barn double door, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-workshop": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a great forge of soot-stained grey-green stone, dark green tile roof with two square stone smokestacks, a small barred window with orange light each side. In the middle of the ground floor ONE VERY WIDE low plain vertical-plank double door in a stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a grand two-storey inn, grey-green stone below, dark timber and cream plaster above with a long wooden balcony and warm lit lattice windows, golden reed thatch roof with small dormers. In the middle of the ground floor ONE WIDE carved wooden double door with a hanging lantern each side, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a broad two-storey civic hall of dressed grey-green stone, a carved serpent frieze, tall narrow windows, square corner pillars, long dark green glazed tile roof. In the middle of the ground floor ONE WIDE bronze-bound double door in a carved stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-palace": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a huge stepped palace of dressed grey-green stone, two tiers, the upper one set back, carved jade serpent friezes, a gilded serpent head over the door, dark green glazed tile roofs with turned-up corners, thick square pillars. In the middle of the ground floor ONE WIDE bronze-bound double door in a carved stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a tall two-storey office of dressed grey-green stone, a thin jade band between the storeys, a row of three narrow windows above, flat green tile roof with a carved stone parapet. In the middle of the ground floor ONE WIDE panelled green double door in a stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-temple": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a square stone temple of grey-green blocks with sloping walls, a stepped stone roof comb with a carved open-mouthed serpent and flames, red and gold painted bands, a small brazier burning on each roof corner. In the middle of the ground floor ONE WIDE bronze double door in a red-painted stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Jungle river capital of a lizardfolk empire. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a slender one-storey elven house of cream lime plaster between curved pale timber posts, steep mossy green shingle gable roof facing the viewer with a small round window. In the middle of the ground floor ONE VERY WIDE low round-topped wooden double door in a carved timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. An elven quarter in a jungle river city. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a small one-storey elven house of grey fieldstone and cream plaster, sweeping mossy shingle roof with its long side to the viewer, a leaf-carved ridge. In the middle of the ground floor ONE VERY WIDE low round-topped wooden double door in a carved timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. An elven quarter in a jungle river city. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey elven house of cream lime plaster and curved pale timber framing, an upper row of small arched windows with green shutters, steep mossy green shingle roof. In the middle of the ground floor ONE VERY WIDE low round-topped wooden double door in a carved timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. An elven quarter in a jungle river city. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long elven meeting house of cream lime plaster and carved curved pale timbers, tall arched windows, a high steep mossy green shingle roof with a central gable and a carved tree over the door. In the middle of the ground floor ONE WIDE round-topped wooden double door in a carved timber frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. An elven quarter in a jungle river city. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey narrow town house of ochre yellow stucco, two small arched shuttered windows upstairs, a pale stone band between the storeys, terracotta tile roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low teal-painted wooden double door under a round stucco arch, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey narrow town house of faded rose pink stucco, one arched window with a small iron balcony upstairs, a pale stone base, low terracotta tile roof. In the middle of the ground floor ONE VERY WIDE low teal-painted wooden double door under a round stucco arch, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey town house of sea-green stucco with cream arches moulded round three upper windows with wooden shutters, cream corner strips, terracotta tile roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low teal-painted wooden double door under a round stucco arch, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-house_d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey town house of cream lime stucco, a covered loggia of small round arches along the upper floor, an ochre band, terracotta tile roof. In the middle of the ground floor ONE VERY WIDE low teal-painted wooden double door under a round stucco arch, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-house_e": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a wide two-storey merchant house of ochre stucco with teal tile bands, five arched upper windows, a flat roof edge with a pale balustrade and a small terracotta-tiled lookout in the middle. In the middle of the ground floor ONE WIDE teal-painted wooden double door under a round stucco arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-shed": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long brick and stucco warehouse on a quay, faded ochre stucco flaking off brick, small high round windows, a hoist beam in a central gable, long terracotta tile roof. In the middle of the ground floor ONE VERY WIDE low plank barn double door, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-arcade": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: an open market arcade of cream stucco, four wide round arches on thick columns along the whole front with deep shade inside, an ochre and teal tile band above them, low terracotta tile roof with its long side to the viewer. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey inn of rose stucco with a loggia of arches along the upper floor, warm lit arched windows, striped awnings, terracotta tile roof with a small bell turret. In the middle of the ground floor ONE WIDE carved wooden double door under a round arch with a lantern each side, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a broad two-storey market hall of cream and ochre stucco, tall arched windows, teal mosaic bands, a green copper dome in the middle of a terracotta roof. In the middle of the ground floor ONE WIDE bronze double door under a big round arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey counting-house of cream stucco with ochre pilasters, a carved brass balance in a round frame over the door, arched upper windows, a small green copper dome on a flat roof with a balustrade. In the middle of the ground floor ONE WIDE teal-painted wooden double door under a round stucco arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-shrine": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a small domed chapel of cream stucco, a green copper dome on a round drum, a niche with a masked stone bust each side of the door, teal and gold mosaic round the arch. In the middle of the ground floor ONE WIDE wooden double door under a round arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-palace": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a huge old palace of weathered black basalt below and cream arcaded stucco above, a loggia of round arches, one great green copper dome between two smaller ones, carved lizard faces in the old stone. In the middle of the ground floor ONE WIDE bronze double door in a carved basalt frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a one-storey house of dark red brick with a pale limestone base, red clay tile gable roof facing the viewer, one small window in the gable. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey narrow house, dark red brick below, pale honey limestone above with two small square windows, low red clay tile roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey house, dark red brick below, cream plaster above with three small shuttered windows, a limestone band between, red clay tile roof with a brick chimney. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-house_d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a wide one-storey house of pale honey limestone blocks with red brick corners, broad red-brown clay tile hipped roof, one small window near each end. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-house_e": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey merchant house of dressed pale limestone over a red brick ground floor, brick arches over three upper windows, red clay tile roof with a chimney at each end. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-shed": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long low storehouse of rough dark red brick with timber posts, small high barred windows, long faded red clay tile roof. In the middle of the ground floor ONE VERY WIDE low plank barn double door, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-dyeworks": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a dye-works of stained red brick, long cloths of red, blue and saffron hung drying from poles under the eaves, a wide open loft, red clay tile roof with a steaming brick chimney. In the middle of the ground floor ONE VERY WIDE low plank double door stained with dye, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-smithy": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a blacksmith workshop of soot-stained dark red brick, a small barred window with orange light each side, red clay tile roof, one broad square brick chimney with soot. In the middle of the ground floor ONE VERY WIDE low plain vertical-plank double door, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey inn, dark red brick below, timber-framed cream plaster above with a balcony and warm lit windows, red clay tile roof with two dormers and brick chimneys. In the middle of the ground floor ONE WIDE plank double door with a lantern each side, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a broad two-storey civic hall, red brick ground floor, pale honey limestone upper floor with five tall narrow windows, limestone corner blocks, a carved dragon shield over the door, long red clay tile roof. In the middle of the ground floor ONE WIDE iron-bound double door under a round limestone arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-chapel": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a small brick chapel with a limestone front, a round window over the door, stepped gable, a small open bell-cote on top, red clay tile roof. In the middle of the ground floor ONE WIDE wooden double door under a round limestone arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a tall two-storey office of pale honey limestone with red brick bands, three arched upper windows, a limestone cornice, low hipped red clay tile roof. In the middle of the ground floor ONE WIDE panelled dark red double door in a limestone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Ancient human city of brick and limestone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a round house, a low drum wall of rammed tan earth with faint level layers, a broad conical roof of grey felt weighted with ropes and patches of green turf, a smoke hole on top. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a round house, a low drum wall of rammed ochre earth painted with one dark red zigzag band, a domed green turf roof with a wooden smoke ring. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a big round house of rammed tan earth, a wide conical roof of brown felt with coloured trim and rope lashings, a small round bottle-glass window each side. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: two joined round houses of rammed earth, one large and one small, domed turf roofs with grass on them, a wind-harp of coloured glass hung by the door. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-shed": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a glass-maker kiln house, a long low wall of rammed earth, two round clay kilns glowing orange built into it, a broad roof of felt and timber with a clay smokestack. In the middle of the ground floor ONE VERY WIDE low plank double door, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a very large round inn of rammed tan earth, small windows of green and amber bottle glass lit warm, a huge conical roof of felt and turf with a smoking hole, a horsehair banner on top. In the middle of the ground floor ONE WIDE plank double door in a heavy timber frame hung with felt, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long gathering hall of rammed earth with thick carved timber posts along the front, a long rounded turf roof, painted horses in a band under the eaves. In the middle of the ground floor ONE WIDE plank double door in a heavy timber frame hung with felt, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a square two-storey house of old dark basalt blocks, pale plaster flaking off worn carved lizard faces, small deep windows, flat roof with a felt awning on poles. In the middle of the ground floor ONE WIDE heavy plank double door in a basalt frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-chapel": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a small missionary chapel of rammed earth and basalt corner stones, a plain round window over the door, a turf gable roof with a little wooden bell frame. In the middle of the ground floor ONE WIDE plank double door under a round arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Steppe town of horse riders. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a reed house standing on very short thick timber piles, walls of vertical golden reed bundles bound with rope, tall rounded golden reed thatch roof. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a reed house with a front of woven reed lattice under a great pointed arch of bundled golden reeds, rounded thatch, bound ribs. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a wide reed house, walls of woven reed mats between green-stained timber posts, a broad low golden reed thatch roof with a rolled ridge, one small round window near each end. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey reed house, thick bundled-reed ribs, a small railed balcony above, green copper bands, tall golden thatch roof. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-hut": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a poor little hut of grey old reeds and patched mats, crooked timber poles, a sagging thatch roof with a net thrown over it. In the middle of the ground floor ONE VERY WIDE low reed-mat door curtain in a pole frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long two-storey reed inn, thick bundled-reed ribs, a balcony hung with nets and green glass lanterns, warm lit round windows, great golden thatch roof. In the middle of the ground floor ONE WIDE woven reed and plank double door in a thick bundled-reed frame with a lantern each side, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a great reed hall, a front of tall bundled-reed columns and fine reed lattice, green copper bands and frog masks, a high rounded golden thatch roof with a small green copper dome. In the middle of the ground floor ONE WIDE woven reed and plank double door in a thick bundled-reed frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-throne": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a royal reed palace, a towering vaulted front of giant bundled golden reed columns, tall lattice windows, carved copper frogs, green copper roofs with a great verdigris dome in the middle. In the middle of the ground floor ONE WIDE copper-plated double door in a thick bundled-reed frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a tall square reed and timber office with green copper bands, rows of small round windows, a curved green copper roof. In the middle of the ground floor ONE WIDE copper-bound plank double door, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-shrine": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a quiet shrine of dark timber and pale reeds, white water-lily carvings, blue glass lamps, a round green copper dome roof. In the middle of the ground floor ONE WIDE dark wooden double door in a round copper frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fb-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a great castle hall of dark blue-black basalt blocks, a row of fourteen carved stone signs across the front, tall narrow windows, verdigris copper bands, a broad green copper roof with a high ribbed dome in the middle. In the middle of the ground floor ONE WIDE copper-plated green double door in a carved basalt frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk castle city on a black island. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fb-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey house of dark blue-black basalt blocks, copper window frames, a carved frog sign over the door, a low ribbed green copper roof. In the middle of the ground floor ONE WIDE copper-plated green double door in a carved basalt frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk castle city on a black island. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fb-shrine": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a hall of ancestors of dark blue-black basalt, two carved stone frog kings set in the wall, small blue lamps, a rounded green copper dome roof. In the middle of the ground floor ONE WIDE copper-plated green double door in a carved basalt frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk castle city on a black island. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a thick-walled one-storey house of ochre sandstone and white lime plaster, a low white dome on a flat roof with a plain parapet, one tiny window. In the middle of the ground floor ONE VERY WIDE low studded wooden double door in a carved sandstone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Old desert gate-city of sandstone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a thick-walled narrow two-storey house of white lime plaster over ochre sandstone, wooden beam ends sticking out under a flat parapet, two tiny upper windows. In the middle of the ground floor ONE VERY WIDE low studded wooden double door in a carved sandstone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Old desert gate-city of sandstone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a thick-walled one-storey house of ochre sandstone, a carved glyph band in white plaster, two low white domes on a flat roof, a wooden wind-catcher. In the middle of the ground floor ONE VERY WIDE low studded wooden double door in a carved sandstone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Old desert gate-city of sandstone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long two-storey guest hall of ochre sandstone, thick sloping walls, small deep warm-lit windows, a square wind-catcher tower, flat roof with stepped parapet and white domes. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-baths": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a bath house of white lime plaster and ochre sandstone, five low white domes pierced with small star holes and wisps of steam, blue tile bands. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a massive public hall of ochre sandstone with sloping walls, tall panels of white lime plaster covered in carved glyphs, thick square pillars, a broad flat roof with stepped battlements and one great low white dome. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey office of ochre sandstone, a white plaster panel of carved glyphs over the door, narrow windows, stepped parapet. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-house_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a neat one-storey house of whitewashed stone, a flat roof with a plain white parapet and a terracotta coping, a small shuttered window high on each side. In the middle of the ground floor ONE VERY WIDE low dark green panelled double door in a pale stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-house_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a neat two-storey narrow house of whitewashed stone, two small green-shuttered windows above, low terracotta tile roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low dark green panelled double door in a pale stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-house_c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey whitewashed house, a colonnade of thin white columns along the upper balcony, green shutters, low terracotta tile roof. In the middle of the ground floor ONE VERY WIDE low dark green panelled double door in a pale stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-shanty_a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a crooked shanty of grey driftwood planks and patched sailcloth, a leaning tin and plank roof held down with stones. In the middle of the ground floor ONE VERY WIDE low crooked plank door in a driftwood frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-shanty_b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a poor shack built of ship timbers and an upturned rowing boat for a roof, tarred boards, a patched blanket on the wall. In the middle of the ground floor ONE VERY WIDE low crooked plank door in a driftwood frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-inn": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey whitewashed inn with a colonnaded balcony, warm lit windows with green shutters, low terracotta tile roof with a white chimney at each end. In the middle of the ground floor ONE WIDE dark green panelled double door in a pale stone frame with a lantern each side, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-hall": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a long two-storey government hall of whitewashed stone, a regular row of tall windows, white pilasters, a plain triangular pediment in the middle, terracotta tile roof. In the middle of the ground floor ONE WIDE dark green panelled double door in a pale stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-barracks": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a severe two-storey barracks of whitewashed stone with grey stone corners, small regular windows with bars, a flat roof with a plain white parapet and a flagpole. In the middle of the ground floor ONE WIDE iron-bound plank double door in a grey stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-palace": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a governor palace of whitewashed stone, a tall front colonnade of white columns, a balcony over the door, green shutters, terracotta tile roof with a balustrade. In the middle of the ground floor ONE WIDE dark green panelled double door in a pale stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-chapel": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a whitewashed chapel with a tall plain curved gable front, a round window, a small white bell arch on top, terracotta tile roof. In the middle of the ground floor ONE WIDE heavy bronze double door under a round arch, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-office": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey office of whitewashed stone with grey corner stones, three regular windows above, terracotta tile roof. In the middle of the ground floor ONE WIDE dark green panelled double door in a pale stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-belltower": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a tall square bell tower of whitewashed stone, three storeys, a round clock face, an open belfry with a bronze bell under a small terracotta pyramid roof. In the middle of the ground floor ONE VERY WIDE low dark green panelled double door in a pale stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_a2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a one-storey house of fitted grey-green stone blocks with a thin jade-green band under the eaves, steep golden reed thatch gable roof facing the viewer with crossed ridge poles. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_a2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a one-storey house of fitted grey-green stone blocks with a thin jade-green band under the eaves, steep golden reed thatch gable roof facing the viewer with crossed ridge poles. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_b2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a one-storey house of pale lime-washed stone with a red-ochre painted base, a thick rounded reed thatch roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-house_b2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a one-storey house of pale lime-washed stone with a red-ochre painted base, a thick rounded reed thatch roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick stone frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Jungle river capital of a lizardfolk empire. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-house_a2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a slender one-storey elven house of cream lime plaster between curved pale timber posts, steep mossy green shingle gable roof facing the viewer with a small round window. In the middle of the ground floor ONE VERY WIDE low round-topped wooden double door in a carved timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. An elven quarter in a jungle river city. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-house_a2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a slender one-storey elven house of cream lime plaster between curved pale timber posts, steep mossy green shingle gable roof facing the viewer with a small round window. In the middle of the ground floor ONE VERY WIDE low round-topped wooden double door in a carved timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. An elven quarter in a jungle river city. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-house_b2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a small one-storey elven house of grey fieldstone and cream plaster, sweeping mossy shingle roof with its long side to the viewer, a leaf-carved ridge. In the middle of the ground floor ONE VERY WIDE low round-topped wooden double door in a carved timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. An elven quarter in a jungle river city. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "el-house_b2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a small one-storey elven house of grey fieldstone and cream plaster, sweeping mossy shingle roof with its long side to the viewer, a leaf-carved ridge. In the middle of the ground floor ONE VERY WIDE low round-topped wooden double door in a carved timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. An elven quarter in a jungle river city. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-house_b2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey narrow house, dark red brick below, pale honey limestone above with two small square windows, low red clay tile roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ii-house_b2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey narrow house, dark red brick below, pale honey limestone above with two small square windows, low red clay tile roof with its long side to the viewer. In the middle of the ground floor ONE VERY WIDE low plank double door in a thick timber frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Ancient human city of brick and limestone. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_a2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a round house, a low drum wall of rammed tan earth with faint level layers, a broad conical roof of grey felt weighted with ropes and patches of green turf, a smoke hole on top. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_a2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a round house, a low drum wall of rammed tan earth with faint level layers, a broad conical roof of grey felt weighted with ropes and patches of green turf, a smoke hole on top. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_b2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a round house, a low drum wall of rammed ochre earth painted with one dark red zigzag band, a domed green turf roof with a wooden smoke ring. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_b2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a round house, a low drum wall of rammed ochre earth painted with one dark red zigzag band, a domed green turf roof with a wooden smoke ring. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_c2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a big round house of rammed tan earth, a wide conical roof of brown felt with coloured trim and rope lashings, a small round bottle-glass window each side. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "ed-house_c2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a big round house of rammed tan earth, a wide conical roof of brown felt with coloured trim and rope lashings, a small round bottle-glass window each side. In the middle of the ground floor ONE VERY WIDE low plank double door in a heavy timber frame hung with felt, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Steppe town of horse riders. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_a2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a reed house standing on very short thick timber piles, walls of vertical golden reed bundles bound with rope, tall rounded golden reed thatch roof. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_a2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a reed house standing on very short thick timber piles, walls of vertical golden reed bundles bound with rope, tall rounded golden reed thatch roof. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_b2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a reed house with a front of woven reed lattice under a great pointed arch of bundled golden reeds, rounded thatch, bound ribs. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_b2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a reed house with a front of woven reed lattice under a great pointed arch of bundled golden reeds, rounded thatch, bound ribs. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_d2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey reed house, thick bundled-reed ribs, a small railed balcony above, green copper bands, tall golden thatch roof. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-house_d2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a two-storey reed house, thick bundled-reed ribs, a small railed balcony above, green copper bands, tall golden thatch roof. In the middle of the ground floor ONE VERY WIDE low woven reed and plank double door in a thick bundled-reed frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-hut2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a poor little hut of grey old reeds and patched mats, crooked timber poles, a sagging thatch roof with a net thrown over it. In the middle of the ground floor ONE VERY WIDE low reed-mat door curtain in a pole frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-hut2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a poor little hut of grey old reeds and patched mats, crooked timber poles, a sagging thatch roof with a net thrown over it. In the middle of the ground floor ONE VERY WIDE low reed-mat door curtain in a pole frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-shanty_a2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a crooked shanty of grey driftwood planks and patched sailcloth, a leaning tin and plank roof held down with stones. In the middle of the ground floor ONE VERY WIDE low crooked plank door in a driftwood frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-shanty_a2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a crooked shanty of grey driftwood planks and patched sailcloth, a leaning tin and plank roof held down with stones. In the middle of the ground floor ONE VERY WIDE low crooked plank door in a driftwood frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-shanty_b2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a poor shack built of ship timbers and an upturned rowing boat for a roof, tarred boards, a patched blanket on the wall. In the middle of the ground floor ONE VERY WIDE low crooked plank door in a driftwood frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "mo-shanty_b2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a poor shack built of ship timbers and an upturned rowing boat for a roof, tarred boards, a patched blanket on the wall. In the middle of the ground floor ONE VERY WIDE low crooked plank door in a driftwood frame, the door as wide as a third of the house, standing on the bottom edge, closed, no steps, only bare wall each side of it. Strict tidy colonial port on a dry coast. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 280,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-hall2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a great reed hall, a front of tall bundled-reed columns and fine reed lattice, green copper bands and frog masks, a high rounded golden thatch roof with a small green copper dome. In the middle of the ground floor ONE WIDE woven reed and plank double door in a thick bundled-reed frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-hall2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a great reed hall, a front of tall bundled-reed columns and fine reed lattice, green copper bands and frog masks, a high rounded golden thatch roof with a small green copper dome. In the middle of the ground floor ONE WIDE woven reed and plank double door in a thick bundled-reed frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-shrine2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a quiet shrine of dark timber and pale reeds, white water-lily carvings, blue glass lamps, a round green copper dome roof. In the middle of the ground floor ONE WIDE dark wooden double door in a round copper frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "fr-shrine2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a quiet shrine of dark timber and pale reeds, white water-lily carvings, blue glass lamps, a round green copper dome roof. In the middle of the ground floor ONE WIDE dark wooden double door in a round copper frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Frog-folk city in a reed lake. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 300,
+    "height": 288,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-palace2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a huge stepped palace of dressed grey-green stone, two tiers, the upper one set back, carved jade serpent friezes, a gilded serpent head over the door, dark green glazed tile roofs with turned-up corners, thick square pillars. In the middle of the ground floor ONE WIDE bronze-bound double door in a carved stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Jungle river capital of a lizardfolk empire. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "zh-palace2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a huge stepped palace of dressed grey-green stone, two tiers, the upper one set back, carved jade serpent friezes, a gilded serpent head over the door, dark green glazed tile roofs with turned-up corners, thick square pillars. In the middle of the ground floor ONE WIDE bronze-bound double door in a carved stone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Jungle river capital of a lizardfolk empire. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-palace2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a huge old palace of weathered black basalt below and cream arcaded stucco above, a loggia of round arches, one great green copper dome between two smaller ones, carved lizard faces in the old stone. In the middle of the ground floor ONE WIDE bronze double door in a carved basalt frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sz-palace2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a huge old palace of weathered black basalt below and cream arcaded stucco above, a loggia of round arches, one great green copper dome between two smaller ones, carved lizard faces in the old stone. In the middle of the ground floor ONE WIDE bronze double door in a carved basalt frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Rich lagoon trading city of arcades and canals. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-baths2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a bath house of white lime plaster and ochre sandstone, five low white domes pierced with small star holes and wisps of steam, blue tile bands. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-baths2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: a bath house of white lime plaster and ochre sandstone, five low white domes pierced with small star holes and wisps of steam, blue tile bands. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 376,
+    "height": 340,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-hall2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: one massive block of a public hall, a single front wall with a single door, of ochre sandstone with sloping walls, tall panels of white lime plaster covered in carved glyphs, thick square pillars, a broad flat roof with stepped battlements and one great low white dome. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 21,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "sa-hall2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants, no people, no lettering. Chunky oversized proportions: one massive block of a public hall, a single front wall with a single door, of ochre sandstone with sloping walls, tall panels of white lime plaster covered in carved glyphs, thick square pillars, a broad flat roof with stepped battlements and one great low white dome. In the middle of the ground floor ONE WIDE studded wooden double door in a carved sandstone frame, a quarter as wide as the front, standing on the bottom edge, closed, no steps. Old desert gate-city of sandstone. A lone building sprite cut out on a fully transparent background: the foot of its front wall is the very bottom edge of the picture, the door sill level with it. Nothing in front of the building or beside it: no grass, no earth, no path, no stones, no plants, no pots, no steps, no shadow on the ground. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 400,
+    "height": 380,
+    "view": "high top-down",
+    "seed": 63,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
   }
  }
 }

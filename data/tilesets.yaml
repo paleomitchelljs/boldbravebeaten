@@ -8,6 +8,8 @@
 #   strict    (a tileset of many grounds, the open world's) a flat ground draws a corner only where one of its four
 #             squares is that ground, so a ground ranked between two others draws no edge where they meet
 #   wet       the water grounds: a bridge runs across any of them; no dry shadow at a cliff's foot on them
+#   foot      {cliff terrain: art pixels} how far above its square's bottom line a cliff's drawn foot ends: its ground
+#             shadow starts there (default 0)
 #   doorsInWall  doorways (and legend squares with `wall: true`) are drawn as wall, with the door prop for the side
 #             they open on laid over them: door_south (a door in the face), door_east, door_west, door_north (a way
 #             through the wall top seen from above), else door; a locked door takes door_locked_south... first
@@ -55,6 +57,9 @@
 #               over a moving terrain so it shows through, and wherever a third ground lies in a lower quarter
 #               (grass meeting water beside sand) so that ground shows and not the sheet's own. node tools/joins.js
 #               lists the corners that need one and have none
+#     clean     (a flat ground) its fill cut to an outline, clear outside (tools/cleanedge.py): meets any other ground
+#     alwaysCut (a cliff set) always the `cut` sheet, on whatever ground lies there (tools/cutrim.py cleans one)
+#     animUnder a tint over the named moving water, which runs on beneath it (sea, shallows, reeds: tools/seatint.py --soft)
 #     anim      a moving terrain (lava, water: assets/wip/water/build.py makes a river or a lake), drawn every frame under the rest: {sheet, size, frames, cols, fps}, one
 #               seamless surface `size` art pixels a side, `frames` of them, `cols` to a row; each square draws the
 #               part of it under its position. spurt: [sheet, w, h, frames, fps] and every (seconds): a jet now and
@@ -62,6 +67,7 @@
 #     decor     pieces scattered on plain squares of this terrain: {density, pieces: [[image, x, y, w, h], ...], clump,
 #               spread, margin, edge}. density: pieces per square (above 1, more than one try); clump: squares per
 #               swell of a noise that gathers them in drifts; spread: art pixels a piece may hang over its square;
+#               any: on every square whatever lies beside it (reeds);
 #               edge: also on squares bordering a terrain drawn under this one (default: only where all eight
 #               neighbours are the same); flip: pieces may mirror left to right; gap: art pixels kept between pieces'
 #               centres (earlier squares' pieces win). A square never takes the piece its
@@ -2186,7 +2192,9 @@ w1:
   floor: path
   strict: true
   # Water grounds: a bridge runs across any of them; no dry shadow at a cliff's foot on them.
-  wet: [water, river, swampwater, sea, shallows]
+  wet: [water, river, swampwater, sea, shallows, reedbed]
+  # Art px between the drawn foot of a cliff's face and the end of its square: the shadow starts at the foot.
+  foot: {chalk: 11, crag: 13, cledge: 13, csummit: 13, wall: 13, terr-grass: 13, terr-dry: 5, terr-dirt: 12, terr-lava: 8, terr-sand: 3, terr-snow: 5, terr-floor: 12, terr-moss: 12, terr-red: 5, ledge: 13, summit: 13, jslope: 12, jring: 12, basalt: 8, redcliff: 5, glacier: 13, snowwood: 10, forest: 28, jungle: 32, fort: 15, wall_zhomelonga: 8, wall_iitanii: 8, wall_edhavab: 6, wall_insoma: 16, wall_muulautlu: 14, wall_ixiumu: 8, wall_moelra: 8}
   # The corner order of the `clean` sheets (tools/cleanedge.py) and the share of corners that take another outline.
   clean: {vary: 0.75, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUL, ULLU, LUUU, UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUL, ULLU, LUUU, UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUL, ULLU, LUUU]}
   # `foam` (ART-IMPROVEMENT.md B3, R4: a wet band and a broken foam line where a cliff meets water; src/ui/game/mapview.js
@@ -2202,6 +2210,26 @@ w1:
     # from sea-water-cut), so deep and shallow water move together and meet in a gradient, not a static hard edge.
     # Ranked under the shores (sand, grass) so they lie over the tint, not under it.
     sea: {color: "#1f3a5a", wang: ov/sea-tint.png, cut: ov/sea-tint.png, over: water, animUnder: water}
+    # A shallow stream or shoal: a pale tint over the lake's moving water (tools/seatint.py --soft), as the sea is a
+    # dark one; its banks are the grass's and the floor's water shores. Its stones and ripples are scattered.
+    shallows:
+      color: "#6ab0a8"
+      wang: ov/shoal-tint.png
+      cut: ov/shoal-tint.png
+      over: water
+      animUnder: water
+      decor:
+        - {density: 0.6, clump: 5, spread: 20, flip: true, pieces: [[plain/decor.png, 90, 657, 71, 68], [plain/decor.png, 163, 657, 72, 70], [plain/decor.png, 237, 657, 65, 51]]}
+        - {density: 2, clump: 3, margin: 10, flip: true, pieces: [[plain/decor.png, 0, 657, 12, 7], [plain/decor.png, 14, 657, 7, 7], [plain/decor.png, 23, 657, 6, 6], [plain/decor.png, 31, 657, 11, 3], [plain/decor.png, 44, 657, 10, 3], [plain/decor.png, 56, 657, 10, 3], [plain/decor.png, 68, 657, 9, 3], [plain/decor.png, 79, 657, 9, 3]]}
+    # Reed beds along the lake margins (3.10c): a green tint over the moving water and reed clumps scattered on it.
+    reedbed:
+      color: "#8a8a3a"
+      wang: ov/reed-tint.png
+      cut: ov/reed-tint.png
+      over: water
+      animUnder: water
+      decor:
+        - {gap: 36, density: 1.6, clump: 4, spread: 14, any: true, margin: 6, flip: true, pieces: [[../west/props.png, 399, 120, 55, 53], ["../desert/props.png", 2081, 168, 55, 61]]}
     swampwater:
       color: "#2a3824"
       tile: ../jungle/water.png
@@ -2213,18 +2241,6 @@ w1:
       over: water
       also: [{over: river, wang: swamplake.png, cut: swamplake-cut.png, corners: [LLUL, LULU, ULUU, LLUU, ULLU, LUUU, UUUU, UUUL, LULL, UULL, UULU, ULUL, LLLL, LLLU, LUUL, ULLL]}]
       decor: {density: 0.25, flip: true, spread: 6, pieces: [[../jungle/decor.png, 318, 0, 46, 32]]}
-    # A shallow stream (2026-11-25: its own PixelLab sets, chained to the grass, the jungle floor and both waters): its
-    # banks are the grass's and the floor's sheets over it; it runs into the blue water and the swamp water through a
-    # blend. Its stones and ripples are scattered (plaingrounds took them out of the tile).
-    shallows:
-      color: "#6ab0a8"
-      wang: plain/streamlake.png
-      cut: plain/streamlake-cut.png
-      over: river
-      also: [{over: water, wang: plain/streamlake.png, cut: plain/streamlake-cut.png}, {over: swampwater, wang: plain/streamswamp.png, cut: plain/streamswamp-cut.png}]
-      decor:
-        - {density: 0.6, clump: 5, spread: 20, flip: true, pieces: [[plain/decor.png, 90, 657, 71, 68], [plain/decor.png, 163, 657, 72, 70], [plain/decor.png, 237, 657, 65, 51]]}
-        - {density: 2, clump: 3, margin: 10, flip: true, pieces: [[plain/decor.png, 0, 657, 12, 7], [plain/decor.png, 14, 657, 7, 7], [plain/decor.png, 23, 657, 6, 6], [plain/decor.png, 31, 657, 11, 3], [plain/decor.png, 44, 657, 10, 3], [plain/decor.png, 56, 657, 10, 3], [plain/decor.png, 68, 657, 9, 3], [plain/decor.png, 79, 657, 9, 3]]}
     # A plank deck over any water (a road's bridge or footbridge): bridge.png, cut from a PixelLab bridge (run
     # north-south; turned for east-west), a cap landing on each bank.
     bridge: {color: "#6a5a44", deck: {sheet: bridge.png, tile: [0, 0, 67, 64], start: [70, 0, 67, 35], end: [140, 0, 67, 16]}}
@@ -2253,7 +2269,7 @@ w1:
       cut: plain/jungle-marsh-cut.png
       over: marsh
       corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU]
-      also: [{over: sand, wang: plain/jdune.png, cut: plain/jdune-cut.png}, {over: shallows, wang: plain/streamfloor.png, cut: plain/streamfloor-cut.png}]
+      also: [{over: sand, wang: plain/jdune.png, cut: plain/jdune-cut.png}]
       decor:
         - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 112, 76, 83, 61], [plain/decor.png, 197, 76, 77, 77], [plain/decor.png, 276, 76, 73, 50]]}
         - {density: 4, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 76, 28, 16], [plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}
@@ -2278,7 +2294,6 @@ w1:
         - {over: floor, wang: ov/grass-floor.png, cut: ov/grass-floor-cut.png}
         - {over: bog, wang: plain/marsh.png, cut: plain/marsh-cut.png}
         - {over: moss, wang: plain/grassmoss.png, cut: plain/grassmoss-cut.png}
-        - {over: shallows, wang: ov/grass-shallows.png, cut: ov/grass-shallows-cut.png}
       decor:
         - {density: 0.6, clump: 6, spread: 24, flip: true, pieces: [[plain/decor.png, 186, 0, 70, 57], [plain/decor.png, 258, 0, 82, 74], [plain/decor.png, 342, 0, 76, 49]]}
         - {density: 2.5, clump: 3, edge: true, margin: 8, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}
@@ -2289,7 +2304,7 @@ w1:
     thorn: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.6, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 652, 0, 56, 45], [ov/things.png, 437, 0, 55, 45], [ov/things.png, 494, 0, 40, 52], [ov/things.png, 279, 0, 52, 33]]}, {density: 0.05, spread: 10, flip: true, pieces: [[ov/things.png, 0, 54, 57, 43], [ov/things.png, 115, 54, 53, 42], [ov/things.png, 381, 54, 54, 54]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU], clean: edge/thorn.png, color: "#8a7a48", wang: ov/thorn.png, cut: ov/thorn.png, over: savanna}
     snow: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.16, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 424, 214, 55, 35], [ov/things.png, 481, 214, 50, 43], [ov/things.png, 533, 214, 58, 28]]}, {density: 0.035, spread: 10, flip: true, pieces: [[ov/things.png, 593, 214, 52, 45], [ov/things.png, 647, 214, 43, 43], [ov/things.png, 692, 214, 58, 36], [ov/things.png, 0, 262, 53, 45], [ov/things.png, 55, 262, 48, 30], [ov/things.png, 105, 262, 45, 39], [ov/things.png, 152, 262, 53, 41]]}], clean: edge/snow.png, color: "#e8eef2", wang: ov/snow-grass.png, cut: ov/snow-grass-cut.png, over: grass, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35}
     # B and C (2026-11-29): fused green glass (Ibrati tomb stamp), lake ice (the Frost Line), dune ridges (coasts).
-    glass: {color: "#2f7a4a", wang: glass.png, cut: glass-cut.png, over: grass}
+    glass: {clean: edge/glass.png, color: "#2f7a4a", wang: glass.png, cut: glass-cut.png, over: grass}
     ice: {color: "#cfe0ee", wang: ice.png, cut: ice-cut.png, over: water}
     dunes: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.16, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 711, 110, 46, 42], [ov/things.png, 499, 110, 55, 44]]}, {density: 0.025, spread: 10, flip: true, pieces: [[ov/things.png, 0, 162, 48, 43], [ov/things.png, 50, 162, 48, 42], [ov/things.png, 612, 110, 47, 41], [ov/things.png, 556, 110, 54, 47], [ov/things.png, 100, 162, 40, 28]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, clean: edge/dunes.png, color: "#d8b060", wang: ov/dunes-sand.png, cut: ov/dunes-sand-cut.png, over: sand}
     # 3.2 (2026-11-30; assets/wip/w1/README.md): salt crust over sand (a recolour of dunes' upper). (The deep sea, laid
@@ -2314,7 +2329,7 @@ w1:
         - {gap: 40, density: 0.8, clump: 5, spread: 16, edge: true, margin: 4, flip: true, pieces: [[../tarn/props.png, 3513, 0, 61, 61], [../tarn/props.png, 4005, 0, 58, 60], [../tarn/props.png, 4473, 0, 59, 60], ["../desert/props.png", 308, 181, 49, 48]]}
     mud: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.25, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 338, 317, 57, 39], [ov/things.png, 285, 317, 51, 53]]}, {density: 0.04, spread: 10, flip: true, pieces: [[ov/things.png, 0, 372, 60, 35], [ov/things.png, 499, 317, 55, 33], [ov/things.png, 62, 372, 60, 42]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU], clean: edge/mud.png, color: "#8a6a48", wang: ov/mud.png, cut: ov/mud.png, over: sand}
     erg: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.16, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 711, 110, 46, 42], [ov/things.png, 499, 110, 55, 44]]}, {density: 0.025, spread: 10, flip: true, pieces: [[ov/things.png, 0, 162, 48, 43], [ov/things.png, 50, 162, 48, 42], [ov/things.png, 612, 110, 47, 41], [ov/things.png, 556, 110, 54, 47], [ov/things.png, 100, 162, 40, 28]]}], clean: edge/erg.png, color: "#d8a850", wang: erg.png, cut: erg-cut.png, over: sand}
-    mangrove: {color: "#3a4a30", wang: mangrove.png, cut: mangrove-cut.png, over: swampwater}
+    mangrove: {clean: edge/mangrove.png, color: "#3a4a30", wang: mangrove.png, cut: mangrove-cut.png, over: swampwater}
     # Exeomo's flanks (3.10c): volcanic ash over the grass (scorched: PixelLab's lower is the ash, so the corners are
     # read the other way up, as sea), cooled lava crust and obsidian over the ash; tundra over the snow; shore rocks over
     # the sand; deep swamp water over the swamp water.
@@ -2322,7 +2337,7 @@ w1:
     crust: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.3, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 269, 54, 60, 39], [ov/things.png, 617, 54, 53, 44]]}, {density: 0.05, spread: 10, flip: true, pieces: [[ov/things.png, 128, 110, 62, 48], [ov/things.png, 192, 110, 49, 48], [ov/things.png, 387, 110, 56, 42], [ov/things.png, 292, 110, 36, 40]]}], clean: edge/crust.png, color: "#2a2420", wang: crust.png, cut: crust-cut.png, over: ash}
     obsidian: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.25, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 269, 54, 60, 39]]}, {density: 0.05, spread: 10, flip: true, pieces: [[ov/things.png, 243, 110, 47, 50], [ov/things.png, 243, 110, 47, 50], [ov/things.png, 64, 110, 62, 42]]}], clean: edge/obsidian.png, color: "#1a1820", wang: obsidian.png, cut: obsidian-cut.png, over: ash}
     tundra: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.4, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 424, 214, 55, 35], [ov/things.png, 207, 262, 58, 37], [ov/things.png, 267, 262, 52, 32], [ov/things.png, 321, 262, 55, 38]]}, {density: 0.04, spread: 10, flip: true, pieces: [[ov/things.png, 378, 262, 50, 31], [ov/things.png, 55, 262, 48, 30], [ov/things.png, 105, 262, 45, 39], [ov/things.png, 481, 214, 50, 43], [ov/things.png, 120, 214, 50, 34]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, clean: edge/tundra.png, flip: h, color: "#8a7a5a", wang: ov/tundra-snow.png, cut: ov/tundra-snow-cut.png, over: snow}
-    rocks: {color: "#4a4a48", wang: rocks.png, cut: rocks-cut.png, over: sand}
+    rocks: {clean: edge/rocks.png, color: "#4a4a48", wang: rocks.png, cut: rocks-cut.png, over: sand}
     deep: {color: "#142018", wang: deep.png, cut: deep-cut.png, over: swampwater}
     # Woods (3.10c): oak in the lowlands, pine in the highlands, snow pines above the Frost Line; badlands in the
     # Goblin Wastes; peat in the grassland bogs.
@@ -2332,17 +2347,8 @@ w1:
     peat: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.25, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 338, 317, 57, 39], [ov/things.png, 285, 317, 51, 53]]}, {density: 0.04, spread: 10, flip: true, pieces: [[ov/things.png, 0, 372, 60, 35], [ov/things.png, 499, 317, 55, 33], [ov/things.png, 62, 372, 60, 42]]}], clean: edge/peat.png, color: "#3a3020", wang: peat.png, cut: peat-cut.png, over: marsh}
     # Cliffs (3.10c; 25-tile, the forest's layout): scrub-topped red mesas over the savanna (dry hills of the Goblin
     # Wastes and the high road), chalk cliffs over the sand (the highland coast).
-    mesa: {like: forest, color: "#a04a2a", wang: mesa.png, cut: mesa-cut.png, over: savanna, also: [], lift: true}
+    mesa: {like: forest, alwaysCut: false, color: "#a04a2a", wang: mesa.png, cut: mesa-cut.png, over: savanna, also: [], lift: true}
     chalk: {like: forest, alwaysCut: true, color: "#c8c0a8", wang: plain/chalk2.png, cut: plain/chalk2-cut.png, over: sand, also: [], lift: true}
-    # Reed beds along the lake margins (3.10c): shallow water (the stream's set over the lake) and reed clumps scattered
-    # on it (ART-IMPROVEMENT.md B5; was a flat reed sheet, reedbed.png, that read as a slab).
-    reedbed:
-      color: "#8a8a3a"
-      wang: plain/streamlake.png
-      cut: plain/streamlake-cut.png
-      over: water
-      decor:
-        - {gap: 36, density: 1.6, clump: 4, spread: 14, edge: true, margin: 6, flip: true, pieces: [[../west/props.png, 399, 120, 55, 53], ["../desert/props.png", 2081, 168, 55, 61]]}
     # Town streets per culture (3.10d; a town's `stamp.street` letter): paving over the road (sandstone over the sand).
     pave-saurian: {clean: edge/pave-saurian.png, color: "#5a8a6a", wang: plain/pave-saurian.png, cut: plain/pave-saurian-cut.png, over: grass, decor: [{seam: true, density: 6, depth: 14, flip: true, pieces: [[plain/decor.png, 0, 0, 9, 5], [plain/decor.png, 11, 0, 9, 5], [plain/decor.png, 22, 0, 9, 5], [plain/decor.png, 33, 0, 9, 5], [plain/decor.png, 44, 0, 9, 5], [plain/decor.png, 55, 0, 9, 5], [plain/decor.png, 66, 0, 8, 5], [plain/decor.png, 76, 0, 8, 5]]}, {seam: true, density: 0.6, depth: 8, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
     # Isdi's streets: worn cobble over the grass (ART-IMPROVEMENT.md C2; was pave-granite.png, hard blue-grey brick).
@@ -2355,7 +2361,7 @@ w1:
     pave-sandstone: {clean: edge/pave-sandstone.png, color: "#c89a4a", wang: pave-sandstone.png, cut: pave-sandstone-cut.png, over: sand, decor: [{seam: true, density: 1, depth: 10, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
     pave-basalt: {clean: edge/pave-basalt.png, color: "#2a2a2a", wang: pave-basalt.png, cut: pave-basalt-cut.png, over: path, decor: [{seam: true, density: 1, depth: 10, flip: true, pieces: [[plain/decor.png, 30, 76, 14, 11], [plain/decor.png, 46, 76, 12, 10], [plain/decor.png, 60, 76, 11, 10], [plain/decor.png, 73, 76, 9, 9], [plain/decor.png, 84, 76, 7, 7], [plain/decor.png, 93, 76, 7, 7], [plain/decor.png, 102, 76, 8, 6]]}]}
     # Cenote rim (2.3 retry, 2026-11-29): white limestone over lake water, a sheer wall (tall). Its top needs a join to the jungle floor.
-    cenote: {like: forest, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
+    cenote: {like: forest, alwaysCut: false, color: "#d8d0b8", wang: cenote.png, cut: cenote-cut.png, over: water, also: [], lift: true}
     # A cenote's limestone top round its rim (3.10e; pass-2 cenotetop): flat, ranked above the rim so the rim counts it as
     # its own top (no cliff, no water edge outward); joins the jungle floor; cut over other ground.
     limestone: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.3, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 530, 162, 54, 37], [ov/things.png, 642, 162, 50, 41], [ov/things.png, 499, 110, 55, 44], [ov/things.png, 711, 110, 46, 42]]}, {density: 0.03, spread: 10, flip: true, pieces: [[ov/things.png, 58, 214, 60, 35], [ov/things.png, 120, 214, 50, 34], [ov/things.png, 206, 214, 50, 46], [ov/things.png, 258, 214, 40, 46]]}], clean: edge/limestone.png, color: "#d8d0b8", wang: ov/limestone-floor.png, cut: ov/limestone-floor-cut.png, over: floor, corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, also: [{over: grass, wang: ov/limestone-grass.png, cut: ov/limestone-grass-cut.png}, {over: savanna, wang: ov/limestone-savanna.png, cut: ov/limestone-savanna-cut.png}], tops: [cenote]}
@@ -2374,6 +2380,8 @@ w1:
     lavarock: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.35, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 269, 54, 60, 39], [ov/things.png, 269, 54, 60, 39], [ov/things.png, 617, 54, 53, 44], [ov/things.png, 672, 54, 60, 37]]}, {density: 0.05, spread: 10, flip: true, pieces: [[ov/things.png, 0, 110, 62, 50], [ov/things.png, 64, 110, 62, 42], [ov/things.png, 128, 110, 62, 48], [ov/things.png, 192, 110, 49, 48], [ov/things.png, 243, 110, 47, 50], [ov/things.png, 292, 110, 36, 40], [ov/things.png, 559, 54, 56, 51]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], vary: 0.35, clean: edge/lavarock.png, color: "#4e4452", wang: ov/lavarock.png, cut: ov/lavarock.png, over: grass}
     leafmold: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.5, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 430, 262, 57, 39], [ov/things.png, 489, 262, 58, 42], [ov/things.png, 549, 262, 51, 53], [ov/things.png, 602, 262, 46, 35]]}, {density: 0.06, spread: 10, flip: true, pieces: [[ov/things.png, 650, 262, 55, 33], [ov/things.png, 707, 262, 46, 39], [ov/things.png, 0, 317, 54, 43], [ov/things.png, 56, 317, 53, 48], [ov/things.png, 111, 317, 61, 39], [ov/things.png, 174, 317, 54, 40], [ov/things.png, 230, 317, 53, 45]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU], clean: edge/leafmold.png, color: "#2f5a34", wang: ov/leafmold.png, cut: ov/leafmold.png, over: floor}
     swampgrass: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.4, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 285, 317, 51, 53], [ov/things.png, 338, 317, 57, 39], [ov/things.png, 397, 317, 40, 49], [ov/things.png, 439, 317, 58, 42]]}, {density: 0.04, spread: 10, flip: true, pieces: [[ov/things.png, 499, 317, 55, 33], [ov/things.png, 556, 317, 53, 48], [ov/things.png, 611, 317, 61, 39], [ov/things.png, 674, 317, 54, 40], [ov/things.png, 0, 372, 60, 35]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU], clean: edge/swampgrass.png, color: "#4e4a2a", wang: ov/swampgrass.png, cut: ov/swampgrass.png, over: marsh}
+    # Fallen masonry: burned streets, breached walls (tools/cleanedge.py; the vale's scree in a warm grey).
+    rubble: {decor: [{density: 0.5, clump: 6, spread: 24, flip: true, pieces: [[ov/things.png, 0, 0, 72, 52], [ov/things.png, 74, 0, 72, 52], [ov/things.png, 148, 0, 72, 52]]}, {density: 0.3, clump: 5, spread: 14, flip: true, pieces: [[ov/things.png, 530, 162, 54, 37], [ov/things.png, 530, 162, 54, 37], [ov/things.png, 586, 162, 54, 41], [ov/things.png, 642, 162, 50, 41], [ov/things.png, 694, 162, 56, 38]]}, {density: 0.05, spread: 10, flip: true, pieces: [[ov/things.png, 0, 214, 56, 42], [ov/things.png, 58, 214, 60, 35], [ov/things.png, 120, 214, 50, 34], [ov/things.png, 172, 214, 32, 30], [ov/things.png, 206, 214, 50, 46], [ov/things.png, 258, 214, 40, 46], [ov/things.png, 300, 214, 60, 36], [ov/things.png, 362, 214, 60, 43]]}], corners: [UULU, ULUL, LULL, UULL, LUUL, ULLL, LLLL, LLLU, ULUU, LLUU, LLUL, LULU, UUUU, UUUL, ULLU, LUUU, UUUU, UUUU, UUUU, UUUU], clean: edge/rubble.png, color: "#7a6a50", wang: edge/rubble.png, cut: edge/rubble.png, over: grass}
     # The grassland's mountains in three tiers (the art pass, 2026-11-24): rough granite, boulder crags, a snowy summit.
     # The open mountains' outer rock rises as a tall granite cliff (gcliff, 2026-11-25: taller than the figures beside it);
     # a canyon's walls (crag) keep the low slope, so a pass's and a gorge's floors keep their own shapes.
@@ -2408,10 +2416,10 @@ w1:
     snowwood: {like: forest, alwaysCut: true, color: "#3a5a4a", wang: cliff/snowwood.png, cut: cliff/snowwood.png, over: snow, also: [], lift: true}
     forest:
       color: "#1c5923"
-      wang: plain/forest.png
-      cut: plain/forest-cut.png
+      alwaysCut: true
+      wang: cliff/forest.png
+      cut: cliff/forest.png
       over: grass
-      also: [{over: floor, wang: plain/jforest.png, cut: plain/jforest-cut.png}]
       # Its own ground only: the canopies after it (jungle) and the red cliff (like: forest) are not built on one another,
       # so none draws its cliff under another's squares (the red cliff's face showed at the canopy's corners).
       solo: true
@@ -2443,12 +2451,13 @@ w1:
         - [2, 7, ".10..21..01....."]
         - [0, 2, ".....01..12..10."]
         - [0, 3, ".01..12..10....."]
-    jungle: {like: forest, color: "#24381f", wang: plain/jungle-canopy.png, cut: plain/jungle-canopy-cut.png, over: floor, also: [{over: grass, wang: plain/jcanopy.png, cut: plain/jcanopy-cut.png}]}
+    jungle: {like: forest, color: "#24381f", wang: cliff/canopy.png, cut: cliff/canopy.png, over: floor}
     # City walls: Barjiy grey granite (assets/wip/w1/sheets/citywall, 2026-11-29; ART.md 12). Was the orc fort's.
     fort:
       color: "#8a8a88"
-      wang: plain/citywall.png
-      cut: plain/citywall-cut.png
+      alwaysCut: true      # its old grass fringe cut away (tools/cutrim.py): it stands on any ground
+      wang: cliff/citywall.png
+      cut: cliff/citywall.png
       over: grass
       solo: true
       cliff:
@@ -2612,8 +2621,9 @@ w1:
     # City wall: sarnak Long Shield sandstone (assets/wip/w1/sheets/wall_muulautlu, 2026-11-30; ART.md 17).
     wall_muulautlu:
       color: "#c49a5a"
-      wang: plain/wall_muulautlu.png
-      cut: plain/wall_muulautlu-cut.png
+      alwaysCut: true
+      wang: cliff/muulautlu.png
+      cut: cliff/muulautlu.png
       over: grass
       solo: true
       cliff:
@@ -2988,32 +2998,43 @@ w1:
 
     # Zhomelonga laid into the land (tools/citygen.js stamp, assets/world/towns/): its buildings, and the props its plan asks for.
     # >>> tools/buildings.py zhomelonga
-    zh_elf_hall: [../../towns/zhomelonga/zh_elf_hall.png, 0, 0, 320, 273, 0, -205, 1, 0, 0, 320]
-    zh_elf_m_1: [../../towns/zhomelonga/zh_elf_m_1.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    zh_elf_m_2: [../../towns/zhomelonga/zh_elf_m_2.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    zh_elf_s: [../../towns/zhomelonga/zh_elf_s.png, 0, 0, 192, 273, 0, -205, 1, 0, 0, 192]
-    zh_elf_s_1: [../../towns/zhomelonga/zh_elf_s_1.png, 0, 0, 192, 273, 0, -205, 1, 0, 0, 192]
-    zh_elf_s_2: [../../towns/zhomelonga/zh_elf_s_2.png, 0, 0, 192, 273, 0, -205, 1, 0, 0, 192]
-    zh_hall: [../../towns/zhomelonga/zh_hall.png, 0, 0, 384, 273, 0, -205, 1, 0, 0, 384]
-    zh_hall_l: [../../towns/zhomelonga/zh_hall_l.png, 0, 0, 448, 337, 0, -269, 1, 0, 0, 448]
-    zh_house_l: [../../towns/zhomelonga/zh_house_l.png, 0, 0, 320, 283, 0, -215, 1, 0, 0, 320]
-    zh_house_m: [../../towns/zhomelonga/zh_house_m.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    zh_house_m_1: [../../towns/zhomelonga/zh_house_m_1.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    zh_house_m_2: [../../towns/zhomelonga/zh_house_m_2.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    zh_house_s: [../../towns/zhomelonga/zh_house_s.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    zh_house_s_1: [../../towns/zhomelonga/zh_house_s_1.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    zh_house_s_2: [../../towns/zhomelonga/zh_house_s_2.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    zh_inn: [../../towns/zhomelonga/zh_inn.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    zh_office: [../../towns/zhomelonga/zh_office.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    zh_shed_2: [../../towns/zhomelonga/zh_shed_2.png, 0, 0, 294, 219, -19, -151, 1, 0, 19, 275]
-    zh_shrine: [../../towns/zhomelonga/zh_shrine.png, 0, 0, 294, 209, -19, -141, 1, 0, 19, 275]
-    zh_tower: [../../towns/zhomelonga/zh_tower.png, 0, 0, 128, 273, 0, -205, 1, 0, 0, 128]
+    zh_elf_hall: [../../towns/zhomelonga/zh_elf_hall.png, 0, 0, 172, 256, 10, -188, 1, 0, 7, 165]
+    zh_elf_m: [../../towns/zhomelonga/zh_elf_m.png, 0, 0, 246, 237, 5, -169, 1, 0, 12, 234]
+    zh_elf_s: [../../towns/zhomelonga/zh_elf_s.png, 0, 0, 142, 249, 25, -181, 1, 0, 7, 135]
+    zh_elf_s_1: [../../towns/zhomelonga/zh_elf_s_1.png, 0, 0, 152, 260, 20, -192, 1, 0, 9, 143]
+    zh_elf_s_2: [../../towns/zhomelonga/zh_elf_s_2.png, 0, 0, 158, 253, 18, -185, 1, 0, 14, 144]
+    zh_hall: [../../towns/zhomelonga/zh_hall.png, 0, 0, 322, 256, -1, -188, 1, 0, 3, 319]
+    zh_hall_l: [../../towns/zhomelonga/zh_hall_l.png, 0, 0, 350, 321, 17, -253, 1, 0, 12, 338]
+    zh_house_m: [../../towns/zhomelonga/zh_house_m.png, 0, 0, 268, 218, -6, -150, 1, 0, 13, 255]
+    zh_house_m_1: [../../towns/zhomelonga/zh_house_m_1.png, 0, 0, 256, 248, 0, -180, 1, 0, 6, 250]
+    zh_house_m_2: [../../towns/zhomelonga/zh_house_m_2.png, 0, 0, 248, 246, 4, -178, 1, 0, 2, 246]
+    zh_house_s: [../../towns/zhomelonga/zh_house_s.png, 0, 0, 162, 247, 15, -179, 1, 0, 7, 155]
+    zh_house_s_1: [../../towns/zhomelonga/zh_house_s_1.png, 0, 0, 186, 221, 3, -153, 1, 0, 12, 174]
+    zh_house_s_2: [../../towns/zhomelonga/zh_house_s_2.png, 0, 0, 162, 225, 15, -157, 1, 0, 5, 157]
+    zh_inn: [../../towns/zhomelonga/zh_inn.png, 0, 0, 292, 249, 14, -181, 1, 0, 12, 280]
+    zh_office: [../../towns/zhomelonga/zh_office.png, 0, 0, 248, 242, 3, -174, 1, 0, 2, 246]
+    zh_pyr_e: [../../towns/zhomelonga/zh_pyr_e.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_n: [../../towns/zhomelonga/zh_pyr_n.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_ne: [../../towns/zhomelonga/zh_pyr_ne.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_nw: [../../towns/zhomelonga/zh_pyr_nw.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_s: [../../towns/zhomelonga/zh_pyr_s.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_se: [../../towns/zhomelonga/zh_pyr_se.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_stl: [../../towns/zhomelonga/zh_pyr_stl.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_str: [../../towns/zhomelonga/zh_pyr_str.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_sw: [../../towns/zhomelonga/zh_pyr_sw.png, 0, 0, 64, 64, 0, 4]
+    zh_pyr_w: [../../towns/zhomelonga/zh_pyr_w.png, 0, 0, 64, 64, 0, 4]
+    zh_shed: [../../towns/zhomelonga/zh_shed.png, 0, 0, 276, 213, -12, -145, 1, 0, 12, 264]
+    zh_shrine: [../../towns/zhomelonga/zh_shrine.png, 0, 0, 264, 245, -4, -177, 1, 0, 9, 255]
+    zh_tower: [../../towns/zhomelonga/zh_tower.png, 0, 0, 128, 320, 0, -252, 1, 0, 0, 128]
+    zh_wall_g4: [../../towns/zhomelonga/zh_wall_g4.png, 0, 0, 256, 192, 0, -124]
     zh_wall_h_l: [../../towns/zhomelonga/zh_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_h_lb: [../../towns/zhomelonga/zh_wall_h_lb.png, 0, 0, 64, 192, 0, -124]
     zh_wall_h_m: [../../towns/zhomelonga/zh_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     zh_wall_h_r: [../../towns/zhomelonga/zh_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    zh_wall_h_s: [../../towns/zhomelonga/zh_wall_h_s.png, 0, 0, 64, 192, 0, -124]
     zh_wall_v_m: [../../towns/zhomelonga/zh_wall_v_m.png, 0, 0, 64, 64, 0, 4]
     zh_wall_v_n: [../../towns/zhomelonga/zh_wall_v_n.png, 0, 0, 64, 64, 0, 4]
-    zh_workshop: [../../towns/zhomelonga/zh_workshop.png, 0, 0, 320, 347, 0, -279, 1, 0, 0, 320]
+    zh_workshop: [../../towns/zhomelonga/zh_workshop.png, 0, 0, 279, 256, -12, -188, 1, 0, 10, 269]
     # <<< tools/buildings.py
     liz_totem: [../front.png, 208, 149, 42, 92]
     liz_urns: [../front.png, 252, 149, 52, 38]
@@ -3060,123 +3081,159 @@ w1:
     is_wall_v_m: [../../towns/isdi/is_wall_v_m.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
     # >>> tools/buildings.py iitanii
-    ii_chapel: [../../towns/iitanii/ii_chapel.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    ii_dyeworks: [../../towns/iitanii/ii_dyeworks.png, 0, 0, 384, 273, 0, -205, 1, 0, 0, 384]
-    ii_hall: [../../towns/iitanii/ii_hall.png, 0, 0, 384, 273, 0, -205, 1, 0, 0, 384]
-    ii_house_l: [../../towns/iitanii/ii_house_l.png, 0, 0, 320, 273, 0, -205, 1, 0, 0, 320]
-    ii_house_m_1: [../../towns/iitanii/ii_house_m_1.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    ii_house_m_2: [../../towns/iitanii/ii_house_m_2.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    ii_house_s: [../../towns/iitanii/ii_house_s.png, 0, 0, 192, 273, 0, -205, 1, 0, 0, 192]
-    ii_house_s_1: [../../towns/iitanii/ii_house_s_1.png, 0, 0, 192, 273, 0, -205, 1, 0, 0, 192]
-    ii_house_s_2: [../../towns/iitanii/ii_house_s_2.png, 0, 0, 192, 273, 0, -205, 1, 0, 0, 192]
-    ii_inn: [../../towns/iitanii/ii_inn.png, 0, 0, 384, 273, 0, -205, 1, 0, 0, 384]
-    ii_keep: [../../towns/iitanii/ii_keep.png, 0, 0, 448, 337, 0, -269, 1, 0, 0, 448]
-    ii_office: [../../towns/iitanii/ii_office.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    ii_smithy: [../../towns/iitanii/ii_smithy.png, 0, 0, 320, 273, 0, -205, 1, 0, 0, 320]
-    ii_tower: [../../towns/iitanii/ii_tower.png, 0, 0, 128, 273, 0, -205, 1, 0, 0, 128]
+    ii_chapel: [../../towns/iitanii/ii_chapel.png, 0, 0, 157, 236, 18, -168, 1, 0, 9, 148]
+    ii_dyeworks: [../../towns/iitanii/ii_dyeworks.png, 0, 0, 275, 256, -23, -188, 1, 0, 28, 272]
+    ii_hall: [../../towns/iitanii/ii_hall.png, 0, 0, 284, 269, 18, -201, 1, 0, 5, 279]
+    ii_house_m: [../../towns/iitanii/ii_house_m.png, 0, 0, 264, 268, -4, -200, 1, 0, 14, 250]
+    ii_house_m_1: [../../towns/iitanii/ii_house_m_1.png, 0, 0, 242, 214, 7, -146, 1, 0, 10, 232]
+    ii_house_m_2: [../../towns/iitanii/ii_house_m_2.png, 0, 0, 246, 261, 5, -193, 1, 0, 1, 245]
+    ii_house_s: [../../towns/iitanii/ii_house_s.png, 0, 0, 190, 269, 1, -201, 1, 0, 5, 185]
+    ii_house_s_1: [../../towns/iitanii/ii_house_s_1.png, 0, 0, 142, 241, 24, -173, 1, 0, 5, 137]
+    ii_house_s_2: [../../towns/iitanii/ii_house_s_2.png, 0, 0, 160, 242, 15, -174, 1, 0, 7, 154]
+    ii_inn: [../../towns/iitanii/ii_inn.png, 0, 0, 249, 275, 4, -207, 1, 0, 6, 242]
+    ii_keep: [../../towns/iitanii/ii_keep.png, 0, 0, 384, 388, 0, -320, 1, 0, 0, 384]
+    ii_office: [../../towns/iitanii/ii_office.png, 0, 0, 206, 235, -7, -167, 1, 0, 4, 201]
+    ii_shed: [../../towns/iitanii/ii_shed.png, 0, 0, 316, 218, 0, -150, 1, 0, 13, 303]
+    ii_smithy: [../../towns/iitanii/ii_smithy.png, 0, 0, 264, 254, -4, -186, 1, 0, 7, 257]
+    ii_tower: [../../towns/iitanii/ii_tower.png, 0, 0, 128, 320, 0, -252, 1, 0, 0, 128]
+    ii_wall_g4: [../../towns/iitanii/ii_wall_g4.png, 0, 0, 256, 192, 0, -124]
     ii_wall_h_l: [../../towns/iitanii/ii_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_h_lb: [../../towns/iitanii/ii_wall_h_lb.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_h_lc: [../../towns/iitanii/ii_wall_h_lc.png, 0, 0, 64, 192, 0, -124]
     ii_wall_h_m: [../../towns/iitanii/ii_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     ii_wall_h_r: [../../towns/iitanii/ii_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_h_rb: [../../towns/iitanii/ii_wall_h_rb.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_h_rc: [../../towns/iitanii/ii_wall_h_rc.png, 0, 0, 64, 192, 0, -124]
+    ii_wall_h_s: [../../towns/iitanii/ii_wall_h_s.png, 0, 0, 64, 192, 0, -124]
     ii_wall_v_m: [../../towns/iitanii/ii_wall_v_m.png, 0, 0, 64, 64, 0, 4]
-    ii_wall_v_n: [../../towns/iitanii/ii_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
     # >>> tools/buildings.py sozhozengo
-    sz_arcade: [../../towns/sozhozengo/sz_arcade.png, 0, 0, 294, 219, -19, -151, 1, 0, 19, 275]
-    sz_arcade_1: [../../towns/sozhozengo/sz_arcade_1.png, 0, 0, 294, 219, -19, -151, 1, 0, 19, 275]
-    sz_fort: [../../towns/sozhozengo/sz_fort.png, 0, 0, 384, 337, 0, -269, 1, 0, 0, 384]
-    sz_hall: [../../towns/sozhozengo/sz_hall.png, 0, 0, 384, 273, 0, -205, 1, 0, 0, 384]
-    sz_house_m_1: [../../towns/sozhozengo/sz_house_m_1.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    sz_house_m_2: [../../towns/sozhozengo/sz_house_m_2.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    sz_house_s: [../../towns/sozhozengo/sz_house_s.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    sz_house_s_1: [../../towns/sozhozengo/sz_house_s_1.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    sz_house_s_2: [../../towns/sozhozengo/sz_house_s_2.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    sz_inn: [../../towns/sozhozengo/sz_inn.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    sz_keep: [../../towns/sozhozengo/sz_keep.png, 0, 0, 448, 347, 0, -279, 1, 0, 0, 448]
-    sz_office: [../../towns/sozhozengo/sz_office.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    sz_shrine: [../../towns/sozhozengo/sz_shrine.png, 0, 0, 294, 209, -19, -141, 1, 0, 19, 275]
-    sz_tower: [../../towns/sozhozengo/sz_tower.png, 0, 0, 128, 273, 0, -205, 1, 0, 0, 128]
+    sz_arcade: [../../towns/sozhozengo/sz_arcade.png, 0, 0, 264, 227, -6, -159, 1, 0, 5, 259]
+    sz_fort: [../../towns/sozhozengo/sz_fort.png, 0, 0, 384, 388, 0, -320, 1, 0, 0, 384]
+    sz_hall: [../../towns/sozhozengo/sz_hall.png, 0, 0, 254, 236, 1, -168, 1, 0, 0, 254]
+    sz_house_m: [../../towns/sozhozengo/sz_house_m.png, 0, 0, 222, 204, 17, -136, 1, 0, 3, 219]
+    sz_house_m_1: [../../towns/sozhozengo/sz_house_m_1.png, 0, 0, 256, 224, 0, -156, 1, 0, 5, 251]
+    sz_house_m_2: [../../towns/sozhozengo/sz_house_m_2.png, 0, 0, 252, 242, 1, -174, 1, 0, 0, 252]
+    sz_house_s: [../../towns/sozhozengo/sz_house_s.png, 0, 0, 196, 244, -3, -176, 1, 0, 6, 190]
+    sz_house_s_1: [../../towns/sozhozengo/sz_house_s_1.png, 0, 0, 168, 241, 11, -173, 1, 0, 2, 166]
+    sz_inn: [../../towns/sozhozengo/sz_inn.png, 0, 0, 340, 279, 22, -211, 1, 0, 12, 328]
+    sz_keep: [../../towns/sozhozengo/sz_keep.png, 0, 0, 318, 323, 33, -255, 1, 0, 1, 317]
+    sz_office: [../../towns/sozhozengo/sz_office.png, 0, 0, 244, 235, 6, -167, 1, 0, 5, 239]
+    sz_shrine: [../../towns/sozhozengo/sz_shrine.png, 0, 0, 199, 223, -3, -155, 1, 0, 0, 199]
+    sz_tower: [../../towns/sozhozengo/sz_tower.png, 0, 0, 128, 320, 0, -252, 1, 0, 0, 128]
+    sz_wall_g4: [../../towns/sozhozengo/sz_wall_g4.png, 0, 0, 256, 192, 0, -124]
     sz_wall_h_l: [../../towns/sozhozengo/sz_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_h_lb: [../../towns/sozhozengo/sz_wall_h_lb.png, 0, 0, 64, 192, 0, -124]
     sz_wall_h_m: [../../towns/sozhozengo/sz_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     sz_wall_h_r: [../../towns/sozhozengo/sz_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_h_rb: [../../towns/sozhozengo/sz_wall_h_rb.png, 0, 0, 64, 192, 0, -124]
+    sz_wall_h_s: [../../towns/sozhozengo/sz_wall_h_s.png, 0, 0, 64, 192, 0, -124]
     sz_wall_v_m: [../../towns/sozhozengo/sz_wall_v_m.png, 0, 0, 64, 64, 0, 4]
     sz_wall_v_n: [../../towns/sozhozengo/sz_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
     # >>> tools/buildings.py edhavab
-    ed_hall: [../../towns/edhavab/ed_hall.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    ed_house_m: [../../towns/edhavab/ed_house_m.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    ed_house_m_2: [../../towns/edhavab/ed_house_m_2.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    ed_house_s: [../../towns/edhavab/ed_house_s.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    ed_house_s_1: [../../towns/edhavab/ed_house_s_1.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    ed_house_s_2: [../../towns/edhavab/ed_house_s_2.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    ed_inn: [../../towns/edhavab/ed_inn.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    ed_office: [../../towns/edhavab/ed_office.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    ed_shed_1: [../../towns/edhavab/ed_shed_1.png, 0, 0, 294, 219, -19, -151, 1, 0, 19, 275]
-    ed_shrine: [../../towns/edhavab/ed_shrine.png, 0, 0, 294, 219, -19, -151, 1, 0, 19, 275]
-    ed_tower: [../../towns/edhavab/ed_tower.png, 0, 0, 128, 283, 0, -215, 1, 0, 0, 128]
+    ed_hall: [../../towns/edhavab/ed_hall.png, 0, 0, 340, 214, 24, -146, 1, 0, 11, 329]
+    ed_house_m: [../../towns/edhavab/ed_house_m.png, 0, 0, 280, 243, -12, -175, 1, 0, 73, 206]
+    ed_house_s: [../../towns/edhavab/ed_house_s.png, 0, 0, 192, 250, 0, -182, 1, 0, 41, 151]
+    ed_house_s_1: [../../towns/edhavab/ed_house_s_1.png, 0, 0, 194, 269, -1, -201, 1, 0, 45, 149]
+    ed_house_s_2: [../../towns/edhavab/ed_house_s_2.png, 0, 0, 183, 246, 8, -178, 1, 0, 40, 142]
+    ed_inn: [../../towns/edhavab/ed_inn.png, 0, 0, 261, 293, -1, -225, 1, 0, 78, 184]
+    ed_office: [../../towns/edhavab/ed_office.png, 0, 0, 264, 240, -4, -172, 1, 0, 10, 254]
+    ed_shed: [../../towns/edhavab/ed_shed.png, 0, 0, 252, 238, 3, -170, 1, 0, 0, 252]
+    ed_shrine: [../../towns/edhavab/ed_shrine.png, 0, 0, 216, 227, -12, -159, 1, 0, 7, 210]
+    ed_tower: [../../towns/edhavab/ed_tower.png, 0, 0, 128, 320, 0, -252, 1, 0, 0, 128]
+    ed_wall_g3: [../../towns/edhavab/ed_wall_g3.png, 0, 0, 192, 192, 0, -124]
     ed_wall_h_l: [../../towns/edhavab/ed_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_lb: [../../towns/edhavab/ed_wall_h_lb.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_lc: [../../towns/edhavab/ed_wall_h_lc.png, 0, 0, 64, 192, 0, -124]
     ed_wall_h_m: [../../towns/edhavab/ed_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     ed_wall_h_r: [../../towns/edhavab/ed_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_rb: [../../towns/edhavab/ed_wall_h_rb.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_rc: [../../towns/edhavab/ed_wall_h_rc.png, 0, 0, 64, 192, 0, -124]
+    ed_wall_h_s: [../../towns/edhavab/ed_wall_h_s.png, 0, 0, 64, 192, 0, -124]
     ed_wall_v_m: [../../towns/edhavab/ed_wall_v_m.png, 0, 0, 64, 64, 0, 4]
-    ed_wall_v_n: [../../towns/edhavab/ed_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
     # >>> tools/buildings.py insoma
-    in_hall: [../../towns/insoma/in_hall.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    in_house_s: [../../towns/insoma/in_house_s.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    in_house_s_1: [../../towns/insoma/in_house_s_1.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    in_house_s_2: [../../towns/insoma/in_house_s_2.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    in_hut: [../../towns/insoma/in_hut.png, 0, 0, 230, 219, -19, -151, 1, 0, 19, 211]
-    in_inn: [../../towns/insoma/in_inn.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    in_office: [../../towns/insoma/in_office.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    in_shrine: [../../towns/insoma/in_shrine.png, 0, 0, 294, 219, -19, -151, 1, 0, 19, 275]
-    in_throne: [../../towns/insoma/in_throne.png, 0, 0, 512, 347, 0, -279, 1, 0, 0, 512]
-    in_tower: [../../towns/insoma/in_tower.png, 0, 0, 128, 283, 0, -215, 1, 0, 0, 128]
+    in_hall: [../../towns/insoma/in_hall.png, 0, 0, 262, 222, -3, -154, 1, 0, 18, 244]
+    in_house_s: [../../towns/insoma/in_house_s.png, 0, 0, 170, 245, 11, -177, 1, 0, 9, 161]
+    in_house_s_1: [../../towns/insoma/in_house_s_1.png, 0, 0, 164, 239, 14, -171, 1, 0, 17, 147]
+    in_house_s_2: [../../towns/insoma/in_house_s_2.png, 0, 0, 190, 257, 0, -189, 1, 0, 14, 176]
+    in_house_s_3: [../../towns/insoma/in_house_s_3.png, 0, 0, 190, 247, 2, -179, 1, 0, 7, 183]
+    in_hut: [../../towns/insoma/in_hut.png, 0, 0, 172, 231, 12, -163, 1, 0, 9, 164]
+    in_inn: [../../towns/insoma/in_inn.png, 0, 0, 252, 228, 3, -160, 1, 0, 13, 239]
+    in_office: [../../towns/insoma/in_office.png, 0, 0, 246, 240, 7, -172, 1, 0, 8, 238]
+    in_shrine: [../../towns/insoma/in_shrine.png, 0, 0, 188, 205, 2, -137, 1, 0, 41, 145]
+    in_throne: [../../towns/insoma/in_throne.png, 0, 0, 347, 356, -8, -288, 1, 0, 0, 347]
+    in_tower: [../../towns/insoma/in_tower.png, 0, 0, 128, 320, 0, -252, 1, 0, 0, 128]
+    in_wall_g2: [../../towns/insoma/in_wall_g2.png, 0, 0, 128, 192, 0, -124]
     in_wall_h_l: [../../towns/insoma/in_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_lb: [../../towns/insoma/in_wall_h_lb.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_lc: [../../towns/insoma/in_wall_h_lc.png, 0, 0, 64, 192, 0, -124]
     in_wall_h_m: [../../towns/insoma/in_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     in_wall_h_r: [../../towns/insoma/in_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_rb: [../../towns/insoma/in_wall_h_rb.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_rc: [../../towns/insoma/in_wall_h_rc.png, 0, 0, 64, 192, 0, -124]
+    in_wall_h_s: [../../towns/insoma/in_wall_h_s.png, 0, 0, 64, 192, 0, -124]
     in_wall_v_m: [../../towns/insoma/in_wall_v_m.png, 0, 0, 64, 64, 0, 4]
-    in_wall_v_n: [../../towns/insoma/in_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
     # >>> tools/buildings.py muulautlu
-    mu_hall: [../../towns/muulautlu/mu_hall.png, 0, 0, 384, 273, 0, -205, 1, 0, 0, 384]
-    mu_hall_l: [../../towns/muulautlu/mu_hall_l.png, 0, 0, 448, 337, 0, -269, 1, 0, 0, 448]
-    mu_house_s: [../../towns/muulautlu/mu_house_s.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    mu_house_s_2: [../../towns/muulautlu/mu_house_s_2.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    mu_inn: [../../towns/muulautlu/mu_inn.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    mu_office: [../../towns/muulautlu/mu_office.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
+    mu_hall: [../../towns/muulautlu/mu_hall.png, 0, 0, 250, 268, 1, -200, 1, 0, 55, 194]
+    mu_hall_l: [../../towns/muulautlu/mu_hall_l.png, 0, 0, 269, 268, 27, -200, 1, 0, 2, 267]
+    mu_house_m: [../../towns/muulautlu/mu_house_m.png, 0, 0, 230, 204, 13, -136, 1, 0, 3, 227]
+    mu_house_s: [../../towns/muulautlu/mu_house_s.png, 0, 0, 200, 191, -3, -123, 1, 0, 0, 200]
+    mu_house_s_1: [../../towns/muulautlu/mu_house_s_1.png, 0, 0, 200, 186, -4, -118, 1, 0, 0, 200]
+    mu_inn: [../../towns/muulautlu/mu_inn.png, 0, 0, 260, 208, -2, -140, 1, 0, 0, 260]
+    mu_office: [../../towns/muulautlu/mu_office.png, 0, 0, 250, 220, 3, -152, 1, 0, 3, 247]
     mu_wall_v_m: [../../towns/muulautlu/mu_wall_v_m.png, 0, 0, 64, 64, 0, 4]
     mu_wall_v_n: [../../towns/muulautlu/mu_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
     # >>> tools/buildings.py ixiumu
-    ix_hall: [../../towns/ixiumu/ix_hall.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    ix_hall_l: [../../towns/ixiumu/ix_hall_l.png, 0, 0, 448, 347, 0, -279, 1, 0, 0, 448]
-    ix_house_s: [../../towns/ixiumu/ix_house_s.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    ix_house_s_1: [../../towns/ixiumu/ix_house_s_1.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    ix_house_s_2: [../../towns/ixiumu/ix_house_s_2.png, 0, 0, 192, 283, 0, -215, 1, 0, 0, 192]
-    ix_inn: [../../towns/ixiumu/ix_inn.png, 0, 0, 384, 283, 0, -215, 1, 0, 0, 384]
-    ix_office: [../../towns/ixiumu/ix_office.png, 0, 0, 256, 283, 0, -215, 1, 0, 0, 256]
-    ix_shrine: [../../towns/ixiumu/ix_shrine.png, 0, 0, 294, 219, -19, -151, 1, 0, 19, 275]
-    ix_tower: [../../towns/ixiumu/ix_tower.png, 0, 0, 128, 283, 0, -215, 1, 0, 0, 128]
+    ix_hall: [../../towns/ixiumu/ix_hall.png, 0, 0, 262, 222, -3, -154, 1, 0, 18, 244]
+    ix_hall_l: [../../towns/ixiumu/ix_hall_l.png, 0, 0, 270, 275, 25, -207, 1, 0, 1, 269]
+    ix_house_s: [../../towns/ixiumu/ix_house_s.png, 0, 0, 170, 245, 11, -177, 1, 0, 9, 161]
+    ix_house_s_1: [../../towns/ixiumu/ix_house_s_1.png, 0, 0, 164, 239, 14, -171, 1, 0, 17, 147]
+    ix_house_s_2: [../../towns/ixiumu/ix_house_s_2.png, 0, 0, 190, 257, 0, -189, 1, 0, 14, 176]
+    ix_house_s_3: [../../towns/ixiumu/ix_house_s_3.png, 0, 0, 190, 247, 2, -179, 1, 0, 7, 183]
+    ix_inn: [../../towns/ixiumu/ix_inn.png, 0, 0, 252, 228, 3, -160, 1, 0, 13, 239]
+    ix_office: [../../towns/ixiumu/ix_office.png, 0, 0, 244, 224, 6, -156, 1, 0, 6, 238]
+    ix_shrine: [../../towns/ixiumu/ix_shrine.png, 0, 0, 262, 243, -3, -175, 1, 0, 4, 258]
+    ix_tower: [../../towns/ixiumu/ix_tower.png, 0, 0, 128, 320, 0, -252, 1, 0, 0, 128]
+    ix_wall_g4: [../../towns/ixiumu/ix_wall_g4.png, 0, 0, 256, 192, 0, -124]
     ix_wall_h_l: [../../towns/ixiumu/ix_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_lb: [../../towns/ixiumu/ix_wall_h_lb.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_lc: [../../towns/ixiumu/ix_wall_h_lc.png, 0, 0, 64, 192, 0, -124]
     ix_wall_h_m: [../../towns/ixiumu/ix_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     ix_wall_h_r: [../../towns/ixiumu/ix_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_rb: [../../towns/ixiumu/ix_wall_h_rb.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_rc: [../../towns/ixiumu/ix_wall_h_rc.png, 0, 0, 64, 192, 0, -124]
+    ix_wall_h_s: [../../towns/ixiumu/ix_wall_h_s.png, 0, 0, 64, 192, 0, -124]
     ix_wall_v_m: [../../towns/ixiumu/ix_wall_v_m.png, 0, 0, 64, 64, 0, 4]
-    ix_wall_v_n: [../../towns/ixiumu/ix_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py
     # >>> tools/buildings.py moelra
-    mo_belltower: [../../towns/moelra/mo_belltower.png, 0, 0, 192, 273, 0, -205, 1, 0, 0, 192]
-    mo_hall_s: [../../towns/moelra/mo_hall_s.png, 0, 0, 320, 273, 0, -205, 1, 0, 0, 320]
-    mo_house_m_1: [../../towns/moelra/mo_house_m_1.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    mo_house_m_2: [../../towns/moelra/mo_house_m_2.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    mo_house_s: [../../towns/moelra/mo_house_s.png, 0, 0, 230, 209, -19, -141, 1, 0, 19, 211]
-    mo_house_s_2: [../../towns/moelra/mo_house_s_2.png, 0, 0, 230, 209, -19, -141, 1, 0, 19, 211]
-    mo_inn: [../../towns/moelra/mo_inn.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    mo_office: [../../towns/moelra/mo_office.png, 0, 0, 256, 273, 0, -205, 1, 0, 0, 256]
-    mo_shanty: [../../towns/moelra/mo_shanty.png, 0, 0, 230, 219, -19, -151, 1, 0, 19, 211]
-    mo_shanty_1: [../../towns/moelra/mo_shanty_1.png, 0, 0, 230, 219, -19, -151, 1, 0, 19, 211]
-    mo_tower: [../../towns/moelra/mo_tower.png, 0, 0, 128, 273, 0, -205, 1, 0, 0, 128]
+    mo_barracks: [../../towns/moelra/mo_barracks.png, 0, 0, 173, 234, 10, -166, 1, 0, 2, 171]
+    mo_belltower: [../../towns/moelra/mo_belltower.png, 0, 0, 154, 328, 20, -260, 1, 0, 3, 151]
+    mo_chapel: [../../towns/moelra/mo_chapel.png, 0, 0, 174, 250, 10, -182, 1, 0, 4, 170]
+    mo_hall: [../../towns/moelra/mo_hall.png, 0, 0, 298, 233, 11, -165, 1, 0, 2, 296]
+    mo_house_m: [../../towns/moelra/mo_house_m.png, 0, 0, 264, 219, -3, -151, 1, 0, 10, 254]
+    mo_house_s: [../../towns/moelra/mo_house_s.png, 0, 0, 198, 244, -3, -176, 1, 0, 5, 193]
+    mo_house_s_1: [../../towns/moelra/mo_house_s_1.png, 0, 0, 194, 244, -1, -176, 1, 0, 4, 190]
+    mo_inn: [../../towns/moelra/mo_inn.png, 0, 0, 206, 242, -7, -174, 1, 0, 4, 202]
+    mo_office: [../../towns/moelra/mo_office.png, 0, 0, 234, 234, 13, -166, 1, 0, 5, 228]
+    mo_palace: [../../towns/moelra/mo_palace.png, 0, 0, 262, 214, -3, -146, 1, 0, 4, 258]
+    mo_shanty: [../../towns/moelra/mo_shanty.png, 0, 0, 190, 203, 0, -135, 1, 0, 12, 178]
+    mo_shanty_1: [../../towns/moelra/mo_shanty_1.png, 0, 0, 164, 233, 14, -165, 1, 0, 8, 156]
+    mo_shanty_2: [../../towns/moelra/mo_shanty_2.png, 0, 0, 195, 249, -2, -181, 1, 0, 13, 182]
+    mo_shanty_3: [../../towns/moelra/mo_shanty_3.png, 0, 0, 160, 224, 17, -156, 1, 0, 4, 156]
+    mo_tower: [../../towns/moelra/mo_tower.png, 0, 0, 128, 320, 0, -252, 1, 0, 0, 128]
+    mo_wall_g2: [../../towns/moelra/mo_wall_g2.png, 0, 0, 128, 192, 0, -124]
     mo_wall_h_l: [../../towns/moelra/mo_wall_h_l.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_lb: [../../towns/moelra/mo_wall_h_lb.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_lc: [../../towns/moelra/mo_wall_h_lc.png, 0, 0, 64, 192, 0, -124]
     mo_wall_h_m: [../../towns/moelra/mo_wall_h_m.png, 0, 0, 64, 192, 0, -124]
     mo_wall_h_r: [../../towns/moelra/mo_wall_h_r.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_rb: [../../towns/moelra/mo_wall_h_rb.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_rc: [../../towns/moelra/mo_wall_h_rc.png, 0, 0, 64, 192, 0, -124]
+    mo_wall_h_s: [../../towns/moelra/mo_wall_h_s.png, 0, 0, 64, 192, 0, -124]
     mo_wall_v_m: [../../towns/moelra/mo_wall_v_m.png, 0, 0, 64, 64, 0, 4]
     mo_wall_v_n: [../../towns/moelra/mo_wall_v_n.png, 0, 0, 64, 64, 0, 4]
     # <<< tools/buildings.py

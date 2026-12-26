@@ -28,10 +28,10 @@ HANDOFF-to-2026-11-29.md (git history).
 0c. Info dumps (the user, 2026-12-26; CLAUDE.md Rules): done. Start map, hero blurbs on hover, entry and building lines
    only what is seen, Standing only who is met (`Factions.known`). Wait on P27. New place or building `blurb`: DATA.md.
 0. Art revision (`docs/world/ART-REVISION.md`, State; the user 2026-12-26: ≤ 2500, stop at balance 7500, no character or NPC
-   sprites): ground, cliffs and Isdi's pilot done, 924 spent. The user's notes on Isdi are in (doors, markers, windows, chimneys, shadows, open ground round buildings: `ART-REVISION.md` rulings). Wait on P28 for the go-ahead. Then the roll-out, a town at a
-   time: launch its wall set and building pictures from `assets/wip/rev/sets.json` (copy the `is-*` and `wall-isdi` entries), add
-   them to `pictures` and `wallset` in `assets/world/cities.yaml`, then citygen, buildings.py, worldgen, `artshots-pw.js`.
-   Free meanwhile: T3 (sites stand on the plan's ground), T4 (region leftovers), clean sheets for reedbed, mangrove, rocks, glass.
+   sprites; balance 8805): ground, cliffs and all nine plan towns done; wait on P28 for the look. Next: the villages (V):
+   `kits` in `assets/world/w1-layout.yaml` still stand on small early props, signs in doorways, houses overlapping
+   (`node tools/artshots-pw.js R town:Chirtavi town:Umu town:Kajam town:Ighumu`). Reuse the towns' pictures by culture, give each its
+   footprint in `makeTown` (`tools/worldgen.js`), hold the user's door, marker and open-ground rulings. Then ISSUES F22, F11, F12.
 0a. Notes done 2026-12-20 (`docs/world/NOTES.md` Built): wait on P24 (the user tries the act/read squares and auto move).
 0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
    XP 200 and split, Arvir dropped, Sharjavar and Moelra re-laid, blurbs, §6 levels, 6.7 closed, R22, F17). Each is its own

@@ -303,6 +303,52 @@
     ]
    ]
   },
+  "is_house_jetty": {
+   "src": "assets/wip/rev/objects/is-jetty2-a.png",
+   "door": [
+    80,
+    138
+   ],
+   "add": 11,
+   "doorband": [
+    40,
+    56
+   ],
+   "wallband": [
+    0,
+    23
+   ],
+   "smear": [
+    [
+     141,
+     158,
+     44,
+     68,
+     140
+    ]
+   ],
+   "move": [
+    [
+     31,
+     77,
+     40,
+     82,
+     29,
+     34,
+     47,
+     74,
+     13
+    ]
+   ],
+   "top": 67,
+   "wide": [
+    [
+     104,
+     126,
+     8
+    ]
+   ]
+  },
   "is_cot_stone": {
    "src": "assets/wip/rev/objects/is-s4.png",
    "door": [
@@ -369,50 +415,28 @@
     0.86
    ]
   },
-  "is_house_jetty": {
-   "src": "assets/wip/rev/objects/is-jetty2-a.png",
+  "is_house_timber": {
+   "src": "assets/wip/rev/objects/is-m4.png",
    "door": [
-    80,
-    138
+    74,
+    134
    ],
-   "add": 11,
-   "doorband": [
-    40,
-    56
-   ],
-   "wallband": [
-    0,
-    23
-   ],
-   "smear": [
-    [
-     141,
-     158,
-     44,
-     68,
-     140
-    ]
-   ],
-   "move": [
-    [
-     31,
-     77,
-     40,
-     82,
-     29,
-     34,
-     47,
-     74,
-     13
-    ]
-   ],
-   "top": 67,
+   "top": 64,
    "wide": [
     [
-     104,
-     126,
-     8
+     92,
+     106,
+     4
     ]
+   ],
+   "add": 13,
+   "doorband": [
+    36,
+    54
+   ],
+   "wallband": [
+    22,
+    62
    ]
   },
   "is_cot_plain": {
@@ -457,28 +481,37 @@
     ]
    ]
   },
-  "is_house_timber": {
-   "src": "assets/wip/rev/objects/is-m4.png",
+  "is_cot_timber": {
+   "src": "assets/wip/rev/objects/is-s2.png",
    "door": [
-    74,
-    134
+    44,
+    113
    ],
-   "top": 64,
+   "top": 63,
    "wide": [
     [
-     92,
-     106,
-     4
+     79,
+     88,
+     9
     ]
    ],
-   "add": 13,
+   "add": 21,
    "doorband": [
-    36,
-    54
+    39,
+    46
    ],
    "wallband": [
-    22,
-    62
+    16,
+    60
+   ],
+   "lift": 9,
+   "liftband": [
+    62,
+    63
+   ],
+   "lintel": [
+    44,
+    116
    ]
   },
   "is_shrine": {
@@ -570,39 +603,6 @@
      12
     ]
    }
-  },
-  "is_cot_timber": {
-   "src": "assets/wip/rev/objects/is-s2.png",
-   "door": [
-    44,
-    113
-   ],
-   "top": 63,
-   "wide": [
-    [
-     79,
-     88,
-     9
-    ]
-   ],
-   "add": 21,
-   "doorband": [
-    39,
-    46
-   ],
-   "wallband": [
-    16,
-    60
-   ],
-   "lift": 9,
-   "liftband": [
-    62,
-    63
-   ],
-   "lintel": [
-    44,
-    116
-   ]
   },
   "is_shed": {
    "src": "assets/wip/rev/objects/is-shed3.png",
@@ -815,6 +815,106 @@
      "060404"
     ]
    }
+  },
+  "grand_slate": {
+   "src": "assets/wip/rev/objects/door-hall-e.png",
+   "clear": [
+    [
+     0,
+     19,
+     88,
+     110
+    ],
+    [
+     71,
+     90,
+     88,
+     110
+    ],
+    [
+     19,
+     40,
+     93,
+     110
+    ],
+    [
+     51,
+     71,
+     93,
+     110
+    ],
+    [
+     40,
+     51,
+     95,
+     110
+    ]
+   ],
+   "cols": [
+    [
+     24,
+     42,
+     -5
+    ],
+    [
+     53,
+     71,
+     -5
+    ]
+   ],
+   "rows": [
+    [
+     42,
+     62,
+     -12
+    ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "080c14",
+     "7e8f98",
+     "a9b9bd",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "080c14"
+    ],
+    "right": [
+     "080c14",
+     "46545f",
+     "6c7d88",
+     "6c7d88",
+     "56656f",
+     "46545f",
+     "080c14"
+    ]
+   }
+  },
+  "plank": {
+   "src": "assets/wip/rev/objects/mo-shanty_a2-a.png",
+   "crop": [
+    61,
+    129,
+    0,
+    84
+   ],
+   "clear": [
+    [
+     0,
+     2,
+     0,
+     75
+    ],
+    [
+     66,
+     68,
+     0,
+     75
+    ]
+   ]
   }
  },
  "sprites": {
@@ -942,13 +1042,13 @@
    "variant": 2,
    "picture": "is_house_arch"
   },
-  "is_house_l_2": {
+  "is_house_l_1": {
    "kit": "barjiy_house",
    "w": 4,
    "d": 2,
    "door": "double",
-   "variant": 2,
-   "picture": "is_house_stone"
+   "variant": 1,
+   "picture": "is_house_jetty"
   },
   "is_house_s": {
    "kit": "barjiy_house",
@@ -966,21 +1066,13 @@
    "variant": 1,
    "picture": "is_cot_white"
   },
-  "is_house_m_3": {
+  "is_house_m": {
    "kit": "barjiy_house",
    "w": 4,
    "d": 2,
    "door": "double",
-   "variant": 3,
-   "picture": "is_house_jetty"
-  },
-  "is_house_l_1": {
-   "kit": "barjiy_house",
-   "w": 4,
-   "d": 2,
-   "door": "double",
-   "variant": 1,
-   "picture": "is_house_jetty"
+   "variant": 0,
+   "picture": "is_house_timber"
   },
   "is_house_s_2": {
    "kit": "barjiy_house",
@@ -990,13 +1082,29 @@
    "variant": 2,
    "picture": "is_cot_plain"
   },
-  "is_house_m": {
+  "is_house_s_3": {
+   "kit": "barjiy_house",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 3,
+   "picture": "is_cot_timber"
+  },
+  "is_house_m_3": {
    "kit": "barjiy_house",
    "w": 4,
    "d": 2,
    "door": "double",
-   "variant": 0,
-   "picture": "is_house_timber"
+   "variant": 3,
+   "picture": "is_house_jetty"
+  },
+  "is_house_l_2": {
+   "kit": "barjiy_house",
+   "w": 4,
+   "d": 2,
+   "door": "double",
+   "variant": 2,
+   "picture": "is_house_stone"
   },
   "is_shrine": {
    "kit": "barjiy_civic",
@@ -1005,14 +1113,6 @@
    "door": "single",
    "variant": 0,
    "picture": "is_shrine"
-  },
-  "is_house_s_3": {
-   "kit": "barjiy_house",
-   "w": 3,
-   "d": 2,
-   "door": "single",
-   "variant": 3,
-   "picture": "is_cot_timber"
   },
   "is_shed": {
    "kit": "barjiy_house",

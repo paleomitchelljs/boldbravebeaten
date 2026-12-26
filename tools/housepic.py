@@ -4,11 +4,15 @@
 # The specs are assets/world/cities.yaml `pictures`; heights are px up from the picture's foot, columns px from its left
 # (after `crop`): {src, crop: [x0, x1], door: [x0, x1], add, doorband: [a, b], wallband: [a, b], tone: [saturation, light],
 #   top, wide: [[a, b, n], ...] (n more columns from band a..b of the door, foot to `top`; fewer when negative), newdoor: {door, at: [x, height]},
-#   copy: [[x0, x1, h0, h1, to_x0], ...] (one part of the wall over another), erase: [[x0, y0, x1, y1], ...] (from the top),
+#   copy: [[x0, x1, h0, h1, to_x0, to_h0, n], ...] (one part of the wall over another; to_h0 when at another height, n times upward), erase: [[x0, y0, x1, y1], ...] (from the top),
 #   smear: [[x0, x1, h0, h1, x], ...] (each row in the colour it has at column x, or all in a colour "rrggbb": plain wall over what was there),
 #   mend: the same, once the door is in (seams), lift: n, liftband: [a, b], lintel: [x0, x1] (n rows more between the door and what is
 #   over it, from a band just above it; `lintel` when it is wider than the door), move: [[x0, x1, h0, h1, x, to_x0, a, b, n], ...]
 #   (a window taken away, wall as at column x in its place, and set at to_x0 with n columns fewer from a..b),
+#   reach: [x0, x1, h0, h1, a, b, g] (a door on steps let down to the ground: columns x0..x1 from the sill h0 up to h1 run on down to
+#   height g, the rows between from its band a..b; `foot: g` then cuts the steps), base: [[x, h], ...] (all below this line goes:
+#   a plinth, paving, grass; two points at one column make a step in it), bow: [x0, x1] (a round or many-sided house: `add` follows
+#   the curve of the wall's foot between these columns, and what overhangs beyond them is only raised),
 #   foot: n (n rows cut from its foot at the end: a step, so the walls stand on the ground), hole: "rrggbb" (the wall's colour, for holes PixelLab left in it)}
 # Nothing is cut through, and at least 8 px of wall lies between a door with its frame and any window (the user, 2026-12-26).
 # and `doors`, for any building: {src, crop: [x0, x1, h0, h1], rows: [[a, b, n], ...], cols: [[a, b, n], ...] (n lines more from a
@@ -100,7 +104,19 @@ def picture(spec, doors=None, root='.', patched=True):
     im = Image.open(os.path.join(root, spec['src'])).convert('RGBA'); im = trim(im)
     if 'crop' in spec: im = im.crop((spec['crop'][0], 0, spec['crop'][1], im.height))
     for x0, y0, x1, y1 in spec.get('erase', []): im.paste((0, 0, 0, 0), (x0, y0, x1, y1))
-    for x0, x1, h0, h1, to in spec.get('copy', []): im.paste(im.crop((x0, im.height - h1, x1, im.height - h0)), (to, im.height - h1))
+    for x0, x1, h0, h1, to, *more in spec.get('copy', []):
+        it = im.crop((x0, im.height - h1, x1, im.height - h0)); at = more[0] if more else h0
+        for k in range(more[1] if len(more) > 1 else 1): im.paste(it, (to, im.height - at - (k + 1) * (h1 - h0)))
+    if 'base' in spec:
+        B = spec['base']; q = im.load()
+        for x in range(im.width):
+            on = [(a, b) for a, b in zip(B, B[1:]) if a[0] <= x < b[0]]
+            if on: (xa, ha), (xb, hb) = on[-1]; cut = round(ha + (hb - ha) * (x - xa) / (xb - xa))
+            else: cut = B[0][1] if x < B[0][0] else B[-1][1]
+            for y in range(max(0, im.height - cut), im.height): q[x, y] = (0, 0, 0, 0)
+    if 'reach' in spec:
+        x0, x1, h0, h1, a, b, g = spec['reach']; it = im.crop((x0, im.height - h1, x1, im.height - h0))
+        im.paste(relaid(it, range(it.width), rowsof(it.load(), it.height, range(it.width), (a - h0, b - h0), h0 - g)), (x0, im.height - h1))
     w0 = im.width; im = solid(im, spec.get('hole')); W, H = im.size; px = im.load(); d0, d1 = spec['door']; add = spec.get('add', 0)
     if add:
         up = spec.get('lift', 0); l0, l1 = spec.get('lintel', [d0, d1]); wx = [x for x in range(W) if not d0 <= x < d1 and px[x, H - 20][3]]
@@ -108,9 +124,22 @@ def picture(spec, doors=None, root='.', patched=True):
         if up:                         # over the door the lift goes in above it, beside it anywhere in the wall
             lb = spec['liftband']; cut = H - lb[0]; over = rowsof(px, H, range(l0, l1), lb, up)[:cut + up]
             lr = over + rowsof(px, H, [x for x in wx if l0 <= x < l1] or wx, [spec['wallband'][0], min(spec['wallband'][1], spec['doorband'][1])], add)[cut:]; dr = over + dr[cut:]
-        out = Image.new('RGBA', (W, H + add + up)); o = out.load()
-        for y in range(H + add + up):
-            for x in range(W): o[x, y] = px[x, (dr if d0 <= x < d1 else lr if l0 <= x < l1 else wr)[y]]
+        out = Image.new('RGBA', (W, H + add + up)); o = out.load(); rise = [0] * W
+        if 'bow' in spec:              # the wall laid flat, its rows chosen there, and bent back
+            b0, b1 = spec['bow']; flat = Image.new('RGBA', (W, H)); f = flat.load()
+            for x in range(W):
+                if d0 <= x < d1: continue
+                rise[x] = next((h for h in range(H) if px[x, H - 1 - h][3]), 0) if b0 <= x < b1 else None
+                for h in range(H - (rise[x] or 0)): f[x, H - 1 - h] = px[x, H - 1 - h - (rise[x] or 0)]
+            wr = lr = rowsof(f, H, [x for x in range(b0, b1) if not d0 <= x < d1], spec['wallband'], add + up)
+        for x in range(W):
+            rows = dr if d0 <= x < d1 else lr if l0 <= x < l1 else wr
+            for y in range(H + add + up):
+                r = rise[x]
+                if r is None: v = y                                          # overhang: raised whole
+                elif not r: v = rows[y]
+                else: v = y - add - up if y + r >= H + add + up else rows[y + r] - r   # (below the foot there is nothing)
+                if 0 <= v < H: o[x, y] = px[x, v]
         im = out
     def smear(im, bits):
         px = im.load()

@@ -73,4 +73,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **Zones (the user, 2026-12-16):** ≤ 500, `docs/world/ZONES.md`. Spent 216 (balance 528).
 **EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 175 (balance 904).
 **EQ dungeons (the user, 2026-12-17):** ≤ 500, `docs/world/EQ-DUNGEONS.md`. 10 pro sets, 91 objects, 14 doors: 347 spent (balance 528 → 181). Permafrost (2026-12-18, the remainder): 3 sets, 22 objects, 97 (balance 84). Door blends: 12 inpaints, 72; 2 repaints, 12 (balance 0; 12 over the ≈157 the user set). Refill 2026-12-24.
-**Art revision (the user, 2026-12-26):** ≤ 2500, world art and tiling only (no character or NPC sprites); stop at 7500. Spent 922 (balance 9078); 1578 left for the roll-out after the Isdi pilot is seen (`ART-REVISION.md`).
+**Art revision (the user, 2026-12-26):** ≤ 2500, world art and tiling only (no character or NPC sprites); stop at 7500. Spent 1195 (balance 8805); 1305 left (`ART-REVISION.md`).
