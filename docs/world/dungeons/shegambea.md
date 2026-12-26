@@ -107,6 +107,8 @@ Target: a party of 3 at L6 can sneak 1 and 2, not storm them; at L8 clears the G
 
 New: monsters `werewolf` (tier 3), `cityDead` (2), `boneGuard` (3); goods `governor_seal`, `mother_culture`; 10 NPCs. Venril's court as `ntaba` (no `venril_court` group); Ishamar's pack as `wilds`; no `emagad` group (bounty not built).
 
+Venril (2026-12-26): in the Green Hall only at night, after the Archive is read (legend `when`).
+
 Departures: overlay 36 × 44, not 90 × 64 plus 80 × 72; seven middle walls one rubble ring. Not built: day/night (wolves hunt at night only), the Audience's regard and ranks, Pardon count and freeing the wolves, customs broken by acts (taking, arms, dusk), Marshal's duel as one-to-one, burning the gardens, Venril as a fight, Sozhozengo's quests.
 
 ## Rulings (the user, 2026-12-05: all defaults)

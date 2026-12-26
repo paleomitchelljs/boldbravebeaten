@@ -18,7 +18,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | D8 | R25 on its Rec: `xpBase` 60 → 200; a party above three splits XP (each 3 ÷ size). Hall → warrens: L3.0 → L2.0 coming in (FINDINGS "XP base 200") | rules.yaml, `World.grantXP` |
 | D9 | R22 on its Rec: the "most get up" collapse target dropped; R3 and finishing kept | — |
 | D10 | F17 closed as stale: title, creation, parley, pack, journal and standing already draw in the pixel theme (headless shots 2026-12-19); left over: parley's person card is flat beside the bevelled panels. Name anything else in P20 | — |
-| D11 | Dialogue voice pass, 2026-12-21 (the user: the draft was unreadable): every reply and greeting in `npcs.yaml` rewritten (full sentences, answers the question, names explained, one speech habit a speaker). Ids, labels, gates, flags unchanged. Small facts invented (Kasra's warden Jori, Lodge's knight, the Mourner's Ombo) are free to change. Town placeholders (`citizens.yaml`) and quest blurbs not touched | npcs |
+| D11 | Voices (the user, 2026-12-26; replaces the 2026-12-21 pass): all 131 written people, the townsfolk and every blurb rewritten (`docs/world/VOICES.md`). Ids, gates, flags unchanged. Written without the bible or `writing_style.md` (both local): small details in rumours, looks and blurbs are free to change. Venril only at night, after the Archive; not under `ntaba` on his card. `look` now shown on the parley card | npcs, voices, cities, places |
 
 ## 1. Rulings wanted (U)
 ### Magic
@@ -90,6 +90,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P15 | Editors (2026-12-16, `node tools/editor.js`): try the map and character editors; wanted: tile thumbnails in the palette, monsters placed from the map, a region (rect) copy/paste? |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
+| P26 | Voices (2026-12-26, `docs/world/VOICES.md`): read a few in play. Start with Marta (Karvar), Kasra (Barjiy), Asmshara, a gnoll, an official, Quxamba. Can you tell the people without the name? Too oblique anywhere to know where to go next? Does Venril's hour come across (quest The Audience)? |
 | P25 | Blows (the user, 2026-12-25; melee BUILD): Thrust and Swing, Quick and Powerful toggles (Z, X), Ready, the hero's slots under More (M). Play it. Calls made: a hand-and-a-half weapon swings two-handed when the off hand is free (one Swing button); a Powerful swing can't be parried, a Powerful thrust can; Quick is harder to meet, Powerful easier; Ready holds till the next beat and strikes the first foe to step into reach, unasked |
 
 ## 3. Fixes (C)

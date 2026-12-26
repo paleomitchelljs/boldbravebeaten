@@ -247,7 +247,8 @@ function build(id, T) {
       const nid = `${id.replace(/_city$/, '')}_${(++n).toString().padStart(2, '0')}_${nm.toLowerCase().replace(/[^a-z]/g, '')}`;
       const faction = R.faction && FACTIONS[R.faction] ? R.faction : undefined;
       const topics = [];
-      if (rumors.length) topics.push({ id: 'rumors', label: "What's the talk?", need: 1, kind: 'info', text: rumors[rumor++ % rumors.length] });
+      const said = each((T.talk || {})[R.title], i) || (rumors.length ? rumors[rumor++ % rumors.length] : null);
+      if (said) topics.push({ id: 'rumors', label: "What's the talk?", need: 1, kind: 'info', text: said });
       citizens[nid] = {
         // `sprite` may be a list: each head takes the next (townsfolk of three looks).
         name: nm, title: R.title, faction, sprite: ((s) => ['knight', 'rogue', 'wizard'].includes(s) ? { kind: s } : { art: s, kind: 'knight' })([].concat(R.sprite)[i % [].concat(R.sprite).length]), placeholder: true,

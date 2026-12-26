@@ -390,7 +390,7 @@ zhomelonga_22_shelevar:
   interests: []
   greeting: "They let us keep the one post here. They count every coin of it, and then they count us."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities have been pruned in ten years. One does not say that they left."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "I've paid for this stall four times this year, and it's the one stall. I have four receipts. No two of them agree, and I've been advised not to add them up."}
 zhomelonga_23_ningavi:
   name: "Ningavi"
   title: "Elder of the elves"
@@ -407,7 +407,7 @@ zhomelonga_23_ningavi:
   interests: []
   greeting: "Over the river, you are a guest. Here, a guest of guests."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wood came down as far as the second bend, once. They have another word for it now. Timber."}
 zhomelonga_24_themi:
   name: "Themi"
   title: "Elf"
@@ -424,7 +424,7 @@ zhomelonga_24_themi:
   interests: []
   greeting: "Not that name. Not on this bank."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war, and every year it is entered as weather."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread, on the bridge? I have no thread."}
 zhomelonga_25_ningaka:
   name: "Ningaka"
   title: "Elf"
@@ -441,7 +441,7 @@ zhomelonga_25_ningaka:
   interests: []
   greeting: "No. We don't cross after dark."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My aunt crossed over. On that side she is a number."}
 zhomelonga_26_wininga:
   name: "Wininga"
   title: "Elf"
@@ -458,7 +458,7 @@ zhomelonga_26_wininga:
   interests: []
   greeting: "We were here. That is all. We were here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Listen. ... No. It has stopped."}
 zhomelonga_27_miyshen:
   name: "Miyshen"
   title: "Elf"
@@ -475,7 +475,7 @@ zhomelonga_27_miyshen:
   interests: []
   greeting: "Not for sale. That was my mother's."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread has been found tied to the bridge again. It is taken down in the mornings."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One of the old trees is left. I won't say where."}
 
 isdi_01_javarro:
   name: "Javarro"
@@ -829,7 +829,7 @@ isdi_20_mueluhe:
   interests: []
   greeting: "We keep our counsel down here, and we carry no blades."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Upstream washes first and we drink after. The reeve says it's the same water. I asked him to try it."}
 isdi_21_erzihuwa:
   name: "Erzihuwa"
   title: "Tributary"
@@ -846,7 +846,7 @@ isdi_21_erzihuwa:
   interests: []
   greeting: "This is the Low Ward. The water gets to us last."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wall going up at the end of our row. Nobody's said which side of it we'll be on."}
 
 iitanii_01_markhat:
   name: "Markhat"
@@ -1217,7 +1217,7 @@ iitanii_21_yumbaga:
   interests: []
   greeting: "We keep to the Lower Ring and we pay the hearth-due. Gently with the tag, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They speared the wicker dragon late this year. The man with the spear didn't want to."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They need wicker for the dragon, every year, and we weave it. It's paid work."}
 iitanii_22_eskha:
   name: "Eskha"
   title: "Tributary"
@@ -1234,7 +1234,7 @@ iitanii_22_eskha:
   interests: []
   greeting: "Once a year they spear the wicker one, down at the river gate. We stay in, that day."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The warden of the footings buys his own candles. That's a great many candles, for damp."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My gran won't walk past the keep. She goes round by the tannery, and it's twice as far."}
 
 sozhozengo_01_sozhoze:
   name: "Sozhoze"
@@ -1359,7 +1359,7 @@ sozhozengo_07_lahu:
   interests: []
   greeting: "The Resident keeps order here. Keep yours."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The count for the quarter is short. A short count is not permitted. It has been entered as full."}
 sozhozengo_08_buhwesa:
   name: "Buhwesa"
   title: "Tally soldier"
@@ -1377,7 +1377,7 @@ sozhozengo_08_buhwesa:
   interests: []
   greeting: "That is a mask. It is to be taken off when you are speaking to me. Thank you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a man on the lagoon side selling tears of the First Slain. It's onion. It's very good onion, though."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A mask cannot be required to give its name. This has been noted, with regret."}
 sozhozengo_09_bulahaze:
   name: "Bulahaze"
   title: "Mask-maker"
@@ -1394,7 +1394,7 @@ sozhozengo_09_bulahaze:
   interests: []
   greeting: "A bargaining face, friend? Take it off when you mean to lose."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
 sozhozengo_10_muzheyo:
   name: "Muzheyo"
   title: "Mask-maker"
@@ -1411,7 +1411,7 @@ sozhozengo_10_muzheyo:
   interests: []
   greeting: "I've one here that looks exactly like you. No? That's what the last one said."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a man on the lagoon side selling tears of the First Slain. It's onion. It's very good onion, though."}
 sozhozengo_11_mulonlo:
   name: "Mulonlo"
   title: "Boatman"
@@ -1428,7 +1428,7 @@ sozhozengo_11_mulonlo:
   interests: []
   greeting: "South by the Lagoon Gate, north from the mole. Both cost, and I'm worth both."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
 sozhozengo_12_mazma:
   name: "Mazma"
   title: "Boatman"
@@ -1445,7 +1445,7 @@ sozhozengo_12_mazma:
   interests: []
   greeting: "It's a quiet water tonight. If I were you I'd tip it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say the Coil's master never tells a lie. Ask him the time, and he'll admire your shoes."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
 sozhozengo_13_buawewa:
   name: "Buawewa"
   title: "Returner"
@@ -1462,7 +1462,7 @@ sozhozengo_13_buawewa:
   interests: []
   greeting: "Every key on that wall is a house in Shegambea. Mine's the one with the bent tooth."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Queen's crown was cold, at the last swearing. They swore the contract on it anyway. I wouldn't buy that contract."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a man round asking after our keys, and he was ever so polite about it, so I told him that I'd lost mine. I'm afraid I haven't, dear."}
 sozhozengo_14_buzhedlo:
   name: "Buzhedlo"
   title: "Returner"
@@ -1479,7 +1479,7 @@ sozhozengo_14_buzhedlo:
   interests: []
   greeting: "My grandmother locked the door behind her. She was always careful. It'll be just as she left it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's buying keys. Old ones, Shegambea keys, and paying for them, too! What does he think he's going to open?"}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My cousin did go back, you know, to see about the roof, and he said he'd write once he was settled. I expect he's been kept busy."}
 sozhozengo_15_yumma:
   name: "Yumma"
   title: "Townsfolk"
@@ -1496,7 +1496,7 @@ sozhozengo_15_yumma:
   interests: []
   greeting: "Bring me news, or bring me lunch."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
 sozhozengo_16_muuzelu:
   name: "Muuzelu"
   title: "Townsfolk"
@@ -1513,7 +1513,7 @@ sozhozengo_16_muuzelu:
   interests: []
   greeting: "You've a stranger's face on. I like it. Who made it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a man on the lagoon side selling tears of the First Slain. It's onion. It's very good onion, though."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say the Coil's master never tells a lie. Ask him the time, and he'll admire your shoes."}
 sozhozengo_17_nggago:
   name: "Nggago"
   title: "Townsfolk"
@@ -1530,7 +1530,7 @@ sozhozengo_17_nggago:
   interests: []
   greeting: "I'd tell you, beloved, but then there'd be two of us poor."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Queen's crown was cold, at the last swearing. They swore the contract on it anyway. I wouldn't buy that contract."}
 sozhozengo_18_erhaze:
   name: "Erhaze"
   title: "Townsfolk"
@@ -1547,7 +1547,7 @@ sozhozengo_18_erhaze:
   interests: []
   greeting: "Is it true, what they say about you? No, don't tell me. It's better the way I heard it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's buying keys. Old ones, Shegambea keys, and paying for them, too! What does he think he's going to open?"}
 sozhozengo_19_mujungo:
   name: "Mujungo"
   title: "Townsfolk"
@@ -1564,7 +1564,7 @@ sozhozengo_19_mujungo:
   interests: []
   greeting: "Everyone here's a cousin of the Queen's. I'm quite a near one."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
 
 edhavab_01_moelorat:
   name: "Moelorat"
@@ -1741,7 +1741,7 @@ edhavab_10_buawa:
   interests: []
   greeting: "These chambers are ours, by the oldest telling there is. The doors below stay shut. That's in the telling too."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The seventh door knocked, in my great-grandfather's time. It is in the telling. The telling says not to knock back."}
 edhavab_11_naark:
   name: "Naark"
   title: "Townsfolk"
@@ -1758,7 +1758,7 @@ edhavab_11_naark:
   interests: []
   greeting: "Answer when you're asked. Quiet's an insult here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One day in the year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."}
 edhavab_12_naashra:
   name: "Naashra"
   title: "Townsfolk"
@@ -1775,7 +1775,7 @@ edhavab_12_naashra:
   interests: []
   greeting: "You said maybe. I heard you. In the Bowl that's a promise."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron rim still hangs over the Speakers' benches. Nobody's asked for it back, and nobody will say out loud why we've got it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One day in the year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
 edhavab_13_moemoglo:
   name: "Moemoglo"
   title: "Townsfolk"
@@ -1792,7 +1792,7 @@ edhavab_13_moemoglo:
   interests: []
   greeting: "Who's your father? And his? There, now I know you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay's taken a house on the south street. They want books, by the weight. Who'd sell one, and who'd want to be heard doing it?"}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron rim still hangs over the Speakers' benches. Nobody's asked for it back, and nobody will say out loud why we've got it."}
 edhavab_14_betir:
   name: "Betir"
   title: "Townsfolk"
@@ -1809,7 +1809,7 @@ edhavab_14_betir:
   interests: []
   greeting: "Don't write that down. What are you writing?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A rider came in off the glass without a horse. He spoke in the Bowl for an hour, and it's been agreed that none of us heard it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay's taken a house on the south street. They want books, by the weight. Who'd sell one, and who'd want to be heard doing it?"}
 edhavab_15_iriv:
   name: "Iriv"
   title: "Townsfolk"
@@ -1826,7 +1826,7 @@ edhavab_15_iriv:
   interests: []
   greeting: "We've never been sacked. Not once. Say it with me, it's lucky."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a promise about the river, from the year of the freeing. Nobody left alive can say it through to the end."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A rider came in off the glass without a horse. He spoke in the Bowl for an hour, and it's been agreed that none of us heard it."}
 
 insoma_01_mazhezira:
   name: "Mazhezira"
@@ -2329,7 +2329,7 @@ ixiumu_02_musa:
   interests: []
   greeting: "Salt by the thimble. It's come further than you have."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Copper's up and salt's down, three seasons running. Either somebody's buying copper or somebody's afraid of it."}
 ixiumu_03_bulalelo:
   name: "Bulalelo"
   title: "Salt trader"
@@ -2346,7 +2346,7 @@ ixiumu_03_bulalelo:
   interests: []
   greeting: "Don't sneeze. Don't sneeze!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a brother with a barge who takes a block a week off me. Lime, too. He's never once haggled, and that worries me more than if he had."}
 ixiumu_04_mazhaba:
   name: "Mazhaba"
   title: "Mourner"
@@ -2364,7 +2364,7 @@ ixiumu_04_mazhaba:
   interests: []
   greeting: "Every name on the Roll is somebody not brought home yet. Read one out. Go on, it doesn't take long."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Mourners say no salvage is ever sold. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
 ixiumu_05_muuzira:
   name: "Muuzira"
   title: "Mourner"
@@ -2382,7 +2382,7 @@ ixiumu_05_muuzira:
   interests: []
   greeting: "Whose name have you come for? Nobody's? Then borrow one of mine."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits in the Hall of Ancestors, and Grandmother Ixu does her hair, and nobody else goes in. I've heard two of them laughing."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
 ixiumu_06_lezhulu:
   name: "Lezhulu"
   title: "Host knight"
@@ -2400,7 +2400,7 @@ ixiumu_06_lezhulu:
   interests: []
   greeting: "We hold upper Ingouma one more season, and then we push down. We held it last season as well."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Host lost a captain, and then the raids got cleverer. I'm not saying anything. I'm only saying them one after the other."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Mourners say no salvage is ever sold. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."}
 ixiumu_07_zhohe:
   name: "Zhohe"
   title: "Host knight"
@@ -2418,7 +2418,7 @@ ixiumu_07_zhohe:
   interests: []
   greeting: "You there, dry-folk. Which of us looks the more senior?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "King Erengku asked the singers for the old song, the whole of it. They told him they don't have the whole of it. They'd gone quite pale."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits in the Hall of Ancestors, and Grandmother Ixu does her hair, and nobody else goes in. I've heard two of them laughing."}
 ixiumu_08_malhulu:
   name: "Malhulu"
   title: "Thunder crew"
@@ -2436,7 +2436,7 @@ ixiumu_08_malhulu:
   interests: []
   greeting: "Load, run out, stand to, stand down. Every day of my life. Nobody's ever said what at."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Host lost a captain, and then the raids got cleverer. I'm not saying anything. I'm only saying them one after the other."}
 ixiumu_09_eryo:
   name: "Eryo"
   title: "Townsfolk"
@@ -2453,7 +2453,7 @@ ixiumu_09_eryo:
   interests: []
   greeting: "Fourteen castles, all in the one wall. That's ours, with the fish on. That's my grandmother's fish."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "King Erengku asked the singers for the old song, the whole of it. They told him they don't have the whole of it. They'd gone quite pale."}
 ixiumu_10_buahulu:
   name: "Buahulu"
   title: "Townsfolk"
@@ -2470,7 +2470,7 @@ ixiumu_10_buahulu:
   interests: []
   greeting: "New-New-New-Frog-Castle. We'll stop when we get it right."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."}
 ixiumu_11_yozhuwa:
   name: "Yozhuwa"
   title: "Townsfolk"
@@ -2487,7 +2487,7 @@ ixiumu_11_yozhuwa:
   interests: []
   greeting: "Did you come on the barge? Was there anybody on it for Ixiwa?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Mourners say no salvage is ever sold. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
 ixiumu_12_monle:
   name: "Monle"
   title: "Townsfolk"
@@ -2504,7 +2504,7 @@ ixiumu_12_monle:
   interests: []
   greeting: "Boots off, boots off, that's a lily."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits in the Hall of Ancestors, and Grandmother Ixu does her hair, and nobody else goes in. I've heard two of them laughing."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
 
 moelra_01_shehat:
   name: "Shehat"
@@ -2647,7 +2647,7 @@ moelra_08_malho:
   interests: []
   greeting: "Out by the Evening bell, in by the Dawn one. My mother was born inside that wall. She says there was a lemon tree."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "You can hear their bells from here. We keep our own time. It's the same time, but it's ours."}
 moelra_09_muzlonga:
   name: "Muzlonga"
   title: "Strand dweller"
@@ -2664,7 +2664,7 @@ moelra_09_muzlonga:
   interests: []
   greeting: "We mend what they throw over. Do you need a chair?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They'll pay by the stone for anything with our carving on it. They burn it down for lime."}
 moelra_10_muezelo:
   name: "Muezelo"
   title: "Strand dweller"
@@ -2681,7 +2681,7 @@ moelra_10_muezelo:
   interests: []
   greeting: "Keep your voice down. The wall's clean, but it isn't thick."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He'd been moving it back, apparently."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a banker in my father's house. He keeps the roof up, I'll say that for him. I go by and look at the roof."}
 moelra_11_maym:
   name: "Maym"
   title: "Townsfolk"
@@ -2698,7 +2698,7 @@ moelra_11_maym:
   interests: []
   greeting: "You're a minute early. How nice."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The hulk off the mole takes passengers, and the factor there never asks for papers. I mention it so that you'll know not to."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."}
 moelra_12_mirta:
   name: "Mirta"
   title: "Townsfolk"
@@ -2715,7 +2715,7 @@ moelra_12_mirta:
   interests: []
   greeting: "We don't go down to the Strand. One hears it's quite lively."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor means to put farms at Shegambea. There were farms there before. One doesn't like to ask the Office how they got on."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."}
 moelra_13_irivro:
   name: "Irivro"
   title: "Townsfolk"
@@ -2732,4 +2732,4 @@ moelra_13_irivro:
   interests: []
   greeting: "That's the Clearer. He's pointing at where it was."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Roll of Grants is read aloud on Clearance Day, and it takes until dusk. There's a place about noon where the reader always coughs."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He'd been moving it back, apparently."}

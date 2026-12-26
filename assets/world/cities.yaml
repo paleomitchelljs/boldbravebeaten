@@ -207,6 +207,17 @@ towns:
       Foreign merchant: "A Barjiy coat and a permit pinned to it on both sides."
       Elder of the elves: "Straight-backed, in a robe mended so often that it is mostly mending."
       Elf: "Grey cloth, bare feet, and no jewellery the Court could count."
+    # What a role says when asked for the talk, in place of the town's own (an outsider's, in their own voice).
+    talk:
+      Foreign merchant:
+        - "I've paid for this stall four times this year, and it's the one stall. I have four receipts. No two of them agree, and I've been advised not to add them up."
+      Elder of the elves:
+        - "The wood came down as far as the second bend, once. They have another word for it now. Timber."
+      Elf:
+        - "Red thread, on the bridge? I have no thread."
+        - "My aunt crossed over. On that side she is a number."
+        - "Listen. ... No. It has stopped."
+        - "One of the old trees is left. I won't say where."
     rumors:
       - "The Hegemon is in good health. It was announced twice."
       - "Three cities have been pruned in ten years. One does not say that they left."
@@ -372,6 +383,10 @@ towns:
       Caravan hand: "Road dust, a coil of rope, a mule leaning on one shoulder."
       Townsfolk: "Good boots and a blue cord at the wrist, damp at the hem."
       Tributary: "A tail kept tucked in, and a hearth-tag worn where it can be seen."
+    talk:
+      Tributary:
+        - "Upstream washes first and we drink after. The reeve says it's the same water. I asked him to try it."
+        - "There's a wall going up at the end of our row. Nobody's said which side of it we'll be on."
     rumors:
       - "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."
       - "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."
@@ -518,6 +533,10 @@ towns:
       Dyer: "Red to the elbows for life."
       Townsfolk: "Red cloth, straight back, strong calves."
       Tributary: "A copper tag on the shoulder, and a hand held over it."
+    talk:
+      Tributary:
+        - "They need wicker for the dragon, every year, and we weave it. It's paid work."
+        - "My gran won't walk past the keep. She goes round by the tannery, and it's twice as far."
     rumors:
       - "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."
       - "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."
@@ -666,6 +685,13 @@ towns:
       Boatman: "A pole, a wide hat, and a song hummed instead of an answer."
       Returner: "An old iron key on a ribbon, polished with handling."
       Townsfolk: "Silk at the collar, darned at the elbow, listening to somebody else."
+    talk:
+      Tally soldier:
+        - "The count for the quarter is short. A short count is not permitted. It has been entered as full."
+        - "A mask cannot be required to give its name. This has been noted, with regret."
+      Returner:
+        - "There was a man round asking after our keys, and he was ever so polite about it, so I told him that I'd lost mine. I'm afraid I haven't, dear."
+        - "My cousin did go back, you know, to see about the roof, and he said he'd write once he was settled. I expect he's been kept busy."
     rumors:
       - "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."
       - "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."
@@ -786,6 +812,9 @@ towns:
       Voice: "A plain robe and a tongue tattooed on the palm."
       Foundation elder: "Old scales the colour of basalt, sitting very still on a door."
       Townsfolk: "Felt cap, dust, looking you straight in the eye."
+    talk:
+      Foundation elder:
+        - "The seventh door knocked, in my great-grandfather's time. It is in the telling. The telling says not to knock back."
     rumors:
       - "The Rememberers are writing down names. Dead people's names. They say the dead don't mind. I say, who asked them?"
       - "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."
@@ -1119,6 +1148,10 @@ towns:
       Host knight: "Lily-pad plate, scrubbed, and a great deal of moustache-weed."
       Thunder crew: "Powder-black to the eyes and deaf on one side."
       Townsfolk: "Lake-green, busy, dripping on your feet."
+    talk:
+      Salt trader:
+        - "Copper's up and salt's down, three seasons running. Either somebody's buying copper or somebody's afraid of it."
+        - "There's a brother with a barge who takes a block a week off me. Lime, too. He's never once haggled, and that worries me more than if he had."
     rumors:
       - "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."
       - "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."
@@ -1231,6 +1264,11 @@ towns:
       Grant farmer: "Sunburn, a good hat, a deed in the hat."
       Strand dweller: "Patched canvas, a tar-stained tail, one ear on the bells."
       Townsfolk: "Pressed linen, walking to the time of the bell."
+    talk:
+      Strand dweller:
+        - "You can hear their bells from here. We keep our own time. It's the same time, but it's ours."
+        - "They'll pay by the stone for anything with our carving on it. They burn it down for lime."
+        - "There's a banker in my father's house. He keeps the roof up, I'll say that for him. I go by and look at the roof."
     rumors:
       - "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."
       - "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."

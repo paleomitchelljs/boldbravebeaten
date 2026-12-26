@@ -3351,9 +3351,8 @@ venril_npc:
   name: Venril Sathir
   title: Beside the throne
   voice: venril
-  faction: ntaba
   sprite: {art: venril, kind: lich}
-  glyph: "👑"
+  glyph: "🌧"
   look: "You had taken him for part of the throne. A tall lizardfolk, crest worn to bare spines, seven rings tattooed dark on the throat. The rain comes through the leaves and beads on him and does not wet him."
   attrs: {WIS: 10, WIL: 10, CHA: 9, INT: 10}
   disposition: 0

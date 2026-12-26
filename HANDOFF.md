@@ -18,14 +18,14 @@ HANDOFF-to-2026-11-29.md (git history).
 000. Blows (the user, 2026-12-25; ISSUES P25, T10, N10; melee BUILD): merged to main 2026-12-25. Wait on the
    user's play. Then: the AI readies (score a Ready against a foe
    closing), a readied blow shown on the map and timeline, then a tuning pass on `CONFIG.blowModes` (`duels.js`).
-00. Dialogue: voice pass on `data/npcs.yaml` done 2026-12-21 (ISSUES D11); wait on the user's read of the guide
-   (`node tools/questguide.js`, then lualatex twice). Then, from the same review: quest completions (peaceful ends for
-   the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), blurbs, town placeholders.
+00. Voices (the user, 2026-12-26; `docs/world/VOICES.md`, ISSUES D11, P26): done; wait on the user's read. Where the bible
+   is at hand, check names and small invented details against it. Then, from the 2026-12-21 review: quest completions
+   (peaceful ends for the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), in voice.
 0. Art revision (`docs/world/ART-REVISION.md`; D1-D4 answered 2026-12-20): no temporary patches; plan only until the
    2026-12-24 refill. Then: set phase caps with the user; T1, T4, T5 (free, solid alone); G1+G2 with T2, T3, T6; V pilot
    (sizes from the door rule: door ≥ tallest hero sprite) shown before rollout; B8, W4 pilots on Isdi.
 0a. Notes done 2026-12-20 (`docs/world/NOTES.md` Built): wait on P24 (the user tries the act/read squares and auto move).
-0b. The user's review0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
+0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
    XP 200 and split, Arvir dropped, Sharjavar and Moelra re-laid, blurbs, §6 levels, 6.7 closed, R22, F17). Each is its own
    commit; revert any not wanted. P19 (cold) and P8's new lines (bobbing, phone tree/orders/reaction card, walk pad,
    fight camera) want a real browser.

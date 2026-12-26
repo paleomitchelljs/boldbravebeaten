@@ -25,6 +25,7 @@ No anchors or tags. Keys must be unique.
 | `items.yaml` | `goods` (supplies, potions, oils, keys, books, trinkets, trade goods, components) loot `tables`, spell component `components` (kinds, grades). |
 | `factions.yaml` | Who is who, allies, enemies, start standing, ranks, perks. |
 | `npcs.yaml` | People you can talk to, with topics. |
+| `voices.yaml` | Stock parley replies by people (`common` answers every key; a voice only the keys it words its own way): `warm`, `cold`, `moved`, `maybe`, `unmoved`, `blank`, `afraid`, `defiant`, `believes`, `catches`, `bought`, `enough`, `insulted`, `refused`, `unwelcome`, `locked`, each a list. Style: `docs/world/VOICES.md`. |
 | `quests.yaml` | Staged quests with rewards. |
 | `icons.yaml` (action bar) | `actions`: a bar ref (`motion:`, `action:`, `group:`, `move`) → [bitmap in `src/ui/game/icons.js`, tint]; `elements` (a spell's glyph), `schools` (its frame), `shapes` → `forms` (its colour: range, area, heal, ward, boon, bane, summon, utility; `docs/melee/ACTION-BAR.md`). A hero's `bar` (save): 10 refs. |
 | `places.yaml` | The towns and the dungeon maps. A place's `cold: n`: the cold there (rules.yaml `game.cold`; ground letters carry `cold` too). |
@@ -172,7 +173,8 @@ half inverted to enemies; `rules.yaml`). `kos` is the standing at or below which
 `perks` are shown to the player; a shop, topic or exit grants them by testing `{standing: {faction, min}}`.
 
 **A person** (`npcs.yaml`): `disposition` (−5..5), `willingness` (0..10), `courage`, `patience`, `temperament`
-(loyal, venal, moral, fearful, starstruck, provincial), `interests` (tags for the Appeal move), and `topics`:
+(loyal, venal, moral, fearful, starstruck, provincial), `interests` (tags for the Appeal move), `look` (on the parley
+card), `voice` (a key of `voices.yaml`), `says` (this person's own stock replies, same keys, used first), and `topics`:
 
 ```yaml
 - id: mill
@@ -190,7 +192,8 @@ half inverted to enemies; `rules.yaml`). `kos` is the standing at or below which
 
 **Conditions** (`requires`, `hide`, `reveal`, `done_when`, `req` on stock): `flag`, `noflag`, `item`, `gold`,
 `quest` (`id` or `id:stage`), `standing: {faction, min, max}`, `level`, `renown`, `notoriety`, `day`, `any: [...]`,
-`not: {...}`. All keys given must hold.
+`not: {...}`. All keys given must hold. A legend `npc` square takes one as `when`: the person stands there only while it
+holds, and the square is floor otherwise.
 
 **A quest** (`quests.yaml`): `stages` each with a `text` and a `done_when` condition; the last stage completes it and pays
 `reward` (`gold, xp, standing, renown, notoriety, good, flags`). `exclusive` closes the others when this one starts.
@@ -256,6 +259,7 @@ The battle view uses the same shape less the room the command pane takes (342 px
 `game.orders` is the standing orders every hero starts with for reactions (`src/game/orders.js`): `block` (`"on"`, `"off"`: quote them, YAML reads a bare on or off as a boolean), `parry` (`thrusts`, `all`, `off`), `dodge` (`unarmored`, `always`, `off`), `opportunity` (`strike`, `ask`, `off`), `ask` (`matters`, `every`, `never`) and `drop`, the chance a blow, if nothing stops it, drops the hero, from which it matters. A hero's own `orders` override them key by key.
 
 `encounters:` map an id to `{foes, flags, standing, loot, text, parley, peaceFlags, arena}` (`flags`, `standing` on a win). `wandering:` is what comes along: it interrupts a camp, and it is drawn as time passes in the place (`game.wanderers`: a check every 20 minutes, noise counted as extra minutes).
+A place's `blurb` is said in the log the first time the party comes in.
 A town has `locations` (people and services: `inn`, `shop`, `healer`, `trainer`, `bounty`) and `exits` to dungeons;
 an exit with `requires` stays hidden until the player has heard of it. A town with a `map` is walked like any place
 (its menu street is not shown): its buildings' doors are legend entries `enter {location}`, a step into one opens that
@@ -263,7 +267,8 @@ location (its people and services) and leaving it puts the party back in the doo
 `data/cities.yaml` (tools/citygen.js from `assets/world/cities.yaml`, whose comments are the reference), laid field by
 field over the town's entry here; their buildings are drawn from PixelLab building kits by tools/buildings.py, which
 writes the town tileset's props between its marks in `tilesets.yaml`. Their townsfolk are `data/citizens.yaml`
-(placeholders, merged over `npcs.yaml`); a town record with no `map` may have `at: {place, x, y}` (an overworld square, `data/outdoors.yaml` merges field by field): the town is reached there, not as a place, and an overworld legend `enter {location, town}` opens that record's location (`town` omitted: this place); `npc {npc}` puts a citizen in the streets; a person with `home: {place, location}` is among that location's people. `look` colors the first-person view; in a dungeon
+(merged over `npcs.yaml`; a town's `voice`, `greetings`, `looks`, `rumors` in the layout, the first three by role, a list
+giving one line a head; `talk` by role in place of the town's `rumors`; a person's row may name its own `voice`); a town record with no `map` may have `at: {place, x, y}` (an overworld square, `data/outdoors.yaml` merges field by field): the town is reached there, not as a place, and an overworld legend `enter {location, town}` opens that record's location (`town` omitted: this place); `npc {npc}` puts a citizen in the streets; a person with `home: {place, location}` is among that location's people. `look` colors the first-person view; in a dungeon
 it may also name a `tileset` (the map is then drawn flat from `tilesets.yaml`, at the scale of its cell size), a `ground`
 letter for its plain floor and legend squares (the temple court is grass), and `lit: true`, lit throughout (a sunlit
 court, a lamp-lit hall): no circle. Otherwise under a roof or ground the party sees its best carried light (goods

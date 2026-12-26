@@ -3,6 +3,7 @@
 ## Checks
 - `node --test`: ~2 min (2026-12-19). Not beside sims. Heap: `NODE_OPTIONS=--max-old-space-size=8192`.
 - `node tools/validate.js`.
+- `node tools/voices.js [--all | --who ids | --crd3 dir]`: how people talk, counted (`docs/world/VOICES.md`); last lines: how far peoples can be told apart.
 - `node tools/flags.js [--all|--json]`: flag audit. Read-never-set fails (test `tests/flags.test.js`); set-never-read are hooks.
 - After map changes: `node tools/pace.js` (dungeon area ≈ one day), `tools/walls.js`, `tools/diagonals.js`,
   `tools/joins.js`.
