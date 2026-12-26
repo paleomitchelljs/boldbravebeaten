@@ -667,7 +667,7 @@ dreadShaman:
   feats: {}
 venril:
   name: Venril
-  blurb: "The master of the palace, floating above its throne. The dead rise at its word."
+  blurb: "Somebody in grey, beside a chair he doesn't sit in. The dead stand up when he looks round."
   faction: ntaba
   xp: 250
   traits: {tempo: 3.5, suracayl: true}
@@ -1266,7 +1266,7 @@ fireGiantWizard:
   feats: {toughness: 1}
 fireGiantMagus:
   name: The giants' magus
-  blurb: "The oldest wizard, in a house of crystal light. Remembers when their fire daunted the hosts of other worlds."
+  blurb: "The oldest wizard, in a house of crystal light. It has forgotten more fire than the others have learned, and it knows that it has."
   faction: fire_giants
   xp: 560
   parts: {giant_blood: 2}
@@ -1928,7 +1928,7 @@ midwife:
   feats: {}
 eater:
   name: The Eater
-  blurb: "A blind white salamander longer than a riverboat, translucent, pink gills feathered like a fan. What came back of the Mother. Hunts by ripple and smell."
+  blurb: "A blind white salamander longer than a riverboat, translucent, pink gills feathered like a fan. Hunts by ripple and smell. They sang to it once, and they're a little ashamed of what answered."
   faction: wilds
   xp: 900
   tier: 5
@@ -2051,7 +2051,7 @@ ghoulPackLeader:
   feats: {}
 unslept:
   name: Unslept
-  blurb: "A drowned froglok of 1664 walking the old market at dusk as if it never ended. It ignores anyone still and silent."
+  blurb: "A drowned froglok, out marketing at dusk with an empty basket. It ignores anyone still and silent."
   faction: ingouma_drowned
   xp: 25
   tier: 2
@@ -2227,7 +2227,7 @@ deadDigger:
   keepUnarmed: true
 saltMummy:
   name: Kin salt-mummy
-  blurb: "A slayer's descendant, buried in salt eight thousand years and crusted white. Hits like a ram and breaks like glass: hammers, not blades."
+  blurb: "Somebody's grandfather, a long way back, laid in salt and crusted white. Hits like a ram and breaks like glass: hammers, not blades."
   faction: grave_cult
   xp: 70
   tier: 3
@@ -2242,7 +2242,7 @@ saltMummy:
   policy: {grappler: true}
 slayerNine:
   name: One of the Nine
-  blurb: "A slayer of the First Slain, salt-mummified in a niche beside the bones. It carries a stone spear that once killed a dragon, and it rises again at dawn."
+  blurb: "It stands in a niche beside the bones, facing them, with a stone spear. Put it down and it's back at dawn. It gave its word."
   faction: slayers_nine
   xp: 200
   tier: 4
@@ -2257,7 +2257,7 @@ slayerNine:
   feats: {}
 brineWarden:
   name: Brine warden
-  blurb: "A salt golem the Mujumbua priests set on the tomb floor: rock salt and old iron. Blades and fire do nothing to it, but a hammer splits it."
+  blurb: "Rock salt and old iron, set on the tomb floor by priests nobody prays to now. Blades and fire do nothing to it, but a hammer splits it."
   faction: slayers_nine
   xp: 140
   parts: {golem_stone: [1, 2]}
@@ -2352,7 +2352,7 @@ duneWyrm:
   feats: {}
 colonyDead:
   name: Colony dead
-  blurb: "A sarnak of Xalgoz's colony in work harness, dead since the fever of 9950, still hauling. Ignores you, until it doesn't."
+  blurb: "A sarnak in work harness, dead of a fever, still hauling. Nobody has told it to stop. Ignores you, until it doesn't."
   faction: grave_cult
   xp: 25
   parts: {bone_dust: [1, 2]}
@@ -2399,7 +2399,7 @@ shelfWight:
   feats: {}
 plagueWailer:
   name: Plague wailer
-  blurb: "A spectre of the Plague Layer: what the fevers of Keepings 9 and 10 left. Blades and hammers do half damage to it, and its wail panics the living."
+  blurb: "What a fever leaves, in a town that nobody was let out of. Blades and hammers do half damage to it, and its wail panics the living."
   faction: grave_cult
   xp: 120
   tier: 2
@@ -2415,7 +2415,7 @@ plagueWailer:
 # ---- Shegambea (docs/world/dungeons/shegambea.md): the pack, the city's dead, the bone guard.
 werewolf:
   name: Werewolf
-  blurb: "One of Ishamar's clearers, cursed in 9730: a wolf the size of a man, Emagrip steel still on a cord round its neck. Silver hurts it, and little else hurts it for long."
+  blurb: "A wolf the size of a man, with a soldier's tag still on a cord round its neck. It came here under orders. Silver hurts it, and little else hurts it for long."
   faction: wilds
   xp: 120
   tier: 3
@@ -2430,7 +2430,7 @@ werewolf:
   feats: {}
 cityDead:
   name: City dead
-  blurb: "One of Shegambea's nine thousand dead, hide gone dark and soft in the rain. Courteous, slow and frail alone, but dangerous by the streetful."
+  blurb: "A householder of Shegambea, hide gone dark and soft in the rain, sweeping the step. Courteous, slow and frail alone, but dangerous by the streetful."
   faction: grave_cult
   xp: 15
   parts: {bone_dust: [1, 2]}
@@ -2445,7 +2445,7 @@ cityDead:
   feats: {}
 boneGuard:
   name: Bone guard
-  blurb: "One of Marshal Kazhoewu's bone-knights: green-bronze scale over bones, a halberd, two hundred years at the inner gates."
+  blurb: "Green-bronze scale over bones, and a halberd. It's been on duty at the inner gates since it had eyes."
   faction: grave_cult
   xp: 90
   tier: 3
@@ -2464,7 +2464,7 @@ boneGuard:
 # ---- Ice fortress (docs/world/dungeons/ice_fortress.md): the Frost Line, the Rime clan, the giants, the White's court.
 frostBeast:
   name: Frost beast
-  blurb: "A pale lizard-hound of the Frost Line, white as the snow it hunts in, breath smoking. The bible's frost wolves, recast (Ruling 2)."
+  blurb: "A pale lizard-hound of the Frost Line, white as the snow it hunts in, breath smoking."
   faction: wilds
   xp: 40
   parts: {chokidai_hide: [0, 1]}
@@ -2539,7 +2539,7 @@ iceGoblinChampion:
   keepUnarmed: true
 iceGiant:
   name: Ice giant
-  blurb: "Blue-grey skin, white braids with icicles, fur and carved-ice armour, a mason's maul. A cold people dying in a warm world."
+  blurb: "Blue-grey skin, white braids with icicles, fur and carved-ice armour, a mason's maul. It looks at a warm day as you'd look at smoke."
   faction: ice_giants
   xp: 260
   tier: 4
@@ -2627,7 +2627,7 @@ whiteDragon:
 # ---- Drowned Ingouma areas 3-4: the king.
 quxambaKing:
   name: Quxamba, the drowned king
-  blurb: "The seventh king of Ingouma, gnawed thin by eight thousand years of hunger, a reed crown over a ghoul's skull. Courteous until the hunger rises."
+  blurb: "Gnawed thin, a reed crown over a ghoul's skull. He'll see that you're seated first. Courteous until the hunger rises."
   faction: ingouma_drowned
   xp: 600
   tier: 3
@@ -2643,7 +2643,7 @@ quxambaKing:
 # ---- Labyrinth areas 3-4: the Mother, the Patient's diggers.
 motherOfHorns:
   name: Umuze, the Mother of Horns
-  blurb: "Older than Ingouma: a vast horned shape, warm, smelling of milk and blood, filling half the Centre. She cannot cross the iron ring."
+  blurb: "A vast horned shape, warm, smelling of milk and blood, very pleased to see you. She cannot cross the iron ring."
   faction: lab_herd
   xp: 2000
   tier: 6
@@ -2658,7 +2658,7 @@ motherOfHorns:
   feats: {power_swing: 1, toughness: 4}
 patientNecromancer:
   name: Patient necromancer
-  blurb: "One of Venril's living servants, in grey, digging the Tithe Road toward the Mother's art. It speaks softly and raises what it kills."
+  blurb: "Somebody in grey, breathing, with soft hands and all the time in the world. It speaks gently and raises what it kills."
   faction: grave_cult
   xp: 120
   tier: 1

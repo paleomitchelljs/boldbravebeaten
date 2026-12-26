@@ -7,7 +7,8 @@ zhomelonga_01_muweazemu:
   faction: "hegemony_traders"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Green house-robe, a ring of numbered keys, and a slate with your name already on it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -15,9 +16,9 @@ zhomelonga_01_muweazemu:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A room within the walls is a privilege. The Court keeps a list of who sleeps where."
+  greeting: "A room within the walls is a privilege. Who sleeps where is written down, and the list is read."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
   home: {place: "zhomelonga", location: "sovereigns_rest"}
 zhomelonga_02_mugo:
   name: "Mugo"
@@ -25,7 +26,8 @@ zhomelonga_02_mugo:
   faction: "hegemony_traders"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Copper stamps on a cord, and every pile on the stall squared to the edge."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -33,16 +35,17 @@ zhomelonga_02_mugo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Copper, glass and dye from the river works, at fixed prices. The Copper Scale stamps them."
+  greeting: "Copper, glass, dye. The prices are fixed. It is not necessary to ask."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities have been pruned in ten years. One does not say that they left."}
 zhomelonga_03_suyo:
   name: "Suyo"
   title: "Stall-keeper"
   faction: "hegemony_traders"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Copper stamps on a cord, and every pile on the stall squared to the edge."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -50,16 +53,17 @@ zhomelonga_03_suyo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Copper, glass and dye from the river works, at fixed prices. The Copper Scale stamps them."
+  greeting: "Dye from the river works. This green is permitted to everyone. That green is not."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities broke away in ten years. The Court calls it a pruning."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
 zhomelonga_04_monlu:
   name: "Monlu"
   title: "Stall-keeper"
   faction: "hegemony_traders"
   sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Copper stamps on a cord, and every pile on the stall squared to the edge."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -67,16 +71,17 @@ zhomelonga_04_monlu:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Copper, glass and dye from the river works, at fixed prices. The Copper Scale stamps them."
+  greeting: "The Copper Scale has stamped it, so it is sound. If it breaks, it was sound when it was stamped."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war, and every year it is entered as weather."}
 zhomelonga_05_muehe:
   name: "Muehe"
   title: "Priest of the Fire-Tongue"
   faction: "hegemony_temple"
   sprite: {art: "dread-shaman", kind: "knight"}
   placeholder: true
-  look: "Priest of the Fire-Tongue of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Red-painted throat, a hooded brazier on a pole."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -86,14 +91,15 @@ zhomelonga_05_muehe:
   interests: []
   greeting: "There is one rite. Kneel in it, or keep walking."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
 zhomelonga_06_lasa:
   name: "Lasa"
   title: "Priest of the Fire-Tongue"
   faction: "hegemony_temple"
   sprite: {art: "dread-shaman", kind: "knight"}
   placeholder: true
-  look: "Priest of the Fire-Tongue of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Red-painted throat, a hooded brazier on a pole."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -101,16 +107,17 @@ zhomelonga_06_lasa:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "There is one rite. Kneel in it, or keep walking."
+  greeting: "There were other tongues, once. There is now this one. Kneel, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the city had this name. The Court prefers you didn't say so."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
 zhomelonga_07_malwea:
   name: "Malwea"
   title: "Scribe of the Hegemony"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-alt-purple", kind: "knight"}
   placeholder: true
-  look: "Scribe of the Hegemony of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Ink-stained claws, a folding desk, a stack of forms."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -118,16 +125,17 @@ zhomelonga_07_malwea:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Name, people, business, and the tribute your lord pays. Slowly."
+  greeting: "Name. People. Business. The tribute your lord pays. Slowly."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread has been found tied to the bridge again. It is taken down in the mornings."}
 zhomelonga_08_sozhoma:
   name: "Sozhoma"
   title: "Scribe of the Hegemony"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-alt-purple", kind: "knight"}
   placeholder: true
-  look: "Scribe of the Hegemony of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Ink-stained claws, a folding desk, a stack of forms."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -135,16 +143,17 @@ zhomelonga_08_sozhoma:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Name, people, business, and the tribute your lord pays. Slowly."
+  greeting: "That answer does not fit in the space. Please give another."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron comes in by the sea gate, and swords go out by it. Ask a smelter where they go, and he looks at his feet."}
 zhomelonga_09_muzhezira:
   name: "Muzhezira"
   title: "Gate guard"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-knight", kind: "knight"}
   placeholder: true
-  look: "Gate guard of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Lacquered green scale and a long, clean spear."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -152,16 +161,17 @@ zhomelonga_09_muzhezira:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Outsiders keep to the avenue and the market. Wander, and we ask why."
+  greeting: "Outsiders keep to the avenue and the market. Those who wander are asked why."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities broke away in ten years. The Court calls it a pruning."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the name was. That is not a thing to repeat."}
 zhomelonga_10_mulehaze:
   name: "Mulehaze"
   title: "Gate guard"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-knight", kind: "knight"}
   placeholder: true
-  look: "Gate guard of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Lacquered green scale and a long, clean spear."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -169,16 +179,17 @@ zhomelonga_10_mulehaze:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Outsiders keep to the avenue and the market. Wander, and we ask why."
+  greeting: "You are not from Migbo. Good. That will be written down."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Resident for Sozhozengo has been packing for a month. The last one packed for a month as well."}
 zhomelonga_11_esma:
   name: "Esma"
   title: "Palace guard"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-knight", kind: "knight"}
   placeholder: true
-  look: "Palace guard of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Gold on the crest and nothing at all on the face."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -186,16 +197,17 @@ zhomelonga_11_esma:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Hegemon sees no one today. Move along."
+  greeting: "The Hegemon sees no one today."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
 zhomelonga_12_mazhawele:
   name: "Mazhawele"
   title: "Palace guard"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-knight", kind: "knight"}
   placeholder: true
-  look: "Palace guard of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Gold on the crest and nothing at all on the face."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -203,16 +215,17 @@ zhomelonga_12_mazhawele:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Hegemon sees no one today. Move along."
+  greeting: "The Hegemon saw someone yesterday. You may ask that person how it went, if you can find them."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the city had this name. The Court prefers you didn't say so."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities have been pruned in ten years. One does not say that they left."}
 zhomelonga_13_buba:
   name: "Buba"
   title: "Smelter"
   faction: "hegemony_traders"
   sprite: {art: "lizardfolk-varanus", kind: "knight"}
   placeholder: true
-  look: "Smelter of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Burn-freckled to the shoulder, squinting from the furnace."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -220,16 +233,17 @@ zhomelonga_13_buba:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the slag. Copper doesn't care whose feet it lands on."
+  greeting: "Mind the slag. It goes where it likes."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
 zhomelonga_14_nggaze:
   name: "Nggaze"
   title: "Smelter"
   faction: "hegemony_traders"
   sprite: {art: "lizardfolk-varanus", kind: "knight"}
   placeholder: true
-  look: "Smelter of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Burn-freckled to the shoulder, squinting from the furnace."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -237,15 +251,16 @@ zhomelonga_14_nggaze:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the slag. Copper doesn't care whose feet it lands on."
+  greeting: "Copper for the roofs, copper for the ships, copper to be buried with. Who gets which is decided upstairs."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war, and every year it is entered as weather."}
 zhomelonga_15_buzhedba:
   name: "Buzhedba"
   title: "Sailor"
   sprite: {art: "lizardfolk-varanus-black", kind: "knight"}
   placeholder: true
-  look: "Sailor of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Salt-bleached scales, and a knife worn at the back."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -253,15 +268,16 @@ zhomelonga_15_buzhedba:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Off the open sea a week ago. The Hegemony's ships go where others' won't."
+  greeting: "A week off the open sea, and the ground still goes up and down. Is it meant to?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities broke away in ten years. The Court calls it a pruning."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
 zhomelonga_16_buawelo:
   name: "Buawelo"
   title: "Sailor"
   sprite: {art: "lizardfolk-varanus-black", kind: "knight"}
   placeholder: true
-  look: "Sailor of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Salt-bleached scales, and a knife worn at the back."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -269,15 +285,16 @@ zhomelonga_16_buawelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Off the open sea a week ago. The Hegemony's ships go where others' won't."
+  greeting: "There is a line on the chart where the other ships turn round. We have orders for the other side of it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
 zhomelonga_17_eyanzemu:
   name: "Eyanzemu"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -285,15 +302,16 @@ zhomelonga_17_eyanzemu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You're not from a tribute city. I can tell by the way you look at the pyramid."
+  greeting: "You are not from a tribute city. It is how you look at the pyramid."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread has been found tied to the bridge again. It is taken down in the mornings."}
 zhomelonga_18_muleyanzha:
   name: "Muleyanzha"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -301,15 +319,16 @@ zhomelonga_18_muleyanzha:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You're not from a tribute city. I can tell by the way you look at the pyramid."
+  greeting: "Do not point at it, please. One does not point."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the city had this name. The Court prefers you didn't say so."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron comes in by the sea gate, and swords go out by it. Ask a smelter where they go, and he looks at his feet."}
 zhomelonga_19_mazjungo:
   name: "Mazjungo"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -317,15 +336,16 @@ zhomelonga_19_mazjungo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You're not from a tribute city. I can tell by the way you look at the pyramid."
+  greeting: "My grandfather was moved here from Shegambea. He was very well treated. He always said so, and he always looked at the door first."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the name was. That is not a thing to repeat."}
 zhomelonga_20_yumbawele:
   name: "Yumbawele"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -333,15 +353,16 @@ zhomelonga_20_yumbawele:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You're not from a tribute city. I can tell by the way you look at the pyramid."
+  greeting: "You may sit. That step is for sitting. That one is not."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Resident for Sozhozengo has been packing for a month. The last one packed for a month as well."}
 zhomelonga_21_muwealo:
   name: "Muwealo"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -349,16 +370,17 @@ zhomelonga_21_muwealo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You're not from a tribute city. I can tell by the way you look at the pyramid."
+  greeting: "Is it true that in Karvar anyone may speak to anyone?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities broke away in ten years. The Court calls it a pruning."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
 zhomelonga_22_shelevar:
   name: "Shelevar"
   title: "Foreign merchant"
   faction: "hegemony_traders"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Foreign merchant of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "A Barjiy coat and a permit pinned to it on both sides."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -366,15 +388,16 @@ zhomelonga_22_shelevar:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "They let us keep a post here, and they count every coin of it."
+  greeting: "They let us keep the one post here. They count every coin of it, and then they count us."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities have been pruned in ten years. One does not say that they left."}
 zhomelonga_23_ningavi:
   name: "Ningavi"
   title: "Elder of the elves"
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
-  look: "Elder of the elves of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "elf"
+  look: "Straight-backed, in a robe mended so often that it is mostly mending."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -382,15 +405,16 @@ zhomelonga_23_ningavi:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Across the river you are a guest. Here you are a guest of guests."
+  greeting: "Over the river, you are a guest. Here, a guest of guests."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
 zhomelonga_24_themi:
   name: "Themi"
   title: "Elf"
   sprite: {art: "hegemony-elf", kind: "knight"}
   placeholder: true
-  look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "elf"
+  look: "Grey cloth, bare feet, and no jewellery the Court could count."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -398,15 +422,16 @@ zhomelonga_24_themi:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We were here when this was another name. We keep to our side of the water."
+  greeting: "Not that name. Not on this bank."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the city had this name. The Court prefers you didn't say so."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war, and every year it is entered as weather."}
 zhomelonga_25_ningaka:
   name: "Ningaka"
   title: "Elf"
   sprite: {art: "hegemony-elf", kind: "knight"}
   placeholder: true
-  look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "elf"
+  look: "Grey cloth, bare feet, and no jewellery the Court could count."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -414,15 +439,16 @@ zhomelonga_25_ningaka:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We were here when this was another name. We keep to our side of the water."
+  greeting: "No. We don't cross after dark."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
 zhomelonga_26_wininga:
   name: "Wininga"
   title: "Elf"
   sprite: {art: "hegemony-elf", kind: "knight"}
   placeholder: true
-  look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "elf"
+  look: "Grey cloth, bare feet, and no jewellery the Court could count."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -430,15 +456,16 @@ zhomelonga_26_wininga:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We were here when this was another name. We keep to our side of the water."
+  greeting: "We were here. That is all. We were here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
 zhomelonga_27_miyshen:
   name: "Miyshen"
   title: "Elf"
   sprite: {art: "hegemony-elf", kind: "knight"}
   placeholder: true
-  look: "Elf of Zhomelonga. (A placeholder: tools/citygen.js.)"
+  voice: "elf"
+  look: "Grey cloth, bare feet, and no jewellery the Court could count."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -446,9 +473,9 @@ zhomelonga_27_miyshen:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We were here when this was another name. We keep to our side of the water."
+  greeting: "Not for sale. That was my mother's."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities broke away in ten years. The Court calls it a pruning."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread has been found tied to the bridge again. It is taken down in the mornings."}
 
 isdi_01_javarro:
   name: "Javarro"
@@ -456,7 +483,8 @@ isdi_01_javarro:
   faction: "barjiy_guild"
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Sleeves rolled, a cloth over one arm, a clean cup in each hand."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -464,9 +492,9 @@ isdi_01_javarro:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Your cup, friend. Pour the last of it in the runnel, or I'll think my water foul."
+  greeting: "Your cup, friend. Pour the last of it in the runnel, or I'll think you thought my water foul."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
   home: {place: "isdi", location: "iron_crown"}
 isdi_02_taratva:
   name: "Taratva"
@@ -474,7 +502,8 @@ isdi_02_taratva:
   faction: "barjiy_guild"
   sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Grey wool to the chin, and a tally cut into the edge of the board."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -482,16 +511,17 @@ isdi_02_taratva:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
+  greeting: "Grey wool, and it's been counted twice. Once by me and once by the sheep."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
 isdi_03_majatir:
   name: "Majatir"
   title: "Stall-keeper"
   faction: "barjiy_guild"
   sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Grey wool to the chin, and a tally cut into the edge of the board."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -499,16 +529,17 @@ isdi_03_majatir:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
+  greeting: "Blue dye, river blue. It'll outlast the coat and whoever's in it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
 isdi_04_jomezil:
   name: "Jomezil"
   title: "Stall-keeper"
   faction: "barjiy_guild"
   sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Grey wool to the chin, and a tally cut into the edge of the board."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -516,16 +547,17 @@ isdi_04_jomezil:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
+  greeting: "Glass, all sound. Knock on it. If it sings you pay me, and if it cracks you pay me as well."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The King sends the Hegemony a gift every year. It's a funny thing, but it's the same weight every year."}
 isdi_05_jatir:
   name: "Jatir"
   title: "Priest of the Rite"
   faction: "barjiy_cathedral"
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
-  look: "Priest of the Rite of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Bare feet in the runnel, blue to the ankles."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -533,16 +565,17 @@ isdi_05_jatir:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Water that runs is clean. Stand where it runs and be heard."
+  greeting: "Water that runs is clean. Stand where it runs and say it there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
 isdi_06_majah:
   name: "Majah"
   title: "Priest of the Rite"
   faction: "barjiy_cathedral"
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
-  look: "Priest of the Rite of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Bare feet in the runnel, blue to the ankles."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -550,16 +583,17 @@ isdi_06_majah:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Water that runs is clean. Stand where it runs and be heard."
+  greeting: "Have you said what you came to say? Then let it go down the river, and don't follow it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
 isdi_07_aratm:
   name: "Aratm"
   title: "Watchman"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
   placeholder: true
-  look: "Watchman of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Blue-grey coat, a cudgel, a bunch of cut cords at the belt."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -569,14 +603,15 @@ isdi_07_aratm:
   interests: []
   greeting: "Your sponsor, stranger. And your cord."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. If yours did, tip it out, and don't look in it first."}
 isdi_08_shelelo:
   name: "Shelelo"
   title: "Watchman"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
   placeholder: true
-  look: "Watchman of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Blue-grey coat, a cudgel, a bunch of cut cords at the belt."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -584,16 +619,17 @@ isdi_08_shelelo:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Your sponsor, stranger. And your cord."
+  greeting: "That cord's Counting House blue. Do they know how far you've walked on it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a light on the old mole at Omomi again. We've had no boats in from there since."}
 isdi_09_kasm:
   name: "Kasm"
   title: "Man-at-arms"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
   placeholder: true
-  look: "Man-at-arms of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Mail under wool, a spear with a blue ribbon on it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -601,16 +637,17 @@ isdi_09_kasm:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Spearhouse is closed to strangers. State your business or go down."
+  greeting: "The Spearhouse is shut to strangers. Say your business, or go down."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assayer has his scale tested every spring, with everyone looking. My cousin would like to test it in the autumn."}
 isdi_10_enmogra:
   name: "Enmogra"
   title: "Man-at-arms"
   faction: "barjiy_crown"
   sprite: {art: "barjiy-guard", kind: "knight"}
   placeholder: true
-  look: "Man-at-arms of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Mail under wool, a spear with a blue ribbon on it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -618,16 +655,17 @@ isdi_10_enmogra:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Spearhouse is closed to strangers. State your business or go down."
+  greeting: "My brother went up the pass with the levy. You didn't meet a levy, did you, on your way?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
 isdi_11_jamrat:
   name: "Jamrat"
   title: "Smith"
   faction: "barjiy_guild"
   sprite: {art: "smith", kind: "knight"}
   placeholder: true
-  look: "Smith of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Leather to the knees and steam coming off both arms."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -635,16 +673,17 @@ isdi_11_jamrat:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Iron and some steel. Cold work in a cold city."
+  greeting: "Iron, and some steel, and a fire you're welcome to stand by for as long as you're buying."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
 isdi_12_farvar:
   name: "Farvar"
   title: "Smith"
   faction: "barjiy_guild"
   sprite: {art: "smith", kind: "knight"}
   placeholder: true
-  look: "Smith of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Leather to the knees and steam coming off both arms."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -652,15 +691,16 @@ isdi_12_farvar:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Iron and some steel. Cold work in a cold city."
+  greeting: "Shut the door. Cold hands make bad rivets."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
 isdi_13_mark:
   name: "Mark"
   title: "Caravan hand"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Caravan hand of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Road dust, a coil of rope, a mule leaning on one shoulder."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -668,15 +708,16 @@ isdi_13_mark:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every road north leaves from this yard. Sharjavar in ten days, if the pass holds."
+  greeting: "Every road north goes out by this yard. Sharjavar in ten days, if the pass holds. Eleven, if you get my mule."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The King sends the Hegemony a gift every year. It's a funny thing, but it's the same weight every year."}
 isdi_14_aram:
   name: "Aram"
   title: "Caravan hand"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Caravan hand of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Road dust, a coil of rope, a mule leaning on one shoulder."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -684,15 +725,16 @@ isdi_14_aram:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every road north leaves from this yard. Sharjavar in ten days, if the pass holds."
+  greeting: "If you're stopping at Mir Well, don't play cards there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
 isdi_15_moelozil:
   name: "Moelozil"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Good boots and a blue cord at the wrist, damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -700,15 +742,16 @@ isdi_15_moelozil:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  greeting: "Step over the runnel. Over it. You'll learn."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
 isdi_16_moelom:
   name: "Moelom"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Good boots and a blue cord at the wrist, damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -716,15 +759,16 @@ isdi_16_moelom:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  greeting: "Twenty years the river's been good to us. My mother keeps a boat in the loft."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. If yours did, tip it out, and don't look in it first."}
 isdi_17_mirzil:
   name: "Mirzil"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Good boots and a blue cord at the wrist, damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -732,15 +776,16 @@ isdi_17_mirzil:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  greeting: "Those are the Duelling Steps. They're washed every morning, needed or not."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. Only one needed the river after."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a light on the old mole at Omomi again. We've had no boats in from there since."}
 isdi_18_naarme:
   name: "Naarme"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Good boots and a blue cord at the wrist, damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -748,15 +793,16 @@ isdi_18_naarme:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  greeting: "You've walked a long way to be this cold."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House sponsors strangers for a fee. The fee is the smaller debt."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assayer has his scale tested every spring, with everyone looking. My cousin would like to test it in the autumn."}
 isdi_19_kaslo:
   name: "Kaslo"
   title: "Townsfolk"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "Good boots and a blue cord at the wrist, damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -764,15 +810,16 @@ isdi_19_kaslo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You step over the runnel, you don't stand in it. You'll learn."
+  greeting: "If the Counting House pours you a cup, ask who's paying for the water."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Barjiy pays the Hegemony its tribute and calls it a gift."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
 isdi_20_mueluhe:
   name: "Mueluhe"
   title: "Tributary"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Tributary of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "saltpans"
+  look: "A tail kept tucked in, and a hearth-tag worn where it can be seen."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -780,15 +827,16 @@ isdi_20_mueluhe:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "The Low Ward keeps its counsel. We carry no blades here."
+  greeting: "We keep our counsel down here, and we carry no blades."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. Check your cup."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
 isdi_21_erzihuwa:
   name: "Erzihuwa"
   title: "Tributary"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Tributary of Isdi. (A placeholder: tools/citygen.js.)"
+  voice: "saltpans"
+  look: "A tail kept tucked in, and a hearth-tag worn where it can be seen."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -796,9 +844,9 @@ isdi_21_erzihuwa:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "The Low Ward keeps its counsel. We carry no blades here."
+  greeting: "This is the Low Ward. The water gets to us last."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river has risen every spring for twenty years. The Cantors call it favour."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
 
 iitanii_01_markhat:
   name: "Markhat"
@@ -806,7 +854,8 @@ iitanii_01_markhat:
   faction: "iitanii_traders"
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Arms folded, a rack of other people's swords behind."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -814,9 +863,9 @@ iitanii_01_markhat:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
+  greeting: "A copper tag on your shoulder and your blade by the door. If it's longer than your forearm, it stays there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."}
   home: {place: "iitanii", location: "broken_yoke"}
 iitanii_02_maylo:
   name: "Maylo"
@@ -824,7 +873,8 @@ iitanii_02_maylo:
   faction: "iitanii_traders"
   sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red to the wrists, chin up."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -832,16 +882,17 @@ iitanii_02_maylo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Iitanii red by the length. Bone-white costs more because it takes more work."
+  greeting: "Iitanii red, by the length. You'll see cheaper. You'll see it run, too."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."}
 iitanii_03_sarmro:
   name: "Sarmro"
   title: "Stall-keeper"
   faction: "iitanii_traders"
   sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red to the wrists, chin up."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -849,16 +900,17 @@ iitanii_03_sarmro:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Iitanii red by the length. Bone-white costs more because it takes more work."
+  greeting: "Bone-white. That's ten washings. Don't touch it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's buyers in the Lower Ring asking after bones. Good manners and no names. The militia walked one of them to the gate, and he thanked them for it."}
 iitanii_04_mayzil:
   name: "Mayzil"
   title: "Stall-keeper"
   faction: "iitanii_traders"
   sprite: {art: "stall-keeper", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red to the wrists, chin up."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -866,16 +918,17 @@ iitanii_04_mayzil:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Iitanii red by the length. Bone-white costs more because it takes more work."
+  greeting: "I don't haggle. My father didn't haggle, and there were two hundred at his funeral."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall's not finished on the plain side, and it never was. Ask a mason why, and he'll tell you he's only just started."}
 iitanii_05_naarm:
   name: "Naarm"
   title: "Chaplain of the Watch"
   faction: "iitanii_chapel"
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
-  look: "Chaplain of the Watch of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Nine small spear-heads on a cord, worn smooth."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -883,16 +936,17 @@ iitanii_05_naarm:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "We name the Nine at supper. Name them, or keep your hearth to yourself."
+  greeting: "We name the Nine at supper. Can you? All of them? Then you're a guest, and not a stray."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They speared the wicker dragon late this year. The man with the spear didn't want to."}
 iitanii_06_enmog:
   name: "Enmog"
   title: "Militia guard"
   faction: "iitanii_militia"
   sprite: {art: "iitanii-militia", kind: "knight"}
   placeholder: true
-  look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "A patched red tabard and tired eyes."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -900,16 +954,17 @@ iitanii_06_enmog:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "State your writ, outlander. Thirty days, then a citizen's sponsor."
+  greeting: "Writ. You've thirty days, outlander, and then it's a citizen's word or the gate."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The warden of the footings buys his own candles. That's a great many candles, for damp."}
 iitanii_07_naashjare:
   name: "Naashjare"
   title: "Militia guard"
   faction: "iitanii_militia"
   sprite: {art: "iitanii-militia", kind: "knight"}
   placeholder: true
-  look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "A patched red tabard and tired eyes."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -917,16 +972,17 @@ iitanii_07_naashjare:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "State your writ, outlander. Thirty days, then a citizen's sponsor."
+  greeting: "That tag goes on the shoulder. The shoulder. Are you ashamed of it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two brothers fought in the Yard over which of them was the elder. There was a sister. It was her."}
 iitanii_08_jora:
   name: "Jora"
   title: "Militia guard"
   faction: "iitanii_militia"
   sprite: {art: "iitanii-militia", kind: "knight"}
   placeholder: true
-  look: "Militia guard of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "A patched red tabard and tired eyes."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -934,16 +990,17 @@ iitanii_08_jora:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "State your writ, outlander. Thirty days, then a citizen's sponsor."
+  greeting: "We're not the knights. We're the ones who are awake."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemony sent an envoy to admire the dye works. He asked to be shown the cellars."}
 iitanii_09_arom:
   name: "Arom"
   title: "Knight of the Crown Ring"
   faction: "iitanii_militia"
   sprite: {art: "crown-ring-knight", kind: "knight"}
   placeholder: true
-  look: "Knight of the Crown Ring of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Polished plate, bone-white cloak, looking over your head."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -951,16 +1008,17 @@ iitanii_09_arom:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Crown Ring is for citizens. Turn back down the stairs."
+  greeting: "The Crown Ring is for citizens. Those stairs go down as well."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."}
 iitanii_10_ishatri:
   name: "Ishatri"
   title: "Knight of the Crown Ring"
   faction: "iitanii_militia"
   sprite: {art: "crown-ring-knight", kind: "knight"}
   placeholder: true
-  look: "Knight of the Crown Ring of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Polished plate, bone-white cloak, looking over your head."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -968,16 +1026,17 @@ iitanii_10_ishatri:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Crown Ring is for citizens. Turn back down the stairs."
+  greeting: "You can see the keep from there. That's as near as anyone needs to be."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."}
 iitanii_11_shammoglo:
   name: "Shammoglo"
   title: "Duellist"
   faction: "iitanii_militia"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Duellist of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "A thin sword, a thin scar, and very good gloves."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -985,16 +1044,17 @@ iitanii_11_shammoglo:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We settle insults in the Yard before the honour court. Refusing is the only shame."
+  greeting: "If you've an insult to settle, the Yard's at dawn. If you haven't, what are you looking at?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's buyers in the Lower Ring asking after bones. Good manners and no names. The militia walked one of them to the gate, and he thanked them for it."}
 iitanii_12_jammri:
   name: "Jammri"
   title: "Duellist"
   faction: "iitanii_militia"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Duellist of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "A thin sword, a thin scar, and very good gloves."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1002,15 +1062,16 @@ iitanii_12_jammri:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We settle insults in the Yard before the honour court. Refusing is the only shame."
+  greeting: "I've fought eleven. I liked nine of them."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall's not finished on the plain side, and it never was. Ask a mason why, and he'll tell you he's only just started."}
 iitanii_13_mirhat:
   name: "Mirhat"
   title: "Smith"
   sprite: {art: "smith", kind: "knight"}
   placeholder: true
-  look: "Smith of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Soot, sweat, and a hammer older than the forge."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1018,15 +1079,16 @@ iitanii_13_mirhat:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Basic arms, patched armor. The good iron goes up the hill."
+  greeting: "Plain arms, patched armour. The good iron goes up the hill, and I take no pleasure in telling you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They speared the wicker dragon late this year. The man with the spear didn't want to."}
 iitanii_14_jammh:
   name: "Jammh"
   title: "Dyer"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Dyer of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red to the elbows for life."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1034,15 +1096,16 @@ iitanii_14_jammh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the vats. The red does not wash off, and it is what people know us for."
+  greeting: "Mind the vats. It doesn't wash off, and then you're one of us."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The warden of the footings buys his own candles. That's a great many candles, for damp."}
 iitanii_15_jammzil:
   name: "Jammzil"
   title: "Dyer"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Dyer of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red to the elbows for life."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1050,15 +1113,16 @@ iitanii_15_jammzil:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the vats. The red does not wash off, and it is what people know us for."
+  greeting: "Look at these hands. My grandfather was buried with hands like these."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two brothers fought in the Yard over which of them was the elder. There was a sister. It was her."}
 iitanii_16_itir:
   name: "Itir"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red cloth, straight back, strong calves."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1066,15 +1130,16 @@ iitanii_16_itir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every street here is a stair. You get used to the knees."
+  greeting: "Every street here's a stair. You get the knees for it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemony sent an envoy to admire the dye works. He asked to be shown the cellars."}
 iitanii_17_belo:
   name: "Belo"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red cloth, straight back, strong calves."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1082,15 +1147,16 @@ iitanii_17_belo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every street here is a stair. You get used to the knees."
+  greeting: "You've come to see the skull. You can't."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."}
 iitanii_18_ishattir:
   name: "Ishattir"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red cloth, straight back, strong calves."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1098,15 +1164,16 @@ iitanii_18_ishattir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every street here is a stair. You get used to the knees."
+  greeting: "I called you outlander because you are one. When I mean it badly, you'll know."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Everyone wants the bones. Nobody says why out loud."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."}
 iitanii_19_naarva:
   name: "Naarva"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red cloth, straight back, strong calves."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1114,15 +1181,16 @@ iitanii_19_naarva:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every street here is a stair. You get used to the knees."
+  greeting: "We built on it because it was there. Where would you have built?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall was never finished on the plain side. Ask the militia why."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's buyers in the Lower Ring asking after bones. Good manners and no names. The militia walked one of them to the gate, and he thanked them for it."}
 iitanii_20_sarmlo:
   name: "Sarmlo"
   title: "Townsfolk"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "iitanii"
+  look: "Red cloth, straight back, strong calves."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1130,15 +1198,16 @@ iitanii_20_sarmlo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every street here is a stair. You get used to the knees."
+  greeting: "My boy wants to be a duellist and his mother wants him to be a dyer. They're meeting at dawn."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every year we spear a wicker dragon at the river gate. This year it was late."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall's not finished on the plain side, and it never was. Ask a mason why, and he'll tell you he's only just started."}
 iitanii_21_yumbaga:
   name: "Yumbaga"
   title: "Tributary"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Tributary of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "saltpans"
+  look: "A copper tag on the shoulder, and a hand held over it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1146,15 +1215,16 @@ iitanii_21_yumbaga:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
+  greeting: "We keep to the Lower Ring and we pay the hearth-due. Gently with the tag, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say a dragon's skull sits in the keep's footings."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They speared the wicker dragon late this year. The man with the spear didn't want to."}
 iitanii_22_eskha:
   name: "Eskha"
   title: "Tributary"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Tributary of Iitanii. (A placeholder: tools/citygen.js.)"
+  voice: "saltpans"
+  look: "A copper tag on the shoulder, and a hand held over it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1162,9 +1232,9 @@ iitanii_22_eskha:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
+  greeting: "Once a year they spear the wicker one, down at the river gate. We stay in, that day."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you break into a house five thousand years old."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The warden of the footings buys his own candles. That's a great many candles, for damp."}
 
 sozhozengo_01_sozhoze:
   name: "Sozhoze"
@@ -1172,7 +1242,8 @@ sozhozengo_01_sozhoze:
   faction: "sozhozengo_crown"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Three shawls, five rings, one eyebrow."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1180,16 +1251,17 @@ sozhozengo_01_sozhoze:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A mat, a meal from the barge, and the night bell's hour. Humans out before it rings."
+  greeting: "A mat, a meal off the barge, and for you, my treasure, the good mat. The night bell's for humans. Be in before it, and I never saw you late."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
   home: {place: "sozhozengo", location: "sozhozengo_inn"}
 sozhozengo_02_buaweho:
   name: "Buaweho"
   title: "Stall-keeper"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Beads to the elbow, and a hand already on your sleeve."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1197,15 +1269,16 @@ sozhozengo_02_buaweho:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "First price is an insult. Make me a second."
+  greeting: "First price is an insult. Go on, insult me."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
 sozhozengo_03_sozhozema:
   name: "Sozhozema"
   title: "Stall-keeper"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Beads to the elbow, and a hand already on your sleeve."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1213,15 +1286,16 @@ sozhozengo_03_sozhozema:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "First price is an insult. Make me a second."
+  greeting: "Look at those eyes, and in this light! For those eyes, nine. For the rest of you, twelve."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
 sozhozengo_04_munyolo:
   name: "Munyolo"
   title: "Stall-keeper"
   sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
-  look: "Stall-keeper of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Beads to the elbow, and a hand already on your sleeve."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1229,16 +1303,17 @@ sozhozengo_04_munyolo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "First price is an insult. Make me a second."
+  greeting: "It fell off a royal barge, and I happened to be standing under it, and now here you are."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say the Coil's master never tells a lie. Ask him the time, and he'll admire your shoes."}
 sozhozengo_05_zhole:
   name: "Zhole"
   title: "Masked Hundred"
   faction: "sozhozengo_crown"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Masked Hundred of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "A smiling lacquer mask above a very plain sword."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1246,16 +1321,17 @@ sozhozengo_05_zhole:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The palace is the Queen's. Your business is the Crown's stalls."
+  greeting: "The palace is the Queen's. The stalls are the Crown's. You're standing on the line, friend, and it's a thin one."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coil's master never lies. He just never answers the question you asked."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Queen's crown was cold, at the last swearing. They swore the contract on it anyway. I wouldn't buy that contract."}
 sozhozengo_06_thawama:
   name: "Thawama"
   title: "Masked Hundred"
   faction: "sozhozengo_crown"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Masked Hundred of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "A smiling lacquer mask above a very plain sword."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1263,16 +1339,17 @@ sozhozengo_06_thawama:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The palace is the Queen's. Your business is the Crown's stalls."
+  greeting: "(The mask is smiling.) Business?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's buying keys. Old ones, Shegambea keys, and paying for them, too! What does he think he's going to open?"}
 sozhozengo_07_lahu:
   name: "Lahu"
   title: "Tally soldier"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Tally soldier of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Hegemony green, sweating, counting something under the breath."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1282,14 +1359,15 @@ sozhozengo_07_lahu:
   interests: []
   greeting: "The Resident keeps order here. Keep yours."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
 sozhozengo_08_buhwesa:
   name: "Buhwesa"
   title: "Tally soldier"
   faction: "hegemony_court"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Tally soldier of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "hegemony"
+  look: "Hegemony green, sweating, counting something under the breath."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1297,15 +1375,16 @@ sozhozengo_08_buhwesa:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Resident keeps order here. Keep yours."
+  greeting: "That is a mask. It is to be taken off when you are speaking to me. Thank you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a man on the lagoon side selling tears of the First Slain. It's onion. It's very good onion, though."}
 sozhozengo_09_bulahaze:
   name: "Bulahaze"
   title: "Mask-maker"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Mask-maker of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "A bare face among forty painted ones, harder to read than any of them."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1313,15 +1392,16 @@ sozhozengo_09_bulahaze:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A bargaining face, friend? Take it off only when you mean to lose."
+  greeting: "A bargaining face, friend? Take it off when you mean to lose."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
 sozhozengo_10_muzheyo:
   name: "Muzheyo"
   title: "Mask-maker"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Mask-maker of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "A bare face among forty painted ones, harder to read than any of them."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1329,15 +1409,16 @@ sozhozengo_10_muzheyo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A bargaining face, friend? Take it off only when you mean to lose."
+  greeting: "I've one here that looks exactly like you. No? That's what the last one said."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coil's master never lies. He just never answers the question you asked."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
 sozhozengo_11_mulonlo:
   name: "Mulonlo"
   title: "Boatman"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Boatman of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "A pole, a wide hat, and a song hummed instead of an answer."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1345,15 +1426,16 @@ sozhozengo_11_mulonlo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Barge south at the Lagoon Gate, ship north from the mole. Both cost."
+  greeting: "South by the Lagoon Gate, north from the mole. Both cost, and I'm worth both."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
 sozhozengo_12_mazma:
   name: "Mazma"
   title: "Boatman"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Boatman of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "A pole, a wide hat, and a song hummed instead of an answer."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1361,15 +1443,16 @@ sozhozengo_12_mazma:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Barge south at the Lagoon Gate, ship north from the mole. Both cost."
+  greeting: "It's a quiet water tonight. If I were you I'd tip it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say the Coil's master never tells a lie. Ask him the time, and he'll admire your shoes."}
 sozhozengo_13_buawewa:
   name: "Buawewa"
   title: "Returner"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Returner of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "hospice"
+  look: "An old iron key on a ribbon, polished with handling."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1377,15 +1460,16 @@ sozhozengo_13_buawewa:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Every key on the wall is a house in Shegambea. We will open them."
+  greeting: "Every key on that wall is a house in Shegambea. Mine's the one with the bent tooth."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Queen's crown was cold, at the last swearing. They swore the contract on it anyway. I wouldn't buy that contract."}
 sozhozengo_14_buzhedlo:
   name: "Buzhedlo"
   title: "Returner"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Returner of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "hospice"
+  look: "An old iron key on a ribbon, polished with handling."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1393,15 +1477,16 @@ sozhozengo_14_buzhedlo:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Every key on the wall is a house in Shegambea. We will open them."
+  greeting: "My grandmother locked the door behind her. She was always careful. It'll be just as she left it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's buying keys. Old ones, Shegambea keys, and paying for them, too! What does he think he's going to open?"}
 sozhozengo_15_yumma:
   name: "Yumma"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Silk at the collar, darned at the elbow, listening to somebody else."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1409,15 +1494,16 @@ sozhozengo_15_yumma:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  greeting: "Bring me news, or bring me lunch."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coil's master never lies. He just never answers the question you asked."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
 sozhozengo_16_muuzelu:
   name: "Muuzelu"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Silk at the collar, darned at the elbow, listening to somebody else."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1425,15 +1511,16 @@ sozhozengo_16_muuzelu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  greeting: "You've a stranger's face on. I like it. Who made it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a man on the lagoon side selling tears of the First Slain. It's onion. It's very good onion, though."}
 sozhozengo_17_nggago:
   name: "Nggago"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Silk at the collar, darned at the elbow, listening to somebody else."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1441,15 +1528,16 @@ sozhozengo_17_nggago:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  greeting: "I'd tell you, beloved, but then there'd be two of us poor."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident under-reports the tribute. Ask why the Assay pays him."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
 sozhozengo_18_erhaze:
   name: "Erhaze"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Silk at the collar, darned at the elbow, listening to somebody else."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1457,15 +1545,16 @@ sozhozengo_18_erhaze:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  greeting: "Is it true, what they say about you? No, don't tell me. It's better the way I heard it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
 sozhozengo_19_mujungo:
   name: "Mujungo"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Sozhozengo. (A placeholder: tools/citygen.js.)"
+  voice: "sozhozengo"
+  look: "Silk at the collar, darned at the elbow, listening to somebody else."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1473,16 +1562,17 @@ sozhozengo_19_mujungo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Bring news or don't bother coming in. Gossip is the second coin."
+  greeting: "Everyone here's a cousin of the Queen's. I'm quite a near one."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. Lend nothing that night."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
 
 edhavab_01_moelorat:
   name: "Moelorat"
   title: "Innkeeper"
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "A big voice in a small room, both hands moving."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1490,16 +1580,17 @@ edhavab_01_moelorat:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Your name and three ancestors, then the bed. Silence is the only rudeness here."
+  greeting: "Your name, and three ancestors, and then there's a bed. Make them up if you have to, only say them out loud."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has ever sacked Edhavab. The plain and the riders are the wall."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down names. Dead people's names. They say the dead don't mind. I say, who asked them?"}
   home: {place: "edhavab", location: "edhavab_inn"}
 edhavab_02_naarlo:
   name: "Naarlo"
   title: "Glassblower"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Glassblower of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Scarred lips, a pipe over the shoulder like a spear."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1507,15 +1598,16 @@ edhavab_02_naarlo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Glass from the coast's sand: beads, windows, blades. The blades are for skin, not plate."
+  greeting: "Beads, windows, blades. The blades are for skin. On plate they're only pretty."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down the names of the dead. Writing is a crime here, and they say the dead don't mind."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."}
 edhavab_03_enmog:
   name: "Enmog"
   title: "Glassblower"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Glassblower of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Scarred lips, a pipe over the shoulder like a spear."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1523,16 +1615,17 @@ edhavab_03_enmog:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Glass from the coast's sand: beads, windows, blades. The blades are for skin, not plate."
+  greeting: "Hold it up to the sun. Now say you like it, so there's a witness."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One day in the year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
 edhavab_04_shera:
   name: "Shera"
   title: "Speaker"
   faction: "edhavab_council"
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
-  look: "Speaker of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Nothing in the hands, by custom, and a throat wrapped against the dust."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1540,16 +1633,17 @@ edhavab_04_shera:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Speak it in the Bowl and it is law. Write it and it is a lie."
+  greeting: "Speak it in the Bowl and it's law. Write it down and it's a lie with a date on it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron pledge-rim hangs over the Speakers' benches. We buy iron from Muulau and keep our freedom."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron rim still hangs over the Speakers' benches. Nobody's asked for it back, and nobody will say out loud why we've got it."}
 edhavab_05_mayrat:
   name: "Mayrat"
   title: "Speaker"
   faction: "edhavab_council"
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
-  look: "Speaker of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Nothing in the hands, by custom, and a throat wrapped against the dust."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1557,16 +1651,17 @@ edhavab_05_mayrat:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Speak it in the Bowl and it is law. Write it and it is a lie."
+  greeting: "You were talking to yourself. By custom, that makes me your witness."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay's taken a house on the south street. They want books, by the weight. Who'd sell one, and who'd want to be heard doing it?"}
 edhavab_06_ishatsh:
   name: "Ishatsh"
   title: "Rider"
   faction: "edhavab_council"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Rider of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Bow legs, long braids, a saddle carried indoors out of the wind."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1574,16 +1669,17 @@ edhavab_06_ishatsh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Praise the horse first. Then we'll talk about you."
+  greeting: "Praise the horse first. Then we'll see about you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has ever sacked Edhavab. The plain and the riders are the wall."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A rider came in off the glass without a horse. He spoke in the Bowl for an hour, and it's been agreed that none of us heard it."}
 edhavab_07_marri:
   name: "Marri"
   title: "Rider"
   faction: "edhavab_council"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Rider of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Bow legs, long braids, a saddle carried indoors out of the wind."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1591,16 +1687,17 @@ edhavab_07_marri:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Praise the horse first. Then we'll talk about you."
+  greeting: "She's from the Muulau side, and she doesn't like your hat."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down the names of the dead. Writing is a crime here, and they say the dead don't mind."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a promise about the river, from the year of the freeing. Nobody left alive can say it through to the end."}
 edhavab_08_betirm:
   name: "Betirm"
   title: "Rider"
   faction: "edhavab_council"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Rider of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Bow legs, long braids, a saddle carried indoors out of the wind."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1608,15 +1705,16 @@ edhavab_08_betirm:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Praise the horse first. Then we'll talk about you."
+  greeting: "Is that how they sit, where you're from? And the horse lets them?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemony sent us a treaty, on paper! It was read out, and it blew into the kiln."}
 edhavab_09_markra:
   name: "Markra"
   title: "Voice"
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
-  look: "Voice of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "A plain robe and a tongue tattooed on the palm."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1624,15 +1722,16 @@ edhavab_09_markra:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Every tongue the Rite silenced can learn to speak again. Walk with us."
+  greeting: "Every tongue they put out can be lit again. Walk with us a way, and talk. It's the talking that does it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron pledge-rim hangs over the Speakers' benches. We buy iron from Muulau and keep our freedom."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down names. Dead people's names. They say the dead don't mind. I say, who asked them?"}
 edhavab_10_buawa:
   name: "Buawa"
   title: "Foundation elder"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Foundation elder of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Old scales the colour of basalt, sitting very still on a door."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1640,15 +1739,16 @@ edhavab_10_buawa:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The chambers are ours by the oldest telling there is. The doors below stay shut."
+  greeting: "These chambers are ours, by the oldest telling there is. The doors below stay shut. That's in the telling too."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."}
 edhavab_11_naark:
   name: "Naark"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Felt cap, dust, looking you straight in the eye."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1656,15 +1756,16 @@ edhavab_11_naark:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Answer when you're asked. Silence insults."
+  greeting: "Answer when you're asked. Quiet's an insult here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Nobody has ever sacked Edhavab. The plain and the riders are the wall."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One day in the year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
 edhavab_12_naashra:
   name: "Naashra"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Felt cap, dust, looking you straight in the eye."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1672,15 +1773,16 @@ edhavab_12_naashra:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Answer when you're asked. Silence insults."
+  greeting: "You said maybe. I heard you. In the Bowl that's a promise."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down the names of the dead. Writing is a crime here, and they say the dead don't mind."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron rim still hangs over the Speakers' benches. Nobody's asked for it back, and nobody will say out loud why we've got it."}
 edhavab_13_moemoglo:
   name: "Moemoglo"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Felt cap, dust, looking you straight in the eye."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1688,15 +1790,16 @@ edhavab_13_moemoglo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Answer when you're asked. Silence insults."
+  greeting: "Who's your father? And his? There, now I know you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay's taken a house on the south street. They want books, by the weight. Who'd sell one, and who'd want to be heard doing it?"}
 edhavab_14_betir:
   name: "Betir"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Felt cap, dust, looking you straight in the eye."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1704,15 +1807,16 @@ edhavab_14_betir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Answer when you're asked. Silence insults."
+  greeting: "Don't write that down. What are you writing?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron pledge-rim hangs over the Speakers' benches. We buy iron from Muulau and keep our freedom."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A rider came in off the glass without a horse. He spoke in the Bowl for an hour, and it's been agreed that none of us heard it."}
 edhavab_15_iriv:
   name: "Iriv"
   title: "Townsfolk"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Edhavab. (A placeholder: tools/citygen.js.)"
+  voice: "edhavab"
+  look: "Felt cap, dust, looking you straight in the eye."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1720,16 +1824,17 @@ edhavab_15_iriv:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Answer when you're asked. Silence insults."
+  greeting: "We've never been sacked. Not once. Say it with me, it's lucky."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a promise about the river, from the year of the freeing. Nobody left alive can say it through to the end."}
 
 insoma_01_mazhezira:
   name: "Mazhezira"
   title: "Innkeeper"
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "A ladle, a lantern, wet to the knee."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1737,16 +1842,17 @@ insoma_01_mazhezira:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A bed above the water and a net over it. The frogs sing all night, and after a few nights you'll stop hearing them."
+  greeting: "A bed over the water, and a net over the bed. They sing all night. After three nights you don't hear it, and after five you know the words."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Reed Throne's nearly up. They'll burn the old one, and we'll all stand there and say it smells of reeds."}
   home: {place: "insoma", location: "insoma_inn"}
 insoma_02_malle:
   name: "Malle"
   title: "Coppersmith"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Coppersmith of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Green-stained fingers and a mouth full of rivets."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1754,15 +1860,16 @@ insoma_02_malle:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Copper for roofs, bells, name-plates. Every house that matters wears it."
+  greeting: "Roofs, bells, name-plates. A name wants copper. Iron forgets."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lanterns have a post out on the hummock, and a tablet nobody's to read. They asked me, could I read? I said no. They looked so pleased."}
 insoma_03_eyanwele:
   name: "Eyanwele"
   title: "Coppersmith"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Coppersmith of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Green-stained fingers and a mouth full of rivets."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1770,16 +1877,17 @@ insoma_03_eyanwele:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Copper for roofs, bells, name-plates. Every house that matters wears it."
+  greeting: "Green's not dirt. Green's how you know it's home."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Inggomi's still burning, somebody said. Under the water, burning. I said how, and he said, well, that's what they'd like to know."}
 insoma_04_monze:
   name: "Monze"
   title: "Throne guard"
   faction: "insoma_throne"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Throne guard of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Reed plate over copper scale, and a pike with a frog on it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1787,16 +1895,17 @@ insoma_04_monze:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We rebuild the Reed Throne every generation, but there is only one king. Step back."
+  greeting: "New reeds every generation. Same king. Step back, step back."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Stand under a tower at dusk, when the Chorus is up, and you'll hear every secret on the channel. It's mostly eels."}
 insoma_05_muulo:
   name: "Muulo"
   title: "Throne guard"
   faction: "insoma_throne"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Throne guard of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Reed plate over copper scale, and a pike with a frog on it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1804,15 +1913,16 @@ insoma_05_muulo:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We rebuild the Reed Throne every generation, but there is only one king. Step back."
+  greeting: "That's a step. That's another. That was the last one."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A frog on your doorstep is a dead relative. Feed it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a boat that comes by without lamps. It doesn't stop here. We take the washing in, the nights it doesn't stop."}
 insoma_06_mutluzsa:
   name: "Mutluzsa"
   title: "Keeper of the Still Water"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Keeper of the Still Water of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "White clay on the face, a finger to the lips."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1820,15 +1930,16 @@ insoma_06_mutluzsa:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "The drowned rest here. Speak softly, because the frogs carry your words to them."
+  greeting: "Softly, softly. They carry what you say down to the drowned. I wouldn't say that about your aunt."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My sister's girl went to Ixiumu for a host-knight, and she got one, and now he's under the lake. She still meets the barge."}
 insoma_07_erzime:
   name: "Erzime"
   title: "Refugee"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "A bundle, a smaller bundle, a wet blanket."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1836,15 +1947,16 @@ insoma_07_erzime:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We came up from Inggomi with what floated. The king lets us stay, though many in town want us gone."
+  greeting: "We came up from Inggomi with what floated."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a song with five kings in it, and a song with seven. It's the same tune. Don't sing them on the same night."}
 insoma_08_zhomega:
   name: "Zhomega"
   title: "Refugee"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "A bundle, a smaller bundle, a wet blanket."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1852,15 +1964,16 @@ insoma_08_zhomega:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We came up from Inggomi with what floated. The king lets us stay, though many in town want us gone."
+  greeting: "Did you come by Inggomi? Did you see a blue door? It has a blue door."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Keeper of the Still Water fell asleep in the middle of a verse, and when he woke up somebody had finished it."}
 insoma_09_mazheze:
   name: "Mazheze"
   title: "Refugee"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Refugee of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "A bundle, a smaller bundle, a wet blanket."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1868,15 +1981,16 @@ insoma_09_mazheze:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We came up from Inggomi with what floated. The king lets us stay, though many in town want us gone."
+  greeting: "Twenty to a raft, and we sang, so the small ones wouldn't count."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Reed Throne's nearly up. They'll burn the old one, and we'll all stand there and say it smells of reeds."}
 insoma_10_mutluzle:
   name: "Mutluzle"
   title: "Boatman"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Boatman of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "One foot on the boat and one on the dock, never both."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1884,15 +1998,16 @@ insoma_10_mutluzle:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Downriver to Inggomi in two days. Through the old seal-line, if the lanterns let us."
+  greeting: "Downriver to Inggomi, two days, two days. Past the old seal-line, if the lanterns let us."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A frog on your doorstep is a dead relative. Feed it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lanterns have a post out on the hummock, and a tablet nobody's to read. They asked me, could I read? I said no. They looked so pleased."}
 insoma_11_mazhelo:
   name: "Mazhelo"
   title: "Boatman"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Boatman of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "One foot on the boat and one on the dock, never both."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1900,15 +2015,16 @@ insoma_11_mazhelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Downriver to Inggomi in two days. Through the old seal-line, if the lanterns let us."
+  greeting: "Feet in, hands in, and mind what you promise the frogs."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Inggomi's still burning, somebody said. Under the water, burning. I said how, and he said, well, that's what they'd like to know."}
 insoma_12_eryo:
   name: "Eryo"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Reed cape, bare feet, a basket of something moving."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1916,15 +2032,16 @@ insoma_12_eryo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  greeting: "Firm ground's the Dry Quarter. Everywhere else, mind the plank. And the next plank."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Stand under a tower at dusk, when the Chorus is up, and you'll hear every secret on the channel. It's mostly eels."}
 insoma_13_mualoba:
   name: "Mualoba"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Reed cape, bare feet, a basket of something moving."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1932,15 +2049,16 @@ insoma_13_mualoba:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  greeting: "That frog on your step is somebody's grandfather. Go round him."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a boat that comes by without lamps. It doesn't stop here. We take the washing in, the nights it doesn't stop."}
 insoma_14_mutluzhaze:
   name: "Mutluzhaze"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Reed cape, bare feet, a basket of something moving."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1948,15 +2066,16 @@ insoma_14_mutluzhaze:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  greeting: "Eel, eel, hot eel! Or are you only looking?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My sister's girl went to Ixiumu for a host-knight, and she got one, and now he's under the lake. She still meets the barge."}
 insoma_15_ehaze:
   name: "Ehaze"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Insoma. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Reed cape, bare feet, a basket of something moving."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -1964,16 +2083,17 @@ insoma_15_ehaze:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+  greeting: "King Oumooumo danced at my wedding. He fell in. It was very lucky."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A frog on your doorstep is a dead relative. Feed it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a song with five kings in it, and a song with seven. It's the same tune. Don't sing them on the same night."}
 
 muulautlu_01_irivva:
   name: "Irivva"
   title: "Innkeeper"
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "A reed pen behind the ear and a guest-book as thick as a doorstep."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1981,16 +2101,17 @@ muulautlu_01_irivva:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
+  greeting: "Your gate-name, stranger? You'll have been given one. It's cut by now, so I hope it suits you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Ledger Hall holds 4,820 years of entries, and the clerks will find room for your debts too."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's four thousand, eight hundred and twenty years in the Ledger Hall, and a clerk told me one of the shelves is chained. It isn't locked. It's chained."}
   home: {place: "muulautlu", location: "muulautlu_inn"}
 muulautlu_02_farzilh:
   name: "Farzilh"
   title: "Scribe"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Scribe of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Ochre sash, squint, a stool cut for somebody larger."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1998,15 +2119,16 @@ muulautlu_02_farzilh:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Petitions, letters and copies. Mind the doorways, they're cut for sarnak."
+  greeting: "Petitions, letters, copies. Mind the doorway, it was cut for someone taller."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue has a tooth in pawn, as long as your arm. Whoever pawned it has never missed a payment."}
 muulautlu_03_mirtir:
   name: "Mirtir"
   title: "Scribe"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Scribe of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Ochre sash, squint, a stool cut for somebody larger."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2014,16 +2136,17 @@ muulautlu_03_mirtir:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Petitions, letters and copies. Mind the doorways, they're cut for sarnak."
+  greeting: "Do you want it written, or do you want it read? Those are different queues."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Something lives in the tunnels of the Buried Quarter. The sand-wardens don't sweep there."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wardens don't sweep the tunnels under the Buried Quarter. They say it's been done. They say something does it."}
 muulautlu_04_ishath:
   name: "Ishath"
   title: "Shield guard"
   faction: "muulautlu_shield"
   sprite: {art: "sarnak-figure", kind: "knight"}
   placeholder: true
-  look: "Shield guard of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Bronze face-guard, and a sketching-slate hung next to the sword."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2031,16 +2154,17 @@ muulautlu_04_ishath:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We write down every face that comes through the Hot-Gate. Smile, if you like."
+  greeting: "Every face that comes through the Hot-Gate is put down. Smile, if you like. It has been tried."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a library out under the dunes, two days north-west, if you follow the letter cairns. We sent people to dig it up. It's written down who we sent."}
 muulautlu_05_betirhat:
   name: "Betirhat"
   title: "Shield guard"
   faction: "muulautlu_shield"
   sprite: {art: "sarnak-figure", kind: "knight"}
   placeholder: true
-  look: "Shield guard of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Bronze face-guard, and a sketching-slate hung next to the sword."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2048,15 +2172,16 @@ muulautlu_05_betirhat:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We write down every face that comes through the Hot-Gate. Smile, if you like."
+  greeting: "You're very like somebody on the north wall. It's a good likeness. He was hanged."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak, and the Shield allows it this year."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a preacher from Edhavab in the courtyard, teaching people to speak. I can speak. I didn't like to tell him."}
 muulautlu_06_sumalu:
   name: "Sumalu"
   title: "Sand-warden"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Sand-warden of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "A broom as long as a pike, held like one."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2064,15 +2189,16 @@ muulautlu_06_sumalu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "We sweep at dawn. Anything the sand covers stays covered, like the Buried Quarter."
+  greeting: "We sweep at dawn. What the sand wants, it keeps. It wanted the Buried Quarter."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Ledger Hall holds 4,820 years of entries, and the clerks will find room for your debts too."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Gate-Holder had a line cut out of the east wall, at night. By morning everybody knew what it used to say, and not one of us had read it before."}
 muulautlu_07_mazhehe:
   name: "Mazhehe"
   title: "Sand-warden"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Sand-warden of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "A broom as long as a pike, held like one."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2080,15 +2206,16 @@ muulautlu_07_mazhehe:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "We sweep at dawn. Anything the sand covers stays covered, like the Buried Quarter."
+  greeting: "That isn't a hill. Come down off it. That's somebody's roof."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been seen on the lake road wearing one of our rings, on the wrong sort of hand."}
 muulautlu_08_erga:
   name: "Erga"
   title: "Bather"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Bather of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "A towel, and an expression of great confidentiality."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2096,15 +2223,16 @@ muulautlu_08_erga:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Politics happen in the steam. Come at dusk if you want to hear any."
+  greeting: "Shut the door, you're letting the politics out."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Something lives in the tunnels of the Buried Quarter. The sand-wardens don't sweep there."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a gate-name nobody has answered to for fifty years. They still read it out every morning, and then they wait a bit."}
 muulautlu_09_jammra:
   name: "Jammra"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Lime dust on the shoulder from leaning on the law."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2112,15 +2240,16 @@ muulautlu_09_jammra:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Read the walls. The laws are on them, all of them."
+  greeting: "Read the walls. It's all on there. The part you want is behind the fish-seller."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's four thousand, eight hundred and twenty years in the Ledger Hall, and a clerk told me one of the shelves is chained. It isn't locked. It's chained."}
 muulautlu_10_arorat:
   name: "Arorat"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Lime dust on the shoulder from leaning on the law."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2128,15 +2257,16 @@ muulautlu_10_arorat:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Read the walls. The laws are on them, all of them."
+  greeting: "My house is older than your country, and so is the leak."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak, and the Shield allows it this year."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue has a tooth in pawn, as long as your arm. Whoever pawned it has never missed a payment."}
 muulautlu_11_taratrat:
   name: "Taratrat"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Lime dust on the shoulder from leaning on the law."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2144,15 +2274,16 @@ muulautlu_11_taratrat:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Read the walls. The laws are on them, all of them."
+  greeting: "You'll be wanting the Ledger Hall. Everybody does, the once."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Ledger Hall holds 4,820 years of entries, and the clerks will find room for your debts too."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wardens don't sweep the tunnels under the Buried Quarter. They say it's been done. They say something does it."}
 muulautlu_12_arolo:
   name: "Arolo"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Muulautlu. (A placeholder: tools/citygen.js.)"
+  voice: "muulau"
+  look: "Lime dust on the shoulder from leaning on the law."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2160,16 +2291,17 @@ muulautlu_12_arolo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Read the walls. The laws are on them, all of them."
+  greeting: "The sarnaks built it, and we dust it."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a library out under the dunes, two days north-west, if you follow the letter cairns. We sent people to dig it up. It's written down who we sent."}
 
 ixiumu_01_eryanzha:
   name: "Eryanzha"
   title: "Innkeeper"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Two pairs of slippers held out, one of them dry."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2177,16 +2309,17 @@ ixiumu_01_eryanzha:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "The Dry Quay has the only beds for dry-folk. Mind the floor, there's water underneath."
+  greeting: "Only beds for dry-folk on the whole lake. Mind the floor, there's water under it. You'll hear knocking. That's only the water."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."}
   home: {place: "ixiumu", location: "ixiumu_inn"}
 ixiumu_02_musa:
   name: "Musa"
   title: "Salt trader"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Salt trader of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "A tiny scale, a tinier spoon, a very large guard."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2194,15 +2327,16 @@ ixiumu_02_musa:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Salt by the thimble. It came a long way south to north."
+  greeting: "Salt by the thimble. It's come further than you have."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
 ixiumu_03_bulalelo:
   name: "Bulalelo"
   title: "Salt trader"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Salt trader of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "barjiy"
+  look: "A tiny scale, a tinier spoon, a very large guard."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2210,16 +2344,17 @@ ixiumu_03_bulalelo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Salt by the thimble. It came a long way south to north."
+  greeting: "Don't sneeze. Don't sneeze!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
 ixiumu_04_mazhaba:
   name: "Mazhaba"
   title: "Mourner"
   faction: "ixiu_throne"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Mourner of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "White clay, a long cord, lips moving."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2227,16 +2362,17 @@ ixiumu_04_mazhaba:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Every name on the Roll is someone not yet brought home. Read one, if you like."
+  greeting: "Every name on the Roll is somebody not brought home yet. Read one out. Go on, it doesn't take long."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay buys salvage from Ingouma. The Mourners say no salvage is ever sold."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Mourners say no salvage is ever sold. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."}
 ixiumu_05_muuzira:
   name: "Muuzira"
   title: "Mourner"
   faction: "ixiu_throne"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Mourner of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "White clay, a long cord, lips moving."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2244,16 +2380,17 @@ ixiumu_05_muuzira:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Every name on the Roll is someone not yet brought home. Read one, if you like."
+  greeting: "Whose name have you come for? Nobody's? Then borrow one of mine."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits on a reed throne in the Hall of Ancestors. Grandmother Ixu keeps her."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits in the Hall of Ancestors, and Grandmother Ixu does her hair, and nobody else goes in. I've heard two of them laughing."}
 ixiumu_06_lezhulu:
   name: "Lezhulu"
   title: "Host knight"
   faction: "ixiu_throne"
   sprite: {art: "host-knight", kind: "knight"}
   placeholder: true
-  look: "Host knight of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Lily-pad plate, scrubbed, and a great deal of moustache-weed."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2261,16 +2398,17 @@ ixiumu_06_lezhulu:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We hold upper Ingouma one more season, then push down into the drowned city. Bring diving gear."
+  greeting: "We hold upper Ingouma one more season, and then we push down. We held it last season as well."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Host lost a captain, and then the raids got cleverer. I'm not saying anything. I'm only saying them one after the other."}
 ixiumu_07_zhohe:
   name: "Zhohe"
   title: "Host knight"
   faction: "ixiu_throne"
   sprite: {art: "host-knight", kind: "knight"}
   placeholder: true
-  look: "Host knight of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Lily-pad plate, scrubbed, and a great deal of moustache-weed."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2278,16 +2416,17 @@ ixiumu_07_zhohe:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We hold upper Ingouma one more season, then push down into the drowned city. Bring diving gear."
+  greeting: "You there, dry-folk. Which of us looks the more senior?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "King Erengku asked the singers for the old song, the whole of it. They told him they don't have the whole of it. They'd gone quite pale."}
 ixiumu_08_malhulu:
   name: "Malhulu"
   title: "Thunder crew"
   faction: "ixiu_throne"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Thunder crew of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Powder-black to the eyes and deaf on one side."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2295,15 +2434,16 @@ ixiumu_08_malhulu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Nobody has ever fired the Thunders. We drill every day anyway."
+  greeting: "Load, run out, stand to, stand down. Every day of my life. Nobody's ever said what at."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."}
 ixiumu_09_eryo:
   name: "Eryo"
   title: "Townsfolk"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Lake-green, busy, dripping on your feet."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2311,15 +2451,16 @@ ixiumu_09_eryo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  greeting: "Fourteen castles, all in the one wall. That's ours, with the fish on. That's my grandmother's fish."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay buys salvage from Ingouma. The Mourners say no salvage is ever sold."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
 ixiumu_10_buahulu:
   name: "Buahulu"
   title: "Townsfolk"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Lake-green, busy, dripping on your feet."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2327,15 +2468,16 @@ ixiumu_10_buahulu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  greeting: "New-New-New-Frog-Castle. We'll stop when we get it right."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits on a reed throne in the Hall of Ancestors. Grandmother Ixu keeps her."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
 ixiumu_11_yozhuwa:
   name: "Yozhuwa"
   title: "Townsfolk"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Lake-green, busy, dripping on your feet."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2343,15 +2485,16 @@ ixiumu_11_yozhuwa:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  greeting: "Did you come on the barge? Was there anybody on it for Ixiwa?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Mourners say no salvage is ever sold. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."}
 ixiumu_12_monle:
   name: "Monle"
   title: "Townsfolk"
   sprite: {art: "froglok-plain", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Ixiumu. (A placeholder: tools/citygen.js.)"
+  voice: "froglok"
+  look: "Lake-green, busy, dripping on your feet."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2359,16 +2502,17 @@ ixiumu_12_monle:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+  greeting: "Boots off, boots off, that's a lily."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits in the Hall of Ancestors, and Grandmother Ixu does her hair, and nobody else goes in. I've heard two of them laughing."}
 
 moelra_01_shehat:
   name: "Shehat"
   title: "Innkeeper"
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
-  look: "Innkeeper of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "Starched white, and a bell on the counter with its rope looped short."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2376,16 +2520,17 @@ moelra_01_shehat:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Papers first, if you please. Curfew rings at the last bell, and your non-human friends sleep on the Strand."
+  greeting: "Papers first, if you'd be so good. Curfew's at the last bell. Any friends of yours without papers will be so much more comfortable on the Strand."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."}
   home: {place: "moelra", location: "moelra_inn"}
 moelra_02_sheleh:
   name: "Sheleh"
   title: "Banker"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
-  look: "Banker of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "Grey silk, clean nails, a chair for one."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2393,16 +2538,17 @@ moelra_02_sheleh:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Salt Street lends against grants. You have no grant, sir? Then what would you borrow against?"
+  greeting: "Salt Street lends against grants. You've no grant, sir? Then I do wonder what it is we're talking about."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."}
 moelra_03_naasre:
   name: "Naasre"
   title: "Garrison soldier"
   faction: "moelra_governor"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Garrison soldier of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "White tabard, bronze sun, boots that match."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2410,16 +2556,17 @@ moelra_03_naasre:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
+  greeting: "Register at the Gate House. It's a short queue. It's longer if I walk you there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He'd been moving it back, apparently."}
 moelra_04_marvar:
   name: "Marvar"
   title: "Garrison soldier"
   faction: "moelra_governor"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Garrison soldier of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "White tabard, bronze sun, boots that match."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2427,16 +2574,17 @@ moelra_04_marvar:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
+  greeting: "Do you know which bell that was? Then you know where you ought to be."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The hulk off the mole takes passengers, and the factor there never asks for papers. I mention it so that you'll know not to."}
 moelra_05_jomemu:
   name: "Jomemu"
   title: "Garrison soldier"
   faction: "moelra_governor"
   sprite: {art: "warrior-woman", kind: "knight"}
   placeholder: true
-  look: "Garrison soldier of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "White tabard, bronze sun, boots that match."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2444,16 +2592,17 @@ moelra_05_jomemu:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
+  greeting: "Nobody's in any trouble, sir. Would you stand over there?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor wants a human colony at Shegambea. The Strand knows what that means."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor means to put farms at Shegambea. There were farms there before. One doesn't like to ask the Office how they got on."}
 moelra_06_entir:
   name: "Entir"
   title: "Grant farmer"
   faction: "moelra_governor"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
-  look: "Grant farmer of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "Sunburn, a good hat, a deed in the hat."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2461,16 +2610,17 @@ moelra_06_entir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "The river has run high and cold for twenty years, and our farms have never done better. Praise the Clearer."
+  greeting: "The river's never been higher, and the farms have never done better. Praise the Clearer."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Roll of Grants is read aloud on Clearance Day, and it takes until dusk. There's a place about noon where the reader always coughs."}
 moelra_07_moelo:
   name: "Moelo"
   title: "Grant farmer"
   faction: "moelra_governor"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
-  look: "Grant farmer of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "Sunburn, a good hat, a deed in the hat."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2478,15 +2628,16 @@ moelra_07_moelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "The river has run high and cold for twenty years, and our farms have never done better. Praise the Clearer."
+  greeting: "It was empty land when we came. It says so on the grant."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Evening bell rang twice on market day. Nobody has mentioned it. I only wondered if you'd heard."}
 moelra_08_malho:
   name: "Malho"
   title: "Strand dweller"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
-  look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "saltpans"
+  look: "Patched canvas, a tar-stained tail, one ear on the bells."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2494,15 +2645,16 @@ moelra_08_malho:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We go out by the Evening bell and come back at Dawn, so no one like us sleeps inside the wall."
+  greeting: "Out by the Evening bell, in by the Dawn one. My mother was born inside that wall. She says there was a lemon tree."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."}
 moelra_09_muzlonga:
   name: "Muzlonga"
   title: "Strand dweller"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
-  look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "saltpans"
+  look: "Patched canvas, a tar-stained tail, one ear on the bells."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2510,15 +2662,16 @@ moelra_09_muzlonga:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We go out by the Evening bell and come back at Dawn, so no one like us sleeps inside the wall."
+  greeting: "We mend what they throw over. Do you need a chair?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."}
 moelra_10_muezelo:
   name: "Muezelo"
   title: "Strand dweller"
   sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
-  look: "Strand dweller of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "saltpans"
+  look: "Patched canvas, a tar-stained tail, one ear on the bells."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2526,15 +2679,16 @@ moelra_10_muezelo:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We go out by the Evening bell and come back at Dawn, so no one like us sleeps inside the wall."
+  greeting: "Keep your voice down. The wall's clean, but it isn't thick."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor wants a human colony at Shegambea. The Strand knows what that means."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He'd been moving it back, apparently."}
 moelra_11_maym:
   name: "Maym"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "Pressed linen, walking to the time of the bell."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2542,15 +2696,16 @@ moelra_11_maym:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Be on time for the bells. Being late is rude here."
+  greeting: "You're a minute early. How nice."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The hulk off the mole takes passengers, and the factor there never asks for papers. I mention it so that you'll know not to."}
 moelra_12_mirta:
   name: "Mirta"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "Pressed linen, walking to the time of the bell."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2558,15 +2713,16 @@ moelra_12_mirta:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Be on time for the bells. Being late is rude here."
+  greeting: "We don't go down to the Strand. One hears it's quite lively."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. The Gate House has never caught them."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor means to put farms at Shegambea. There were farms there before. One doesn't like to ask the Office how they got on."}
 moelra_13_irivro:
   name: "Irivro"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
-  look: "Townsfolk of Moelra. (A placeholder: tools/citygen.js.)"
+  voice: "emagrip"
+  look: "Pressed linen, walking to the time of the bell."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2574,6 +2730,6 @@ moelra_13_irivro:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Be on time for the bells. Being late is rude here."
+  greeting: "That's the Clearer. He's pointing at where it was."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."}
+    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Roll of Grants is read aloud on Clearance Day, and it takes until dusk. There's a place about noon where the reader always coughs."}

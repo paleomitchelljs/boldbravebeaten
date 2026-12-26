@@ -151,31 +151,73 @@ towns:
       - {title: Smelter, n: 2, rect: [36, 9, 45, 22], sprite: lizardfolk-varanus, faction: hegemony_traders, temper: provincial}
       - {title: Sailor, n: 2, rect: [36, 3, 45, 3], sprite: lizardfolk-varanus-black, temper: provincial}
       - {title: Townsfolk, n: 5, rect: [1, 30, 45, 43], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: provincial}
-      - {title: Foreign merchant, n: 1, rect: [36, 3, 45, 3], sprite: old-man, people: western, faction: hegemony_traders, temper: venal}
-      - {title: Elder of the elves, n: 1, rect: [51, 23, 59, 24], sprite: ambassador, people: elvish, temper: fearful}
-      - {title: Elf, n: 4, rect: [51, 3, 59, 40], sprite: hegemony-elf, people: elvish, temper: fearful}
+      - {title: Foreign merchant, voice: barjiy, n: 1, rect: [36, 3, 45, 3], sprite: old-man, people: western, faction: hegemony_traders, temper: venal}
+      - {title: Elder of the elves, voice: elf, n: 1, rect: [51, 23, 59, 24], sprite: ambassador, people: elvish, temper: fearful}
+      - {title: Elf, voice: elf, n: 4, rect: [51, 3, 59, 40], sprite: hegemony-elf, people: elvish, temper: fearful}
     # What the townsfolk say (placeholders, from the story bible's statecard): a greeting per title, and rumours shared
     # out among them.
+    voice: hegemony
     greetings:
-      Innkeeper: "A room within the walls is a privilege. The Court keeps a list of who sleeps where."
-      Stall-keeper: "Copper, glass and dye from the river works, at fixed prices. The Copper Scale stamps them."
-      Priest of the Fire-Tongue: "There is one rite. Kneel in it, or keep walking."
-      Scribe of the Hegemony: "Name, people, business, and the tribute your lord pays. Slowly."
-      Gate guard: "Outsiders keep to the avenue and the market. Wander, and we ask why."
-      Palace guard: "The Hegemon sees no one today. Move along."
-      Smelter: "Mind the slag. Copper doesn't care whose feet it lands on."
-      Sailor: "Off the open sea a week ago. The Hegemony's ships go where others' won't."
-      Townsfolk: "You're not from a tribute city. I can tell by the way you look at the pyramid."
-      Foreign merchant: "They let us keep a post here, and they count every coin of it."
-      Elder of the elves: "Across the river you are a guest. Here you are a guest of guests."
-      Elf: "We were here when this was another name. We keep to our side of the water."
+      Innkeeper: "A room within the walls is a privilege. Who sleeps where is written down, and the list is read."
+      Stall-keeper:
+        - "Copper, glass, dye. The prices are fixed. It is not necessary to ask."
+        - "Dye from the river works. This green is permitted to everyone. That green is not."
+        - "The Copper Scale has stamped it, so it is sound. If it breaks, it was sound when it was stamped."
+      Priest of the Fire-Tongue:
+        - "There is one rite. Kneel in it, or keep walking."
+        - "There were other tongues, once. There is now this one. Kneel, please."
+      Scribe of the Hegemony:
+        - "Name. People. Business. The tribute your lord pays. Slowly."
+        - "That answer does not fit in the space. Please give another."
+      Gate guard:
+        - "Outsiders keep to the avenue and the market. Those who wander are asked why."
+        - "You are not from Migbo. Good. That will be written down."
+      Palace guard:
+        - "The Hegemon sees no one today."
+        - "The Hegemon saw someone yesterday. You may ask that person how it went, if you can find them."
+      Smelter:
+        - "Mind the slag. It goes where it likes."
+        - "Copper for the roofs, copper for the ships, copper to be buried with. Who gets which is decided upstairs."
+      Sailor:
+        - "A week off the open sea, and the ground still goes up and down. Is it meant to?"
+        - "There is a line on the chart where the other ships turn round. We have orders for the other side of it."
+      Townsfolk:
+        - "You are not from a tribute city. It is how you look at the pyramid."
+        - "Do not point at it, please. One does not point."
+        - "My grandfather was moved here from Shegambea. He was very well treated. He always said so, and he always looked at the door first."
+        - "You may sit. That step is for sitting. That one is not."
+        - "Is it true that in Karvar anyone may speak to anyone?"
+      Foreign merchant: "They let us keep the one post here. They count every coin of it, and then they count us."
+      Elder of the elves: "Over the river, you are a guest. Here, a guest of guests."
+      Elf:
+        - "Not that name. Not on this bank."
+        - "No. We don't cross after dark."
+        - "We were here. That is all. We were here."
+        - "Not for sale. That was my mother's."
+    looks:
+      Innkeeper: "Green house-robe, a ring of numbered keys, and a slate with your name already on it."
+      Stall-keeper: "Copper stamps on a cord, and every pile on the stall squared to the edge."
+      Priest of the Fire-Tongue: "Red-painted throat, a hooded brazier on a pole."
+      Scribe of the Hegemony: "Ink-stained claws, a folding desk, a stack of forms."
+      Gate guard: "Lacquered green scale and a long, clean spear."
+      Palace guard: "Gold on the crest and nothing at all on the face."
+      Smelter: "Burn-freckled to the shoulder, squinting from the furnace."
+      Sailor: "Salt-bleached scales, and a knife worn at the back."
+      Townsfolk: "Clean linen, a tribute-tag, eyes kept down and to the left."
+      Foreign merchant: "A Barjiy coat and a permit pinned to it on both sides."
+      Elder of the elves: "Straight-backed, in a robe mended so often that it is mostly mending."
+      Elf: "Grey cloth, bare feet, and no jewellery the Court could count."
     rumors:
-      - "Lahalelo has reigned since 9988. They say he is his father's heir in everything but patience."
-      - "Migbo still pays its tribute, copper by the shipload, thirty years after the holy war."
-      - "Three cities broke away in ten years. The Court calls it a pruning."
-      - "Shegambea was cleared, a long time ago. Nobody says by whom, which tells you."
-      - "Iron ore comes in by sea. Fine steel goes out. The difference is what pays for the walls."
-      - "The elves were here before the city had this name. The Court prefers you didn't say so."
+      - "The Hegemon is in good health. It was announced twice."
+      - "Three cities have been pruned in ten years. One does not say that they left."
+      - "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."
+      - "The copper is late from Migbo. It has been late every year since the war, and every year it is entered as weather."
+      - "A light was seen over the pyramid in spring. It has since been decided that there was not one."
+      - "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."
+      - "Red thread has been found tied to the bridge again. It is taken down in the mornings."
+      - "Iron comes in by the sea gate, and swords go out by it. Ask a smelter where they go, and he looks at his feet."
+      - "The elves were here before the name was. That is not a thing to repeat."
+      - "The new Resident for Sozhozengo has been packing for a month. The last one packed for a month as well."
 
   # Isdi, `Frog-Fortress', Barjiy's port and the south-east's start (story bible, cities_southeast "Isdi"; look:
   # "Architecture and look"). A cold, proud granite city of the Rite of Running Water: the avenue climbs from the gate
@@ -288,23 +330,58 @@ towns:
       - {title: Smith, n: 2, rect: [42, 23, 56, 24], sprite: smith, faction: barjiy_guild, temper: provincial}
       - {title: Caravan hand, n: 2, rect: [42, 5, 56, 6], sprite: townsman, temper: provincial}
       - {title: Townsfolk, n: 5, rect: [1, 36, 56, 43], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
-      - {title: Tributary, n: 2, rect: [1, 42, 20, 43], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
+      - {title: Tributary, voice: saltpans, n: 2, rect: [1, 42, 20, 43], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
+    voice: barjiy
     greetings:
-      Innkeeper: "Your cup, friend. Pour the last of it in the runnel, or I'll think my water foul."
-      Stall-keeper: "Grey wool, blue dye, glass and steel. Mind the blue cord at your wrist."
-      Priest of the Rite: "Water that runs is clean. Stand where it runs and be heard."
-      Watchman: "Your sponsor, stranger. And your cord."
-      Man-at-arms: "The Spearhouse is closed to strangers. State your business or go down."
-      Smith: "Iron and some steel. Cold work in a cold city."
-      Caravan hand: "Every road north leaves from this yard. Sharjavar in ten days, if the pass holds."
-      Townsfolk: "You step over the runnel, you don't stand in it. You'll learn."
-      Tributary: "The Low Ward keeps its counsel. We carry no blades here."
+      Innkeeper: "Your cup, friend. Pour the last of it in the runnel, or I'll think you thought my water foul."
+      Stall-keeper:
+        - "Grey wool, and it's been counted twice. Once by me and once by the sheep."
+        - "Blue dye, river blue. It'll outlast the coat and whoever's in it."
+        - "Glass, all sound. Knock on it. If it sings you pay me, and if it cracks you pay me as well."
+      Priest of the Rite:
+        - "Water that runs is clean. Stand where it runs and say it there."
+        - "Have you said what you came to say? Then let it go down the river, and don't follow it."
+      Watchman:
+        - "Your sponsor, stranger. And your cord."
+        - "That cord's Counting House blue. Do they know how far you've walked on it?"
+      Man-at-arms:
+        - "The Spearhouse is shut to strangers. Say your business, or go down."
+        - "My brother went up the pass with the levy. You didn't meet a levy, did you, on your way?"
+      Smith:
+        - "Iron, and some steel, and a fire you're welcome to stand by for as long as you're buying."
+        - "Shut the door. Cold hands make bad rivets."
+      Caravan hand:
+        - "Every road north goes out by this yard. Sharjavar in ten days, if the pass holds. Eleven, if you get my mule."
+        - "If you're stopping at Mir Well, don't play cards there."
+      Townsfolk:
+        - "Step over the runnel. Over it. You'll learn."
+        - "Twenty years the river's been good to us. My mother keeps a boat in the loft."
+        - "Those are the Duelling Steps. They're washed every morning, needed or not."
+        - "You've walked a long way to be this cold."
+        - "If the Counting House pours you a cup, ask who's paying for the water."
+      Tributary:
+        - "We keep our counsel down here, and we carry no blades."
+        - "This is the Low Ward. The water gets to us last."
+    looks:
+      Innkeeper: "Sleeves rolled, a cloth over one arm, a clean cup in each hand."
+      Stall-keeper: "Grey wool to the chin, and a tally cut into the edge of the board."
+      Priest of the Rite: "Bare feet in the runnel, blue to the ankles."
+      Watchman: "Blue-grey coat, a cudgel, a bunch of cut cords at the belt."
+      Man-at-arms: "Mail under wool, a spear with a blue ribbon on it."
+      Smith: "Leather to the knees and steam coming off both arms."
+      Caravan hand: "Road dust, a coil of rope, a mule leaning on one shoulder."
+      Townsfolk: "Good boots and a blue cord at the wrist, damp at the hem."
+      Tributary: "A tail kept tucked in, and a hearth-tag worn where it can be seen."
     rumors:
-      - "The river has risen every spring for twenty years. The Cantors call it favour."
-      - "Two men met on the Duelling Steps at dawn. Only one needed the river after."
-      - "The Counting House sponsors strangers for a fee. The fee is the smaller debt."
-      - "Barjiy pays the Hegemony its tribute and calls it a gift."
-      - "No water stands overnight in Isdi. Check your cup."
+      - "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."
+      - "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."
+      - "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."
+      - "The King sends the Hegemony a gift every year. It's a funny thing, but it's the same weight every year."
+      - "Somebody's been up past Tsitnii, painting the trees red."
+      - "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."
+      - "No water stands overnight in Isdi. If yours did, tip it out, and don't look in it first."
+      - "There was a light on the old mole at Omomi again. We've had no boats in from there since."
+      - "The Assayer has his scale tested every spring, with everyone looking. My cousin would like to test it in the autumn."
 
   # Iitanii, `Dragon-Fortress', the first human city (story bible, cities_west "Iitanii"; look: "Architecture and
   # look"). A tell walled in rings as it climbs, one avenue of stairs up through three gates: the Lower Ring (docks
@@ -398,24 +475,58 @@ towns:
       - {title: Smith, n: 1, rect: [1, 38, 10, 39], sprite: smith, temper: provincial}
       - {title: Dyer, n: 2, rect: [2, 44, 18, 45], sprite: townswoman, temper: provincial}
       - {title: Townsfolk, n: 5, rect: [1, 26, 38, 28], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
-      - {title: Tributary, n: 2, rect: [1, 44, 38, 45], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
+      - {title: Tributary, voice: saltpans, n: 2, rect: [1, 44, 38, 45], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
+    voice: iitanii
     greetings:
-      Innkeeper: "Room for the night, a copper tag on your shoulder, and your blade left at the door. Forearm-length, no more."
-      Stall-keeper: "Iitanii red by the length. Bone-white costs more because it takes more work."
-      Chaplain of the Watch: "We name the Nine at supper. Name them, or keep your hearth to yourself."
-      Militia guard: "State your writ, outlander. Thirty days, then a citizen's sponsor."
-      Knight of the Crown Ring: "The Crown Ring is for citizens. Turn back down the stairs."
-      Duellist: "We settle insults in the Yard before the honour court. Refusing is the only shame."
-      Smith: "Basic arms, patched armor. The good iron goes up the hill."
-      Dyer: "Mind the vats. The red does not wash off, and it is what people know us for."
-      Townsfolk: "Every street here is a stair. You get used to the knees."
-      Tributary: "We keep to the Lower Ring and pay the hearth-due. Be gentle with the tag."
+      Innkeeper: "A copper tag on your shoulder and your blade by the door. If it's longer than your forearm, it stays there."
+      Stall-keeper:
+        - "Iitanii red, by the length. You'll see cheaper. You'll see it run, too."
+        - "Bone-white. That's ten washings. Don't touch it."
+        - "I don't haggle. My father didn't haggle, and there were two hundred at his funeral."
+      Chaplain of the Watch: "We name the Nine at supper. Can you? All of them? Then you're a guest, and not a stray."
+      Militia guard:
+        - "Writ. You've thirty days, outlander, and then it's a citizen's word or the gate."
+        - "That tag goes on the shoulder. The shoulder. Are you ashamed of it?"
+        - "We're not the knights. We're the ones who are awake."
+      Knight of the Crown Ring:
+        - "The Crown Ring is for citizens. Those stairs go down as well."
+        - "You can see the keep from there. That's as near as anyone needs to be."
+      Duellist:
+        - "If you've an insult to settle, the Yard's at dawn. If you haven't, what are you looking at?"
+        - "I've fought eleven. I liked nine of them."
+      Smith: "Plain arms, patched armour. The good iron goes up the hill, and I take no pleasure in telling you."
+      Dyer:
+        - "Mind the vats. It doesn't wash off, and then you're one of us."
+        - "Look at these hands. My grandfather was buried with hands like these."
+      Townsfolk:
+        - "Every street here's a stair. You get the knees for it."
+        - "You've come to see the skull. You can't."
+        - "I called you outlander because you are one. When I mean it badly, you'll know."
+        - "We built on it because it was there. Where would you have built?"
+        - "My boy wants to be a duellist and his mother wants him to be a dyer. They're meeting at dawn."
+      Tributary:
+        - "We keep to the Lower Ring and we pay the hearth-due. Gently with the tag, please."
+        - "Once a year they spear the wicker one, down at the river gate. We stay in, that day."
+    looks:
+      Innkeeper: "Arms folded, a rack of other people's swords behind."
+      Stall-keeper: "Red to the wrists, chin up."
+      Chaplain of the Watch: "Nine small spear-heads on a cord, worn smooth."
+      Militia guard: "A patched red tabard and tired eyes."
+      Knight of the Crown Ring: "Polished plate, bone-white cloak, looking over your head."
+      Duellist: "A thin sword, a thin scar, and very good gloves."
+      Smith: "Soot, sweat, and a hammer older than the forge."
+      Dyer: "Red to the elbows for life."
+      Townsfolk: "Red cloth, straight back, strong calves."
+      Tributary: "A copper tag on the shoulder, and a hand held over it."
     rumors:
-      - "They say a dragon's skull sits in the keep's footings."
-      - "Dig a cellar here and you break into a house five thousand years old."
-      - "Everyone wants the bones. Nobody says why out loud."
-      - "The wall was never finished on the plain side. Ask the militia why."
-      - "Every year we spear a wicker dragon at the river gate. This year it was late."
+      - "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."
+      - "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."
+      - "There's buyers in the Lower Ring asking after bones. Good manners and no names. The militia walked one of them to the gate, and he thanked them for it."
+      - "The wall's not finished on the plain side, and it never was. Ask a mason why, and he'll tell you he's only just started."
+      - "They speared the wicker dragon late this year. The man with the spear didn't want to."
+      - "The warden of the footings buys his own candles. That's a great many candles, for damp."
+      - "Two brothers fought in the Yard over which of them was the elder. There was a sister. It was her."
+      - "The Hegemony sent an envoy to admire the dye works. He asked to be shown the cellars."
 
   # Sozhozengo, `Crown-Market', the Hegemony's richest and least loyal city (story bible, cities_north "Sozhozengo";
   # look: "Architecture and look"; map scaled from 120 x 110). Islands round a lagoon open to the sea: the Crown, a ring
@@ -513,26 +624,57 @@ towns:
       - {title: Innkeeper, home: sozhozengo_inn, sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: sozhozengo_crown, temper: venal}
       - {title: Stall-keeper, n: 3, rect: [9, 26, 24, 26], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: venal, serves: sozhozengo_market}
       - {title: Masked Hundred, n: 2, rect: [12, 20, 20, 21], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: sozhozengo_crown, temper: loyal}
-      - {title: Tally soldier, n: 2, rect: [36, 37, 44, 38], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: hegemony_court, temper: loyal}
+      - {title: Tally soldier, voice: hegemony, n: 2, rect: [36, 37, 44, 38], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], faction: hegemony_court, temper: loyal}
       - {title: Mask-maker, n: 2, rect: [35, 11, 48, 11], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: venal}
       - {title: Boatman, n: 2, rect: [19, 7, 30, 7], sprite: froglok-plain, people: saurian, temper: provincial}
-      - {title: Returner, n: 2, rect: [2, 37, 12, 38], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: fearful}
+      - {title: Returner, voice: hospice, n: 2, rect: [2, 37, 12, 38], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: fearful}
       - {title: Townsfolk, n: 5, rect: [31, 17, 48, 33], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: provincial}
+    voice: sozhozengo
     greetings:
-      Innkeeper: "A mat, a meal from the barge, and the night bell's hour. Humans out before it rings."
-      Stall-keeper: "First price is an insult. Make me a second."
-      Masked Hundred: "The palace is the Queen's. Your business is the Crown's stalls."
-      Tally soldier: "The Resident keeps order here. Keep yours."
-      Mask-maker: "A bargaining face, friend? Take it off only when you mean to lose."
-      Boatman: "Barge south at the Lagoon Gate, ship north from the mole. Both cost."
-      Returner: "Every key on the wall is a house in Shegambea. We will open them."
-      Townsfolk: "Bring news or don't bother coming in. Gossip is the second coin."
+      Innkeeper: "A mat, a meal off the barge, and for you, my treasure, the good mat. The night bell's for humans. Be in before it, and I never saw you late."
+      Stall-keeper:
+        - "First price is an insult. Go on, insult me."
+        - "Look at those eyes, and in this light! For those eyes, nine. For the rest of you, twelve."
+        - "It fell off a royal barge, and I happened to be standing under it, and now here you are."
+      Masked Hundred:
+        - "The palace is the Queen's. The stalls are the Crown's. You're standing on the line, friend, and it's a thin one."
+        - "(The mask is smiling.) Business?"
+      Tally soldier:
+        - "The Resident keeps order here. Keep yours."
+        - "That is a mask. It is to be taken off when you are speaking to me. Thank you."
+      Mask-maker:
+        - "A bargaining face, friend? Take it off when you mean to lose."
+        - "I've one here that looks exactly like you. No? That's what the last one said."
+      Boatman:
+        - "South by the Lagoon Gate, north from the mole. Both cost, and I'm worth both."
+        - "It's a quiet water tonight. If I were you I'd tip it."
+      Returner:
+        - "Every key on that wall is a house in Shegambea. Mine's the one with the bent tooth."
+        - "My grandmother locked the door behind her. She was always careful. It'll be just as she left it."
+      Townsfolk:
+        - "Bring me news, or bring me lunch."
+        - "You've a stranger's face on. I like it. Who made it?"
+        - "I'd tell you, beloved, but then there'd be two of us poor."
+        - "Is it true, what they say about you? No, don't tell me. It's better the way I heard it."
+        - "Everyone here's a cousin of the Queen's. I'm quite a near one."
+    looks:
+      Innkeeper: "Three shawls, five rings, one eyebrow."
+      Stall-keeper: "Beads to the elbow, and a hand already on your sleeve."
+      Masked Hundred: "A smiling lacquer mask above a very plain sword."
+      Tally soldier: "Hegemony green, sweating, counting something under the breath."
+      Mask-maker: "A bare face among forty painted ones, harder to read than any of them."
+      Boatman: "A pole, a wide hat, and a song hummed instead of an answer."
+      Returner: "An old iron key on a ribbon, polished with handling."
+      Townsfolk: "Silk at the collar, darned at the elbow, listening to somebody else."
     rumors:
-      - "Every contract in the city is sworn before the Crown's scale. Lose the scale, lose the contracts."
-      - "The Resident under-reports the tribute. Ask why the Assay pays him."
-      - "Nobody has opened the sealed wing of the Old Palace since 9513. Something in there still writes letters."
-      - "On the Night of Masks no oath binds. Lend nothing that night."
-      - "The Coil's master never lies. He just never answers the question you asked."
+      - "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."
+      - "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."
+      - "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."
+      - "They say the Coil's master never tells a lie. Ask him the time, and he'll admire your shoes."
+      - "The Queen's crown was cold, at the last swearing. They swore the contract on it anyway. I wouldn't buy that contract."
+      - "Somebody's buying keys. Old ones, Shegambea keys, and paying for them, too! What does he think he's going to open?"
+      - "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."
+      - "There's a man on the lagoon side selling tears of the First Slain. It's onion. It's very good onion, though."
 
   # Edhavab, `Lizard-Fortress', the Free Cities' seat (story bible, cities_west "Edhavab"; map scaled from 100 x 90).
   # Flat ground; the lizards' sloped basalt fortress, its plaster flaking off carved faces, is the only height, the
@@ -613,22 +755,46 @@ towns:
       - {title: Speaker, n: 2, rect: [17, 20, 28, 23], sprite: ambassador, faction: edhavab_council, temper: moral}
       - {title: Rider, n: 3, rect: [1, 4, 11, 9], sprite: warrior-woman, faction: edhavab_council, temper: provincial}
       - {title: Voice, n: 1, rect: [29, 8, 35, 9], sprite: ambassador, temper: moral}
-      - {title: Foundation elder, n: 1, rect: [17, 18, 21, 19], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: loyal}
+      - {title: Foundation elder, voice: muulau, n: 1, rect: [17, 18, 21, 19], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: loyal}
       - {title: Townsfolk, n: 5, rect: [1, 28, 44, 36], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
+    voice: edhavab
     greetings:
-      Innkeeper: "Your name and three ancestors, then the bed. Silence is the only rudeness here."
-      Glassblower: "Glass from the coast's sand: beads, windows, blades. The blades are for skin, not plate."
-      Speaker: "Speak it in the Bowl and it is law. Write it and it is a lie."
-      Rider: "Praise the horse first. Then we'll talk about you."
-      Voice: "Every tongue the Rite silenced can learn to speak again. Walk with us."
-      Foundation elder: "The chambers are ours by the oldest telling there is. The doors below stay shut."
-      Townsfolk: "Answer when you're asked. Silence insults."
+      Innkeeper: "Your name, and three ancestors, and then there's a bed. Make them up if you have to, only say them out loud."
+      Glassblower:
+        - "Beads, windows, blades. The blades are for skin. On plate they're only pretty."
+        - "Hold it up to the sun. Now say you like it, so there's a witness."
+      Speaker:
+        - "Speak it in the Bowl and it's law. Write it down and it's a lie with a date on it."
+        - "You were talking to yourself. By custom, that makes me your witness."
+      Rider:
+        - "Praise the horse first. Then we'll see about you."
+        - "She's from the Muulau side, and she doesn't like your hat."
+        - "Is that how they sit, where you're from? And the horse lets them?"
+      Voice: "Every tongue they put out can be lit again. Walk with us a way, and talk. It's the talking that does it."
+      Foundation elder: "These chambers are ours, by the oldest telling there is. The doors below stay shut. That's in the telling too."
+      Townsfolk:
+        - "Answer when you're asked. Quiet's an insult here."
+        - "You said maybe. I heard you. In the Bowl that's a promise."
+        - "Who's your father? And his? There, now I know you."
+        - "Don't write that down. What are you writing?"
+        - "We've never been sacked. Not once. Say it with me, it's lucky."
+    looks:
+      Innkeeper: "A big voice in a small room, both hands moving."
+      Glassblower: "Scarred lips, a pipe over the shoulder like a spear."
+      Speaker: "Nothing in the hands, by custom, and a throat wrapped against the dust."
+      Rider: "Bow legs, long braids, a saddle carried indoors out of the wind."
+      Voice: "A plain robe and a tongue tattooed on the palm."
+      Foundation elder: "Old scales the colour of basalt, sitting very still on a door."
+      Townsfolk: "Felt cap, dust, looking you straight in the eye."
     rumors:
-      - "Nobody has ever sacked Edhavab. The plain and the riders are the wall."
-      - "The Rememberers are writing down the names of the dead. Writing is a crime here, and they say the dead don't mind."
-      - "There are doors under the fortress the Foundation Folk keep sealed. A cellar of the Rememberers reaches them."
-      - "Muulau's iron pledge-rim hangs over the Speakers' benches. We buy iron from Muulau and keep our freedom."
-      - "On the Unspeaking the whole city stands silent at the fortress gate. Nobody knows its name."
+      - "The Rememberers are writing down names. Dead people's names. They say the dead don't mind. I say, who asked them?"
+      - "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."
+      - "One day in the year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."
+      - "Muulau's iron rim still hangs over the Speakers' benches. Nobody's asked for it back, and nobody will say out loud why we've got it."
+      - "The Assay's taken a house on the south street. They want books, by the weight. Who'd sell one, and who'd want to be heard doing it?"
+      - "A rider came in off the glass without a horse. He spoke in the Bowl for an hour, and it's been agreed that none of us heard it."
+      - "There's a promise about the river, from the year of the freeing. Nobody left alive can say it through to the end."
+      - "The Hegemony sent us a treaty, on paper! It was read out, and it blew into the kiln."
 
   # Insoma, `Reed-Market', the Siege Belt's froglok city (story bible, cities_west "Insoma"; map scaled from 96 x 80,
   # mostly water). Reed halls on stilts over channels, plank walks between them; the only stone the Old Wall round the
@@ -710,20 +876,45 @@ towns:
       - {title: Refugee, n: 3, rect: [2, 1, 10, 8], sprite: froglok-plain, temper: fearful}
       - {title: Boatman, n: 2, rect: [2, 26, 11, 29], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: provincial}
       - {title: Townsfolk, n: 4, rect: [33, 6, 43, 30], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
+    voice: froglok
     greetings:
-      Innkeeper: "A bed above the water and a net over it. The frogs sing all night, and after a few nights you'll stop hearing them."
-      Coppersmith: "Copper for roofs, bells, name-plates. Every house that matters wears it."
-      Throne guard: "We rebuild the Reed Throne every generation, but there is only one king. Step back."
-      Keeper of the Still Water: "The drowned rest here. Speak softly, because the frogs carry your words to them."
-      Refugee: "We came up from Inggomi with what floated. The king lets us stay, though many in town want us gone."
-      Boatman: "Downriver to Inggomi in two days. Through the old seal-line, if the lanterns let us."
-      Townsfolk: "Firm ground is the Dry Quarter. Everywhere else, mind the planks."
+      Innkeeper: "A bed over the water, and a net over the bed. They sing all night. After three nights you don't hear it, and after five you know the words."
+      Coppersmith:
+        - "Roofs, bells, name-plates. A name wants copper. Iron forgets."
+        - "Green's not dirt. Green's how you know it's home."
+      Throne guard:
+        - "New reeds every generation. Same king. Step back, step back."
+        - "That's a step. That's another. That was the last one."
+      Keeper of the Still Water: "Softly, softly. They carry what you say down to the drowned. I wouldn't say that about your aunt."
+      Refugee:
+        - "We came up from Inggomi with what floated."
+        - "Did you come by Inggomi? Did you see a blue door? It has a blue door."
+        - "Twenty to a raft, and we sang, so the small ones wouldn't count."
+      Boatman:
+        - "Downriver to Inggomi, two days, two days. Past the old seal-line, if the lanterns let us."
+        - "Feet in, hands in, and mind what you promise the frogs."
+      Townsfolk:
+        - "Firm ground's the Dry Quarter. Everywhere else, mind the plank. And the next plank."
+        - "That frog on your step is somebody's grandfather. Go round him."
+        - "Eel, eel, hot eel! Or are you only looking?"
+        - "King Oumooumo danced at my wedding. He fell in. It was very lucky."
+    looks:
+      Innkeeper: "A ladle, a lantern, wet to the knee."
+      Coppersmith: "Green-stained fingers and a mouth full of rivets."
+      Throne guard: "Reed plate over copper scale, and a pike with a frog on it."
+      Keeper of the Still Water: "White clay on the face, a finger to the lips."
+      Refugee: "A bundle, a smaller bundle, a wet blanket."
+      Boatman: "One foot on the boat and one on the dock, never both."
+      Townsfolk: "Reed cape, bare feet, a basket of something moving."
     rumors:
-      - "The Reed Throne is forty metres of arched reed. They burn the old one when the new is done."
-      - "The Lantern Order keeps a post on the hummock and a tablet nobody else may read."
-      - "Thousands came from Inggomi. Inggomi is still burning, some say, under the water."
-      - "The Chorus at dusk is sung from the towers. Stand under one and you hear every secret on the channel."
-      - "A frog on your doorstep is a dead relative. Feed it."
+      - "The new Reed Throne's nearly up. They'll burn the old one, and we'll all stand there and say it smells of reeds."
+      - "The Lanterns have a post out on the hummock, and a tablet nobody's to read. They asked me, could I read? I said no. They looked so pleased."
+      - "Inggomi's still burning, somebody said. Under the water, burning. I said how, and he said, well, that's what they'd like to know."
+      - "Stand under a tower at dusk, when the Chorus is up, and you'll hear every secret on the channel. It's mostly eels."
+      - "There's a boat that comes by without lamps. It doesn't stop here. We take the washing in, the nights it doesn't stop."
+      - "My sister's girl went to Ixiumu for a host-knight, and she got one, and now he's under the lake. She still meets the barge."
+      - "There's a song with five kings in it, and a song with seven. It's the same tune. Don't sing them on the same night."
+      - "The Keeper of the Still Water fell asleep in the middle of a verse, and when he woke up somebody had finished it."
 
   # Muulautlu, `Hot-Gate', the sarnak's old state (story bible, cities_west "Muulautlu"; map scaled from 116 x 64,
   # long and narrow, filling the gap). The Long Shield faces east to the plain, the Hot-Gate in it; behind it the city
@@ -792,19 +983,40 @@ towns:
       - {title: Sand-warden, n: 2, rect: [5, 6, 20, 6], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: provincial}
       - {title: Bather, n: 1, rect: [6, 11, 14, 11], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: provincial}
       - {title: Townsfolk, n: 4, rect: [5, 16, 31, 21], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
+    voice: muulau
     greetings:
-      Innkeeper: "Your gate-name, stranger? Everyone gets one at the Hot-Gate. Yours will do for the ledger."
-      Scribe: "Petitions, letters and copies. Mind the doorways, they're cut for sarnak."
-      Shield guard: "We write down every face that comes through the Hot-Gate. Smile, if you like."
-      Sand-warden: "We sweep at dawn. Anything the sand covers stays covered, like the Buried Quarter."
-      Bather: "Politics happen in the steam. Come at dusk if you want to hear any."
-      Townsfolk: "Read the walls. The laws are on them, all of them."
+      Innkeeper: "Your gate-name, stranger? You'll have been given one. It's cut by now, so I hope it suits you."
+      Scribe:
+        - "Petitions, letters, copies. Mind the doorway, it was cut for someone taller."
+        - "Do you want it written, or do you want it read? Those are different queues."
+      Shield guard:
+        - "Every face that comes through the Hot-Gate is put down. Smile, if you like. It has been tried."
+        - "You're very like somebody on the north wall. It's a good likeness. He was hanged."
+      Sand-warden:
+        - "We sweep at dawn. What the sand wants, it keeps. It wanted the Buried Quarter."
+        - "That isn't a hill. Come down off it. That's somebody's roof."
+      Bather: "Shut the door, you're letting the politics out."
+      Townsfolk:
+        - "Read the walls. It's all on there. The part you want is behind the fish-seller."
+        - "My house is older than your country, and so is the leak."
+        - "You'll be wanting the Ledger Hall. Everybody does, the once."
+        - "The sarnaks built it, and we dust it."
+    looks:
+      Innkeeper: "A reed pen behind the ear and a guest-book as thick as a doorstep."
+      Scribe: "Ochre sash, squint, a stool cut for somebody larger."
+      Shield guard: "Bronze face-guard, and a sketching-slate hung next to the sword."
+      Sand-warden: "A broom as long as a pike, held like one."
+      Bather: "A towel, and an expression of great confidentiality."
+      Townsfolk: "Lime dust on the shoulder from leaning on the law."
     rumors:
-      - "The Ledger Hall holds 4,820 years of entries, and the clerks will find room for your debts too."
-      - "The House of the Tongue keeps the Finding-Rolls, and pawned curiosities nobody has redeemed. One is a tooth."
-      - "Something lives in the tunnels of the Buried Quarter. The sand-wardens don't sweep there."
-      - "The sunken library is two days north-west by sand-sledge. Follow the letter cairns."
-      - "Edhavab's preachers stand in the Outer House's courtyard teaching humans to speak, and the Shield allows it this year."
+      - "There's four thousand, eight hundred and twenty years in the Ledger Hall, and a clerk told me one of the shelves is chained. It isn't locked. It's chained."
+      - "The House of the Tongue has a tooth in pawn, as long as your arm. Whoever pawned it has never missed a payment."
+      - "The wardens don't sweep the tunnels under the Buried Quarter. They say it's been done. They say something does it."
+      - "There's a library out under the dunes, two days north-west, if you follow the letter cairns. We sent people to dig it up. It's written down who we sent."
+      - "There's a preacher from Edhavab in the courtyard, teaching people to speak. I can speak. I didn't like to tell him."
+      - "The Gate-Holder had a line cut out of the east wall, at night. By morning everybody knew what it used to say, and not one of us had read it before."
+      - "Somebody's been seen on the lake road wearing one of our rings, on the wrong sort of hand."
+      - "There's a gate-name nobody has answered to for fifty years. They still read it out every morning, and then they wait a bit."
 
   # Ixiumu, `New-New-New-Frog-Castle', the Throne of Ixiu (story bible, cities_southeast "Ixiumu"; map scaled from
   # about 100 x 90). In the lake, not on its shore: a black basalt island, the castle on it built of the thirteen
@@ -877,24 +1089,44 @@ towns:
       - {sprite: fr_crates, at: [[39, 32]], label: "Salt from the south"}
     roles:
       - {title: Innkeeper, home: ixiumu_inn, sprite: froglok-plain, temper: venal}
-      - {title: Salt trader, n: 2, rect: [28, 17, 30, 17], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: venal, serves: ixiumu_market}
+      - {title: Salt trader, voice: barjiy, n: 2, rect: [28, 17, 30, 17], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], temper: venal, serves: ixiumu_market}
       - {title: Mourner, n: 2, rect: [13, 12, 22, 13], sprite: froglok-plain, faction: ixiu_throne, temper: moral}
       - {title: Host knight, n: 2, rect: [4, 12, 8, 15], sprite: host-knight, faction: ixiu_throne, temper: loyal}
       - {title: Thunder crew, n: 1, rect: [27, 12, 30, 13], sprite: froglok-plain, faction: ixiu_throne, temper: provincial}
       - {title: Townsfolk, n: 4, rect: [9, 30, 30, 30], sprite: froglok-plain, temper: provincial}
+    voice: froglok
     greetings:
-      Innkeeper: "The Dry Quay has the only beds for dry-folk. Mind the floor, there's water underneath."
-      Salt trader: "Salt by the thimble. It came a long way south to north."
-      Mourner: "Every name on the Roll is someone not yet brought home. Read one, if you like."
-      Host knight: "We hold upper Ingouma one more season, then push down into the drowned city. Bring diving gear."
-      Thunder crew: "Nobody has ever fired the Thunders. We drill every day anyway."
-      Townsfolk: "Fourteen castles' stones in one wall. Ask anyone which is their grandmother's."
+      Innkeeper: "Only beds for dry-folk on the whole lake. Mind the floor, there's water under it. You'll hear knocking. That's only the water."
+      Salt trader:
+        - "Salt by the thimble. It's come further than you have."
+        - "Don't sneeze. Don't sneeze!"
+      Mourner:
+        - "Every name on the Roll is somebody not brought home yet. Read one out. Go on, it doesn't take long."
+        - "Whose name have you come for? Nobody's? Then borrow one of mine."
+      Host knight:
+        - "We hold upper Ingouma one more season, and then we push down. We held it last season as well."
+        - "You there, dry-folk. Which of us looks the more senior?"
+      Thunder crew: "Load, run out, stand to, stand down. Every day of my life. Nobody's ever said what at."
+      Townsfolk:
+        - "Fourteen castles, all in the one wall. That's ours, with the fish on. That's my grandmother's fish."
+        - "New-New-New-Frog-Castle. We'll stop when we get it right."
+        - "Did you come on the barge? Was there anybody on it for Ixiwa?"
+        - "Boots off, boots off, that's a lily."
+    looks:
+      Innkeeper: "Two pairs of slippers held out, one of them dry."
+      Salt trader: "A tiny scale, a tinier spoon, a very large guard."
+      Mourner: "White clay, a long cord, lips moving."
+      Host knight: "Lily-pad plate, scrubbed, and a great deal of moustache-weed."
+      Thunder crew: "Powder-black to the eyes and deaf on one side."
+      Townsfolk: "Lake-green, busy, dripping on your feet."
     rumors:
-      - "The tithe-boat leaves the Tithe Steps at the dark of the moon. Nobody aboard comes back with it."
-      - "The Thunders on the Dragon Towers have one purpose, and nobody has ever fired them."
-      - "The Waiting meet at the Mourning Pool by night. They want peace with the Unslept."
-      - "The Assay buys salvage from Ingouma. The Mourners say no salvage is ever sold."
-      - "The First Mourner sits on a reed throne in the Hall of Ancestors. Grandmother Ixu keeps her."
+      - "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."
+      - "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."
+      - "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."
+      - "The Mourners say no salvage is ever sold. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."
+      - "The First Mourner sits in the Hall of Ancestors, and Grandmother Ixu does her hair, and nobody else goes in. I've heard two of them laughing."
+      - "The Host lost a captain, and then the raids got cleverer. I'm not saying anything. I'm only saying them one after the other."
+      - "King Erengku asked the singers for the old song, the whole of it. They told him they don't have the whole of it. They'd gone quite pale."
 
   # Moelra, Emagrip's colony on the dry coast (story bible, cities_southeast "Moelra"; map scaled from about 110 x 90).
   # A grid of whitewashed stone inside the Clean Wall: flat roofs, colonnades, straight streets meeting at bell
@@ -971,18 +1203,39 @@ towns:
       - {title: Banker, n: 1, rect: [11, 29, 15, 29], sprite: old-man, temper: venal, serves: moelra_market}
       - {title: Garrison soldier, n: 3, rect: [17, 18, 28, 18], sprite: warrior-woman, faction: moelra_governor, temper: loyal}
       - {title: Grant farmer, n: 2, rect: [0, 0, 45, 3], sprite: farmer, faction: moelra_governor, temper: provincial}
-      - {title: Strand dweller, n: 3, rect: [0, 34, 22, 34], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
+      - {title: Strand dweller, voice: saltpans, n: 3, rect: [0, 34, 22, 34], sprite: [lizardfolk-warrior-tan, lizardfolk-varanus-brown, lizardfolk-alt], people: saurian, temper: fearful}
       - {title: Townsfolk, n: 3, rect: [17, 19, 28, 23], sprite: [townsman, townswoman, old-woman, farmer, old-man], temper: provincial}
+    voice: emagrip
     greetings:
-      Innkeeper: "Papers first, if you please. Curfew rings at the last bell, and your non-human friends sleep on the Strand."
-      Banker: "Salt Street lends against grants. You have no grant, sir? Then what would you borrow against?"
-      Garrison soldier: "Register at the Gate House. Walking without a pass after Curfew is a night in the cells."
-      Grant farmer: "The river has run high and cold for twenty years, and our farms have never done better. Praise the Clearer."
-      Strand dweller: "We go out by the Evening bell and come back at Dawn, so no one like us sleeps inside the wall."
-      Townsfolk: "Be on time for the bells. Being late is rude here."
+      Innkeeper: "Papers first, if you'd be so good. Curfew's at the last bell. Any friends of yours without papers will be so much more comfortable on the Strand."
+      Banker: "Salt Street lends against grants. You've no grant, sir? Then I do wonder what it is we're talking about."
+      Garrison soldier:
+        - "Register at the Gate House. It's a short queue. It's longer if I walk you there."
+        - "Do you know which bell that was? Then you know where you ought to be."
+        - "Nobody's in any trouble, sir. Would you stand over there?"
+      Grant farmer:
+        - "The river's never been higher, and the farms have never done better. Praise the Clearer."
+        - "It was empty land when we came. It says so on the grant."
+      Strand dweller:
+        - "Out by the Evening bell, in by the Dawn one. My mother was born inside that wall. She says there was a lemon tree."
+        - "We mend what they throw over. Do you need a chair?"
+        - "Keep your voice down. The wall's clean, but it isn't thick."
+      Townsfolk:
+        - "You're a minute early. How nice."
+        - "We don't go down to the Strand. One hears it's quite lively."
+        - "That's the Clearer. He's pointing at where it was."
+    looks:
+      Innkeeper: "Starched white, and a bell on the counter with its rope looped short."
+      Banker: "Grey silk, clean nails, a chair for one."
+      Garrison soldier: "White tabard, bronze sun, boots that match."
+      Grant farmer: "Sunburn, a good hat, a deed in the hat."
+      Strand dweller: "Patched canvas, a tar-stained tail, one ear on the bells."
+      Townsfolk: "Pressed linen, walking to the time of the bell."
     rumors:
-      - "The chapel's bronze doors were cast from Shegambea's gate. They plaster over the lizards on the inside every spring."
-      - "Somebody chalks the statue's plinth at night. The Gate House has never caught them."
-      - "Move a boundary stone and they hang you. The reeves read the Grant Roll aloud every Clearance Day."
-      - "The Coilship hulk off the mole takes non-human berths. The factor asks no questions the Gate House would."
-      - "The Governor wants a human colony at Shegambea. The Strand knows what that means."
+      - "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."
+      - "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."
+      - "They hanged a man for moving a boundary stone. He'd been moving it back, apparently."
+      - "The hulk off the mole takes passengers, and the factor there never asks for papers. I mention it so that you'll know not to."
+      - "The Governor means to put farms at Shegambea. There were farms there before. One doesn't like to ask the Office how they got on."
+      - "The Roll of Grants is read aloud on Clearance Day, and it takes until dusk. There's a place about noon where the reader always coughs."
+      - "The Evening bell rang twice on market day. Nobody has mentioned it. I only wondered if you'd heard."

@@ -148,7 +148,8 @@
       // A portcullis (`see`) shuts the way but not the view; `opensWhen` raises it once its condition holds.
       case 'locked': return st.open || (def.opensWhen && G.Cond.test(world, def.opensWhen)) ? { ch, def, kind: 'floor', solid: false, opaque: false, st } : { ch, def, kind: 'locked', solid: true, opaque: !def.see, st };
       case 'chest': return { ch, def, kind: 'chest', solid: true, opaque: false, st };
-      case 'npc': return { ch, def, kind: 'npc', solid: true, opaque: false, st };
+      // Someone with a `when` is there only while it holds (a condition: an hour, a flag); the square is floor otherwise.
+      case 'npc': return !def.when || G.Cond.test(world, def.when) ? { ch, def, kind: 'npc', solid: true, opaque: false, st } : { ch, kind: 'floor', solid: false, opaque: false, st };
       // A building's door in a town's streets: step in and you are in that location of the town (its people, its
       // services), shown as the town's menu shows it; out again, you stand in the doorway.
       case 'enter': return { ch, def, kind: 'enter', solid: false, opaque: false, st };
@@ -310,7 +311,7 @@
       if (!cell(world, nx, ny).solid && cell(world, nx, ny).kind !== 'wall') { dir = d; break; }
     }
     world.explore = { x: at.x, y: at.y, dir, sneak: false, clock: world.minutes, danger: 0 };
-    if (!W.mapState(world, placeId).visited) { W.mapState(world, placeId).visited = true; W.logLine(world, `You enter ${p.name}.`, 'info'); }
+    if (!W.mapState(world, placeId).visited) { W.mapState(world, placeId).visited = true; W.logLine(world, `You enter ${p.name}.${p.blurb ? ' ' + p.blurb : ''}`, 'info'); }
     markSeen(world);
   }
 

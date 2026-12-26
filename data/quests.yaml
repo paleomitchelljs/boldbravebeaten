@@ -7,7 +7,7 @@ ember_king:
   name: The Goblin King
   giver: gnome_warden
   faction: deep_gnomes
-  summary: The goblins walled the gnomes up eleven years ago. Their warden says that if you kill the king, the goblins fall apart.
+  summary: Eleven years ago the goblins walled up a gate. The warden behind it says it all hangs on one old goblin in a chair.
   stages:
     - {text: "Kill the goblin king in the castle beyond the gate court.", done_when: {flag: ember_king_dead}}
     - {text: "Tell Warden Odda in the gnome fort.", done_when: {flag: told_odda_king}}
@@ -37,7 +37,7 @@ temple_waters:
   name: The Drowned Banks
   giver: warden_ysa
   faction: lantern_order
-  summary: "The Suracayl hold the temple because the dammed rivers drowned their nesting grounds. Ysa says someone could break the dam, but someone built it for a reason."
+  summary: "The rivers were dammed, the nesting banks went under, and the Suracayl moved into the temple. Ysa says the dam could be broken. She'd like to know first why somebody built it."
   stages:
     - {text: "Find the dam in the swamp east of the temple approach.", done_when: {flag: found_dam}}
     - {text: "Break the dam, or find another way to restore the banks.", done_when: {flag: banks_restored}}
@@ -48,7 +48,7 @@ slave_road:
   name: The Slave Road
   giver: captain_hollis
   faction: town_watch
-  summary: The orcs raid the vales for labour. Irit Malo sent four men and has forty. The arithmetic is not in the Watch's favour.
+  summary: The orcs raid the vales for labour. Irit Malo has forty men, and sent four. She doesn't say how many came back, and she looks at the door while she doesn't say it.
   stages:
     - {text: "Free the slaves in the orc quarry.", done_when: {flag: slaves_freed}}
     - {text: "Tell Warden-Captain Irit Malo the slaves are free.", done_when: {flag: told_hollis_slaves}}
@@ -58,7 +58,7 @@ cartographers_legacy:
   name: The Cartographer's Legacy
   giver: gnome_surveyor
   faction: deep_gnomes
-  summary: "Surveyor Wila's knotted cord holds eleven years of the mine's shape. She wants someone to carry it to the surface so people up there know the shape of what the gnomes lived through."
+  summary: "Eleven years of the mine, in knots, on one cord. Surveyor Wila would like it to see daylight. She says one of them should."
   stages:
     - {text: "Bring Wila's cord to Warden Ysa at the Lantern House in Karvar.", done_when: {flag: cord_delivered}}
   reward: {xp: 100, standing: {deep_gnomes: 10}, renown: 1}
@@ -78,7 +78,7 @@ sarnak_scouts:
   name: The Fortress on the Lake
   giver: captain_hollis
   faction: town_watch
-  summary: "Something is building in the fortress on the lake south of Tarnhold. Irit Malo wants its warden dead before whatever it is finishes."
+  summary: "They're building something in the old hall on the lake. Irit Malo wants the warden of it dead before anyone finds out what."
   stages:
     - {text: "Kill the sarnak warden in the fortress on the lake.", done_when: {flag: sarnak_warden_dead}}
     - {text: "Tell Warden-Captain Irit Malo.", done_when: {flag: told_hollis_sarnaks}}
@@ -107,7 +107,7 @@ the_debt:
   name: The Debt
   giver: hilth
   faction: the_ledger
-  summary: "Its employers hired the company in 9741 and never paid it. The contract is in an iron box under the paymaster's desk. Read aloud, it puts Barjiy's road and Moadab's debt in the same hand."
+  summary: "The company was hired, and never paid. The contract is in an iron box under the paymaster's desk. There's a name on it that people in Barjiy would sooner not hear read out."
   stages:
     - {text: "Find the 9741 contract.", done_when: {flag: contract_found}}
     - {text: "Read it aloud to Islag.", done_when: {flag: contract_read}}
@@ -118,7 +118,7 @@ the_debt:
 red_ledger:
   name: The Red's Ledger
   giver: factor_bulale
-  summary: "Exeomo's ore goes out on kobold backs by the Red's leave, and someone keeps count of who buys it. In by the Factor's gate on the Ore Road, or up Chief Mboa's chimney from the north rim."
+  summary: "Ore goes out of Exeomo on kobold backs, and somebody down there keeps count of who buys it. In by the Factor's gate on the Ore Road, or up Chief Mboa's chimney from the north rim."
   stages:
     - {text: "Get into the mine: the Factor's hire at the Counting-House, or Chief Mboa's leave to climb the chimney.", done_when: {any: [{flag: factor_hire}, {flag: mboa_leave}]}}
     - {text: "Find the ledger the dead overseers still keep, behind a false vein off the pens.", done_when: {flag: overseers_ledger_read}}
@@ -130,7 +130,7 @@ red_ledger:
 drowned_names:
   name: Names for the Wall
   giver: umiwia
-  summary: "Under Ingouma the Drowned keep a Wall of every name the lake took, and a king who remembers why the ice came. Down the Down Stair from the Wading Streets, or in by the Last Door from the Tithe Road."
+  summary: "Under Ingouma there's a wall with every name the lake took, and a space left at the bottom of the kings. Down the Down Stair from the Wading Streets, or in by the Last Door from the Tithe Road."
   stages:
     - {text: "Go down among the Drowned: the Down Stair to the Silt Halls, or the Last Door into the Deep Throne.", done_when: {any: [{flag: ig_wall_names}, {flag: ig_deep_entered}]}}
     - {text: "Win the Drowned's patience: a song for the Choir, Iwomba's letters, Edembe bested, or Quiwo's truce.", done_when: {any: [{flag: ig_choir_song}, {flag: iwomba_letter}, {flag: ig_edembe_bested}, {flag: quiwo_truce}]}}
@@ -142,7 +142,7 @@ drowned_names:
 the_examination:
   name: The Examination
   giver: sambuuz
-  summary: "Xalgoz rules the sunken library in death and examines whoever reaches his Lectern. By the Watch's seal down the Colony Shaft, or by the Burynai's way up from the Sea Cave."
+  summary: "There's a library under the dunes, and it's still open. Somebody at the last desk sets questions. By the Watch's seal down the Colony Shaft, or by the Burynai's way up from the Sea Cave."
   stages:
     - {text: "Find a way under the dunes: the Watch's seal at the Colony Shaft, or the Burynai's way in by the Sea Cave.", done_when: {any: [{flag: ng_watch_pass}, {flag: ng_burynai_ways}]}}
     - {text: "Go down through the Strata, Keeping by Keeping.", done_when: {any: [{flag: ng_cistern_found}, {flag: ng_colony_laid}, {flag: ng_fever_dust}]}}
@@ -154,7 +154,7 @@ the_examination:
 strangers_eye:
   name: The Stranger's Eye
   giver: thaarnou
-  summary: "Ntaba's temple feeds its dead to something below and keeps an empty seat on its dais. Over the wall by Thaarnou's water-truce, or under it by the outfall from the Mother's Eye."
+  summary: "In the temple there's a seat that nobody sits in, and something below that's fed. Over the wall by Thaarnou's water-truce, or under it by the outfall from the Mother's Eye."
   stages:
     - {text: "Get inside the walls: Thaarnou's water-truce at the breach, or the outfall swim from the Mother's Eye.", done_when: {any: [{flag: thaarnou_water}, {flag: temple_outfall_in}]}}
     - {text: "Climb to the palace and read the name on the empty dais.", done_when: {flag: ntaba_name_read}}
@@ -176,19 +176,19 @@ false_lights:
 the_audience:
   name: The Audience
   giver: lantern_watcher
-  summary: "Venril Sathir keeps court among nine thousand dead in Shegambea's Green Hall. By the Petition Gate and its customs, or up the old drains through the Fever Gardens."
+  summary: "In Shegambea they talk about a guest, and lower their voices. He keeps late hours. The Green Hall is reached by the Petition Gate and its customs, or up the old drains through the Fever Gardens."
   stages:
     - {text: "Get into the Green Hall: the Petition Gate's customs, the Marshal's Right, or up the drains through the Fever Gardens.", done_when: {any: [{flag: sg_customs_known}, {flag: sg_marshal_right}, {flag: sg_gardens_seen}]}}
     - {text: "Gain an audience: guest-right from the Governor or the Marshal, or a Patient's token.", done_when: {any: [{flag: sg_guest}, {flag: sg_patient_token}]}}
-    - {text: "Read the Archive of the Dead.", done_when: {flag: sg_archive_read}}
-    - {text: "Answer Venril: serve, name the heir, name the Register, keep the Compact, or take the mother-culture.", done_when: {any: [{flag: sg_serves_venril}, {flag: sg_heir_named}, {flag: sg_register_named}, {flag: sg_compact}, {flag: sg_culture_taken}]}}
+    - {text: "Read the Archive in the hall, and see whose hand it's in.", done_when: {flag: sg_archive_read}}
+    - {text: "Wait in the hall for dark. Somebody comes to stand beside the throne. Answer him: serve, name the heir, name the Register, keep the Compact, or take the mother-culture.", done_when: {any: [{flag: sg_serves_venril}, {flag: sg_heir_named}, {flag: sg_register_named}, {flag: sg_compact}, {flag: sg_culture_taken}]}}
   reward: {xp: 700, renown: 4}
 
 # Linking narratives.
 three_witnesses:
   name: Three Witnesses
   giver: xalgoz_npc
-  summary: "No power knows the whole secret. A tablet in the sunken library, a drowned froglok king, and a dragon that served the Ring and broke with it each hold a part."
+  summary: "Three of them know a third of it each, and none of the three knows that. A tablet under the dunes. A king under a lake. Something white, on a mountain, that won't open its letters."
   stages:
     - {text: "Hear the library's witness: the slaying order and the name the tablet keeps (Ngoumigami).", done_when: {any: [{flag: knows_slaying_order}, {flag: first_slain_name}, {flag: ng_name_given}]}}
     - {text: "Hear the drowned king's witness: the bargain-tablet and the white shape on the ice (Ingouma).", done_when: {any: [{flag: ig_tablet_read}, {flag: ig_white_shape}]}}
@@ -199,30 +199,30 @@ three_witnesses:
 rite_of_rest:
   name: The Rite of Rest
   giver: old_mazi
-  summary: "Ntaba's going-song has one verse for dead who will not lie down. Sing it with their names and it lays them down whole. The Drowned's names are on Ingouma's Wall, but Shegambea's dead need a roll too."
+  summary: "There's a last verse to Ntaba's going-song, for the ones who won't lie down. It wants their names. Ingouma's are on a wall. Somebody has written Shegambea's down as well."
   stages:
     - {text: "Learn the last verse of the going-song from Old Mazi (the lost temple). She teaches only the trusted, and only while the Eater lives.", done_when: {flag: rest_rite_learned}}
     - {text: "Take the Drowned's names from the Wall of Names under Ingouma.", done_when: {any: [{flag: ig_wall_names}, {flag: ig_wall_copied}]}}
     - {text: "Sing the Drowned down, hall by hall, or Quxamba himself.", done_when: {any: [{flag: ig_drowned_sung}, {flag: ig_king_rests}]}}
     - {text: "Find a roll for Shegambea's dead: the Archive of the Dead in the Green Hall.", done_when: {any: [{flag: sg_archive_read}, {flag: sg_register_named}]}}
-    - {text: "Offer Venril the Rite.", done_when: {flag: sg_rest_offered}}
+    - {text: "Offer the Rite in the Green Hall, to the one who stands there at night.", done_when: {flag: sg_rest_offered}}
   reward: {xp: 1000, standing: {ingouma_drowned: 15}, renown: 6}
 
 fever_road:
   name: The Fever's Road
   giver: asmshara
-  summary: "Fever sleeps in the Plague Layer under the dunes, Omomi died of it, and under the Green Hall pale fungus grows on plague-dead. Asmshara wants to know whether someone sent the dying she nurses their deaths."
+  summary: "Omomi died of a fever, and so did a town under the dunes, and so are forty people in clean beds in the Green Hall. Asmshara nurses them. She has begun to wonder about the dates."
   stages:
     - {text: "Find where the fever sleeps: the Plague Layer of Ngoumigami.", done_when: {any: [{flag: ng_fever_dust}, {flag: ng_fever_known}]}}
     - {text: "Read Omomi's plague list in the drowned temple-house.", done_when: {flag: omo_temple_read}}
     - {text: "Find the Fever Gardens under Shegambea's Green Hall.", done_when: {flag: sg_gardens_seen}}
-    - {text: "Take the mother-culture (a weapon, or the start of a cure), or ask Venril what he sent.", done_when: {any: [{flag: sg_culture_taken}, {flag: fever_venril_asked}]}}
+    - {text: "Take the mother-culture (a weapon, or the start of a cure), or ask, in the hall, at night, what was sent.", done_when: {any: [{flag: sg_culture_taken}, {flag: fever_venril_asked}]}}
   reward: {xp: 800, renown: 5}
 
 rivers_winter:
   name: The River's Winter
   giver: ari_naar
-  summary: "Tsitnii has winter in summer and the Shield-River is falling. The cause sits on the ice cap above the giants' hold. Up the Giants' Stair with the reeve's books, or under the ice through the Rime clan's warrens."
+  summary: "It's midsummer and it's snowing in Tsitnii, and the Shield-River is falling. Something on the ice cap has moved the winter down the hill. Up the Giants' Stair with the reeve's books, or under the ice through the Rime clan's warrens."
   stages:
     - {text: "Get onto the cap: Reeve Ari Naar's gauge-books and the Giants' Stair, or Hohima's champion beaten in the Blue Warrens.", done_when: {any: [{flag: ice_gauge_books}, {flag: rime_champion}]}}
     - {text: "Be let through: the giants' guest-rite in the Great Hall, or the goblins' ice tunnel up under the Garden of the Kept.", done_when: {any: [{flag: ice_guest_rite}, {flag: ice_tunnel_known}]}}

@@ -745,80 +745,80 @@ props:
 # everyday form (the specific word; natives of 4+ syllables only), `means` its literal gloss where `name` differs,
 # `people` whose tongue. Bible: notes/bible/drafts/lexicon.md "Region names".
 slots:
-  "1,5": {name: "Deep Lake", native: "Shezedzendze", short: "Dzendze", people: lizardfolk, blurb: "Jungle round the Deep Lake of the lizardfolk, and the Blood River (Mulozhaze) running out of it."}
-  "1,6": {name: "Fish Lake", native: "Shezeshee", people: lizardfolk, blurb: "The Fish Lake in the jungle west of Zhomelonga, and the Rain and Snake rivers that feed it."}
-  "1,7": {name: "Zhomelonga Coast", blurb: "Jungle down to the sea north of Zhomelonga."}
-  "2,4": {name: "Muawea", blurb: "Jungle coast round the lizardfolk city of Muawea."}
-  "2,5": {name: "Rock River", native: "Muloewu", people: lizardfolk, blurb: "Jungle along the Rock River, east of Muawea."}
-  "2,6": {name: "Moon Lake", native: "Sheze", people: lizardfolk, blurb: "The Moon Lake in the jungle, and the Tomb Water flowing out of it past old graves."}
-  "2,7": {name: "Honey River", native: "Mulomule", people: lizardfolk, blurb: "Jungle along the Honey River, round Zhomelonga, the capital of the Hegemony."}
-  "2,8": {name: "Jungle River", native: "Muruvure", short: "Vure", means: "Jungle River", people: lizardfolk, blurb: "The basin of the Jungle River, the longest in the north, southeast of Zhomelonga."}
-  "3,3": {name: "Long Coast", native: "Paanemulefu", short: "Mulefu", people: lizardfolk, blurb: "Jungle down to the western sea."}
-  "3,4": {name: "Flower River", native: "Mulua", people: lizardfolk, blurb: "Jungle where the Flower River meets the Horse River (Nihirsus) of the plains folk."}
-  "3,5": {name: "Iron Sea", native: "Iyenovo", short: "Novo", people: frogloks, blurb: "Jungle round the Iron Sea of the frogloks, a lake so wide its far shore vanishes in haze."}
-  "3,6": {name: "Little Jungle River", native: "Mulomuwole", short: "Muwole", means: "Jungle River", people: lizardfolk, blurb: "Deep jungle along a short jungle river."}
-  "3,7": {name: "Bull River", native: "Umuenggem", short: "Enggem", people: frogloks, blurb: "Jungle along the frogloks' Bull River."}
-  "3,8": {name: "Jungle Water", native: "Umueshe", short: "Eshe", means: "Jungle River", people: frogloks, blurb: "Jungle along the frogloks' Jungle Water, with the Rain River joining it."}
-  "3,9": {name: "East Jungle River", native: "Umxisi", means: "Jungle River", people: frogloks, blurb: "Dark jungle along the easternmost of the jungle rivers."}
-  "3,10": {name: "Froglok Forest", native: "Oumleilo", means: "Forest", people: frogloks, blurb: "Jungle at the head of the Spring River."}
-  "4,2": {name: "Yellow Downs", native: "Siufa", means: "Yellow", people: humans, blurb: "Open grass to the sky, north of Iitanii."}
-  "4,3": {name: "Little Grass River", native: "Ni'isi", means: "Grass River", people: humans, blurb: "Grassland along the lesser of the two Grass Rivers."}
-  "4,4": {name: "West Jungle River", native: "Muluwule", short: "Wule", means: "Jungle River", people: lizardfolk, blurb: "Grassland where a jungle river runs out onto the plains and sinks into them."}
-  "4,5": {name: "Eagle River", native: "Nashri", people: humans, blurb: "Grassland along the Eagle River."}
-  "4,6": {name: "Rain Lake", native: "Eseumbu", people: frogloks, blurb: "The Rain Lake, between the plains and the jungle, and the Yellow Water running into it."}
-  "4,7": {name: "Little Frog River", native: "Omoishi", means: "Frog River", people: frogloks, blurb: "Jungle edge along the lesser Frog River."}
-  "4,8": {name: "Little Snake River", native: "Omonyoga", short: "Nyoga", means: "Snake River", people: frogloks, blurb: "Grassland north of the caldera, along a short Snake River."}
-  "4,9": {name: "Little Flower River", native: "Omxongoma", means: "Flower River", people: frogloks, blurb: "Jungle along a short Flower River."}
-  "4,10": {name: "Old Lake", native: "Eilleioumlei", short: "Oumlei", people: frogloks, blurb: "Jungle round the Old Lake, and a small rain lake beside it."}
-  "4,11": {name: "Snake Lake Wood", native: "Iisiina", means: "Snake Lake", people: frogloks, blurb: "Forest round the Snake Lake, and the Frog Water out of it."}
-  "5,1": {name: "Bird Water", native: "Oumaiinyo", short: "Iinyo", people: frogloks, blurb: "Jungle along the Bird Water, west of Iitanii."}
-  "5,2": {name: "Iitanii", blurb: "The Naalda's grassland round Iitanii, the oldest city of the plain."}
-  "5,3": {name: "Grass River", native: "Nira", people: humans, blurb: "Grassland where the Grass River meets the lizardfolk's Human River (Morngamonru)."}
-  "5,4": {name: "Yellow Plain", native: "Saubiqae", people: humans, blurb: "Open grass east of Iitanii."}
-  "5,5": {name: "Yellow River", native: "Langaba", people: goblins, blurb: "Grassland along the goblins' Yellow River."}
-  "5,6": {name: "Little Yellow River", native: "Longava", means: "Yellow River", people: goblins, blurb: "Grassland at the head of the lesser Yellow River."}
-  "5,7": {name: "Yellow Fields", native: "Zhuwenda", means: "Yellow Plain", people: frogloks, blurb: "The frogloks' grassland, west of the caldera."}
-  "5,8": {name: "Exeomo", native: "Exeomo", means: "God-Valley", people: frogloks, blurb: "God-Valley: high grassland round the caldera, a ring of black peaks, jungle in the crater, a mine cut into the rim."}
-  "5,9": {name: "Rain Water", native: "Uumaumbu", short: "Umbu", people: frogloks, blurb: "Jungle along the Rain Water, north of the temple."}
-  "5,10": {name: "Eyenome", native: "Eyenome", means: "Ruin Sea", people: frogloks, blurb: "Jungle down to the Ruin Sea, the greatest lake of the frogloks."}
-  "5,11": {name: "Flower Lake", native: "Iisiuuma", short: "Uuma", people: frogloks, blurb: "Jungle round the Flower Lake and the Bird Lake (Eshenyo)."}
-  "6,0": {name: "The Western Desert", blurb: "Sand and red rock on the western coast, and an oasis lake."}
-  "6,1": {name: "War River", native: "Muulangmuuel", short: "Muuel", people: lizardfolk, blurb: "Grassland along the War River, at the desert's edge."}
-  "6,2": {name: "Lion Lake", native: "Birkelib", people: humans, blurb: "Grassland round the Lion Lake, south of Iitanii."}
-  "6,3": {name: "Sword River", native: "Naarar", people: humans, blurb: "Grassland where the Sword River and the Blood River (Naalda) meet."}
-  "6,4": {name: "Ivory River", native: "Naershen", people: humans, blurb: "Grassland along the Ivory River."}
-  "6,5": {name: "Yellow Lake", native: "Birasah", people: humans, blurb: "Grassland round the Yellow Lake."}
-  "6,6": {name: "Yellow Flats", native: "Bii'isaah", means: "Yellow Plain", people: humans, blurb: "Open grass running south to the range's foot."}
-  "6,7": {name: "Frog River", native: "Umuisi", people: frogloks, blurb: "Grassland along the Frog River."}
-  "6,8": {name: "Rain River", native: "Oumombo", people: frogloks, blurb: "Grassland and jungle edge along the Rain River, north of the range."}
-  "6,9": {name: "The Swamp", blurb: "Jungle and swamp, an old dam across a stream in it."}
-  "6,10": {name: "Eyenuma", native: "Eyenuma", means: "Ruin Sea", people: frogloks, blurb: "Forest down to the other Ruin Sea, and Ixiumu, the frogloks' black city, on its shore."}
-  "7,0": {name: "The Sand", native: "Muusang", means: "Sand", people: lizardfolk, blurb: "Desert down to the southwestern sea."}
-  "7,1": {name: "Old Plain", native: "Muuzmaand", people: lizardfolk, blurb: "Old grass between the desert and the plain."}
-  "7,2": {name: "Bull Water", native: "Meitour", people: humans, blurb: "Grassland along the Bull Water."}
-  "7,3": {name: "The Plain", native: "Beqaat", means: "Plain", people: humans, blurb: "Grass as far as the eye goes."}
-  "7,4": {name: "Yellow Grass", native: "Mojowanda", means: "Yellow Plain", people: lizardfolk, blurb: "The lizardfolk's yellow plain."}
-  "7,5": {name: "Oak River", native: "Molodigo", short: "Digo", people: lizardfolk, blurb: "Grassland along the Oak River and the Eagle River (Naahernes)."}
-  "7,6": {name: "The Range's Foot", blurb: "Grassland at the foot of the southern range."}
-  "7,7": {name: "The Frost Line", blurb: "The southern range's high blocks, cold and bare above the trees."}
-  "7,8": {name: "Snake Water", native: "Oumiina", people: frogloks, blurb: "Jungle along the Snake Water and the Honey River."}
-  "7,9": {name: "The Orc Valley", blurb: "Forested highlands north of the Rain Sea, where the High Road comes out of its pass, and the orc legion keeps its castle and works its slaves in a quarry."}
-  "7,10": {name: "Forest Water", native: "Meije", people: humans, blurb: "Forest along the Forest Water."}
-  "8,1": {name: "Old Fields", native: "Arimoanda", short: "Arim", means: "Old Plain", people: humans, blurb: "Old grass north of Migbo."}
-  "8,2": {name: "Green Plain", native: "Varmoanda", people: humans, blurb: "Green grass northeast of Migbo."}
-  "8,3": {name: "High Plain", native: "Ale'aat", people: humans, blurb: "Upland grass east of Migbo."}
-  "8,4": {name: "The Hills", native: "Kagongo", means: "Hill", people: lizardfolk, blurb: "Grassland broken by rises."}
-  "8,5": {name: "Green River", native: "Naaherwer", people: humans, blurb: "Jungle along the Green River, the great river of the south, and the Dark River."}
-  "8,6": {name: "South Jungle", native: "Chiboli", means: "Jungle", people: lizardfolk, blurb: "Jungle south of the plains."}
-  "8,7": {name: "Snake River", native: "Jiynaash", people: humans, blurb: "The southern range above the Snake River, west of Isdi."}
-  "8,8": {name: "Isdi", blurb: "Forest and coast round Isdi, the seat of Barjiy."}
-  "8,9": {name: "Rain Sea", native: "Iyinumbu", people: frogloks, blurb: "Forest down to the Rain Sea, and the High Road climbing from Umu round its eastern shore."}
-  "9,1": {name: "Migbo", blurb: "The dry southwestern tip, west of Migbo."}
-  "9,2": {name: "Field Water", native: "Mayomo", people: humans, blurb: "Grassland along the Field Water, round the port of Migbo."}
-  "9,3": {name: "Yellow Meadows", native: "Mojovenda", means: "Yellow Plain", people: lizardfolk, blurb: "Yellow grass on the southern coast."}
-  "9,4": {name: "Little Lion Lake", native: "Chizinshimba", short: "Shimba", means: "Lion Lake", people: lizardfolk, blurb: "Grassland round the lesser Lion Lake."}
-  "9,5": {name: "Old Sea", native: "Iyinumi", people: frogloks, blurb: "Jungle down to the Old Sea."}
-  "9,6": {name: "Froglok Plain", native: "Umiinda", means: "Plain", people: frogloks, blurb: "The frogloks' grass on the southern coast."}
+  "1,5": {name: "Deep Lake", native: "Shezedzendze", short: "Dzendze", people: lizardfolk, blurb: "Jungle round a lake with no bottom that anyone has reported. The fishermen here won't say its name before noon."}
+  "1,6": {name: "Fish Lake", native: "Shezeshee", people: lizardfolk, blurb: "Jungle, two brown rivers, and a lake loud with fish. There's a stone stair going down into it, and nobody can tell you what it was for."}
+  "1,7": {name: "Zhomelonga Coast", blurb: "Jungle down to the sea. The old road runs straight along the shore, out into the water, and on."}
+  "2,4": {name: "Muawea", blurb: "Jungle coast, and smoke from a great many kitchens. The boats have eyes painted on them, and the eyes have been painted shut."}
+  "2,5": {name: "Rock River", native: "Muloewu", people: lizardfolk, blurb: "Jungle along a river full of squared stones. The bridge they came from isn't on any map."}
+  "2,6": {name: "Moon Lake", native: "Sheze", people: lizardfolk, blurb: "A round lake in the jungle, and dark water running out of it past old graves. They all face the same way."}
+  "2,7": {name: "Honey River", native: "Mulomule", people: lizardfolk, blurb: "Good roads, clipped trees, milestones. At every third milestone something has been chiselled off."}
+  "2,8": {name: "Jungle River", native: "Muruvure", short: "Vure", means: "Jungle River", people: lizardfolk, blurb: "The longest river in the north. The jungle on the east bank is very quiet, and the road on that side is swept."}
+  "3,3": {name: "Long Coast", native: "Paanemulefu", short: "Mulefu", people: lizardfolk, blurb: "Jungle down to the western sea. Now and then there's a pillar in the surf."}
+  "3,4": {name: "Flower River", native: "Mulua", people: lizardfolk, blurb: "Two rivers meet here, and two peoples named them. They don't agree which of them stops."}
+  "3,5": {name: "Iron Sea", native: "Iyenovo", short: "Novo", people: frogloks, blurb: "A lake so wide that the far shore vanishes in haze. The sand is red, and it sticks to iron."}
+  "3,6": {name: "Little Jungle River", native: "Mulomuwole", short: "Muwole", means: "Jungle River", people: lizardfolk, blurb: "Deep jungle on a short river. The trees stand in rows, if you look along them from the right place."}
+  "3,7": {name: "Bull River", native: "Umuenggem", short: "Enggem", people: frogloks, blurb: "Jungle and brown water. Somebody has set a pair of horns over the ford."}
+  "3,8": {name: "Jungle Water", native: "Umueshe", short: "Eshe", means: "Jungle River", people: frogloks, blurb: "Two waters run together here, one warm. The frogloks won't fish below the join."}
+  "3,9": {name: "East Jungle River", native: "Umxisi", means: "Jungle River", people: frogloks, blurb: "Dark jungle, the last of the jungle rivers. The birds go over it, but they don't come down."}
+  "3,10": {name: "Froglok Forest", native: "Oumleilo", means: "Forest", people: frogloks, blurb: "A river comes up out of the ground here, cold and all at once. There are clay bowls round the place, thousands deep."}
+  "4,2": {name: "Yellow Downs", native: "Siufa", means: "Yellow", people: humans, blurb: "Open grass to the sky, and one hill in it that's the wrong shape for a hill."}
+  "4,3": {name: "Little Grass River", native: "Ni'isi", means: "Grass River", people: humans, blurb: "Grass, and a slow river. The herders' cairns run north in a line, and no herder remembers building them."}
+  "4,4": {name: "West Jungle River", native: "Muluwule", short: "Wule", means: "Jungle River", people: lizardfolk, blurb: "A river runs out of the jungle, onto the plain, and sinks. Beyond that the ground is white."}
+  "4,5": {name: "Eagle River", native: "Nashri", people: humans, blurb: "Grass and wind. The posts of a very long fence, with nothing left of the fence."}
+  "4,6": {name: "Rain Lake", native: "Eseumbu", people: frogloks, blurb: "A shallow lake that comes and goes. This year it's come back with a road in it."}
+  "4,7": {name: "Little Frog River", native: "Omoishi", means: "Frog River", people: frogloks, blurb: "The jungle's edge. By night the frogs stop, all together, for about as long as it takes to say a name."}
+  "4,8": {name: "Little Snake River", native: "Omonyoga", short: "Nyoga", means: "Snake River", people: frogloks, blurb: "Grass, with black peaks to the south. The warm wind has a smell of struck flint."}
+  "4,9": {name: "Little Flower River", native: "Omxongoma", means: "Flower River", people: frogloks, blurb: "Walls in the trees, first one, then a good many. The wind makes a note in them."}
+  "4,10": {name: "Old Lake", native: "Eilleioumlei", short: "Oumlei", people: frogloks, blurb: "Old water under old trees. There's a town here that went to school one morning, and that's the last thing it did."}
+  "4,11": {name: "Snake Lake Wood", native: "Iisiina", means: "Snake Lake", people: frogloks, blurb: "Forest round a long, bent lake. The paths all swing wide of one particular bay."}
+  "5,1": {name: "Bird Water", native: "Oumaiinyo", short: "Iinyo", people: frogloks, blurb: "Jungle on a loud river. The birds here say a few words, and nobody knows whose."}
+  "5,2": {name: "Iitanii", blurb: "Grass, red dust, and the city on its hill. The hill wasn't always here."}
+  "5,3": {name: "Grass River", native: "Nira", people: humans, blurb: "Two rivers and a long meadow between them. The plough turns up a great many buckles."}
+  "5,4": {name: "Yellow Plain", native: "Saubiqae", people: humans, blurb: "Open grass. A road crosses it, thirty paces wide and quite empty, for armies of a size nobody has any more."}
+  "5,5": {name: "Yellow River", native: "Langaba", people: goblins, blurb: "Grass along a yellow river. Small round doors in the bank, most of them shut."}
+  "5,6": {name: "Little Yellow River", native: "Longava", means: "Yellow River", people: goblins, blurb: "Where the yellow river starts. The goblins have hung a bell over it, and they won't tell you why."}
+  "5,7": {name: "Yellow Fields", native: "Zhuwenda", means: "Yellow Plain", people: frogloks, blurb: "High grass running up to a ring of black peaks. The cattle graze with their backs to it."}
+  "5,8": {name: "Exeomo", native: "Exeomo", means: "God-Valley", people: frogloks, blurb: "A ring of black peaks with a red light in the middle. Somebody has cut a road into it wide enough for giants."}
+  "5,9": {name: "Rain Water", native: "Uumaumbu", short: "Umbu", people: frogloks, blurb: "Jungle, and rain most days. When it stops, you can hear water going away underground."}
+  "5,10": {name: "Eyenome", native: "Eyenome", means: "Ruin Sea", people: frogloks, blurb: "The greatest lake of the frogloks. In a dry year you can see roofs."}
+  "5,11": {name: "Flower Lake", native: "Iisiuuma", short: "Uuma", people: frogloks, blurb: "Jungle round two lakes, one white with flowers and one white with birds. The boatmen only cross in pairs."}
+  "6,0": {name: "The Western Desert", blurb: "Sand and red rock, and one green place with water in it. The track to it is far too well worn."}
+  "6,1": {name: "War River", native: "Muulangmuuel", short: "Muuel", people: lizardfolk, blurb: "Grass, a river, and spear-heads in the shallows of six different makes."}
+  "6,2": {name: "Lion Lake", native: "Birkelib", people: humans, blurb: "Grass round a lake. Two stone lions stand on the shore, looking at each other, worn nearly to dogs."}
+  "6,3": {name: "Sword River", native: "Naarar", people: humans, blurb: "Two rivers meet here, and there's a ferry-post on each of three banks. Nobody has built one on the fourth."}
+  "6,4": {name: "Ivory River", native: "Naershen", people: humans, blurb: "Grass, and big pale bones in the river bank. They're older than the river."}
+  "6,5": {name: "Yellow Lake", native: "Birasah", people: humans, blurb: "Grass round a yellow lake. Past it there's a stone point above the trees, with steam coming off it in the mornings."}
+  "6,6": {name: "Yellow Flats", native: "Bii'isaah", means: "Yellow Plain", people: humans, blurb: "Flat grass running south to the mountains. You walk all day and they don't get any nearer."}
+  "6,7": {name: "Frog River", native: "Umuisi", people: frogloks, blurb: "Grass and slow water. The stones in the ford have writing on their undersides."}
+  "6,8": {name: "Rain River", native: "Oumombo", people: frogloks, blurb: "The jungle gives out here. The last tree has a great many ribbons on it, and some of them are new."}
+  "6,9": {name: "The Swamp", blurb: "Jungle, swamp, and channels cut too straight for water to have done it. The straight ones are dry."}
+  "6,10": {name: "Eyenuma", native: "Eyenuma", means: "Ruin Sea", people: frogloks, blurb: "Forest down to the other Ruin Sea. A black city stands in the water, with its guns pointing at the mountains."}
+  "7,0": {name: "The Sand", native: "Muusang", means: "Sand", people: lizardfolk, blurb: "Sand, down to the sea. The wind uncovers a wall now and then, and covers it again by evening."}
+  "7,1": {name: "Old Plain", native: "Muuzmaand", people: lizardfolk, blurb: "Old grass going under the sand. Some of the dunes have corners."}
+  "7,2": {name: "Bull Water", native: "Meitour", people: humans, blurb: "Grass along a brown river. Old hoof-marks in the clay, gone to stone, and there are two feet to each set."}
+  "7,3": {name: "The Plain", native: "Beqaat", means: "Plain", people: humans, blurb: "Grass as far as the eye goes. They say you can watch a man walk away for three days."}
+  "7,4": {name: "Yellow Grass", native: "Mojowanda", means: "Yellow Plain", people: lizardfolk, blurb: "Yellow grass over low square humps. The herds graze round them, never on top."}
+  "7,5": {name: "Oak River", native: "Molodigo", short: "Digo", people: lizardfolk, blurb: "Two rivers and some very old oaks. Every oak was planted."}
+  "7,6": {name: "The Range's Foot", blurb: "The foot of the mountains. Down here it's summer."}
+  "7,7": {name: "The Frost Line", blurb: "Bare high rock. It's the middle of the year, and it's snowing."}
+  "7,8": {name: "Snake Water", native: "Oumiina", people: frogloks, blurb: "Jungle on two rivers. There's a chain across the mouth of one of them, rusted into a bar."}
+  "7,9": {name: "The Orc Valley", blurb: "The High Road comes out of its pass. It has been a good road for a very long time, and nobody has ever settled whose."}
+  "7,10": {name: "Forest Water", native: "Meije", people: humans, blurb: "Forest, a cold stream, and heaps of bone taller than the trees that grow out of them. There's laughing at night."}
+  "8,1": {name: "Old Fields", native: "Arimoanda", short: "Arim", means: "Old Plain", people: humans, blurb: "Old grass, and old field-lines under it. You only see them when the sun is low."}
+  "8,2": {name: "Green Plain", native: "Varmoanda", people: humans, blurb: "Green grass, a wind off the sea, and a ruined tower on every rise. They used to signal to each other."}
+  "8,3": {name: "High Plain", native: "Ale'aat", people: humans, blurb: "Upland grass and grey stones. The shepherds count the stones every year, and don't say what they get."}
+  "8,4": {name: "The Hills", native: "Kagongo", means: "Hill", people: lizardfolk, blurb: "Low hills, too round and too close together. Nobody digs."}
+  "8,5": {name: "Green River", native: "Naaherwer", people: humans, blurb: "The great river of the south, green, slow, and wide enough to have weather. The dark one that joins it runs beside it for a mile before they mix."}
+  "8,6": {name: "South Jungle", native: "Chiboli", means: "Jungle", people: lizardfolk, blurb: "Jungle. Somewhere in it is a drum, and always about the same distance off."}
+  "8,7": {name: "Snake River", native: "Jiynaash", people: humans, blurb: "Mountains above a grey river that used to be louder. There's red paint on the trees."}
+  "8,8": {name: "Isdi", blurb: "Forest and steep coast, and a walled port with water running down all its streets."}
+  "8,9": {name: "Rain Sea", native: "Iyinumbu", people: frogloks, blurb: "Forest down to the Rain Sea. The High Road climbs out of it past a toll post, and then another one."}
+  "9,1": {name: "Migbo", blurb: "The dry end of the land. On a clear evening there's something on the horizon, and the charts don't have it."}
+  "9,2": {name: "Field Water", native: "Mayomo", people: humans, blurb: "Grass, salt wind, and a port full of foreign sails."}
+  "9,3": {name: "Yellow Meadows", native: "Mojovenda", means: "Yellow Plain", people: lizardfolk, blurb: "Yellow grass to the edge of the cliffs, and a stair down them that stops half way."}
+  "9,4": {name: "Little Lion Lake", native: "Chizinshimba", short: "Shimba", means: "Lion Lake", people: lizardfolk, blurb: "Grass round a small lake. The lion on the milestone has lost its face, and somebody still leaves it meat."}
+  "9,5": {name: "Old Sea", native: "Iyinumi", people: frogloks, blurb: "Jungle down to a sea nobody trades on. There's a harbour. It's a very good one."}
+  "9,6": {name: "Froglok Plain", native: "Umiinda", means: "Plain", people: frogloks, blurb: "The frogloks' grass, by the southern sea. They came here from somewhere. The songs say it was wetter."}
 
 # Sites: a stamp laid with its centre at `at` (lon, lat). In a stamp, a letter in its `legend` is that entry; a ground
 # letter is that ground; `·` is the region's plain ground, `+` its road, a space leaves the terrain as it is; digits
@@ -1246,18 +1246,18 @@ sites:
       k: {kind: monster, encounter: carriers, label: "Carriers at the racks", on: "·"}
       L: {kind: monster, encounter: hollow, label: "The Laughing Hollow: twenty gnolls sit here at dusk", requires: {part: [dusk, night]}, on: "░"}
       v: {kind: prop, sprite: cauldron, label: "A boiling vat", on: "·"}
-      p: {kind: trap, sprite: pit, tn: 6, trigger: step, knownTo: [red_daughters, old_den, carriers], label: "A glue-pan sunk in the ground, steaming", tell: "the ground by the vats is slick with tallow and a pan of glue steams level with the earth", how: "A sunken pan of boiling glue and tallow.", effect: {blow: {name: "Boiling glue", damage: [0, 0, 6], motion: power, aim: legs}, block: false, terrain: pit}, bypass: [leap, edge, mark], text: "A foot goes into the boiling pan.", on: "·"}
+      p: {kind: trap, sprite: pit, tn: 6, trigger: step, knownTo: [red_daughters, old_den, carriers], label: "A glue-pan sunk in the ground, steaming", tell: "the ground by the vats is slick with tallow and a pan of glue steams level with the earth", how: "A sunken pan of boiling glue and tallow.", effect: {blow: {name: "Boiling glue", damage: [0, 0, 6], motion: swing, mode: power, aim: legs}, block: false, terrain: pit}, bypass: [leap, edge, mark], text: "A foot goes into the boiling pan.", on: "·"}
       m: {kind: act, label: "The rendering-pit", sprite: pit, see: "A pit of rendered fat and offal. The pack's smell is thick on it.", act: "Roll in the muck", text: "You roll in the rendering-pit muck until you stink like the pack. Nobody in a town will sit near you for days.", after: "You still stink of it.", sets: [musk], "on": "·"}
       b: {kind: monster, encounter: pits, label: "Spear-gnolls by the vats", on: "·"}
       X: {kind: prop, sprite: bones, label: "Bone heaps, sorted by kind and age", on: "·"}
-      y: {kind: look, label: "The sky-thing", text: "Under the oldest heap, a whole skeleton: a griffon, wings and all.", sets: [griffon_found], "on": "·"}
+      y: {kind: look, label: "The sky-thing", text: "Under the oldest heap, one whole skeleton, wings and all. It was laid here with its head on its feet. The rest of the heap was only thrown.", sets: [griffon_found], "on": "·"}
       o: {kind: prop, sprite: entry_gnoll_burrows, label: "A burrow mouth (a short tunnel)", on: "·"}
       T: {kind: npc, npc: old_tally, sprite: {art: gnoll, artScale: 0.7, artTint: "#a89a80", kind: orc_warrior, scale: 0.75}, label: "Old Tally, cords on every finger", on: "·"}
       K: {kind: prop, sprite: forge, label: "A clay bone-ash kiln", on: "·"}
       a: {kind: pickup, good: bone_ash, label: "Cakes of bone-ash stacked for the Assay's mules", on: "·"}
       H: {kind: stairs, to: hr_den, at: S, sprite: entry_gnoll_burrows, label: "The down-shaft to the Deep Den", on: "·"}
       R: {kind: stairs, to: hr_den, at: R, sprite: entry_gnoll_burrows, label: "A raid tunnel's mouth, hidden in thorn", on: "⁂"}
-      l: {kind: look, label: "A gnoll lookout cairn on the ridge", text: "A stone cairn on the ridge. From here you can see the whole road: the toll-house, the Narrows, every bend.", "on": "·"}
+      l: {kind: look, label: "A gnoll lookout cairn on the ridge", text: "A stone cairn on the ridge. From here you can see the whole road, the toll-house, the Narrows, every bend. The grass is flat where somebody sits.", "on": "·"}
     encounters:
       cairn: {foes: [{monster: gnollScout}, {monster: gnollScout}], parley: cairn_scout, peaceFlags: [cairn_paid, musk, den_audience], text: "Two scouts rise out of the thorn and start to laugh."}
       blind: {foes: [{monster: gnollDaughter}, {monster: gnollScout}, {monster: gnollScout}], text: "Spear-gnolls break from the thorn-blind, whooping, and run toward the vats. They want you to follow."}
@@ -1324,7 +1324,7 @@ sites:
       B: {kind: prop, sprite: stall, label: "The pay-table", on: "·"}
       U: {kind: monster, encounter: centurion, label: "A centurion's tent", on: "·"}
       X: {kind: prop, sprite: bones, label: "Pyre ash and bones", on: "·"}
-      n: {kind: look, label: "The burn-ground", text: "Pyre-ash, and in it gnoll bones, burned whole.", sets: [burn_ground_seen], "on": "·"}
+      n: {kind: look, label: "The burn-ground", text: "Pyre-ash. The bones in it are gnoll bones, burned whole. None of them has been cracked for the marrow.", sets: [burn_ground_seen], "on": "·"}
       D: {kind: npc, npc: debt_collector, sprite: {art: orc-brute, kind: orc_warrior}, label: "The Debt-Gate: an orc collector and an Assay clerk", on: "+"}
       A: {kind: prop, sprite: gatehouse, solid: false, label: "The Debt-Gate", on: "·"}
       Z: {kind: monster, encounter: gate, label: "The gate guard", on: "·"}
@@ -1363,7 +1363,7 @@ sites:
       M: {kind: stairs, to: ember_hall, at: "<", sprite: blend_gobcave, shadow: false, label: "The Cinder Caves: goblin caves in the foot of the rim", on: ","}
       K: {kind: stairs, to: ember_kobolds, at: S, sprite: blend_minemouth, shadow: false, label: "The Mine Mouth: giants check every load", on: ","}
       ж: {kind: stairs, to: ember_barracks, at: о, sprite: door, label: "The Counting-House", on: ","}
-      з: {kind: read, label: "The Short Freedom cairns", sprite: cairn, by: "the freed kobolds", for: "to name their dead", text: "Kobold graves, a name and two years scratched on each stone, 9513 to 9540. Under the ninth stone, a hollow with a lamp-wick knotted in a pattern.", sets: [short_freedom_seen], "on": ","}
+      з: {kind: read, label: "The Short Freedom cairns", sprite: cairn, by: "the freed kobolds", for: "to name their dead", text: "Kobold graves, a name and two years scratched on each stone. None of the pairs is very far apart. Under the ninth stone, a hollow with a lamp-wick knotted in a pattern.", sets: [short_freedom_seen], "on": ","}
       и: {kind: npc, npc: salt_cutters, label: "Salt-cutters at the pens", on: ","}
       й: {kind: monster, encounter: pens, label: "A giant whip-hand and Fire-Tongue foremen", on: ","}
       к: {kind: monster, encounter: boil, label: "Beetles grazing the sulphur crust at the Boil", on: ","}
@@ -1498,7 +1498,7 @@ sites:
       ч: {kind: prop, sprite: none, on: "·"}
       б: {kind: stairs, to: temple_maze, at: N, sprite: blend_fearface, shadow: false, label: "The maze gate, barred from this side", on: "·"}
       в: {kind: stairs, to: temple_sewer, at: G, sprite: blend_cistern, shadow: false, label: "The sewer grate: rungs down into warm steam", on: "·"}
-      д: {kind: look, label: "The Long Stone", sprite: standing_stone, text: "A tall council stone. Shadow-lines score the paving round it, worn smooth: the hours, and two deeper lines for the solstices.", "on": "·"}
+      д: {kind: look, label: "The Long Stone", sprite: standing_stone, text: "A tall stone, and lines scored in the paving where its shadow goes. Two are cut deeper than the rest. Between them somebody has begun a third, and stopped.", "on": "·"}
       е: {kind: prop, sprite: longhut, label: "A clutch-house: thatch on old foundations", on: "·"}
       з: {kind: prop, sprite: none, on: "·"}
       и: {kind: prop, sprite: egg_nest, label: "A sand nest on the pool's rim. The eggs are cold.", on: "·"}
@@ -1506,7 +1506,7 @@ sites:
       л: {kind: npc, npc: tuku, label: "Tuku, by the fire", on: "·"}
       м: {kind: npc, npc: old_mazi, label: "Old Mazi, the Speaker", on: "·"}
       н: {kind: npc, npc: ijuba, label: "Ijuba, ear to the stone", on: "·"}
-      о: {kind: look, label: "The water-door", sprite: lz_basin, text: "A stone sluice under the pyramid's foot, wet and worn by singing crowds. The water that comes up beside it gives off a thin steam.", "on": "·"}
+      о: {kind: look, label: "The water-door", sprite: lz_basin, text: "A stone sluice under the pyramid's foot. The paving in front of it is worn into rows of hollows, a pair to each person. The water that comes up beside it steams a little.", "on": "·"}
       э: {kind: prop, sprite: lz_shrine, label: "The Listener's niche", on: "·"}
       п: {kind: monster, encounter: watch, label: "A watch-post of the youngest clutch", on: "·"}
       р: {kind: npc, npc: ntaba_villager, label: "Ntaba villagers at work", on: "·"}
@@ -1519,7 +1519,7 @@ sites:
       х: {kind: stairs, to: temple_deep, at: X, sprite: none, label: "The water stair: down into the Mother's Eye", on: "·"}
       ф: {kind: monster, encounter: gators, label: "Logs on the Eye's shelf", on: "⊝"}
       ж: {kind: trap, tn: 9, disarm: 7, trigger: wire, knownTo: [ntaba], label: "A sapling bent back by the breach", tell: "a sapling by the breach is bent further than any wind would bend it", how: "A vine across the gap holds back a sapling with a sharpened stake lashed to it.", effect: {blow: {name: "A sharpened sapling", damage: [5, 0, 1], motion: thrust, punch: 1.6, aim: torso, wound: {kind: P, vital: 0.15, bleed: 1}}}, text: "A sapling whips round out of the rubble, a stake lashed to it.", on: "·"}
-      ц: {kind: trap, tn: 10, disarm: 9, trigger: plate, knownTo: [ntaba], label: "A loose flagstone under the gate's lintel", tell: "the stone of the gate above leans out further than it should", how: "A flagstone that sinks under a foot and lets a block fall from the lintel.", effect: {blow: {name: "A falling block", damage: [0, 0, 18], motion: power, aim: head}}, text: "A block of sandstone drops from the gate.", on: "+"}
+      ц: {kind: trap, tn: 10, disarm: 9, trigger: plate, knownTo: [ntaba], label: "A loose flagstone under the gate's lintel", tell: "the stone of the gate above leans out further than it should", how: "A flagstone that sinks under a foot and lets a block fall from the lintel.", effect: {blow: {name: "A falling block", damage: [0, 0, 18], motion: swing, mode: power, aim: head}}, text: "A block of sandstone drops from the gate.", on: "+"}
       ю: {kind: prop, sprite: liz_fishrack, label: "Fish drying by the rafts", on: "⊚"}
     encounters:
       watch: {foes: [{monster: scaleward, sprite: {art: lizardfolk-alt}}], docile: true, text: "The watch drops from the wall with obsidian spear levelled. Ntaba does not forgive a raid."}
@@ -1570,13 +1570,13 @@ sites:
       - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~··~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
     legend:
       Ա: {kind: npc, npc: lab_mourner, label: "The mourners' shrine: reed dolls for the taken", on: ";"}
-      Բ: {kind: look, label: "The Tithe Stair", text: "A wide stair down to the water. Feet have worn the steps into cups.", "on": "+"}
+      Բ: {kind: look, label: "The Tithe Stair", text: "A wide stair down to the water. The steps are worn into cups, and the cups are small.", "on": "+"}
       Թ: {kind: monster, encounter: horngate, label: "The Horn Gate: a sentinel on the wall asks who sent you", on: "+"}
       Գ: {kind: monster, encounter: sentinels, label: "Herd sentinels behind the gate", on: "·"}
       Դ: {kind: look, label: "The howl-stones", text: "Pierced stones that sing in the wind, each at a different pitch. Each pitch is a direction. Listen long enough and the Outer Ring draws itself in your head.", sets: [howl_stones_learned], "on": "·"}
       Ե: {kind: monster, encounter: scavengers, label: "The broken wall: goblin scavengers", on: "·"}
       Զ: {kind: monster, encounter: roost, label: "The griffon roost on a roofed section", on: "·"}
-      Է: {kind: look, label: "The twelfth foundation", text: "A ruined town, its schoolroom still roofed, slates still on the benches. One slate has a name on it, and under it, in the same hand, a pair of horns.", sets: [twelfth_foundation_seen], "on": ";"}
+      Է: {kind: look, label: "The twelfth foundation", text: "A ruined town, its schoolroom still roofed, slates still on the benches. One slate has a name on it. Under the name, in the same hand, a pair of horns.", sets: [twelfth_foundation_seen], "on": ";"}
       Ը: {kind: look, label: "The shore landing", text: "The Eyenome shore. Froglok boats are drawn up on the mud, and reed tokens lie in the shallows.", "on": "·"}
       Ի: {kind: stairs, to: lab_halls, at: U, sprite: none, label: "An inner passage under a roofed wall, toward the Horn-Halls", on: "·"}
     encounters:
@@ -1621,12 +1621,12 @@ sites:
       - "··;;;·····υ···············φ····;;;······"
       - "·;;;;;·························;;;;;····"
     legend:
-      α: {kind: look, label: "The House of the Sun", sprite: shrine, text: "A domed shrine whose roof still clears the water, a sun-mosaic on its floor. A sealed niche in the wall, the plaster newer than the rest.", sets: [house_of_sun_seen], "on": "⊕"}
+      α: {kind: look, label: "The House of the Sun", sprite: shrine, text: "A domed shrine whose roof still clears the water. There's a sun on the floor in gold tile, worn smooth in the middle, in a hollow as long as a cart. A niche in the wall has been plastered over, later than the rest.", sets: [house_of_sun_seen], "on": "⊕"}
       β: {kind: monster, encounter: salvagers, label: "Salvagers stripping a drowned noble house", on: ";"}
       γ: {kind: monster, encounter: tide, label: "The Market of Shells: figures standing knee-deep, trading", on: "_"}
       δ: {kind: look, label: "The Bell-House", sprite: ruinwall, text: "A drowned bronze bell hangs in a half-sunk tower, its rope new.", "on": ";"}
       ε: {kind: monster, encounter: nest, label: "The scouts' house: a smell of old meat", on: ";"}
-      ζ: {kind: look, label: "The Ice-Split", sprite: rubble, text: "Blocks of the old dyke split clean, the cracks feathered white like frost on a pane. The water round them is warm.", sets: [ice_split_seen], "on": "⊕"}
+      ζ: {kind: look, label: "The Ice-Split", sprite: rubble, text: "Blocks of the old dyke, split clean through, the cracks feathered white like frost on a pane. The water round them is as warm as a bath.", sets: [ice_split_seen], "on": "⊕"}
       η: {kind: look, label: "Iyenja's last stand", sprite: ruinwall, text: "A drowned house. On the lintel, a blood-mark in the shape of a hand.", "on": ";"}
       θ: {kind: monster, encounter: eels, label: "The eel-pens: fish-pens gone wild", on: "_"}
       ι: {kind: stairs, to: ingouma_silt, at: U, sprite: blend_wellstair, shadow: false, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", on: "_"}
@@ -1634,7 +1634,7 @@ sites:
       λ: {kind: npc, npc: umiwia, label: "The Drowned Gate: Settler-captain Umiwia's post", on: "·"}
       μ: {kind: npc, npc: quiwo, label: "A tall ghoul with a green reed, waiting politely outside the settlers' rows", on: "·"}
       ν: {kind: npc, npc: qumbe, label: "The reed-temple", on: "⊕"}
-      ξ: {kind: read, label: "The Kings' Stair", sprite: standing_stone, by: "the first city's masons", for: "to name its kings", text: "The one stair of the first city still dry, cut with the kings' names. Seven steps, seven names: two chiselled out, the first and the last.", "on": "·"}
+      ξ: {kind: read, label: "The Kings' Stair", sprite: standing_stone, by: "the first city's masons", for: "to name its kings", text: "One dry stair, a name cut on each step. Seven steps. The first name and the last have been chiselled out, by two different chisels.", "on": "·"}
       π: {kind: npc, npc: host_knights, label: "The Host's hall", on: ";"}
       ρ: {kind: npc, npc: iwomba, label: "The dive-stage: a young ghoul at the shaft's edge, a letter in his hand", on: "·"}
       σ: {kind: look, label: "The Still Pond", text: "A cistern inside the wall. Under the water, shapes weighted with copper, sleeping.", "on": "·"}
@@ -1683,15 +1683,15 @@ sites:
       - "≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊≊"
     legend:
       ᛁ: {kind: monster, encounter: ng_watch, label: "Muulau's Watch post: sarnak spears across the inland track", on: "∾"}
-      ᛂ: {kind: look, label: "The inland track", text: "The track runs inland toward Muulautlu. Looters' bones lie by it, picked clean and set out in a row.", "on": "∾"}
+      ᛂ: {kind: look, label: "The inland track", text: "The track goes inland to Muulautlu. Some looters have been laid out beside it in a row, picked clean, in order of height.", "on": "∾"}
       ᛃ: {kind: npc, npc: ng_burynai, label: "The bell tower top: Burynai glass-diggers trading beads for water", on: "⊗"}
       ᛄ: {kind: monster, encounter: ng_nest, label: "A buried house: a smell of vinegar and something clicking", on: "⊗"}
       ᛅ: {kind: stairs, to: ng_strata, at: U, sprite: blend_colonnade, shadow: false, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", on: "⊗"}
-      ᛆ: {kind: look, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate: 1,390 names, the last ones in a shaking hand.", "on": "⊗"}
+      ᛆ: {kind: look, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate with 1,390 names on it. The last few are in a shaking hand, and the very last is only a letter.", "on": "⊗"}
       ᛏ: {kind: look, label: "A buried street", text: "Roof-lines under your feet, and coins in the drift if you dig. A bell above you tolls when the wind gets up.", "on": "⊗"}
       ᛎ: {kind: look, label: "The buried market", text: "Stall-frames under the sand, and tracks: many legs, coming and going from the house to the north-west.", "on": "⊗"}
       ᛈ: {kind: monster, encounter: ng_hourglass, label: "The Glass Field: the sand moves under it", on: "⊙"}
-      ᛉ: {kind: look, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. It makes good footing, unlike the dunes round it. Under the glass, a long dark shape lies still.", "on": "⊙"}
+      ᛉ: {kind: look, label: "The Glass Field", text: "Glass underfoot, rippled like water, a mile of it. It makes good footing, unlike the dunes. Under the glass a long dark shape lies still.", "on": "⊙"}
       ᛊ: {kind: drop, to: ng_strata, at: S, damage: 2, text: "The dune gives way and pours you down into the dark.", label: "A dune with a hollow in its lee", on: "∾"}
       ᛋ: {kind: monster, encounter: ng_looters, label: "The looters' camp", on: "∾"}
       ᛌ: {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", on: "░"}
@@ -1754,15 +1754,15 @@ sites:
       - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷ᚸ+∷∷]]]]]]]]]]]]]]]]"
       - "∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷∷++∷∷]]]]]]]]]]]]]]]]"
     legend:
-      ᚸ: {kind: look, label: "The Clearance Road", text: "The Quiet Road comes up from the south here. Litters pass with the dying on them, and the bearers sing as they walk. Wolves howl in the hills at dusk.", "on": "+"}
-      ᚹ: {kind: look, label: "The river landing", text: "Below the River Gate. Mooring-rings worn bright, one of them far older than the rest.", "on": "∷"}
+      ᚸ: {kind: look, label: "The Clearance Road", text: "The Quiet Road comes up from the south here. Litters go by with people on them, and the bearers sing as they walk. The litters coming back down are empty. A wolf calls, up in the hills.", "on": "+"}
+      ᚹ: {kind: look, label: "The river landing", text: "Below the River Gate. A row of mooring-rings, and all but one are green. That one is the oldest, and it's bright.", "on": "∷"}
       ᚺ: {kind: npc, npc: thiwe, label: "The nearest Quiet Village: a nurse among the litters", on: "∷"}
-      ᚻ: {kind: look, label: "A Quiet Village", text: "Huts, litters, a garden. The living dying, and some who died and stayed. Nobody here is afraid of you.", "on": "∷"}
+      ᚻ: {kind: look, label: "A Quiet Village", text: "Huts, litters, a garden. Some of the people weeding it are breathing. Nobody here is afraid of you.", "on": "∷"}
       ᚼ: {kind: npc, npc: lantern_watcher, label: "The Lantern Order's watch camp, counting litters", on: "∷"}
       ᚿ: {kind: monster, encounter: sg_runs, label: "Wolf runs through collapsed houses", on: "⊝"}
-      ᛀ: {kind: look, label: "The Burned Quarter", text: "Burned houses, older than the wall round them, and charred bones of every shape. On one wall, a Sozhozengo surveyor's chalk marks: a measured line, a date.", "on": "⁖"}
+      ᛀ: {kind: look, label: "The Burned Quarter", text: "Burned houses, older than the wall round them. The bones are of every sort of people, and they lie facing every way. On one wall there's a line of fresh chalk, and a measurement, in Sozhozengo feet.", "on": "⁖"}
       ᛐ: {kind: monster, encounter: sg_garrison, label: "The Garrison: Emagrip's fort, the pack's den", on: "⊝"}
-      ᛑ: {kind: read, label: "The Wall of Names", sprite: "none", by: "the Garrison chaplains", for: "to keep the names of the households", text: "The Garrison chapel. Four thousand one hundred and twelve household names scratched into plaster in one hand. A shelf below holds the River Gate log.", sets: [sg_names_seen], "on": "⊝"}
+      ᛑ: {kind: read, label: "The Wall of Names", sprite: "none", by: "the Garrison chaplains", for: "to keep the names of the households", text: "The Garrison chapel. The plaster has been scratched all over with the names of households, four thousand one hundred and twelve of them, by one man with a nail. He was a soldier here, and he'd been told to do something else. The River Gate log is on the shelf below.", sets: [sg_names_seen], "on": "⊝"}
       ᛒ: {kind: read, label: "The Petition Gate", sprite: "none", by: "the Garrison", for: "the rules of entry, for every visitor", text: "Carved over the arch, in four scripts: ENTER HERE. BIND YOUR WEAPONS. GREET THE DEAD. TAKE NOTHING FROM THE BONES. LEAVE BY DUSK, OR BE THE GOVERNOR'S GUEST.", sets: [sg_customs_known], "on": "⊝"}
       ᛓ: {kind: npc, npc: sg_trader, label: "The Market of Nothing: a dead trader at an empty stall", on: "⊕"}
       ᛔ: {kind: monster, encounter: sg_terraces, label: "The Ossuary Terraces: the dead visiting their bones", on: "⊕"}
@@ -1772,8 +1772,8 @@ sites:
       ᛘ: {kind: stairs, to: sg_hall, at: U, sprite: blend_gatehouse, shadow: false, label: "The stair up to the Green Hall", on: "⊕"}
       ᛙ: {kind: look, label: "Dead households keeping their day", text: "A family of dead lizardfolk sweeping rainwater from their court, setting a table with nothing on it. The eldest nods to you. You nod back, if you know the custom.", "on": "⊕"}
       ᛚ: {kind: monster, encounter: sg_street, label: "A street of the dead, going about their hours", on: "⊕"}
-      ᛛ: {kind: look, label: "The breach", text: "A ram-broken gap in the Ninth Wall, its rubble still where it fell. Nobody has repaired it, and nobody stands watch on it.", "on": ";"}
-      ᛜ: {kind: look, label: "Hunters' bones", text: "Bones inside the wall, still in their gear: silver-tipped spears, Muzhelula hunters' kit, and in one pouch an Emagad bounty chit.", "on": "⊝"}
+      ᛛ: {kind: look, label: "The breach", text: "A ram-broken gap in the Ninth Wall, its rubble still where it fell, with trees growing out of it. Nobody stands guard. There are no footprints coming in.", "on": ";"}
+      ᛜ: {kind: look, label: "Hunters' bones", text: "Bones inside the wall, still in their gear. Silver on the spear-points, and in one pouch a bounty chit from over the hills. The hands have been folded.", "on": "⊝"}
       ᛝ: {kind: monster, encounter: sg_pair, label: "Two of the pack, lying up in the rain", on: "⊝"}
     encounters:
       sg_runs: {foes: [{monster: werewolf}, {monster: werewolf}, {monster: werewolf}], text: "The pack comes through the houses, low and fast."}
@@ -1801,7 +1801,7 @@ sites:
       - "·········;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
     legend:
       Б: {kind: npc, npc: sirrip, label: "The Lantern post: a stockade, hooded lanterns on poles, a rope across the road", on: "+"}
-      Г: {kind: look, label: "The pyre-ground", text: "Fresh ash over old. Some of the bones in it are small.", "on": "·"}
+      Г: {kind: look, label: "The pyre-ground", text: "Fresh ash on old ash, deep enough to sink in. Some of the bones in it are small.", "on": "·"}
       Д: {kind: stairs, to: ig_quiet, at: S, sprite: none, label: "The way on: streets where the dead go about their hours, toward the Quiet House", on: "·"}
       Ж: {kind: stairs, to: ig_cistern, at: U, sprite: minemouth, label: "The cistern-house: a fallen dome over a sealed shaft", on: "⁖"}
       З: {kind: monster, encounter: market, label: "The dead market: stalls opened at dawn by the dead, bare", on: "·"}
@@ -1857,7 +1857,7 @@ sites:
       ᚵ: {kind: monster, encounter: rm_patrol, label: "Shrine Guard on the north road", on: "{"}
       ᚤ: {kind: monster, encounter: rm_barracks, label: "The Shrine Guard's barracks: Captain Thawazhome", on: "⁘"}
       ᚦ: {kind: npc, npc: odo_farzil, label: "Odo Farzil's counting table: the Assay's moneychanger", on: "⊕"}
-      ᚰ: {kind: look, label: "Relic stalls", text: "Relic salt from the dragon's grave, a copper a pinch. It looks like the salt on the pans. One stallholder winks as he weighs it out.", "on": "⊕"}
+      ᚰ: {kind: look, label: "Relic stalls", text: "Relic salt, a copper a pinch. It looks a good deal like the salt on the pans. One stallholder winks as he weighs it out.", "on": "⊕"}
       ᚱ: {kind: prop, sprite: inn, label: "A pilgrims' inn", on: "⊕"}
       ᚧ: {kind: npc, npc: enyo, label: "The Quiet House: Brother Enyo of the Patient", on: "⊕"}
       ᚨ: {kind: npc, npc: yozha, label: "The Mourners' camp: Mother Yozha", on: "⁘"}
@@ -1930,19 +1930,19 @@ sites:
     legend:
       ā: {kind: npc, npc: muriro, label: "Little Crown: Captain Muriro's garrison", on: "·"}
       ē: {kind: npc, npc: old_idu, label: "An old froglok counting knots on a cord", on: "·"}
-      ī: {kind: read, label: "The bounty board", sprite: signpost, by: "the Free Lizard garrison, and a Picker under it", for: "to buy goblin ears", text: "GOBLIN EARS, BY THE PAIR. Free Lizard silver, paid at the garrison. Below, in another hand: the Pickers pay better.", "on": "+"}
+      ī: {kind: read, label: "The bounty board", sprite: signpost, by: "the Free Lizard garrison, and a Picker under it", for: "to buy goblin ears", text: "GOBLIN EARS, BY THE PAIR. Free Lizard silver, paid at the garrison. Below, in another hand: Pickers pay better. Below that, very small and low down: no.", "on": "+"}
       ō: {kind: monster, encounter: garrison, label: "Free Lizard garrison", on: "·"}
       ū: {kind: monster, encounter: ramp, label: "The west ramp: earth and bones, and skeletons of the first sack in the trench", on: "+"}
-      ǎ: {kind: look, label: "The breach-gap", text: "The way into the Crown, overlooked by the inner wall. Above it, the Sun Gate, and someone standing in it.", "on": "+"}
+      ǎ: {kind: look, label: "The breach-gap", text: "A gap where a gate was, with the inner wall looking down on it. Above is the Sun Gate, and there's somebody standing in it.", "on": "+"}
       ě: {kind: stairs, to: ih_mines, at: U, sprite: minemouth, label: "A sap-mouth in the south trench, a toll-rope across it", on: ";"}
       ǐ: {kind: npc, npc: ketta, label: "The Pickers' camp: tents, sledges, a woman with a spade", on: "·"}
       ǒ: {kind: monster, encounter: drowned, label: "The east trenches, deep and wet", on: "·"}
       ǔ: {kind: monster, encounter: sungate, label: "The Sun Gate: a ghost in bronze scale with a broken gate-bar", on: "+"}
       ǖ: {kind: monster, encounter: terrace, label: "The Terrace of Eleven Cities: a cut through every layer, ghosts in each", on: "⊕"}
       ǘ: {kind: stairs, to: ih_culvert, at: T, sprite: none, label: "The children's stair: a culvert going down", on: "⊕"}
-      ǚ: {kind: look, label: "The palace treasury", text: "A fire-blackened strongroom, rebuilt over older burns. In a cracked strongbox, a lizard regalia crown with an empty socket for a scale, and a ledger page, half burnt, with a line naming who prised the scale out.", sets: [crown_regalia_seen], "on": "⊕"}
+      ǚ: {kind: look, label: "The palace treasury", text: "A strongroom, black with fire, and built on another one that's black with fire. In a cracked strongbox, a crown made for a lizard's head, with a socket at the brow the size of a palm. Half a ledger page is with it, and on the page the name of the man who prised the thing out, and what he was paid.", sets: [crown_regalia_seen], "on": "⊕"}
       ǜ: {kind: monster, encounter: market, label: "The market square: ghosts of the ninth sack's last stand", on: "⊕"}
-      ḃ: {kind: read, label: "The plague pits", sprite: "none", by: "the wardens", for: "to warn diggers off the pits", text: "A capstone over pits sealed with lime and stones, cut with a date, 9350, and eleven marks. Somebody has scratched a twelfth mark beside them.", "on": "⊕"}
+      ḃ: {kind: read, label: "The plague pits", sprite: "none", by: "the wardens", for: "to warn diggers off the pits", text: "A capstone over lime and rubble. A date, 9350, and eleven marks cut below it, all by one mason. Somebody has scratched a twelfth beside them with a nail.", "on": "⊕"}
       ḋ: {kind: look, label: "The Pickers' great dig", text: "A shaft going down through the layers of old city, with ladders and a windlass. A sign on the windlass reads: KETTA'S. NO ENTRY.", "on": "⊕"}
       ḟ: {kind: stairs, to: ih_culvert, at: B, up: true, sprite: minemouth, label: "A culvert-mouth at the silted harbour", on: "·"}
       ṁ: {kind: monster, encounter: tollparty, label: "Goblins with a toll-rope across the south road", on: "⌧"}
@@ -1962,7 +1962,7 @@ sites:
     stamp: [" ⁘⁘⁘⁘⁘⁘⁘⁘⁘ ", "⁘⁘h⁘⁘⁘⁘⁘q⁘⁘", "⁘⁘⁘⁘F⁘⁘⁘⁘⁘⁘", "⁘p⁘⁘⁘⁘⁘⁘⁘b⁘", "⁘⁘⁘⁘⁘d⁘⁘⁘⁘⁘", " ⁘⁘⁘⁘⁘⁘⁘⁘⁘ "]
     legend:
       F: {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt: a crust over grey mud, dead orchards", on: "⁘"}
-      h: {kind: read, label: "Mii'isib's council house", sprite: "none", by: "Mii'isib's council clerks", for: "the council's minutes", text: "Salt-glazed walls, a records room. The council's minutes, two hundred years of them: every generation noted the salt coming, and voted to keep irrigating.", sets: [miisib_records_read], "on": "⁘"}
+      h: {kind: read, label: "Mii'isib's council house", sprite: "none", by: "Mii'isib's council clerks", for: "the council's minutes", text: "Salt-glazed walls, and a records room. Two hundred years of the council's minutes. The salt is mentioned in the first of them. Every year there's a vote, and every year they vote to go on watering.", sets: [miisib_records_read], "on": "⁘"}
       q: {kind: stairs, to: miisib_granary, at: U, sprite: rubble, label: "The grain hall: a cellar stair, and the smell of standing water", on: "⁘"}
       p: {kind: monster, encounter: pressgang, label: "A press-gang crossing the salt", on: "⁘"}
       b: {kind: npc, npc: burbuma_foreman, label: "A cotton tract's edge: a foreman and his hired spears", on: "⁘"}
@@ -1978,7 +1978,7 @@ sites:
       B: {kind: stairs, to: ibrati_ribhall, at: U, sprite: rubble, label: "The Rib Hall: a barrow roofed by a dragon's ribs", on: "⊙"}
       G: {kind: monster, encounter: griffons, label: "Griffons nesting in the pelvis arch", on: "⊙"}
       r: {kind: npc, npc: ring_cell, label: "Diggers with a sledge and a rib, working fast", on: "⊙"}
-      c: {kind: look, label: "Green glass", text: "The field is glazed to green glass, and the glass cuts boots to ribbons. A line of white stones marks a path across it.", "on": "⊙"}
+      c: {kind: look, label: "Green glass", text: "The whole field is green glass, and it cuts boots to ribbons. Somebody has marked a way across it with white stones. In the middle of the field the stones go round something.", "on": "⊙"}
       w: {kind: npc, npc: lodge_warden, label: "The Lodge's warden-house", on: "·"}
       ե: {kind: monster, encounter: lodgeguard, label: "Lodge garrison and pilgrims at the oath-stone", on: "·"}
     encounters:
@@ -1992,7 +1992,7 @@ sites:
     legend:
       T: {kind: stairs, to: salt_works, at: U, sprite: entry_salt_caves, label: "The Muzhunmunyo salt caves: a cave mouth crusted white", on: "·"}
       g: {kind: monster, encounter: saltguard, label: "Hegemony guards at the cave mouth", on: "·"}
-      w: {kind: look, label: "Salt-ruined fields", text: "Fields gone white near Shezheua. A convict gang shuffles past in a chain, carrying brine in leather buckets.", "on": "·"}
+      w: {kind: look, label: "Salt-ruined fields", text: "White fields, with the furrows still in them. A convict gang goes past in a chain, carrying brine in leather buckets.", "on": "·"}
     encounters:
       saltguard: {foes: [{monster: assayTough, sprite: {art: lizardfolk-warrior-tan}}, {monster: assayTough, sprite: {art: lizardfolk-warrior-tan}}], docile: true, text: "\"Convicts only, and the warden's guests.\" The guards are not sure which you are."}
 

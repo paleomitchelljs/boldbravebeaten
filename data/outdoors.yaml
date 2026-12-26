@@ -9,7 +9,7 @@ bz_1_5:
   kind: dungeon
   open: true
   world: [1, 5]
-  blurb: "Jungle round the Deep Lake of the lizardfolk, and the Blood River (Mulozhaze) running out of it."
+  blurb: "Jungle round a lake with no bottom that anyone has reported. The fishermen here won't say its name before noon."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -143,7 +143,7 @@ bz_1_6:
   kind: dungeon
   open: true
   world: [1, 6]
-  blurb: "The Fish Lake in the jungle west of Zhomelonga, and the Rain and Snake rivers that feed it."
+  blurb: "Jungle, two brown rivers, and a lake loud with fish. There's a stone stair going down into it, and nobody can tell you what it was for."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -354,7 +354,7 @@ bz_1_7:
   kind: dungeon
   open: true
   world: [1, 7]
-  blurb: "Jungle down to the sea north of Zhomelonga."
+  blurb: "Jungle down to the sea. The old road runs straight along the shore, out into the water, and on."
   level: 1
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -526,7 +526,7 @@ bz_2_4:
   kind: dungeon
   open: true
   world: [2, 4]
-  blurb: "Jungle coast round the lizardfolk city of Muawea."
+  blurb: "Jungle coast, and smoke from a great many kitchens. The boats have eyes painted on them, and the eyes have been painted shut."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -684,7 +684,7 @@ bz_2_5:
   kind: dungeon
   open: true
   world: [2, 5]
-  blurb: "Jungle along the Rock River, east of Muawea."
+  blurb: "Jungle along a river full of squared stones. The bridge they came from isn't on any map."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -832,7 +832,7 @@ bz_2_6:
   kind: dungeon
   open: true
   world: [2, 6]
-  blurb: "The Moon Lake in the jungle, and the Tomb Water flowing out of it past old graves."
+  blurb: "A round lake in the jungle, and dark water running out of it past old graves. They all face the same way."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -926,7 +926,7 @@ bz_2_6:
     "ᚲ": {kind: prop, sprite: tent, label: "A tent", "on": "⁘"}
     "ᚪ": {kind: npc, npc: tenga, label: "The salt workers' camp: foreman Tenga", "on": "⁘"}
     "ᚫ": {kind: npc, npc: azhela, label: "The widow Azhela, mending a rake", "on": "⁘"}
-    "w": {kind: look, label: "Salt-ruined fields", text: "Fields gone white near Shezheua. A convict gang shuffles past in a chain, carrying brine in leather buckets.", "on": "∷"}
+    "w": {kind: look, label: "Salt-ruined fields", text: "White fields, with the furrows still in them. A convict gang goes past in a chain, carrying brine in leather buckets.", "on": "∷"}
     "ŧ": {kind: prop, scatter: true, sprite: bush, solid: false, label: "A dry thicket", "on": "⋇"}
     "ɨ": {kind: prop, scatter: true, sprite: reeds, solid: false, label: Reeds, "on": "⋮"}
     "ƥ": {kind: prop, scatter: true, sprite: sonh_tree, label: "A tall swamp tree, its crown flat and high", "on": "∷"}
@@ -1000,7 +1000,7 @@ bz_2_7:
   kind: dungeon
   open: true
   world: [2, 7]
-  blurb: "Jungle along the Honey River, round Zhomelonga, the capital of the Hegemony."
+  blurb: "Good roads, clipped trees, milestones. At every third milestone something has been chiselled off."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1114,14 +1114,14 @@ bz_2_7:
     "ᚶ": {kind: event, label: "The Mourners' hymn", when: {part: dusk}, text: "Singing starts at the camp and climbs toward the crest, a long slow hymn the Mourners carry between them. The Shrine Guard on the road keep their eyes on the pans.", "on": "⁘"}
     "ᚨ": {kind: npc, npc: yozha, label: "The Mourners' camp: Mother Yozha", "on": "⁘"}
     "ᚴ": {kind: pickup, good: salve, text: "An offering bowl at the shrine's side: a salve-pot among the coins.", label: Offerings, "on": "⊕"}
-    "ᚠ": {kind: read, label: "The Spear House", sprite: "none", by: "the Spear House priests", for: "to mark the place the dragon fell", text: "A stepped shrine on the crest, pilgrim offerings on every step: spear-heads, salt, coins. A bronze plate on the lowest step reads: THE NINE STRUCK, AND THE FIRST SLAIN FELL.", "on": "⊕"}
+    "ᚠ": {kind: read, label: "The Spear House", sprite: none, by: "the Spear House priests", for: "to mark the place the dragon fell", text: "A stepped shrine on the crest, pilgrim offerings on every step: spear-heads, salt, coins. A bronze plate on the lowest step reads: THE NINE STRUCK, AND THE FIRST SLAIN FELL.", "on": "⊕"}
     "ᚩ": {kind: npc, npc: lumbe, label: "A Mourner novice tying red cords", "on": "⁘"}
     "ᚡ": {kind: npc, npc: luwofesho, label: "Keeper Luwofesho at the Spear House steps", "on": "⊕"}
     "ᚯ": {kind: monster, encounter: rm_pilgrims, label: "Pilgrims of the Rite, planting spears and singing the killing", "on": "{"}
     "ᚽ": {kind: look, label: "The jungle edge", text: "The Guard keep a post here, facing the trees and not the pans. Something big has broken the canopy, not long ago.", "on": "⁘"}
     "ᚱ": {kind: prop, sprite: inn, label: "A pilgrims' inn", "on": "⊕"}
     "ᚦ": {kind: npc, npc: odo_farzil, label: "Odo Farzil's counting table: the Assay's moneychanger", "on": "⊕"}
-    "ᚰ": {kind: look, label: "Relic stalls", text: "Relic salt from the dragon's grave, a copper a pinch. It looks like the salt on the pans. One stallholder winks as he weighs it out.", "on": "⊕"}
+    "ᚰ": {kind: look, label: "Relic stalls", text: "Relic salt, a copper a pinch. It looks a good deal like the salt on the pans. One stallholder winks as he weighs it out.", "on": "⊕"}
     "ᚧ": {kind: npc, npc: enyo, label: "The Quiet House: Brother Enyo of the Patient", "on": "⊕"}
     "ᚭ": {kind: monster, encounter: rm_crabs, label: "Something white in the brine pool", "on": _}
     "ᚾ": {kind: look, label: "Rakers on the pans", text: "Salt workers rake in a line and sing. Nine verses, each a name and a stroke of the rake, then round again.", sets: [raking_song_heard], "on": "⁘"}
@@ -1196,7 +1196,7 @@ bz_2_8:
   kind: dungeon
   open: true
   world: [2, 8]
-  blurb: "The basin of the Jungle River, the longest in the north, southeast of Zhomelonga."
+  blurb: "The longest river in the north. The jungle on the east bank is very quiet, and the road on that side is swept."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1281,7 +1281,7 @@ bz_2_8:
     "伣": {kind: enter, location: ighumu_yard, town: ighumu, label: "The Ighumu Yard", sprite: lz_brazier, "on": "∷"}
     "伡": {kind: enter, location: ighumu_market, town: ighumu, label: "The Ighumu Market", sprite: lz_stall_fruit, "on": "∷"}
     "ᚼ": {kind: npc, npc: lantern_watcher, label: "The Lantern Order's watch camp, counting litters", "on": "∷"}
-    "ᛀ": {kind: look, label: "The Burned Quarter", text: "Burned houses, older than the wall round them, and charred bones of every shape. On one wall, a Sozhozengo surveyor's chalk marks: a measured line, a date.", "on": "⁖"}
+    "ᛀ": {kind: look, label: "The Burned Quarter", text: "Burned houses, older than the wall round them. The bones are of every sort of people, and they lie facing every way. On one wall there's a line of fresh chalk, and a measurement, in Sozhozengo feet.", "on": "⁖"}
     "ᚿ": {kind: monster, encounter: sg_runs, label: "Wolf runs through collapsed houses", "on": "⊝"}
     "ᛖ": {kind: npc, npc: zhaneyumba, label: "The Governor's House: Zhaneyumba", "on": "⊕"}
     "ᛚ": {kind: monster, encounter: sg_street, label: "A street of the dead, going about their hours", "on": "⊕"}
@@ -1289,18 +1289,18 @@ bz_2_8:
     "ᛘ": {kind: stairs, to: sg_hall, at: U, sprite: blend_gatehouse, shadow: false, label: "The stair up to the Green Hall", "on": "⊕"}
     "ᛓ": {kind: npc, npc: sg_trader, label: "The Market of Nothing: a dead trader at an empty stall", "on": "⊕"}
     "ᛔ": {kind: monster, encounter: sg_terraces, label: "The Ossuary Terraces: the dead visiting their bones", "on": "⊕"}
-    "ᚹ": {kind: look, label: "The river landing", text: "Below the River Gate. Mooring-rings worn bright, one of them far older than the rest.", "on": "∷"}
-    "ᛛ": {kind: look, label: "The breach", text: "A ram-broken gap in the Ninth Wall, its rubble still where it fell. Nobody has repaired it, and nobody stands watch on it.", "on": ";"}
+    "ᚹ": {kind: look, label: "The river landing", text: "Below the River Gate. A row of mooring-rings, and all but one are green. That one is the oldest, and it's bright.", "on": "∷"}
+    "ᛛ": {kind: look, label: "The breach", text: "A ram-broken gap in the Ninth Wall, its rubble still where it fell, with trees growing out of it. Nobody stands guard. There are no footprints coming in.", "on": ";"}
     "ᛙ": {kind: look, label: "Dead households keeping their day", text: "A family of dead lizardfolk sweeping rainwater from their court, setting a table with nothing on it. The eldest nods to you. You nod back, if you know the custom.", "on": "⊕"}
-    "ᛜ": {kind: look, label: "Hunters' bones", text: "Bones inside the wall, still in their gear: silver-tipped spears, Muzhelula hunters' kit, and in one pouch an Emagad bounty chit.", "on": "⊝"}
+    "ᛜ": {kind: look, label: "Hunters' bones", text: "Bones inside the wall, still in their gear. Silver on the spear-points, and in one pouch a bounty chit from over the hills. The hands have been folded.", "on": "⊝"}
     "ᛕ": {kind: stairs, to: sg_gardens, at: x, sprite: blend_drain, shadow: false, label: "The Quarry Scar: a drain mouth under cut ossuary stone", "on": "⊕"}
-    "ᛒ": {kind: read, label: "The Petition Gate", sprite: "none", by: "the Garrison", for: "the rules of entry, for every visitor", text: "Carved over the arch, in four scripts: ENTER HERE. BIND YOUR WEAPONS. GREET THE DEAD. TAKE NOTHING FROM THE BONES. LEAVE BY DUSK, OR BE THE GOVERNOR'S GUEST.", sets: [sg_customs_known], "on": "⊝"}
+    "ᛒ": {kind: read, label: "The Petition Gate", sprite: none, by: "the Garrison", for: "the rules of entry, for every visitor", text: "Carved over the arch, in four scripts: ENTER HERE. BIND YOUR WEAPONS. GREET THE DEAD. TAKE NOTHING FROM THE BONES. LEAVE BY DUSK, OR BE THE GOVERNOR'S GUEST.", sets: [sg_customs_known], "on": "⊝"}
     "ᛐ": {kind: monster, encounter: sg_garrison, label: "The Garrison: Emagrip's fort, the pack's den", "on": "⊝"}
     "ᛝ": {kind: monster, encounter: sg_pair, label: "Two of the pack, lying up in the rain", "on": "⊝"}
-    "ᛑ": {kind: read, label: "The Wall of Names", sprite: "none", by: "the Garrison chaplains", for: "to keep the names of the households", text: "The Garrison chapel. Four thousand one hundred and twelve household names scratched into plaster in one hand. A shelf below holds the River Gate log.", sets: [sg_names_seen], "on": "⊝"}
+    "ᛑ": {kind: read, label: "The Wall of Names", sprite: none, by: "the Garrison chaplains", for: "to keep the names of the households", text: "The Garrison chapel. The plaster has been scratched all over with the names of households, four thousand one hundred and twelve of them, by one man with a nail. He was a soldier here, and he'd been told to do something else. The River Gate log is on the shelf below.", sets: [sg_names_seen], "on": "⊝"}
     "ᚺ": {kind: npc, npc: thiwe, label: "The nearest Quiet Village: a nurse among the litters", "on": "∷"}
-    "ᚻ": {kind: look, label: "A Quiet Village", text: "Huts, litters, a garden. The living dying, and some who died and stayed. Nobody here is afraid of you.", "on": "∷"}
-    "ᚸ": {kind: look, label: "The Clearance Road", text: "The Quiet Road comes up from the south here. Litters pass with the dying on them, and the bearers sing as they walk. Wolves howl in the hills at dusk.", "on": "≡"}
+    "ᚻ": {kind: look, label: "A Quiet Village", text: "Huts, litters, a garden. Some of the people weeding it are breathing. Nobody here is afraid of you.", "on": "∷"}
+    "ᚸ": {kind: look, label: "The Clearance Road", text: "The Quiet Road comes up from the south here. Litters go by with people on them, and the bearers sing as they walk. The litters coming back down are empty. A wolf calls, up in the hills.", "on": "≡"}
     "Ⓑ": {kind: stairs, to: bz_2_7, at: "ⓑ", sprite: fr_barge, label: "A barge landing: passage by river to the other town", "on": "∷"}
     "ŧ": {kind: prop, scatter: true, sprite: seastack, label: "A sea stack", "on": "≊"}
     "ɨ": {kind: prop, scatter: true, sprite: gbush, solid: false, label: "A thicket", "on": "⋍"}
@@ -1369,7 +1369,7 @@ bz_3_3:
   kind: dungeon
   open: true
   world: [3, 3]
-  blurb: "Jungle down to the western sea."
+  blurb: "Jungle down to the western sea. Now and then there's a pillar in the surf."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1500,7 +1500,7 @@ bz_3_4:
   kind: dungeon
   open: true
   world: [3, 4]
-  blurb: "Jungle where the Flower River meets the Horse River (Nihirsus) of the plains folk."
+  blurb: "Two rivers meet here, and two peoples named them. They don't agree which of them stops."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1647,7 +1647,7 @@ bz_3_5:
   kind: dungeon
   open: true
   world: [3, 5]
-  blurb: "Jungle round the Iron Sea of the frogloks, a lake so wide its far shore vanishes in haze."
+  blurb: "A lake so wide that the far shore vanishes in haze. The sand is red, and it sticks to iron."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1789,7 +1789,7 @@ bz_3_6:
   kind: dungeon
   open: true
   world: [3, 6]
-  blurb: "Deep jungle along a short jungle river."
+  blurb: "Deep jungle on a short river. The trees stand in rows, if you look along them from the right place."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1916,7 +1916,7 @@ bz_3_7:
   kind: dungeon
   open: true
   world: [3, 7]
-  blurb: "Jungle along the frogloks' Bull River."
+  blurb: "Jungle and brown water. Somebody has set a pair of horns over the ford."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -2052,7 +2052,7 @@ bz_3_8:
   kind: dungeon
   open: true
   world: [3, 8]
-  blurb: "Jungle along the frogloks' Jungle Water, with the Rain River joining it."
+  blurb: "Two waters run together here, one warm. The frogloks won't fish below the join."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -2187,7 +2187,7 @@ bz_3_9:
   kind: dungeon
   open: true
   world: [3, 9]
-  blurb: "Dark jungle along the easternmost of the jungle rivers."
+  blurb: "Dark jungle, the last of the jungle rivers. The birds go over it, but they don't come down."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -2333,7 +2333,7 @@ bz_3_10:
   kind: dungeon
   open: true
   world: [3, 10]
-  blurb: "Jungle at the head of the Spring River."
+  blurb: "A river comes up out of the ground here, cold and all at once. There are clay bowls round the place, thousands deep."
   level: 4
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -2430,7 +2430,7 @@ bz_4_2:
   kind: dungeon
   open: true
   world: [4, 2]
-  blurb: "Open grass to the sky, north of Iitanii."
+  blurb: "Open grass to the sky, and one hill in it that's the wrong shape for a hill."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -2527,10 +2527,10 @@ bz_4_2:
     "ā": {kind: npc, npc: muriro, label: "Little Crown: Captain Muriro's garrison", "on": ","}
     "ē": {kind: npc, npc: old_idu, label: "An old froglok counting knots on a cord", "on": ","}
     "ō": {kind: monster, encounter: garrison, label: "Free Lizard garrison", "on": ","}
-    "ī": {kind: read, label: "The bounty board", sprite: signpost, by: "the Free Lizard garrison, and a Picker under it", for: "to buy goblin ears", text: "GOBLIN EARS, BY THE PAIR. Free Lizard silver, paid at the garrison. Below, in another hand: the Pickers pay better."}
+    "ī": {kind: read, label: "The bounty board", sprite: signpost, by: "the Free Lizard garrison, and a Picker under it", for: "to buy goblin ears", text: "GOBLIN EARS, BY THE PAIR. Free Lizard silver, paid at the garrison. Below, in another hand: Pickers pay better. Below that, very small and low down: no."}
     "ǘ": {kind: stairs, to: ih_culvert, at: T, sprite: none, label: "The children's stair: a culvert going down", "on": "⊕"}
     "ǜ": {kind: monster, encounter: market, label: "The market square: ghosts of the ninth sack's last stand", "on": "⊕"}
-    "ǚ": {kind: look, label: "The palace treasury", text: "A fire-blackened strongroom, rebuilt over older burns. In a cracked strongbox, a lizard regalia crown with an empty socket for a scale, and a ledger page, half burnt, with a line naming who prised the scale out.", sets: [crown_regalia_seen], "on": "⊕"}
+    "ǚ": {kind: look, label: "The palace treasury", text: "A strongroom, black with fire, and built on another one that's black with fire. In a cracked strongbox, a crown made for a lizard's head, with a socket at the brow the size of a palm. Half a ledger page is with it, and on the page the name of the man who prised the thing out, and what he was paid.", sets: [crown_regalia_seen], "on": "⊕"}
     "ǒ": {kind: monster, encounter: drowned, label: "The east trenches, deep and wet", "on": "∷"}
     "ū": {kind: monster, encounter: ramp, label: "The west ramp: earth and bones, and skeletons of the first sack in the trench"}
     "ŧ": {kind: prop, scatter: true, sprite: meadow, solid: false, label: "Long grass and flowers", "on": ","}
@@ -2585,7 +2585,7 @@ bz_4_3:
   kind: dungeon
   open: true
   world: [4, 3]
-  blurb: "Grassland along the lesser of the two Grass Rivers."
+  blurb: "Grass, and a slow river. The herders' cairns run north in a line, and no herder remembers building them."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -2743,7 +2743,7 @@ bz_4_4:
   kind: dungeon
   open: true
   world: [4, 4]
-  blurb: "Grassland where a jungle river runs out onto the plains and sinks into them."
+  blurb: "A river runs out of the jungle, onto the plain, and sinks. Beyond that the ground is white."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -2812,7 +2812,7 @@ bz_4_4:
     - "Ẁ░░░░░░░⌓⌓⌓░░░░░░░░░░░░⌓░░░░░░░░░░░ƨ░⌓░░░░░░░░░░░░░░░░w░ե░░░░░░Ē"
     - "∵SSŠŠŠŠŠṠṠṠŠŠŠŠŠŠŠŠŠŠŠṠṠṠŠŠŠŠŠŠŠŠŠŠŠŠṠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠŠ⌓"
   legend:
-    "h": {kind: read, label: "Mii'isib's council house", sprite: "none", by: "Mii'isib's council clerks", for: "the council's minutes", text: "Salt-glazed walls, a records room. The council's minutes, two hundred years of them: every generation noted the salt coming, and voted to keep irrigating.", sets: [miisib_records_read], "on": "⁘"}
+    "h": {kind: read, label: "Mii'isib's council house", sprite: none, by: "Mii'isib's council clerks", for: "the council's minutes", text: "Salt-glazed walls, and a records room. Two hundred years of the council's minutes. The salt is mentioned in the first of them. Every year there's a vote, and every year they vote to go on watering.", sets: [miisib_records_read], "on": "⁘"}
     "q": {kind: stairs, to: miisib_granary, at: U, sprite: rubble, label: "The grain hall: a cellar stair, and the smell of standing water", "on": "⁘"}
     "F": {kind: prop, sprite: skull, solid: false, label: "Fields gone white with salt: a crust over grey mud, dead orchards", "on": "⁘"}
     "p": {kind: monster, encounter: pressgang, label: "A press-gang crossing the salt", "on": "⁘"}
@@ -2821,7 +2821,7 @@ bz_4_4:
     "G": {kind: monster, encounter: griffons, label: "Griffons nesting in the pelvis arch", "on": "⊙"}
     "B": {kind: stairs, to: ibrati_ribhall, at: U, sprite: rubble, label: "The Rib Hall: a barrow roofed by a dragon's ribs", "on": "⊙"}
     "r": {kind: npc, npc: ring_cell, label: "Diggers with a sledge and a rib, working fast", "on": "⊙"}
-    "c": {kind: look, label: "Green glass", text: "The field is glazed to green glass, and the glass cuts boots to ribbons. A line of white stones marks a path across it.", "on": "⊙"}
+    "c": {kind: look, label: "Green glass", text: "The whole field is green glass, and it cuts boots to ribbons. Somebody has marked a way across it with white stones. In the middle of the field the stones go round something.", "on": "⊙"}
     "w": {kind: npc, npc: lodge_warden, label: "The Lodge's warden-house", "on": "░"}
     "ե": {kind: monster, encounter: lodgeguard, label: "Lodge garrison and pilgrims at the oath-stone", "on": "░"}
     "ŧ": {kind: prop, scatter: true, sprite: thornbush, solid: false, label: "A thornbush", "on": "∵"}
@@ -2875,7 +2875,7 @@ bz_4_5:
   kind: dungeon
   open: true
   world: [4, 5]
-  blurb: "Grassland along the Eagle River."
+  blurb: "Grass and wind. The posts of a very long fence, with nothing left of the fence."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -2982,7 +2982,7 @@ bz_4_6:
   kind: dungeon
   open: true
   world: [4, 6]
-  blurb: "The Rain Lake, between the plains and the jungle, and the Yellow Water running into it."
+  blurb: "A shallow lake that comes and goes. This year it's come back with a road in it."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -3118,7 +3118,7 @@ bz_4_7:
   kind: dungeon
   open: true
   world: [4, 7]
-  blurb: "Jungle edge along the lesser Frog River."
+  blurb: "The jungle's edge. By night the frogs stop, all together, for about as long as it takes to say a name."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -3265,7 +3265,7 @@ bz_4_8:
   kind: dungeon
   open: true
   world: [4, 8]
-  blurb: "Grassland north of the caldera, along a short Snake River."
+  blurb: "Grass, with black peaks to the south. The warm wind has a smell of struck flint."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -3402,7 +3402,7 @@ bz_4_9:
   kind: dungeon
   open: true
   world: [4, 9]
-  blurb: "Jungle along a short Flower River."
+  blurb: "Walls in the trees, first one, then a good many. The wind makes a note in them."
   level: 4
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -3475,7 +3475,7 @@ bz_4_9:
     "Դ": {kind: look, label: "The howl-stones", text: "Pierced stones that sing in the wind, each at a different pitch. Each pitch is a direction. Listen long enough and the Outer Ring draws itself in your head.", sets: [howl_stones_learned], "on": "∷"}
     "Գ": {kind: monster, encounter: sentinels, label: "Herd sentinels behind the gate", "on": ","}
     "Թ": {kind: monster, encounter: horngate, label: "The Horn Gate: a sentinel on the wall asks who sent you"}
-    "Բ": {kind: look, label: "The Tithe Stair", text: "A wide stair down to the water. Feet have worn the steps into cups.", "on": "≡"}
+    "Բ": {kind: look, label: "The Tithe Stair", text: "A wide stair down to the water. The steps are worn into cups, and the cups are small.", "on": "≡"}
     "Ա": {kind: npc, npc: lab_mourner, label: "The mourners' shrine: reed dolls for the taken", "on": ";"}
     "Ը": {kind: look, label: "The shore landing", text: "The Eyenome shore. Froglok boats are drawn up on the mud, and reed tokens lie in the shallows.", "on": ","}
     "ŧ": {kind: prop, scatter: true, sprite: kapok, label: "A kapok tree", "on": "∷"}
@@ -3553,7 +3553,7 @@ bz_4_10:
   kind: dungeon
   open: true
   world: [4, 10]
-  blurb: "Jungle round the Old Lake, and a small rain lake beside it."
+  blurb: "Old water under old trees. There's a town here that went to school one morning, and that's the last thing it did."
   level: 5
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -3624,7 +3624,7 @@ bz_4_10:
   legend:
     "Ե": {kind: monster, encounter: scavengers, label: "The broken wall: goblin scavengers", "on": ","}
     "Զ": {kind: monster, encounter: roost, label: "The griffon roost on a roofed section", "on": "∷"}
-    "Է": {kind: look, label: "The twelfth foundation", text: "A ruined town, its schoolroom still roofed, slates still on the benches. One slate has a name on it, and under it, in the same hand, a pair of horns.", sets: [twelfth_foundation_seen], "on": ";"}
+    "Է": {kind: look, label: "The twelfth foundation", text: "A ruined town, its schoolroom still roofed, slates still on the benches. One slate has a name on it. Under the name, in the same hand, a pair of horns.", sets: [twelfth_foundation_seen], "on": ";"}
     "ŧ": {kind: prop, scatter: true, sprite: reeds, solid: false, label: Reeds, "on": ","}
     "ɨ": {kind: prop, scatter: true, sprite: rocks, label: "Fallen rock", "on": ","}
     "ƥ": {kind: prop, scatter: true, sprite: hp_pine, label: "A tall mountain pine", "on": ","}
@@ -3703,7 +3703,7 @@ bz_4_11:
   kind: dungeon
   open: true
   world: [4, 11]
-  blurb: "Forest round the Snake Lake, and the Frog Water out of it."
+  blurb: "Forest round a long, bent lake. The paths all swing wide of one particular bay."
   level: 5
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -3810,7 +3810,7 @@ bz_5_1:
   kind: dungeon
   open: true
   world: [5, 1]
-  blurb: "Jungle along the Bird Water, west of Iitanii."
+  blurb: "Jungle on a loud river. The birds here say a few words, and nobody knows whose."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -3984,7 +3984,7 @@ bz_5_2:
   kind: dungeon
   open: true
   world: [5, 2]
-  blurb: "The Naalda's grassland round Iitanii, the oldest city of the plain."
+  blurb: "Grass, red dust, and the city on its hill. The hill wasn't always here."
   level: 1
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4153,7 +4153,7 @@ bz_5_2:
     "蠴": {kind: prop, sprite: in_office, label: "The Lantern Order's Post", "on": ","}
     "蠵": {kind: enter, location: breach_wall, label: "The Lantern Order's Post", "on": ",", town: insoma, sprite: hu_milestone}
     "Б": {kind: npc, npc: sirrip, label: "The Lantern post: a stockade, hooded lanterns on poles, a rope across the road", "on": "≡"}
-    "Г": {kind: look, label: "The pyre-ground", text: "Fresh ash over old. Some of the bones in it are small.", "on": "∷"}
+    "Г": {kind: look, label: "The pyre-ground", text: "Fresh ash on old ash, deep enough to sink in. Some of the bones in it are small.", "on": "∷"}
     "Д": {kind: stairs, to: ig_quiet, at: S, sprite: none, label: "The way on: streets where the dead go about their hours, toward the Quiet House", "on": ","}
     "П": {kind: monster, encounter: ashgate, label: "The Ash Gate: lantern-ropes, and wardens who ask for papers", "on": "⁖"}
     "Ж": {kind: stairs, to: ig_cistern, at: U, sprite: minemouth, label: "The cistern-house: a fallen dome over a sealed shaft", "on": "⁖"}
@@ -4162,11 +4162,11 @@ bz_5_2:
     "З": {kind: monster, encounter: market, label: "The dead market: stalls opened at dawn by the dead, bare", "on": ","}
     "Л": {kind: npc, npc: ig_scavengers, label: "A cellar-mouth: three looters and a sledge of tide-gate bronze", "on": ","}
     "ǖ": {kind: monster, encounter: terrace, label: "The Terrace of Eleven Cities: a cut through every layer, ghosts in each", "on": "⊕"}
-    "ḃ": {kind: read, label: "The plague pits", sprite: "none", by: "the wardens", for: "to warn diggers off the pits", text: "A capstone over pits sealed with lime and stones, cut with a date, 9350, and eleven marks. Somebody has scratched a twelfth mark beside them.", "on": "⊕"}
+    "ḃ": {kind: read, label: "The plague pits", sprite: none, by: "the wardens", for: "to warn diggers off the pits", text: "A capstone over lime and rubble. A date, 9350, and eleven marks cut below it, all by one mason. Somebody has scratched a twelfth beside them with a nail.", "on": "⊕"}
     "ḋ": {kind: look, label: "The Pickers' great dig", text: "A shaft going down through the layers of old city, with ladders and a windlass. A sign on the windlass reads: KETTA'S. NO ENTRY.", "on": "⊕"}
     "ǔ": {kind: monster, encounter: sungate, label: "The Sun Gate: a ghost in bronze scale with a broken gate-bar", "on": "≡"}
     "ḟ": {kind: stairs, to: ih_culvert, at: B, up: true, sprite: minemouth, label: "A culvert-mouth at the silted harbour", "on": "∷"}
-    "ǎ": {kind: look, label: "The breach-gap", text: "The way into the Crown, overlooked by the inner wall. Above it, the Sun Gate, and someone standing in it.", "on": "≡"}
+    "ǎ": {kind: look, label: "The breach-gap", text: "A gap where a gate was, with the inner wall looking down on it. Above is the Sun Gate, and there's somebody standing in it.", "on": "≡"}
     "ě": {kind: stairs, to: ih_mines, at: U, sprite: minemouth, label: "A sap-mouth in the south trench, a toll-rope across it", "on": ";"}
     "ṁ": {kind: monster, encounter: tollparty, label: "Goblins with a toll-rope across the south road", "on": "⌧"}
     "ǐ": {kind: npc, npc: ketta, label: "The Pickers' camp: tents, sledges, a woman with a spade", "on": "∷"}
@@ -4235,7 +4235,7 @@ bz_5_3:
   kind: dungeon
   open: true
   world: [5, 3]
-  blurb: "Grassland where the Grass River meets the lizardfolk's Human River (Morngamonru)."
+  blurb: "Two rivers and a long meadow between them. The plough turns up a great many buckles."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4409,7 +4409,7 @@ bz_5_4:
   kind: dungeon
   open: true
   world: [5, 4]
-  blurb: "Open grass east of Iitanii."
+  blurb: "Open grass. A road crosses it, thirty paces wide and quite empty, for armies of a size nobody has any more."
   level: 2
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4526,7 +4526,7 @@ bz_5_5:
   kind: dungeon
   open: true
   world: [5, 5]
-  blurb: "Grassland along the goblins' Yellow River."
+  blurb: "Grass along a yellow river. Small round doors in the bank, most of them shut."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4631,7 +4631,7 @@ bz_5_6:
   kind: dungeon
   open: true
   world: [5, 6]
-  blurb: "Grassland at the head of the lesser Yellow River."
+  blurb: "Where the yellow river starts. The goblins have hung a bell over it, and they won't tell you why."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4739,7 +4739,7 @@ bz_5_7:
   kind: dungeon
   open: true
   world: [5, 7]
-  blurb: "The frogloks' grassland, west of the caldera."
+  blurb: "High grass running up to a ring of black peaks. The cattle graze with their backs to it."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -4866,7 +4866,7 @@ bz_5_8:
   kind: dungeon
   open: true
   world: [5, 8]
-  blurb: "God-Valley: high grassland round the caldera, a ring of black peaks, jungle in the crater, a mine cut into the rim."
+  blurb: "A ring of black peaks with a red light in the middle. Somebody has cut a road into it wide enough for giants."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -4938,7 +4938,7 @@ bz_5_8:
     "M": {kind: stairs, to: ember_hall, at: "<", sprite: blend_gobcave, shadow: false, label: "The Cinder Caves: goblin caves in the foot of the rim", "on": ","}
     "K": {kind: stairs, to: ember_kobolds, at: S, sprite: blend_minemouth, shadow: false, label: "The Mine Mouth: giants check every load", "on": ","}
     "ж": {kind: stairs, to: ember_barracks, at: "о", sprite: door, label: "The Counting-House", "on": ","}
-    "з": {kind: read, label: "The Short Freedom cairns", sprite: cairn, by: "the freed kobolds", for: "to name their dead", text: "Kobold graves, a name and two years scratched on each stone, 9513 to 9540. Under the ninth stone, a hollow with a lamp-wick knotted in a pattern.", sets: [short_freedom_seen], "on": ","}
+    "з": {kind: read, label: "The Short Freedom cairns", sprite: cairn, by: "the freed kobolds", for: "to name their dead", text: "Kobold graves, a name and two years scratched on each stone. None of the pairs is very far apart. Under the ninth stone, a hollow with a lamp-wick knotted in a pattern.", sets: [short_freedom_seen], "on": ","}
     "и": {kind: npc, npc: salt_cutters, label: "Salt-cutters at the pens", "on": ","}
     "й": {kind: monster, encounter: pens, label: "A giant whip-hand and Fire-Tongue foremen", "on": ","}
     "к": {kind: monster, encounter: boil, label: "Beetles grazing the sulphur crust at the Boil", "on": ","}
@@ -5006,7 +5006,7 @@ bz_5_9:
   kind: dungeon
   open: true
   world: [5, 9]
-  blurb: "Jungle along the Rain Water, north of the temple."
+  blurb: "Jungle, and rain most days. When it stops, you can hear water going away underground."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -5141,7 +5141,7 @@ bz_5_10:
   kind: dungeon
   open: true
   world: [5, 10]
-  blurb: "Jungle down to the Ruin Sea, the greatest lake of the frogloks."
+  blurb: "The greatest lake of the frogloks. In a dry year you can see roofs."
   level: 4
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -5210,9 +5210,9 @@ bz_5_10:
     - "~~~~~~∷∷щ∷∷ч∷∷≡,,,,,,,,ыа,⫼~~~~~~~~~~~~~~~~~,,{,,,,{{{{{{{{{{{{Ė"
     - "~~~S~∷S~~~~~~ŠjŠ~~~~~~~~~ṠȘ~~~~~~~~~~~~~~~~ṠṠŚŚŚŚṠŚŚ{{ŚŚŚŚŚŚŚŚŚ{"
   legend:
-    "α": {kind: look, label: "The House of the Sun", sprite: shrine, text: "A domed shrine whose roof still clears the water, a sun-mosaic on its floor. A sealed niche in the wall, the plaster newer than the rest.", sets: [house_of_sun_seen], "on": "⊕"}
+    "α": {kind: look, label: "The House of the Sun", sprite: shrine, text: "A domed shrine whose roof still clears the water. There's a sun on the floor in gold tile, worn smooth in the middle, in a hollow as long as a cart. A niche in the wall has been plastered over, later than the rest.", sets: [house_of_sun_seen], "on": "⊕"}
     "ι": {kind: stairs, to: ingouma_silt, at: U, sprite: blend_wellstair, shadow: false, label: "The Down Stair: a great well-stair under eight metres of water (a dive of twenty breaths, or breathing-reeds)", "on": _}
-    "ζ": {kind: look, label: "The Ice-Split", sprite: rubble, text: "Blocks of the old dyke split clean, the cracks feathered white like frost on a pane. The water round them is warm.", sets: [ice_split_seen], "on": "⊕"}
+    "ζ": {kind: look, label: "The Ice-Split", sprite: rubble, text: "Blocks of the old dyke, split clean through, the cracks feathered white like frost on a pane. The water round them is as warm as a bath.", sets: [ice_split_seen], "on": "⊕"}
     "β": {kind: monster, encounter: salvagers, label: "Salvagers stripping a drowned noble house", "on": ";"}
     "ε": {kind: monster, encounter: nest, label: "The scouts' house: a smell of old meat", "on": ";"}
     "γ": {kind: monster, encounter: tide, label: "The Market of Shells: figures standing knee-deep, trading", "on": _}
@@ -5223,7 +5223,7 @@ bz_5_10:
     "λ": {kind: npc, npc: umiwia, label: "The Drowned Gate: Settler-captain Umiwia's post", "on": ","}
     "μ": {kind: npc, npc: quiwo, label: "A tall ghoul with a green reed, waiting politely outside the settlers' rows", "on": ","}
     "ν": {kind: npc, npc: qumbe, label: "The reed-temple", "on": "⊕"}
-    "ξ": {kind: read, label: "The Kings' Stair", sprite: standing_stone, by: "the first city's masons", for: "to name its kings", text: "The one stair of the first city still dry, cut with the kings' names. Seven steps, seven names: two chiselled out, the first and the last.", "on": ","}
+    "ξ": {kind: read, label: "The Kings' Stair", sprite: standing_stone, by: "the first city's masons", for: "to name its kings", text: "One dry stair, a name cut on each step. Seven steps. The first name and the last have been chiselled out, by two different chisels.", "on": ","}
     "π": {kind: npc, npc: host_knights, label: "The Host's hall", "on": ";"}
     "ρ": {kind: npc, npc: iwomba, label: "The dive-stage: a young ghoul at the shaft's edge, a letter in his hand", "on": ","}
     "σ": {kind: look, label: "The Still Pond", text: "A cistern inside the wall. Under the water, shapes weighted with copper, sleeping.", "on": "∷"}
@@ -5331,7 +5331,7 @@ bz_5_11:
   kind: dungeon
   open: true
   world: [5, 11]
-  blurb: "Jungle round the Flower Lake and the Bird Lake (Eshenyo)."
+  blurb: "Jungle round two lakes, one white with flowers and one white with birds. The boatmen only cross in pairs."
   level: 5
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -5443,7 +5443,7 @@ bz_6_0:
   kind: dungeon
   open: true
   world: [6, 0]
-  blurb: "Sand and red rock on the western coast, and an oasis lake."
+  blurb: "Sand and red rock, and one green place with water in it. The track to it is far too well worn."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -5556,7 +5556,7 @@ bz_6_1:
   kind: dungeon
   open: true
   world: [6, 1]
-  blurb: "Grassland along the War River, at the desert's edge."
+  blurb: "Grass, a river, and spear-heads in the shallows of six different makes."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -5712,7 +5712,7 @@ bz_6_2:
   kind: dungeon
   open: true
   world: [6, 2]
-  blurb: "Grassland round the Lion Lake, south of Iitanii."
+  blurb: "Grass round a lake. Two stone lions stand on the shore, looking at each other, worn nearly to dogs."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -5857,7 +5857,7 @@ bz_6_3:
   kind: dungeon
   open: true
   world: [6, 3]
-  blurb: "Grassland where the Sword River and the Blood River (Naalda) meet."
+  blurb: "Two rivers meet here, and there's a ferry-post on each of three banks. Nobody has built one on the fourth."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -6003,7 +6003,7 @@ bz_6_4:
   kind: dungeon
   open: true
   world: [6, 4]
-  blurb: "Grassland along the Ivory River."
+  blurb: "Grass, and big pale bones in the river bank. They're older than the river."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -6118,7 +6118,7 @@ bz_6_5:
   kind: dungeon
   open: true
   world: [6, 5]
-  blurb: "Grassland round the Yellow Lake."
+  blurb: "Grass round a yellow lake. Past it there's a stone point above the trees, with steam coming off it in the mornings."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -6193,9 +6193,9 @@ bz_6_5:
     "б": {kind: stairs, to: temple_maze, at: "N", sprite: blend_fearface, shadow: false, label: "The maze gate, barred from this side", "on": "░"}
     "э": {kind: prop, sprite: lz_shrine, label: "The Listener's niche", "on": "░"}
     "н": {kind: npc, npc: ijuba, label: "Ijuba, ear to the stone", "on": "░"}
-    "о": {kind: look, label: "The water-door", sprite: lz_basin, text: "A stone sluice under the pyramid's foot, wet and worn by singing crowds. The water that comes up beside it gives off a thin steam.", "on": "░"}
+    "о": {kind: look, label: "The water-door", sprite: lz_basin, text: "A stone sluice under the pyramid's foot. The paving in front of it is worn into rows of hollows, a pair to each person. The water that comes up beside it steams a little.", "on": "░"}
     "з": {kind: prop, sprite: none, "on": "░"}
-    "д": {kind: look, label: "The Long Stone", sprite: standing_stone, text: "A tall council stone. Shadow-lines score the paving round it, worn smooth: the hours, and two deeper lines for the solstices.", "on": "░"}
+    "д": {kind: look, label: "The Long Stone", sprite: standing_stone, text: "A tall stone, and lines scored in the paving where its shadow goes. Two are cut deeper than the rest. Between them somebody has begun a third, and stopped.", "on": "░"}
     "м": {kind: npc, npc: old_mazi, label: "Old Mazi, the Speaker", "on": "░"}
     "е": {kind: prop, sprite: longhut, label: "A clutch-house: thatch on old foundations", "on": "░"}
     "р": {kind: npc, npc: ntaba_villager, label: "Ntaba villagers at work", "on": "░"}
@@ -6260,7 +6260,7 @@ bz_6_6:
   kind: dungeon
   open: true
   world: [6, 6]
-  blurb: "Open grass running south to the range's foot."
+  blurb: "Flat grass running south to the mountains. You walk all day and they don't get any nearer."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -6369,7 +6369,7 @@ bz_6_7:
   kind: dungeon
   open: true
   world: [6, 7]
-  blurb: "Grassland along the Frog River."
+  blurb: "Grass and slow water. The stones in the ford have writing on their undersides."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -6510,7 +6510,7 @@ bz_6_8:
   kind: dungeon
   open: true
   world: [6, 8]
-  blurb: "Grassland and jungle edge along the Rain River, north of the range."
+  blurb: "The jungle gives out here. The last tree has a great many ribbons on it, and some of them are new."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -6643,7 +6643,7 @@ bz_6_9:
   kind: dungeon
   open: true
   world: [6, 9]
-  blurb: "Jungle and swamp, an old dam across a stream in it."
+  blurb: "Jungle, swamp, and channels cut too straight for water to have done it. The straight ones are dry."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -6787,7 +6787,7 @@ bz_6_10:
   kind: dungeon
   open: true
   world: [6, 10]
-  blurb: "Forest down to the other Ruin Sea, and Ixiumu, the frogloks' black city, on its shore."
+  blurb: "Forest down to the other Ruin Sea. A black city stands in the water, with its guns pointing at the mountains."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -6947,7 +6947,7 @@ bz_7_0:
   kind: dungeon
   open: true
   world: [7, 0]
-  blurb: "Desert down to the southwestern sea."
+  blurb: "Sand, down to the sea. The wind uncovers a wall now and then, and covers it again by evening."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7048,7 +7048,7 @@ bz_7_1:
   kind: dungeon
   open: true
   world: [7, 1]
-  blurb: "Old grass between the desert and the plain."
+  blurb: "Old grass going under the sand. Some of the dunes have corners."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7118,16 +7118,16 @@ bz_7_1:
     - "⋍SSSSSSSSSSSSSSŠŠŠṠṠŠŠŠŠŠȘȘȘȘȘȘȘȘȘȘȘȘȘȘSSSSSSSSSSSȘȘȘȘȘȘȘȘȘŠŠŠŠ∵"
   legend:
     "ᛁ": {kind: monster, encounter: ng_watch, label: "Muulau's Watch post: sarnak spears across the inland track", "on": "∾"}
-    "ᛂ": {kind: look, label: "The inland track", text: "The track runs inland toward Muulautlu. Looters' bones lie by it, picked clean and set out in a row.", "on": "∾"}
+    "ᛂ": {kind: look, label: "The inland track", text: "The track goes inland to Muulautlu. Some looters have been laid out beside it in a row, picked clean, in order of height.", "on": "∾"}
     "ᛄ": {kind: monster, encounter: ng_nest, label: "A buried house: a smell of vinegar and something clicking", "on": "⊗"}
     "ᛏ": {kind: look, label: "A buried street", text: "Roof-lines under your feet, and coins in the drift if you dig. A bell above you tolls when the wind gets up.", "on": "⊗"}
     "ᛃ": {kind: npc, npc: ng_burynai, label: "The bell tower top: Burynai glass-diggers trading beads for water", "on": "⊗"}
     "ᛅ": {kind: stairs, to: ng_strata, at: U, sprite: blend_colonnade, shadow: false, label: "The Colony Shaft: a winch frame over a square hole, a ramp going down", "on": "⊗"}
     "ᛎ": {kind: look, label: "The buried market", text: "Stall-frames under the sand, and tracks: many legs, coming and going from the house to the north-west.", "on": "⊗"}
-    "ᛆ": {kind: look, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate: 1,390 names, the last ones in a shaking hand.", "on": "⊗"}
+    "ᛆ": {kind: look, label: "The colony's tools", text: "Bronze picks and baskets stacked by the winch, sanded smooth. A slate with 1,390 names on it. The last few are in a shaking hand, and the very last is only a letter.", "on": "⊗"}
     "ᛈ": {kind: monster, encounter: ng_hourglass, label: "The Glass Field: the sand moves under it", "on": "⊙"}
     "ᛊ": {kind: drop, to: ng_strata, at: S, damage: 2, text: "The dune gives way and pours you down into the dark.", label: "A dune with a hollow in its lee", "on": "∾"}
-    "ᛉ": {kind: look, label: "The Glass Field", text: "Fused glass underfoot, rippled like water. It makes good footing, unlike the dunes round it. Under the glass, a long dark shape lies still.", "on": "⊙"}
+    "ᛉ": {kind: look, label: "The Glass Field", text: "Glass underfoot, rippled like water, a mile of it. It makes good footing, unlike the dunes. Under the glass a long dark shape lies still.", "on": "⊙"}
     "ᛌ": {kind: npc, npc: jorab, label: "Jorab the Sifter, sorting coins", "on": "░"}
     "ᛇ": {kind: look, label: "The tide steps", text: "Steps cut down to the beach. The bluff east of them is wet to a high tide-line, with a dark crack at its foot.", "on": "░"}
     "ᛍ": {kind: stairs, to: ng_strata, at: C, sprite: blend_seacave, shadow: false, label: "The Sea Cave, open at low tide", "on": "░"}
@@ -7189,7 +7189,7 @@ bz_7_2:
   kind: dungeon
   open: true
   world: [7, 2]
-  blurb: "Grassland along the Bull Water."
+  blurb: "Grass along a brown river. Old hoof-marks in the clay, gone to stone, and there are two feet to each set."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7360,7 +7360,7 @@ bz_7_3:
   kind: dungeon
   open: true
   world: [7, 3]
-  blurb: "Grass as far as the eye goes."
+  blurb: "Grass as far as the eye goes. They say you can watch a man walk away for three days."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7487,7 +7487,7 @@ bz_7_4:
   kind: dungeon
   open: true
   world: [7, 4]
-  blurb: "The lizardfolk's yellow plain."
+  blurb: "Yellow grass over low square humps. The herds graze round them, never on top."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7607,7 +7607,7 @@ bz_7_5:
   kind: dungeon
   open: true
   world: [7, 5]
-  blurb: "Grassland along the Oak River and the Eagle River (Naahernes)."
+  blurb: "Two rivers and some very old oaks. Every oak was planted."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7777,7 +7777,7 @@ bz_7_6:
   kind: dungeon
   open: true
   world: [7, 6]
-  blurb: "Grassland at the foot of the southern range."
+  blurb: "The foot of the mountains. Down here it's summer."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7921,7 +7921,7 @@ bz_7_7:
   kind: dungeon
   open: true
   world: [7, 7]
-  blurb: "The southern range's high blocks, cold and bare above the trees."
+  blurb: "Bare high rock. It's the middle of the year, and it's snowing."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -8076,7 +8076,7 @@ bz_7_8:
   kind: dungeon
   open: true
   world: [7, 8]
-  blurb: "Jungle along the Snake Water and the Honey River."
+  blurb: "Jungle on two rivers. There's a chain across the mouth of one of them, rusted into a bar."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -8240,7 +8240,7 @@ bz_7_9:
   kind: dungeon
   open: true
   world: [7, 9]
-  blurb: "Forested highlands north of the Rain Sea, where the High Road comes out of its pass, and the orc legion keeps its castle and works its slaves in a quarry."
+  blurb: "The High Road comes out of its pass. It has been a good road for a very long time, and nobody has ever settled whose."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -8354,7 +8354,7 @@ bz_7_9:
     "A": {kind: prop, sprite: gatehouse, solid: false, label: "The Debt-Gate", "on": ","}
     "D": {kind: npc, npc: debt_collector, sprite: {art: "orc-brute", kind: orc_warrior}, label: "The Debt-Gate: an orc collector and an Assay clerk"}
     "P": {kind: monster, encounter: mudpit, label: "The pit champion in the mud", "on": "⌧"}
-    "n": {kind: look, label: "The burn-ground", text: "Pyre-ash, and in it gnoll bones, burned whole.", sets: [burn_ground_seen], "on": ","}
+    "n": {kind: look, label: "The burn-ground", text: "Pyre-ash. The bones in it are gnoll bones, burned whole. None of them has been cracked for the marrow.", sets: [burn_ground_seen], "on": ","}
     "Z": {kind: monster, encounter: gate, label: "The gate guard", "on": ","}
     "x": {kind: prop, sprite: ropepost, label: "A chain post", "on": ","}
     "K": {kind: locked, sprite: cage, label: "A cage behind the mud pits", text: "An orc in the cage, tag stripped: Kalavar, unpaid, and shamed for it. He watches the pits.", key: pen_key, tn: 13, forceTn: 15, sets: [kalavar_freed], standing: {orc_company: 10}, "on": ","}
@@ -8417,7 +8417,7 @@ bz_7_10:
   kind: dungeon
   open: true
   world: [7, 10]
-  blurb: "Forest along the Forest Water."
+  blurb: "Forest, a cold stream, and heaps of bone taller than the trees that grow out of them. There's laughing at night."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -8500,14 +8500,14 @@ bz_7_10:
     "谮": {kind: prop, sprite: fr_barge, label: "A reed-ship in the harbour", "on": "="}
     "谯": {kind: prop, sprite: ix_office, label: "The Assay's Lake Office", "on": ","}
     "谰": {kind: enter, location: net_house, label: "The Assay's Lake Office", "on": ",", town: ixiumu, sprite: hu_milestone}
-    "l": {kind: look, label: "A gnoll lookout cairn on the ridge", text: "A stone cairn on the ridge. From here you can see the whole road: the toll-house, the Narrows, every bend.", "on": ","}
+    "l": {kind: look, label: "A gnoll lookout cairn on the ridge", text: "A stone cairn on the ridge. From here you can see the whole road, the toll-house, the Narrows, every bend. The grass is flat where somebody sits.", "on": ","}
     "r": {kind: prop, sprite: hu_fish_rack, label: "Drying racks: hides, sinew, tallow", "on": ","}
     "o": {kind: prop, sprite: entry_gnoll_burrows, label: "A burrow mouth (a short tunnel)", "on": ","}
     "B": {kind: monster, encounter: blind, label: "The thorn-blind: Red Daughters' lookouts", "on": "⁂"}
     "k": {kind: monster, encounter: carriers, label: "Carriers at the racks", "on": ","}
     "X": {kind: prop, sprite: bones, label: "Bone heaps, sorted by kind and age", "on": ","}
     "L": {kind: monster, encounter: hollow, label: "The Laughing Hollow: twenty gnolls sit here at dusk", requires: {part: [dusk, night]}, "on": "░"}
-    "y": {kind: look, label: "The sky-thing", text: "Under the oldest heap, a whole skeleton: a griffon, wings and all.", sets: [griffon_found], "on": ","}
+    "y": {kind: look, label: "The sky-thing", text: "Under the oldest heap, one whole skeleton, wings and all. It was laid here with its head on its feet. The rest of the heap was only thrown.", sets: [griffon_found], "on": ","}
     "c": {kind: prop, sprite: cairn, label: "A bone-toll cairn: leave a carcass or a coin", "on": ","}
     "v": {kind: prop, sprite: cauldron, label: "A boiling vat", "on": ","}
     "g": {kind: monster, encounter: cairn, label: "Gnoll scouts by the cairns, watching", "on": ","}
@@ -8563,7 +8563,7 @@ bz_8_1:
   kind: dungeon
   open: true
   world: [8, 1]
-  blurb: "Old grass north of Migbo."
+  blurb: "Old grass, and old field-lines under it. You only see them when the sun is low."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -8697,7 +8697,7 @@ bz_8_2:
   kind: dungeon
   open: true
   world: [8, 2]
-  blurb: "Green grass northeast of Migbo."
+  blurb: "Green grass, a wind off the sea, and a ruined tower on every rise. They used to signal to each other."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -8815,7 +8815,7 @@ bz_8_3:
   kind: dungeon
   open: true
   world: [8, 3]
-  blurb: "Upland grass east of Migbo."
+  blurb: "Upland grass and grey stones. The shepherds count the stones every year, and don't say what they get."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -8939,7 +8939,7 @@ bz_8_4:
   kind: dungeon
   open: true
   world: [8, 4]
-  blurb: "Grassland broken by rises."
+  blurb: "Low hills, too round and too close together. Nobody digs."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -9076,7 +9076,7 @@ bz_8_5:
   kind: dungeon
   open: true
   world: [8, 5]
-  blurb: "Jungle along the Green River, the great river of the south, and the Dark River."
+  blurb: "The great river of the south, green, slow, and wide enough to have weather. The dark one that joins it runs beside it for a mile before they mix."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -9226,7 +9226,7 @@ bz_8_6:
   kind: dungeon
   open: true
   world: [8, 6]
-  blurb: "Jungle south of the plains."
+  blurb: "Jungle. Somewhere in it is a drum, and always about the same distance off."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -9363,7 +9363,7 @@ bz_8_7:
   kind: dungeon
   open: true
   world: [8, 7]
-  blurb: "The southern range above the Snake River, west of Isdi."
+  blurb: "Mountains above a grey river that used to be louder. There's red paint on the trees."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -9444,7 +9444,7 @@ bz_8_7:
     "ᚤ": {kind: look, label: "The frozen travellers", text: "A mule-train standing in ice beside the track, mules and drivers together. One driver's hand is still raised, as if to wave."}
     "ᚢ": {kind: npc, npc: ari_naar, label: "The reeve's camp: a gauge-house, a river gauge, two surveyors", "on": "❄"}
     "ᚩ": {kind: monster, encounter: raid, label: "Goblin tracks round the gauge-house", "on": "❄"}
-    "ᚨ": {kind: read, label: "The frost line", sprite: "none", by: "the reeve", for: "to mark how far the winter came", text: "A ring of dead trees, bark split by frost, with the forest alive below it. Every dead trunk carries a red band painted at chest height, and the reeve's mark with a year: 9990.", "on": "⍋"}
+    "ᚨ": {kind: read, label: "The frost line", sprite: none, by: "the reeve", for: "to mark how far the winter came", text: "A ring of dead trees, bark split by frost, with the forest alive below it. Every dead trunk carries a red band painted at chest height, and the reeve's mark with a year: 9990.", "on": "⍋"}
     "ŧ": {kind: prop, scatter: true, sprite: snow_pine, label: "A spruce, heavy with snow", "on": "❄"}
     "ɨ": {kind: prop, scatter: true, sprite: drygrass, solid: false, label: "Dry grass", "on": "⸙"}
     "ƥ": {kind: prop, scatter: true, sprite: snow_pine, label: "A spruce, heavy with snow", "on": "⸙"}
@@ -9507,7 +9507,7 @@ bz_8_8:
   kind: dungeon
   open: true
   world: [8, 8]
-  blurb: "Forest and coast round Isdi, the seat of Barjiy."
+  blurb: "Forest and steep coast, and a walled port with water running down all its streets."
   level: 1
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -9720,7 +9720,7 @@ bz_8_9:
   kind: dungeon
   open: true
   world: [8, 9]
-  blurb: "Forest down to the Rain Sea, and the High Road climbing from Umu round its eastern shore."
+  blurb: "Forest down to the Rain Sea. The High Road climbs out of it past a toll post, and then another one."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -9859,7 +9859,7 @@ bz_9_1:
   kind: dungeon
   open: true
   world: [9, 1]
-  blurb: "The dry southwestern tip, west of Migbo."
+  blurb: "The dry end of the land. On a clear evening there's something on the horizon, and the charts don't have it."
   level: 4
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -9975,7 +9975,7 @@ bz_9_2:
   kind: dungeon
   open: true
   world: [9, 2]
-  blurb: "Grassland along the Field Water, round the port of Migbo."
+  blurb: "Grass, salt wind, and a port full of foreign sails."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -10094,7 +10094,7 @@ bz_9_3:
   kind: dungeon
   open: true
   world: [9, 3]
-  blurb: "Yellow grass on the southern coast."
+  blurb: "Yellow grass to the edge of the cliffs, and a stair down them that stops half way."
   level: 4
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -10210,7 +10210,7 @@ bz_9_4:
   kind: dungeon
   open: true
   world: [9, 4]
-  blurb: "Grassland round the lesser Lion Lake."
+  blurb: "Grass round a small lake. The lion on the milestone has lost its face, and somebody still leaves it meat."
   level: 4
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -10361,7 +10361,7 @@ bz_9_5:
   kind: dungeon
   open: true
   world: [9, 5]
-  blurb: "Jungle down to the Old Sea."
+  blurb: "Jungle down to a sea nobody trades on. There's a harbour. It's a very good one."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -10551,7 +10551,7 @@ bz_9_6:
   kind: dungeon
   open: true
   world: [9, 6]
-  blurb: "The frogloks' grass on the southern coast."
+  blurb: "The frogloks' grass, by the southern sea. They came here from somewhere. The songs say it was wetter."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:

@@ -35,6 +35,7 @@
     { file: 'items.yaml', key: 'items' },
     { file: 'skills.yaml', key: 'skills' },
     { file: 'factions.yaml', key: 'factions' },
+    { file: 'voices.yaml', key: 'voices' },
     { file: 'npcs.yaml', key: 'npcs' },
     // The townsfolk of the generated towns (tools/citygen.js), placeholders: merged over npcs.yaml's.
     { file: 'citizens.yaml', key: 'npcs', merge: true, optional: true },
@@ -364,7 +365,17 @@
     }
     for (const [id, t] of Object.entries(tables)) t.forEach((e, i) => gearSpecOk(`items.tables.${id}[${i}]`, e));
 
+    // The stock answers of each people (voices.yaml; docs/world/VOICES.md): `common` has every key, a voice what it says its own way.
+    const voices = W.voices || {}, VOICE_KEYS = Object.keys(voices.common || {});
+    if (!voices.common) err('voices.yaml: no `common`');
+    for (const [id, v] of Object.entries(voices)) for (const [k, l] of Object.entries(v || {})) {
+      if (!VOICE_KEYS.includes(k)) err(`voices.${id}: "${k}" is not one of common's answers`);
+      if (!Array.isArray(l) || !l.length || l.some((x) => typeof x !== 'string')) err(`voices.${id}.${k}: must be a list of lines`);
+    }
+
     for (const [id, n] of Object.entries(npcs)) {
+      if (n.voice && !has(voices, n.voice)) err(`npcs.${id}: voice "${n.voice}" is not in voices.yaml`);
+      for (const [k, l] of Object.entries(n.says || {})) if (!VOICE_KEYS.includes(k) || !Array.isArray(l) || !l.length) err(`npcs.${id}.says.${k}: must be a list of lines under one of voices.yaml common's keys`);
       if (n.faction && !has(factions, n.faction)) err(`npcs.${id}: faction "${n.faction}" is not in factions.yaml`);
       if (n.home && !((places[n.home.place] || {}).locations || []).some((l) => l.id === n.home.location)) err(`npcs.${id}.home: ${n.home.place}/${n.home.location} is not a location`);
       const seen = new Set();
@@ -448,6 +459,7 @@
           const at = `places.${id}.legend.${ch}`;
           if (def.kind === 'monster' && !(p.encounters && def.encounter in p.encounters) && !has(G.Enemies.MONSTERS, def.encounter)) err(`${at}: encounter "${def.encounter}" unknown`);
           if (def.kind === 'npc' && (def.npc != null || !def.services) && !has(npcs, def.npc)) err(`${at}: npc "${def.npc}" unknown`);
+          if (def.kind === 'npc' && def.when) condOk(at, def.when);
           if (def.kind === 'enter') {
             const town = def.town ? places[def.town] : p;   // `town`: the record the door opens, when this place is the overworld
             if (def.town && (!town || town.kind !== 'town')) err(`${at}: door into unknown town "${def.town}"`);

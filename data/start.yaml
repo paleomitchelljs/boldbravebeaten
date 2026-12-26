@@ -5,9 +5,9 @@
 # `from` leads there (world.home).
 start: isdi
 starts:
-  - {id: isdi, name: Isdi, town: isdi, blurb: "Barjiy's capital, a cold steep port at the High Road's foot. Papers, first debts, first fights; every road north starts in its caravan yard."}
-  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga, blurb: "The Hegemony's capital at the river mouth, a third of it elves. Marks, sponsors and ledgers; its own undercroft and the salt road."}
-  - {id: iitanii, name: Iitanii, town: iitanii, blurb: "The oldest living city, a citadel on its own rubble over a dragon's skull. Honour settled in the Yard; work under its streets and on the plain."}
+  - {id: isdi, name: Isdi, town: isdi, blurb: "A cold steep port at the High Road's foot, with a river running through its streets. Papers, first debts, first fights. Every road north starts in its caravan yard."}
+  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga, blurb: "The Hegemony's capital at the river mouth. Marks, sponsors and ledgers, and a third of the city who were there first and don't bring it up. The salt road starts here."}
+  - {id: iitanii, name: Iitanii, town: iitanii, blurb: "The oldest living city, on a hill made of itself. Honour is settled in the Yard, at dawn. There's work on the plain, and under the streets, if you don't mind who used to live there."}
 day: 1
 gold: 60
 supplies: {bandages: 4, arrows: 0, bodkins: 0}

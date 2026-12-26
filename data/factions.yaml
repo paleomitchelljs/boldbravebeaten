@@ -35,7 +35,7 @@ cutthroats:
   perks: [[10, Back-door buyer], [30, Fence stock], [60, Safe passage in the cellars]]
 lantern_order:
   name: Order of the Lantern
-  blurb: Tenders of the sick, watchers of graves, keepers of a light they say was old before the town.
+  blurb: Tenders of the sick, watchers of graves. They keep a light, and they don't say what it's being kept from.
   start: 5
   kos: -80
   allies: [town_watch]
@@ -44,7 +44,7 @@ lantern_order:
   perks: [[10, Discounted healing], [60, Free healing]]
 grave_cult:
   name: The Hollow Court
-  blurb: Something sleeps under the barrow, and it has worshippers. They do not trade, and some of them have already died and risen.
+  blurb: Something sleeps under the barrow. They bring it things. They're not all of them alive, and the rest are looking forward to it.
   start: -30
   kos: 0
   allies: []
@@ -62,7 +62,7 @@ wilds:
   perks: []
 ntaba:
   name: Ntaba
-  blurb: "About three hundred tribal lizardfolk in the lost temple by the Mother's Eye. They have no state, no king and no money, and the Shade Council decides for them at the wall."
+  blurb: "About three hundred tribal lizardfolk in the lost temple by the Mother's Eye. No king, no money, and no word for either. They came after the builders, and they'll tell you so."
   start: 0
   kos: -40
   allies: []
@@ -108,7 +108,7 @@ deep_gnomes:
   perks: [[10, The fort's gate opens to you]]
 kobolds:
   name: The kobolds
-  blurb: Guardians of the dragon they call a god, and the only people in the mine who chose their servitude. They kill intruders without a word because every stranger is a threat to the one thing that gives their lives meaning.
+  blurb: Small, quick, and many. They have a god, and it lives downstairs. They were free once, for a little while, and they count that in graves.
   start: -20
   kos: 0
   allies: []
@@ -117,7 +117,7 @@ kobolds:
   perks: []
 fire_giants:
   name: The fire giants
-  blurb: The last of a civilization that once spanned worlds, penned now in a basalt citadel at the bottom of a mine, keeping the dragon's peace because the alternative is oblivion. Their magic is weaker than it was, and they know it.
+  blurb: A tall people in a basalt hall at the bottom of a mine. They speak of other skies as if they'd stood under them. Their fire is weaker than it was, and they know it.
   start: -20
   kos: 0
   allies: []
@@ -164,7 +164,7 @@ heirs_trade:
   perks: [[20, Patient silver for fresh bodies]]
 orc_company:
   name: The Company
-  blurb: Warlord Islag's mercenary company, hired in 9741 to hold the valley and never paid. They collect the Debt at the Debt-Gate and keep the contract's letter.
+  blurb: Warlord Islag's company, hired to hold the valley and never paid. The people who hired them are gone. They're holding the valley.
   start: -10
   kos: -40
   allies: [the_ledger]
@@ -287,7 +287,7 @@ sozhozengo_crown:
 # --- Edhavab (bible cities_west "Edhavab") ---
 edhavab_council:
   name: The Council of Speakers
-  blurb: The Free Cities' Assembly, free since 6005 and never sacked. Law is what the Assembly speaks in the Bowl; anything on paper is suspect.
+  blurb: The Free Cities' Assembly, never sacked. Law is what the Assembly speaks in the Bowl; anything on paper is suspect.
   start: 0
   kos: -40
   allies: []
@@ -309,7 +309,7 @@ insoma_throne:
 # --- Muulautlu (bible cities_west "Muulautlu") ---
 muulautlu_shield:
   name: The Shield Court
-  blurb: The Gate-Holder's court of the Long Shield, sarnak at the top. It names every arrival and writes each one down.
+  blurb: The Gate-Holder's court of the Long Shield. It gives every arrival a name and writes each one down. Nobody has been struck off yet.
   start: 0
   kos: -40
   allies: []
@@ -331,7 +331,7 @@ ixiu_throne:
 # --- Moelra (bible cities_southeast "Moelra") ---
 moelra_governor:
   name: The Governor's House
-  blurb: Emagrip's colony government behind the Clean Wall. Charter Passes, curfew bells, and the Roll of Grants.
+  blurb: The government behind the Clean Wall. Passes, bells, and a Roll that is read aloud once a year.
   start: 0
   kos: -40
   allies: []
@@ -342,7 +342,7 @@ moelra_governor:
 # --- Zhomelonga (Muzhumewe Hegemony capital) ---
 hegemony_court:
   name: The Hegemon's Court
-  blurb: Twenty-three cities, seven hundred cells, and one will. The Court rules because before it, a hundred clans bled each other dry in the jungle.
+  blurb: Twenty-three cities, seven hundred cells, and one will. It's a long time since anyone asked whose.
   start: -10
   kos: -50
   allies: [hegemony_temple, hegemony_traders, hegemony_shadow]
@@ -351,7 +351,7 @@ hegemony_court:
   perks: [[10, Passage in Hegemony lands], [30, Court audience], [60, Hegemony trade license]]
 hegemony_temple:
   name: Temple of the Fire-Tongue
-  blurb: The state faith of the Hegemony. The Fire-Tongue priests stamped out the old gods one by one. Now they worship only the Tongue, and they speak for the Hegemon's divine mandate.
+  blurb: One rite, one Tongue. There were others. The temples still have the empty niches, and the priests dust them.
   start: -5
   kos: -60
   allies: [hegemony_court]
@@ -396,7 +396,7 @@ froglok_return:
   perks: [[15, Diving gear at the dive-stage], [40, The coral staff lent]]
 ingouma_drowned:
   name: The Drowned of Ingouma
-  blurb: "Ingouma's dead: Quxamba's court, the Unslept, Edembe's ghouls. Not all of them hungry all of the time."
+  blurb: "The people of Ingouma, at home. Not all of them hungry all of the time."
   start: -20
   kos: -40
   allies: []
@@ -405,7 +405,7 @@ ingouma_drowned:
   perks: [[0, Safe on the truce-reed], [30, The court receives you]]
 patient:
   name: The Patient
-  blurb: "The Quiet Houses and the dead who keep their hours: Mother Ibexu's Inggomi, the reed-boats of bodies, the ship that calls by night."
+  blurb: "The Quiet Houses. They'll nurse anyone, they never send a bill, and nobody has met whoever pays for it. A ship calls by night."
   start: -10
   kos: -40
   allies: []
@@ -423,7 +423,7 @@ refugees:
   perks: [[15, Guides past the line], [40, The camp's help]]
 burbuma:
   name: Burbuma
-  blurb: "The Free Cities' cotton tract on the salt plain, held since 9900 and fought for since. Wants the salt flushed out with the Naalda's floods."
+  blurb: "The Free Cities' cotton tract on the salt plain. Wants the salt flushed out with the Naalda's floods."
   start: 0
   kos: -40
   allies: []
@@ -636,7 +636,7 @@ salt_workers:
   perks: [[15, The raking song sung for you], [40, The Old Workings at shift change]]
 slayers_nine:
   name: The Nine
-  blurb: "The slayers of the First Slain, salt-dead in their niches. They back anyone who keeps the bones here or ends them."
+  blurb: "Nine in their niches, and they gave their word. They back anyone who keeps the bones here, or ends them."
   start: 0
   kos: -40
   allies: []
@@ -654,7 +654,7 @@ muulau_watch:
   perks: [[15, The Colony Shaft], [40, Muulau's custody]]
 far_house:
   name: The Far House
-  blurb: "The library's ghosts and its lich-scholar. Free seven ghosts and the shelf-wights let you pass in silence."
+  blurb: "The readers in the library under the dunes. Free seven of them and the shelves let you pass in silence."
   start: 0
   kos: -40
   allies: []
@@ -663,7 +663,7 @@ far_house:
   perks: [[15, The Copying Room's help], [40, The shelves let you by]]
 ice_giants:
   name: The ice giants
-  blurb: "Queen Miiansra's seventy, and three children: a cold people in a warm world, who built the White's fortress for a country."
+  blurb: "Queen Miiansra's seventy, and three children. They built somebody a fortress, and were given a winter for it."
   start: 0
   kos: -40
   allies: []

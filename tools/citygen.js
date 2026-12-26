@@ -232,6 +232,7 @@ function build(id, T) {
   // The townsfolk: on free squares of their rect, not in front of a door, keeping every door in reach.
   const citizens = {};
   const greet = T.greetings || {}, rumors = T.rumors || [];
+  const each = (v, i) => (Array.isArray(v) ? v[i % v.length] : v); // a list: a line for each head of the role
   let rumor = 0;
   const names = {};
   const nameFor = (people) => (names[people] = names[people] || namer(people, r))();
@@ -250,10 +251,11 @@ function build(id, T) {
       citizens[nid] = {
         // `sprite` may be a list: each head takes the next (townsfolk of three looks).
         name: nm, title: R.title, faction, sprite: ((s) => ['knight', 'rogue', 'wizard'].includes(s) ? { kind: s } : { art: s, kind: 'knight' })([].concat(R.sprite)[i % [].concat(R.sprite).length]), placeholder: true,
-        look: `${R.title} of ${town.name}. (A placeholder: tools/citygen.js.)`,
+        voice: R.voice || T.voice,
+        look: each((T.looks || {})[R.title], i) || `${R.title} of ${town.name}.`,
         attrs: { WIS: 5, WIL: 5, CHA: 5, INT: 5 }, disposition: R.temper === 'provincial' ? -1 : 0, willingness: 3, courage: 4, patience: 5,
         temperament: [R.temper || 'provincial'], interests: [],
-        greeting: greet[R.title] || `${R.title}. What do you want?`,
+        greeting: each(greet[R.title], i) || `${R.title}. What do you want?`,
         topics,
         home: R.home ? { place: id, location: R.home } : undefined,
       };
