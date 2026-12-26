@@ -7,14 +7,15 @@ Builds on `ART-IMPROVEMENT.md` (Standards, QA, Decisions still hold).
 The user's rulings (2026-12-20):
 - No temporary patches. Only solid fixes go in; each fix lands whole, with the art it needs.
 - Plan now; implement from the 2026-12-24 refill.
-- Village houses use the kit view (as towns). Door rule: a building's door is at least as tall as a hero sprite.
+- Village houses use the kit view (as towns). Door rule (the user, 2026-12-26, on the Isdi pilot; replaces "as tall as the tallest hero"): an opening about 60 px wide and
+  88 high, since a person is drawn about 50 x 80; grand arches to 100 at the crown. Width matters as much as height.
 
 **Session use:** first open item in "Order"; do it; set its State; Log line (date, item, spend, result).
 
 ## State (2026-12-26)
 Any two dry grounds meet: each has a `clean` sheet, its own fill with a transparent outside, so no pair needs its own art
 (replaces G1-G3, T2, T6). Every ground has a cliff of its own rock. Isdi is the pilot for walls and buildings: **the user looks,
-then the roll-out** (7 wall materials, buildings by culture, village houses). 880 of 2500 spent.
+then the roll-out** (7 wall materials, buildings by culture, village houses). 916 of 2500 spent.
 
 ## Diagnosis (2026-12-20)
 Measured by one-off scripts over `data/outdoors.yaml` and the w1 sheets; T1 makes them a tool.
@@ -79,7 +80,7 @@ Village and hamlet houses stay single props (legend `sprite`), made bigger and g
 
 | # | Item | Est. |
 |---|---|---|
-| V1 | Sizes from the door rule. Tallest hero sprite now 93 px (lizardfolk, 1.45 squares; re-measure every hero and follower sprite first). Door opening ≥ that, so ≥ 96 px (1.5 squares), as the kits' doorways; the wall above it to the eaves at least a lintel more, so a storey's front wall is 128 px (2 squares, the kit storey). Width at least door plus a bay each side. Each type's footprint is set from those minima and its use, then shown to the user on the pilot (D3) before rollout. Not `propScale` upscales: 1.5x blurs, 2x doubles the pixel and clashes with the 1:1 ground **Sizes as the Isdi pilot: houses 3-5 squares wide, doors ≥ 96 px; the user looks.** | free |
+| V1 | Sizes from the door rule. Tallest hero sprite now 93 px (lizardfolk, 1.45 squares; re-measure every hero and follower sprite first). Door opening ≥ that, so ≥ 96 px (1.5 squares), as the kits' doorways; the wall above it to the eaves at least a lintel more, so a storey's front wall is 128 px (2 squares, the kit storey). Width at least door plus a bay each side. Each type's footprint is set from those minima and its use, then shown to the user on the pilot (D3) before rollout. Not `propScale` upscales: 1.5x blurs, 2x doubles the pixel and clashes with the 1:1 ground **Sizes as the Isdi pilot: houses 3-5 squares wide; doors about 60 x 88 (the user: 96 was a bit tall and far too narrow).** | free |
 | V2 | Footprints: a building prop blocks its footprint (anchor square + `none` squares, as kit buildings do); door square marked, path to it; worldgen site stamps leave room (lots, not single squares) | free |
 | V3 | Regenerate by culture (human, orc, froglok, saurian, sarnak, frontier timber): 3-4 houses + inn + hall each, `create_map_object` basic, 1:1 at V1's sizes, kit view (ground 90°, walls 48.19°, as `create_building_kit`), one light upper left, muted to the ground (`bldgrade.py`) | ~40 objects |
 | V4 | Yards and clutter as decor: fences, woodpiles, gardens, drying racks, carts, well; laid per house by a village recipe (data), not hand-placed | ~20 objects |
@@ -97,7 +98,7 @@ layer `tools/buildings.py` composes from kit textures plus a decor library.
 | B4 | Facade pass: bays by width; per bay a window or door from the library in a rhythm (ground floor different from upper); framing or quoins at corners; plinth band; grime gradient up from the base **Dropped (whole pictures).** | free |
 | B5 | Ground contact: soft shadow (`mapview.js` sun already), drip line, clutter by use (crates at a store, barrels at the inn, anvil at the smithy) | free |
 | B0 | Door rule audit: every kit doorway, closed-door art and landmark door ≥ the tallest hero sprite; list failures, re-roll in B3 **Done for Isdi (`housepic.py`).** | free |
-| B6 | Landmarks bespoke: temple, keep, hall, guild, market hall per walked city (3-6 each) as `create_map_object` up to 400x400, footprint in the plan **Isdi done: hall, cathedral, keep, office, inn, shrine.** | ~40 objects |
+| B6 | Landmarks bespoke: temple, keep, hall, guild, market hall per walked city (3-6 each) as `create_map_object` up to 400x400, footprint in the plan **Isdi done: hall, cathedral, keep, office, inn; a shrine picture is ready but the layout places none.** | ~40 objects |
 | B7 | Roof fade: a figure behind a building shows through (roof and wall alpha near the party, or an outline). Taller buildings need it (none now: `mapview.js`) | free |
 | B8 | Pilot Isdi (one street, inn square); shots beside `eqb1/isdi-in`; the user looks; then roll out by kit **Pilot built 2026-12-26; the user looks.** | free |
 
@@ -138,3 +139,4 @@ The user, 2026-12-26: ≤ 2500 (stop at balance 7500), no character or NPC sprit
 | 2026-12-20 | D1-D4 answered: no stopgaps (T2, T3, T6 tied to G), door rule, sizes from it, wait for the refill | 0 | |
 | 2026-12-26 | T1, T5, G4-G6: 41 clean ground sheets, 12 cliff sheets, new steppe, bare rock, cinder, leaf mould, mud, jungle floor, bog and thorn fills, 104 small things on 41 grounds. Sheetless edges 51% -> 1%. The caldera's rim and the snow pines laid in whole blocks (`walls.js` 0) | 880 with the next row | 68 views viewed |
 | 2026-12-26 | B8, W4 pilots, Isdi: 16 whole-building pictures, doors raised to 96 px; walls, corners, towers, gate arch and keep from one set | above | Waits on the user |
+| 2026-12-26 | Isdi's doors (the user: too narrow, some too tall): 9 widened by more of their own planks, 5 new doors set in (`cities.yaml` `doors`, for any town), a new jettied house. PixelLab draws a door into a wall in its own style from a mask (`pxsets.js` `into`), but asked for a doorway alone it gives the width to the stonework | 36 | 6 views viewed |

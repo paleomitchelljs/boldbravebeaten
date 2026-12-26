@@ -1,9 +1,14 @@
-# A town building from one PixelLab picture (create_map_object), its ground floor raised so its door passes the door rule
-# (docs/world/ART-REVISION.md V1: at least 96 px). No scaling: rows of plain wall and plain door planks are repeated, the
-# door's columns and the wall's each from their own band, at the two rows most alike, so windows, hinges and handles stay single.
+# A town building from one PixelLab picture (create_map_object), its door made to fit a figure (docs/world/ART-REVISION.md V1:
+# an opening about 60 px wide and 88 high; a person is drawn about 50 x 80). No scaling: rows and columns of plain wall and plain
+# planks are repeated at the lines most alike, so windows, hinges and handles stay single; or a door of its own is set in.
 # The specs are assets/world/cities.yaml `pictures`; heights are px up from the picture's foot, columns px from its left
 # (after `crop`): {src, crop: [x0, x1], door: [x0, x1], add, doorband: [a, b], wallband: [a, b], tone: [saturation, light],
-#   copy: [[x0, x1, h0, h1, to_x0], ...] (one part of the wall over another), erase: [[x0, y0, x1, y1], ...] (from the top)}
+#   top, wide: [[a, b, n], ...] (n more columns from band a..b of the door, foot to `top`), newdoor: {door, at: [x, height]},
+#   copy: [[x0, x1, h0, h1, to_x0], ...] (one part of the wall over another), erase: [[x0, y0, x1, y1], ...] (from the top),
+#   smear: [[x0, x1, h0, h1, x], ...] (each row in the colour it has at column x: plain wall over what was there)}
+# and `doors`, for any building: {src, crop: [x0, x1, h0, h1], rows: [[a, b, n], ...], cols: [[a, b, n], ...] (n lines more from a
+#   band, or fewer when negative), clear: [[x0, x1, h0, h1], ...], arch: {half, spring, crown, left, right} (cut to a pointed arch;
+#   its moulding's colours from the door out, left and right)}
 #   python3 tools/housepic.py PREVIEW.png [name...]      every picture beside a 96 px mark
 import sys, os, json, colorsys
 from PIL import Image, ImageDraw
@@ -31,31 +36,76 @@ def solid(im):
             if (x, y) not in keep and (x, y) not in air:       # the wall's own colour: never the dark outline beside the hole
                 near = [o[x - d, y] for d in range(1, 12) if x - d >= 0 and o[x - d, y][3] and sum(o[x - d, y][:3]) > 240]; o[x, y] = near[0] if near else o[x - 1, y]
     return trim(out)
-def order(px, H, xs, band, add):
-    """Rows (from the top) of these columns once `add` more are put in from the band."""
-    rows = list(range(H)); lo, hi = H - 1 - band[1], H - 1 - band[0]          # the band, top and bottom row
-    diff = lambda a, b: sum(abs(px[x, a][k] - px[x, b][k]) for x in xs for k in range(3))
-    left = add
+def order(diff, N, lo, hi, add):
+    """Lines 0..N once `add` more are put in from lines lo..hi (or taken out), where the picture repeats with the least seam."""
+    rows = list(range(N)); left = add
+    if add < 0: y = min(range(lo, hi + add + 1), key=lambda y: diff(y, y - add)); return rows[:y] + rows[y - add:]
     while left > 0:
         n = hi - lo; most = min(left, n); least = most if most == left else max(1, n // 2)
         # last piece must be exact; earlier ones may be any length that leaves the seam unseen
-        _, y, L = min((diff(y, y + L) / len(xs) + (0 if L == left else 2), y, L) for L in range(least, most + 1) for y in range(lo, hi - L + 1))
+        _, y, L = min((diff(y, y + L) + (0 if L == left else 2), y, L) for L in range(least, most + 1) for y in range(lo, hi - L + 1))
         i = rows.index(y); rows = rows[:i + L] + list(range(y, y + L)) + rows[i + L:]; left -= L
     return rows
-def picture(spec, root='.'):
-    """(picture, the door's middle column)"""
+def rowsof(px, H, xs, band, add):
+    """Rows from the top, `add` more from the band (heights from the foot), judged on these columns."""
+    return order(lambda a, b: sum(abs(px[x, a][k] - px[x, b][k]) for x in xs for k in range(3)) / len(xs), H, H - 1 - band[1], H - 1 - band[0], add)
+def widen(im, d0, d1, top, bands):
+    """The door (columns d0..d1, foot to `top` high) with more columns from each band [a, b, n], laid over the wall evenly each side."""
+    door = im.crop((d0, im.height - top, d1, im.height)); px = door.load(); xs = list(range(door.width)); more = sum(b[2] for b in bands)
+    diff = lambda a, b: sum(abs(px[a, y][k] - px[b, y][k]) for y in range(top) for k in range(3)) / top
+    for a, b, n in sorted(bands, reverse=True):
+        o = order(diff, door.width, a - d0, b - d0, n); xs = xs[:a - d0] + o[a - d0:b - d0 + n] + xs[b - d0:]
+    new = Image.new('RGBA', (len(xs), top)); q = new.load()
+    for i, x in enumerate(xs):
+        for y in range(top): q[i, y] = px[x, y]
+    im = im.copy(); im.paste(new, (d0 - more // 2, im.height - top)); return im
+def relaid(im, xs, ys):
+    px = im.load(); out = Image.new('RGBA', (len(xs), len(ys))); o = out.load()
+    for i, x in enumerate(xs):
+        for j, y in enumerate(ys): o[i, j] = px[x, y]
+    return out
+def doorway(d, root='.'):
+    """A door of `doors`, to be set into a wall."""
+    im = trim(Image.open(os.path.join(root, d['src'])).convert('RGBA'))
+    if 'crop' in d: x0, x1, h0, h1 = d['crop']; im = im.crop((x0, im.height - h1, x1, im.height - h0))
+    for a, b, n in d.get('rows', []): im = relaid(im, range(im.width), rowsof(im.load(), im.height, range(im.width), (a, b), n))
+    for a, b, n in d.get('cols', []):
+        px = im.load(); H = im.height; im = relaid(im, order(lambda p, q: sum(abs(px[p, y][k] - px[q, y][k]) for y in range(H) for k in range(3)) / H, im.width, a, b, n), range(H))
+    for x0, x1, h0, h1 in d.get('clear', []): im.paste((0, 0, 0, 0), (x0, im.height - h1, x1, im.height - h0))
+    if 'arch' not in d: return im
+    A = d['arch']; w, r = A['half'], len(A['left']); rise = A['crown'] - A['spring']; R = (rise * rise + w * w) / (2 * w)
+    out = Image.new('RGBA', (2 * (w + r), A['crown'] + r)); o = out.load(); px = im.load(); hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+    for x in range(out.width):
+        for h in range(out.height):
+            u = abs(x + .5 - w - r); v = h + .5 - A['spring']; q = u - w if v <= 0 else ((u + R - w) ** 2 + v * v) ** .5 - R       # px outside the opening
+            y = out.height - 1 - h; west = x < w + r
+            if q >= r: continue
+            if q >= 0: o[x, y] = hx(A['left' if west else 'right'][int(q)]); continue
+            c = px[min(im.width - 1, max(0, x - w - r + im.width // 2)), max(0, im.height - 1 - h)]
+            shade = .5 if q > (-5 if west else -2) or v > 0 and q > -7 else 1                                # the arch's shadow on the door
+            o[x, y] = tuple(int(k * shade) for k in c[:3]) + (255,)
+    return out
+def picture(spec, doors=None, root='.', patched=True):
+    """(picture, the door's middle column). Not `patched`: as given to PixelLab to draw a part of anew."""
     im = Image.open(os.path.join(root, spec['src'])).convert('RGBA'); im = trim(im)
     if 'crop' in spec: im = im.crop((spec['crop'][0], 0, spec['crop'][1], im.height))
     for x0, y0, x1, y1 in spec.get('erase', []): im.paste((0, 0, 0, 0), (x0, y0, x1, y1))
     for x0, x1, h0, h1, to in spec.get('copy', []): im.paste(im.crop((x0, im.height - h1, x1, im.height - h0)), (to, im.height - h1))
     w0 = im.width; im = solid(im); W, H = im.size; px = im.load(); d0, d1 = spec['door']; add = spec.get('add', 0)
     if add:
-        dr = order(px, H, range(d0, min(d1, W)), spec['doorband'], add); wx = [x for x in range(W) if not d0 <= x < d1 and px[x, H - 20][3]]
-        wr = order(px, H, wx, spec['wallband'], add); out = Image.new('RGBA', (W, H + add)); o = out.load()
+        dr = rowsof(px, H, range(d0, min(d1, W)), spec['doorband'], add); wx = [x for x in range(W) if not d0 <= x < d1 and px[x, H - 20][3]]
+        wr = rowsof(px, H, wx, spec['wallband'], add); out = Image.new('RGBA', (W, H + add)); o = out.load()
         for y in range(H + add):
             for x in range(W): o[x, y] = px[x, (dr if d0 <= x < d1 else wr)[y]]
         im = out
-    if 'tone' in spec:
+    px = im.load()
+    for x0, x1, h0, h1, c in spec.get('smear', []):
+        for y in range(im.height - h1, im.height - h0):
+            for x in range(x0, x1): px[x, y] = px[c, y]
+    if 'wide' in spec: im = widen(im, d0, d1, spec['top'] + add, spec['wide'])
+    if patched and 'newdoor' in spec:
+        n = spec['newdoor']; q = doorway(doors[n['door']], root); im.alpha_composite(q, (n['at'][0] - q.width // 2, im.height - n['at'][1] - q.height))
+    if 'tone' in spec and patched:
         p = im.load(); s, l = spec['tone']; memo = {}
         for y in range(im.height):
             for x in range(im.width):
@@ -65,10 +115,10 @@ def picture(spec, root='.'):
                 p[x, y] = memo[c]
     return im, (d0 + d1) // 2
 if __name__ == '__main__':
-    P = json.loads(os.popen("node -e \"require('./tests/load.js');console.log(JSON.stringify(BBB.Yaml.parse(require('fs').readFileSync('assets/world/cities.yaml','utf8')).pictures))\"").read()); ns = sys.argv[2:] or list(P)
+    P = json.loads(os.popen("node -e \"require('./tests/load.js');const c=BBB.Yaml.parse(require('fs').readFileSync('assets/world/cities.yaml','utf8'));console.log(JSON.stringify([c.pictures,c.doors]))\"").read()); P, D = P; ns = sys.argv[2:] or list(P)
     o = Image.new('RGBA', (1990, 1300), (112, 128, 70, 255)); d = ImageDraw.Draw(o); x = 8; y = 420
     for n in ns:
-        im, c = picture(P[n])
+        im, c = picture(P[n], D)
         if x + im.width > 1980: x = 8; y += 430
         o.alpha_composite(im, (x, max(0, y - im.height))); d.rectangle((x + im.width + 3, y - 96, x + im.width + 5, y), fill=(255, 0, 0)); d.line((x + c, y, x + c, y + 6), fill=(255, 0, 0)); d.text((x, y + 2), f'{n} {im.width}x{im.height}', fill=(255, 255, 255)); x += im.width + 16
     o.save(sys.argv[1])

@@ -522,5 +522,185 @@
   "id": "1fdf3651-3c77-4fe7-9e99-cb13d3a7ff8d",
   "tool": "create_map_object",
   "est": 4
+ },
+ "door-cathedral-a": {
+  "id": "0a9a2166-b41b-424f-9d7a-2273f40293d6",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-house_jetty-a": {
+  "id": "a2b0b871-2b71-48b7-aad7-ccdb6cf6eab3",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-shrine-b": {
+  "id": "5397a8d9-e569-4aca-bc4b-a704f6370a6c",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-shrine-a": {
+  "id": "b77a4725-a9fd-49f6-8b84-7ab71624876d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-cot_white-a": {
+  "id": "19a98566-2dc0-450c-960b-fb5075f066ee",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-cathedral-b": {
+  "id": "3a1b1ecf-a9ac-4cdc-a34b-8282c084ba2d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-office-a": {
+  "id": "1caf2080-de4d-4b32-a0e1-65f7edc79d54",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-hall-b": {
+  "id": "1a29efd8-016a-46a3-a91a-72de79a9a19d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-office-b": {
+  "id": "9ce04cef-a170-495d-816a-7c72b027950a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-hall-a": {
+  "id": "783cea32-7f23-4eb4-bbf3-065632315ebe",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-house_jetty-b": {
+  "id": "1ad5c251-ec70-448c-bec5-92c46c930b4d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-cot_white-b": {
+  "id": "8252e07c-ce35-4bb6-93e6-77751dd76e3a",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-gothic-a": {
+  "id": "3daddd8c-317b-4683-a86f-49d813d0ec9b",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-arch-c": {
+  "id": "42e57b11-ba76-4c3b-9b3d-27bea4f43d15",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-porch-a": {
+  "id": "5710e9b5-b831-4c2c-b490-321d170037c5",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-arch-a": {
+  "id": "f0e16051-0133-413a-8774-d6b638bc1cac",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-jetty2-b": {
+  "id": "61c9b491-9844-44d7-9178-a5f1ac75446d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-gothic-c": {
+  "id": "b0b7ca7d-7e27-4345-ad53-b818e072f419",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-jetty2-c": {
+  "id": "c8595c5f-5f41-44c1-be89-6368b5102739",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-porch-c": {
+  "id": "22b15e80-2c7b-4cfe-bec6-9b8394cab0dd",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-gothic-b": {
+  "id": "2fa8c68a-0275-4a92-b0ee-253b4aae88eb",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "is-jetty2-a": {
+  "id": "2b00fb5a-3848-4246-ac6f-91a43ce234fa",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-arch-b": {
+  "id": "dd5d1d44-8983-476f-9255-e968c0be567d",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door2-porch-b": {
+  "id": "67898675-0157-4b06-b2c0-35c577e26b29",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-hall-c": {
+  "id": "137828cd-38f0-4cc9-b06b-a890810f61ab",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-office-d": {
+  "id": "2f4549b7-53ac-4af9-8b18-892d832b97fc",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-cathedral-e": {
+  "id": "20bed1e4-4143-4d54-96c3-5b782b08f822",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-office-f": {
+  "id": "698bdaf6-2a91-49ad-b131-7840b0224da6",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-cathedral-d": {
+  "id": "aa9b3b3d-16aa-470e-a9c6-14027d551a59",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-cathedral-c": {
+  "id": "f59cb4db-2197-4cde-a876-a47e47e70458",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-hall-e": {
+  "id": "98fb7fb8-0ed9-437a-90be-02792cf6813c",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-office-c": {
+  "id": "d88a0ee9-177a-476b-ac75-0938550efd36",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-hall-d": {
+  "id": "74333053-bbf5-45f5-a8e7-0d7cab149d7e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-office-e": {
+  "id": "c83b2a25-59f3-481b-90e8-3cf332ab65d4",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-cathedral-f": {
+  "id": "cbde7fdf-c7b3-4904-b3e6-2c5c78dd453e",
+  "tool": "create_map_object",
+  "est": 4
+ },
+ "door-hall-f": {
+  "id": "52c89b2f-35db-4d85-8993-13cc780ceca6",
+  "tool": "create_map_object",
+  "est": 4
  }
 }

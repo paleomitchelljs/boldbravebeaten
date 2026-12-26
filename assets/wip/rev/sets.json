@@ -1226,6 +1226,486 @@
     "detail": "high detail"
    },
    "est": 4
+  },
+  "door-cot_white-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide door of weathered grey-brown vertical planks with black iron strap hinges, in a thick timber frame under a small timber gable porch roof, on a white plaster wall with a low grey stone base. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 11
+   },
+   "into": "is_cot_white",
+   "est": 4
+  },
+  "door-cot_white-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide door of weathered grey-brown vertical planks with black iron strap hinges, in a thick timber frame under a small timber gable porch roof, on a white plaster wall with a low grey stone base. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 42
+   },
+   "into": "is_cot_white",
+   "est": 4
+  },
+  "door-house_jetty-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. The ground floor of a half-timbered house: in the middle one wide door of dark brown vertical planks in a thick timber frame; to each side of it one small square leaded window in a timber frame, cream plaster between, a base course of grey fieldstone. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 11
+   },
+   "into": "is_house_jetty",
+   "est": 4
+  },
+  "door-house_jetty-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. The ground floor of a half-timbered house: in the middle one wide door of dark brown vertical planks in a thick timber frame; to each side of it one small square leaded window in a timber frame, cream plaster between, a base course of grey fieldstone. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 42
+   },
+   "into": "is_house_jetty",
+   "est": 4
+  },
+  "door-hall-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide pair of panelled blue-grey double doors with round brass knobs under a low half-round fanlight, a pale stone column each side carrying a pale stone triangular pediment, on a cream dressed-stone wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 11
+   },
+   "into": "is_hall",
+   "est": 4
+  },
+  "door-hall-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide pair of panelled blue-grey double doors with round brass knobs under a low half-round fanlight, a pale stone column each side carrying a pale stone triangular pediment, on a cream dressed-stone wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 42
+   },
+   "into": "is_hall",
+   "est": 4
+  },
+  "door-cathedral-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide pair of dark oak plank double doors with iron ring handles, filling a broad pointed gothic arch of pale grey carved stone, on a grey granite wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 11
+   },
+   "into": "is_cathedral",
+   "est": 4
+  },
+  "door-cathedral-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide pair of dark oak plank double doors with iron ring handles, filling a broad pointed gothic arch of pale grey carved stone, on a grey granite wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 42
+   },
+   "into": "is_cathedral",
+   "est": 4
+  },
+  "door-shrine-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide door of plain brown vertical planks filling a broad round arch of pale dressed stone blocks, one low stone step at its foot, on a pale rubble wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 11
+   },
+   "into": "is_shrine",
+   "est": 4
+  },
+  "door-shrine-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide door of plain brown vertical planks filling a broad round arch of pale dressed stone blocks, one low stone step at its foot, on a pale rubble wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 42
+   },
+   "into": "is_shrine",
+   "est": 4
+  },
+  "door-office-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide pair of blue-grey panelled double doors with small brass knobs, filling a broad round arch of pale dressed stone with a keystone, on a pale stone wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 11
+   },
+   "into": "is_office",
+   "est": 4
+  },
+  "door-office-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art, part of the front wall of a building in a fantasy town, straight front view, flat elevation, standing on the bottom edge. A wide pair of blue-grey panelled double doors with small brass knobs, filling a broad round arch of pale dressed stone with a keystone, on a pale stone wall. The door is WIDE, two thirds as wide as it is high, wide enough for a broad armoured man, closed. Same stone, colours, thin dark outline and light from the upper left as the wall around it. No steps, no people, no plants, no lettering.",
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail",
+    "seed": 42
+   },
+   "into": "is_office",
+   "est": 4
+  },
+  "door2-gothic-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One broad gothic church doorway: a pair of wide dark brown oak plank double doors with small iron ring handles, filling a broad pointed arch of carved pale grey-green granite mouldings. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 88,
+    "height": 108,
+    "view": "side",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-gothic-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One broad gothic church doorway: a pair of wide dark brown oak plank double doors with small iron ring handles, filling a broad pointed arch of carved pale grey-green granite mouldings. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 88,
+    "height": 108,
+    "view": "side",
+    "seed": 19,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-gothic-c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One broad gothic church doorway: a pair of wide dark brown oak plank double doors with small iron ring handles, filling a broad pointed arch of carved pale grey-green granite mouldings. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 88,
+    "height": 108,
+    "view": "side",
+    "seed": 31,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-porch-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One grand town hall doorway: a wide pair of panelled dark blue-grey double doors with round brass knobs under a low half-round fanlight, between two pale cream stone columns that carry a pale cream stone triangular pediment. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 120,
+    "height": 128,
+    "view": "side",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-porch-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One grand town hall doorway: a wide pair of panelled dark blue-grey double doors with round brass knobs under a low half-round fanlight, between two pale cream stone columns that carry a pale cream stone triangular pediment. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 120,
+    "height": 128,
+    "view": "side",
+    "seed": 19,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-porch-c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One grand town hall doorway: a wide pair of panelled dark blue-grey double doors with round brass knobs under a low half-round fanlight, between two pale cream stone columns that carry a pale cream stone triangular pediment. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 120,
+    "height": 128,
+    "view": "side",
+    "seed": 31,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-arch-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One broad arched doorway: a wide pair of panelled dark blue-grey double doors with small brass knobs, filling a round arch of thin pale buff dressed stone with a keystone. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 72,
+    "height": 100,
+    "view": "side",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-arch-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One broad arched doorway: a wide pair of panelled dark blue-grey double doors with small brass knobs, filling a round arch of thin pale buff dressed stone with a keystone. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 72,
+    "height": 100,
+    "view": "side",
+    "seed": 19,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door2-arch-c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One broad arched doorway: a wide pair of panelled dark blue-grey double doors with small brass knobs, filling a round arch of thin pale buff dressed stone with a keystone. Pixel art, straight front view, flat elevation like an architect's drawing, never at an angle, no side visible. The doorway fills the whole picture edge to edge and stands on the bottom edge; the doors are closed, short and WIDE, reach down to the bottom edge, and take most of its width. No steps, no wall around it, no ground, no plants, no people, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 72,
+    "height": 100,
+    "view": "side",
+    "seed": 31,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-jetty2-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a two-storey half-timbered town house, dark brown beams with cream plaster, the upper storey with two small leaded windows and a carved beam under it, the ground floor a base of grey fieldstone with ONE VERY WIDE low plank double door in a thick timber frame in the middle, the door as wide as a third of the house, only bare wall each side of it, no ground floor windows, slate-violet shingle roof with its long side to the viewer, one stone chimney. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 300,
+    "view": "high top-down",
+    "seed": 7,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-jetty2-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a two-storey half-timbered town house, dark brown beams with cream plaster, the upper storey with two small leaded windows and a carved beam under it, the ground floor a base of grey fieldstone with ONE VERY WIDE low plank double door in a thick timber frame in the middle, the door as wide as a third of the house, only bare wall each side of it, no ground floor windows, slate-violet shingle roof with its long side to the viewer, one stone chimney. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 300,
+    "view": "high top-down",
+    "seed": 19,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "is-jetty2-c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "Pixel art building for a top-down RPG, straight front view seen slightly from above, front wall flat and square to the viewer, never at an angle, no side wall visible, building fills the whole picture edge to edge, transparent background, no ground, no path, no fence, no plants. Chunky oversized proportions: a two-storey half-timbered town house, dark brown beams with cream plaster, the upper storey with two small leaded windows and a carved beam under it, the ground floor a base of grey fieldstone with ONE VERY WIDE low plank double door in a thick timber frame in the middle, the door as wide as a third of the house, only bare wall each side of it, no ground floor windows, slate-violet shingle roof with its long side to the viewer, one stone chimney. Northern grey port town. Light from the upper left. Muted natural colours, thin dark outline.",
+    "width": 232,
+    "height": 300,
+    "view": "high top-down",
+    "seed": 31,
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 4
+  },
+  "door-hall-c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete grand doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, round knobs at half their height, panels above and below the knobs, under a broad round arch of pale cream stone with a keystone, a thin stone jamb each side. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 3,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_hall",
+   "est": 4
+  },
+  "door-hall-d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete grand doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, round knobs at half their height, panels above and below the knobs, under a broad round arch of pale cream stone with a keystone, a thin stone jamb each side. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 5,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_hall",
+   "est": 4
+  },
+  "door-hall-e": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete grand doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, round knobs at half their height, panels above and below the knobs, under a broad round arch of pale cream stone with a keystone, a thin stone jamb each side. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 77,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_hall",
+   "est": 4
+  },
+  "door-hall-f": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete grand doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, round knobs at half their height, panels above and below the knobs, under a broad round arch of pale cream stone with a keystone, a thin stone jamb each side. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 101,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_hall",
+   "est": 4
+  },
+  "door-cathedral-c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete church doorway, whole from the point of its arch down to its threshold: a WIDE pair of dark oak plank double doors, iron ring handles at half their height, filling a broad POINTED gothic arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 3,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_cathedral",
+   "est": 4
+  },
+  "door-cathedral-d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete church doorway, whole from the point of its arch down to its threshold: a WIDE pair of dark oak plank double doors, iron ring handles at half their height, filling a broad POINTED gothic arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 5,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_cathedral",
+   "est": 4
+  },
+  "door-cathedral-e": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete church doorway, whole from the point of its arch down to its threshold: a WIDE pair of dark oak plank double doors, iron ring handles at half their height, filling a broad POINTED gothic arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 77,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_cathedral",
+   "est": 4
+  },
+  "door-cathedral-f": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete church doorway, whole from the point of its arch down to its threshold: a WIDE pair of dark oak plank double doors, iron ring handles at half their height, filling a broad POINTED gothic arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 101,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_cathedral",
+   "est": 4
+  },
+  "door-office-c": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete arched doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, small round knobs at half their height, panels above and below the knobs, filling a broad round arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 3,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_office",
+   "est": 4
+  },
+  "door-office-d": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete arched doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, small round knobs at half their height, panels above and below the knobs, filling a broad round arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 5,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_office",
+   "est": 4
+  },
+  "door-office-e": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete arched doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, small round knobs at half their height, panels above and below the knobs, filling a broad round arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 77,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_office",
+   "est": 4
+  },
+  "door-office-f": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "One complete arched doorway, whole from the top of its arch down to its threshold: a WIDE pair of panelled dark blue-grey double doors, small round knobs at half their height, panels above and below the knobs, filling a broad round arch with a thin pale stone moulding. The doors are as wide as a cart, closed, and take nearly the whole width. Flat front elevation. Same stone colours, thin dark outline and upper-left light as the wall around it. No steps, no people, no lettering.",
+    "seed": 101,
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "into": "is_office",
+   "est": 4
   }
  }
 }

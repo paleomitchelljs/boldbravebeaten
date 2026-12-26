@@ -350,7 +350,7 @@ for (const [id, T] of Object.entries(SPEC.towns)) {
   fs.mkdirSync(dir, { recursive: true });
   const kits = {};
   for (const w of Object.values(b.want)) kits[w.kit] = SPEC.kits[w.kit];
-  fs.writeFileSync(path.join(dir, `${id}-buildings.json`), JSON.stringify({ town: id, tileset: T.tileset, art: T.art, propdir: T.propdir, kits, pictures: Object.fromEntries(Object.values(b.want).filter((w) => w.picture).map((w) => [w.picture, SPEC.pictures[w.picture]])), sprites: b.want }, null, 1));
+  fs.writeFileSync(path.join(dir, `${id}-buildings.json`), JSON.stringify({ town: id, tileset: T.tileset, art: T.art, propdir: T.propdir, kits, pictures: Object.fromEntries(Object.values(b.want).filter((w) => w.picture).map((w) => [w.picture, SPEC.pictures[w.picture]])), doors: SPEC.doors, sprites: b.want }, null, 1));
   console.log(`${id}: ${T.size.join('x')}, ${b.placed.length} buildings, ${Object.keys(b.citizens).length} townsfolk, ${Object.keys(b.legend).length} legend letters`);
   for (const nt of b.notes) console.log('  ' + nt);
   if (argv.includes('--show')) console.log(b.rows.join('\n'));

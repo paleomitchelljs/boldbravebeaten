@@ -5,7 +5,8 @@
 //   node tools/pxsets.js fetch DIR             finished work into DIR/sheets, DIR/objects, DIR/kits
 //   node tools/pxsets.js status DIR
 // DIR/sets.json: {stop: balance never gone under, sets: {name: {tool?, args, lower?, upper?, style?, est}}}. `lower`,
-// `upper`: a name in bases.json (or `set:NAME:upper`, a fetched set's own fill). `style`: a png in DIR/style. DIR/ids.json: name -> {id, tool, cost}.
+// `upper`: a name in bases.json (or `set:NAME:upper`, a fetched set's own fill). `style`: a png in DIR/style.
+// `into`: draws the white part of DIR/into/NAME-mask.png anew in DIR/into/NAME.png (create_map_object, up to 192x192). DIR/ids.json: name -> {id, tool, cost}.
 'use strict';
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -46,6 +47,7 @@ const baseOf = (spec) => {
       const args = Object.assign({}, s.args); let wait = false;
       for (const k of ['lower', 'upper']) if (s[k]) { const id = baseOf(s[k]); if (!id) wait = true; args[k + '_base_tile_id'] = id; }
       if (wait) { console.log(n, 'waits for the set it chains on'); continue; }
+      if (s.into) { const b = (f) => fs.readFileSync(path.join(dir, 'into', f)).toString('base64'); args.background_image = JSON.stringify({ type: 'base64', base64: b(s.into + '.png') }); args.inpainting = JSON.stringify({ type: 'mask', mask_image: b(s.into + '-mask.png') }); }
       if (s.style) args.style_image_base64 = fs.readFileSync(path.join(dir, 'style', s.style)).toString('base64');
       if (s.tile_style) args.style_images = [{ base64: fs.readFileSync(path.join(dir, 'import', s.tile_style)).toString('base64'), width: 64, height: 64 }];
       bal -= est;

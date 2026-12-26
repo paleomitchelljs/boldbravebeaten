@@ -277,7 +277,7 @@ def main(spec_path):
     for name, sp in sorted(S['sprites'].items()):
         kit = kits[sp['kit']]
         if 'picture' in sp:                    # a whole building from one picture (tools/housepic.py), its door over the door's square
-            pic, dc = housepic.picture(S['pictures'][sp['picture']])
+            pic, dc = housepic.picture(S['pictures'][sp['picture']], S['doors'])
             left, bottom = dc - sp['w'] * CELL // 2, pic.height; img = grounded(pic); box = (0, 0, img.width, img.height)
         elif 'wall' in sp or sp.get('of') in ('tower', 'keep'):
             if 'wallset' in kit:               # cut from a PixelLab set of the wall (tools/wallcut.py)
