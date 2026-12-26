@@ -25,6 +25,8 @@ HANDOFF-to-2026-11-29.md (git history).
    on the overworld: `requires` read on standing monsters, night groups in wandering tables) is free to build. Where the bible
    is at hand, check names and small invented details against it. Then, from the 2026-12-21 review: quest completions
    (peaceful ends for the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), in voice.
+0c. Info dumps (the user, 2026-12-26; CLAUDE.md Rules): start cities are three names on a small map, hero blurbs only on
+   hover. The rest of the game's unearned text: ISSUES R50, wait on the user's word on how far to cut.
 0. Art revision (`docs/world/ART-REVISION.md`; D1-D4 answered 2026-12-20): no temporary patches; plan only until the
    2026-12-24 refill. Then: set phase caps with the user; T1, T4, T5 (free, solid alone); G1+G2 with T2, T3, T6; V pilot
    (sizes from the door rule: door ≥ tallest hero sprite) shown before rollout; B8, W4 pilots on Isdi.

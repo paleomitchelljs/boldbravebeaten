@@ -16,6 +16,7 @@ world-PLAN.md (git history).
 | Art | Art improvement S, A, B, C, R, G; playtest bugs; doors, windows | 2026-12-08 to 12-12 | `ART-IMPROVEMENT.md` |
 | Light | Carried light indoors, map lights, `look.lit`; no circle outdoors | 2026-12-11 | `tests/light.test.js` |
 | Map | World map tab; crossing between open places keeps the view | 2026-12-12 | `tests/ui-cross.test.js` |
+| Start map | New Game's start cities: three names on a small map of the land (coast and country, no sites), no text (the user) | 2026-12-26 | `create.js`, `tests/ui-node.test.js` |
 | Mountains | Granite mountains: the draft's cliff on every tier and the canyon, bare rock tops (`bedrock`), `#` laid in 2x2 blocks again (replaces F4's rock masses) | 2026-12-16 | ISSUES P14 |
 | Edges | Walking along an edge between places: per-square picks keyed on open-world squares (`Explore.origin`, scene `worldAt`), so ground, scatter and prop jitter don't shift at a crossing; next place's mountains, building signs and tall props drawn past the edge at the inside margin | 2026-12-16 | `tests/open-places.test.js`, ISSUES P2 |
 | Editors | `tools/editor.js`, `editor.html`: map (overworld cell, dungeon) and character editors, saving into data/ | 2026-12-16 | `tests/yamledit.test.js`, ISSUES P15 |

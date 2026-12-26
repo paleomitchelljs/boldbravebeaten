@@ -199,6 +199,16 @@
     return shell(G.Explore.place(w).name, h('div', { class: 'stack' }, tabs, h('div', { class: 'mapfull' }, mv.el)), close, true);
   };
 
+  // The overworld's regions and the frame they fill: the first row and column, how many of each, a region's squares.
+  function worldFrame() {
+    const regions = Object.entries(G.Content.world.places).filter(([, p]) => p.world && p.open && p.map);
+    if (!regions.length) return null;
+    const R = regions.map(([, p]) => p.world[0]), C = regions.map(([, p]) => p.world[1]);
+    const r0 = Math.min(...R), c0 = Math.min(...C), g0 = G.Explore.grid(regions[0][0]);
+    return { regions, r0, c0, rows: Math.max(...R) - r0 + 1, cols: Math.max(...C) - c0 + 1, RW: g0.w, RH: g0.h };
+  }
+  UI.worldFrame = worldFrame;
+
   // A region drawn square by square in its grounds' colours (tileset terrain colours; buildings a roof red, rock grey).
   const regionArt = {};
   function regionCanvas(id) {
@@ -224,11 +234,9 @@
 
   function worldMap(w) {
     const places = G.Content.world.places;
-    const regions = Object.entries(places).filter(([, p]) => p.world && p.open && p.map);
-    if (!regions.length) return h('p', { class: 'muted' }, 'No map of the world.');
-    const R = regions.map(([, p]) => p.world[0]), C = regions.map(([, p]) => p.world[1]);
-    const r0 = Math.min(...R), c0 = Math.min(...C), rows = Math.max(...R) - r0 + 1, cols = Math.max(...C) - c0 + 1;
-    const g0 = G.Explore.grid(regions[0][0]), RW = g0.w, RH = g0.h, K = 2;
+    const F = worldFrame();
+    if (!F) return h('p', { class: 'muted' }, 'No map of the world.');
+    const { regions, r0, c0, rows, cols, RW, RH } = F, K = 2;
     const cv = h('canvas', { class: 'worldcanvas', width: cols * RW * K, height: rows * RH * K, 'aria-label': 'Map of the regions you have been to' });
     const caption = h('p', { class: 'small muted' }, ' ');
     if (!cv.getContext) return h('div', { class: 'mapfull' }, cv);

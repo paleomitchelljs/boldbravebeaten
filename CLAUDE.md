@@ -44,6 +44,8 @@ Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track
   `CONFIG.provisional`, evidence in `sim/FINDINGS.md`. Specifics tests use `asWritten()`.
 - UI: intuitive over numerical (the user, 2026-10-25, restated 2026-12-23). No lines of odds, harm or breakdowns on
   screen; a number only where it decides a choice (a cost, one chance), detail on hover.
+- No unearned info dumps (the user, 2026-12-26): a screen, menu or start doesn't tell lore the player hasn't met. Show
+  it (a map, a picture, a name); what a place or person is comes from walking there and asking.
 - AI sees only what its character sees. Weapons via `Items.weaponStats`. Tune fundamentals, not single monsters.
 - PixelLab: never `create_character`; animate only per `docs/guide/ANIMATION-LEDGER.md`; spend only in a set budget.
 - Settlements are open-world clusters of buildings (kits, streets, walls), walked on the overworld itself: no separate

@@ -62,6 +62,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | R45 | Bible: Benijim read as Beitjiir; "Naarar salt flats" not in the bible; Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit | `notes/bible/QUEUE.md` |
 | R47 | Exeomo: mine's groups back after testing? Hall's side duct a way in? | |
 | R49 | Quest booklets (`notes/questbooks/`, 3 PDFs): review | |
+| R50 | Info dumps (the user, 2026-12-26): start cities and hero cards done. Left that tell before the player has met it: the log's blurb on first entering a place (`explore.js` enter); town and location blurbs (`town.js`); faction blurbs, friends and foes on hover (Standing); the title's tagline and "How it plays". Rec: cut the faction and location ones to what the party has met; keep a place's line only where it says what is seen on arriving; drop the tagline | CLAUDE.md Rules |
 
 ## 2. Play and look (U)
 | # | Item |

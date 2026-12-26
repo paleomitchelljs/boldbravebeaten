@@ -13,6 +13,7 @@ What each track is for. Game aims: `CLAUDE.md` "Aims". Steps: each track's `BUIL
 | 2026-12-07 | Hero art only on heroes (`docs/guide/SPRITES.md`) |
 | 2026-12-12 | Reagents: one trait each by default; rare and potent ones several |
 | 2026-12-26 | No day or night inside dungeons: people and monsters always there, always as they are. Overworld: vampires and werewolves only at night, more undead then (`docs/world/CALENDAR.md`). Shegambea counts as inside: its pack are wolves at any hour, no Moon Night |
+| 2026-12-26 | No unearned info dumps, at the start or anywhere: names and pictures first, lore met in play. Start cities are three names on a small map |
 
 ## World (`docs/world/`)
 - W1 drawn to the bible: regions, sites, roads, terrain from its GIS layers (`OVERWORLD.md`).

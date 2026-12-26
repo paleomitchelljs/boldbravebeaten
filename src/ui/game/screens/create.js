@@ -42,13 +42,60 @@
     game.go('create');
   }
 
-  // Where the party begins, and where it wakes when left for dead (world.home).
+  // The land behind the start cities: coast and country only, no streets or dungeons (nobody has walked it yet). A pixel
+  // is LAND squares across and takes the commonest ground around it (one with no colour doesn't count); past the drawn regions is sea.
+  const LAND = 4;
+  let land = null;
+  function landCanvas(F) {
+    const places = G.Content.world.places;
+    if (land && land.places === places) return land.cv;
+    const W = F.cols * F.RW, H = F.rows * F.RH, sq = new Array(W * H);
+    const cv = h('canvas', { class: 'start-land', width: W / LAND, height: H / LAND, 'aria-hidden': 'true' });
+    const ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return cv;
+    let sea = null;
+    for (const [id, p] of F.regions) {
+      const g = G.Explore.grid(id), T = (UI.Tilemap.tileset((p.look || {}).tileset) || {}).terrains || {};
+      if (!sea && T.sea) sea = T.sea.color;
+      const x0 = (p.world[1] - F.c0) * F.RW, y0 = (p.world[0] - F.r0) * F.RH, colors = {};
+      const colorOf = (ch) => {
+        const def = g.legend[ch], gr = G.Explore.groundOf(ch) || G.Explore.groundOf((def || {}).on) || g.under;
+        return (gr && ((T[gr.tile] || {}).color || gr.color)) || 'none';
+      };
+      for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+        const ch = g.rows[y][x];
+        sq[(y0 + y) * W + x0 + x] = ch in colors ? colors[ch] : (colors[ch] = colorOf(ch));
+      }
+    }
+    for (let py = 0; py < cv.height; py++) for (let px = 0; px < cv.width; px++) {
+      const n = {};
+      let best = null;
+      for (let y = (py - 1) * LAND; y < (py + 2) * LAND; y += 2) for (let x = (px - 1) * LAND; x < (px + 2) * LAND; x += 2) {
+        const c = (x >= 0 && y >= 0 && x < W && y < H && sq[y * W + x]) || sea;
+        if (c && c !== 'none' && (n[c] = (n[c] || 0) + 1) > (n[best] || 0)) best = c;
+      }
+      ctx.fillStyle = best || '#4a6a34'; ctx.fillRect(px, py, 1, 1);
+    }
+    land = { places, cv };
+    return cv;
+  }
+
+  // Where the party begins, and where it wakes when left for dead (world.home): the cities by name on a small map.
   function startPicker(game, st) {
-    const cur = startId(st);
-    return h('div', { class: 'start-pick', role: 'radiogroup', 'aria-label': 'Start city' },
-      starts().map((s) => h('button', { class: 'start-card' + (s.id === cur ? ' selected' : ''), role: 'radio', 'aria-checked': String(s.id === cur), 'data-start': s.id, onclick: () => { st.start = s.id; game.render(); } },
-        h('b', { class: 'hero-name' }, s.name),
-        s.blurb ? h('span', { class: 'small hero-blurb' }, s.blurb) : null)));
+    const cur = startId(st), F = UI.worldFrame();
+    const spot = (s) => {
+      const go = G.World.startGo(s.id), p = G.Content.world.places[go.to];
+      if (!F || !p.world || !go.arrive) return null;
+      return { x: ((p.world[1] - F.c0) * F.RW + go.arrive.x + 0.5) / (F.cols * F.RW), y: ((p.world[0] - F.r0) * F.RH + go.arrive.y + 0.5) / (F.rows * F.RH) };
+    };
+    return h('div', { class: 'start-map', role: 'radiogroup', 'aria-label': 'Start city' },
+      F ? landCanvas(F) : null,
+      starts().map((s) => {
+        const at = spot(s);
+        return h('button', { class: 'start-city' + (s.id === cur ? ' selected' : '') + (at && at.y < 0.5 ? ' below' : ''), role: 'radio', 'aria-checked': String(s.id === cur), 'data-start': s.id,
+          style: at ? { left: at.x * 100 + '%', top: at.y * 100 + '%' } : { position: 'static' },
+          onclick: () => { st.start = s.id; game.render(); } }, h('i', { class: 'start-dot' }), h('b', null, s.name));
+      }));
   }
 
   function heroCard(game, st, hero) {
@@ -60,12 +107,11 @@
       else st.picked.push(k);
       game.render();
     };
-    return h('button', { class: 'hero-card' + (on ? ' selected' : ''), 'aria-pressed': String(on), 'data-hero': k, onclick: toggle },
+    return h('button', { class: 'hero-card' + (on ? ' selected' : ''), 'aria-pressed': String(on), 'data-hero': k, title: hero.blurb || null, onclick: toggle },
       on ? h('span', { class: 'hero-pick num', 'aria-label': `Pick ${at + 1}` }, String(at + 1)) : null,
       h('div', { class: 'alcove' }, Sprites.figure(c, 3)),
       h('b', { class: 'hero-name' }, hero.name),
-      h('span', { class: 'small muted' }, `Level ${c.level} · ${gearLine(c)}`),
-      hero.blurb ? h('span', { class: 'small hero-blurb' }, hero.blurb) : null);
+      h('span', { class: 'small muted' }, `Level ${c.level} · ${gearLine(c)}`));
   }
 
   UI.Screens.heroes = function (game) {

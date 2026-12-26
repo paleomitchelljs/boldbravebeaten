@@ -83,6 +83,13 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   Game.draft = null;
   Game.go('heroes');
   for (const id of ['beren', 'lorc', 'cyrus', 'jabiku']) card(id).click();
+  // The start cities: names on a map, no other words (the user, 2026-12-26); each stands at its own spot on it.
+  const map = fake.doc.querySelector('.start-map'), cities = [...map.querySelectorAll('[data-start]')];
+  assert.deepEqual(cities.map((b) => b.textContent), Content.world.start.starts.map((s) => s.name));
+  assert.equal(map.textContent, cities.map((b) => b.textContent).join(''));
+  const spots = cities.map((b) => [parseFloat(b.style.left), parseFloat(b.style.top)]);
+  assert.ok(spots.flat().every((v) => v > 0 && v < 100), 'on the map: ' + JSON.stringify(spots));
+  assert.equal(new Set(spots.map(String)).size, cities.length);
   fake.doc.querySelector('[data-start="iitanii"]').click();
   [...fake.doc.querySelectorAll('button')].find((b) => /^Begin$/.test(b.textContent)).click();
   assert.deepEqual(World.party(Game.world).map((c) => c.name), ['Beren', 'Lorc', 'Cyrus', 'Jabiku']);
