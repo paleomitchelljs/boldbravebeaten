@@ -1297,7 +1297,7 @@ bz_2_8:
     "ᛒ": {kind: read, label: "The Petition Gate", sprite: none, by: "the Garrison", for: "the rules of entry, for every visitor", text: "Carved over the arch, in four scripts: ENTER HERE. BIND YOUR WEAPONS. GREET THE DEAD. TAKE NOTHING FROM THE BONES. LEAVE BY DUSK, OR BE THE GOVERNOR'S GUEST.", sets: [sg_customs_known], "on": "⊝"}
     "ᛐ": {kind: monster, encounter: sg_garrison, label: "The Garrison: Emagrip's fort, the pack's den", "on": "⊝"}
     "ᛝ": {kind: monster, encounter: sg_pair, label: "Two of the pack, lying up in the rain", "on": "⊝"}
-    "ᛑ": {kind: read, label: "The Wall of Names", sprite: none, by: "the Garrison chaplains", for: "to keep the names of the households", text: "The Garrison chapel. The plaster has been scratched all over with the names of households, four thousand one hundred and twelve of them, by one man with a nail. He was a soldier here, and he'd been told to do something else. The River Gate log is on the shelf below.", sets: [sg_names_seen], "on": "⊝"}
+    "ᛑ": {kind: read, label: "The Wall of Names", sprite: none, by: "the Garrison chaplains", for: "to keep the names of the households", text: "The Garrison chapel. The plaster has been scratched all over with the names of households, four thousand one hundred and twelve of them, all by one hand, with a claw. He was a soldier here, and he'd been told to do something else. The River Gate log is on the shelf below.", sets: [sg_names_seen], "on": "⊝"}
     "ᚺ": {kind: npc, npc: thiwe, label: "The nearest Quiet Village: a nurse among the litters", "on": "∷"}
     "ᚻ": {kind: look, label: "A Quiet Village", text: "Huts, litters, a garden. Some of the people weeding it are breathing. Nobody here is afraid of you.", "on": "∷"}
     "ᚸ": {kind: look, label: "The Clearance Road", text: "The Quiet Road comes up from the south here. Litters go by with people on them, and the bearers sing as they walk. The litters coming back down are empty. A wolf calls, up in the hills.", "on": "≡"}
@@ -1343,7 +1343,7 @@ bz_2_8:
   sites: [{name: Numbagagu, box: [-16, 16, 24, 24]}, {name: Ighumu, box: [9, 34, 14, 14]}]
   encounters:
     sg_runs: {foes: [{monster: werewolf}, {monster: werewolf}, {monster: werewolf}], text: "The pack comes through the houses, low and fast."}
-    sg_garrison: {foes: [{monster: werewolf, sprite: {scale: 1.25, tint: "#8a6a3a"}}, {monster: werewolf}, {monster: werewolf}], asleep: true, parley: ishamar, peaceFlags: [sg_moon_night], text: "The pack sleeps by day in the Garrison. A big one with a bronze sun at its throat lifts its head."}
+    sg_garrison: {foes: [{monster: werewolf, sprite: {scale: 1.25, tint: "#8a6a3a"}}, {monster: werewolf}, {monster: werewolf}], asleep: true, parley: ishamar, peaceFlags: [sg_pack_peace], text: "The pack is asleep in the Garrison. A big one with a bronze sun at its throat lifts its head."}
     sg_terraces: {foes: [{monster: cityDead}, {monster: cityDead}, {monster: cityDead}], docile: true, peaceFlags: [sg_customs_known], text: "The dead on the terraces turn, all together. You have broken a custom."}
     sg_marshal: {foes: [{monster: boneGuard, sprite: {scale: 1.2, tint: "#5a7a5a"}}, {monster: boneGuard}], docile: true, parley: kazhoewu, peaceFlags: [sg_marshal_right], text: "\"One to one, at the First Wall, or go back down.\""}
     sg_street: {foes: [{monster: cityDead}, {monster: cityDead}], docile: true, peaceFlags: [sg_customs_known], text: "The dead stop sweeping."}

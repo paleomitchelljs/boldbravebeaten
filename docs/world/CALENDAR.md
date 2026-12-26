@@ -4,7 +4,7 @@ Status: built; names, month lengths ruled fine (the user, 2026-11-30); start dat
 ## Model
 - Clock was already kept: `world.minutes` (starts 08:00 day 1), `world.day = 1 + floor(minutes/1440)`, `World.advance`. Steps, search, rest (camp 8 h, inn to 08:00), left-for-dead (3 days) all advance it. No new state; no save change.
 - Date = `start` + `world.day - 1`. Moon = cycle day of the same index. Parts of day from `parts`; `World.isNight` now asks the calendar (dusk-night 21:00-05:00, as before).
-- Bible: year 10000 of the reckoning (`brief/BRIEF.md`); "each new moon" (`reconcile.md`, `uvue.md`, `part_sharjavar.md`); Moon Night, wolves men at each full moon (`dungeons_dead.md`, Shegambea). Months, month names, lengths: none; drafted. 12 x 30 days, one lunation a month (new moon day 1, full day 16).
+- Bible: year 10000 of the reckoning (`brief/BRIEF.md`); "each new moon" (`reconcile.md`, `uvue.md`, `part_sharjavar.md`). The bible's Moon Night (Shegambea) dropped (the user, 2026-12-26). Months, month names, lengths: none; drafted. 12 x 30 days, one lunation a month (new moon day 1, full day 16).
 - Not built: weather (Omomi's stormy night waits for a plan; a rule key or a `weather` cond can hang off the same days), dawn respawns (Ritromgago Nine, nombangom door: use `{part: dawn}` or a cond; the respawn logic is the dungeon's).
 
 ## Data keys (`calendar.yaml`)
@@ -34,8 +34,8 @@ API: `Calendar.dateOf`, `moonOf`, `partOf`, `isNight`, `cycleOf(world, id)`, `ev
 ## Where day and night count (the user, 2026-12-26)
 | Where | Rule |
 |---|---|
-| Dungeon (a place without `open`) | No day or night: people and monsters are always there, always as they are (a werewolf is a werewolf). The validator refuses `night`, `part`, `moon` and night events on a legend `npc` or `monster`, and on its topics. `cycle` and `day` stay |
-| Overworld | May: vampires and werewolves only at night, more undead and livelier ones at night (ISSUES N11) |
+| Dungeon (a place without `open`), and Shegambea's wards and city | No day or night: people and monsters are always there, always as they are (a werewolf is a werewolf). The validator refuses `night`, `part`, `moon` and night events on a legend `npc` or `monster`, and on its topics. `cycle` and `day` stay |
+| Overworld elsewhere | May: vampires and werewolves only at night, more undead and livelier ones at night (ISSUES N11) |
 
 ## UI
 Date in the game bar (tooltip: moon and any named night), the camp notice, the journal header.
@@ -43,7 +43,6 @@ Date in the game bar (tooltip: moon and any named night), the camp notice, the j
 ## Events by plan
 | Event | Plan | Rule | Use |
 |---|---|---|---|
-| `moon_night` | `dungeons/shegambea.md` | full moon, night | wolves as men; Ishamar answers; silver kill; quest "Moon Night" |
 | `new_moon_night` | `shegambea.md` (black barges), `high_road_pass.md` (Weighing Night) | new moon, night | |
 | `ihizingo_night_1/4/7/9/11` + cycle `ihizingo_night` | `dungeons/ihizingo.md` | every 11 days; night index = cycle | the other six nights use `{cycle: ihizingo_night:n}` |
 | `assay_sale` | `dungeons/drowned_ingouma.md` | every 7th day, night (draft) | Edembe's raids; salvage purchases need not set it |

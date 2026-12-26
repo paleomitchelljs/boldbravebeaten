@@ -44,7 +44,7 @@ ranking: 6 western townsfolk, 6 recurring monsters; ledger). `tools/bestiary.js`
 | shegambea | ~~City dead~~ `city-dead` | rain-soaked dead lizardfolk, dark soft hide over bone, faded robes | `lizardfolk-skeleton` |
 | shegambea | Marshal Kazhoewu | skeletal lizard knight, green-bronze scale, halberd | `lizardfolk-wight` |
 | shegambea | Governor Zhaneyumba | translucent lizardfolk governor, green sash, rope mark | `sarnak-ghost` |
-| shegambea | Ishamar (wolf / man) | werewolf captain, bronze sun gorget, torn ear; lean human of forty, branded forearm | `werewolf`; `knight` |
+| shegambea | Ishamar | werewolf captain, bronze sun gorget, torn ear, branded foreleg | `werewolf` |
 | shegambea | Asmshara | grey-robed human healer, burn-scarred hands | `warrior-woman` |
 | drowned_ingouma | ~~Ghoul~~ has `frogfolk-ghoul` | gaunt grey froglok, long claws, milk eyes | `frogfolk-ghoul` |
 | drowned_ingouma | ~~Unslept~~ `unslept` | drowned froglok, lake-weed hair | `froglok-zombie` |

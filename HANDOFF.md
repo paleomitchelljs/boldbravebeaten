@@ -19,7 +19,9 @@ HANDOFF-to-2026-11-29.md (git history).
    user's play. Then: the AI readies (score a Ready against a foe
    closing), a readied blow shown on the map and timeline, then a tuning pass on `CONFIG.blowModes` (`duels.js`).
 00. Voices (the user, 2026-12-26; `docs/world/VOICES.md`, ISSUES D11, P26): merged to main 2026-12-26; wait on the user's read. No day or
-   night inside dungeons (the user, 2026-12-26; `docs/world/CALENDAR.md`): done, validator holds it; ISSUES N11 (night
+   night inside dungeons (the user, 2026-12-26; `docs/world/CALENDAR.md`): done, validator holds it; Shegambea's pack are
+   wolves at any hour, Moon Night dropped (change it in the bible too, where it is at hand); ISSUES F21 (16 people who never
+   talk to a new party) waits on the user's ruling; ISSUES N11 (night
    on the overworld: `requires` read on standing monsters, night groups in wandering tables) is free to build. Where the bible
    is at hand, check names and small invented details against it. Then, from the 2026-12-21 review: quest completions
    (peaceful ends for the lake fortress and goblin king, closing scenes for Asmshara, Xalgoz, the Red), in voice.

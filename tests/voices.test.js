@@ -49,6 +49,23 @@ test('a legend npc with `when` is there only while it holds; the square is floor
   } finally { delete def.when; }
 });
 
+test("Shegambea's pack is always the pack: Ishamar answers at any hour, and asking him quiets the Garrison", () => {
+  const pid = Object.keys(W.places).find((id) => (W.places[id].encounters || {}).sg_garrison), e = W.places[pid].encounters.sg_garrison;
+  for (const t of W.npcs.ishamar.topics) for (const k of ['night', 'part', 'moon', 'calendar']) assert.equal((t.requires || {})[k], undefined, `${t.id}: ${k}`);
+  assert.ok(e.foes.every((f) => f.monster === 'werewolf'));
+  for (const h of [0, 12]) {
+    const w = world(); at(w, h);
+    Parley.start(w, 'ishamar', { type: 'encounter', spec: e });
+    assert.equal(w.parley.lines[0].text, W.npcs.ishamar.greeting, `${h}:00`);
+    Parley.ask(w, 'clearance');
+    assert.ok(e.peaceFlags.some((f) => w.flags[f]), `${h}:00: the Garrison stands down`);
+  }
+});
+
+test('nobody of the wilds turns a new party away: beasts keep no ledger', () => {
+  for (const [id, n] of Object.entries(W.npcs)) if (n.faction === 'wilds') { const w = world(); assert.equal(Parley.start(w, id).ended, false, id); }
+});
+
 test("a place's words are said once, on first coming in", () => {
   const w = world(), said = () => w.log.filter((l) => l.text.includes(W.places.mill_cellars.blurb)).length;
   Explore.enter(w, 'mill_cellars', '<'); assert.equal(said(), 1);

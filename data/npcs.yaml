@@ -3244,7 +3244,7 @@ thiwe:
   greeting: "Would you mind speaking just a little more softly? I think that some of them may be asleep. I'm Thiwe, I help with the nursing."
   topics:
     - {id: road, label: "Who are these people?", need: 1, kind: info, text: "They're people who are finishing, mostly, and who've heard that there's someone at the top of the road who might take them in. They come by litter, or they walk, if they possibly can, and I think it's that they've been promised they won't be parted from anybody. A few of the ones who died here have very kindly stayed on, to help me with the washing."}
-    - {id: wolves, label: "The wolves?", need: 2, kind: info, text: "I don't believe they can get past the village wall, so do please sleep inside it. Out in the city they hunt every night, I'm afraid. They were soldiers, once, and when the moon's full you can sometimes hear them crying."}
+    - {id: wolves, label: "The wolves?", need: 2, kind: info, text: "I don't believe they can get past the village wall, so do please sleep inside it. Out in the city they're always hunting, I'm afraid. They were soldiers, once, and sometimes you can hear them crying."}
     - {id: token, label: "How does one walk the Quiet Road?", need: 4, kind: favor, once: true, sets: [sg_patient_token], text: "I expect you'd want one of these, it's what the patients have. If you wear it just where it shows, I don't think anybody will stop you on the road, and they'll let you in at the Petition Gate."}
     - {id: court, label: "You are not afraid of the dead.", need: 7, kind: secret, once: true, sets: [sg_thiwe_known], text: "(She goes on folding the linen.) Aren't you observant. No, I don't suppose I am afraid of them. I'm not really a nurse, either, though I think I've got quite good at it. The Black Moon likes to know what's growing under that palace, and so I write and tell her. You won't mention me to the Lantern Order, will you, please? They'd burn me, and then who'd do the sheets?"}
 lantern_watcher:
@@ -3266,7 +3266,7 @@ lantern_watcher:
   topics:
     - {id: audience, label: "Can anyone get in to the Green Hall?", need: 2, kind: quest, starts: the_audience, text: "You can. Go in at the Petition Gate, tie up your weapons and tell them your name, and the dead will walk you up. He'll be there. I've never heard of him going out. Whether he'll answer you is another thing. If you'd sooner not be announced, there's a gap in the Ninth Wall, and old drains under it that come up in his gardens. I've drawn you both."}
     - {id: count, label: "What are you counting?", need: 1, kind: info, text: "The sick. They go up this road, and they don't come down it. Now and then something does come down, in a covered cart, and a week later there's fever in some village. I write down both. The Order says it isn't evidence. I've eleven books of it."}
-    - {id: moon, label: "When are the wolves men?", need: 3, kind: info, text: "The night of the full moon, and only then. They go and sit in the old garrison chapel, and they're no trouble. The captain's called Ishamar. He'll answer what you ask him. Take silver anyway. People lose track of the time."}
+    - {id: pack, label: "Can the wolves be talked to?", need: 3, kind: info, text: "The captain can. Ishamar, he's called, the big one, in the old garrison by the chapel. He was a man when they sent him here, and he'll still answer what you ask him. I've never had a word out of the others. Take silver anyway."}
     - {id: gardens, label: "What would hurt the court?", need: 5, kind: favor, once: true, sets: [sg_gardens_known], standing: {lantern_order: 5}, text: "There's a cellar under the Green Hall they call the Fever Gardens. It's grown there, in beds, and the oldest of it is kept in jars. If you burned the beds, I think that's twenty years I wouldn't have to sit here. You can get in by the old drains, from the Quarry Scar."}
 ishamar:
   name: Ishamar the Clearer
@@ -3275,7 +3275,7 @@ ishamar:
   faction: wilds
   sprite: {art: werewolf, kind: orc_warrior, scale: 1.25, tint: "#8a6a3a"}
   glyph: "🐺"
-  look: "By the moon: a lean man of forty, shaved head grown out, a branded forearm, a bronze sun at his throat. Otherwise: the biggest wolf, a torn left ear."
+  look: "The biggest of the wolves. A torn left ear, a bronze sun at his throat, and an old brand showing through the fur of one foreleg."
   attrs: {WIS: 7, WIL: 9, CHA: 6, INT: 7}
   disposition: -1
   willingness: 2
@@ -3283,11 +3283,11 @@ ishamar:
   patience: 4
   temperament: [grim]
   interests: [the cleared, forgiveness]
-  greeting: "Sit down, while the moon's up. You're safe with us until it sets. Ishamar. I was captain of this garrison."
+  greeting: "Sit down, please. You're safe with us for as long as we're talking. Ishamar. I was captain of this garrison."
   topics:
-    - {id: clearance, label: "What did you do here?", need: 1, kind: info, requires: {moon: full, night: true}, sets: [sg_moon_night], text: "We cleared it. That was the word on the order. House to house, and every lizard family out on the west road, in the rain. It's a long road. I've been scratching their names on the chapel wall since then, as they come back to me. There was another one last week."}
+    - {id: clearance, label: "What did you do here?", need: 1, kind: info, sets: [sg_pack_peace], text: "We cleared it. That was the word on the order. House to house, and every lizard family out on the west road, in the rain. It's a long road. I've been scratching their names on the chapel wall since then, as they come back to me. There was another one last week."}
     - {id: river, label: "The River Gate log.", need: 4, kind: secret, requires: {flag: sg_names_seen}, once: true, sets: [sg_mulongas_known], text: "(He is quiet for a moment.) You read that far back? Mulonga. They lived by the river gate. They had their grandparents on a handcart, the bones of them, and my orders were to search every cart and burn what I found. I wrote down that I'd searched it. ... I would do that one again."}
-    - {id: pardon, label: "Is there a pardon for you?", need: 6, kind: favor, requires: {moon: full, night: true}, once: true, sets: [sg_pardon_asked], standing: {wilds: 10}, text: "The Emperor pardoned us years ago, and here we are. It would have to be one of theirs. Somebody with a name off that wall, or a child of somebody's, if there are any. I think we could die, then. I've no right to ask it. I'd be grateful if you did."}
+    - {id: pardon, label: "Is there a pardon for you?", need: 6, kind: favor, once: true, sets: [sg_pardon_asked], standing: {wilds: 10}, text: "The Emperor pardoned us years ago, and here we are. It would have to be one of theirs. Somebody with a name off that wall, or a child of somebody's, if there are any. I think we could die, then. I've no right to ask it. I'd be grateful if you did."}
 kazhoewu:
   name: Marshal Kazhoewu
   title: Of the First Wall

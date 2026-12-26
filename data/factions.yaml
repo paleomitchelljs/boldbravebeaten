@@ -54,8 +54,7 @@ grave_cult:
 wilds:
   name: The wild things
   blurb: Beasts and monsters that hunt for food.
-  start: 0
-  kos: 100
+  start: 0            # no kos: beasts keep no ledger, and a person of the wilds may be talked to
   allies: []
   enemies: []
   ranks: [[0, Prey]]
