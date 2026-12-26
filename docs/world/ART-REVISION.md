@@ -7,15 +7,17 @@ Builds on `ART-IMPROVEMENT.md` (Standards, QA, Decisions still hold).
 The user's rulings (2026-12-20):
 - No temporary patches. Only solid fixes go in; each fix lands whole, with the art it needs.
 - Plan now; implement from the 2026-12-24 refill.
-- Village houses use the kit view (as towns). Door rule (the user, 2026-12-26, on the Isdi pilot; replaces "as tall as the tallest hero"): an opening about 60 px wide and
-  88 high, since a person is drawn about 50 x 80; grand arches to 100 at the crown. Width matters as much as height.
+- Village houses use the kit view (as towns). Door rule (the user, 2026-12-26, on the Isdi pilot; replaces "as tall as the tallest hero"): an opening about 50 px wide and
+  76 high (a person is drawn about 50 x 80), grand arches to 85 at the crown, and a door with its frame at most half its house's
+  front. 36 x 96 read as too thin, 60 x 88 as too big for the houses.
+- Nothing stands in a doorway (the user, 2026-12-26). What a place is shows beside its door: `w1-layout.yaml` `doorSprites`.
 
 **Session use:** first open item in "Order"; do it; set its State; Log line (date, item, spend, result).
 
 ## State (2026-12-26)
 Any two dry grounds meet: each has a `clean` sheet, its own fill with a transparent outside, so no pair needs its own art
 (replaces G1-G3, T2, T6). Every ground has a cliff of its own rock. Isdi is the pilot for walls and buildings: **the user looks,
-then the roll-out** (7 wall materials, buildings by culture, village houses). 916 of 2500 spent.
+then the roll-out** (7 wall materials, buildings by culture, village houses). 922 of 2500 spent.
 
 ## Diagnosis (2026-12-20)
 Measured by one-off scripts over `data/outdoors.yaml` and the w1 sheets; T1 makes them a tool.
@@ -80,7 +82,7 @@ Village and hamlet houses stay single props (legend `sprite`), made bigger and g
 
 | # | Item | Est. |
 |---|---|---|
-| V1 | Sizes from the door rule. Tallest hero sprite now 93 px (lizardfolk, 1.45 squares; re-measure every hero and follower sprite first). Door opening ≥ that, so ≥ 96 px (1.5 squares), as the kits' doorways; the wall above it to the eaves at least a lintel more, so a storey's front wall is 128 px (2 squares, the kit storey). Width at least door plus a bay each side. Each type's footprint is set from those minima and its use, then shown to the user on the pilot (D3) before rollout. Not `propScale` upscales: 1.5x blurs, 2x doubles the pixel and clashes with the 1:1 ground **Sizes as the Isdi pilot: houses 3-5 squares wide; doors about 60 x 88 (the user: 96 was a bit tall and far too narrow).** | free |
+| V1 | Sizes from the door rule. Tallest hero sprite now 93 px (lizardfolk, 1.45 squares; re-measure every hero and follower sprite first). Door opening ≥ that, so ≥ 96 px (1.5 squares), as the kits' doorways; the wall above it to the eaves at least a lintel more, so a storey's front wall is 128 px (2 squares, the kit storey). Width at least door plus a bay each side. Each type's footprint is set from those minima and its use, then shown to the user on the pilot (D3) before rollout. Not `propScale` upscales: 1.5x blurs, 2x doubles the pixel and clashes with the 1:1 ground **Sizes as the Isdi pilot: houses 3-5 squares wide; doors about 50 x 76 (the door rule above).** | free |
 | V2 | Footprints: a building prop blocks its footprint (anchor square + `none` squares, as kit buildings do); door square marked, path to it; worldgen site stamps leave room (lots, not single squares) | free |
 | V3 | Regenerate by culture (human, orc, froglok, saurian, sarnak, frontier timber): 3-4 houses + inn + hall each, `create_map_object` basic, 1:1 at V1's sizes, kit view (ground 90°, walls 48.19°, as `create_building_kit`), one light upper left, muted to the ground (`bldgrade.py`) | ~40 objects |
 | V4 | Yards and clutter as decor: fences, woodpiles, gardens, drying racks, carts, well; laid per house by a village recipe (data), not hand-placed | ~20 objects |
@@ -140,3 +142,4 @@ The user, 2026-12-26: ≤ 2500 (stop at balance 7500), no character or NPC sprit
 | 2026-12-26 | T1, T5, G4-G6: 41 clean ground sheets, 12 cliff sheets, new steppe, bare rock, cinder, leaf mould, mud, jungle floor, bog and thorn fills, 104 small things on 41 grounds. Sheetless edges 51% -> 1%. The caldera's rim and the snow pines laid in whole blocks (`walls.js` 0) | 880 with the next row | 68 views viewed |
 | 2026-12-26 | B8, W4 pilots, Isdi: 16 whole-building pictures, doors raised to 96 px; walls, corners, towers, gate arch and keep from one set | above | Waits on the user |
 | 2026-12-26 | Isdi's doors (the user: too narrow, some too tall): 8 widened by more of their own planks, 2 only lowered, 5 new doors set in (`cities.yaml` `doors`, for any town), a new jettied house. PixelLab draws a door into a wall in its own style from a mask (`pxsets.js` `into`), but asked for a doorway alone it gives the width to the stonework | 36 | 6 views viewed |
+| 2026-12-26 | Isdi's doors 10-20% smaller (the user); in all 9 plan towns the marker in each doorway moved to the wall beside it; notice board, votive candles and training post for bounties, healers and trainers; Isdi's keeps are entered where their door is drawn | 6 | 9 views viewed |

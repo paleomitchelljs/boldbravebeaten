@@ -28,7 +28,7 @@ HANDOFF-to-2026-11-29.md (git history).
 0c. Info dumps (the user, 2026-12-26; CLAUDE.md Rules): done. Start map, hero blurbs on hover, entry and building lines
    only what is seen, Standing only who is met (`Factions.known`). Wait on P27. New place or building `blurb`: DATA.md.
 0. Art revision (`docs/world/ART-REVISION.md`, State; the user 2026-12-26: ≤ 2500, stop at balance 7500, no character or NPC
-   sprites): ground, cliffs and Isdi's pilot done, 916 spent. The user: Isdi looks better; doors were too narrow, now fixed (about 60 x 88 px). Wait on P28 for the go-ahead. Then the roll-out, a town at a
+   sprites): ground, cliffs and Isdi's pilot done, 922 spent. The user's notes on Isdi's doors are in (about 50 x 76 px, nothing in a doorway: `ART-REVISION.md` door rule). Wait on P28 for the go-ahead. Then the roll-out, a town at a
    time: launch its wall set and building pictures from `assets/wip/rev/sets.json` (copy the `is-*` and `wall-isdi` entries), add
    them to `pictures` and `wallset` in `assets/world/cities.yaml`, then citygen, buildings.py, worldgen, `artshots-pw.js`.
    Free meanwhile: T3 (sites stand on the plan's ground), T4 (region leftovers), clean sheets for reedbed, mangrove, rocks, glass.
@@ -63,4 +63,4 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 - Zone book (EQ dungeons): https://claude.ai/artifact/6gHnbbdg7u5YwVFRqp47m5 (`tools/zonebook.js notes/zonebook/book.js notes/zonebook/shots out.html`).
 - Action bar mockup (the draft, now built): https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (source `assets/wip/actionbar/action-bar.html`; `docs/melee/ACTION-BAR.md`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`).
-- PixelLab balance 9084 (2026-12-26); ledger `docs/guide/ANIMATION-LEDGER.md`.
+- PixelLab balance 9078 (2026-12-26); ledger `docs/guide/ANIMATION-LEDGER.md`.

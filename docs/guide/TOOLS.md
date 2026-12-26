@@ -36,7 +36,7 @@
   tools/buildings.py assets/wip/cities/$t-buildings.json; done`), worldgen, `node tools/bundle.js`.
 - `grade.py` lists and stops unless `--go`/`--only`/`--baseline`; `plaingrounds.py` writes changed sheets as `.new.png` unless `--force` (F9: the committed sheets are post-grade; nothing reproduces them).
 - `node tools/sitegaps.js [--min 4]`: town stamps in `w1-layout.yaml` closer than `--min` squares edge to edge.
-- `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`. A type with `pictures:` is a whole PixelLab picture instead (`tools/housepic.py`: its door brought to about 60 x 88 px by repeating plain rows and planks, or one of `doors:` set in; `python3 tools/housepic.py PREVIEW.png` shows all). A kit with a `wallset` has its walls, corners, towers, gate arch and keep cut from one cliff set (`tools/wallcut.py SHEET PREVIEW.png`).
+- `python3 tools/buildings.py`: building kits -> `art/towns/<city>/`. A type with `pictures:` is a whole PixelLab picture instead (`tools/housepic.py`: its door brought to about 50 x 76 px by repeating plain rows and planks, or one of `doors:` set in; `python3 tools/housepic.py PREVIEW.png` shows all). A kit with a `wallset` has its walls, corners, towers, gate arch and keep cut from one cliff set (`tools/wallcut.py SHEET PREVIEW.png`).
 - `node tools/pxsets.js import|launch|fetch|status DIR`: PixelLab sets and objects from `DIR/sets.json`, never past its `stop`; object packs are selected and saved to `DIR/decor/`. `tools/pxgrid.py`: a tiles-pro zip as one sheet.
 - Python with Pillow: `~/.venvs/worldsim/bin/python` (Homebrew `python3` has none).
 - `tools/w1sheet.py raw.png out.png`: a PixelLab top-down sheet (with its `.meta.json`) in the `w1` look: chained

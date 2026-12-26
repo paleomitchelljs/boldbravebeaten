@@ -152,6 +152,9 @@ function build(id, T) {
       if (locDef) put(c, bottom, { kind: 'enter', location: loc, label: name });
       doorsOf.push({ x: c, y: bottom + 1 });
     }
+    // What the place is, shown by a prop against the wall beside its door, never in the doorway (the user, 2026-12-26):
+    // tools/worldgen.js picks it (w1-layout.yaml `doorSprites`).
+    if (locDef && cols.length) { const last = cols[cols.length - 1], at = last + 1 < x + t.w ? last + 1 : cols[0] - 1; if (at > x) put(at, bottom, { kind: 'prop', sprite: 'none', label: name, signFor: loc }); }
     want[spr] = { kit: t.kit, w: t.w, d: t.d, door, variant: v };
     if (t.pictures) want[spr].picture = t.pictures[v];
     if (t.of) want[spr].of = t.of;   // `tower`, `keep`: built of the kit's wall set (tools/wallcut.py)

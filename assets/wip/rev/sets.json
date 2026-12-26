@@ -1706,6 +1706,90 @@
    },
    "into": "is_office",
    "est": 4
+  },
+  "mk-notice-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "A wooden notice board on two posts with a small shingled top, several blank parchment sheets pinned to it, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 64,
+    "height": 72,
+    "seed": 7,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
+  },
+  "mk-notice-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "A wooden notice board on two posts with a small shingled top, several blank parchment sheets pinned to it, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 64,
+    "height": 72,
+    "seed": 19,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
+  },
+  "mk-votive-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "A waist-high stone votive stand with a shallow basin holding many lit wax candles, wax drips, warm glow, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 64,
+    "height": 72,
+    "seed": 7,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
+  },
+  "mk-votive-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "A waist-high stone votive stand with a shallow basin holding many lit wax candles, wax drips, warm glow, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 64,
+    "height": 72,
+    "seed": 19,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
+  },
+  "mk-train-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "A straw-stuffed training dummy on a wooden post with a dented round shield, and a wooden sword leaning on it, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 64,
+    "height": 72,
+    "seed": 7,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
+  },
+  "mk-train-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "A straw-stuffed training dummy on a wooden post with a dented round shield, and a wooden sword leaning on it, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted natural colours, thin dark outline, light from the upper left.",
+    "width": 64,
+    "height": 72,
+    "seed": 19,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
   }
  }
 }

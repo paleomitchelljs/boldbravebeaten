@@ -702,5 +702,35 @@
   "id": "52c89b2f-35db-4d85-8993-13cc780ceca6",
   "tool": "create_map_object",
   "est": 4
+ },
+ "mk-notice-a": {
+  "id": "50b6d72d-4b5d-4a3e-9c26-3e43eea1e7d0",
+  "tool": "create_map_object",
+  "est": 2
+ },
+ "mk-votive-a": {
+  "id": "c4067882-7729-48c1-93c1-179af0cfcd11",
+  "tool": "create_map_object",
+  "est": 2
+ },
+ "mk-train-b": {
+  "id": "78c3122f-c099-4efe-b40f-2cfd559debc1",
+  "tool": "create_map_object",
+  "est": 2
+ },
+ "mk-train-a": {
+  "id": "d5543cf7-b69e-41be-90d0-28dc8f114c44",
+  "tool": "create_map_object",
+  "est": 2
+ },
+ "mk-votive-b": {
+  "id": "2ddddd36-7ab6-4c51-b8d6-f279b501072b",
+  "tool": "create_map_object",
+  "est": 2
+ },
+ "mk-notice-b": {
+  "id": "90d39233-4e24-4a1d-9765-476cefc07b41",
+  "tool": "create_map_object",
+  "est": 2
  }
 }

@@ -1010,8 +1010,9 @@ function makePlan(s) {
   s.planGate = P.gate; s.planTown = P.town;
   const rec = townRecord(P.town), legend = Object.assign({}, P.legend, s.legend || {});
   for (const d of Object.values(legend)) {
-    const loc = d.kind === 'enter' && rec.locations.find((l) => l.id === d.location), sp = loc && doorSprite(null, s.town, loc);
-    if (sp && !d.sprite) d.sprite = sp;
+    if (!d.signFor) continue;             // the prop beside a location's door (tools/citygen.js)
+    const loc = rec.locations.find((l) => l.id === d.signFor); delete d.signFor;
+    d.sprite = (loc && doorSprite(null, s.town, loc)) || 'none';
   }
   return { stamp: P.rows, legend, parity: undefined, street: P.street };
 }

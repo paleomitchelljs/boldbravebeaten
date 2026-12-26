@@ -1,11 +1,11 @@
 # A town building from one PixelLab picture (create_map_object), its door made to fit a figure (docs/world/ART-REVISION.md V1:
-# an opening about 60 px wide and 88 high; a person is drawn about 50 x 80). No scaling: rows and columns of plain wall and plain
+# an opening about 50 px wide and 76 high; a person is drawn about 50 x 80). No scaling: rows and columns of plain wall and plain
 # planks are repeated at the lines most alike, so windows, hinges and handles stay single; or a door of its own is set in.
 # The specs are assets/world/cities.yaml `pictures`; heights are px up from the picture's foot, columns px from its left
 # (after `crop`): {src, crop: [x0, x1], door: [x0, x1], add, doorband: [a, b], wallband: [a, b], tone: [saturation, light],
-#   top, wide: [[a, b, n], ...] (n more columns from band a..b of the door, foot to `top`), newdoor: {door, at: [x, height]},
+#   top, wide: [[a, b, n], ...] (n more columns from band a..b of the door, foot to `top`; fewer when negative), newdoor: {door, at: [x, height]},
 #   copy: [[x0, x1, h0, h1, to_x0], ...] (one part of the wall over another), erase: [[x0, y0, x1, y1], ...] (from the top),
-#   smear: [[x0, x1, h0, h1, x], ...] (each row in the colour it has at column x: plain wall over what was there)}
+#   smear: [[x0, x1, h0, h1, x], ...] (each row in the colour it has at column x, or all in a colour "rrggbb": plain wall over what was there)}
 # and `doors`, for any building: {src, crop: [x0, x1, h0, h1], rows: [[a, b, n], ...], cols: [[a, b, n], ...] (n lines more from a
 #   band, or fewer when negative), clear: [[x0, x1, h0, h1], ...], arch: {half, spring, crown, left, right} (cut to a pointed arch;
 #   its moulding's colours from the door out, left and right)}
@@ -58,7 +58,11 @@ def widen(im, d0, d1, top, bands):
     new = Image.new('RGBA', (len(xs), top)); q = new.load()
     for i, x in enumerate(xs):
         for y in range(top): q[i, y] = px[x, y]
-    im = im.copy(); im.paste(new, (d0 - more // 2, im.height - top)); return im
+    im = im.copy(); y = im.height - top
+    if more < 0:                       # a narrower door: the wall beside it goes on, up to the door
+        l = -more // 2; r = -more - l
+        im.paste(im.crop((d0 - l, y, d0, im.height)), (d0, y)); im.paste(im.crop((d1, y, d1 + r, im.height)), (d1 - r, y)); im.paste(new, (d0 + l, y)); return im
+    im.paste(new, (d0 - more // 2, y)); return im
 def relaid(im, xs, ys):
     px = im.load(); out = Image.new('RGBA', (len(xs), len(ys))); o = out.load()
     for i, x in enumerate(xs):
@@ -101,7 +105,7 @@ def picture(spec, doors=None, root='.', patched=True):
     px = im.load()
     for x0, x1, h0, h1, c in spec.get('smear', []):
         for y in range(im.height - h1, im.height - h0):
-            for x in range(x0, x1): px[x, y] = px[c, y]
+            for x in range(x0, x1): px[x, y] = px[c, y] if isinstance(c, int) else tuple(int(c[k:k + 2], 16) for k in (0, 2, 4)) + (255,)
     if 'wide' in spec: im = widen(im, d0, d1, spec['top'] + add, spec['wide'])
     if patched and 'newdoor' in spec:
         n = spec['newdoor']; q = doorway(doors[n['door']], root); im.alpha_composite(q, (n['at'][0] - q.width // 2, im.height - n['at'][1] - q.height))

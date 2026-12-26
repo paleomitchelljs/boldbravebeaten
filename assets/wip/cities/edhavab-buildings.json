@@ -14,6 +14,188 @@
   }
  },
  "pictures": {},
+ "doors": {
+  "framed": {
+   "src": "assets/wip/rev/objects/door-cot_white-b.png",
+   "rows": [
+    [
+     60,
+     76,
+     -8
+    ],
+    [
+     24,
+     43,
+     -8
+    ]
+   ],
+   "cols": [
+    [
+     32,
+     51,
+     -12
+    ]
+   ]
+  },
+  "stone_arch": {
+   "src": "assets/wip/rev/objects/door-shrine-b.png",
+   "cols": [
+    [
+     40,
+     60,
+     -10
+    ],
+    [
+     18,
+     30,
+     -6
+    ],
+    [
+     54,
+     66,
+     -6
+    ]
+   ],
+   "rows": [
+    [
+     14,
+     44,
+     -12
+    ]
+   ]
+  },
+  "grand": {
+   "src": "assets/wip/rev/objects/door-hall-e.png",
+   "clear": [
+    [
+     0,
+     19,
+     88,
+     110
+    ],
+    [
+     71,
+     90,
+     88,
+     110
+    ],
+    [
+     19,
+     40,
+     93,
+     110
+    ],
+    [
+     51,
+     71,
+     93,
+     110
+    ],
+    [
+     40,
+     51,
+     95,
+     110
+    ]
+   ],
+   "cols": [
+    [
+     24,
+     42,
+     -5
+    ],
+    [
+     53,
+     71,
+     -5
+    ]
+   ],
+   "rows": [
+    [
+     42,
+     62,
+     -12
+    ]
+   ]
+  },
+  "panelled": {
+   "src": "assets/wip/rev/objects/door-office-e.png",
+   "crop": [
+    0,
+    70,
+    0,
+    70
+   ],
+   "rows": [
+    [
+     2,
+     17,
+     8
+    ]
+   ],
+   "clear": [
+    [
+     0,
+     4,
+     0,
+     14
+    ],
+    [
+     67,
+     70,
+     0,
+     14
+    ]
+   ],
+   "cols": [
+    [
+     14,
+     26,
+     -4
+    ],
+    [
+     40,
+     52,
+     -4
+    ]
+   ]
+  },
+  "gothic": {
+   "src": "assets/wip/rev/objects/door-cathedral-d.png",
+   "rows": [
+    [
+     48,
+     76,
+     2
+    ]
+   ],
+   "arch": {
+    "half": 26,
+    "spring": 44,
+    "crown": 85,
+    "left": [
+     "060404",
+     "bdbaa4",
+     "7c7c76",
+     "838274",
+     "060404",
+     "bdbaa4",
+     "9a9999",
+     "060404"
+    ],
+    "right": [
+     "060404",
+     "656563",
+     "43424f",
+     "4f4f55",
+     "060404",
+     "7c7c76",
+     "aca993",
+     "060404"
+    ]
+   }
+  }
+ },
  "sprites": {
   "ed_wall_h_l": {
    "kit": "freecities_basalt",
