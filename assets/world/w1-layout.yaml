@@ -834,7 +834,7 @@ slots:
 # Kits: a culture's letters for tools/worldgen.js makeTown. Interim buildings (front.png's) until citygen lays the kits'
 # own (PLAN 3.4). Letters: Armenian and Georgian, clear of the grounds and the scatter's pool.
 # What shows a building's use, by its location's first service kind: in a village the `enter` square's `sprite`, in front of
-# the house; in a plan town a prop against the wall beside the door, never in it; a kit's or a town's
+# the house; in a plan town a prop on the ground beside the door, never in it; a kit's or a town's
 # `doorSprites` overrides these. Plan towns (Zhomelonga) take these.
 doorSprites: {inn: hu_inn_sign, shop: hu_stall_red, healer: hu_votive, trainer: hu_training, bounty: hu_notice, default: hu_lantern_post}
 kits:

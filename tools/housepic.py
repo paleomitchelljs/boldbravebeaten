@@ -5,7 +5,12 @@
 # (after `crop`): {src, crop: [x0, x1], door: [x0, x1], add, doorband: [a, b], wallband: [a, b], tone: [saturation, light],
 #   top, wide: [[a, b, n], ...] (n more columns from band a..b of the door, foot to `top`; fewer when negative), newdoor: {door, at: [x, height]},
 #   copy: [[x0, x1, h0, h1, to_x0], ...] (one part of the wall over another), erase: [[x0, y0, x1, y1], ...] (from the top),
-#   smear: [[x0, x1, h0, h1, x], ...] (each row in the colour it has at column x, or all in a colour "rrggbb": plain wall over what was there)}
+#   smear: [[x0, x1, h0, h1, x], ...] (each row in the colour it has at column x, or all in a colour "rrggbb": plain wall over what was there),
+#   mend: the same, once the door is in (seams), lift: n, liftband: [a, b], lintel: [x0, x1] (n rows more between the door and what is
+#   over it, from a band just above it; `lintel` when it is wider than the door), move: [[x0, x1, h0, h1, x, to_x0, a, b, n], ...]
+#   (a window taken away, wall as at column x in its place, and set at to_x0 with n columns fewer from a..b),
+#   hole: "rrggbb" (the wall's colour, for holes PixelLab left in it)}
+# Nothing is cut through, and at least 8 px of wall lies between a door with its frame and any window (the user, 2026-12-26).
 # and `doors`, for any building: {src, crop: [x0, x1, h0, h1], rows: [[a, b, n], ...], cols: [[a, b, n], ...] (n lines more from a
 #   band, or fewer when negative), clear: [[x0, x1, h0, h1], ...], arch: {half, spring, crown, left, right} (cut to a pointed arch;
 #   its moulding's colours from the door out, left and right)}
@@ -13,8 +18,8 @@
 import sys, os, json, colorsys
 from PIL import Image, ImageDraw
 def trim(im): return im.crop(im.getbbox())
-def solid(im):
-    """The largest part of the picture, holes in it filled from the left: PixelLab leaves strays and pinholes."""
+def solid(im, hole=None):
+    """The largest part of the picture, holes in it filled from the left (or with `hole`, a colour): PixelLab leaves strays and pinholes."""
     W, H = im.size; p = im.load(); seen = {}; best = []
     for y0 in range(H):
         for x0 in range(W):
@@ -34,6 +39,7 @@ def solid(im):
     for y in range(H):
         for x in range(1, W):
             if (x, y) not in keep and (x, y) not in air:       # the wall's own colour: never the dark outline beside the hole
+                if hole: o[x, y] = tuple(int(hole[k:k + 2], 16) for k in (0, 2, 4)) + (255,); continue
                 near = [o[x - d, y] for d in range(1, 12) if x - d >= 0 and o[x - d, y][3] and sum(o[x - d, y][:3]) > 240]; o[x, y] = near[0] if near else o[x - 1, y]
     return trim(out)
 def order(diff, N, lo, hi, add):
@@ -95,20 +101,32 @@ def picture(spec, doors=None, root='.', patched=True):
     if 'crop' in spec: im = im.crop((spec['crop'][0], 0, spec['crop'][1], im.height))
     for x0, y0, x1, y1 in spec.get('erase', []): im.paste((0, 0, 0, 0), (x0, y0, x1, y1))
     for x0, x1, h0, h1, to in spec.get('copy', []): im.paste(im.crop((x0, im.height - h1, x1, im.height - h0)), (to, im.height - h1))
-    w0 = im.width; im = solid(im); W, H = im.size; px = im.load(); d0, d1 = spec['door']; add = spec.get('add', 0)
+    w0 = im.width; im = solid(im, spec.get('hole')); W, H = im.size; px = im.load(); d0, d1 = spec['door']; add = spec.get('add', 0)
     if add:
-        dr = rowsof(px, H, range(d0, min(d1, W)), spec['doorband'], add); wx = [x for x in range(W) if not d0 <= x < d1 and px[x, H - 20][3]]
-        wr = rowsof(px, H, wx, spec['wallband'], add); out = Image.new('RGBA', (W, H + add)); o = out.load()
-        for y in range(H + add):
-            for x in range(W): o[x, y] = px[x, (dr if d0 <= x < d1 else wr)[y]]
+        up = spec.get('lift', 0); l0, l1 = spec.get('lintel', [d0, d1]); wx = [x for x in range(W) if not d0 <= x < d1 and px[x, H - 20][3]]
+        dr = rowsof(px, H, range(d0, min(d1, W)), spec['doorband'], add); wr = lr = rowsof(px, H, wx, spec['wallband'], add + up)
+        if up:                         # over the door the lift goes in above it, beside it anywhere in the wall
+            lb = spec['liftband']; cut = H - lb[0]; over = rowsof(px, H, range(l0, l1), lb, up)[:cut + up]
+            lr = over + rowsof(px, H, [x for x in wx if l0 <= x < l1] or wx, [spec['wallband'][0], min(spec['wallband'][1], spec['doorband'][1])], add)[cut:]; dr = over + dr[cut:]
+        out = Image.new('RGBA', (W, H + add + up)); o = out.load()
+        for y in range(H + add + up):
+            for x in range(W): o[x, y] = px[x, (dr if d0 <= x < d1 else lr if l0 <= x < l1 else wr)[y]]
         im = out
-    px = im.load()
-    for x0, x1, h0, h1, c in spec.get('smear', []):
-        for y in range(im.height - h1, im.height - h0):
-            for x in range(x0, x1): px[x, y] = px[c, y] if isinstance(c, int) else tuple(int(c[k:k + 2], 16) for k in (0, 2, 4)) + (255,)
+    def smear(im, bits):
+        px = im.load()
+        for x0, x1, h0, h1, c in bits:
+            for y in range(im.height - h1, im.height - h0):
+                k = px[c, y] if isinstance(c, int) else tuple(int(c[k:k + 2], 16) for k in (0, 2, 4)) + (255,)
+                for x in range(x0, x1): px[x, y] = k
+    smear(im, spec.get('smear', []))
+    for x0, x1, h0, h1, c, to, a, b, n in spec.get('move', []):
+        it = im.crop((x0, im.height - h1, x1, im.height - h0)); q = it.load(); smear(im, [[x0, x1, h0, h1, c]])
+        it = relaid(it, order(lambda u, v: sum(abs(q[u, y][k] - q[v, y][k]) for y in range(it.height) for k in range(3)), it.width, a - x0, b - x0, -n), range(it.height))
+        im.paste(it, (to, im.height - h1))
     if 'wide' in spec: im = widen(im, d0, d1, spec['top'] + add, spec['wide'])
     if patched and 'newdoor' in spec:
         n = spec['newdoor']; q = doorway(doors[n['door']], root); im.alpha_composite(q, (n['at'][0] - q.width // 2, im.height - n['at'][1] - q.height))
+    if patched: smear(im, spec.get('mend', []))
     if 'tone' in spec and patched:
         p = im.load(); s, l = spec['tone']; memo = {}
         for y in range(im.height):

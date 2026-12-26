@@ -10,7 +10,11 @@ The user's rulings (2026-12-20):
 - Village houses use the kit view (as towns). Door rule (the user, 2026-12-26, on the Isdi pilot; replaces "as tall as the tallest hero"): an opening about 50 px wide and
   76 high (a person is drawn about 50 x 80), grand arches to 85 at the crown, and a door with its frame at most half its house's
   front. 36 x 96 read as too thin, 60 x 88 as too big for the houses.
-- Nothing stands in a doorway (the user, 2026-12-26). What a place is shows beside its door: `w1-layout.yaml` `doorSprites`.
+- Nothing stands in a doorway (the user, 2026-12-26). What a place is shows beside its door (`w1-layout.yaml` `doorSprites`), its foot
+  on the ground about 20 px in front of the wall (`lift: -5`), never level with the wall's foot: that reads as floating.
+- At least 8 px of wall between a door with its frame and any window beside or over it (the user). `housepic.py`: `lift`, `move`.
+- No picture cut through a chimney, eave or lintel: crop only empty ground, `erase` what stands beside the building. Look at each
+  made picture at 3x or more, whole, before it goes in.
 
 **Session use:** first open item in "Order"; do it; set its State; Log line (date, item, spend, result).
 
@@ -143,3 +147,4 @@ The user, 2026-12-26: ≤ 2500 (stop at balance 7500), no character or NPC sprit
 | 2026-12-26 | B8, W4 pilots, Isdi: 16 whole-building pictures, doors raised to 96 px; walls, corners, towers, gate arch and keep from one set | above | Waits on the user |
 | 2026-12-26 | Isdi's doors (the user: too narrow, some too tall): 8 widened by more of their own planks, 2 only lowered, 5 new doors set in (`cities.yaml` `doors`, for any town), a new jettied house. PixelLab draws a door into a wall in its own style from a mask (`pxsets.js` `into`), but asked for a doorway alone it gives the width to the stonework | 36 | 6 views viewed |
 | 2026-12-26 | Isdi's doors 10-20% smaller (the user); in all 9 plan towns the marker in each doorway moved to the wall beside it; notice board, votive candles and training post for bounties, healers and trainers; Isdi's keeps are entered where their door is drawn | 6 | 9 views viewed |
+| 2026-12-26 | The user's third note: markers out on the ground in all 9 plan towns; wall between doors and windows (timber house, 2 cottages, smithy, cathedral); inn's chimney and smithy's eaves whole; seams mended on 7 more; hall's door a plain round arch | 0 | all 16 pictures at 3-6x, 7 views viewed |

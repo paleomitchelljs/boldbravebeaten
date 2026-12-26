@@ -35,25 +35,25 @@ kits:
 pictures:
   is_cot_stone: {src: assets/wip/rev/objects/is-s4.png, door: [61, 139], add: 6, doorband: [42, 66], wallband: [24, 83]}
   is_cot_white: {src: assets/wip/rev/objects/is-s3.png, door: [42, 123], copy: [[10, 38, 0, 50, 123], [10, 26, 0, 50, 139]], smear: [[40, 128, 28, 101, "fdfdf9"], [66, 100, 100, 119, 104]], newdoor: {door: framed, at: [83, 0]}, tone: [0.3, 0.86]}
-  is_cot_plain: {src: assets/wip/rev/objects/is-s1.png, door: [47, 100], top: 56, wide: [[70, 90, 15]], add: 26, doorband: [29, 46], wallband: [12, 61]}
-  is_cot_timber: {src: assets/wip/rev/objects/is-s2.png, door: [44, 113], top: 64, wide: [[79, 88, 9]], add: 21, doorband: [39, 46], wallband: [16, 60]}
+  is_cot_plain: {src: assets/wip/rev/objects/is-s1.png, door: [47, 100], top: 56, wide: [[70, 90, 15]], add: 26, doorband: [29, 46], wallband: [12, 61], lift: 5, liftband: [57, 60], lintel: [40, 108], mend: [[42, 51, 83, 96, 38]]}
+  is_cot_timber: {src: assets/wip/rev/objects/is-s2.png, door: [44, 113], top: 63, wide: [[79, 88, 9]], add: 21, doorband: [39, 46], wallband: [16, 60], lift: 9, liftband: [62, 63], lintel: [44, 116]}
   is_house_timber: {src: assets/wip/rev/objects/is-m4.png, door: [74, 134], top: 64, wide: [[92, 106, 4]], add: 13, doorband: [36, 54], wallband: [22, 62]}
-  is_house_stone: {src: assets/wip/rev/objects/is-m5.png, door: [106, 178], top: 69, wide: [[122, 137, 4]], add: 16, doorband: [32, 45], wallband: [66, 82], tone: [0.7, 0.95]}
-  is_house_arch: {src: assets/wip/rev/objects/is-m6.png, door: [95, 177], add: 2, doorband: [8, 28], wallband: [6, 30], top: 87, wide: [[122, 139, -8]]}
-  is_house_jetty: {src: assets/wip/rev/objects/is-jetty2-a.png, door: [80, 138], add: 11, doorband: [40, 56], wallband: [0, 23], smear: [[141, 158, 44, 68, 140]], top: 67, wide: [[104, 126, 8]]}
-  is_merchant: {src: assets/wip/rev/objects/is-l3.png, door: [102, 164], top: 82, wide: [[126, 141, 11]], add: 8, doorband: [13, 23], wallband: [83, 99]}
-  is_inn: {src: assets/wip/rev/objects/is-inn3.png, crop: [15, 296], door: [103, 176], add: 14, doorband: [39, 55], wallband: [14, 21]}
-  is_hall: {src: assets/wip/rev/objects/is-hall1.png, door: [121, 215], copy: [[29, 120, 98, 134, 119], [217, 226, 98, 134, 209]], newdoor: {door: grand, at: [168, 0]}, tone: [0.45, 0.88], smear: [[120, 216, 0, 98, 114]]}
+  is_house_stone: {src: assets/wip/rev/objects/is-m5.png, door: [105, 178], top: 69, wide: [[122, 137, 4]], add: 16, doorband: [32, 45], wallband: [64, 80], tone: [0.7, 0.95]}
+  is_house_arch: {src: assets/wip/rev/objects/is-m6.png, hole: "817d85", door: [95, 177], add: 2, doorband: [8, 28], wallband: [6, 30], top: 87, wide: [[122, 139, -8]]}
+  is_house_jetty: {src: assets/wip/rev/objects/is-jetty2-a.png, door: [80, 138], add: 11, doorband: [40, 56], wallband: [0, 23], smear: [[141, 158, 44, 68, 140]], move: [[31, 77, 40, 82, 29, 34, 47, 74, 13]], top: 67, wide: [[104, 126, 8]]}
+  is_merchant: {src: assets/wip/rev/objects/is-l3.png, door: [99, 168], top: 82, wide: [[126, 141, 11]], add: 8, doorband: [15, 23], wallband: [83, 99]}
+  is_inn: {src: assets/wip/rev/objects/is-inn3.png, crop: [10, 296], erase: [[0, 200, 5, 262]], door: [108, 181], add: 14, doorband: [39, 55], wallband: [14, 21]}
+  is_hall: {src: assets/wip/rev/objects/is-hall1.png, door: [121, 215], copy: [[29, 120, 98, 208, 119], [217, 226, 98, 134, 209]], newdoor: {door: grand, at: [168, 0]}, tone: [0.45, 0.88], smear: [[120, 216, 0, 98, 114]]}
   is_shed: {src: assets/wip/rev/objects/is-shed3.png, door: [94, 200]}
-  is_smithy: {src: assets/wip/rev/objects/is-smithy4.png, crop: [76, 226], door: [26, 125], add: 14, doorband: [38, 53], wallband: [3, 60], top: 70, wide: [[41, 60, -7], [92, 109, -7]]}
-  is_cathedral: {src: assets/wip/rev/objects/is-cathedral1.png, erase: [[128, 0, 146, 70]], door: [107, 171], add: 28, doorband: [28, 38], wallband: [28, 39], newdoor: {door: gothic, at: [140, 0]}}
-  is_shrine: {src: assets/wip/rev/objects/is-shrine2.png, door: [53, 105], top: 12, wide: [[62, 96, 40]], smear: [[29, 51, 56, 99, 52], [105, 130, 56, 95, 106], [105, 130, 95, 101, 130], [52, 105, 50, 125, 51]], newdoor: {door: stone_arch, at: [78, 12]}}
-  is_office: {src: assets/wip/rev/objects/is-office1.png, door: [88, 146], newdoor: {door: panelled, at: [118, 0]}, tone: [0.6, 0.95], smear: [[87, 150, 0, 92, 85]]}
+  is_smithy: {src: assets/wip/rev/objects/is-smithy4.png, crop: [72, 230], erase: [[0, 222, 6, 255], [152, 186, 158, 255]], door: [29, 129], add: 14, doorband: [38, 53], wallband: [3, 60], lift: 4, liftband: [72, 73], top: 70, wide: [[45, 64, -7], [96, 113, -7]], mend: [[75, 81, 1, 7, "0b0a12"]]}
+  is_cathedral: {src: assets/wip/rev/objects/is-cathedral1.png, erase: [[128, 0, 146, 70]], door: [107, 171], add: 28, doorband: [28, 38], wallband: [28, 36], lift: 6, liftband: [66, 67], newdoor: {door: gothic, at: [140, 0]}}
+  is_shrine: {src: assets/wip/rev/objects/is-shrine2.png, door: [53, 105], top: 12, wide: [[62, 96, 40]], smear: [[29, 51, 56, 99, 52], [105, 130, 56, 95, 106], [105, 130, 95, 101, 130], [52, 105, 50, 125, 51]], mend: [[26, 29, 60, 88, 32], [26, 42, 60, 88, 32], [116, 134, 62, 97, "bab9a7"], [104, 134, 93, 97, "bab9a7"], [115, 120, 33, 44, 122]], newdoor: {door: stone_arch, at: [78, 12]}}
+  is_office: {src: assets/wip/rev/objects/is-office1.png, door: [88, 146], newdoor: {door: panelled, at: [118, 0]}, tone: [0.6, 0.95], smear: [[87, 150, 0, 92, 85]], mend: [[144, 150, 0, 18, 88], [86, 89, 75, 79, 91]]}
 # Doors that go into any wall (tools/housepic.py `doors`): an opening a figure fits, about 50 x 76.
 doors:
   framed: {src: assets/wip/rev/objects/door-cot_white-b.png, rows: [[60, 76, -8], [24, 43, -8]], cols: [[32, 51, -12]]}
   stone_arch: {src: assets/wip/rev/objects/door-shrine-b.png, cols: [[40, 60, -10], [18, 30, -6], [54, 66, -6]], rows: [[14, 44, -12]]}
-  grand: {src: assets/wip/rev/objects/door-hall-e.png, clear: [[0, 19, 88, 110], [71, 90, 88, 110], [19, 40, 93, 110], [51, 71, 93, 110], [40, 51, 95, 110]], cols: [[24, 42, -5], [53, 71, -5]], rows: [[42, 62, -12]]}
+  grand: {src: assets/wip/rev/objects/door-hall-e.png, clear: [[0, 19, 88, 110], [71, 90, 88, 110], [19, 40, 93, 110], [51, 71, 93, 110], [40, 51, 95, 110]], cols: [[24, 42, -5], [53, 71, -5]], rows: [[42, 62, -12]], arch: {half: 27, spring: 57, crown: 84, left: ["08060a", "8f8678", "efe9dd", "b5ab9b", "b5ab9b", "9a9082", "08060a"], right: ["08060a", "6e6459", "b5ab9b", "b5ab9b", "9a9082", "8f8678", "08060a"]}}
   panelled: {src: assets/wip/rev/objects/door-office-e.png, crop: [0, 70, 0, 70], rows: [[2, 17, 8]], clear: [[0, 4, 0, 14], [67, 70, 0, 14]], cols: [[14, 26, -4], [40, 52, -4]]}
   gothic: {src: assets/wip/rev/objects/door-cathedral-d.png, rows: [[48, 76, 2]], arch: {half: 26, spring: 44, crown: 85, left: ["060404", "bdbaa4", "7c7c76", "838274", "060404", "bdbaa4", "9a9999", "060404"], right: ["060404", "656563", "43424f", "4f4f55", "060404", "7c7c76", "aca993", "060404"]}}
 

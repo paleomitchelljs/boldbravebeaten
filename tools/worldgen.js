@@ -1013,6 +1013,7 @@ function makePlan(s) {
     if (!d.signFor) continue;             // the prop beside a location's door (tools/citygen.js)
     const loc = rec.locations.find((l) => l.id === d.signFor); delete d.signFor;
     d.sprite = (loc && doorSprite(null, s.town, loc)) || 'none';
+    d.lift = -5;                          // its foot out on the ground in front of the wall, not against the wall's (the user, 2026-12-26)
   }
   return { stamp: P.rows, legend, parity: undefined, street: P.street };
 }

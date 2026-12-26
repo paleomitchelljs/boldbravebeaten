@@ -249,10 +249,10 @@ bz_1_6:
     "萙": {kind: prop, sprite: fr_lantern_post, label: "A lantern over the water", "on": "∷"}
     "萚": {kind: prop, sprite: sz_office, label: "The Weighing House", "on": "∷"}
     "萛": {kind: enter, location: tribute_hall, label: "The Weighing House", "on": "∷", town: sozhozengo}
-    "萜": {kind: prop, sprite: hu_notice, label: "The Weighing House", "on": ","}
+    "萜": {kind: prop, sprite: hu_notice, label: "The Weighing House", "on": ",", lift: -5}
     "萝": {kind: prop, sprite: sz_shrine, label: "The Shrine Arcades", "on": ","}
     "萞": {kind: enter, location: sozhozengo_temple, label: "The Shrine Arcades", "on": ",", town: sozhozengo}
-    "萟": {kind: prop, sprite: hu_votive, label: "The Shrine Arcades", "on": ","}
+    "萟": {kind: prop, sprite: hu_votive, label: "The Shrine Arcades", "on": ",", lift: -5}
     "萠": {kind: prop, sprite: sz_keep, label: "The Old Palace", "on": "∷"}
     "萡": {kind: prop, sprite: lz_stall_fruit, label: "A stall of the Crown", "on": "∷"}
     "萢": {kind: npc, npc: sozhozengo_18_erhaze, label: "Erhaze, townsfolk", "on": "∷"}
@@ -263,10 +263,10 @@ bz_1_6:
     "萧": {kind: npc, npc: sozhozengo_16_muuzelu, label: "Muuzelu, townsfolk", "on": ","}
     "萨": {kind: prop, sprite: sz_hall, label: "The Crown", "on": "∷"}
     "萩": {kind: enter, location: sozhozengo_market, label: "The Crown", "on": "∷", town: sozhozengo}
-    "萪": {kind: prop, sprite: hu_stall_red, label: "The Crown", "on": "∷"}
+    "萪": {kind: prop, sprite: hu_stall_red, label: "The Crown", "on": "∷", lift: -5}
     "萫": {kind: prop, sprite: sz_inn, label: "The Tally Mat", "on": "∷"}
     "萬": {kind: enter, location: sozhozengo_inn, label: "The Tally Mat", "on": "∷", town: sozhozengo}
-    "萭": {kind: prop, sprite: hu_inn_sign, label: "The Tally Mat", "on": "∷"}
+    "萭": {kind: prop, sprite: hu_inn_sign, label: "The Tally Mat", "on": "∷", lift: -5}
     "萮": {kind: prop, sprite: lz_stall_cloth, label: "A silk stall of the Crown", "on": "∷"}
     "萯": {kind: npc, npc: sozhozengo_04_munyolo, label: "Munyolo, stall-keeper", services: {place: sozhozengo, location: sozhozengo_market}, "on": "∷"}
     "萰": {kind: prop, sprite: lz_basin, label: "The Bell of Oaths, under the south arch", "on": "∷"}
@@ -287,7 +287,7 @@ bz_1_6:
     "萿": {kind: prop, sprite: sz_house_s, label: "A stucco house over an arcade", "on": ","}
     "葀": {kind: prop, sprite: sz_hall, label: "The Lagoon Pits", "on": "∷"}
     "葁": {kind: enter, location: sozhozengo_yard, label: "The Lagoon Pits", "on": "∷", town: sozhozengo}
-    "葂": {kind: prop, sprite: hu_training, label: "The Lagoon Pits", "on": "∷"}
+    "葂": {kind: prop, sprite: hu_training, label: "The Lagoon Pits", "on": "∷", lift: -5}
     "葃": {kind: prop, sprite: sz_fort, label: "The Fort of the Tally", "on": "∷"}
     "葄": {kind: npc, npc: sozhozengo_14_buzhedlo, label: "Buzhedlo, returner", "on": "∷"}
     "葅": {kind: npc, npc: sozhozengo_13_buawewa, label: "Buawewa, returner", "on": "∷"}
@@ -455,7 +455,7 @@ bz_1_7:
     "e": {kind: npc, npc: zhomelonga_06_lasa, label: "Lasa, priest of the fire-tongue", "on": "∴"}
     "f": {kind: prop, sprite: zh_shrine, label: "Temple of the Fire-Tongue", "on": "∴"}
     "g": {kind: enter, location: fire_tongue_temple, label: "Temple of the Fire-Tongue", "on": "∴", town: zhomelonga}
-    "h": {kind: prop, sprite: hu_votive, label: "Temple of the Fire-Tongue", "on": "∴"}
+    "h": {kind: prop, sprite: hu_votive, label: "Temple of the Fire-Tongue", "on": "∴", lift: -5}
     "i": {kind: npc, npc: zhomelonga_13_buba, label: "Buba, smelter", "on": ","}
     "j": {kind: npc, npc: zhomelonga_12_mazhawele, label: "Mazhawele, palace guard", "on": ","}
     "k": {kind: prop, sprite: fire_brazier, label: "A brazier of the Fire-Tongue", "on": "∴"}
@@ -467,7 +467,7 @@ bz_1_7:
     "q": {kind: prop, sprite: none, label: "The elves' meeting house", "on": ","}
     "r": {kind: prop, sprite: zh_workshop, label: "The Master Forge", "on": ","}
     "s": {kind: enter, location: master_forge, label: "The Master Forge", "on": ",", town: zhomelonga}
-    "t": {kind: prop, sprite: hu_stall_red, label: "The Master Forge", "on": ","}
+    "t": {kind: prop, sprite: hu_stall_red, label: "The Master Forge", "on": ",", lift: -5}
     "u": {kind: prop, sprite: liz_totem, label: "A totem of the Hegemony", "on": "∷"}
     "v": {kind: prop, sprite: fire_brazier, label: "A brazier of the Fire-Tongue", "on": "∷"}
     "w": {kind: prop, sprite: stakes, label: "The stake where the city answers heresy", "on": "∷"}
@@ -484,18 +484,18 @@ bz_1_7:
     "Θ": {kind: prop, sprite: none, label: "The scribes' archive", "on": "∷"}
     "Ι": {kind: prop, sprite: none, label: "The Hegemon's Yard", "on": "∷"}
     "Λ": {kind: enter, location: grand_market, label: "The Grand Market", "on": "∷", town: zhomelonga}
-    "Μ": {kind: prop, sprite: hu_stall_red, label: "The Grand Market", "on": "∷"}
+    "Μ": {kind: prop, sprite: hu_stall_red, label: "The Grand Market", "on": "∷", lift: -5}
     "Ν": {kind: prop, sprite: zh_office, label: "The tribute office", "on": "∷"}
     "Ξ": {kind: prop, sprite: zh_inn, label: "The Sovereign's Rest", "on": "∷"}
     "Ο": {kind: enter, location: sovereigns_rest, label: "The Sovereign's Rest", "on": "∷", town: zhomelonga}
-    "Π": {kind: prop, sprite: hu_inn_sign, label: "The Sovereign's Rest", "on": "∷"}
+    "Π": {kind: prop, sprite: hu_inn_sign, label: "The Sovereign's Rest", "on": "∷", lift: -5}
     "Ρ": {kind: prop, sprite: zh_hall, label: "The Gate of Laws", "on": "∷"}
     "Σ": {kind: enter, location: gate_of_laws, label: "The Gate of Laws", "on": "∷", town: zhomelonga}
-    "Τ": {kind: prop, sprite: hu_notice, label: "The Gate of Laws", "on": "∷"}
+    "Τ": {kind: prop, sprite: hu_notice, label: "The Gate of Laws", "on": "∷", lift: -5}
     "Υ": {kind: prop, sprite: zh_office, label: "The scribes' archive", "on": "∷"}
     "Φ": {kind: prop, sprite: zh_hall, label: "The Hegemon's Yard", "on": "∷"}
     "Χ": {kind: enter, location: hegemons_yard, label: "The Hegemon's Yard", "on": "∷", town: zhomelonga}
-    "Ψ": {kind: prop, sprite: hu_training, label: "The Hegemon's Yard", "on": "∷"}
+    "Ψ": {kind: prop, sprite: hu_training, label: "The Hegemon's Yard", "on": "∷", lift: -5}
     "Ω": {kind: prop, sprite: stall, label: "A market stall", "on": "∷"}
     "α": {kind: npc, npc: zhomelonga_04_monlu, label: "Monlu, stall-keeper", services: {place: zhomelonga, location: grand_market}, "on": "∷"}
     "β": {kind: npc, npc: zhomelonga_03_suyo, label: "Suyo, stall-keeper", services: {place: zhomelonga, location: grand_market}, "on": "∷"}
@@ -4070,14 +4070,14 @@ bz_5_2:
     "舘": {kind: prop, sprite: hu_lantern_post, label: "A lantern on a post", "on": ","}
     "舙": {kind: prop, sprite: ii_hall, label: "The Militia Yard", "on": "∷"}
     "舚": {kind: enter, location: militia_yard, label: "The Militia Yard", "on": ",", town: iitanii}
-    "舛": {kind: prop, sprite: hu_training, label: "The Militia Yard", "on": ","}
+    "舛": {kind: prop, sprite: hu_training, label: "The Militia Yard", "on": ",", lift: -5}
     "舜": {kind: prop, sprite: ii_house_m_2, label: "A house", "on": ","}
     "舟": {kind: prop, sprite: sa_spear_rack, label: "A hearth-spear rack of the Yard", "on": "∷"}
     "舠": {kind: prop, sprite: hu_hay_bale, label: "Hay for the Yard", "on": ","}
     "舡": {kind: prop, sprite: none, label: "The Border Market", "on": "∷"}
     "舤": {kind: prop, sprite: ii_hall, label: "The Border Market", "on": "∷"}
     "舥": {kind: enter, location: border_market, label: "The Border Market", "on": "∷", town: iitanii}
-    "舦": {kind: prop, sprite: hu_stall_red, label: "The Border Market", "on": "∷"}
+    "舦": {kind: prop, sprite: hu_stall_red, label: "The Border Market", "on": "∷", lift: -5}
     "舮": {kind: npc, npc: iitanii_16_itir, label: "Itir, townsfolk", "on": "∷"}
     "舯": {kind: npc, npc: iitanii_19_naarva, label: "Naarva, townsfolk", "on": "∷"}
     "舱": {kind: npc, npc: iitanii_17_belo, label: "Belo, townsfolk", "on": "∷"}
@@ -4095,7 +4095,7 @@ bz_5_2:
     "舿": {kind: prop, sprite: hu_crates, "on": ","}
     "艀": {kind: prop, sprite: ii_smithy, label: "Smith's Row", "on": ","}
     "艁": {kind: enter, location: smiths_row, label: "Smith's Row", "on": ",", town: iitanii}
-    "艂": {kind: prop, sprite: hu_stall_red, label: "Smith's Row", "on": ","}
+    "艂": {kind: prop, sprite: hu_stall_red, label: "Smith's Row", "on": ",", lift: -5}
     "艃": {kind: prop, sprite: ii_house_m_1, label: "A house", "on": ","}
     "艆": {kind: npc, npc: iitanii_13_mirhat, label: "Mirhat, smith", "on": "⊶"}
     "艇": {kind: prop, sprite: none, label: "A dye-works", "on": ","}
@@ -4124,7 +4124,7 @@ bz_5_2:
     "蠌": {kind: prop, sprite: in_wall_h_m, label: "The Old Wall", "on": ","}
     "蠍": {kind: prop, sprite: in_inn, label: "The Sluice Perch", "on": ","}
     "蠎": {kind: enter, location: insoma_inn, label: "The Sluice Perch", "on": ",", town: insoma}
-    "蠏": {kind: prop, sprite: hu_inn_sign, label: "The Sluice Perch", "on": ","}
+    "蠏": {kind: prop, sprite: hu_inn_sign, label: "The Sluice Perch", "on": ",", lift: -5}
     "蠐": {kind: npc, npc: insoma_05_muulo, label: "Muulo, throne guard", "on": ","}
     "蠑": {kind: npc, npc: insoma_04_monze, label: "Monze, throne guard", "on": ","}
     "蠒": {kind: prop, sprite: fr_offering_bowl, label: "An offering at the Still Pools", "on": ","}
@@ -4133,7 +4133,7 @@ bz_5_2:
     "蠖": {kind: prop, sprite: none, label: "The Lodge's chapter-house", "on": ","}
     "蠗": {kind: prop, sprite: fr_lantern_post, label: "A copper bell on a doorpost", "on": "="}
     "蠙": {kind: enter, location: insoma_temple, label: "The House of Still Water", "on": ",", town: insoma}
-    "蠚": {kind: prop, sprite: hu_votive, label: "The House of Still Water", "on": ","}
+    "蠚": {kind: prop, sprite: hu_votive, label: "The House of Still Water", "on": ",", lift: -5}
     "蠛": {kind: npc, npc: insoma_12_eryo, label: "Eryo, townsfolk", "on": ","}
     "蠜": {kind: prop, sprite: in_throne, label: "The Reed Throne", "on": ","}
     "蠝": {kind: prop, sprite: in_hall, label: "The Lodge's chapter-house", "on": ","}
@@ -4154,16 +4154,16 @@ bz_5_2:
     "蠬": {kind: prop, sprite: none, label: "The Copper Market", "on": ","}
     "蠭": {kind: npc, npc: insoma_13_mualoba, label: "Mualoba, townsfolk", "on": ","}
     "蠯": {kind: enter, location: insoma_yard, label: "The Scale Wharf", "on": ",", town: insoma}
-    "蠰": {kind: prop, sprite: hu_training, label: "The Scale Wharf", "on": ","}
+    "蠰": {kind: prop, sprite: hu_training, label: "The Scale Wharf", "on": ",", lift: -5}
     "蠱": {kind: prop, sprite: fr_stall_jars, label: "A coppersmith's raft-stall", "on": ","}
     "蠲": {kind: prop, sprite: none, label: "The Lantern Order's Post", "on": ","}
     "蠴": {kind: prop, sprite: in_hall, label: "The Copper Market", "on": ","}
     "蠵": {kind: enter, location: insoma_market, label: "The Copper Market", "on": ",", town: insoma}
-    "蠶": {kind: prop, sprite: hu_stall_red, label: "The Copper Market", "on": ","}
+    "蠶": {kind: prop, sprite: hu_stall_red, label: "The Copper Market", "on": ",", lift: -5}
     "蠷": {kind: prop, sprite: fr_stall_fish, label: "A fish raft", "on": ","}
     "蠸": {kind: prop, sprite: in_office, label: "The Lantern Order's Post", "on": ","}
     "蠹": {kind: enter, location: breach_wall, label: "The Lantern Order's Post", "on": ",", town: insoma}
-    "蠺": {kind: prop, sprite: hu_notice, label: "The Lantern Order's Post", "on": ","}
+    "蠺": {kind: prop, sprite: hu_notice, label: "The Lantern Order's Post", "on": ",", lift: -5}
     "Б": {kind: npc, npc: sirrip, label: "The Lantern post: a stockade, hooded lanterns on poles, a rope across the road", "on": "≡"}
     "Г": {kind: look, label: "The pyre-ground", text: "Fresh ash on old ash, deep enough to sink in. Some of the bones in it are small.", "on": "∷"}
     "Д": {kind: stairs, to: ig_quiet, at: S, sprite: none, label: "The way on: streets where the dead go about their hours, toward the Quiet House", "on": ","}
@@ -4329,10 +4329,10 @@ bz_5_3:
     "舣": {kind: prop, sprite: none, label: "The Wayfarers' Chapel", "on": ","}
     "舧": {kind: prop, sprite: ii_inn, label: "The Broken Yoke", "on": ","}
     "舨": {kind: enter, location: broken_yoke, label: "The Broken Yoke", "on": ",", town: iitanii}
-    "舩": {kind: prop, sprite: hu_inn_sign, label: "The Broken Yoke", "on": ","}
+    "舩": {kind: prop, sprite: hu_inn_sign, label: "The Broken Yoke", "on": ",", lift: -5}
     "航": {kind: prop, sprite: ii_chapel, label: "The Wayfarers' Chapel", "on": ","}
     "舫": {kind: enter, location: wayfarers_chapel, label: "The Wayfarers' Chapel", "on": ",", town: iitanii}
-    "般": {kind: prop, sprite: hu_votive, label: "The Wayfarers' Chapel", "on": ","}
+    "般": {kind: prop, sprite: hu_votive, label: "The Wayfarers' Chapel", "on": ",", lift: -5}
     "舭": {kind: prop, sprite: ii_house_s, label: "A house", "on": ","}
     "舰": {kind: npc, npc: iitanii_05_naarm, label: "Naarm, chaplain of the watch", "on": ","}
     "舳": {kind: npc, npc: iitanii_20_sarmlo, label: "Sarmlo, townsfolk", "on": ","}
@@ -4347,7 +4347,7 @@ bz_5_3:
     "艈": {kind: prop, sprite: none, label: "The Frontier Post", "on": ","}
     "艋": {kind: prop, sprite: ii_hall, label: "The Frontier Post", "on": ","}
     "艌": {kind: enter, location: frontier_post, label: "The Frontier Post", "on": ",", town: iitanii}
-    "艍": {kind: prop, sprite: hu_notice, label: "The Frontier Post", "on": ","}
+    "艍": {kind: prop, sprite: hu_notice, label: "The Frontier Post", "on": ",", lift: -5}
     "艎": {kind: prop, sprite: ii_house_m, label: "A house", "on": ","}
     "舜": {kind: prop, sprite: ii_house_m_2, label: "A house", "on": ","}
     "艐": {kind: npc, npc: iitanii_22_eskha, label: "Eskha, tributary", "on": ","}
@@ -5647,10 +5647,10 @@ bz_6_1:
     "訋": {kind: prop, sprite: fr_nets, label: "Nets at the harbour", "on": "░"}
     "訌": {kind: prop, sprite: mu_hall, label: "The Baths", "on": "░"}
     "訍": {kind: enter, location: muulautlu_temple, label: "The Baths", "on": "░", town: muulautlu}
-    "討": {kind: prop, sprite: hu_votive, label: "The Baths", "on": "░"}
+    "討": {kind: prop, sprite: hu_votive, label: "The Baths", "on": "░", lift: -5}
     "訏": {kind: prop, sprite: mu_office, label: "The Scribes' Steps", "on": "░"}
     "訐": {kind: enter, location: muulautlu_market, label: "The Scribes' Steps", "on": "░", town: muulautlu}
-    "訑": {kind: prop, sprite: hu_stall_red, label: "The Scribes' Steps", "on": "░"}
+    "訑": {kind: prop, sprite: hu_stall_red, label: "The Scribes' Steps", "on": "░", lift: -5}
     "訒": {kind: prop, sprite: mu_hall_l, label: "The House of the Tongue", "on": "░"}
     "訔": {kind: npc, npc: muulautlu_08_erga, label: "Erga, bather", "on": "░"}
     "訕": {kind: prop, sprite: sa_ink_banner, label: "A black ink-banner", "on": "░"}
@@ -5663,11 +5663,11 @@ bz_6_1:
     "訢": {kind: npc, npc: muulautlu_12_arolo, label: "Arolo, townsfolk", "on": "░"}
     "訦": {kind: prop, sprite: mu_hall_l, label: "The Ledger Hall", "on": "░"}
     "訧": {kind: enter, location: ancestors_wall, label: "The Ledger Hall", "on": "░", town: muulautlu}
-    "訨": {kind: prop, sprite: hu_notice, label: "The Ledger Hall", "on": "░"}
+    "訨": {kind: prop, sprite: hu_notice, label: "The Ledger Hall", "on": "░", lift: -5}
     "訩": {kind: prop, sprite: mu_house_s_2, label: "A thick-walled sandstone house under a low dome", "on": "░"}
     "訪": {kind: prop, sprite: mu_inn, label: "The Long Hall", "on": "░"}
     "訫": {kind: enter, location: muulautlu_inn, label: "The Long Hall", "on": "░", town: muulautlu}
-    "訬": {kind: prop, sprite: hu_inn_sign, label: "The Long Hall", "on": "░"}
+    "訬": {kind: prop, sprite: hu_inn_sign, label: "The Long Hall", "on": "░", lift: -5}
     "ŧ": {kind: monster, encounter: herd1, label: "Guar grazing", "on": "∵"}
     "ɨ": {kind: prop, scatter: true, sprite: drygrass, solid: false, label: "Dry grass", "on": "░"}
     "ƥ": {kind: prop, scatter: true, sprite: drygrass, solid: false, label: "Dry grass", "on": ","}
@@ -5816,7 +5816,7 @@ bz_6_2:
     "訠": {kind: prop, sprite: none, label: "The Gate Tower", "on": "░"}
     "訣": {kind: prop, sprite: mu_office, label: "The Gate Tower", "on": "░"}
     "訤": {kind: enter, location: muulautlu_yard, label: "The Gate Tower", "on": "░", town: muulautlu}
-    "訥": {kind: prop, sprite: hu_training, label: "The Gate Tower", "on": "░"}
+    "訥": {kind: prop, sprite: hu_training, label: "The Gate Tower", "on": "░", lift: -5}
     "ŧ": {kind: monster, encounter: herd1, label: "Eolambia grazing", "on": "∵"}
     "ɨ": {kind: prop, scatter: true, sprite: grass_tuft, solid: false, label: "Long grass", "on": "∴"}
     "ƥ": {kind: prop, scatter: true, sprite: grass_tuft, solid: false, label: "Long grass", "on": ","}
@@ -6876,7 +6876,7 @@ bz_6_10:
     "谂": {kind: prop, sprite: fr_reed_bundles, label: "A floating reed garden", "on": ","}
     "调": {kind: prop, sprite: ix_hall, label: "The Muster Yard", "on": ","}
     "谄": {kind: enter, location: ixiumu_yard, label: "The Muster Yard", "on": ",", town: ixiumu}
-    "谅": {kind: prop, sprite: hu_training, label: "The Muster Yard", "on": ","}
+    "谅": {kind: prop, sprite: hu_training, label: "The Muster Yard", "on": ",", lift: -5}
     "谆": {kind: prop, sprite: ix_house_s, label: "A house on piles", "on": ","}
     "谇": {kind: prop, sprite: ix_house_s_1, label: "A house on piles", "on": ","}
     "谈": {kind: prop, sprite: none, label: "The castle of fourteen castles", "on": "∷"}
@@ -6897,10 +6897,10 @@ bz_6_10:
     "谚": {kind: prop, sprite: none, label: "The Hall of Ancestors", "on": ","}
     "谛": {kind: prop, sprite: ix_shrine, label: "The Hall of Ancestors", "on": ","}
     "谜": {kind: enter, location: ixiumu_temple, label: "The Hall of Ancestors", "on": ",", town: ixiumu}
-    "谝": {kind: prop, sprite: hu_votive, label: "The Hall of Ancestors", "on": ","}
+    "谝": {kind: prop, sprite: hu_votive, label: "The Hall of Ancestors", "on": ",", lift: -5}
     "谞": {kind: prop, sprite: ix_hall, label: "The Salt Market", "on": ","}
     "谟": {kind: enter, location: ixiumu_market, label: "The Salt Market", "on": ",", town: ixiumu}
-    "谠": {kind: prop, sprite: hu_stall_red, label: "The Salt Market", "on": ","}
+    "谠": {kind: prop, sprite: hu_stall_red, label: "The Salt Market", "on": ",", lift: -5}
     "谡": {kind: prop, sprite: none, label: "A gate tower", "on": ","}
     "谢": {kind: prop, sprite: ix_wall_h_l, label: "The castle of fourteen castles", "on": ","}
     "谣": {kind: prop, sprite: ix_tower, label: "A gate tower", "on": ","}
@@ -7285,13 +7285,13 @@ bz_7_2:
     "蘆": {kind: prop, sprite: hu_firewood, "on": ","}
     "蘇": {kind: prop, sprite: ed_hall, label: "The Horse Fair", "on": ","}
     "蘈": {kind: enter, location: edhavab_yard, label: "The Horse Fair", "on": ",", town: edhavab}
-    "蘉": {kind: prop, sprite: hu_training, label: "The Horse Fair", "on": ","}
+    "蘉": {kind: prop, sprite: hu_training, label: "The Horse Fair", "on": ",", lift: -5}
     "蘊": {kind: prop, sprite: ed_house_s_1, label: "A round house under felt and turf", "on": ","}
     "蘋": {kind: prop, sprite: ed_house_m, label: "A round house under felt and turf", "on": ","}
     "蘌": {kind: prop, sprite: ed_house_m_2, label: "A round house under felt and turf", "on": ","}
     "蘍": {kind: prop, sprite: ed_shrine, label: "The Voices' Chapel", "on": ","}
     "蘎": {kind: enter, location: edhavab_temple, label: "The Voices' Chapel", "on": ",", town: edhavab}
-    "蘏": {kind: prop, sprite: hu_votive, label: "The Voices' Chapel", "on": ","}
+    "蘏": {kind: prop, sprite: hu_votive, label: "The Voices' Chapel", "on": ",", lift: -5}
     "蘐": {kind: prop, sprite: ed_house_s_2, label: "A round house under felt and turf", "on": ","}
     "蘑": {kind: npc, npc: edhavab_07_marri, label: "Marri, rider", "on": ","}
     "蘒": {kind: npc, npc: edhavab_08_betirm, label: "Betirm, rider", "on": ","}
@@ -7307,7 +7307,7 @@ bz_7_2:
     "蘜": {kind: prop, sprite: ed_house_m_2, label: "The First Speaker's house, cut into the wall", "on": ","}
     "蘝": {kind: prop, sprite: ed_hall, label: "The Glass Kilns", "on": ","}
     "蘞": {kind: enter, location: edhavab_market, label: "The Glass Kilns", "on": ",", town: edhavab}
-    "蘟": {kind: prop, sprite: hu_stall_red, label: "The Glass Kilns", "on": ","}
+    "蘟": {kind: prop, sprite: hu_stall_red, label: "The Glass Kilns", "on": ",", lift: -5}
     "蘠": {kind: npc, npc: edhavab_10_buawa, label: "Buawa, foundation elder", "on": ","}
     "蘡": {kind: npc, npc: edhavab_02_naarlo, label: "Naarlo, glassblower", services: {place: edhavab, location: edhavab_market}, "on": ","}
     "蘢": {kind: prop, sprite: lz_brazier, label: "A glass kiln, smoking", "on": ","}
@@ -7332,11 +7332,11 @@ bz_7_2:
     "蘵": {kind: prop, sprite: none, label: "The Quorum", "on": ","}
     "蘶": {kind: prop, sprite: ed_office, label: "The Writing House", "on": ","}
     "蘷": {kind: enter, location: council_hall, label: "The Writing House", "on": ",", town: edhavab}
-    "蘸": {kind: prop, sprite: hu_notice, label: "The Writing House", "on": ","}
+    "蘸": {kind: prop, sprite: hu_notice, label: "The Writing House", "on": ",", lift: -5}
     "蘹": {kind: prop, sprite: ed_hall, label: "The House of Rememberers", "on": ","}
     "蘺": {kind: prop, sprite: ed_inn, label: "The Quorum", "on": ","}
     "蘻": {kind: enter, location: edhavab_inn, label: "The Quorum", "on": ",", town: edhavab}
-    "蘼": {kind: prop, sprite: hu_inn_sign, label: "The Quorum", "on": ","}
+    "蘼": {kind: prop, sprite: hu_inn_sign, label: "The Quorum", "on": ",", lift: -5}
     "ա": {kind: prop, sprite: cottage, label: "A house", "on": ","}
     "ᛋ": {kind: monster, encounter: ng_looters, label: "The looters' camp", "on": "∾"}
     "ŧ": {kind: monster, encounter: herd1, label: "Guar grazing", "on": "∵"}
@@ -8517,12 +8517,12 @@ bz_7_10:
     "谭": {kind: prop, sprite: fr_lantern_post, label: "A floating lamp", "on": ","}
     "谮": {kind: prop, sprite: ix_inn, label: "The Dry Quay", "on": ","}
     "谯": {kind: enter, location: ixiumu_inn, label: "The Dry Quay", "on": ",", town: ixiumu}
-    "谰": {kind: prop, sprite: hu_inn_sign, label: "The Dry Quay", "on": ","}
+    "谰": {kind: prop, sprite: hu_inn_sign, label: "The Dry Quay", "on": ",", lift: -5}
     "谱": {kind: prop, sprite: none, label: "The Assay's Lake Office", "on": ","}
     "谲": {kind: prop, sprite: fr_barge, label: "A reed-ship in the harbour", "on": "="}
     "谳": {kind: prop, sprite: ix_office, label: "The Assay's Lake Office", "on": ","}
     "谴": {kind: enter, location: net_house, label: "The Assay's Lake Office", "on": ",", town: ixiumu}
-    "谵": {kind: prop, sprite: hu_notice, label: "The Assay's Lake Office", "on": ","}
+    "谵": {kind: prop, sprite: hu_notice, label: "The Assay's Lake Office", "on": ",", lift: -5}
     "l": {kind: look, label: "A gnoll lookout cairn on the ridge", text: "A stone cairn on the ridge. From here you can see the whole road, the toll-house, the Narrows, every bend. The grass is flat where somebody sits.", "on": ","}
     "r": {kind: prop, sprite: hu_fish_rack, label: "Drying racks: hides, sinew, tallow", "on": ","}
     "o": {kind: prop, sprite: entry_gnoll_burrows, label: "A burrow mouth (a short tunnel)", "on": ","}
@@ -9604,7 +9604,7 @@ bz_8_8:
     "耜": {kind: prop, sprite: is_keep, label: "The Prince's Yard", "on": ","}
     "耔": {kind: prop, sprite: none, label: "The Prince's Yard", "on": ","}
     "耝": {kind: enter, location: princes_yard, label: "The Prince's Yard", "on": ",", town: isdi}
-    "耞": {kind: prop, sprite: hu_training, label: "The Prince's Yard", "on": ","}
+    "耞": {kind: prop, sprite: hu_training, label: "The Prince's Yard", "on": ",", lift: -5}
     "耟": {kind: npc, npc: isdi_10_javar, label: "Javar, man-at-arms", "on": ","}
     "耠": {kind: prop, sprite: is_keep, label: "The Spearhouse", "on": ","}
     "耕": {kind: prop, sprite: none, label: "The Spearhouse", "on": ","}
@@ -9630,12 +9630,12 @@ bz_8_8:
     "耱": {kind: prop, sprite: none, label: "A smithy", "on": ","}
     "耲": {kind: prop, sprite: is_cathedral, label: "Cathedral of Light", "on": ","}
     "耳": {kind: enter, location: cathedral, label: "Cathedral of Light", "on": ",", town: isdi}
-    "耴": {kind: prop, sprite: hu_votive, label: "Cathedral of Light", "on": ","}
+    "耴": {kind: prop, sprite: hu_votive, label: "Cathedral of Light", "on": ",", lift: -5}
     "耙": {kind: prop, sprite: is_house_s_3, label: "A house", "on": ","}
     "耵": {kind: prop, sprite: is_house_m_3, label: "A house", "on": ","}
     "耶": {kind: prop, sprite: is_smithy, label: "The Ironworks", "on": ","}
     "耷": {kind: enter, location: ironworks, label: "The Ironworks", "on": ",", town: isdi}
-    "耸": {kind: prop, sprite: hu_stall_red, label: "The Ironworks", "on": ","}
+    "耸": {kind: prop, sprite: hu_stall_red, label: "The Ironworks", "on": ",", lift: -5}
     "耛": {kind: prop, sprite: is_shed, label: "A storehouse", "on": ","}
     "耹": {kind: prop, sprite: is_smithy, label: "A smithy", "on": ","}
     "耺": {kind: npc, npc: isdi_12_ensh, label: "Ensh, smith", "on": ","}
@@ -9649,7 +9649,7 @@ bz_8_8:
     "聁": {kind: prop, sprite: is_house_m, label: "A house", "on": ","}
     "聂": {kind: prop, sprite: is_hall, label: "The Bazaar", "on": ","}
     "聃": {kind: enter, location: bazaar, label: "The Bazaar", "on": ",", town: isdi}
-    "聄": {kind: prop, sprite: hu_stall_red, label: "The Bazaar", "on": ","}
+    "聄": {kind: prop, sprite: hu_stall_red, label: "The Bazaar", "on": ",", lift: -5}
     "聅": {kind: prop, sprite: is_shed_l, label: "A warehouse", "on": ","}
     "聆": {kind: prop, sprite: is_house_l_1, label: "A house", "on": ","}
     "耚": {kind: prop, sprite: is_house_l_2, label: "A house", "on": ","}
@@ -9671,10 +9671,10 @@ bz_8_8:
     "聕": {kind: prop, sprite: is_office, label: "The Counting House", "on": ","}
     "聖": {kind: prop, sprite: is_inn, label: "The Iron Crown", "on": ","}
     "聗": {kind: enter, location: iron_crown, label: "The Iron Crown", "on": ",", town: isdi}
-    "聘": {kind: prop, sprite: hu_inn_sign, label: "The Iron Crown", "on": ","}
+    "聘": {kind: prop, sprite: hu_inn_sign, label: "The Iron Crown", "on": ",", lift: -5}
     "聙": {kind: prop, sprite: is_hall, label: "The Barracks", "on": ","}
     "聚": {kind: enter, location: barracks, label: "The Barracks", "on": ",", town: isdi}
-    "聛": {kind: prop, sprite: hu_notice, label: "The Barracks", "on": ","}
+    "聛": {kind: prop, sprite: hu_notice, label: "The Barracks", "on": ",", lift: -5}
     "聜": {kind: npc, npc: isdi_19_besh, label: "Besh, townsfolk", "on": ","}
     "聝": {kind: npc, npc: isdi_17_naarme, label: "Naarme, townsfolk", "on": ","}
     "聞": {kind: npc, npc: isdi_16_mirzil, label: "Mirzil, townsfolk", "on": ","}
@@ -10487,7 +10487,7 @@ bz_9_5:
     "踐": {kind: prop, sprite: none, label: "The Charter Hall", "on": ","}
     "踒": {kind: prop, sprite: mo_hall, label: "The Barracks", "on": ","}
     "踓": {kind: enter, location: moelra_yard, label: "The Barracks", "on": ",", town: moelra}
-    "踔": {kind: prop, sprite: hu_training, label: "The Barracks", "on": ","}
+    "踔": {kind: prop, sprite: hu_training, label: "The Barracks", "on": ",", lift: -5}
     "踕": {kind: prop, sprite: mo_belltower, label: "The Bell Tower of Hours", "on": ","}
     "踖": {kind: prop, sprite: mo_hall, label: "The Charter Hall", "on": ","}
     "踘": {kind: npc, npc: moelra_05_jomemu, label: "Jomemu, garrison soldier", "on": ","}
@@ -10505,7 +10505,7 @@ bz_9_5:
     "踦": {kind: prop, sprite: mo_shanty, label: "A shanty of the Strand", "on": ","}
     "踧": {kind: prop, sprite: mo_hall, label: "The Chapel of the Clearing", "on": ","}
     "踨": {kind: enter, location: moelra_temple, label: "The Chapel of the Clearing", "on": ",", town: moelra}
-    "踩": {kind: prop, sprite: hu_votive, label: "The Chapel of the Clearing", "on": ","}
+    "踩": {kind: prop, sprite: hu_votive, label: "The Chapel of the Clearing", "on": ",", lift: -5}
     "踪": {kind: prop, sprite: mo_hall, label: "The Governor's Palace", "on": ","}
     "踫": {kind: enter, location: governors_post, label: "The Governor's Palace", "on": ",", town: moelra}
     "踰": {kind: prop, sprite: none, label: "The Salt Street Bank", "on": ","}
@@ -10514,7 +10514,7 @@ bz_9_5:
     "踳": {kind: prop, sprite: hu_fish_rack, "on": ","}
     "踴": {kind: prop, sprite: mo_hall_s, label: "The Salt Street Bank", "on": ","}
     "踵": {kind: enter, location: moelra_market, label: "The Salt Street Bank", "on": ",", town: moelra}
-    "踶": {kind: prop, sprite: hu_stall_red, label: "The Salt Street Bank", "on": ","}
+    "踶": {kind: prop, sprite: hu_stall_red, label: "The Salt Street Bank", "on": ",", lift: -5}
     "踷": {kind: prop, sprite: mo_office, label: "The Gate House", "on": ","}
     "踸": {kind: prop, sprite: mo_hall_s, label: "The Grant Hall", "on": ","}
     "踺": {kind: npc, npc: moelra_02_sheleh, label: "Sheleh, banker", services: {place: moelra, location: moelra_market}, "on": ","}
@@ -10678,10 +10678,10 @@ bz_9_6:
     "踝": {kind: prop, sprite: none, label: "The Governor's Palace", "on": ","}
     "踠": {kind: prop, sprite: none, label: "The Governor's Table", "on": ","}
     "踡": {kind: prop, sprite: none, label: "A shanty of the Strand", "on": ","}
-    "踬": {kind: prop, sprite: hu_notice, label: "The Governor's Palace", "on": ","}
+    "踬": {kind: prop, sprite: hu_notice, label: "The Governor's Palace", "on": ",", lift: -5}
     "踭": {kind: prop, sprite: mo_inn, label: "The Governor's Table", "on": ","}
     "踮": {kind: enter, location: moelra_inn, label: "The Governor's Table", "on": ",", town: moelra}
-    "踯": {kind: prop, sprite: hu_inn_sign, label: "The Governor's Table", "on": ","}
+    "踯": {kind: prop, sprite: hu_inn_sign, label: "The Governor's Table", "on": ",", lift: -5}
     "踥": {kind: prop, sprite: mo_shanty_1, label: "A shanty of the Strand", "on": ","}
     "踲": {kind: prop, sprite: none, label: "The Grant Hall", "on": ","}
     "踹": {kind: prop, sprite: mo_house_m, label: "A whitewashed house behind a colonnade", "on": ","}

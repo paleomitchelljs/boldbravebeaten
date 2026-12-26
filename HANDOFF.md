@@ -28,7 +28,7 @@ HANDOFF-to-2026-11-29.md (git history).
 0c. Info dumps (the user, 2026-12-26; CLAUDE.md Rules): done. Start map, hero blurbs on hover, entry and building lines
    only what is seen, Standing only who is met (`Factions.known`). Wait on P27. New place or building `blurb`: DATA.md.
 0. Art revision (`docs/world/ART-REVISION.md`, State; the user 2026-12-26: ≤ 2500, stop at balance 7500, no character or NPC
-   sprites): ground, cliffs and Isdi's pilot done, 922 spent. The user's notes on Isdi's doors are in (about 50 x 76 px, nothing in a doorway: `ART-REVISION.md` door rule). Wait on P28 for the go-ahead. Then the roll-out, a town at a
+   sprites): ground, cliffs and Isdi's pilot done, 922 spent. The user's notes on Isdi's doors are in (size, markers, windows, cut chimneys: `ART-REVISION.md` door rules). Wait on P28 for the go-ahead. Then the roll-out, a town at a
    time: launch its wall set and building pictures from `assets/wip/rev/sets.json` (copy the `is-*` and `wall-isdi` entries), add
    them to `pictures` and `wallset` in `assets/world/cities.yaml`, then citygen, buildings.py, worldgen, `artshots-pw.js`.
    Free meanwhile: T3 (sites stand on the plan's ground), T4 (region leftovers), clean sheets for reedbed, mangrove, rocks, glass.
