@@ -129,6 +129,16 @@ function build(id, T) {
     }
   }
 
+  // A square of open ground all round every building: none against a wall, or against its neighbour (the user, 2026-12-26).
+  // Gate towers are the wall's own.
+  const wallSq = new Set(), builtSq = new Set();
+  const touches = (x, bottom, w, h) => {
+    const top = bottom - h + 1, hit = (xx, y) => wallSq.has(xx + ',' + y) ? 'a wall' : builtSq.has(xx + ',' + y) ? 'a building' : null;
+    for (let y = top; y <= bottom; y++) for (const xx of [x - 1, x + w]) { const k = hit(xx, y); if (k) return `${k} at ${xx},${y}`; }
+    for (let xx = x; xx < x + w; xx++) for (const y of [top - 1, bottom + 1]) { const k = hit(xx, y); if (k) return `${k} at ${xx},${y}`; }
+    return null;
+  };
+
   // A building: its squares from (x, bottom) up, its picture on the bottom-left square, its door in the bottom row.
   const placed = [];
   function building(type, x, bottom, extra) {
@@ -137,15 +147,20 @@ function build(id, T) {
     const h = t.d + 2, door = t.door || 'single';
     const label = (extra && extra.label) || t.label || type;
     for (let y = bottom - h + 1; y <= bottom; y++) for (let xx = x; xx < x + t.w; xx++) if (!free(xx, y)) return null;
+    const part = !!(extra && extra.wall);
+    if (!part) { const t2 = touches(x, bottom, t.w, h); if (t2) { if (extra && extra.at) throw new Error(`${id}: ${type} at ${extra.at} touches ${t2}`); return null; } }
     const cols = door === 'none' ? [] : door === 'double' ? [x + Math.floor(t.w / 2) - 1, x + Math.floor(t.w / 2)] : [x + Math.floor(t.w / 2)];
     const loc = extra && extra.location;
     const locDef = loc && (town.locations || []).find((l) => l.id === loc);
     if (loc && !locDef) throw new Error(`${id}: location "${loc}" is not in places.yaml`);
     const name = locDef ? locDef.name : label;
-    for (let y = bottom - h + 1; y <= bottom; y++) for (let xx = x; xx < x + t.w; xx++) put(xx, y, { kind: 'prop', sprite: 'none', label: name });
+    for (let y = bottom - h + 1; y <= bottom; y++) for (let xx = x; xx < x + t.w; xx++) put(xx, y, { kind: 'prop', sprite: 'none', label: name }), (part ? wallSq : builtSq).add(xx + ',' + y);
     // Houses of one type come in `variants` (a roof a shade darker, lighter, warmer), picked at random.
     // `pictures`: one whole picture each (cities.yaml `pictures`), in place of the kit.
-    const v = t.pictures ? r.int(t.pictures.length) : t.variants ? r.int(t.variants) : 0;
+    // Never the picture of the house before it in the row: three alike side by side look stamped.
+    let v = t.pictures ? r.int(t.pictures.length) : t.variants ? r.int(t.variants) : 0;
+    const near = placed.filter((b) => b.bottom === bottom && x - (b.x + b.w) < 5 && x > b.x).pop();
+    if (t.pictures && t.pictures.length > 1 && near && near.picture === t.pictures[v]) v = (v + 1) % t.pictures.length;
     const spr = sprite(type) + (v ? '_' + v : '');
     put(x, bottom, { kind: 'prop', sprite: spr, label: name });
     for (const c of cols) {
@@ -159,7 +174,7 @@ function build(id, T) {
     if (t.pictures) want[spr].picture = t.pictures[v];
     if (t.of) want[spr].of = t.of;   // `tower`, `keep`: built of the kit's wall set (tools/wallcut.py)
     if (t.storeys > 1) want[spr].storeys = t.storeys;   // ART-IMPROVEMENT.md C3: a taller front wall
-    placed.push({ type, x, bottom, w: t.w, h, location: loc || null });
+    placed.push({ type, picture: t.pictures && t.pictures[v], x, bottom, w: t.w, h, location: loc || null });
     return true;
   }
 
@@ -182,10 +197,12 @@ function build(id, T) {
         const s = cut ? cutPiece(x, l, rr) : l && rr ? 'wall_h_m' : l ? 'wall_h_l' : rr ? 'wall_h_r' : 'wall_h_m';
         put(x, ay, { kind: 'prop', sprite: 'none', label }); put(x, ay + 1, { kind: 'prop', sprite: 'none', label });
         put(x, ay + 2, { kind: 'prop', sprite: kitOf(s), label });
+        for (let k = 0; k < 3; k++) wallSq.add(x + ',' + (ay + k));
       }
     } else {
       for (let y = ay; y <= by; y++) {
         if (inGap(y)) { set(ax, y, T.ground || '.'); continue; }
+        wallSq.add(ax + ',' + y);
         put(ax, y, { kind: 'prop', sprite: kitOf((y === ay && !(cut && (T.walls || []).some((q) => q.from[1] === q.to[1] && q.from[1] === ay - 3 && q.from[0] <= ax && q.to[0] >= ax))) || inGap(y - 1) ? 'wall_v_n' : 'wall_v_m'), label });
       }
     }
@@ -194,7 +211,7 @@ function build(id, T) {
       const tw = T.types[wl.towers].w;
       for (const x of [a - tw, b + 1]) {
         for (let y = ay - 1; y <= ay + 2; y++) for (let xx = x; xx < x + tw; xx++) mark[y][xx] = null;
-        building(wl.towers, x, ay + 2, { label: 'A gate tower' });
+        building(wl.towers, x, ay + 2, { label: 'A gate tower', wall: true });
       }
     }
   }

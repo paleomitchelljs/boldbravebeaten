@@ -194,7 +194,7 @@
   // above, then any tileset's (art drawn at its own cell size, so a 64-px tileset's well is as wide as a square).
   let placeTs = null;
   function propDef(key) {
-    const fromTs = (id) => { const ts = Tilemap.tileset(id), p = ts && ts.props[key]; const k = ((G.Content.world.tilesets[id] || {}).propScale || {})[key] || 1; return p ? [ts.dir + p[0], p[1], p[2], p[3], p[4], k * T / ts.cell, p[5], p[6], p[7], p[8]] : null; };
+    const fromTs = (id) => { const ts = Tilemap.tileset(id), p = ts && ts.props[key]; const k = ((G.Content.world.tilesets[id] || {}).propScale || {})[key] || 1; return p ? [ts.dir + p[0], p[1], p[2], p[3], p[4], k * T / ts.cell, p[5], p[6], p[7], p[8], p[9], p[10]] : null; };
     const own = placeTs && fromTs(placeTs);
     if (own) return own;
     if (PROPS[key]) return PROPS[key];
@@ -221,17 +221,20 @@
     // `w` wide, played at fps; `phase` staggers props of one kind so they don't move in step.
     const sx = p[8] > 1 ? p[1] + (Math.floor(clockNow() * (p[9] || 8) / 1000 + (opts.phase || 0)) % p[8]) * p[3] : p[1];
     // Ground shadows, one sun from the north-east (the user's critique, 2026-12-07): a building or wall piece (an offset
-    // prop over a square tall) casts a band south-west of its front wall, darkest at the base; a tall free prop (a tree,
+    // prop over a square tall) casts one south-west of its front wall, from its foot; a tall free prop (a tree,
     // a lamppost) a soft pool at its foot, set to the west; a short one (a boulder) a tight pool under it.
     const sq = T * S, hpx = p[4] * S * k;
     if (!opts.noShadow && opts.alpha == null && !opts.flipY) {
       if (p[6] != null && hpx > sq * 1.2) {
-        const L = Math.round(x - sq / 2 + p[6] * S * k), B = Math.round(y - sq + (p[7] + p[4]) * S * k), R = L + w;
-        const dx = sq * 0.3, dy = sq * 0.42;
-        ctx.fillStyle = 'rgba(12,16,26,0.26)';
-        ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(R, B); ctx.lineTo(R - dx, B + dy); ctx.lineTo(L - dx, B + dy); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(8,10,18,0.22)';
-        ctx.fillRect(L - 1, B, w + 2, Math.max(2, Math.round(sq * 0.1)));
+        // It starts under the wall's foot, darkest there, and fades out: a band of one shade a few pixels below the wall
+        // read as a gap, and the house as floating (the user, 2026-12-26).
+        const at = Math.round(x - sq / 2 + p[6] * S * k), B = Math.round(y - sq + (p[7] + p[4]) * S * k);
+        const L = at + (p[11] ? p[10] * S * k : 0), R = p[11] ? at + p[11] * S * k : at + w;
+        const up = 5 * S * k, dy = sq * 0.4, dx = sq * 0.22;
+        const g = ctx.createLinearGradient(0, B, 0, B + dy);
+        g.addColorStop(0, 'rgba(8,10,18,0.55)'); g.addColorStop(0.18, 'rgba(10,13,22,0.36)'); g.addColorStop(0.6, 'rgba(12,16,26,0.2)'); g.addColorStop(1, 'rgba(12,16,26,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(L, B - up); ctx.lineTo(R, B - up); ctx.lineTo(R, B); ctx.lineTo(R - dx, B + dy); ctx.lineTo(L - dx, B + dy); ctx.lineTo(L, B); ctx.closePath(); ctx.fill();
       } else if (p[6] == null && hpx > sq * 1.25) {
         ctx.fillStyle = 'rgba(12,16,26,0.24)';
         ctx.beginPath(); ctx.ellipse(x - sq * 0.22, y - sq * 0.04, Math.max(sq * 0.3, w * 0.42), sq * 0.17, 0, 0, Math.PI * 2); ctx.fill();

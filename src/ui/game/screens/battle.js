@@ -119,7 +119,7 @@
   function panPad(game) {
     const moved = !!game.ui.camAt;
     const b = (label, aria, dx, dy, cls) => h('button', { class: 'pan-btn ' + (cls || ''), type: 'button', 'aria-label': aria, title: aria, onclick: () => (dx || dy ? panBy(game, dx, dy) : recentre(game)) }, label);
-    return h('div', { class: 'pan-pad' + (moved ? ' off' : ''), role: 'group', 'aria-label': 'Move the view' },
+    return h('div', { class: 'pan-pad' + (moved ? ' off' : ''), role: 'group', 'aria-label': 'Move the view', ontouchend: UI.Bits.padTap },
       b('▲', 'Pan the view up (arrow key)', 0, -PAN_STEP, 'n'), b('◀', 'Pan the view left', -PAN_STEP, 0, 'w'),
       b('◎', 'Back to your hero (C)', 0, 0, 'c'), b('▶', 'Pan the view right', PAN_STEP, 0, 'e'), b('▼', 'Pan the view down', 0, PAN_STEP, 's'));
   }

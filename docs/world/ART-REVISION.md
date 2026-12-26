@@ -13,6 +13,10 @@ The user's rulings (2026-12-20):
 - Nothing stands in a doorway (the user, 2026-12-26). What a place is shows beside its door (`w1-layout.yaml` `doorSprites`), its foot
   on the ground about 20 px in front of the wall (`lift: -5`), never level with the wall's foot: that reads as floating.
 - At least 8 px of wall between a door with its frame and any window beside or over it (the user). `housepic.py`: `lift`, `move`.
+- Open ground, a square or more, round every building: never against a wall or another building (the user, 2026-12-26). `citygen.js`
+  skips such a spot for a filler house and stops with an error on one placed by hand. Two alike never stand side by side.
+- A building's shadow starts under its wall's foot, darkest there, as wide as the foot (the user: a gap reads as floating).
+  Its picture ends at the wall's foot: no step, no painted shadow (`foot:` in `pictures` cuts one).
 - No picture cut through a chimney, eave or lintel: crop only empty ground, `erase` what stands beside the building. Look at each
   made picture at 3x or more, whole, before it goes in.
 
@@ -21,7 +25,7 @@ The user's rulings (2026-12-20):
 ## State (2026-12-26)
 Any two dry grounds meet: each has a `clean` sheet, its own fill with a transparent outside, so no pair needs its own art
 (replaces G1-G3, T2, T6). Every ground has a cliff of its own rock. Isdi is the pilot for walls and buildings: **the user looks,
-then the roll-out** (7 wall materials, buildings by culture, village houses). 922 of 2500 spent.
+then the roll-out** (7 wall materials, buildings by culture, village houses). 924 of 2500 spent.
 
 ## Diagnosis (2026-12-20)
 Measured by one-off scripts over `data/outdoors.yaml` and the w1 sheets; T1 makes them a tool.
@@ -104,7 +108,7 @@ layer `tools/buildings.py` composes from kit textures plus a decor library.
 | B4 | Facade pass: bays by width; per bay a window or door from the library in a rhythm (ground floor different from upper); framing or quoins at corners; plinth band; grime gradient up from the base **Dropped (whole pictures).** | free |
 | B5 | Ground contact: soft shadow (`mapview.js` sun already), drip line, clutter by use (crates at a store, barrels at the inn, anvil at the smithy) | free |
 | B0 | Door rule audit: every kit doorway, closed-door art and landmark door ≥ the tallest hero sprite; list failures, re-roll in B3 **Done for Isdi (`housepic.py`).** | free |
-| B6 | Landmarks bespoke: temple, keep, hall, guild, market hall per walked city (3-6 each) as `create_map_object` up to 400x400, footprint in the plan **Isdi done: hall, cathedral, keep, office, inn; a shrine picture is ready but the layout places none.** | ~40 objects |
+| B6 | Landmarks bespoke: temple, keep, hall, guild, market hall per walked city (3-6 each) as `create_map_object` up to 400x400, footprint in the plan **Isdi done: hall, cathedral, keep, office, inn, shrine.** | ~40 objects |
 | B7 | Roof fade: a figure behind a building shows through (roof and wall alpha near the party, or an outline). Taller buildings need it (none now: `mapview.js`) | free |
 | B8 | Pilot Isdi (one street, inn square); shots beside `eqb1/isdi-in`; the user looks; then roll out by kit **Pilot built 2026-12-26; the user looks.** | free |
 
@@ -148,3 +152,4 @@ The user, 2026-12-26: ≤ 2500 (stop at balance 7500), no character or NPC sprit
 | 2026-12-26 | Isdi's doors (the user: too narrow, some too tall): 8 widened by more of their own planks, 2 only lowered, 5 new doors set in (`cities.yaml` `doors`, for any town), a new jettied house. PixelLab draws a door into a wall in its own style from a mask (`pxsets.js` `into`), but asked for a doorway alone it gives the width to the stonework | 36 | 6 views viewed |
 | 2026-12-26 | Isdi's doors 10-20% smaller (the user); in all 9 plan towns the marker in each doorway moved to the wall beside it; notice board, votive candles and training post for bounties, healers and trainers; Isdi's keeps are entered where their door is drawn | 6 | 9 views viewed |
 | 2026-12-26 | The user's third note: markers out on the ground in all 9 plan towns; wall between doors and windows (timber house, 2 cottages, smithy, cathedral); inn's chimney and smithy's eaves whole; seams mended on 7 more; hall's door a plain round arch | 0 | all 16 pictures at 3-6x, 7 views viewed |
+| 2026-12-26 | The user's fourth note: shadows from the wall's foot; no building against a wall or another in any of the 9 plan towns (7 re-laid by the rule, Moelra's streets moved a row); quick taps no longer zoom the page (`Bits.padTap`, `touch-action`). Also Isdi's shrine placed, its kings in stone (were the temple's lizard), Zhomelonga's buildings listed once | 2 | 12 views and a phone emulation viewed; zoom itself not tried on a phone |

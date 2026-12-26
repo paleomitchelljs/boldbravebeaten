@@ -574,7 +574,7 @@
   function walkPad(game) {
     const b = (label, aria, dir, cls) => h('button', { class: 'pan-btn ' + cls, type: 'button', 'aria-label': aria, title: aria, onclick: () => { if (dir == null) { stopWalk(game); interact(game); } else press(game, dir); } }, label);
     const on = !!game.ui.auto;
-    return h('div', { class: 'pan-pad walk-pad', role: 'group', 'aria-label': 'Walk' },
+    return h('div', { class: 'pan-pad walk-pad', role: 'group', 'aria-label': 'Walk', ontouchend: Bits.padTap },
       b('▲', 'North', 0, 'n'), b('◀', 'West', 3, 'w'), b('✋', 'Deal with what is in front', null, 'c'), b('▶', 'East', 1, 'e'), b('▼', 'South', 2, 's'),
       h('button', { class: 'pan-btn auto' + (on ? ' on' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': 'Auto move (R)', title: 'Auto move (R)', onclick: () => toggleAuto(game) }, 'Auto'));
   }

@@ -116,7 +116,30 @@
      62,
      -12
     ]
-   ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "08060a",
+     "8f8678",
+     "efe9dd",
+     "b5ab9b",
+     "b5ab9b",
+     "9a9082",
+     "08060a"
+    ],
+    "right": [
+     "08060a",
+     "6e6459",
+     "b5ab9b",
+     "b5ab9b",
+     "9a9082",
+     "8f8678",
+     "08060a"
+    ]
+   }
   },
   "panelled": {
    "src": "assets/wip/rev/objects/door-office-e.png",
@@ -286,6 +309,13 @@
    "d": 2,
    "door": "single",
    "variant": 0
+  },
+  "ed_shed_1": {
+   "kit": "freecities_earth",
+   "w": 4,
+   "d": 1,
+   "door": "single",
+   "variant": 1
   }
  }
 }

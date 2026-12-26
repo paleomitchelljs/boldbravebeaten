@@ -9,7 +9,7 @@
 #   mend: the same, once the door is in (seams), lift: n, liftband: [a, b], lintel: [x0, x1] (n rows more between the door and what is
 #   over it, from a band just above it; `lintel` when it is wider than the door), move: [[x0, x1, h0, h1, x, to_x0, a, b, n], ...]
 #   (a window taken away, wall as at column x in its place, and set at to_x0 with n columns fewer from a..b),
-#   hole: "rrggbb" (the wall's colour, for holes PixelLab left in it)}
+#   foot: n (n rows cut from its foot at the end: a step, so the walls stand on the ground), hole: "rrggbb" (the wall's colour, for holes PixelLab left in it)}
 # Nothing is cut through, and at least 8 px of wall lies between a door with its frame and any window (the user, 2026-12-26).
 # and `doors`, for any building: {src, crop: [x0, x1, h0, h1], rows: [[a, b, n], ...], cols: [[a, b, n], ...] (n lines more from a
 #   band, or fewer when negative), clear: [[x0, x1, h0, h1], ...], arch: {half, spring, crown, left, right} (cut to a pointed arch;
@@ -135,6 +135,7 @@ def picture(spec, doors=None, root='.', patched=True):
                 if not c[3]: continue
                 if c not in memo: h, li, sa = colorsys.rgb_to_hls(*[v / 255 for v in c[:3]]); memo[c] = tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, min(1, li * l), sa * s)) + (255,)
                 p[x, y] = memo[c]
+    if spec.get('foot'): im = im.crop((0, 0, im.width, im.height - spec['foot'])); im = im.crop(im.getbbox())
     return im, (d0 + d1) // 2
 if __name__ == '__main__':
     P = json.loads(os.popen("node -e \"require('./tests/load.js');const c=BBB.Yaml.parse(require('fs').readFileSync('assets/world/cities.yaml','utf8'));console.log(JSON.stringify([c.pictures,c.doors]))\"").read()); P, D = P; ns = sys.argv[2:] or list(P)

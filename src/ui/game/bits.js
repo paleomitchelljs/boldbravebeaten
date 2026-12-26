@@ -97,5 +97,27 @@
     return out.map((e) => e.sum ? `${e.n} ${e.text}` : e.n > 1 ? `${e.text} ×${e.n}` : e.text);
   }
 
-  UI.Bits = { checkText, placeWords, topBar, partyStrip, logPanel, itemLine, goodLine, tally, toggleCleanMap };
+  // ---- Taps on a phone (the user, 2026-12-26: quick taps on the pad zoomed the page) ----------------------------------
+  // A pad's tap is taken when the finger lifts, so the browser never sees the two quick taps it zooms on. A finger slid
+  // off the button before lifting is no tap.
+  function padTap(e) {
+    e.preventDefault();
+    const t = e.changedTouches && e.changedTouches[0], b = e.target.closest && e.target.closest('button');
+    if (!b || b.disabled) return;
+    const under = t && document.elementFromPoint ? document.elementFromPoint(t.clientX, t.clientY) : b;
+    const at = under && under.closest && under.closest('button');
+    // A step may have redrawn the pad under the finger: the same button, drawn again, is the one tapped.
+    if (at && at.getAttribute('aria-label') === b.getAttribute('aria-label')) at.click();
+  }
+  // Two thumbs on the map are no pinch either, while walking or fighting (Safari's gesture event; css `touch-action` does
+  // the rest). A page already zoomed may still be pinched back; so may any menu.
+  if (typeof document !== 'undefined' && document.addEventListener && !UI._noPinch) {
+    UI._noPinch = true;
+    document.addEventListener('gesturestart', (e) => {
+      const g = UI.Game, v = typeof window !== 'undefined' && window.visualViewport;
+      if (g && !g.overlay && (g.screen === 'explore' || g.screen === 'battle') && !(v && v.scale > 1.01)) e.preventDefault();
+    }, { passive: false });
+  }
+
+  UI.Bits = { padTap, checkText, placeWords, topBar, partyStrip, logPanel, itemLine, goodLine, tally, toggleCleanMap };
 })(globalThis.BBB);

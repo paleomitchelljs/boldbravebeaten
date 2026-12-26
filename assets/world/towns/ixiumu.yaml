@@ -19,29 +19,29 @@ rows:
   - "~~~~谁谁谁··=~~谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈~~=谁谁谁··~~~~"
   - "~~~~谁谁谁··=~~谉谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谈谉~~=谁谁谁··~~~~"
   - "~~~~谊谁谁··=~~谋谌谌谌谌谌谌谌谌谌谌谌谌谌谌谌谌谌谌谋~~=谆谁谁··~~~~"
-  - "~~~~·····=~~谋·谍····谎···········谋~~=·····~~~~"
-  - "~~~~谏····=~~谋·谐谐谐谐谐谐谐···谑谑谑谑··谒谋~~=·····~~~~"
-  - "~~~~·谓···=~~谋·谐谐谐谐谐谐谐···谑谑谑谑···谋~~=·····~~~~"
-  - "~~~~·····=~~谋·谐谐谐谐谐谐谐···谑谑谑谑···谋~~=·····~~~~"
-  - "~~~~·····=~~谋·谐谐谐谐谐谐谐···谔谑谑谑···谋~~=·····~~~~"
-  - "~~~~·····=~~谋·谕谐谐谐谐谐谐·······谖谗·谋~~=·····~~~~"
-  - "~~~~·····=~~谋·谘··············谘·谋~~=·····~~~~"
-  - "~~~~·····=~~谋······~~~~·谙谙谙谙谙谙·谋~~=·····~~~~"
+  - "~~~~·····=~~谋·谍····谎·······谏···谋~~=·····~~~~"
+  - "~~~~谐····=~~谋·谑谑谑谑谑谑谑···谒谒谒谒···谋~~=·····~~~~"
+  - "~~~~·谓···=~~谋·谑谑谑谑谑谑谑···谒谒谒谒···谋~~=·····~~~~"
+  - "~~~~·····=~~谋·谑谑谑谑谑谑谑···谒谒谒谒···谋~~=·····~~~~"
+  - "~~~~·····=~~谋·谑谑谑谑谑谑谑···谔谒谒谒···谋~~=·····~~~~"
+  - "~~~~·····=~~谋·谕谑谑谑谑谑谑·······谖谗谘谋~~=·····~~~~"
+  - "~~~~·····=~~谋·谗·········谙谙谙谙谙谙·谋~~=·····~~~~"
   - "~~~~·····=~~谋·谚谚谚谚·~~~~·谙谙谙谙谙谙·谋~~=·····~~~~"
   - "~~~~·····=~~谋·谚谚谚谚·~~~~·谙谙谙谙谙谙·谋~~=·····~~~~"
-  - "~~~~·····=~~谋·谛谜谜谝······谞谙谟谟谠谙·谋~~=·····~~~~"
+  - "~~~~·····=~~谋·谛谜谜谝·~~~~·谞谙谟谟谠谙·谋~~=·····~~~~"
+  - "~~~~·····=~~谋··················谋~~=·····~~~~"
   - "~~~~·····=~~谋·····谡谡·++·谡谡·····谋~~=·····~~~~"
   - "~~~~谁谁谁··=~~谈谈谈谈谈谈谡谡·++·谡谡谈谈谈谈谈谈~~=谁谁谁··~~~~"
   - "~~~~谁谁谁··=~~谈谈谈谈谈谈谡谡·++·谡谡谈谈谈谈谈谈~~=谁谁谁··~~~~"
   - "~~~~谁谁谁··=~~谢谌谌谌谌谌谣谡·++·谣谡谌谌谌谌谌谤~~=谁谁谁··~~~~"
   - "~~~~谆谁谁··=~~····谥····++····谥····~~=谆谁谁··~~~~"
-  - "~~~~·····=~~~~~~~~~~~==~~~~~~~~~~~=·····~~~~"
+  - "~~~~·····=~~~~~~~~~~~==~~~~~~~~~~~++++++=+=~"
   - "~~~~~~~~~+===========++===========+======+=~"
-  - "~~~~~~~~~·····谦···谧········谨·谩·~~~=======+=~"
+  - "~~~~~~~~~·谦···············谧谨谩··~~谪谪谪谪谪谪··++·"
   - "~~~~~~~~~······················~~谪谪谪谪谪谪··++·"
   - "~~~~~~~~~······················~~谪谪谪谪谪谪谫·++·"
-  - "~~~~~~~~~=谬=======+==============谪谪谪谪谪谪·谭++·"
-  - "~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~谮谪谯谯谰谪··++·"
+  - "~~~~~~~~~=谬=======+==============谭谪谮谮谯谪·谰++·"
+  - "~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~········++·"
   - "~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~····谱谱谱谱++·"
   - "~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~····谱谱谱谱++·"
   - "~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~····谱谱谱谱++·"
@@ -63,16 +63,16 @@ legend:
   "谌": {kind: "prop", sprite: "ix_wall_h_m", label: "The castle of fourteen castles", "on": "·"}
   "谍": {kind: "npc", npc: "ixiumu_04_mazhaba", label: "Mazhaba, mourner", "on": "·"}
   "谎": {kind: "npc", npc: "ixiumu_05_muuzira", label: "Muuzira, mourner", "on": "·"}
-  "谏": {kind: "npc", npc: "ixiumu_06_lezhulu", label: "Lezhulu, host knight", "on": "·"}
-  "谐": {kind: "prop", sprite: "none", label: "The Hall of Fourteen Stones", "on": "·"}
-  "谑": {kind: "prop", sprite: "none", label: "The Roll House", "on": "·"}
-  "谒": {kind: "npc", npc: "ixiumu_08_malhulu", label: "Malhulu, thunder crew", "on": "·"}
+  "谏": {kind: "npc", npc: "ixiumu_08_malhulu", label: "Malhulu, thunder crew", "on": "·"}
+  "谐": {kind: "npc", npc: "ixiumu_06_lezhulu", label: "Lezhulu, host knight", "on": "·"}
+  "谑": {kind: "prop", sprite: "none", label: "The Hall of Fourteen Stones", "on": "·"}
+  "谒": {kind: "prop", sprite: "none", label: "The Roll House", "on": "·"}
   "谓": {kind: "npc", npc: "ixiumu_07_zhohe", label: "Zhohe, host knight", "on": "·"}
   "谔": {kind: "prop", sprite: "ix_office", label: "The Roll House", "on": "·"}
   "谕": {kind: "prop", sprite: "ix_hall_l", label: "The Hall of Fourteen Stones", "on": "·"}
   "谖": {kind: "npc", npc: "ixiumu_03_bulalelo", label: "Bulalelo, salt trader", services: {place: "ixiumu", location: "ixiumu_market"}, "on": "·"}
-  "谗": {kind: "npc", npc: "ixiumu_02_musa", label: "Musa, salt trader", services: {place: "ixiumu", location: "ixiumu_market"}, "on": "·"}
-  "谘": {kind: "prop", sprite: "fr_frog_idol", label: "A frog of the Mourning Pool, still and black", "on": "·"}
+  "谗": {kind: "prop", sprite: "fr_frog_idol", label: "A frog of the Mourning Pool, still and black", "on": "·"}
+  "谘": {kind: "npc", npc: "ixiumu_02_musa", label: "Musa, salt trader", services: {place: "ixiumu", location: "ixiumu_market"}, "on": "·"}
   "谙": {kind: "prop", sprite: "none", label: "The Salt Market", "on": "·"}
   "谚": {kind: "prop", sprite: "none", label: "The Hall of Ancestors", "on": "·"}
   "谛": {kind: "prop", sprite: "ix_shrine", label: "The Hall of Ancestors", "on": "·"}
@@ -86,17 +86,17 @@ legend:
   "谣": {kind: "prop", sprite: "ix_tower", label: "A gate tower", "on": "·"}
   "谤": {kind: "prop", sprite: "ix_wall_h_r", label: "The castle of fourteen castles", "on": "·"}
   "谥": {kind: "prop", sprite: "lz_stele", label: "A stone of an earlier castle, its sign carved on it", "on": "·"}
-  "谦": {kind: "npc", npc: "ixiumu_10_buahulu", label: "Buahulu, townsfolk", "on": "·"}
-  "谧": {kind: "npc", npc: "ixiumu_12_monle", label: "Monle, townsfolk", "on": "·"}
-  "谨": {kind: "npc", npc: "ixiumu_09_eryo", label: "Eryo, townsfolk", "on": "·"}
-  "谩": {kind: "npc", npc: "ixiumu_11_yozhuwa", label: "Yozhuwa, townsfolk", "on": "·"}
+  "谦": {kind: "npc", npc: "ixiumu_12_buzgo", label: "Buzgo, townsfolk", "on": "·"}
+  "谧": {kind: "npc", npc: "ixiumu_09_lahara", label: "Lahara, townsfolk", "on": "·"}
+  "谨": {kind: "npc", npc: "ixiumu_11_mulu", label: "Mulu, townsfolk", "on": "·"}
+  "谩": {kind: "npc", npc: "ixiumu_10_munle", label: "Munle, townsfolk", "on": "·"}
   "谪": {kind: "prop", sprite: "none", label: "The Dry Quay", "on": "·"}
   "谫": {kind: "prop", sprite: "fr_crates", label: "Salt from the south", "on": "·"}
   "谬": {kind: "prop", sprite: "fr_lantern_post", label: "A floating lamp", "on": "="}
-  "谭": {kind: "prop", sprite: "fr_lantern_post", label: "A floating lamp", "on": "·"}
-  "谮": {kind: "prop", sprite: "ix_inn", label: "The Dry Quay", "on": "·"}
-  "谯": {kind: "enter", location: "ixiumu_inn", label: "The Dry Quay", "on": "·", town: "ixiumu"}
-  "谰": {kind: "prop", sprite: "none", label: "The Dry Quay", signFor: "ixiumu_inn", "on": "·"}
+  "谭": {kind: "prop", sprite: "ix_inn", label: "The Dry Quay", "on": "·"}
+  "谮": {kind: "enter", location: "ixiumu_inn", label: "The Dry Quay", "on": "·", town: "ixiumu"}
+  "谯": {kind: "prop", sprite: "none", label: "The Dry Quay", signFor: "ixiumu_inn", "on": "·"}
+  "谰": {kind: "prop", sprite: "fr_lantern_post", label: "A floating lamp", "on": "·"}
   "谱": {kind: "prop", sprite: "none", label: "The Assay's Lake Office", "on": "·"}
   "谲": {kind: "prop", sprite: "fr_barge", label: "A reed-ship in the harbour", "on": "="}
   "谳": {kind: "prop", sprite: "ix_office", label: "The Assay's Lake Office", "on": "·"}

@@ -732,5 +732,15 @@
   "id": "90d39233-4e24-4a1d-9765-476cefc07b41",
   "tool": "create_map_object",
   "est": 2
+ },
+ "mk-king-b": {
+  "id": "b5efcbad-0027-478b-887c-5a240029cc15",
+  "tool": "create_map_object",
+  "est": 2
+ },
+ "mk-king-a": {
+  "id": "ea668fbc-5267-4f5b-9932-11fd92042974",
+  "tool": "create_map_object",
+  "est": 2
  }
 }

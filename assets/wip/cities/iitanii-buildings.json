@@ -116,7 +116,30 @@
      62,
      -12
     ]
-   ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "08060a",
+     "8f8678",
+     "efe9dd",
+     "b5ab9b",
+     "b5ab9b",
+     "9a9082",
+     "08060a"
+    ],
+    "right": [
+     "08060a",
+     "6e6459",
+     "b5ab9b",
+     "b5ab9b",
+     "9a9082",
+     "8f8678",
+     "08060a"
+    ]
+   }
   },
   "panelled": {
    "src": "assets/wip/rev/objects/door-office-e.png",
@@ -273,19 +296,12 @@
    "door": "double",
    "variant": 0
   },
-  "ii_house_m": {
+  "ii_house_s_1": {
    "kit": "iitanii_house",
-   "w": 4,
+   "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 0
-  },
-  "ii_house_m_2": {
-   "kit": "iitanii_house",
-   "w": 4,
-   "d": 2,
-   "door": "single",
-   "variant": 2
+   "variant": 1
   },
   "ii_house_m_1": {
    "kit": "iitanii_house",
@@ -315,12 +331,12 @@
    "door": "single",
    "variant": 0
   },
-  "ii_house_l_1": {
+  "ii_house_m_2": {
    "kit": "iitanii_house",
-   "w": 5,
+   "w": 4,
    "d": 2,
    "door": "single",
-   "variant": 1
+   "variant": 2
   }
  }
 }

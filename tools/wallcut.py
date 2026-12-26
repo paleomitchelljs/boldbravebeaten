@@ -94,7 +94,7 @@ class Set:
         t = s.draw(s.cols('lr', 2 * C), s.rows(96, face + 100))
         for x in (0, (w - 2) * C): im.alpha_composite(t, (x, 0)); [slit(im, x + C, 96 + k) for k in (50, 130, 210)]
         cx = w * C // 2
-        for x in (cx - 72, cx + 72): slit(im, x, 196 + 40)
+        for x in (cx - 72, cx + 72) if w > 6 else (): slit(im, x, 196 + 40)
         im.alpha_composite(door, (cx - door.width // 2, im.height - door.height)); return im
 def slit(im, cx, y):
     p = im.load()

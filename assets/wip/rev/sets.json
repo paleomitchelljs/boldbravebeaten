@@ -1790,6 +1790,34 @@
     "detail": "high detail"
    },
    "est": 2
+  },
+  "mk-king-a": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "An old carved statue of a bearded human king, all of one weathered grey granite, crown, long cloak, both hands resting on the pommel of a sword held point down, standing on a square dressed granite plinth, moss at its foot, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted grey stone, no other colours, thin dark outline, light from the upper left.",
+    "width": 72,
+    "height": 160,
+    "seed": 7,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
+  },
+  "mk-king-b": {
+   "tool": "create_map_object",
+   "args": {
+    "description": "An old carved statue of a bearded human king, all of one weathered grey granite, crown, long cloak, both hands resting on the pommel of a sword held point down, standing on a square dressed granite plinth, moss at its foot, facing the viewer. Pixel art prop for a top-down RPG town, front view seen slightly from above, transparent background, no ground, no lettering. Muted grey stone, no other colours, thin dark outline, light from the upper left.",
+    "width": 72,
+    "height": 160,
+    "seed": 19,
+    "view": "high top-down",
+    "outline": "selective outline",
+    "shading": "detailed shading",
+    "detail": "high detail"
+   },
+   "est": 2
   }
  }
 }

@@ -10,47 +10,47 @@ rows:
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=~~~~=~~~~~~~~~~~~=~~~~"
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=~~~~=~~~~~~~~~~~~=~~~~"
   - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=~~~~=~~~~~~~~~~~~=~~~~"
-  - "A,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,+··BCDFGBHF··~~~I··C·B····"
+  - "A,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,+··BC·DFBGDH·~~~I··C·B····"
   - "J,K,,,K,,K,,{{{{{{{{{{{{{{{{{{{{K,+LLLLL·······~~~M·········"
-  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+LLLLL·······~~~MOOOO·OOO·"
-  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+LLLLL··PPPP·~~~MOOOO·OOO·"
-  - "J,,,,,,,,,,,{∴∴{{{{{{{{{{{{{{∴∴{,,+LLLLLQ·PPPP·~~~MOOOO·OOO·"
-  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+RLLLL··TPPP·~~~MUOOO·VOO·"
-  - "JXXXXXXX,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+··Y········Z~~~M·········"
-  - "JXXXXXXX,,a,{∴∴{░░{{{{{{{{░░{∴∴{,a+············~~~M·········"
-  - "JXXXXXXX,,,,{∴∴{░░{∴bbbb∴{░░{∴∴{,,+············~~~MOOOO·OOOO"
-  - "JXXXXXXX,,,,{∴∴{░░{cbbbb∴{░░{∴∴{,,+PPPP·PPPP···~~~MOOOO·OOOO"
-  - "JdXXXXXX,,,,{∴∴{░░{efggh∴{░░{∴∴{,,+PPPP·PPPP·i·~~~MOOOO·OOOO"
-  - "J,,,,,,,j,,,{∴∴{░░{k∴∴∴∴k{░░{∴∴{,,+TPPP·TPPP···~~~MlOOO·UOOO"
-  - "J,m,,,,,,,,,{∴∴{░░{{{{{{{{░░{∴∴{,,+······n··Y··~~~M·········"
-  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+···········Z~~~M···o·····"
-  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,K+·pppppLLLLL·~~~M·········"
-  - "J,,,,,,,,K,,{∴∴{{{{{{{{{{{{{{∴∴{,,+·pppppLLLLL·~~~M·········"
-  - "J,K,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+·pppppLLLLL·~~~M··qqqqq··"
-  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+·pppppLLLLL·~~~M··qqqqq··"
-  - "J,,,,,,,,K,,{{{{{{{{{{{{{{{{{{{{K,+·rsstpRLLLL·~~~M··qqqqq··"
-  - "J···············u·v·++++·v··w·····+·····xy·x···~~~M··zqqqq··"
+  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+LLLLL·······~~~M·OOO·OOOO"
+  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+LLLLL··PPPP·~~~M·OOO·OOOO"
+  - "J,,,,,,,,,,,{∴∴{{{{{{{{{{{{{{∴∴{,,+LLLLLQ·PPPP·~~~M·OOO·OOOO"
+  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+RLLLL··TPPP·~~~M·UOO·VOOO"
+  - "J,XXXXXXX,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+··Y········Z~~~M·········"
+  - "J,XXXXXXX,a,{∴∴{░░{{{{{{{{░░{∴∴{,a+············~~~M·········"
+  - "J,XXXXXXX,,,{∴∴{░░{∴bbbb∴{░░{∴∴{,,+············~~~M·OOOO·OOO"
+  - "J,XXXXXXX,,,{∴∴{░░{∴bbbbc{░░{∴∴{,,+PPPP·PPPP···~~~M·OOOO·OOO"
+  - "J,dXXXXXX,,,{∴∴{░e{∴fggh∴{░░{∴∴{,,+PPPP·PPPP···~~~M·OOOO·OOO"
+  - "J,,,,,,i,,,,{∴∴{░░{j∴∴∴∴j{░░{∴∴{,,+TPPP·TPPP···~~~M·kOOO·lOO"
+  - "J,,m,,,,,,,,{∴∴{░░{{{{{{{{░░{∴∴{,,+·········Y··~~~M·········"
+  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,,+····n······Z~~~M·········"
+  - "J,,,,,,,,,,,{∴∴{░░░░░░░░░░░░{∴∴{,K+·ooooo······~~~M···p·····"
+  - "J,,,,,,,,K,,{∴∴{{{{{{{{{{{{{{∴∴{,,+·ooooo··q···~~~M·········"
+  - "J,K,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+·ooooo·PPPP·~~~M··rrrrr··"
+  - "J,,,,,,,,,,,{∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴∴{,,+·ooooo·PPPP·~~~M··rrrrr··"
+  - "J,,,,,,,,K,,{{{{{{{{{{{{{{{{{{{{K,+·sttuo·TPPP·~~~M··rrrrr··"
+  - "J···············v·w·++++·w··x·····+·····yz·y···~~~M··Αrrrr··"
   - "J++++++++++++++++++++++++++++++++++++++++++++++===··········"
-  - "J++++++++++++++++Α+++++++++Β+++++++++++++++++++===·········Γ"
-  - "JΔΔΔΔΔΔ·ΕΕΕΕ·ΖΖΖΖΖΖ·++++·ΗΗΗΗΗΗ·ΘΘΘΘ·ΙΙΙΙΙΙ····~~~IOOO··OOOO"
-  - "JΔΔΔΔΔΔ·ΕΕΕΕ·ΖΖΖΖΖΖ·++++·ΗΗΗΗΗΗ·ΘΘΘΘ·ΙΙΙΙΙΙ····~~~MOOO··OOOO"
-  - "JΔΔΔΔΔΔ·ΕΕΕΕ·ΖΖΖΖΖΖ·++++·ΗΗΗΗΗΗ·ΘΘΘΘ·ΙΙΙΙΙΙ····~~~MOOO··OOOO"
-  - "JΚΔΛΛΜΔ·ΝΕΕΕ·ΞΖΟΟΠΖ·++++·ΡΗΣΣΤΗ·ΥΘΘΘ·ΦΙΧΧΨΙ····~~~MVOO··UOOO"
+  - "J++++++++++++++++++++++++++ΒΓ++++++++++++++++++===········Δ·"
+  - "J·ΕΕΕΕΕΕ·ΖΖΖΖ·ΗΗΗΗΗΗ++++·ΘΘΘΘΘΘ·ΙΙΙΙ·ΚΚΚΚΚΚ····~~~I·OOO·OOO·"
+  - "J·ΕΕΕΕΕΕ·ΖΖΖΖ·ΗΗΗΗΗΗ++++·ΘΘΘΘΘΘ·ΙΙΙΙ·ΚΚΚΚΚΚ····~~~M·OOO·OOO·"
+  - "J·ΕΕΕΕΕΕ·ΖΖΖΖ·ΗΗΗΗΗΗ++++·ΘΘΘΘΘΘ·ΙΙΙΙ·ΚΚΚΚΚΚ····~~~M·OOO·OOO·"
+  - "J·ΛΕΜΜΝΕ·ΞΖΖΖ·ΟΗΠΠΡΗ++++·ΣΘΤΤΥΘ·ΦΙΙΙ·ΧΚΨΨΩΚ····~~~M·lOO·αOO·"
   - "J+++++++++++++++++++++++++++++++++++++++++++++·~~~M·········"
-  - "J+++++Ω+++Ω++++Ω++++++++++Ω+++Ω++++Ω++++Ω+++++·~~~M·········"
-  - "J++++++++++++++++++++αβ+++γ+++++++++++++++++++·~~~MOOOO·OOOO"
-  - "Jδδδ·δδδ··δδδ·δδδ···++++··δδδ·δδδδ·δδδ·δδδ·δδδ·~~~MOOOO·OOOO"
-  - "Jδδδ·δδδ··δδδ·δδδ·ε·ζ++ζ··δδδ·δδδδ·δδδ·δδδ·δδδ·~~~MOOOO·OOOO"
-  - "Jδδδ·δδδζ·δδδ·δδδη··++++··δδδ·δδδδ·δδδ·δδδ·δδδ·~~~MUOOO·θOOO"
-  - "Jιδδ·κδδ··λδδ·κδδ···++++··ιδδ·μδδδ·λδδ·ιδδ·κδδ·~~~M·········"
+  - "J+++++β+++β++++β++++++++++β+++β++++β++++β+++++·~~~M·········"
+  - "J+++γ+++++++++++++++δ++++ε++++++++++++++++++++·~~~M·OOO·OOOO"
+  - "J·ζζζ·ζζζ··ζζζ··ζζζζη+++··ζζζζ·ζζζ··ζζζζζ··ζζζ·~~~M·OOO·OOOO"
+  - "J·ζζζ·ζζζ··ζζζ··ζζζζθ++θ··ζζζζ·ζζζ··ζζζζζ··ζζζ·~~~M·OOO·OOOO"
+  - "J·ζζζ·ζζζ··ζζζι·ζζζζ++++··ζζζζ·ζζζθ·ζζζζζ··ζζζ·~~~M·lOO·VOOO"
+  - "J·κζζ·λζζ··μζζ··νζζζ++++··νζζζ·κζζ··ξζζζζ··μζζ·~~~M·ο·······"
   - "J⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶·~~~M·········"
-  - "J⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶·~~~M,,,,,,,,,"
-  - "Jδδδ·δδδδνδδδδ·δδδδδ++++··δδδδ·δδδδδ··δδδδ·····~~~M,,,,,,,,ξ"
-  - "Jδδδ·δδδδ·δδδδ·δδδδδζ++ζ··δδδδ·δδδδδ··δδδδ·····~~~M,ο,,π,,,,"
-  - "Jδδδ·δδδδ·δδδδ·δδδδδ++++··δδδδ·δδδδδρ·δδδδ·····~~~M,,,,,,,,,"
-  - "Jλδδ·σδδδ·μδδδ·τδδδδ++++··μδδδ·υδδδδ··φδδδ··χ··~~~ψψψψψψψψψψ"
-  - "J++++++++++++++++++++ω++++++++++++++++++++++++·~~~ψψψψψψψψψψ"
-  - "J+++++++++++++++++ББГ+Д+ББ++++++++++++++++++++·~~~ЖЗЗЗЗЗЗЗЗИ"
+  - "J⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶++++⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶⊶·~~~M,,,,π,,,,"
+  - "Jρζζζ·ζζζζ··ζζζζ····++++··ζζζζ·ζζζζ·ζζζ·ζζζ····~~~M,,,,,,,,,"
+  - "J·ζζζ·ζζζζ··ζζζζ····θ++θ··ζζζζ·ζζζζ·ζζζ·ζζζ····~~~Mσ,,,,,,,,"
+  - "J·ζζζ·ζζζζ··ζζζζ····τ+++υ·ζζζζ·ζζζζ·ζζζ·ζζζ····~~~M,,,,,,,,,"
+  - "J·λζζ·φζζζ··χζζζ····++++··φζζζ·νζζζ·κζζ·λζζ····~~~ψψψψψψψψψψ"
+  - "J+++++++++++++++++++++++++++++++++++++++++++++·~~~ψψψψψψψψψψ"
+  - "J+++++++++++++++++ωω+Б+Гωω++Д+++++++++++++++++·~~~ЖЗЗЗЗЗЗЗЗИ"
   - "ЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЛЛ++++ЛЛЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙ~~~,,,,,,,,,,"
   - "ЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЛЛ++++ЛЛЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙ~~~,,,,,,,,,,"
   - "ПФФФФФФФФФФФФФФФФФЦЛ++++ЦЛФФФФФФФФФФФФФФФФФФФФЧ~~~,,,,,,,,,,"
@@ -61,10 +61,10 @@ legend:
   "A": {kind: "prop", sprite: "zh_wall_v_n", label: "The city wall", "on": "·"}
   "B": {kind: "prop", sprite: "ropepost", label: "A mooring post", "on": "·"}
   "C": {kind: "prop", sprite: "barrels", "on": "·"}
-  "D": {kind: "npc", npc: "zhomelonga_16_buawelo", label: "Buawelo, sailor", "on": "·"}
-  "F": {kind: "prop", sprite: "crates", "on": "·"}
-  "G": {kind: "npc", npc: "zhomelonga_22_shelevar", label: "Shelevar, foreign merchant", "on": "·"}
-  "H": {kind: "npc", npc: "zhomelonga_15_buzhedba", label: "Buzhedba, sailor", "on": "·"}
+  "D": {kind: "prop", sprite: "crates", "on": "·"}
+  "F": {kind: "npc", npc: "zhomelonga_16_juwa", label: "Juwa, sailor", "on": "·"}
+  "G": {kind: "npc", npc: "zhomelonga_15_buazira", label: "Buazira, sailor", "on": "·"}
+  "H": {kind: "npc", npc: "zhomelonga_22_daap", label: "Daap, foreign merchant", "on": "·"}
   "I": {kind: "prop", sprite: "zh_wall_v_n", label: "The wall of the elves' quarter", "on": "·"}
   "J": {kind: "prop", sprite: "zh_wall_v_m", label: "The city wall", "on": "·"}
   "K": {kind: "prop", sprite: "palm", "on": ","}
@@ -75,88 +75,88 @@ legend:
   "Q": {kind: "prop", sprite: "liz_fishrack", "on": "·"}
   "R": {kind: "prop", sprite: "zh_workshop", label: "A workshop", "on": "·"}
   "T": {kind: "prop", sprite: "zh_shed_2", label: "A storehouse", "on": "·"}
-  "U": {kind: "prop", sprite: "zh_elf_m_1", label: "An elven house", "on": "·"}
-  "V": {kind: "prop", sprite: "zh_elf_s", label: "An elven house", "on": "·"}
+  "U": {kind: "prop", sprite: "zh_elf_s", label: "An elven house", "on": "·"}
+  "V": {kind: "prop", sprite: "zh_elf_m_1", label: "An elven house", "on": "·"}
   "X": {kind: "prop", sprite: "none", label: "The Hegemon's palace", "on": ","}
   "Y": {kind: "prop", sprite: "ore", label: "Copper ore from the hills", "on": "·"}
   "Z": {kind: "prop", sprite: "liz_fishrack", label: "Fish drying on a rack", "on": "·"}
   "a": {kind: "prop", sprite: "statue", label: "A carved serpent-king", "on": ","}
   "b": {kind: "prop", sprite: "none", label: "Temple of the Fire-Tongue", "on": "∴"}
-  "c": {kind: "npc", npc: "zhomelonga_05_muehe", label: "Muehe, priest of the fire-tongue", "on": "∴"}
+  "c": {kind: "npc", npc: "zhomelonga_05_thawalo", label: "Thawalo, priest of the fire-tongue", "on": "∴"}
   "d": {kind: "prop", sprite: "zh_hall_l", label: "The Hegemon's palace", "on": ","}
-  "e": {kind: "npc", npc: "zhomelonga_06_lasa", label: "Lasa, priest of the fire-tongue", "on": "∴"}
+  "e": {kind: "npc", npc: "zhomelonga_06_buawekha", label: "Buawekha, priest of the fire-tongue", "on": "░"}
   "f": {kind: "prop", sprite: "zh_shrine", label: "Temple of the Fire-Tongue", "on": "∴"}
   "g": {kind: "enter", location: "fire_tongue_temple", label: "Temple of the Fire-Tongue", "on": "∴", town: "zhomelonga"}
   "h": {kind: "prop", sprite: "none", label: "Temple of the Fire-Tongue", signFor: "fire_tongue_temple", "on": "∴"}
-  "i": {kind: "npc", npc: "zhomelonga_13_buba", label: "Buba, smelter", "on": "·"}
-  "j": {kind: "npc", npc: "zhomelonga_12_mazhawele", label: "Mazhawele, palace guard", "on": ","}
-  "k": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "∴"}
-  "l": {kind: "prop", sprite: "zh_elf_m", label: "An elven house", "on": "·"}
-  "m": {kind: "npc", npc: "zhomelonga_11_esma", label: "Esma, palace guard", "on": ","}
-  "n": {kind: "npc", npc: "zhomelonga_14_nggaze", label: "Nggaze, smelter", "on": "·"}
-  "o": {kind: "npc", npc: "zhomelonga_24_themi", label: "Themi, elf", "on": "·"}
-  "p": {kind: "prop", sprite: "none", label: "The Master Forge", "on": "·"}
-  "q": {kind: "prop", sprite: "none", label: "The elves' meeting house", "on": "·"}
-  "r": {kind: "prop", sprite: "zh_workshop", label: "The Master Forge", "on": "·"}
-  "s": {kind: "enter", location: "master_forge", label: "The Master Forge", "on": "·", town: "zhomelonga"}
-  "t": {kind: "prop", sprite: "none", label: "The Master Forge", signFor: "master_forge", "on": "·"}
-  "u": {kind: "prop", sprite: "liz_totem", label: "A totem of the Hegemony", "on": "·"}
-  "v": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "·"}
-  "w": {kind: "prop", sprite: "stakes", label: "The stake where the city answers heresy", "on": "·"}
-  "x": {kind: "prop", sprite: "cauldron", label: "A vat of dye", "on": "·"}
-  "y": {kind: "prop", sprite: "forge", label: "A smelter's hearth, glowing copper-red", "on": "·"}
-  "z": {kind: "prop", sprite: "zh_elf_hall", label: "The elves' meeting house", "on": "·"}
-  "Α": {kind: "npc", npc: "zhomelonga_08_sozhoma", label: "Sozhoma, scribe of the hegemony", "on": "·"}
-  "Β": {kind: "npc", npc: "zhomelonga_07_malwea", label: "Malwea, scribe of the hegemony", "on": "·"}
-  "Γ": {kind: "npc", npc: "zhomelonga_23_ningavi", label: "Ningavi, elder of the elves", "on": "·"}
-  "Δ": {kind: "prop", sprite: "none", label: "The Grand Market", "on": "·"}
-  "Ε": {kind: "prop", sprite: "none", label: "The tribute office", "on": "·"}
-  "Ζ": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", "on": "·"}
-  "Η": {kind: "prop", sprite: "none", label: "The Gate of Laws", "on": "·"}
-  "Θ": {kind: "prop", sprite: "none", label: "The scribes' archive", "on": "·"}
-  "Ι": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", "on": "·"}
-  "Κ": {kind: "prop", sprite: "zh_hall", label: "The Grand Market", "on": "·"}
-  "Λ": {kind: "enter", location: "grand_market", label: "The Grand Market", "on": "·", town: "zhomelonga"}
-  "Μ": {kind: "prop", sprite: "none", label: "The Grand Market", signFor: "grand_market", "on": "·"}
-  "Ν": {kind: "prop", sprite: "zh_office", label: "The tribute office", "on": "·"}
-  "Ξ": {kind: "prop", sprite: "zh_inn", label: "The Sovereign's Rest", "on": "·"}
-  "Ο": {kind: "enter", location: "sovereigns_rest", label: "The Sovereign's Rest", "on": "·", town: "zhomelonga"}
-  "Π": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", signFor: "sovereigns_rest", "on": "·"}
-  "Ρ": {kind: "prop", sprite: "zh_hall", label: "The Gate of Laws", "on": "·"}
-  "Σ": {kind: "enter", location: "gate_of_laws", label: "The Gate of Laws", "on": "·", town: "zhomelonga"}
-  "Τ": {kind: "prop", sprite: "none", label: "The Gate of Laws", signFor: "gate_of_laws", "on": "·"}
-  "Υ": {kind: "prop", sprite: "zh_office", label: "The scribes' archive", "on": "·"}
-  "Φ": {kind: "prop", sprite: "zh_hall", label: "The Hegemon's Yard", "on": "·"}
-  "Χ": {kind: "enter", location: "hegemons_yard", label: "The Hegemon's Yard", "on": "·", town: "zhomelonga"}
-  "Ψ": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", signFor: "hegemons_yard", "on": "·"}
-  "Ω": {kind: "prop", sprite: "stall", label: "A market stall", "on": "·"}
-  "α": {kind: "npc", npc: "zhomelonga_04_monlu", label: "Monlu, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
-  "β": {kind: "npc", npc: "zhomelonga_03_suyo", label: "Suyo, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
-  "γ": {kind: "npc", npc: "zhomelonga_02_mugo", label: "Mugo, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
-  "δ": {kind: "prop", sprite: "none", label: "A house", "on": "·"}
-  "ε": {kind: "npc", npc: "zhomelonga_19_mazjungo", label: "Mazjungo, townsfolk", "on": "·"}
-  "ζ": {kind: "prop", sprite: "palm", "on": "·"}
-  "η": {kind: "npc", npc: "zhomelonga_17_eyanzemu", label: "Eyanzemu, townsfolk", "on": "·"}
-  "θ": {kind: "prop", sprite: "zh_elf_m_2", label: "An elven house", "on": "·"}
-  "ι": {kind: "prop", sprite: "zh_house_s_1", label: "A house", "on": "·"}
-  "κ": {kind: "prop", sprite: "zh_house_s_2", label: "A house", "on": "·"}
-  "λ": {kind: "prop", sprite: "zh_house_s", label: "A house", "on": "·"}
-  "μ": {kind: "prop", sprite: "zh_house_m_2", label: "A house", "on": "·"}
-  "ν": {kind: "npc", npc: "zhomelonga_20_yumbawele", label: "Yumbawele, townsfolk", "on": "·"}
-  "ξ": {kind: "npc", npc: "zhomelonga_26_wininga", label: "Wininga, elf", "on": ","}
-  "ο": {kind: "npc", npc: "zhomelonga_25_ningaka", label: "Ningaka, elf", "on": ","}
-  "π": {kind: "npc", npc: "zhomelonga_27_miyshen", label: "Miyshen, elf", "on": ","}
-  "ρ": {kind: "prop", sprite: "liz_urns", "on": "·"}
-  "σ": {kind: "prop", sprite: "zh_house_m_1", label: "A house", "on": "·"}
-  "τ": {kind: "prop", sprite: "zh_house_l_1", label: "A house", "on": "·"}
-  "υ": {kind: "prop", sprite: "zh_house_l", label: "A house", "on": "·"}
-  "φ": {kind: "prop", sprite: "zh_house_m", label: "A house", "on": "·"}
-  "χ": {kind: "npc", npc: "zhomelonga_18_muleyanzha", label: "Muleyanzha, townsfolk", "on": "·"}
+  "i": {kind: "npc", npc: "zhomelonga_11_yumnoga", label: "Yumnoga, palace guard", "on": ","}
+  "j": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "∴"}
+  "k": {kind: "prop", sprite: "zh_elf_m_2", label: "An elven house", "on": "·"}
+  "l": {kind: "prop", sprite: "zh_elf_s_2", label: "An elven house", "on": "·"}
+  "m": {kind: "npc", npc: "zhomelonga_12_lahahe", label: "Lahahe, palace guard", "on": ","}
+  "n": {kind: "npc", npc: "zhomelonga_13_enoho", label: "Enoho, smelter", "on": "·"}
+  "o": {kind: "prop", sprite: "none", label: "The Master Forge", "on": "·"}
+  "p": {kind: "npc", npc: "zhomelonga_24_kongitonga", label: "Kongitonga, elf", "on": "·"}
+  "q": {kind: "npc", npc: "zhomelonga_14_mueho", label: "Mueho, smelter", "on": "·"}
+  "r": {kind: "prop", sprite: "none", label: "The elves' meeting house", "on": "·"}
+  "s": {kind: "prop", sprite: "zh_workshop", label: "The Master Forge", "on": "·"}
+  "t": {kind: "enter", location: "master_forge", label: "The Master Forge", "on": "·", town: "zhomelonga"}
+  "u": {kind: "prop", sprite: "none", label: "The Master Forge", signFor: "master_forge", "on": "·"}
+  "v": {kind: "prop", sprite: "liz_totem", label: "A totem of the Hegemony", "on": "·"}
+  "w": {kind: "prop", sprite: "fire_brazier", label: "A brazier of the Fire-Tongue", "on": "·"}
+  "x": {kind: "prop", sprite: "stakes", label: "The stake where the city answers heresy", "on": "·"}
+  "y": {kind: "prop", sprite: "cauldron", label: "A vat of dye", "on": "·"}
+  "z": {kind: "prop", sprite: "forge", label: "A smelter's hearth, glowing copper-red", "on": "·"}
+  "Α": {kind: "prop", sprite: "zh_elf_hall", label: "The elves' meeting house", "on": "·"}
+  "Β": {kind: "npc", npc: "zhomelonga_07_sumaho", label: "Sumaho, scribe of the hegemony", "on": "·"}
+  "Γ": {kind: "npc", npc: "zhomelonga_08_muuyanzha", label: "Muuyanzha, scribe of the hegemony", "on": "·"}
+  "Δ": {kind: "npc", npc: "zhomelonga_23_miyshen", label: "Miyshen, elder of the elves", "on": "·"}
+  "Ε": {kind: "prop", sprite: "none", label: "The Grand Market", "on": "·"}
+  "Ζ": {kind: "prop", sprite: "none", label: "The tribute office", "on": "·"}
+  "Η": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", "on": "·"}
+  "Θ": {kind: "prop", sprite: "none", label: "The Gate of Laws", "on": "·"}
+  "Ι": {kind: "prop", sprite: "none", label: "The scribes' archive", "on": "·"}
+  "Κ": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", "on": "·"}
+  "Λ": {kind: "prop", sprite: "zh_hall", label: "The Grand Market", "on": "·"}
+  "Μ": {kind: "enter", location: "grand_market", label: "The Grand Market", "on": "·", town: "zhomelonga"}
+  "Ν": {kind: "prop", sprite: "none", label: "The Grand Market", signFor: "grand_market", "on": "·"}
+  "Ξ": {kind: "prop", sprite: "zh_office", label: "The tribute office", "on": "·"}
+  "Ο": {kind: "prop", sprite: "zh_inn", label: "The Sovereign's Rest", "on": "·"}
+  "Π": {kind: "enter", location: "sovereigns_rest", label: "The Sovereign's Rest", "on": "·", town: "zhomelonga"}
+  "Ρ": {kind: "prop", sprite: "none", label: "The Sovereign's Rest", signFor: "sovereigns_rest", "on": "·"}
+  "Σ": {kind: "prop", sprite: "zh_hall", label: "The Gate of Laws", "on": "·"}
+  "Τ": {kind: "enter", location: "gate_of_laws", label: "The Gate of Laws", "on": "·", town: "zhomelonga"}
+  "Υ": {kind: "prop", sprite: "none", label: "The Gate of Laws", signFor: "gate_of_laws", "on": "·"}
+  "Φ": {kind: "prop", sprite: "zh_office", label: "The scribes' archive", "on": "·"}
+  "Χ": {kind: "prop", sprite: "zh_hall", label: "The Hegemon's Yard", "on": "·"}
+  "Ψ": {kind: "enter", location: "hegemons_yard", label: "The Hegemon's Yard", "on": "·", town: "zhomelonga"}
+  "Ω": {kind: "prop", sprite: "none", label: "The Hegemon's Yard", signFor: "hegemons_yard", "on": "·"}
+  "α": {kind: "prop", sprite: "zh_elf_s_1", label: "An elven house", "on": "·"}
+  "β": {kind: "prop", sprite: "stall", label: "A market stall", "on": "·"}
+  "γ": {kind: "npc", npc: "zhomelonga_04_mallu", label: "Mallu, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
+  "δ": {kind: "npc", npc: "zhomelonga_03_malgo", label: "Malgo, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
+  "ε": {kind: "npc", npc: "zhomelonga_02_muzhema", label: "Muzhema, stall-keeper", services: {place: "zhomelonga", location: "grand_market"}, "on": "·"}
+  "ζ": {kind: "prop", sprite: "none", label: "A house", "on": "·"}
+  "η": {kind: "npc", npc: "zhomelonga_17_buzhedma", label: "Buzhedma, townsfolk", "on": "·"}
+  "θ": {kind: "prop", sprite: "palm", "on": "·"}
+  "ι": {kind: "prop", sprite: "liz_urns", "on": "·"}
+  "κ": {kind: "prop", sprite: "zh_house_s_1", label: "A house", "on": "·"}
+  "λ": {kind: "prop", sprite: "zh_house_s_2", label: "A house", "on": "·"}
+  "μ": {kind: "prop", sprite: "zh_house_s", label: "A house", "on": "·"}
+  "ν": {kind: "prop", sprite: "zh_house_m_2", label: "A house", "on": "·"}
+  "ξ": {kind: "prop", sprite: "zh_house_l", label: "A house", "on": "·"}
+  "ο": {kind: "npc", npc: "zhomelonga_26_thorthe", label: "Thorthe, elf", "on": "·"}
+  "π": {kind: "npc", npc: "zhomelonga_25_sowekhur", label: "Sowekhur, elf", "on": ","}
+  "ρ": {kind: "npc", npc: "zhomelonga_19_muuzelo", label: "Muuzelo, townsfolk", "on": "·"}
+  "σ": {kind: "npc", npc: "zhomelonga_27_jewami", label: "Jewami, elf", "on": ","}
+  "τ": {kind: "npc", npc: "zhomelonga_18_nggawomra", label: "Nggawomra, townsfolk", "on": "·"}
+  "υ": {kind: "npc", npc: "zhomelonga_20_muze", label: "Muze, townsfolk", "on": "·"}
+  "φ": {kind: "prop", sprite: "zh_house_m_1", label: "A house", "on": "·"}
+  "χ": {kind: "prop", sprite: "zh_house_m", label: "A house", "on": "·"}
   "ψ": {kind: "prop", sprite: "none", label: "The wall of the elves' quarter", "on": "·"}
-  "ω": {kind: "npc", npc: "zhomelonga_21_muwealo", label: "Muwealo, townsfolk", "on": "·"}
-  "Б": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
-  "Г": {kind: "npc", npc: "zhomelonga_09_muzhezira", label: "Muzhezira, gate guard", "on": "·"}
-  "Д": {kind: "npc", npc: "zhomelonga_10_mulehaze", label: "Mulehaze, gate guard", "on": "·"}
+  "ω": {kind: "prop", sprite: "none", label: "A gate tower", "on": "·"}
+  "Б": {kind: "npc", npc: "zhomelonga_09_muunoga", label: "Muunoga, gate guard", "on": "·"}
+  "Г": {kind: "npc", npc: "zhomelonga_10_eshwekha", label: "Eshwekha, gate guard", "on": "·"}
+  "Д": {kind: "npc", npc: "zhomelonga_21_yozhazba", label: "Yozhazba, townsfolk", "on": "·"}
   "Ж": {kind: "prop", sprite: "zh_wall_h_l", label: "The wall of the elves' quarter", "on": "·"}
   "З": {kind: "prop", sprite: "zh_wall_h_m", label: "The wall of the elves' quarter", "on": "·"}
   "И": {kind: "prop", sprite: "zh_wall_h_r", label: "The wall of the elves' quarter", "on": "·"}

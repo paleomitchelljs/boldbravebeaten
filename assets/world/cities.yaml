@@ -47,7 +47,7 @@ pictures:
   is_shed: {src: assets/wip/rev/objects/is-shed3.png, door: [94, 200]}
   is_smithy: {src: assets/wip/rev/objects/is-smithy4.png, crop: [72, 230], erase: [[0, 222, 6, 255], [152, 186, 158, 255]], door: [29, 129], add: 14, doorband: [38, 53], wallband: [3, 60], lift: 4, liftband: [72, 73], top: 70, wide: [[45, 64, -7], [96, 113, -7]], mend: [[75, 81, 1, 7, "0b0a12"]]}
   is_cathedral: {src: assets/wip/rev/objects/is-cathedral1.png, erase: [[128, 0, 146, 70]], door: [107, 171], add: 28, doorband: [28, 38], wallband: [28, 36], lift: 6, liftband: [66, 67], newdoor: {door: gothic, at: [140, 0]}}
-  is_shrine: {src: assets/wip/rev/objects/is-shrine2.png, door: [53, 105], top: 12, wide: [[62, 96, 40]], smear: [[29, 51, 56, 99, 52], [105, 130, 56, 95, 106], [105, 130, 95, 101, 130], [52, 105, 50, 125, 51]], mend: [[26, 29, 60, 88, 32], [26, 42, 60, 88, 32], [116, 134, 62, 97, "bab9a7"], [104, 134, 93, 97, "bab9a7"], [115, 120, 33, 44, 122]], newdoor: {door: stone_arch, at: [78, 12]}}
+  is_shrine: {src: assets/wip/rev/objects/is-shrine2.png, foot: 12, door: [53, 105], top: 12, wide: [[62, 96, 40]], smear: [[29, 51, 56, 99, 52], [105, 130, 56, 95, 106], [105, 130, 95, 101, 130], [52, 105, 50, 125, 51]], mend: [[26, 29, 60, 88, 32], [26, 42, 60, 88, 32], [116, 134, 62, 97, "bab9a7"], [104, 134, 93, 97, "bab9a7"], [115, 120, 33, 44, 122]], newdoor: {door: stone_arch, at: [78, 12]}}
   is_office: {src: assets/wip/rev/objects/is-office1.png, door: [88, 146], newdoor: {door: panelled, at: [118, 0]}, tone: [0.6, 0.95], smear: [[87, 150, 0, 92, 85]], mend: [[144, 150, 0, 18, 88], [86, 89, 75, 79, 91]]}
 # Doors that go into any wall (tools/housepic.py `doors`): an opening a figure fits, about 50 x 76.
 doors:
@@ -78,7 +78,8 @@ towns:
   zhomelonga:
     size: [60, 50]
     seed: 7
-    tileset: zhomelonga
+    tileset: w1
+    propdir: ../../towns/zhomelonga/   # the props of w1 reach the art by this
     prefix: zh_                    # the town's sprites in its tileset: zh_<building type>
     art: art/towns/zhomelonga      # where tools/buildings.py draws them
     light: 30
@@ -132,13 +133,13 @@ towns:
     # Placed first: bottom-left square (the door's row), and a door into a location of the town.
     buildings:
       - {type: shrine, at: [20, 13], location: fire_tongue_temple}
-      - {type: hall_l, at: [1, 13], label: "The Hegemon's palace"}
-      - {type: hall, at: [1, 28], location: grand_market}
-      - {type: inn, at: [13, 28], location: sovereigns_rest}
+      - {type: hall_l, at: [2, 13], label: "The Hegemon's palace"}
+      - {type: hall, at: [2, 28], location: grand_market}
+      - {type: inn, at: [14, 28], location: sovereigns_rest}
       - {type: hall, at: [25, 28], location: gate_of_laws}
       - {type: hall, at: [37, 28], location: hegemons_yard}
       - {type: workshop, at: [36, 21], location: master_forge}
-      - {type: office, at: [8, 28], label: "The tribute office"}
+      - {type: office, at: [9, 28], label: "The tribute office"}
       - {type: office, at: [32, 28], label: "The scribes' archive"}
       - {type: elf_hall, at: [53, 22], label: "The elves' meeting house"}
     # Filled with rows of buildings facing south: the bottom row of each band stands on `rows` (each the row above a
@@ -308,7 +309,7 @@ towns:
       inn: {kit: barjiy_house, w: 5, d: 2, pictures: [is_inn]}
       hall: {kit: barjiy_civic, w: 5, d: 2, pictures: [is_hall]}
       cathedral: {kit: barjiy_civic, w: 5, d: 2, pictures: [is_cathedral]}
-      keep: {kit: barjiy_civic, w: 7, d: 3, of: keep}      # its double door is drawn over the middle square
+      keep: {kit: barjiy_civic, w: 6, d: 3, door: double, of: keep}
       office: {kit: barjiy_civic, w: 4, d: 2, door: double, pictures: [is_office], label: "An office of the Crown"}
       shrine: {kit: barjiy_civic, w: 3, d: 2, pictures: [is_shrine], label: "A river shrine"}
       tower: {kit: barjiy_civic, w: 2, d: 2, door: none, of: tower, label: "A gate tower"}
@@ -318,8 +319,8 @@ towns:
       - {type: hall, at: [10, 28], location: bazaar}
       - {type: cathedral, at: [6, 22], location: cathedral}
       - {type: smithy, at: [44, 22], location: ironworks}
-      - {type: keep, at: [21, 11], location: princes_yard}
-      - {type: keep, at: [32, 11], label: "The Spearhouse"}
+      - {type: keep, at: [22, 10], location: princes_yard}
+      - {type: keep, at: [32, 10], label: "The Spearhouse"}
       - {type: office, at: [8, 41], label: "The Counting House"}
       - {type: office, at: [42, 28], label: "The Assay"}
     districts:
@@ -341,9 +342,9 @@ towns:
       - {sprite: hu_stall_blue, at: [[5, 31], [12, 31], [20, 31], [35, 31], [42, 31], [50, 31]], label: "A market stall under a dyed awning"}
       - {sprite: hu_stall_red, at: [[8, 31], [16, 31], [24, 31], [38, 31], [46, 31], [54, 31]], label: "A market stall under a dyed awning"}
       - {sprite: hu_spout, at: [[27, 24], [32, 24], [27, 18], [32, 18]], label: "A spout over a running channel"}
-      - {sprite: hu_lantern_post, at: [[27, 37], [32, 37], [27, 30], [32, 30], [27, 5], [32, 5]], label: "A glass lantern"}
+      - {sprite: hu_lantern_post, at: [[27, 37], [32, 37], [27, 30], [32, 30], [28, 5], [31, 5]], label: "A glass lantern"}
       - {sprite: hu_well, at: [[44, 18]], label: "A cistern, kept running"}
-      - {sprite: statue, at: [[24, 5], [35, 5]], label: "A king of Barjiy"}
+      - {sprite: hu_king, at: [[28, 11], [31, 11]], label: "A king of Barjiy"}
       - {sprite: hu_crates, at: [[44, 5], [48, 5], [52, 5]], label: "Caravan freight"}
       - {sprite: hu_hand_cart, at: [[46, 4], [50, 4]], label: "A caravan hand-cart"}
       - {sprite: hu_barrels, at: [[54, 5]], label: "Barrels"}
@@ -1101,11 +1102,11 @@ towns:
       - {rect: [4, 7, 8, 28], ground: "."}          # the west ring
       - {rect: [35, 7, 39, 28], ground: "."}        # the east ring
       - {rect: [9, 30, 30, 32], ground: "."}        # the south ring
-      - {rect: [33, 31, 43, 39], ground: "."}       # the Dry Quay
+      - {rect: [33, 30, 43, 39], ground: "."}       # the Dry Quay
     streets:
       - {path: [[9, 6], [34, 6], [34, 29], [9, 29], [9, 6]], width: 1}   # the plank walk round the island
       - {path: [[21, 23], [21, 29]], width: 2}      # from the Gate of Signs
-      - {path: [[41, 39], [41, 29], [34, 29]], width: 2}   # the Dry Quay's road
+      - {path: [[41, 39], [41, 28], [34, 28]], width: 2}   # the Dry Quay's road
       - {path: [[9, 33], [32, 33]], width: 1}       # the harbour walk
       - {path: [[18, 33], [18, 38]], width: 1}      # the harbour pier
       - {path: [[22, 0], [22, 2]], width: 1}        # the Wet Road's landing
@@ -1126,10 +1127,10 @@ towns:
     buildings:
       - {type: hall_l, at: [14, 17], label: "The Hall of Fourteen Stones"}
       - {type: office, at: [24, 16], label: "The Roll House"}
-      - {type: hall, at: [24, 22], location: ixiumu_market, label: "The Salt Market"}
-      - {type: shrine, at: [14, 22], location: ixiumu_temple, label: "The Hall of Ancestors"}
+      - {type: hall, at: [24, 21], location: ixiumu_market, label: "The Salt Market"}
+      - {type: shrine, at: [14, 21], location: ixiumu_temple, label: "The Hall of Ancestors"}
       - {type: hall, at: [10, 5], location: ixiumu_yard, label: "The Muster Yard"}
-      - {type: inn, at: [33, 34], location: ixiumu_inn}
+      - {type: inn, at: [33, 33], location: ixiumu_inn}
       - {type: office, at: [37, 38], location: net_house, label: "The Assay's lake office"}
     districts:
       - {rect: [17, 2, 26, 5], rows: [5], types: {house_s: 2, house_m: 1}, gaps: [null], label: "the pile-rings"}
@@ -1137,7 +1138,7 @@ towns:
       - {rect: [35, 7, 39, 28], rows: [11, 16, 21, 27], types: {house_s: 4}, gaps: [null], label: "the pile-rings"}
       - {rect: [9, 30, 30, 32], rows: [32], types: {house_s: 4, house_m: 1}, gaps: [fr_nets, null], label: "the pile-rings"}
     props:
-      - {sprite: fr_frog_idol, at: [[14, 18], [29, 18]], label: "A frog of the Mourning Pool, still and black"}
+      - {sprite: fr_frog_idol, at: [[14, 18], [29, 17]], label: "A frog of the Mourning Pool, still and black"}
       - {sprite: lz_stele, at: [[16, 27], [27, 27]], label: "A stone of an earlier castle, its sign carved on it"}
       - {sprite: fr_reed_bundles, at: [[28, 3], [31, 4], [33, 2]], label: "A floating reed garden"}
       - {sprite: fr_barge, at: [[18, 38]], label: "A reed-ship in the harbour"}
@@ -1214,10 +1215,10 @@ towns:
     streets:
       - {path: [[22, 0], [22, 35]], width: 2}       # from the north gate through the Parade to the dock gate
       - {path: [[0, 17], [45, 17]], width: 2}       # through the side gates
-      - {path: [[11, 11], [34, 11]], width: 1}
-      - {path: [[11, 24], [34, 24]], width: 1}
-      - {path: [[11, 29], [34, 29]], width: 1}
-      - {path: [[16, 8], [16, 29]], width: 1}
+      - {path: [[11, 12], [34, 12]], width: 1}
+      - {path: [[11, 23], [34, 23]], width: 1}
+      - {path: [[11, 28], [34, 28]], width: 1}
+      - {path: [[17, 8], [17, 29]], width: 1}
       - {path: [[29, 8], [29, 29]], width: 1}
       - {path: [[0, 34], [42, 34], [42, 39]], width: 1}   # the Strand
     walls:
@@ -1229,26 +1230,25 @@ towns:
       house_s: {kit: emagrip_house, w: 3, d: 1, variants: 3, label: "A whitewashed house, flat-roofed"}
       house_m: {kit: emagrip_house, w: 4, d: 2, variants: 3, label: "A whitewashed house behind a colonnade"}
       shanty: {kit: freecities_earth, w: 3, d: 1, variants: 2, label: "A shanty of the Strand"}
-      inn: {kit: emagrip_house, w: 5, d: 2, door: double}
-      hall: {kit: emagrip_civic, w: 5, d: 3, door: double}
+      inn: {kit: emagrip_house, w: 4, d: 2, door: double}
       hall_s: {kit: emagrip_civic, w: 5, d: 2, door: double}
       office: {kit: emagrip_civic, w: 4, d: 2}
-      belltower: {kit: emagrip_civic, w: 3, d: 3, label: "The Bell Tower of Hours"}
+      belltower: {kit: emagrip_civic, w: 3, d: 2, label: "The Bell Tower of Hours"}
       tower: {kit: emagrip_civic, w: 2, d: 2, door: none, label: "A bastion of the Clean Wall"}
     buildings:
       - {type: belltower, at: [18, 16], label: "The Bell Tower of Hours"}
-      - {type: hall, at: [24, 16], label: "The Charter Hall"}
-      - {type: hall, at: [11, 16], location: moelra_yard, label: "The barracks"}
-      - {type: hall, at: [11, 23], location: moelra_temple, label: "The Chapel of the Clearing"}
-      - {type: hall, at: [24, 23], location: governors_post, label: "The Governor's Palace"}
-      - {type: inn, at: [30, 23], location: moelra_inn}
-      - {type: hall_s, at: [11, 28], location: moelra_market, label: "The Salt Street bank"}
-      - {type: office, at: [17, 28], label: "The Gate House"}
-      - {type: hall_s, at: [24, 28], label: "The Grant Hall"}
+      - {type: hall_s, at: [24, 16], label: "The Charter Hall"}
+      - {type: hall_s, at: [12, 16], location: moelra_yard, label: "The barracks"}
+      - {type: hall_s, at: [12, 22], location: moelra_temple, label: "The Chapel of the Clearing"}
+      - {type: hall_s, at: [24, 22], location: governors_post, label: "The Governor's Palace"}
+      - {type: inn, at: [30, 22], location: moelra_inn}
+      - {type: hall_s, at: [12, 27], location: moelra_market, label: "The Salt Street bank"}
+      - {type: office, at: [18, 27], label: "The Gate House"}
+      - {type: hall_s, at: [24, 27], label: "The Grant Hall"}
     districts:
-      - {rect: [11, 8, 34, 10], rows: [10], types: {house_s: 5}, gaps: [null], label: houses}
+      - {rect: [11, 9, 34, 11], rows: [11], types: {house_s: 5}, gaps: [null], label: houses}
       - {rect: [30, 12, 34, 16], rows: [16], types: {house_m: 1}, gaps: [null], label: houses}
-      - {rect: [30, 25, 34, 28], rows: [28], types: {house_m: 1}, gaps: [null], label: houses}
+      - {rect: [30, 24, 34, 27], rows: [27], types: {house_m: 1}, gaps: [null], label: houses}
       - {rect: [0, 21, 9, 33], rows: [23, 28, 33], types: {shanty: 5}, gaps: [hu_fish_rack, null], label: "the Strand"}
       - {rect: [36, 21, 45, 33], rows: [23, 28, 33], types: {shanty: 5}, gaps: [hu_firewood, null], label: "the Strand"}
     props:

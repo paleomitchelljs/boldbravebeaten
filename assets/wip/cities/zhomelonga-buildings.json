@@ -1,7 +1,8 @@
 {
  "town": "zhomelonga",
- "tileset": "zhomelonga",
+ "tileset": "w1",
  "art": "art/towns/zhomelonga",
+ "propdir": "../../towns/zhomelonga/",
  "kits": {
   "saurian_civic": {
    "dir": "assets/wip/cities/saurian/civic/z",
@@ -119,7 +120,30 @@
      62,
      -12
     ]
-   ]
+   ],
+   "arch": {
+    "half": 27,
+    "spring": 57,
+    "crown": 84,
+    "left": [
+     "08060a",
+     "8f8678",
+     "efe9dd",
+     "b5ab9b",
+     "b5ab9b",
+     "9a9082",
+     "08060a"
+    ],
+    "right": [
+     "08060a",
+     "6e6459",
+     "b5ab9b",
+     "b5ab9b",
+     "9a9082",
+     "8f8678",
+     "08060a"
+    ]
+   }
   },
   "panelled": {
    "src": "assets/wip/rev/objects/door-office-e.png",
@@ -276,12 +300,12 @@
    "door": "double",
    "variant": 0
   },
-  "zh_house_s": {
+  "zh_house_s_2": {
    "kit": "saurian_house",
    "w": 3,
    "d": 2,
    "door": "single",
-   "variant": 0
+   "variant": 2
   },
   "zh_house_m_1": {
    "kit": "saurian_house",
@@ -290,19 +314,12 @@
    "door": "single",
    "variant": 1
   },
-  "zh_house_m_2": {
+  "zh_house_m": {
    "kit": "saurian_house",
    "w": 4,
    "d": 2,
    "door": "single",
-   "variant": 2
-  },
-  "zh_house_l_1": {
-   "kit": "saurian_house",
-   "w": 5,
-   "d": 2,
-   "door": "single",
-   "variant": 1
+   "variant": 0
   },
   "zh_house_s_1": {
    "kit": "saurian_house",
@@ -311,9 +328,16 @@
    "door": "single",
    "variant": 1
   },
-  "zh_house_s_2": {
+  "zh_house_s": {
    "kit": "saurian_house",
    "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 0
+  },
+  "zh_house_m_2": {
+   "kit": "saurian_house",
+   "w": 4,
    "d": 2,
    "door": "single",
    "variant": 2
@@ -325,13 +349,6 @@
    "door": "single",
    "variant": 0
   },
-  "zh_house_m": {
-   "kit": "saurian_house",
-   "w": 4,
-   "d": 2,
-   "door": "single",
-   "variant": 0
-  },
   "zh_shed_2": {
    "kit": "saurian_house",
    "w": 4,
@@ -339,9 +356,23 @@
    "door": "single",
    "variant": 2
   },
+  "zh_elf_s_2": {
+   "kit": "elven",
+   "w": 3,
+   "d": 2,
+   "door": "single",
+   "variant": 2
+  },
   "zh_elf_m_1": {
    "kit": "elven",
    "w": 4,
+   "d": 2,
+   "door": "single",
+   "variant": 1
+  },
+  "zh_elf_s_1": {
+   "kit": "elven",
+   "w": 3,
    "d": 2,
    "door": "single",
    "variant": 1
@@ -356,13 +387,6 @@
   "zh_elf_s": {
    "kit": "elven",
    "w": 3,
-   "d": 2,
-   "door": "single",
-   "variant": 0
-  },
-  "zh_elf_m": {
-   "kit": "elven",
-   "w": 4,
    "d": 2,
    "door": "single",
    "variant": 0
