@@ -157,7 +157,21 @@ test('ui: every overlay, and every slot picker on the sheet', () => {
   for (const tab of ['quests', 'known', 'log']) overlay('journal', { tab });
   World.startQuest(w, 'rats_in_cellars'); World.startQuest(w, 'lost_shipment'); World.startQuest(w, 'crates_for_corvin');
   overlay('journal', { tab: 'quests' });
-  overlay('factions'); overlay('menu'); Game.debug = true; overlay('menu'); Game.debug = false;
+  overlay('factions');
+  // Standing tells only of factions met (ISSUES: no unearned info dumps, the user, 2026-12-26).
+  const F = B.Factions, D = F.defs(), was = [Game.world.standing, Game.world.factionsMet];
+  const panels = () => [...fake.doc.querySelectorAll('.faction')].map((p) => [p.querySelector('b').textContent, p.querySelector('b').getAttribute('title') || '']);
+  Game.world.standing = {}; Game.world.factionsMet = {};
+  Game.openOverlay('factions');
+  assert.deepEqual(panels(), [], 'nobody met: nobody listed');
+  F.change(Game.world, 'town_watch', 20);
+  Game.openOverlay('factions');
+  const shown = Object.fromEntries(panels());
+  assert.ok(shown[D.town_watch.name].includes(D.town_watch.blurb), 'met: described');
+  assert.equal(shown[D.cutthroats.name], '', 'heard of: a name only');
+  assert.ok(!(D.kobolds.name in shown), 'not met: not listed');
+  [Game.world.standing, Game.world.factionsMet] = was;
+  overlay('menu'); Game.debug = true; overlay('menu'); Game.debug = false;
   overlay('text', { title: 't', text: 'a\nb' }); overlay('loot', { title: 'x', lines: ['a'] });
   overlay('recruit', { id: 'kalavar' }); overlay('recruit', { id: 'nobody' });
   Game.closeOverlay();

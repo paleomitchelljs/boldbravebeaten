@@ -32,6 +32,17 @@
     return r;
   }
 
+  // What the party knows of a faction: 'met' (it has spoken with one of its people, or done something for or against
+  // it: its description, ties and perks are told), 'heard' (its standing moved by way of a friend or foe: its name and
+  // standing only), or null (nothing is shown).
+  function meet(world, id) {
+    if (id && defs()[id]) (world.factionsMet = world.factionsMet || {})[id] = true;
+  }
+  function known(world, id) {
+    if ((world.factionsMet || {})[id]) return 'met';
+    return standing(world, id) !== ((defs()[id] || {}).start || 0) ? 'heard' : null;
+  }
+
   // Change standing with `id`; returns lines describing everything that moved.
   function change(world, id, delta, reason, _spread) {
     const f = defs()[id];
@@ -42,6 +53,7 @@
     world.standing[id] = after;
     if (after !== before) lines.push(`${f.name}: ${after > before ? '+' : ''}${after - before} (${tier(world, id)})`);
     if (!_spread) {
+      meet(world, id);
       for (const a of f.allies || []) lines.push(...change(world, a, delta * cfg().allyShare, null, true));
       for (const e of f.enemies || []) lines.push(...change(world, e, -delta * cfg().enemyShare, null, true));
     }
@@ -64,5 +76,5 @@
     return !!f && f.kos != null && f.kos > -100 && standing(world, id) <= f.kos;
   }
 
-  G.Factions = { defs, standing, tier, rank, change, addRep, killed, kos };
+  G.Factions = { defs, standing, tier, rank, meet, known, change, addRep, killed, kos };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

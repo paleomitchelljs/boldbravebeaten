@@ -170,7 +170,7 @@ units of the grades in `CONFIG.magic.prep.thrift[rank]`.
 
 **A faction** (`factions.yaml`): `allies` and `enemies` say how a change in standing spreads (a quarter to allies,
 half inverted to enemies; `rules.yaml`). `kos` is the standing at or below which members refuse to talk.
-`perks` are shown to the player; a shop, topic or exit grants them by testing `{standing: {faction, min}}`.
+`blurb`, ties and `perks` are shown (Standing) once the party has met one of them or done something for or against them; a faction only moved by a friend or foe is a name and a standing, the rest aren't listed (`Factions.known`). Perks: a shop, topic or exit grants them by testing `{standing: {faction, min}}`.
 
 **A person** (`npcs.yaml`): `disposition` (−5..5), `willingness` (0..10), `courage`, `patience`, `temperament`
 (loyal, venal, moral, fearful, starstruck, provincial), `interests` (tags for the Appeal move), `look` (on the parley
@@ -259,7 +259,7 @@ The battle view uses the same shape less the room the command pane takes (342 px
 `game.orders` is the standing orders every hero starts with for reactions (`src/game/orders.js`): `block` (`"on"`, `"off"`: quote them, YAML reads a bare on or off as a boolean), `parry` (`thrusts`, `all`, `off`), `dodge` (`unarmored`, `always`, `off`), `opportunity` (`strike`, `ask`, `off`), `ask` (`matters`, `every`, `never`) and `drop`, the chance a blow, if nothing stops it, drops the hero, from which it matters. A hero's own `orders` override them key by key.
 
 `encounters:` map an id to `{foes, flags, standing, loot, text, parley, peaceFlags, arena}` (`flags`, `standing` on a win). `wandering:` is what comes along: it interrupts a camp, and it is drawn as time passes in the place (`game.wanderers`: a check every 20 minutes, noise counted as extra minutes).
-A place's `blurb` is said in the log the first time the party comes in.
+A place's `blurb` is said in the log the first time the party comes in, a location's inside its door: only what is seen, heard or smelt on arriving (no hearsay, backstory, or names of people not met; open-world ones live in `w1-layout.yaml`).
 A town has `locations` (people and services: `inn`, `shop`, `healer`, `trainer`, `bounty`) and `exits` to dungeons;
 an exit with `requires` stays hidden until the player has heard of it. A town with a `map` is walked like any place
 (its menu street is not shown): its buildings' doors are legend entries `enter {location}`, a step into one opens that

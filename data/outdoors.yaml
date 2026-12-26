@@ -9,7 +9,7 @@ bz_1_5:
   kind: dungeon
   open: true
   world: [1, 5]
-  blurb: "Jungle round a lake with no bottom that anyone has reported. The fishermen here won't say its name before noon."
+  blurb: "Jungle round a lake. The water goes dark a few feet from the shore."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -143,7 +143,7 @@ bz_1_6:
   kind: dungeon
   open: true
   world: [1, 6]
-  blurb: "Jungle, two brown rivers, and a lake loud with fish. There's a stone stair going down into it, and nobody can tell you what it was for."
+  blurb: "Jungle, two brown rivers, and a lake loud with fish. There's a stone stair going down into it."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -684,7 +684,7 @@ bz_2_5:
   kind: dungeon
   open: true
   world: [2, 5]
-  blurb: "Jungle along a river full of squared stones. The bridge they came from isn't on any map."
+  blurb: "Jungle along a river full of squared stones. There's no bridge."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1196,7 +1196,7 @@ bz_2_8:
   kind: dungeon
   open: true
   world: [2, 8]
-  blurb: "The longest river in the north. The jungle on the east bank is very quiet, and the road on that side is swept."
+  blurb: "A long, wide river. The jungle on the east bank is very quiet, and the road on that side is swept."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -1500,7 +1500,7 @@ bz_3_4:
   kind: dungeon
   open: true
   world: [3, 4]
-  blurb: "Two rivers meet here, and two peoples named them. They don't agree which of them stops."
+  blurb: "Jungle, and two rivers meeting. The waymarks on the two banks give different names to the one below."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -2052,7 +2052,7 @@ bz_3_8:
   kind: dungeon
   open: true
   world: [3, 8]
-  blurb: "Two waters run together here, one warm. The frogloks won't fish below the join."
+  blurb: "Two waters run together here, one warm. There are nets above the join and none below it."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -2187,7 +2187,7 @@ bz_3_9:
   kind: dungeon
   open: true
   world: [3, 9]
-  blurb: "Dark jungle, the last of the jungle rivers. The birds go over it, but they don't come down."
+  blurb: "Dark jungle along a river. The birds go over it, but they don't come down."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -2585,7 +2585,7 @@ bz_4_3:
   kind: dungeon
   open: true
   world: [4, 3]
-  blurb: "Grass, and a slow river. The herders' cairns run north in a line, and no herder remembers building them."
+  blurb: "Grass, and a slow river. A line of old cairns runs north."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -2982,7 +2982,7 @@ bz_4_6:
   kind: dungeon
   open: true
   world: [4, 6]
-  blurb: "A shallow lake that comes and goes. This year it's come back with a road in it."
+  blurb: "A shallow lake with grass under the water, and a road that runs straight in."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -3118,7 +3118,7 @@ bz_4_7:
   kind: dungeon
   open: true
   world: [4, 7]
-  blurb: "The jungle's edge. By night the frogs stop, all together, for about as long as it takes to say a name."
+  blurb: "The jungle's edge. The frogs all stop together, and a little later they all start again."
   level: 3
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -3553,7 +3553,7 @@ bz_4_10:
   kind: dungeon
   open: true
   world: [4, 10]
-  blurb: "Old water under old trees. There's a town here that went to school one morning, and that's the last thing it did."
+  blurb: "Old water under old trees. There's a town here, and nobody in it."
   level: 5
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -3810,7 +3810,7 @@ bz_5_1:
   kind: dungeon
   open: true
   world: [5, 1]
-  blurb: "Jungle on a loud river. The birds here say a few words, and nobody knows whose."
+  blurb: "Jungle on a loud river. Some of the birds are saying words."
   level: 2
   look: {wall: "#24381f", floor: "#4a3a28", ceiling: "#2a3a22", fog: "#0c120a", torch: 0, light: 24, tileset: w1}
   map:
@@ -3984,7 +3984,7 @@ bz_5_2:
   kind: dungeon
   open: true
   world: [5, 2]
-  blurb: "Grass, red dust, and the city on its hill. The hill wasn't always here."
+  blurb: "Grass, red dust, and a city on its hill."
   level: 1
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4235,7 +4235,7 @@ bz_5_3:
   kind: dungeon
   open: true
   world: [5, 3]
-  blurb: "Two rivers and a long meadow between them. The plough turns up a great many buckles."
+  blurb: "Two rivers and a long meadow between them. There are old buckles in the turned earth."
   level: 2
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4409,7 +4409,7 @@ bz_5_4:
   kind: dungeon
   open: true
   world: [5, 4]
-  blurb: "Open grass. A road crosses it, thirty paces wide and quite empty, for armies of a size nobody has any more."
+  blurb: "Open grass. A road crosses it, thirty paces wide and quite empty."
   level: 2
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -4631,7 +4631,7 @@ bz_5_6:
   kind: dungeon
   open: true
   world: [5, 6]
-  blurb: "Where the yellow river starts. The goblins have hung a bell over it, and they won't tell you why."
+  blurb: "A spring, and a yellow river running out of it. Somebody has hung a bell over the place."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -5141,7 +5141,7 @@ bz_5_10:
   kind: dungeon
   open: true
   world: [5, 10]
-  blurb: "The greatest lake of the frogloks. In a dry year you can see roofs."
+  blurb: "A great lake. Near the shore, where the water's clear, there are roofs under it."
   level: 4
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -6003,7 +6003,7 @@ bz_6_4:
   kind: dungeon
   open: true
   world: [6, 4]
-  blurb: "Grass, and big pale bones in the river bank. They're older than the river."
+  blurb: "Grass, and big pale bones sticking out of the river bank."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -6369,7 +6369,7 @@ bz_6_7:
   kind: dungeon
   open: true
   world: [6, 7]
-  blurb: "Grass and slow water. The stones in the ford have writing on their undersides."
+  blurb: "Grass and slow water. There's writing on some of the stones in the ford."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -6787,7 +6787,7 @@ bz_6_10:
   kind: dungeon
   open: true
   world: [6, 10]
-  blurb: "Forest down to the other Ruin Sea. A black city stands in the water, with its guns pointing at the mountains."
+  blurb: "Forest down to wide water. A black city stands in it, with its guns pointing at the mountains."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -7360,7 +7360,7 @@ bz_7_3:
   kind: dungeon
   open: true
   world: [7, 3]
-  blurb: "Grass as far as the eye goes. They say you can watch a man walk away for three days."
+  blurb: "Grass as far as the eye goes."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -7607,7 +7607,7 @@ bz_7_5:
   kind: dungeon
   open: true
   world: [7, 5]
-  blurb: "Two rivers and some very old oaks. Every oak was planted."
+  blurb: "Two rivers and some very old oaks, evenly spaced."
   level: 3
   look: {wall: "#8a4a2a", floor: "#d8b878", ceiling: "#9ab8d6", fog: "#1a140a", torch: 0, light: 28, tileset: w1}
   map:
@@ -8240,7 +8240,7 @@ bz_7_9:
   kind: dungeon
   open: true
   world: [7, 9]
-  blurb: "The High Road comes out of its pass. It has been a good road for a very long time, and nobody has ever settled whose."
+  blurb: "The High Road comes out of its pass. It's a good road, and a very old one."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -8417,7 +8417,7 @@ bz_7_10:
   kind: dungeon
   open: true
   world: [7, 10]
-  blurb: "Forest, a cold stream, and heaps of bone taller than the trees that grow out of them. There's laughing at night."
+  blurb: "Forest, a cold stream, and heaps of bone taller than the trees that grow out of them. Now and then something laughs."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -8697,7 +8697,7 @@ bz_8_2:
   kind: dungeon
   open: true
   world: [8, 2]
-  blurb: "Green grass, a wind off the sea, and a ruined tower on every rise. They used to signal to each other."
+  blurb: "Green grass, a wind off the sea, and a ruined tower on every rise, each in sight of the next."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -8815,7 +8815,7 @@ bz_8_3:
   kind: dungeon
   open: true
   world: [8, 3]
-  blurb: "Upland grass and grey stones. The shepherds count the stones every year, and don't say what they get."
+  blurb: "Upland grass and grey stones, all of them standing, and more than you can easily count."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -8939,7 +8939,7 @@ bz_8_4:
   kind: dungeon
   open: true
   world: [8, 4]
-  blurb: "Low hills, too round and too close together. Nobody digs."
+  blurb: "Low hills, too round and too close together."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -9076,7 +9076,7 @@ bz_8_5:
   kind: dungeon
   open: true
   world: [8, 5]
-  blurb: "The great river of the south, green, slow, and wide enough to have weather. The dark one that joins it runs beside it for a mile before they mix."
+  blurb: "A great river, green, slow, and wide enough to have weather. A dark one joins it, and runs beside it for a mile before they mix."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -9363,7 +9363,7 @@ bz_8_7:
   kind: dungeon
   open: true
   world: [8, 7]
-  blurb: "Mountains above a grey river that used to be louder. There's red paint on the trees."
+  blurb: "Mountains above a grey river, low in its bed. There's red paint on the trees."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -9720,7 +9720,7 @@ bz_8_9:
   kind: dungeon
   open: true
   world: [8, 9]
-  blurb: "Forest down to the Rain Sea. The High Road climbs out of it past a toll post, and then another one."
+  blurb: "Forest down to the sea. The High Road climbs out of it past a toll post, and then another one."
   level: 2
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:
@@ -9859,7 +9859,7 @@ bz_9_1:
   kind: dungeon
   open: true
   world: [9, 1]
-  blurb: "The dry end of the land. On a clear evening there's something on the horizon, and the charts don't have it."
+  blurb: "The dry end of the land. There's something on the horizon, out at sea."
   level: 4
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -10361,7 +10361,7 @@ bz_9_5:
   kind: dungeon
   open: true
   world: [9, 5]
-  blurb: "Jungle down to a sea nobody trades on. There's a harbour. It's a very good one."
+  blurb: "Jungle down to the sea. There's a harbour, a very good one, with hardly a sail in it."
   level: 3
   look: {wall: "#4a5a3a", floor: "#4f9a3c", ceiling: "#9ab8d6", fog: "#0c120a", torch: 0, light: 28, tileset: w1}
   map:
@@ -10551,7 +10551,7 @@ bz_9_6:
   kind: dungeon
   open: true
   world: [9, 6]
-  blurb: "The frogloks' grass, by the southern sea. They came here from somewhere. The songs say it was wetter."
+  blurb: "Grass by the southern sea, with little ponds dug all through it."
   level: 3
   look: {wall: "#4a5560", floor: "#5a9a48", ceiling: "#a8c0d8", fog: "#0e1418", torch: 0, light: 28, tileset: w1}
   map:

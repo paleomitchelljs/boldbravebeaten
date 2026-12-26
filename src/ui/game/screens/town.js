@@ -22,7 +22,7 @@
       h('div', { class: 'banner', style: { background: `linear-gradient(180deg, ${look.sky || '#6f8aa6'} 0%, ${look.ground || '#7a6a52'} 100%)` } },
         h('div', { class: 'banner-text' }, h('h1', null, p.name), h('p', null, p.blurb))),
       h('div', { class: 'grid-3 locations' }, p.locations.map((loc) => h('button', { class: 'loc-card', onclick: () => { game.ui.loc = loc.id; game.render(); } },
-        h('span', { class: 'glyph' }, loc.glyph || '⌂'), h('b', null, loc.name), h('span', { class: 'small muted' }, loc.blurb),
+        h('span', { class: 'glyph' }, loc.glyph || '⌂'), h('b', null, loc.name),
         loc.npcs.length ? h('span', { class: 'small' }, loc.npcs.map((n) => G.Content.world.npcs[n].name).join(', ')) : null))),
       h('section', { class: 'panel stack' },
         h('h3', null, 'Beyond the gate'),

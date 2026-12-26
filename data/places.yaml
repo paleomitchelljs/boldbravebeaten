@@ -191,7 +191,7 @@ mill_cellars:
 karvar_shrines:
   name: The Sealed Rooms
   kind: dungeon
-  blurb: "Household shrines, bricked up whole in the year Beitijava was cleared. Lamps, urns, names on the shelves. The bricks were laid from the outside."
+  blurb: "Household shrines, bricked up whole. Lamps, urns, names on the shelves. The bricks were laid from the outside."
   level: 2
   look: {wall: "#3a3634", floor: "#46423a", ceiling: "#22201c", fog: "#08080a", torch: 1, tileset: orc_mine}
   map:
@@ -238,7 +238,7 @@ karvar_shrines:
 karvar_breach:
   name: The Breach
   kind: dungeon
-  blurb: "A raw tunnel clawed through the cellar wall, reeking of musk. It goes down toward the gnolls' den."
+  blurb: "A raw tunnel clawed through the cellar wall, reeking of musk. It goes down."
   level: 3
   look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0806", torch: 0, tileset: orc_mine}
   map:
@@ -268,7 +268,7 @@ karvar_breach:
 sarnak_fort:
   name: The Hero-Hall
   kind: dungeon
-  blurb: "The upper floor of an old hero-hall, two blocks and a rope bridge. The heroes were frogloks. The Wet Road Company sleeps here now, by its eggs."
+  blurb: "The upper floor of an old hero-hall, two blocks and a rope bridge. The heroes on the walls are frogloks. Bedrolls, and a clutch of eggs kept warm."
   level: 3
   look: {wall: "#5a6458", floor: "#6f7868", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: lakeland, lit: true}
   map:
@@ -305,7 +305,7 @@ sarnak_fort:
 chejeumu_cellars:
   name: The Flooded Cellars
   kind: dungeon
-  blurb: "Under the hero-hall: store-rooms half drowned, the raiders' loot-cache from the Wet Road barges, and an old froglok tomb-niche."
+  blurb: "Store-rooms, half drowned. Crates stacked on the dry side, and an old tomb-niche in the wall."
   level: 4
   look: {wall: "#4a5450", floor: "#5a6458", ceiling: "#141c1c", fog: "#040808", torch: 1, tileset: lakeland}
   map:
@@ -350,7 +350,7 @@ chejeumu_cellars:
 orc_castle:
   name: The Camp
   kind: dungeon
-  blurb: A moated stone fort that every orc calls a camp. Two hundred and fifty-nine years of ash jars, and a company still waiting for its pay.
+  blurb: "A moated stone fort, with shelf on shelf of ash jars."
   level: 5
   look: {wall: "#283438", floor: "#24402f", ceiling: "#1a2224", fog: "#060a0a", torch: 1, tileset: orc_castle, lit: true}
   map:
@@ -457,7 +457,7 @@ orc_castle:
 orc_mines:
   name: The Mine
   kind: dungeon
-  blurb: Iron galleries hacked from grey stone under the quarry. Froglok captives at the face, overseers with clubs. The company calls it debt-labour.
+  blurb: "Iron galleries hacked from grey stone. Frogloks at the face, and overseers with clubs."
   level: 3
   look: {wall: "#222426", floor: "#3a3c3e", ceiling: "#1a1b1c", fog: "#060606", torch: 1, tileset: orc_mine, lit: true}
   map:
@@ -524,7 +524,7 @@ orc_mines:
 hr_den:
   name: The Deep Den
   kind: dungeon
-  blurb: Warm, close tunnels under the hill, smelling of marrow and musk. Laughter carries a long way down here, and it means things.
+  blurb: "Warm, close tunnels under the hill, smelling of marrow and musk. Laughter carries a long way down here."
   level: 4
   look: {wall: "#3a2e26", floor: "#4a3c30", ceiling: "#20180f", fog: "#0a0705", torch: 1, tileset: orc_mine}
   map:
@@ -990,7 +990,7 @@ temple_palace:
 temple_palace_stair:
   name: The Keeper's Stair
   kind: dungeon
-  blurb: Nyumbe's stair behind the Empty Seat: two small rooms, sulphur in the air, and the ritual chamber at the bottom.
+  blurb: "A narrow stair, two small rooms, and sulphur in the air from below."
   level: 4
   look: {wall: "#b4a26a", floor: "#433d34", ceiling: "#2a2620", fog: "#0c0a08", torch: 1, tileset: temple_palace}
   map:
@@ -1037,7 +1037,7 @@ temple_palace_stair:
 temple_deep:
   name: The Drowned Deep
   kind: dungeon
-  blurb: "Flooded caves running out under the Mother's Eye, warm near the vent and cold beyond. Something very large lives in the water."
+  blurb: "Flooded caves, warm at one end and cold at the other. Something very large moves in the water."
   level: 6
   look: {wall: "#806062", floor: "#244440", ceiling: "#1a2e2c", fog: "#081210", torch: 0, tileset: eq_caz}
   map:
@@ -1148,7 +1148,7 @@ temple_deep:
 ember_hall:
   name: The Cinder Caves
   kind: dungeon
-  blurb: "The Cinder goblins' outer caves in the foot of the rim: salt and stolen iron change hands here, and guides hire out."
+  blurb: "Caves in the foot of the rim. Goblins are haggling over salt and iron, and most of the iron has somebody else's mark on it."
   level: 1
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: eq_sol}
   map:
@@ -1276,7 +1276,7 @@ ember_hall:
 ember_warrens:
   name: The Workings
   kind: dungeon
-  blurb: Low winding tunnels of black rock. Hidden doors, the barracks at the far end, and a drake that hunts in the dark.
+  blurb: "Low winding tunnels of black rock. Something is moving about in the dark, and it isn't a goblin."
   level: 2
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: eq_sol}
   map:
@@ -1493,7 +1493,7 @@ ember_lake:
 ember_pit:
   name: The Great Furnace
   kind: dungeon
-  blurb: "The fire at the heart of the Forge-Hall. It turns to look at people."
+  blurb: "One great fire in a pit. It turns to look at you."
   level: 6
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: eq_sol}
   map:
@@ -1530,7 +1530,7 @@ ember_pit:
 ember_barracks:
   name: The Counting-House
   kind: dungeon
-  blurb: "The Ring's counting-house on the salt floor: scales, ledgers, ingots under guard, and Factor Bulale-Sozho."
+  blurb: "A counting-house on a salt floor: scales, ledgers, and ingots under guard."
   level: 2
   look: {wall: "#6a6866", floor: "#57534f", ceiling: "#1a1614", fog: "#0e0a08", torch: 1, tileset: ember_masonry}
   map:
@@ -1581,7 +1581,7 @@ ember_barracks:
 ember_gnomes:
   name: The Gnome Fort
   kind: dungeon
-  blurb: A fort of dark stone, held by gnome miners cut off from the surface for eleven years. One gate faces the lava chasm, the other the goblins.
+  blurb: "A fort of dark stone with a gate at each end. There are gnomes on the walls, and they look tired."
   level: 3
   look: {wall: "#3e4044", floor: "#4a4a4c", ceiling: "#14141a", fog: "#0a0a0e", torch: 1, tileset: ember_gnome}
   map:
@@ -1639,7 +1639,7 @@ ember_gnomes:
 ember_castle:
   name: Mboa's Seat
   kind: dungeon
-  blurb: "The deep caves of the Cinder goblins, round Chief Mboa's seat of black rock. A chimney climbs from here to the north rim."
+  blurb: "Deep caves round a seat of black rock. There's a draught from somewhere above."
   level: 3
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: eq_sol}
   map:
@@ -1755,7 +1755,7 @@ ember_castle:
 ember_jail:
   name: The Cave Cells
   kind: dungeon
-  blurb: Cells and question rooms under the throne. A stair goes on down.
+  blurb: "Cells, and rooms for asking questions in. A stair goes on down."
   level: 2
   look: {wall: "#6a6866", floor: "#57534f", ceiling: "#1a1614", fog: "#0e0a08", torch: 1, tileset: ember_masonry}
   map:
@@ -1799,7 +1799,7 @@ ember_jail:
 ember_duct:
   name: The Deep Door
   kind: dungeon
-  blurb: "Black glass, heat, and the Deep Door down to the Throat. A vent-shaft comes in from Thewe's tower."
+  blurb: "Black glass and heat. A vent-shaft comes in from above, and a heavy door leads down."
   level: 5
   look: {wall: "#1e1a1c", floor: "#2e2a2a", ceiling: "#0c0808", fog: "#100404", torch: 1, tileset: eq_sol}
   map:
@@ -1868,7 +1868,7 @@ ember_duct:
 ember_kobolds:
   name: The Pens and the Bell Hall
   kind: dungeon
-  blurb: "Inside the dome: the kobolds' pens and the Bell Hall, where the quota bell rings. Hot, loud, lit by lamps on poles."
+  blurb: "Kobold pens, and a hall with a great bell in it. Hot, loud, lit by lamps on poles."
   level: 4
   look: {wall: "#2a2624", floor: "#3c3632", ceiling: "#140c08", fog: "#120604", torch: 1, tileset: eq_sol}
   map:
@@ -2055,7 +2055,7 @@ ember_kobolds:
 ember_citadel:
   name: The Forge-Hall
   kind: dungeon
-  blurb: "The fire giants' hall, built round the Great Furnace. Twenty smiths work at their anvils, and the giants honour guest-right above everything."
+  blurb: "A giants' hall, built round a furnace. Twenty smiths work at their anvils."
   level: 7
   look: {wall: "#2b2731", floor: "#37323e", ceiling: "#0c0b0e", fog: "#0c0608", torch: 1, tileset: ember_citadel}
   map:
@@ -2226,7 +2226,7 @@ ember_citadel:
 ember_lair:
   name: The Throat
   kind: dungeon
-  blurb: "The crater inside the dome, open to the sky: the hoard on its basalt shelf, the Pyre of black glass, and the clutch in the deepest vent."
+  blurb: "A crater, open to the sky. A hoard on a basalt shelf, a pyre of black glass, and eggs down in the deepest vent."
   level: 8
   look: {wall: "#2a1e16", floor: "#3c2c22", ceiling: "#140604", fog: "#200604", torch: 1, tileset: eq_sol}
   map:
@@ -2341,7 +2341,7 @@ ember_chimney:
 ember_gallery_x:
   name: The Overseers' Gallery
   kind: dungeon
-  blurb: "A sealed gallery, older than the giants' hall. A row of tally-desks. At every desk somebody is still counting."
+  blurb: "A gallery that has been sealed a long time. A row of tally-desks. At every desk somebody is still counting."
   level: 6
   look: {wall: "#3a3634", floor: "#4a4640", ceiling: "#2a2826", fog: "#0a0908", torch: 1, tileset: ember_masonry}
   map:
@@ -2470,13 +2470,13 @@ zhomelonga:
     - id: sovereigns_rest
       name: The Sovereign's Rest
       glyph: "🍺"
-      blurb: A grand inn in the shadow of the Hegemon's palace. The beds are clean and the walls are thick.
+      blurb: "A grand inn in the shadow of the palace. The beds are clean and the walls are thick."
       npcs: []
       services: [{kind: inn, name: "A room in the capital"}]
     - id: grand_market
       name: The Grand Market
       glyph: "⚖"
-      blurb: The largest market on the continent. Copper, jade, hides, and spice from every Hegemony city.
+      blurb: "Copper, jade, hides and spice, on more stalls than you can see the end of."
       npcs: []
       services:
         - kind: shop
@@ -2514,13 +2514,13 @@ zhomelonga:
     - id: hegemons_yard
       name: The Hegemon's Yard
       glyph: "🎯"
-      blurb: The military yard where the Hegemony's legions train. Open to those with standing.
+      blurb: "A wide drill yard, full of legionaries. The guard at the gate looks you over."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: master_forge
       name: The Master Forge
       glyph: "🔨"
-      blurb: The finest smiths on Burazese work here. Bronze, copper, and rare steel.
+      blurb: "Rows of anvils, and a smith at every one. Bronze, copper, and a little steel."
       npcs: []
       services:
         - kind: shop
@@ -2546,7 +2546,7 @@ zhomelonga:
     - id: gate_of_laws
       name: The Gate of Laws
       glyph: "🛡"
-      blurb: The Hegemony's court of justice. Bounties posted for threats to the state.
+      blurb: "A court, with clerks along one wall and bounties posted on the other."
       npcs: []
       services: [{kind: bounty, name: "Hegemony bounties"}]
   exits:
@@ -2849,7 +2849,7 @@ sozhozengo:
     - id: sozhozengo_temple
       name: "The Shrine Arcades"
       glyph: "🏮"
-      blurb: "Masked busts of the kings of Mujumbua, a Dragon-Temple chapel, river-spirits and merchants' saints. Someone always tends the sick."
+      blurb: "Masked busts of kings, and chapels to a good many gods, side by side. Someone is tending the sick."
       npcs: []
       services: [{kind: healer, name: "The fire's cleansing"}]
     - id: sozhozengo_yard
@@ -2861,7 +2861,7 @@ sozhozengo:
     - id: tribute_hall
       name: "The Weighing House"
       glyph: "⚖"
-      blurb: "The Assay's counting-house, a brass balance taller than its mistress. Debts to collect, contracts to witness."
+      blurb: "A counting-house, with a brass balance taller than its mistress."
       npcs: []
       services: [{kind: bounty, name: "Tribute bounties"}]
   secrets: []
@@ -2967,19 +2967,19 @@ edhavab:
     - id: edhavab_temple
       name: "The Voices' Chapel"
       glyph: "🏮"
-      blurb: "The missionaries' chapel. They teach the silenced to speak, and tend whoever comes in."
+      blurb: "A missionaries' chapel, with beds along the wall. Somebody is being taught to speak."
       npcs: []
       services: [{kind: healer, name: "The star's healing"}]
     - id: edhavab_yard
       name: "The Horse Fair"
       glyph: "🎯"
-      blurb: "Corrals, races and mounts. The Riders recruit here, so praise the horse before the rider."
+      blurb: "Corrals, and a race being run. The riders watch how you look at the horses."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: council_hall
       name: "The Writing House"
       glyph: "🛡"
-      blurb: "The only legal ink in town, at a notary's price. Couriers wanted, no questions about what they carry."
+      blurb: "A notary's desk, and the only ink you've seen in town. Couriers wait along the wall."
       npcs: []
       services: [{kind: bounty, name: "Council notices"}]
   secrets: []
@@ -2994,7 +2994,7 @@ insoma:
     - id: insoma_inn
       name: "The Sluice Perch"
       glyph: "🍺"
-      blurb: "A reed hall in the Dry Quarter, the firm east bank. Nets over the beds, and frogs singing all night."
+      blurb: "A reed hall on firm ground. Nets over the beds, and frogs singing all night."
       npcs: []
       services: [{kind: inn, name: "A ledge above the water"}]
     - id: insoma_market
@@ -3026,19 +3026,19 @@ insoma:
     - id: insoma_temple
       name: "The House of Still Water"
       glyph: "🏮"
-      blurb: "The Still Pools, where the drowned dead rest. The keeper tends the living who come in."
+      blurb: "Still pools, with the dead laid in them. The keeper tends the living who come in."
       npcs: []
       services: [{kind: healer, name: "The marsh fire's warmth"}]
     - id: insoma_yard
       name: "The Scale Wharf"
       glyph: "🎯"
-      blurb: "Lizardfolk boatmen and a recruiting room for the Siege Belt's wars. Drills on the planks."
+      blurb: "Lizardfolk boatmen, drills on the planks, and a recruiting room at the back."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: breach_wall
       name: "The Lantern Order's Post"
       glyph: "🛡"
-      blurb: "The Order's palisade on a hummock outside the city, and its tablet. Watch bounties posted on the gate."
+      blurb: "A palisade on a hummock outside the city, with a tablet set in it. Bounties are posted on the gate."
       npcs: []
       services: [{kind: bounty, name: "Siege watch bounties"}]
   secrets: []
@@ -3053,13 +3053,13 @@ muulautlu:
     - id: muulautlu_inn
       name: "The Long Hall"
       glyph: "🍺"
-      blurb: "A thick-walled house of the Outer House, the human quarter. Stone bunks, a wind-catcher, a gate-name in the ledger."
+      blurb: "Thick walls, stone bunks, a wind-catcher. They want your name in the ledger."
       npcs: []
       services: [{kind: inn, name: "A stone bunk"}]
     - id: muulautlu_market
       name: "The Scribes' Steps"
       glyph: "⚖"
-      blurb: "Stepped, shaded, lined with booths: petitions, letter-writers, copies, and a forger for those who ask politely."
+      blurb: "Stepped, shaded, lined with booths: petitions, letter-writers, copies."
       npcs: []
       services: 
         - kind: shop
@@ -3085,19 +3085,19 @@ muulautlu:
     - id: muulautlu_temple
       name: "The Baths"
       glyph: "🏮"
-      blurb: "Hot terraces and the hospice. Politics in the steam at dawn and dusk."
+      blurb: "Hot terraces, beds for the sick, and people talking low in the steam."
       npcs: []
       services: [{kind: healer, name: "The old rites"}]
     - id: muulautlu_yard
       name: "The Gate Tower"
       glyph: "🎯"
-      blurb: "The Gate-Holder's seat over the Hot-Gate, the cells beneath. The Shield's guards drill in its yard."
+      blurb: "A drill yard over the gate, with cells beneath. The guards carry long shields."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: ancestors_wall
       name: "The Ledger Hall"
       glyph: "🛡"
-      blurb: "4,820 years of entries, precedents and the pawn record. The clerks post what the Shield will pay for."
+      blurb: "Ledgers from floor to roof. The clerks have pinned up what they'll pay for."
       npcs: []
       services: [{kind: bounty, name: "Warden's notices"}]
   secrets: []
@@ -3112,7 +3112,7 @@ ixiumu:
     - id: ixiumu_inn
       name: "The Dry Quay"
       glyph: "🍺"
-      blurb: "Guest-houses for dry-folk: the only beds for outsiders. Water under the floor."
+      blurb: "Guest-houses on piles, with dry beds. Water under the floor."
       npcs: []
       services: [{kind: inn, name: "A hammock in the loft"}]
     - id: ixiumu_market
@@ -3144,19 +3144,19 @@ ixiumu:
     - id: ixiumu_temple
       name: "The Hall of Ancestors"
       glyph: "🏮"
-      blurb: "The First Mourner on her reed throne, and Grandmother Ixu who keeps her. Ixu reads the Roll of the Drowned here."
+      blurb: "A figure on a reed throne, very still. Somebody old sits beside it, reading names off a roll."
       npcs: []
       services: [{kind: healer, name: "The lake's mercy"}]
     - id: ixiumu_yard
       name: "The Muster Yard"
       glyph: "🎯"
-      blurb: "The Host of the Return musters for upper Ingouma. Commissions and diving gear."
+      blurb: "Knights mustering, and diving gear hung up to dry."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
     - id: net_house
       name: "The Assay's Lake Office"
       glyph: "🎣"
-      blurb: "Salvage, claims and credit. The Mourners say no salvage is ever sold."
+      blurb: "Nets, tags, and salvage stacked to the roof."
       npcs: []
       services: [{kind: bounty, name: "Fishers' board"}]
   secrets: []
@@ -3171,13 +3171,13 @@ moelra:
     - id: moelra_inn
       name: "The Governor's Table"
       glyph: "🍺"
-      blurb: "A whitewashed house off the Parade. Papers at the door, curfew at the last bell, and humans only after dark."
+      blurb: "A whitewashed house. Papers at the door. A notice on the wall: curfew at the last bell, and humans only after dark."
       npcs: []
       services: [{kind: inn, name: "A room by the harbor"}]
     - id: moelra_market
       name: "The Salt Street Bank"
       glyph: "⚖"
-      blurb: "Thewe's counting room. Credit against grants, and a ledger of who owes the colony."
+      blurb: "A counting room, with a very thick ledger behind the counter."
       npcs: []
       services: 
         - kind: shop
@@ -3203,7 +3203,7 @@ moelra:
     - id: moelra_temple
       name: "The Chapel of the Clearing"
       glyph: "🏮"
-      blurb: "Abbess Shamshrava's chapel, its bronze doors cast from Shegambea's gate."
+      blurb: "A whitewashed chapel, with bronze doors that were made for somewhere bigger."
       npcs: []
       services: [{kind: healer, name: "The harbor's mercy"}]
     - id: moelra_yard
@@ -3215,7 +3215,7 @@ moelra:
     - id: governors_post
       name: "The Governor's Palace"
       glyph: "🛡"
-      blurb: "Lady Governor Ravamir and the mace in the Hall of Grants. Bounties posted at the door."
+      blurb: "A long white hall, with a mace on the table. Bounties are posted at the door."
       npcs: []
       services: [{kind: bounty, name: "Colonial bounties"}]
   secrets: []
@@ -3238,7 +3238,7 @@ sharjavar:
     - id: sharjavar_assay
       name: "The Assay"
       glyph: "⚖"
-      blurb: "The Great Scale stands on the ground floor, with the Ledger room above it, where nobody goes uninvited. The clerks weigh every coin."
+      blurb: "A great scale on the ground floor, and a guarded stair behind it. The clerks weigh every coin."
       npcs: []
       services:
         - kind: shop
@@ -3277,7 +3277,7 @@ sharjavar:
     - id: sharjavar_alley
       name: "Gods' Alley"
       glyph: "🏮"
-      blurb: "A shed for every faith, rented by the month from the Assay: a froglok mourning-pool beside a lizard ancestor-shrine beside the Rite's missionary."
+      blurb: "A shed for every faith: a froglok mourning-pool beside a lizard ancestor-shrine beside a missionary's altar."
       npcs: []
       services: [{kind: healer, name: "Whichever priest is in"}]
     - id: sharjavar_marshal
@@ -3289,7 +3289,7 @@ sharjavar:
     - id: sharjavar_level
       name: "The Level"
       glyph: "🎯"
-      blurb: "Trodden ground where duellists fight at noon, each duel registered and taxed a tenth. Sellswords teach for coin between them."
+      blurb: "Trodden ground with a ring marked out, and a clerk's table beside it. Sellswords teach for coin."
       npcs: []
       services: [{kind: trainer, name: "Instruction"}]
   secrets: []
@@ -4290,7 +4290,7 @@ beshwes:
 ih_mines:
   name: The Snake Mines
   kind: dungeon
-  blurb: "Sap tunnels, shored with timber from the fourth sack, running under the Lines toward the hill. King Thaada's goblins live here now, and there's a toll."
+  blurb: "Sap tunnels, shored with very old timber. Goblins have moved in, and there's a toll."
   level: 3
   look: {wall: "#4a4038", floor: "#5a5048", ceiling: "#1a1612", fog: "#080604", torch: 1, tileset: eq_sol}
   map:
@@ -4337,7 +4337,7 @@ ih_mines:
 ih_culvert:
   name: The Children's Stair
   kind: dungeon
-  blurb: "A culvert stair from the upper city down to the silted harbour. The ninth sack's children went down it, one rope at a time."
+  blurb: "A culvert stair, going down toward the smell of silt. There are old ropes still tied along it."
   level: 4
   look: {wall: "#4a4a44", floor: "#5a5a52", ceiling: "#1a1a18", fog: "#060606", torch: 0, tileset: ember_masonry}
   map:
@@ -4365,7 +4365,7 @@ ih_culvert:
 ig_quiet:
   name: The Quiet House
   kind: dungeon
-  blurb: "A temple-hospice, swept and silent. They lie in rows, with their hands folded. Somewhere a choir is singing, and it doesn't do to be here when it stops."
+  blurb: "A temple-hospice, swept and silent. They lie in rows, with their hands folded. Somewhere a choir is singing."
   level: 4
   look: {wall: "#5a5650", floor: "#6a665e", ceiling: "#1a1816", fog: "#060606", torch: 1, tileset: ember_masonry}
   map:
@@ -4418,7 +4418,7 @@ ig_quiet:
 ig_cistern:
   name: The Cistern
   kind: dungeon
-  blurb: "Black water under the Burn, and a cracked sewer running into it. You can hear the choir from here, very faintly. So can they."
+  blurb: "Black water, and a cracked sewer running into it. You can hear singing from here, very faintly."
   level: 5
   look: {wall: "#4a3e36", floor: "#5a4e44", ceiling: "#141010", fog: "#040302", torch: 0, tileset: ember_masonry}
   map:
@@ -4468,7 +4468,7 @@ ig_cistern:
 salt_works:
   name: The Salt Caves
   kind: dungeon
-  blurb: "Brine caves under Shezheua's white fields, worked by convicts. Behind the working face there are older galleries, and nobody has been sentenced to those."
+  blurb: "Brine caves under the white fields, worked by convicts. Behind the working face there are older galleries, and nobody is working those."
   level: 2
   look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: eq_sol}
   map:
@@ -4509,7 +4509,7 @@ salt_works:
 salt_long:
   name: The Long Gallery
   kind: dungeon
-  blurb: "The oldest gallery, running north-east toward Ritromgago. A fall blocks it, half dug open from the far side."
+  blurb: "A long, old gallery, running north-east. A fall blocks it, half dug open from the far side."
   level: 3
   look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: eq_sol}
   map:
@@ -4530,7 +4530,7 @@ salt_long:
 miisib_granary:
   name: The Granary of Mii'isib
   kind: dungeon
-  blurb: "The flooded cellar under a grain hall. The council of Mii'isib sit against the walls, crusted white, as if somebody were still speaking."
+  blurb: "A flooded cellar. People sit against the walls, crusted white, as if somebody were still speaking."
   level: 4
   look: {wall: "#8a8478", floor: "#9a9488", ceiling: "#2a2824", fog: "#0a0a08", torch: 0, tileset: ember_masonry}
   map:
@@ -4560,7 +4560,7 @@ miisib_granary:
 omo_market:
   name: The Drowned Market
   kind: dungeon
-  blurb: "Omomi's lower town, slid half into the sea under a fallen roof of rock: a sunken plaza, the temple-house steps, black water over the west, and something large that eats the wreckers' leftovers."
+  blurb: "A town slid half into the sea under a fallen roof of rock: a sunken plaza, broad steps, black water over the west. Something large has been eating here."
   level: 3
   look: {wall: "#5a6460", floor: "#6a7470", ceiling: "#1a2020", fog: "#060808", torch: 0, tileset: eq_vek}
   map:
@@ -4640,7 +4640,7 @@ omo_market:
 ibrati_ribhall:
   name: The Rib Hall
   kind: dungeon
-  blurb: "A barrow roofed with ribs. Whoever built it buried themselves alongside, facing in."
+  blurb: "A barrow roofed with ribs. There are graves alongside, facing in."
   level: 4
   look: {wall: "#6a6a5a", floor: "#7a7a6a", ceiling: "#2a2a22", fog: "#0a0a08", torch: 1, tileset: ember_masonry}
   map:
@@ -4668,7 +4668,7 @@ ibrati_ribhall:
 nb_catacombs:
   name: The Catacombs of the Bull
   kind: dungeon
-  blurb: "Bull-masked dead in their niches, and a maze of galleries. The condemned go in by the temple. Anyone who comes out by the far door at dawn is pardoned."
+  blurb: "Bull-masked dead in their niches, and a maze of galleries."
   level: 5
   look: {wall: "#5a4a3e", floor: "#6a5a4e", ceiling: "#1a1410", fog: "#060402", torch: 0, tileset: ember_masonry}
   map:
@@ -4763,7 +4763,7 @@ lab_halls:
 rm_drain:
   name: The Drain
   kind: dungeon
-  blurb: "A brine crawl under the Spear House, down to the kin graves. Wet salt carries every sound."
+  blurb: "A brine crawl, going down. Wet salt carries every sound."
   level: 5
   look: {wall: "#c8c4bc", floor: "#a8a49c", ceiling: "#3a3836", fog: "#1a1a18", torch: 0, tileset: eq_sol}
   map:
@@ -4798,7 +4798,7 @@ rm_drain:
 rm_dig:
   name: The Salt Caves and the Dig
   kind: dungeon
-  blurb: "Grey-white galleries, pillars left by the first miners, brine in the low places. Jabiku's cut runs east through the graves to a sealed door."
+  blurb: "Grey-white galleries on thick pillars, brine in the low places. A newer cut runs east."
   level: 6
   look: {wall: "#d0ccc4", floor: "#aeaaa2", ceiling: "#3a3836", fog: "#1a1a18", torch: 1, tileset: eq_sol}
   map:
@@ -5173,7 +5173,7 @@ ng_house:
 sg_hall:
   name: The Green Hall
   kind: dungeon
-  blurb: "The governors' palace. Green-veined marble under a roof of living vine, rain running down channels cut in the walls. It's very quiet. The lamps are never let go out."
+  blurb: "Green-veined marble under a roof of living vine, rain running down channels cut in the walls. It's very quiet, and every lamp is lit."
   level: 8
   look: {wall: "#5a7a62", floor: "#7a9480", ceiling: "#1a2a1e", fog: "#060a08", torch: 1, tileset: eq_mist}
   map:
@@ -5252,7 +5252,7 @@ sg_hall:
 sg_gardens:
   name: The Fever Gardens
   kind: dungeon
-  blurb: "Warm, sour air under the Green Hall. Long beds, neatly edged, with something pale coming up in them. It isn't growing in earth."
+  blurb: "Warm, sour air. Long beds, neatly edged, with something pale coming up in them. It isn't growing in earth."
   level: 8
   look: {wall: "#6a6a5a", floor: "#5a5a4a", ceiling: "#1a1a14", fog: "#080806", torch: 0, tileset: eq_mist}
   map:
@@ -5311,7 +5311,7 @@ ice_warrens:
   name: The Blue Warrens
   cold: 2
   kind: dungeon
-  blurb: "Tunnels in the glacier, blue with daylight through the ice, too low for anyone tall. The Rime clan's home."
+  blurb: "Tunnels in the glacier, blue with daylight through the ice, too low for anyone tall."
   level: 6
   look: {wall: "#8ab0d0", floor: "#c0d8e8", ceiling: "#4a6a8a", fog: "#1a2a3a", torch: 0, tileset: eq_ice}
   map:
@@ -5496,7 +5496,7 @@ ice_court:
   name: The White's Court
   cold: 2
   kind: dungeon
-  blurb: "The fortress on the summit, walls of giant-cut ice blocks. Cold here is a weapon."
+  blurb: "A fortress on the summit, walled in blocks of ice that no person could lift."
   level: 8
   look: {wall: "#c8dcec", floor: "#e0ecf4", ceiling: "#6a8aa8", fog: "#2a3a4a", torch: 0, tileset: eq_ice}
   map:
@@ -5973,7 +5973,7 @@ lab_centre:
 lab_road_n:
   name: The Tithe Road (north)
   kind: dungeon
-  blurb: "The old road Ingouma's children walked, south under the lake bed. Names scratched low on the walls."
+  blurb: "An old road, running south under the lake bed. Names are scratched on the walls, about as high as a child could reach."
   level: 8
   look: {wall: "#4a4a42", floor: "#5a5a50", ceiling: "#1a1a16", fog: "#060604", torch: 0, tileset: temple_sewer}
   map:
@@ -6004,7 +6004,7 @@ lab_road_n:
 lab_road_s:
   name: The Tithe Road (south)
   kind: dungeon
-  blurb: "The road's south end, two days under the lake: the diggers' camp, the bone-shrine, the waiting-room, the Last Door."
+  blurb: "The south end of the road: a diggers' camp, a shrine made of bones, and a heavy door."
   level: 8
   look: {wall: "#3a4a42", floor: "#4a5a50", ceiling: "#101a16", fog: "#040806", torch: 0, tileset: temple_sewer}
   map:

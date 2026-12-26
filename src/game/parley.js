@@ -76,6 +76,7 @@
     if (!npc) throw new Error('Unknown NPC ' + npcId);
     const ps = persistent(world, npcId);
     if (ps.day !== world.day) { ps.day = world.day; ps.spent = 0; }
+    G.Factions.meet(world, npc.faction);
     const session = {
       npc: npcId, ctx: ctx || null, appeals: {}, willMod: 0, dispMod: 0, bribes: 0, side: null,
       patienceMax: npc.patience, patience: Math.max(0, npc.patience - ps.spent), last: false,

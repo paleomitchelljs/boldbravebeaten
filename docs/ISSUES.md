@@ -62,7 +62,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | R45 | Bible: Benijim read as Beitjiir; "Naarar salt flats" not in the bible; Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit | `notes/bible/QUEUE.md` |
 | R47 | Exeomo: mine's groups back after testing? Hall's side duct a way in? | |
 | R49 | Quest booklets (`notes/questbooks/`, 3 PDFs): review | |
-| R50 | Info dumps (the user, 2026-12-26): start cities and hero cards done. Left that tell before the player has met it: the log's blurb on first entering a place (`explore.js` enter); town and location blurbs (`town.js`); faction blurbs, friends and foes on hover (Standing); the title's tagline and "How it plays". Rec: cut the faction and location ones to what the party has met; keep a place's line only where it says what is seen on arriving; drop the tagline | CLAUDE.md Rules |
 
 ## 2. Play and look (U)
 | # | Item |
@@ -91,6 +90,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | P15 | Editors (2026-12-16, `node tools/editor.js`): try the map and character editors; wanted: tile thumbnails in the palette, monsters placed from the map, a region (rect) copy/paste? |
 | P12 | Art (2026-12-15, `ART-IMPROVEMENT.md` E, F): on hold for the user's new art guidelines. Then: mountains as stacked tiers (`shots/eq-mountains.png`) right direction? Building grade (F3): which kits still stand out? Kurn wall: place where? |
 | P9 | Art to make: vampire, Kawe, human statue (Moelra's Clearer); gear trial step 1a |
+| P27 | Info dumps cut (2026-12-26): 102 entry and building lines trimmed to what is seen on arriving (hearsay, backstory and unmet names out; small details in them are free to change, written without the bible); Standing lists only factions met or heard of; title tagline gone. Read a few in play: any still telling too much? The title's "How it plays" (closed by default) kept |
 | P26 | Voices (2026-12-26, `docs/world/VOICES.md`): read a few in play. Start with Marta (Karvar), Kasra (Barjiy), Asmshara, a gnoll, an official, Quxamba. Can you tell the people without the name? Too oblique anywhere to know where to go next? |
 | P25 | Blows (the user, 2026-12-25; melee BUILD): Thrust and Swing, Quick and Powerful toggles (Z, X), Ready, the hero's slots under More (M). Play it. Calls made: a hand-and-a-half weapon swings two-handed when the off hand is free (one Swing button); a Powerful swing can't be parried, a Powerful thrust can; Quick is harder to meet, Powerful easier; Ready holds till the next beat and strikes the first foe to step into reach, unasked |
 
