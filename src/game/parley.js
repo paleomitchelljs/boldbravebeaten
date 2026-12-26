@@ -92,7 +92,7 @@
       const base = baseDisposition(world, npc, ps, session);
       session.baseDisp = base.value; session.why = base.why;
       if (!ps.met) { ps.met = true; session.first = true; }
-      session.lines.push({ who: npc.name, text: npc.greeting || '...', cls: 'npc' });
+      session.lines.push({ who: npc.name, text: greeting(world, npc), cls: 'npc' });
     }
     world.parley = session;
     return session;
@@ -338,6 +338,11 @@
     return p;
   }
 
+  // The first thing anybody says: a short hello. {time} and {Time} are the part of the day.
+  function greeting(world, npc) {
+    const h = Math.floor((world.minutes % 1440) / 60), t = h >= 4 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : 'evening';
+    return (npc.greeting || 'Hello.').replace(/\{time\}/g, t).replace(/\{Time\}/g, t[0].toUpperCase() + t.slice(1));
+  }
   // A stock answer: the speaker's own (`says`), else their people's (data/voices.yaml), else the common one.
   function reply(npc, key) {
     const V = G.Content.world.voices || {};

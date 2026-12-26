@@ -39,7 +39,7 @@ karvar:
   enough: ["That's plenty. People will talk."]
   insulted: ["Put it away. I've to live here."]
   refused: ["Not today. Go and bother someone else."]
-  unwelcome: ["You've a face for turning up here. Out."]
+  unwelcome: ["You've got a nerve, turning up here. Out."]
   locked: ["I couldn't tell you that.", "Ask me when I know you better."]
 
 # The Order of the Lantern: tired, gentle, counting.
@@ -50,7 +50,7 @@ lantern:
   afraid: ["If you must. I've people asleep upstairs."]
   defiant: ["I sit with the dying. What did you have in mind?"]
   catches: ["I don't think that's true, is it?"]
-  insulted: ["Put it in the box by the door. It goes on oil."]
+  insulted: ["Put it in the box by the door. It pays for the lamps."]
   refused: ["Come back tomorrow. I've said all I have."]
   unwelcome: ["The Order knows your name. I'd go, if I were you."]
   locked: ["I'm not sure I ought to tell you that.", "Let's leave that one, for now."]
@@ -78,7 +78,7 @@ gnoll:
   moved: ["Yes. That feeds somebody."]
   maybe: ["Can you eat it?"]
   unmoved: ["My belly tells me that already."]
-  blank: ["You talk like a full stomach."]
+  blank: ["You talk like somebody who has never been hungry."]
   afraid: ["(The ears go flat.) Ask. Ask, then."]
   defiant: ["(Three voices laugh somewhere behind you.)"]
   believes: ["So. That smells right."]
@@ -91,13 +91,13 @@ gnoll:
 
 # Barjiy and the High Road: water and debt, conditions and sums.
 barjiy:
-  warm: ["May it run back to you."]
-  cold: ["That's a lot of water for a small mill."]
+  warm: ["That's kind of you."]
+  cold: ["That's a lot of flattery for a small favour."]
   moved: ["That's owed, yes. I can't say it isn't."]
   maybe: ["It might be worth something to somebody."]
   unmoved: ["I've done that sum. It came out the same."]
   blank: ["And what's that in silver?"]
-  afraid: ["All right. No need to foul the well."]
+  afraid: ["All right, all right. Ask."]
   defiant: ["You'd want to be sure you could pay for that."]
   believes: ["Is it, now. That alters the figures."]
   catches: ["That doesn't add up, friend."]
@@ -111,13 +111,13 @@ barjiy:
 # The Assay: nobody does anything, things are done.
 assay:
   warm: ["That is noted."]
-  cold: ["Compliments are not accepted in lieu."]
+  cold: ["Compliments are not accepted as payment."]
   moved: ["There is something in that."]
   maybe: ["It will be looked into."]
   unmoved: ["The matter has been considered."]
   blank: ["There is no entry for that."]
   afraid: ["There is no need for unpleasantness. Ask."]
-  defiant: ["Threats are entered at cost."]
+  defiant: ["Threats are added to the bill."]
   believes: ["The books will have to be amended."]
   catches: ["That does not agree with what is written here."]
   bought: ["Received. A question may be asked."]
@@ -146,18 +146,18 @@ orc:
 
 # The Ntaba: the thing first, then what is said of it; we; wrong about everywhere else.
 ntaba:
-  warm: ["That is a warm-water thing to say."]
+  warm: ["That was kindly said, for an outsider."]
   cold: ["Outside words, those are."]
-  moved: ["For the eggs, that is true."]
+  moved: ["For the young ones, yes. That is true."]
   maybe: ["Outside, maybe that matters."]
   unmoved: ["This we know already."]
   blank: ["That, we do not have a word for."]
   afraid: ["The young ones are here. Lower that. Ask."]
-  defiant: ["Then the Mother will be fed early."]
+  defiant: ["Then the Mother gets fed early."]
   believes: ["This we had not heard."]
   catches: ["That is not how the count has it."]
-  insulted: ["Yellow stone. It does not hatch."]
-  refused: ["Enough. The sun is on the wall."]
+  insulted: ["Yellow stone. We cannot eat it."]
+  refused: ["Enough. We have talked all we want to."]
   unwelcome: ["To the Mother you are promised. Do not come nearer."]
   locked: ["That, we do not tell to guests.", "Ask that at the Long Stone, not here."]
 
@@ -260,10 +260,10 @@ white:
 # Dragonborn, the Temple and the Ring: careful of other people's bones.
 dragonborn:
   warm: ["That was kindly meant. Thank you."]
-  cold: ["You needn't sing to me."]
+  cold: ["You needn't flatter me."]
   moved: ["Yes. It should go home."]
   afraid: ["There has been enough of that. Ask."]
-  defiant: ["Better than you have cut up better than me."]
+  defiant: ["Better people than you have threatened me."]
   catches: ["I don't think you believe that yourself."]
   insulted: ["What did you think I was selling?"]
   refused: ["I'm wanted elsewhere. Peace on you."]
@@ -274,7 +274,7 @@ dragonborn:
 sarnak:
   warm: ["Heard. Appreciated."]
   cold: ["Not necessary."]
-  moved: ["For the eggs. Understood."]
+  moved: ["Good reason. Understood."]
   maybe: ["Doubtful."]
   unmoved: ["Known already."]
   blank: ["Say again. Plainly."]
@@ -290,25 +290,25 @@ sarnak:
 
 # Frogloks, the living ones: brisk, the name first, a thing said twice if it matters.
 froglok:
-  warm: ["Ha, that floats. That floats."]
-  cold: ["That one sank."]
+  warm: ["Ha, well said, well said!"]
+  cold: ["No, no. I didn't care for that."]
   moved: ["For the names. Yes. For the names."]
   maybe: ["It might, on dry land."]
   unmoved: ["We know, we know."]
-  blank: ["What's that when it's wet?"]
+  blank: ["What's that got to do with me?"]
   afraid: ["Easy! Easy. What is it?"]
   defiant: ["We've been drowned by better."]
   believes: ["No! Does the captain know?"]
   catches: ["That's got a hole in it."]
-  insulted: ["Keep it. Copper sinks."]
-  refused: ["Tide's out. Come back tomorrow."]
+  insulted: ["Keep it, keep it. I don't take bribes."]
+  refused: ["That's enough, that's enough. Come back tomorrow."]
   unwelcome: ["Off the planks. Go on, off."]
   locked: ["That's for family.", "I'd have to ask my grandmother."]
 
 # The Drowned: court manners, and an appetite under them.
 drowned:
   warm: ["How gracious. How very ... gracious."]
-  cold: ["One has heard it better sung."]
+  cold: ["One has heard it better said."]
   moved: ["Yes. We were a city, you know."]
   maybe: ["It has been so long since that mattered."]
   unmoved: ["We have had time to consider it."]
@@ -350,7 +350,7 @@ hospice:
   defiant: ["There, now. When did you last sleep?"]
   catches: ["You've gone quite red."]
   insulted: ["That's thoughtful. It goes to the families."]
-  refused: ["They need turning. Another day."]
+  refused: ["My patients need me. Another day."]
   unwelcome: ["You upset them. I'll have to ask you to go."]
   locked: ["Oh, you don't want to hear about that."]
 
@@ -361,7 +361,7 @@ hegemony:
   moved: ["The Court would agree."]
   maybe: ["The Court has expressed no view."]
   unmoved: ["This has been decided."]
-  blank: ["That is not a matter."]
+  blank: ["That is not a matter for this office."]
   afraid: ["It will be remembered. Ask."]
   defiant: ["Your name and your lord's name, please. Slowly."]
   believes: ["This was not reported."]
@@ -376,7 +376,7 @@ hegemony:
 # Edhavab and the Free Cities: what is spoken is so.
 edhavab:
   warm: ["Well spoken, and I'm witness to it."]
-  cold: ["Praise the horse, not me."]
+  cold: ["Save it for somebody who likes it."]
   moved: ["Say that in the Bowl and I'll stand behind you."]
   maybe: ["Who says so, and who heard them?"]
   unmoved: ["I've spoken on that. It stands."]
@@ -385,7 +385,7 @@ edhavab:
   defiant: ["Say it again, and louder, so there's a witness."]
   believes: ["Spoken is spoken."]
   catches: ["You didn't look at me when you said that."]
-  insulted: ["Is there paper with it, too?"]
+  insulted: ["Say that louder, so everyone can hear you offer it."]
   refused: ["I've done speaking to you today."]
   unwelcome: ["We don't say your name here."]
   locked: ["That's not for saying outside the Bowl."]
@@ -404,7 +404,7 @@ iitanii:
   catches: ["I'll give you one chance to unsay that."]
   insulted: ["Pick that up, or we'll settle it."]
   refused: ["We've finished. Down the stairs."]
-  unwelcome: ["Your tag's no good here. Out by the river gate."]
+  unwelcome: ["You're not welcome in this city. There's the gate."]
   locked: ["That's citizens' business."]
 
 # Emagrip and its colony: the bell, the form, the smile.
@@ -412,7 +412,7 @@ emagrip:
   warm: ["Most kind. Do mind the time."]
   cold: ["That will do, thank you."]
   moved: ["Quite so. Good order, above all."]
-  maybe: ["One would have to apply."]
+  maybe: ["I couldn't say, I'm sure."]
   unmoved: ["It's all been settled, long since."]
   blank: ["I beg your pardon?"]
   afraid: ["I'll answer you, sir, and then I'll report you."]
@@ -431,21 +431,21 @@ sozhozengo:
   moved: ["Friend, you've seen right into my heart. Look at the dust in there."]
   maybe: ["I'd buy it if I had anywhere to put it."]
   unmoved: ["I've been offered that already, with a ribbon on."]
-  blank: ["That's no coin I know."]
-  afraid: ["Such eyebrows! Ask, ask."]
+  blank: ["What's that to me, friend?"]
+  afraid: ["Oh, don't look at me like that! Ask, ask."]
   defiant: ["That's your first price? Make me a second."]
   believes: ["No! And who else have you told?"]
   catches: ["Beautiful. Is any of it so?"]
   bought: ["A pleasure. Whisper it."]
   enough: ["Any more, and I'd have to marry you."]
-  insulted: ["In front of people? Put on a mask first."]
+  insulted: ["In front of people? Certainly not!"]
   refused: ["The stall's shut, my treasure. Tomorrow."]
   unwelcome: ["I've never seen you before. I'd like to go on that way."]
-  locked: ["That's dear. That's very dear.", "I heard nothing, and I'd like to be paid for it."]
+  locked: ["I might know, and I might want paying for it."]
 
 # Muulautlu: read the walls.
 muulau:
-  warm: ["That could go on a wall."]
+  warm: ["They should carve that on a wall."]
   cold: ["It has been said before. I could show you where."]
   moved: ["There is a ruling on that, and it agrees with you."]
   maybe: ["There may be a precedent."]
@@ -454,11 +454,11 @@ muulau:
   afraid: ["Ask. I'll be putting down that you asked it like that."]
   defiant: ["How do you spell your name?"]
   believes: ["Then a correction will be cut."]
-  catches: ["Your gate-face didn't look like that."]
+  catches: ["That isn't what the records say."]
   insulted: ["I'd have to enter it, and so would you."]
-  refused: ["The entry's closed for today."]
+  refused: ["That's all for today."]
   unwelcome: ["There's a wall with you on it."]
-  locked: ["That page is kept shut."]
+  locked: ["I'm not allowed to discuss that."]
 
 # Minotaurs and their priests: the old formal speech; the newest lose hold of it.
 minotaur:
@@ -466,13 +466,13 @@ minotaur:
   cold: ["(A hoof scrapes on stone.)"]
   moved: ["So it is written."]
   maybe: ["It is not in the Compact."]
-  unmoved: ["The Herd has stamped on that."]
+  unmoved: ["The Herd has decided that already."]
   afraid: ["I will answer. Lower it."]
   defiant: ["Lower your head, then. I will lower mine."]
   catches: ["A guest does not lie. Are you a guest?"]
   insulted: ["There is nothing here to buy."]
   refused: ["Three questions. You have had them."]
-  unwelcome: ["Turn back while the wall is open."]
+  unwelcome: ["Turn back while you can."]
   locked: ["That is for the Herd."]
 
 umuze:
@@ -483,7 +483,7 @@ umuze:
   unmoved: ["Mother's thought about that, dear."]
   blank: ["What a funny little thing to say."]
   afraid: ["Now, now. What is it, sweetheart?"]
-  defiant: ["Come over the ring and say it, love."]
+  defiant: ["Come over here and say that, love."]
   believes: ["Is that so? You poor thing."]
   catches: ["That's a story, isn't it? I don't mind."]
   insulted: ["What would I want with that, dear? What else have you got?"]
@@ -494,7 +494,7 @@ umuze:
 # Salt workers: the job, the pay, the family.
 saltpans:
   warm: ["You'd not say that if you'd seen me rake."]
-  cold: ["Say it to the salt."]
+  cold: ["Say it to somebody with time to listen."]
   moved: ["That's it. That's all anybody wants."]
   afraid: ["I've got little ones. What d'you want?"]
   defiant: ["Stand in the pans a day, and then try it."]
@@ -508,7 +508,7 @@ saltpans:
 free:
   warm: ["You'll fit in here. Sorry about that."]
   moved: ["That's what it's for. Yes."]
-  defiant: ["Get in line. There's been seventeen."]
+  defiant: ["Get in line. Seventeen armies have tried."]
   catches: ["I've told that one myself, at a checkpoint."]
   insulted: ["Put it in the mess tin and we'll say no more."]
   refused: ["That's all. I've a watch to set."]

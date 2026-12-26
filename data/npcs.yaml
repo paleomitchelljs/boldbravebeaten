@@ -28,10 +28,10 @@ marta_quill:
   patience: 6
   temperament: [venal]
   interests: [business, quiet]
-  greeting: "In or out, love, you're letting the cold have the good seats. There's ale and stew, and two beds left upstairs."
+  greeting: "Good {time}, love. A drink, or a room?"
   topics:
     - id: rumors
-      label: "What's the talk?"
+      label: "Any news?"
       need: 1
       kind: info
       text: "Smuggling, mostly. There's wool in the market with no toll stamp on it, and the Watch thinks it comes up through somebody's cellar. And there's chokidai down from the hills, a whole pack of them, right up at the fence last week. Old Dagmar's by the fire telling people how to fight them. He's been telling them since noon."
@@ -89,7 +89,7 @@ captain_hollis:
   patience: 4
   temperament: [loyal, moral]
   interests: [order, safety]
-  greeting: "Malo, Karvar Watch. I've been on since yesterday morning. What do you need?"
+  greeting: "Good {time}. Malo, Karvar Watch. What do you need?"
   topics:
     - id: gate
       label: "Can we come and go after dark?"
@@ -189,7 +189,7 @@ guildmaster_pell:
   patience: 5
   temperament: [venal]
   interests: [business, profit]
-  greeting: "Good day, and welcome to the Guild. I am Pell. Would you be buying, selling, or, as so many are this season, hoping to borrow?"
+  greeting: "Good day, and welcome to the Guild. I'm Pell."
   topics:
     - id: stock
       label: "Better stock than the stalls?"
@@ -227,7 +227,7 @@ warden_ysa:
   patience: 6
   temperament: [moral]
   interests: [mercy, rest]
-  greeting: "Come in out of the weather. I'm Ysa. Is anyone hurt? Are you sure?"
+  greeting: "Hello. I'm Ysa. Come in. Is anyone hurt?"
   topics:
     - id: rites
       label: "Will you teach me the old rites?"
@@ -302,7 +302,7 @@ brannock:
   patience: 4
   temperament: [moral]
   interests: [craft, honest work]
-  greeting: "Morning. Repairs on the bench, and tell me how you broke it. Buying, have a look round."
+  greeting: "{Time}. Buying, or mending?"
   topics:
     - id: steel
       label: "What armor's worth wearing?"
@@ -345,7 +345,7 @@ wren_urchin:
   patience: 4
   temperament: [venal, fearful]
   interests: [coin, safety]
-  greeting: "I'm Wren and I run messages for the gate and I know every way in and out of this town, even the ones that are gone. It's a copper for a question and two if it's a secret."
+  greeting: "Hello! I'm Wren. Need anything?"
   topics:
     - id: cellars
       label: "How do I get into the cellars?"
@@ -382,7 +382,7 @@ old_dagmar:
   patience: 5
   temperament: [starstruck, fearful]
   interests: [old days, drink]
-  greeting: "Eh? Speak up, I left this ear at Tarnhold! Sit down, sit down. Buy me a drink and I'll tell you how it got there."
+  greeting: "Eh? Speak up! Oh. Hello."
   topics:
     - id: wolves
       label: "Chokidai?"
@@ -439,7 +439,7 @@ sly_corvin:
   patience: 4
   temperament: [provincial, loyal]
   interests: [coin, discretion]
-  greeting: "Hello there. Take the chair with its back to the window, would you? I like to see who's looking in. Corvin. I help people find things."
+  greeting: "Hello there. I'm Corvin. What do you need?"
   topics:
     - id: work
       label: "Any work for quiet hands?"
@@ -471,7 +471,7 @@ gnome_sergeant:
   patience: 5
   temperament: [loyal, provincial]
   interests: [goblins, surface, mining]
-  greeting: "Stop there! Hands where my lamp can find them! Are you goblins? You don't look like goblins. Is that the trick?"
+  greeting: "Stop there! Are you goblins?"
   topics:
     - {id: who, label: "Who are you?", need: 1, kind: info, text: "Sergeant Brask! Fort patrol! Didn't anyone tell you there was a fort? We hold this bridge and two hundred and eleven paces of tunnel, and the goblins hold the rest. Who told you about the bridge?"}
     - {id: goblins, label: "We're no friends of the goblins.", need: 3, kind: pass, tag: goblins, sets: [gnomes_trust], standing: {deep_gnomes: 5}, text: "Is that so? Then whose blood's that on your boots? Would a goblin do that, for a disguise? No. He'd never think of it. Across you go, and ask for Warden Odda. And tell her I questioned you properly, will you?"}
@@ -491,7 +491,7 @@ gnome_eastwatch:
   patience: 4
   temperament: [wary, dry]
   interests: [goblins, surface, mining]
-  greeting: "That's close enough. The crossbow stays where it is while we talk. It's nothing personal. I point it at most people."
+  greeting: "That's close enough. Who are you?"
   topics:
     - {id: who, label: "Who are you?", need: 1, kind: info, text: "Tibb. East gate. There's a goblin post at the far end of this tunnel, and two or three times a month they come down and try the door. I shoot at them. They go home. It's steady work."}
     - {id: goblins, label: "We're no friends of the goblins.", need: 3, kind: pass, tag: goblins, sets: [gnomes_trust], standing: {deep_gnomes: 5}, text: "I did wonder. You're wearing rather a lot of them. Come through, then, and be quick. I don't like this gate open."}
@@ -511,7 +511,7 @@ gnome_warden:
   patience: 6
   temperament: [loyal, moral]
   interests: [goblins, surface, mining]
-  greeting: "Sergeant Brask tells me that you came by the stair. Please, sit. You are the first visitors in eleven years, and I am afraid we have forgotten where we put the good cups."
+  greeting: "Visitors! Welcome. Please, sit."
   topics:
     - id: fort
       label: "How long since anyone reached you?"
@@ -545,7 +545,7 @@ gnome_warden:
       kind: info
       text: "No. The king's fighters are cruel. The miners are half starved, and they dig because they are beaten when they stop. We hear them through the rock at night. Some of them sing, and our children have picked up two of the songs."
     - id: years
-      label: "Eleven years. How do you bear it?"
+      label: "How do you bear it down here?"
       need: 4
       kind: info
       text: "By keeping busy. We hold lessons. We teach the little ones about the sun, although none of them has met it. One of them drew it on the wall last year and made it square, and it turned out that nobody had mentioned it was round."
@@ -594,7 +594,7 @@ gnome_surveyor:
   patience: 8
   temperament: [curious]
   interests: [mining, surface]
-  greeting: "Oh, mind the string! Sorry. It's my survey. Every knot is a distance or an angle, and if you tread on that bit I shall have to do the west gallery again, and I've done it three times already."
+  greeting: "Oh! Hello. Mind the string, please."
   topics:
     - {id: clocks, label: "The bronze things?", need: 1, kind: info, text: "We build them. There are a hundred and forty of us, which isn't enough to dig and to stand guard, so the bronze ones stand guard. They'll go for anybody the Warden hasn't approved. Once she has, you can walk straight past. I say excuse me. It makes no difference to them, but it does to me."}
     - id: deep
@@ -639,7 +639,7 @@ gnome_prisoner:
   patience: 6
   temperament: [loyal]
   interests: [goblins, surface]
-  greeting: "You're not goblins. You're not, are you? Say something. Anything. Say something long."
+  greeting: "You're not goblins. Are you?"
   topics:
     - {id: free, label: "We'll get you out.", need: 2, kind: favor, once: true, sets: [freed_fennick], standing: {deep_gnomes: 5}, text: "You will? Really? I can walk, I've been practising, up and down, as far as the chain goes. I know the way back in the dark. And tell the Warden I never said. They asked every day, where the gates were, how many of us, every day, and I never said."}
     - {id: deep, label: "Where does the stair go?", need: 3, kind: info, text: "Down to the mother. The drake's mother. I've never seen her, I've heard her. When they're finished with somebody they take them down there, and they come back without them. I was down for the end of the month. So it's good timing, this. It's really good timing."}
@@ -668,7 +668,7 @@ cairn_scout:
   patience: 4
   temperament: [venal]
   interests: [carrion, laughter]
-  greeting: "(One of them whoops. The other giggles and points a spear at the cairn. Then they both look at you and wait.)"
+  greeting: "(Two gnolls giggle. One of them points a spear at the cairn, and they wait.)"
   topics:
     - id: coin
       label: "Leave a coin on the cairn (5 gold)"
@@ -715,7 +715,7 @@ carrier:
   patience: 5
   temperament: [fearful]
   interests: [freedom, food]
-  greeting: "Quiet, please. Quiet. I'm not allowed to talk to you. A daughter hears it, I don't eat tonight."
+  greeting: "Quiet, please. I'm not allowed to talk to you."
   topics:
     - id: pack
       label: "Who rules here?"
@@ -748,7 +748,7 @@ old_tally:
   patience: 8
   temperament: [moral]
   interests: [death, stories, the count]
-  greeting: "Ah, visitors. Have you seen anyone die lately? No offence in it, I ask everybody. Sit, sit. Tell me."
+  greeting: "Ah, visitors. Sit, sit."
   topics:
     - id: cords
       label: "What are the cords?"
@@ -802,7 +802,7 @@ mboa:
   patience: 6
   temperament: [venal]
   interests: [freedom, money]
-  greeting: "Third rung. That's where I hear you. You're in luck, I'm asleep, and nobody pays me enough to stop."
+  greeting: "Hello. Keep your voice down."
   topics:
     - id: way
       label: "Let us pass in peace"
@@ -844,7 +844,7 @@ iirajou:
   patience: 6
   temperament: [venal]
   interests: [money, power]
-  greeting: "Come in, and do close the curtain. I adore visitors with pockets. Iirajou. All of this is mine, when Mother has finished with it."
+  greeting: "Come in! I'm Iirajou. I adore visitors."
   topics:
     - id: who
       label: "Who buys the dead?"
@@ -877,7 +877,7 @@ mouzriira:
   patience: 6
   temperament: [loyal]
   interests: [the den, carrion, laughter]
-  greeting: "You are the ones my scouts are laughing about. Closer. One eye is milk. Tell this old mother what you want in her den."
+  greeting: "Come closer. ... So. What do you want?"
   topics:
     - id: audience
       label: "We come as guests"
@@ -930,7 +930,7 @@ tobi_shelem:
   patience: 6
   temperament: [venal]
   interests: [business, gossip]
-  greeting: "Mir Well! Fresh mules, clean water, a loft that hardly leaks, and me. What'll it be?"
+  greeting: "Hello! Welcome to Mir Well. What can I get you?"
   topics:
     - id: road
       label: "What's on the road north?"
@@ -958,7 +958,7 @@ drover:
   patience: 5
   temperament: [venal]
   interests: [business]
-  greeting: "Walking north? Walk with us, then. That one on the packs is no conversation at all."
+  greeting: "Hello! Walking north?"
   topics:
     - id: train
       label: "Walk with your train"
@@ -994,7 +994,7 @@ toll_clerk:
   patience: 4
   temperament: [venal]
   interests: [business, the charter]
-  greeting: "Good day. This is a toll-house of the Assay, at which the toll is collected on behalf of the Crown of Barjiy, at a charge of ten silver a person, for which a stamped receipt is given."
+  greeting: "Good day. There is a toll to pay here."
   topics:
     - id: pay
       label: "Pay the toll (10 gold)"
@@ -1040,7 +1040,7 @@ kasra_bet:
   patience: 5
   temperament: [moral]
   interests: [freedom, the charter]
-  greeting: "Drovers? Put your hands down, then. If you work for the Assay, leave them up."
+  greeting: "Stop there. Do you work for the Assay?"
   topics:
     - id: who
       label: "Who are the Toll-Breakers?"
@@ -1081,7 +1081,7 @@ kesvar_daap:
   patience: 6
   temperament: [venal]
   interests: [business, the charter]
-  greeting: "Welcome to the Assay. I am Kesvar Daap. If there is something that you wish to have weighed, it is placed on the scale, and if there is something that you would prefer not to have weighed, it will be found that that has a weight as well."
+  greeting: "Welcome to the Assay. I am Kesvar Daap."
   topics:
     - id: charter
       label: "Who owns the road?"
@@ -1122,7 +1122,7 @@ tarat_kel:
   patience: 5
   temperament: [moral]
   interests: [the law]
-  greeting: "Afternoon. Tarat Kel, I'm the Marshal. Tie your sword into its sheath while you're in town, would you? Everyone does. Look, so do I."
+  greeting: "Good {time}. I'm Tarat Kel, the Marshal here."
   topics:
     - id: law
       label: "Whose law is it here?"
@@ -1154,7 +1154,7 @@ ilisar_kas:
   patience: 5
   temperament: [provincial]
   interests: [the charter, the Crown]
-  greeting: "Ilisar Kas, factor to the Crown of Barjiy. I have been eight months in this town, and I have been offered fourteen bribes, a horse, and not one answer."
+  greeting: "Good day. Ilisar Kas. I work for the Crown."
   topics:
     - id: audit
       label: "What does the Crown want?"
@@ -1186,7 +1186,7 @@ umezi:
   patience: 6
   temperament: [moral]
   interests: [freedom, home]
-  greeting: "Look at the wall. He counts how long we talk. What is it?"
+  greeting: "Hello. What is it? Be quick."
   topics:
     - id: who
       label: "Who are you?"
@@ -1218,7 +1218,7 @@ favzhil:
   patience: 4
   temperament: [provincial]
   interests: [the valley, glory]
-  greeting: "You're staring! Never met an orc who was born here? Favzhil, Captain of the Valley-Born, and you're standing in the finest valley in the world!"
+  greeting: "Hello! Favzhil, Captain of the Valley-Born! Welcome!"
   topics:
     - id: camp
       label: "Why won't you call it a fort?"
@@ -1248,7 +1248,7 @@ debt_collector:
   patience: 4
   temperament: [loyal]
   interests: [the Debt]
-  greeting: "Halt. The Company holds this road until it is paid. Ten silver to pass. It goes toward the Debt. That one at the other table is from the Assay. He will want something too, and I'm not permitted to hit him."
+  greeting: "Halt. There is a toll on this road."
   topics:
     - id: pay
       label: "Pay toward the Debt (10 gold)"
@@ -1284,7 +1284,7 @@ islag:
   patience: 3
   temperament: [loyal]
   interests: [the Debt, honour]
-  greeting: "I am Islag. I command here. Have you come to pay us or to fight us? For anything else, see Hilth."
+  greeting: "I am Islag. I command here. Speak."
   topics:
     - id: pit
       label: "We'll show you a sword. In the pit."
@@ -1326,7 +1326,7 @@ hilth:
   patience: 7
   temperament: [moral]
   interests: [the Debt, a correct sum, home]
-  greeting: "One moment. I am in a column. ... There. Hilth, paymaster. The balance owed to the Company is 274,800 silver. If you have come to settle it, I can offer you a chair."
+  greeting: "One moment. ... There. I am Hilth, the paymaster."
   topics:
     - id: sum
       label: "Check his sum aloud"
@@ -1372,7 +1372,7 @@ ilu_jamar:
   patience: 5
   temperament: [fearful]
   interests: [business]
-  greeting: "Oh! You startled me. Ilu Jamar, I'm, I represent the Assay here. I only do the paperwork. If you're angry about something, it was very probably decided in Sharjavar."
+  greeting: "Oh! Hello. You startled me. I'm Ilu Jamar."
   topics:
     - id: trade
       label: "What does the Assay buy here?"
@@ -1396,7 +1396,7 @@ mother_ghost:
   patience: 9
   temperament: [moral]
   interests: [her children, the names]
-  greeting: "Have you seen my children, by any chance? There ought to be six of them, because I counted them when we came in, and I count them every night, and I can't make it come to six."
+  greeting: "Hello. Have you seen my children?"
   topics:
     - id: who
       label: "Who are you?"
@@ -1431,7 +1431,7 @@ old_mazi:
   patience: 9
   temperament: [loyal]
   interests: [the count, the Mother, the old ways]
-  greeting: "Come where I can hear you. The eyes, they are nearly gone. Mazi, of the Star-Fall Clutch. When the village needs a voice, it uses mine."
+  greeting: "Hello. Come closer, my eyes are bad. I am Mazi."
   topics:
     - {id: rite, label: "What do you sing over the dead?", need: 2, kind: quest, starts: rite_of_rest, text: "The going-song. It asks the Mother to take them back. There is one verse more, at the end, for the dead who get up again. My teacher made me learn it, and hers made her. Nobody has sung it since the first clutch, and we are now four hundred and twelve."}
     - {id: verse, label: "Teach us the last verse.", need: 6, kind: favor, requires: {flag: nyumbe_leads, noflag: ntaba_eater_dead}, once: true, sets: [rest_rite_learned], text: "(She makes you swear that when you die, your body will be given to the Mother.) Good. Then to the Song Stone we go, while the Eater is feeding. I sing it, and you sing it back to me. (You are halfway through when something huge and blind turns its head toward your voices. Mazi pats your arm until you finish.)"}
@@ -1468,7 +1468,7 @@ ijuba:
   patience: 8
   temperament: [moral]
   interests: [the Mother, the breaths]
-  greeting: "Shh. Wait. ... Six, seven, eight. There, she's breathing out. Sorry. Ijuba. If anyone talks, I lose my place."
+  greeting: "Shh. ... Yes? I'm Ijuba."
   topics:
     - id: breath
       label: "What do you hear?"
@@ -1497,7 +1497,7 @@ nyumbe:
   patience: 7
   temperament: [loyal]
   interests: [the Mother, secrets]
-  greeting: "This stair is not for you. I am the Keeper. I feed the Mother. Nobody else goes down."
+  greeting: "Stop. This stair is not for you."
   topics:
     - id: below
       label: "Take us below"
@@ -1529,7 +1529,7 @@ tuku:
   patience: 3
   temperament: [provincial]
   interests: [iron, trade, the young]
-  greeting: "Hello! You're from outside! Is that steel? Can I see it? Is it true that in Karvar they all sleep in one house? The elders say I ask too many questions."
+  greeting: "Hello! Are you from outside?"
   topics:
     - id: trade
       label: "What does Ntaba need?"
@@ -1558,7 +1558,7 @@ ntaba_villager:
   patience: 5
   temperament: [loyal]
   interests: [the Mother]
-  greeting: "(They talk among themselves in an old tongue, and one of them offers you a gourd of water. You catch the words for \"guest\" and \"the Long Stone\".)"
+  greeting: "(They smile at you, and one of them holds out a gourd of water.)"
   topics:
     - id: who
       label: "Ask about the village"
@@ -1581,7 +1581,7 @@ thaarnou:
   patience: 3
   temperament: [venal]
   interests: [water, iron]
-  greeting: "Thaarnou. The lizards told you I'm a thief. Did they tell you they've got a whole lake in there? I buried four children this summer."
+  greeting: "What? I'm Thaarnou. I'm busy."
   topics:
     - {id: eye, label: "What is on the empty dais?", need: 3, kind: quest, starts: strangers_eye, text: "A name. It's cut all the way round, over and over. I can't read it, and the lizards won't talk about it. They put their dead down a hole in there, and something eats them, and they call that their Mother. You want to look? I'll get you over the wall. You find my people a way to drink."}
     - id: water
@@ -1609,7 +1609,7 @@ old_iisa:
   patience: 8
   temperament: [moral]
   interests: [the sun, true things]
-  greeting: "Are you going up the pyramid? I would like to go up the pyramid. Iisa. They call me Moon, because I'm always looking at the wrong thing in the sky."
+  greeting: "Hello! I'm Iisa. Are you going up the pyramid?"
   topics:
     - id: climb
       label: "What do you want?"
@@ -1643,7 +1643,7 @@ chief_mboa:
   patience: 5
   temperament: [venal]
   interests: [salt, iron, raids]
-  greeting: "Sit, sit! Mboa, chief of the Cinder goblins! You have salt? You have iron? No? Then you want to buy some. It's always one or the other."
+  greeting: "Hello, hello! I'm Mboa, I'm the chief! Sit!"
   topics:
     - {id: ledger, label: "Does the Red keep accounts?", need: 2, kind: quest, starts: red_ledger, text: "The Red? It writes down everything! How many ingots, how many goblins. Once it sent me a bill for a cave. But I'll tell you something better, and I'll tell you for nothing, because I'm a fool. Behind the kobolds' pens there's an older room, and dead lizards sit in it, still counting who bought what. Climb my chimney and you come down nearly on top of it."}
     - id: chimney
@@ -1677,7 +1677,7 @@ factor_bulale:
   patience: 7
   temperament: [moral]
   interests: [the ledger, the Pyre]
-  greeting: "Wipe your feet, please, the salt gets into the ledgers. Factor Bulale-Sozho. The sale of the ore is my concern. Is this a matter of business?"
+  greeting: "Good day. Wipe your feet, please."
   topics:
     - {id: buyer, label: "Who buys what leaves here?", need: 3, kind: quest, starts: red_ledger, text: "The Ring of Scale buys it, and I serve the Ring. Who in the Ring pays, I was told not to ask. I find that I do ask, mostly at night. There was an office here before the giants, and its clerks kept a ledger of their own. They're dead, and I understand they are still at their desks. Should you come across that ledger, I would like very much to know what it says."}
     - id: hire
@@ -1707,7 +1707,7 @@ thouga_aama:
   patience: 7
   temperament: [fearful]
   interests: [rations, the Red]
-  greeting: "Is it the big ones? Is it the quota? We're only a little behind, only a little. I'm the king here. You can say it to me."
+  greeting: "Who's there? Oh. Hello. I'm the king here."
   topics:
     - id: quota
       label: "How do you keep the quota?"
@@ -1730,7 +1730,7 @@ jouwa:
   patience: 5
   temperament: [moral]
   interests: [freedom, the strike]
-  greeting: "(She goes on trimming her lamp.) Don't stop. Walk slow. See that one across the hall, burning low? That's my cousin. She wants to know what you are."
+  greeting: "(She goes on trimming her lamp.) Hello. Keep your voice down."
   topics:
     - id: lamp
       label: "What is the Lamp-Talk?"
@@ -1754,7 +1754,7 @@ esrsaur:
   patience: 2
   temperament: [venal]
   interests: [quotas, the jarl's hall]
-  greeting: "You're in the way of the carts. Esrsaur. I run the pens. The jarl's my uncle, and in nine years he has been down here once."
+  greeting: "You're in the way. What do you want?"
   topics:
     - id: hall
       label: "You want the jarl's hall"
@@ -1777,7 +1777,7 @@ brigsaavr:
   patience: 5
   temperament: [loyal]
   interests: [craft, the oath]
-  greeting: "Welcome to my forge. Your blade, may I see it? ... Hm. The one who made this was in a hurry at the end. What do you want in my hall?"
+  greeting: "Welcome to my forge. What do you want?"
   topics:
     - id: guest
       label: "Ask guest-right"
@@ -1804,7 +1804,7 @@ thewe:
   patience: 6
   temperament: [venal]
   interests: [dragon blood, secrets]
-  greeting: "Hello, darling. Mind the edge, it crumbles. Thewe. I came for the warmth, oh, years ago, and people will keep bringing me things."
+  greeting: "Hello, darling. I'm Thewe."
   topics:
     - id: ferry
       label: "Stop the ferry, or cross it?"
@@ -1832,7 +1832,7 @@ pavur:
   patience: 2
   temperament: [venal]
   interests: [freedom]
-  greeting: "(A face forms in the flames and yawns.) Visitors. Three hundred years I've heated this forge, and somebody dropped a hammer once. Do go on. Do anything."
+  greeting: "(A face forms in the flames, and yawns.) Visitors. Hello."
   topics:
     - id: free
       label: "Swear to free him"
@@ -1858,7 +1858,7 @@ mutluzhulu:
   patience: 4
   temperament: [venal]
   interests: [the ledger, the clutch]
-  greeting: "My floor. My air. The account is open. Name?"
+  greeting: "You are on my floor. Name?"
   topics:
     - {id: ledger, label: "Your overseers' ledger names your buyer.", need: 4, kind: info, requires: {flag: overseers_ledger_read}, once: true, sets: [exeomo_red_asked], text: "(The dragon does not move for the length of a breath.) I sell the ore. The Ring buys back my dead. Now you say it is the Ring that buys the ore. Then where does the money go? The mark. Show me the mark. (It lowers its head to the page, and is a long time over the scale drawn in the margin.) I know whose that is. I will ask it myself."}
     - id: debt
@@ -1882,7 +1882,7 @@ salt_cutters:
   patience: 5
   temperament: [fearful]
   interests: [food]
-  greeting: "(They go on sawing at the salt. One of them checks where the overseer is standing before he looks at you.)"
+  greeting: "(One of them looks to see where the overseer is.) Yes?"
   topics:
     - id: work
       label: "Ask about the work"
@@ -1905,7 +1905,7 @@ lodge_carter:
   patience: 6
   temperament: [moral]
   interests: [dragons]
-  greeting: "Ore, for the rim gate. Walk along if you like, only I want to be off the switchbacks before dark. Goblins."
+  greeting: "Hello. Walk along with us, if you like."
   topics:
     - id: count
       label: "You're counting the giants"
@@ -1929,7 +1929,7 @@ kobold_runaway:
   patience: 4
   temperament: [fearful]
   interests: [freedom]
-  greeting: "Are you going to sell me back? The goblins say the Factor pays for us. I've got nothing to give you. Please don't."
+  greeting: "Please don't hurt me."
   topics:
     - id: run
       label: "Why run?"
@@ -1953,7 +1953,7 @@ raider_sergeant:
   patience: 5
   temperament: [venal]
   interests: [the take, news]
-  greeting: "Hold up. Sergeant Ghurr, Wet Road Company. This bit of road's ours, and it likes to be paid. Fifteen gold for the lot of you."
+  greeting: "Hold up. It's fifteen gold to use this road."
   topics:
     - id: passage
       label: "Passage, for a share (15 gold)"
@@ -1985,7 +1985,7 @@ sarnak_warden:
   patience: 6
   temperament: [loyal]
   interests: [the Company, the eggs]
-  greeting: "You stand in my hall. I am Warden of this company. Those are our children behind me. Say what you came to say. Hands where they are."
+  greeting: "Hands where I can see them. What do you want?"
   topics:
     - id: stone
       label: "The names on the hero-stone"
@@ -2012,7 +2012,7 @@ portage_boss:
   patience: 5
   temperament: [moral]
   interests: [the Wet Road]
-  greeting: "Mind your feet, mind your feet, she's rolling! Over the dyke and down to the water, over the dyke and down, and it's Ingouma's landing next, if the raiders don't have her first!"
+  greeting: "Hello! Mind your feet, mind your feet!"
   topics:
     - id: escort
       label: "Need an escort?"
@@ -2036,7 +2036,7 @@ froglok_scavengers:
   patience: 5
   temperament: [fearful]
   interests: [salvage]
-  greeting: "We're not stealing, we're not, there's nobody left to steal it from, and anyway it's only the tiles, and they were only lying there."
+  greeting: "Oh! Hello. We're not stealing, we're not."
   topics:
     - id: village
       label: "What was Chejeumu?"
@@ -2060,7 +2060,7 @@ umiwia:
   patience: 3
   temperament: [loyal]
   interests: [the wall, the clutches]
-  greeting: "Umiwia, captain. Staying, are you, or going? Staying? Then stay off the hatching pools, off them, and if you hear a whistle, get to the wall. What can you do?"
+  greeting: "Hello. I'm Umiwia, the captain. Are you staying?"
   topics:
     - {id: names, label: "The Drowned keep names?", need: 2, kind: quest, starts: drowned_names, text: "They've cut them in a wall, down in the mud under the old city, everyone who drowned when the lake came in, and our own Roll has lost half of them, half of them, and I want them back. So you take the Down Stair, at low water, and you carry a green reed, so they know that you've come to talk, and you write down everything you can read."}
     - {id: names_back, label: "We read the tablet under the throne.", need: 3, kind: info, requires: {flag: ig_tablet_read}, once: true, sets: [ig_names_told], text: "(She stays on her feet while you tell her.) So the first king promised them our children, and the last king wouldn't, and it's the last king that we leave out. When we sing it, we leave his name out, we always have, my mother did, because we thought that he was the one who ... I want that song put right. I want it put right before my eggs hatch."}
@@ -2086,7 +2086,7 @@ qumbe:
   patience: 7
   temperament: [moral]
   interests: [the Still, the songs]
-  greeting: "Peace on you, and please, not on that, don't lean on that. It's the staff, it's our priestess's staff, and she's down there with the others, the others who dived, and if you bring one of ours back up, even one, you may carry it."
+  greeting: "Peace on you. I'm Qumbe."
   topics:
     - id: stair
       label: "The Kings' Stair: two names cut out"
@@ -2108,7 +2108,7 @@ quiwo:
   patience: 8
   temperament: [loyal]
   interests: [protocol, the king]
-  greeting: "(He bows.) Quiwo, if you please, herald to King Quxamba of Ingouma, who receives on any night of the year excepting the first of the spawning, and in whose presence, I must beg you to remember, there is to be no copper."
+  greeting: "(He bows.) Good evening. I am Quiwo, herald to the King."
   topics:
     - id: audience
       label: "Ask for an audience"
@@ -2132,7 +2132,7 @@ wenmar:
   patience: 8
   temperament: [moral]
   interests: [the dead, the dig]
-  greeting: "Hello, hello, and don't mind the smell, I'm afraid that's only the lime. Brother Wenmar. I just look in on the dead here, now and then, and I expect the settlers will tell you it's a scandal."
+  greeting: "Hello, hello. I'm Brother Wenmar."
   topics:
     - id: barrels
       label: "What is in the barrels?"
@@ -2154,7 +2154,7 @@ iwomba:
   patience: 5
   temperament: [fearful]
   interests: [his wife]
-  greeting: "Are you from up there? Would you take a message? Say that I'm well. No, don't say that. I've been weeks at this letter, and I can't get past her name."
+  greeting: "Hello. Are you from up there?"
   topics:
     - id: wife
       label: "Who is she?"
@@ -2177,7 +2177,7 @@ assay_foreman:
   patience: 6
   temperament: [venal]
   interests: [salvage]
-  greeting: "Salvage is to be placed on the scale. Bronze is bought by weight and statues by the piece, in Barjiy silver, at a price that can't be bettered, there being no other buyer."
+  greeting: "Good day. Salvage goes on the scale, please."
   topics:
     - id: sales
       label: "When do you sell?"
@@ -2199,7 +2199,7 @@ host_knights:
   patience: 3
   temperament: [loyal]
   interests: [precedence, diving]
-  greeting: "Ah, a neutral party! Be so good as to inform Sir Umu that a knight of Ixiu sits upon the right, that a knight of Ixiu has sat upon the right for nine hundred years, and that he, Sir Umu, is in my chair."
+  greeting: "(Two knights stop quarrelling over a chair.) Good day!"
   topics:
     - id: dive
       label: "Diving gear?"
@@ -2223,7 +2223,7 @@ dexenga:
   patience: 6
   temperament: [loyal]
   interests: [the gate, the children]
-  greeting: "Stand where you are! Dexenga, Marshal of the Sun Gate. No one comes through. I opened it once."
+  greeting: "Stand where you are! No one comes through."
   topics:
     - id: gate
       label: "Why do you hold the gate?"
@@ -2252,7 +2252,7 @@ thaada:
   patience: 4
   temperament: [venal]
   interests: [crowns, tolls]
-  greeting: "Halt! You're in front of King Thaada the Third! There's a toll! It's five gold, and you have to pay it even if you're lost, and especially if you're lost!"
+  greeting: "Halt! I'm King Thaada the Third! There's a toll!"
   topics:
     - id: toll
       label: "Pay the king's toll (5 gold)"
@@ -2282,7 +2282,7 @@ ketta:
   patience: 4
   temperament: [venal]
   interests: [the First Crown, finds]
-  greeting: "Mind the edge, that's sixty feet. Ketta Imra. Everyone says Spade. If you've dug something up, I'm buying. If you want to dig, I'm hiring."
+  greeting: "Hello. I'm Ketta. Mind the edge."
   topics:
     - id: dig
       label: "What are you digging for?"
@@ -2305,7 +2305,7 @@ muriro:
   patience: 5
   temperament: [loyal]
   interests: [the hill, bounties]
-  greeting: "Captain Muriro, Free Lizards. You're welcome on Little Crown while you behave. Seventeen armies have held this hill. We're the ones with the washing out."
+  greeting: "Hello. Captain Muriro, Free Lizards."
   topics:
     - id: bounty
       label: "The bounty board"
@@ -2329,7 +2329,7 @@ old_idu:
   patience: 8
   temperament: [moral]
   interests: [the count, rest for the ghosts]
-  greeting: "Sit, sit, if you like, I'm only finding out which night it is. ... Forty-one, forty-two, and that's snake night. Keep out of the mines, then, keep out of the mines."
+  greeting: "Sit, sit. One moment, I'm counting."
   topics:
     - id: count
       label: "Teach me the count"
@@ -2354,7 +2354,7 @@ ibexu:
   patience: 8
   temperament: [moral]
   interests: [the sick, the dead, order]
-  greeting: "Hello, little one, and come in quietly, if you would. I'm Mother Ibexu, and these are my patients. Most of them have died, I'm afraid, but they do still like the bed made."
+  greeting: "Hello, little one. I'm Mother Ibexu."
   topics:
     - id: burning
       label: "What happened here?"
@@ -2383,7 +2383,7 @@ oumbe:
   patience: 10
   temperament: [loyal]
   interests: [the song]
-  greeting: "(He doesn't seem to see you. He is leading the others in a hymn, very low, and whenever it ought to end he begins it again.)"
+  greeting: "(He goes on singing. He doesn't seem to see you.)"
   topics: []
 zhaze:
   name: Orderly Zhaze
@@ -2400,7 +2400,7 @@ zhaze:
   patience: 7
   temperament: [moral]
   interests: [comfort, rest]
-  greeting: "Would you mind just holding the boat steady? Thank you, that's kind. This lady's from Insoma, and I'm afraid she hadn't anybody there to wash her, so she's come to us."
+  greeting: "Hello. Would you hold the boat steady, please?"
   topics:
     - id: ship
       label: "The ship without lights"
@@ -2422,7 +2422,7 @@ sirrip:
   patience: 4
   temperament: [loyal]
   interests: [the seal, cleansing]
-  greeting: "Stop at the rope, please. Sirrip, Lantern Order. That quarter had plague in it, and I'm the one who burned it. If you've come to say what you think of that, there's a queue."
+  greeting: "Stop at the rope, please. I'm Sirrip, Lantern Order."
   topics:
     - id: pass
       label: "Let us through, unarmed, with a purpose"
@@ -2453,7 +2453,7 @@ umeja:
   patience: 3
   temperament: [moral]
   interests: [the ancestor stones]
-  greeting: "Are you going in there? So are we, so are we, when it's dark enough. Umeja. My grandmother had a house in the Reed Quarter, with a blue door."
+  greeting: "Shh! ... Hello. I'm Umeja."
   topics:
     - id: stones
       label: "What are you waiting for?"
@@ -2476,7 +2476,7 @@ ig_scavengers:
   patience: 4
   temperament: [venal]
   interests: [bronze]
-  greeting: "Shut that hatch! D'you want the wardens down here? It's only bronze, off the old tide-gate. Nobody's using it."
+  greeting: "Shut that hatch! What do you want?"
   topics:
     - id: patrol
       label: "You know the dead's hours"
@@ -2501,7 +2501,7 @@ salt_warden:
   patience: 6
   temperament: [venal]
   interests: [coin]
-  greeting: "Everything in this place, including the chair, is the property of the Hegemony, and I am its warden. If your business concerns something that does not appear in the official ledger, be so good as to close the door behind you before you mention it."
+  greeting: "Good day. I am the warden of this place."
   topics:
     - id: bribe
       label: "A private matter (10 gold)"
@@ -2525,7 +2525,7 @@ salt_convicts:
   patience: 4
   temperament: [fearful]
   interests: [out]
-  greeting: "(The nearest man speaks without turning his head.) Got a key for these? No? Then keep walking, mate. They dock us for talking."
+  greeting: "(The nearest man speaks without turning his head.) What?"
   topics:
     - id: gallery
       label: "The old gallery"
@@ -2548,7 +2548,7 @@ jabiku_buyer:
   patience: 6
   temperament: [venal]
   interests: [salt-dead]
-  greeting: "Good day to you. I hope you won't mind my asking, but we're buying bodies, if you should happen to have any. The salt does keep them beautifully. Only whole ones, I'm afraid."
+  greeting: "Good day to you."
   topics:
     - id: buy
       label: "Who are they for?"
@@ -2570,7 +2570,7 @@ burbuma_foreman:
   patience: 5
   temperament: [venal]
   interests: [the tract, the plans]
-  greeting: "This field's Burbuma's, and has been for a hundred years. If the Free Cities sent you to argue it, I've a copy of the deed, and a copy of the copy."
+  greeting: "Good {time}. This is Burbuma's field. Can I help?"
   topics:
     - id: plans
       label: "Do you need anything?"
@@ -2592,7 +2592,7 @@ salt_deserters:
   patience: 4
   temperament: [fearful]
   interests: [hiding]
-  greeting: "We're salt-cutters. That's all we are. These are, um. Salt-cutting swords."
+  greeting: "Hello. We're, um. We're salt-cutters."
   topics:
     - id: sinks
       label: "Is the crust safe?"
@@ -2614,7 +2614,7 @@ omomi_smuggler:
   patience: 5
   temperament: [venal]
   interests: [cargo]
-  greeting: "Evening. If anyone asks, you saw a man mending a net. What can the man do for you?"
+  greeting: "{Time}. What do you need?"
   topics:
     - {id: lights, label: "We could end the Lamp-Men.", need: 2, kind: quest, starts: false_lights, text: "I'd like nothing better. What they've stolen is in the lower town, the part that went into the sea. Go down by the stair under the ruin, or swim in by the sea-arch when the tide's out, if you can hold your breath. But stay out of the dark water at the west end. There's something big in there, and they feed it."}
     - {id: told, label: "We found the Lamp-Men's stash.", need: 2, kind: info, requires: {flag: lampmen_stash_found}, once: true, sets: [omo_told], text: "You found it? Then they've nothing left to trade with, and they'll move on. (He pulls off a boot and counts out your money.) My brother went onto those rocks two winters back. He'd seen the harbour light, you see. He'd have been so pleased with himself, finding it in that weather."}
@@ -2638,7 +2638,7 @@ lodge_warden:
   patience: 6
   temperament: [loyal]
   interests: [the oath, the bones]
-  greeting: "This is the Ibrati Lodge's burial ground. Swear our oath at the stone and you can come in. If you'd rather not, follow the white markers round the edge, and no harm done."
+  greeting: "Good {time}. This is the Lodge's burial ground."
   topics:
     - id: ribs
       label: "Someone is taking ribs"
@@ -2677,7 +2677,7 @@ ring_cell:
   patience: 4
   temperament: [moral]
   interests: [the bones]
-  greeting: "Keep walking, please. We're not robbing anyone. This one has family, and we're taking it home."
+  greeting: "Keep walking, please."
   topics:
     - id: help
       label: "Help them carry"
@@ -2701,7 +2701,7 @@ nb_priest:
   patience: 6
   temperament: [loyal]
   interests: [the Bull, the law]
-  greeting: "This stair is for the condemned. They go down at dusk. Whoever is alive at dawn comes out by the far door, and is pardoned. Are you condemned?"
+  greeting: "This stair is for the condemned. Are you condemned?"
   topics:
     - id: leave
       label: "Ask leave to go down"
@@ -2729,7 +2729,7 @@ mira:
   patience: 9
   temperament: [moral]
   interests: [the Thread, the takings]
-  greeting: "Who's that? You don't walk like one of the Herd. Come and sit by the well. Mira. I was a froglok, you know. My mother sold fish in Omo."
+  greeting: "Who's that? Come and sit down. I'm Mira."
   topics:
     - id: thread
       label: "Teach us the Thread"
@@ -2754,7 +2754,7 @@ masha_dzenga:
   patience: 3
   temperament: [loyal]
   interests: [the Compact, strength]
-  greeting: "Masha-Dzenga am I, who speak for the Herd. By the Compact a guest may enter, and of the Herd may ask three questions. Ask them well."
+  greeting: "I am Masha-Dzenga. I speak for the Herd."
   topics:
     - id: compact
       label: "Why the tithe?"
@@ -2777,7 +2777,7 @@ ijucha:
   patience: 4
   temperament: [moral]
   interests: [his daughter]
-  greeting: "(He is humming, and he stops when he sees you.) Can you do a thing for me? My daughter's called Lessa. Would you say it? If other people have it, I can ask them, when I ... when it goes."
+  greeting: "(He stops humming.) Hello. Do I know you?"
   topics:
     - id: lessa
       label: "Who is Lessa?"
@@ -2801,7 +2801,7 @@ lab_mourner:
   patience: 7
   temperament: [moral]
   interests: [her grandson]
-  greeting: "Excuse me, excuse me, did you come out of there? Did you see a boy? He's so high, he's only so high, and he's a burn on his left hand."
+  greeting: "Excuse me. Did you see a boy in there?"
   topics:
     - id: grandson
       label: "Your grandson"
@@ -2826,7 +2826,7 @@ luwofesho:
   patience: 6
   temperament: [venal]
   interests: [the Rite, coin]
-  greeting: "Welcome, pilgrims, welcome! This is the very hill! Nine heroes, one dragon, and you are standing on it! Would you care to plant a spear? Two coppers each, and three for five!"
+  greeting: "Welcome, pilgrims, welcome!"
   topics:
     - {id: rite, label: "What is the Rite?", need: 1, kind: info, text: "Once a year we fight the battle over again, with a thousand spears and a very large supper. The Nine, the First Slain, the first cities, you'll know all that. The people weeping in red cords are the Mourners. A child of the gods, they'll tell you it was. There's a brawl about it every year, generally after the supper."}
     - {id: chips, label: "Do you sell anything real?", need: 5, kind: info, tag: coin, lie: true, sets: [rm_chips_known], text: "The salt's real! But as you're friends of the Rite. I do have one or two chips, of the dragon's own bone. Forty silver. You won't show it to the guards, will you? They've no feeling for religion."}
@@ -2846,7 +2846,7 @@ thawazhome:
   patience: 5
   temperament: [loyal]
   interests: [order, the Hegemon]
-  greeting: "Captain Thawazhome, Shrine Guard. I have forty guards and a hundred thousand pilgrims, so whatever it is, let it be brief."
+  greeting: "Captain Thawazhome, Shrine Guard. Be brief, please."
   topics:
     - {id: hill, label: "Who guards what here?", need: 1, kind: info, text: "The shrine is the Hegemon's, and it is held by my guards. The land around it is claimed by three towns, upon which I have no opinion. If the salt pans must be crossed, let it be by the road, because the riders out there are waiting for those who think of a shorter way."}
     - {id: dig, label: "Someone is digging under the hill.", need: 3, kind: favor, requires: {any: [{item: jabiku_ledger}, {flag: rm_ledger_taken}]}, once: true, sets: [rm_guard_told], standing: {hegemony_court: 15}, text: "Under my shrine? (She reads the ledger through to the end.) These are wages, paid to the families of the dead, in silver that was struck in Shegambea, where there has been nobody to strike silver since before my grandmother was hatched. And every week for two years it has been reported to me, by Sergeant Ngoro, that those tunnels are empty. He will be dealt with, and by me. If you go back down, tell me when, and guards will go with you."}
@@ -2866,7 +2866,7 @@ odo_farzil:
   patience: 8
   temperament: [venal]
   interests: [commission]
-  greeting: "Welcome, welcome. Odo Farzil, of the Assay, at whose table money is changed, small loans are made, and valuables are kept, and every weight on which has been tested. Do test one, if it would amuse you."
+  greeting: "Welcome. I am Odo Farzil, the moneychanger."
   topics:
     - {id: stone, label: "We heard the Assay holds a key.", need: 4, kind: info, tag: commission, sets: [rm_lockstone_known], text: "The lockstone, yes, which is understood to be a key of some sort. It was taken from a widow, along with a map, against her husband's debts, and it is to be auctioned. There are already two bidders, one being a gentleman with salt on his boots, and the other a lady from the east, by whom no name was given. It will go to whoever offers the most."}
     - {id: buy, label: "Outbid them. (300 gold)", need: 4, kind: trade, requires: {flag: rm_lockstone_known, gold: 300}, once: true, takes_gold: 300, gives: {good: lockstone}, sets: [rm_lockstone_bought], standing: {assay: 10}, text: "Three hundred? In gold? That is more than has been offered by either of them, so it's yours, and here is the bill of sale. Speaking for myself, which I am not supposed to do at this table, I'm glad. It has been kept in my strongbox for a month, and the box is warm."}
@@ -2885,7 +2885,7 @@ enyo:
   patience: 9
   temperament: [moral]
   interests: [the Long Peace, the dying]
-  greeting: "Come in, and rest your feet, if you'd like to. I'm Brother Enyo, and I suppose you'd call this a house for people who are finishing, but there's soup for anyone."
+  greeting: "Come in, and rest your feet. I'm Brother Enyo."
   topics:
     - {id: house, label: "Who stays here?", need: 1, kind: info, text: "They're pilgrims, mostly, who've walked here from the far side of the plain because they're not very well, and because they've been told that the shrine might see to it. I'm afraid that it doesn't, as a rule. So there's a clean bed, and somebody to sit with them, which is perhaps what they came for."}
     - {id: rest, label: "Where do you send them?", need: 6, kind: info, tag: the dying, sets: [enyo_ledger_known], text: "They go below the hill, to help with the digging, but it's only ever the ones who've said yes, while they could still say it. I sit down with each of them, and I write it all in this book, and do please read it, if you'd care to. I think I'd sooner be asked about it than wondered about."}
@@ -2905,7 +2905,7 @@ yozha:
   patience: 8
   temperament: [moral]
   interests: [the First Slain, grief]
-  greeting: "Good evening. Mother Yozha. There'll be singing, later on. You needn't join in, but people do."
+  greeting: "Good {time}. I'm Mother Yozha."
   topics:
     - {id: grief, label: "Why grieve a dragon?", need: 1, kind: info, text: "It was the first. It lay there, and nine people killed it, and then they cut it up. The skull is under a throne. The heart is in a temple. There are cities that wear its scales in their crowns and wonder why the crown is cold. We tie our cords to the pilgrims' spears. Somebody ought to have been sorry, so we are."}
     - {id: shelter, label: "Can we stay at your camp?", need: 4, kind: pass, once: true, sets: [yozha_shelter], standing: {hegemony_temple: 5}, text: "Of course you can. There's room by the fire, and there's bread. Leave your spears outside the circle, if you would. Nobody will touch them. We none of us like to look at one while we eat."}
@@ -2924,7 +2924,7 @@ lumbe:
   patience: 6
   temperament: [loyal]
   interests: [the kin, the bones]
-  greeting: "Hello. Are you here for the festival? You keep looking at the hill. Most people look at the food."
+  greeting: "Hello. Are you here for the festival?"
   topics:
     - {id: cords, label: "Why the cords?", need: 1, kind: info, text: "For the dragon. It's so that it's remembered. Mother Yozha says all the bones should come together one day and be buried by their own. One day, she says. She's been saying it since I was in the egg."}
     - {id: ring, label: "Who do you really write to?", need: 7, kind: info, lie: true, sets: [lumbe_ring_known], text: "(She looks to see where Mother Yozha is.) How did you ... It's some people in the east. The Ring of Scale. They're bringing the bones home now, not one day. I write and tell them who comes to the hill. I've already written about you. I said you were kind, if that helps."}
@@ -2943,7 +2943,7 @@ tenga:
   patience: 4
   temperament: [venal]
   interests: [a wage, the pans]
-  greeting: "If it's \"get back to work\", you can turn round. If it isn't, I'm Tenga, and there's shade."
+  greeting: "Hello. I'm Tenga."
   topics:
     - {id: strike, label: "Why the strike?", need: 1, kind: info, text: "Because you can't eat it. A full day raking pays for half a supper. And there's a man under the hill who hires our dead, and he pays the families, the whole of it, on the day. So my mother earns more dead than I do alive. She's a captain down there. I've never been a captain."}
     - {id: wage, label: "The Court will pay a living wage.", need: 2, kind: favor, requires: {flag: rm_wage_promised}, once: true, sets: [rm_strike_won], standing: {salt_workers: 20}, text: "The Captain said that? In those words? (He sits down on the salt.) Then I'll tell them to pick up their rakes. And nobody else's mother goes down that hole. I'm off to get mine."}
@@ -2963,7 +2963,7 @@ azhela:
   patience: 5
   temperament: [moral]
   interests: [her husband, her children]
-  greeting: "Hush, they've only just gone off. If you're from the Assay, you've had everything."
+  greeting: "Hush, please. The children are asleep."
   topics:
     - {id: nzhola, label: "Your husband?", need: 2, kind: info, text: "He raked salt, same as anybody. Then he found a door under the pans, and he came home with a handful of gold so old there was no face on it. He went back for more. I sold his map and that stone key, to pay what he owed. If you find him down there, would you bring him up? He never liked the dark."}
     - {id: body, label: "We found Nzhola.", need: 1, kind: favor, requires: {flag: nzhola_found}, once: true, sets: [rm_order_known], standing: {salt_workers: 15}, text: "Thank you. He'll go on the hill, where it's sunny. He told me a thing before he went, and I thought he was being funny. He said the raking song was how you open the door. It has nine verses, and there's a name in each. Here, I'll sing it to you. Turn the stone once for every name, in that order. I think that's what he meant."}
@@ -2982,7 +2982,7 @@ ngoro:
   patience: 4
   temperament: [venal, fearful]
   interests: [his debts]
-  greeting: "You can't come in here. Tunnels are closed. There's been a, it's the salt, it falls on people. Captain's orders."
+  greeting: "You can't come in here. Captain's orders."
   topics:
     - {id: bribe, label: "We'll make it worth looking away. (20 gold)", need: 2, kind: pass, tag: his debts, requires: {gold: 20}, once: true, takes_gold: 20, sets: [ngoro_paid], text: "Twenty gold? I think I'll go and look at the view. I expect I'll be a while. There's a step gone, the third one down. I wouldn't want anybody hurt."}
     - {id: captain, label: "Does the Captain know who pays you?", need: 4, kind: info, lie: true, sets: [ngoro_turned], text: "No! No, and don't you tell her. It was dice. A man came and paid it off, all of it, and all he wanted was for me to stand here and say it's closed. I've never been down. There's bells, sometimes. That's the wind, isn't it? In the salt?"}
@@ -3001,7 +3001,7 @@ jabiku_dig:
   patience: 6
   temperament: [moral]
   interests: [the First Slain, bones]
-  greeting: "Oh, mind your feet! That's somebody's grandmother. Come in, come in. Jabiku. Is it about the door?"
+  greeting: "Oh, hello! Mind your feet. I'm Jabiku."
   topics:
     - {id: dig, label: "What are you digging for?", need: 1, kind: info, text: "The First Slain! All of it! It's just behind that door, and I've been two years at the door. I was a priest, you see. We sang to it every single day, and I thought, well, wouldn't it be nicer if it could hear us? They asked me to leave."}
     - {id: pay, label: "You pay the dead?", need: 2, kind: info, text: "I pay the families, and I pay on time. They've all agreed to it, the dead ones. They're marvellous, they never complain, except Ama, who's my captain, and she only complains about me. Do ask her. Or ask her boy Tenga, he's foreman up on the salt pans."}
@@ -3024,7 +3024,7 @@ rm_brother:
   patience: 9
   temperament: [moral]
   interests: [the Long Peace]
-  greeting: "Good day to you, and you must please excuse the coins, I'm just making up the boxes. There's one for each of the families, and I do like it to be right by the end of the month."
+  greeting: "Good day to you. Excuse the mess, please."
   topics:
     - {id: boxes, label: "Who pays?", need: 3, kind: info, text: "It's a patron, I believe, somewhere in the east, whom I'm afraid I've never met, though Jabiku has the letters. Brother Enyo at the Quiet House finds us the ones who are willing, and I just see that their families are paid, and I don't think I've been so much as a coin short in two years. It's very peaceful work, really."}
 ama:
@@ -3042,7 +3042,7 @@ ama:
   patience: 3
   temperament: [loyal]
   interests: [the work, her son]
-  greeting: "You're stood in the cut. There's a shift to finish, and it's paid for. Move along."
+  greeting: "You're in the way. Move along."
   topics:
     - {id: son, label: "Tenga is your son?", need: 1, kind: info, text: "That's my boy. He signed the paper when I was going, so the little ones would eat. Cried all over it. Tell him I don't mind. I like to be useful, and it's a good crew. Tell him the hat fits."}
 old_fire:
@@ -3060,7 +3060,7 @@ old_fire:
   patience: 2
   temperament: [loyal]
   interests: [the oath, the bones]
-  greeting: "(The coals in its eyes brighten.) Muuzemulelo. First of nine. The dragon is dead, and I am seeing to it. Why are you here?"
+  greeting: "(The coals in its eyes brighten.) I am Muuzemulelo. Why are you here?"
   topics:
     - {id: oath, label: "What is your oath?", need: 1, kind: info, text: "That it stays dead. The skull they carried off, and the heart, and the scales, and we could not prevent it. The bones have not left this room. If it is woken, we get up. That is what the spears are for."}
     - {id: names, label: "Speak the Nine's names, in order", need: 1, kind: favor, requires: {flag: rm_order_known}, once: true, sets: [rm_nine_named], standing: {slayers_nine: 20}, text: "Nine names. In the order. ... The rakers sing them? Still? (The old warrior lowers its spear.) We thought that was gone. There will be no fight. Keep the bones here, or break them, and nine will help you do it."}
@@ -3082,7 +3082,7 @@ sambuuz:
   patience: 6
   temperament: [loyal]
   interests: [the colony, Muulau]
-  greeting: "Shaft's closed, by order of Muulau. Going down needs the seal of Silvenggaawu. Warden Sambuuz. Questions, I can answer."
+  greeting: "Halt. The shaft is closed. I'm Warden Sambuuz."
   topics:
     - {id: exam, label: "What is the Examination?", need: 2, kind: quest, starts: the_examination, text: "There's a scholar down there, Xalgoz, in the old library. A man of Muulau, once. Whoever reaches him is asked three questions. Whoever answers has the use of the books. People were sent. None passed. Bring the seal and I open the Colony Shaft. The glass-diggers have some other way in, so it's reported."}
     - {id: why, label: "What's down there?", need: 1, kind: info, text: "A colony of ours. Thirteen hundred and ninety, and a fever took them all, in 9950. They still get up every morning and go to work. Below them is the library, which is what they were sent for. One of them's my great-uncle. Seen him from the top of the shaft. He has a basket."}
@@ -3102,7 +3102,7 @@ ng_burynai:
   patience: 6
   temperament: [venal]
   interests: [water, beads]
-  greeting: "Hello, tall people! Do you have water? We have beads. Very nice beads. We dig up the glass, we rub the glass, beads."
+  greeting: "Hello, tall people! Do you have water?"
   topics:
     - {id: exam, label: "Is there another way down?", need: 3, kind: quest, starts: the_examination, text: "There is! Tide goes out, you walk in the Sea Cave. You get wet, a bit, and then it's up, up, through the old town from the bottom. The guards on the hill don't know. The bone man in the library knows, but he likes us."}
     - {id: ways, label: "Is there another way down?", need: 4, kind: info, tag: water, sets: [ng_burynai_ways], text: "Two more ways! One is the Sink, where the sand runs down a hole, and you sit down and you go. Quick! But no going back up. One is the Sea Cave, when the tide is out. Don't tell the guards, or they'll put a rope across."}
@@ -3122,7 +3122,7 @@ jorab:
   patience: 5
   temperament: [venal]
   interests: [coin]
-  greeting: "Oi, this patch is taken. I've got a permit. It's from the Assay, it's all official, so you can go and dig somewhere else."
+  greeting: "Oi, this patch is taken."
   topics:
     - {id: chit, label: "Who pays for what you bring up?", need: 4, kind: info, lie: true, sets: [ng_chit_seen], text: "Here, look, all written down. The Assay's house in Edhavab, books by weight, coins by the set. And it's double for anything that's got a red scale on it. I've never found one. But you wouldn't put that on a list unless you knew there was one down there, would you?"}
 ghaaza:
@@ -3140,7 +3140,7 @@ ghaaza:
   patience: 9
   temperament: [moral]
   interests: [the colony, Xalgoz]
-  greeting: "Oh, you're alive! Do sit down, and please excuse the dust, because we used to have such dinners at this table, and I'm afraid I go on laying it."
+  greeting: "Oh, visitors! Hello. Do sit down."
   topics:
     - {id: him, label: "Who is Xalgoz?", need: 1, kind: info, text: "He's my husband, or he was, I never know how one ought to put it. We came out here together, for the library, and then he took the fever when he was only a chapter from the end, and something offered him a little more time, and I said don't. He's been down there reading ever since. I do go and look in on him, now and again, though he doesn't always look up."}
     - {id: rite, label: "We have Muulau's burial words.", need: 2, kind: favor, requires: {flag: ng_rite_known}, once: true, sets: [ng_colony_laid], standing: {far_house: 15, muulau_watch: 5}, text: "You have them? Then I'll take you to where they gather. ... (She walks among the workers while you say the words. The foreman, Oruuth, sets down his basket first, and then the rest do, a few at a time, until the ramp is quiet.) I think that's everyone, that's thirteen hundred and ninety. Would you mind very much going up to tell Sambuuz that he can bring the carts?"}
@@ -3160,7 +3160,7 @@ ng_scholar:
   patience: 9
   temperament: [moral]
   interests: [the book]
-  greeting: "I wonder whether you happen to have the last page? I've read all the others, a good many times, and it stops in the middle of a sentence, and I would so like to know what the man was going to say."
+  greeting: "Hello. Do you have the last page, by any chance?"
   topics:
     - {id: page, label: "Read him the page aloud", need: 2, kind: favor, requires: {flag: ng_cistern_found}, once: true, sets: [ng_ghost_freed_1], standing: {far_house: 10}, text: "(It is a survey of cisterns. You read out the final lines, and add that you've seen the last one on the list and that there is still water in it.) Is there really, after all this time? Oh, but that's splendid. (He writes a line at the foot of the page, and then the chair is empty. He has left a map of the whole Strata on the desk.)"}
 ng_copyist:
@@ -3178,7 +3178,7 @@ ng_copyist:
   patience: 9
   temperament: [moral]
   interests: [copies]
-  greeting: "(The ghost puts a finger to its lips and whispers.) Quietly, please. If you wake the shelves, they'll all come down on us."
+  greeting: "(The ghost puts a finger to its lips.) Quietly, please."
   topics:
     - {id: hush, label: "What wakes the shelves?", need: 1, kind: info, text: "Anything loud. A voice, or a sword coming out. The nearest shelf wakes, and then it wakes the next one along. They were made to keep out thieves, and nobody ever showed them a reader. There are more of us kept in here. Free seven of us, and we could tell the shelves who you are."}
 ewulonga:
@@ -3196,7 +3196,7 @@ ewulonga:
   patience: 7
   temperament: [loyal]
   interests: [her king]
-  greeting: "You've found the right shelf, which most people don't. I'm Ewulonga, archivist to the King, and I have the care of the census of his people, and I'm afraid that I can't possibly let you take it."
+  greeting: "Hello. I'm Ewulonga, the King's archivist."
   topics:
     - {id: king, label: "Who do you serve?", need: 1, kind: info, text: "The King in Mujumbua, I mean, there was only the one. When the last city went I walked here with as much of it as I could carry, so that there would be a record, and I was quite old then, and I suppose I'm still putting it in order. He was a good king, you know. When he was alive, that is."}
     - {id: ledger, label: "Read her the Ledger's last page", need: 3, kind: favor, requires: {flag: knows_ledger}, once: true, sets: [ewulonga_turned], text: "(She follows the lines with a finger as you read.) Six cities, in six hundred years, and only two of them were conquered, and as for the other four ... people packed up. They simply packed up and went, and I wrote that down, and added it up, and put it on the shelf, and I don't believe I ever read it. ... Take the census. I think that somebody ought to read it to him."}
@@ -3215,8 +3215,9 @@ xalgoz_npc:
   patience: 8
   temperament: [moral]
   interests: [the Concordance, a good question]
-  greeting: "Sit, and speak up, and do not touch anything that is open. Xalgoz. You will have come for the dragon's name, as people do, and before you are given it there are three questions. One. Who ended Mujumbua, and when?"
+  greeting: "Sit. Touch nothing. I am Xalgoz."
   topics:
+    - {id: exam, label: "What do you want to know from us?", need: 0, kind: info, text: "Three things. Answer all of them, and you will be given the dragon's name, which I take it is what you have come for. One. Who ended Mujumbua, and when?"}
     - {id: witnesses, label: "Who else holds a piece of this?", need: 5, kind: quest, requires: {flag: ng_lectern_seen}, starts: three_witnesses, text: "That is a better question than I am usually asked. I have a tablet, on which it is written who sold the First Slain; under the lake there is a drowned king, who knows what his city paid for hearing of it; and in the mountains there is a white dragon, which did the collecting. None of us has the whole. Hear the other two, and you will have what I have been fifty years failing to write."}
     - {id: ended, label: "The Hegemony ended Mujumbua, in 9513.", need: 1, kind: favor, requires: {flag: knows_ledger}, once: true, sets: [ng_exam_ended], text: "The date is right, and the answer is a soldier's answer, for which, since I have had none at all until now, I shall pass you. It is true that the Hegemony took the last city in 9513. But look at the Ledger again, and ask yourself what, by then, there was left to take. Two. The eastern cities had gone already, in 8896. Why?"}
     - {id: east, label: "Its king had died and would not stop reigning.", need: 1, kind: favor, requires: {flag: knows_letters_8896}, once: true, sets: [ng_exam_east], text: "Correct. You have read the Letters, then, where in the Hegemony they teach that it was taxes. There were seven cities, all of them with beautiful manners, and not one of them could bring itself to write down the word. Three. Somebody told nine hunters what the First Slain's true name was. Who?"}
@@ -3241,7 +3242,7 @@ thiwe:
   patience: 8
   temperament: [gentle]
   interests: [the dying, the Long Peace]
-  greeting: "Would you mind speaking just a little more softly? I think that some of them may be asleep. I'm Thiwe, I help with the nursing."
+  greeting: "Hello. Softly, please. I'm Thiwe, one of the nurses."
   topics:
     - {id: road, label: "Who are these people?", need: 1, kind: info, text: "They're people who are finishing, mostly, and who've heard that there's someone at the top of the road who might take them in. They come by litter, or they walk, if they possibly can, and I think it's that they've been promised they won't be parted from anybody. A few of the ones who died here have very kindly stayed on, to help me with the washing."}
     - {id: wolves, label: "The wolves?", need: 2, kind: info, text: "I don't believe they can get past the village wall, so do please sleep inside it. Out in the city they're always hunting, I'm afraid. They were soldiers, once, and sometimes you can hear them crying."}
@@ -3262,7 +3263,7 @@ lantern_watcher:
   patience: 6
   temperament: [stern]
   interests: [the dead, the Order]
-  greeting: "Evening. Isandu, Lantern Order. Forgive me if I don't get up. Forty litters today, and I stood for all of them."
+  greeting: "Hello. I'm Isandu, Lantern Order."
   topics:
     - {id: audience, label: "Can anyone get in to the Green Hall?", need: 2, kind: quest, starts: the_audience, text: "You can. Go in at the Petition Gate, tie up your weapons and tell them your name, and the dead will walk you up. He'll be there. I've never heard of him going out. Whether he'll answer you is another thing. If you'd sooner not be announced, there's a gap in the Ninth Wall, and old drains under it that come up in his gardens. I've drawn you both."}
     - {id: count, label: "What are you counting?", need: 1, kind: info, text: "The sick. They go up this road, and they don't come down it. Now and then something does come down, in a covered cart, and a week later there's fever in some village. I write down both. The Order says it isn't evidence. I've eleven books of it."}
@@ -3283,7 +3284,7 @@ ishamar:
   patience: 4
   temperament: [grim]
   interests: [the cleared, forgiveness]
-  greeting: "Sit down, please. You're safe with us for as long as we're talking. Ishamar. I was captain of this garrison."
+  greeting: "Sit down, please. I'm Ishamar, captain of this garrison."
   topics:
     - {id: clearance, label: "What did you do here?", need: 1, kind: info, sets: [sg_pack_peace], text: "We cleared it. That was the word on the order. House to house, and every lizard family out on the west road, in the rain. It's a long road. I've been scratching their names on the chapel wall since then, as they come back to me. There was another one last week."}
     - {id: river, label: "The River Gate log.", need: 4, kind: secret, requires: {flag: sg_names_seen}, once: true, sets: [sg_mulongas_known], text: "(He is quiet for a moment.) You read that far back? Mulonga. They lived by the river gate. They had their grandparents on a handcart, the bones of them, and my orders were to search every cart and burn what I found. I wrote down that I'd searched it. ... I would do that one again."}
@@ -3303,7 +3304,7 @@ kazhoewu:
   patience: 4
   temperament: [proud]
   interests: [the First Wall, a fair fight]
-  greeting: "Halt, and hear the terms. Kazhoewu, Marshal of the First Wall. Defeat me here, one against one, and you go up to the Green Hall. Otherwise you go down."
+  greeting: "Halt. I am Kazhoewu. To go up, you must duel me."
   topics:
     - {id: duel, label: "Why a duel?", need: 1, kind: info, text: "Nine armies have taken this city, and not one of them knocked. They came at night. They bribed a porter. If I am to stand at this gate until it falls down, then it will be done properly. You asked my terms before you drew. I noticed that."}
     - {id: right, label: "I keep the customs. Let me up as a guest.", need: 5, kind: favor, requires: {flag: sg_customs_known}, once: true, sets: [sg_marshal_right, sg_guest], standing: {grave_cult: 5}, text: "You said good day to every one of them at the gate. You left the bones where they were. It has been all up and down the street. Then we need not fight. A marshal may bring a guest to the Hall. Walk on my left, and nobody there will harm you."}
@@ -3322,7 +3323,7 @@ zhaneyumba:
   patience: 8
   temperament: [courteous]
   interests: [the customs, the city's dead]
-  greeting: "Welcome to Shegambea, and in such weather, too! I'm the governor here, or I was, and nobody has ever come about the post, so I expect I still am. Were they polite to you at the gate? Do sit down."
+  greeting: "Welcome to Shegambea! I'm the governor. Do sit down."
   topics:
     - {id: customs, label: "Teach me the customs.", need: 1, kind: info, sets: [sg_customs_known], text: "There are only a few, and I'm sure you were brought up to most of them. One comes in by the Petition Gate, with one's weapons tied in their sheaths, and says good day to people as one passes, and takes nothing out of the bone-houses, and is gone by dusk, unless I've asked one to stay. If you should break one, I'm afraid that the whole street will hear of it, and then there's really nothing I can do."}
     - {id: quarry, label: "What do the dead want?", need: 3, kind: info, text: "It's only their own back, you know. Some settlers came, who wanted stone, and I suppose they saw the bone-houses and thought that nobody was using them. You can see it from here, up at what we call the Quarry Scar. My people go up there of an evening to sit with their mothers, and their mothers, I'm sorry to say, are in the wall of a pigsty."}
@@ -3343,7 +3344,7 @@ sg_trader:
   patience: 9
   temperament: [courteous]
   interests: [memories]
-  greeting: "Good morning, good morning, and do have a look round! I'm afraid the stock's all gone, but I can do you a very good memory."
+  greeting: "Good morning, good morning! Have a look round."
   topics:
     - {id: memory, label: "Sell me a memory.", need: 2, kind: info, text: "Now, let me see. It's raining on the market roof, and somebody's frying river-fish, and my daughter's got hold of my hand and wants one, and I say that we'll come back for it tomorrow. ... You can keep that, if you'd like it. I give it to everybody."}
     - {id: hoard, label: "Where did families hide things in 9725?", need: 5, kind: secret, requires: {flag: sg_customs_known}, once: true, sets: [sg_hoard_known], gives: {good: governor_seal}, text: "The Governor gave me her seal to mind, the night before, and I wrapped it in my apron and pushed it down the drain, just there, under the stall, and I'm afraid I can't get my arm in after it. Would you take it to her, if it's no trouble? I think she's been worried about it."}
@@ -3361,7 +3362,7 @@ venril_npc:
   patience: 3
   temperament: [patient]
   interests: [the Long Peace, his people]
-  greeting: "You came in and stood still. People don't, as a rule. How many of you are there? ... Yes. That is what I had."
+  greeting: "Hello. How many of you are there?"
   topics:
     - {id: rest, label: "We can sing your dead to rest.", need: 6, kind: favor, requires: {flag: [rest_rite_learned, sg_archive_read]}, once: true, sets: [sg_rest_offered], text: "(He hears the whole song without moving.) All of them? ... The others only ever brought fire. Who taught you the last verse? ... No. Leave me the words. I will have to count first."}
     - {id: fever_sent, label: "Did you send the fever?", need: 5, kind: info, requires: {flag: sg_gardens_seen}, once: true, sets: [fever_venril_asked], text: "Twice. You will have been told three times. At Inggomi, ask who shut the gates."}
@@ -3384,7 +3385,7 @@ asmshara:
   patience: 9
   temperament: [gentle]
   interests: [the dying, the Long Peace]
-  greeting: "Hello, and do say hello to them, if you don't mind, because we've forty in just now and I think most of them are awake. I'm Asmshara. I'm the healer, such as it is."
+  greeting: "Hello. I'm Asmshara. I'm the healer here."
   topics:
     - {id: fever, label: "Where does the fever come from?", need: 4, kind: quest, starts: fever_road, text: "I don't know, and I think I've begun to be afraid of knowing. I've been told that it was dug up under the dunes, and I've been told that it came from Omomi, before the sea took it, and there are beds of something under this very hall, and nobody seems to like to say what. I've nursed four hundred people through that fever. If it should turn out that somebody made it, then I want to hear who."}
     - {id: why, label: "Why do they come here?", need: 1, kind: info, text: "I suppose it's that nobody likes to go alone. Here they aren't taken away, afterwards, and the family can still come and sit with them, and now and then he comes round the beds himself, and he knows all of their names. I only came for a month, to see whether it was as bad as the Order says, and I think that's six years. They'll ask if you believe in it, I'm afraid. If it's no, then please say no, because they can tell."}
@@ -3404,7 +3405,7 @@ sg_dying:
   patience: 9
   temperament: [gentle]
   interests: [the Long Peace]
-  greeting: "Hello, dear. Is it still raining? I like to hear it. Do you think it's true, about nobody being parted?"
+  greeting: "Hello, dear. Do you think we meet again, afterwards?"
   topics:
     - {id: believe, label: "I don't know.", need: 1, kind: info, text: "No, nor do I. My wife died here in the spring. She still comes in of a morning and puts my cup out for me. She doesn't say a great deal. I can't make up my mind whether it's her, and I don't like to ask."}
 sg_herald:
@@ -3422,7 +3423,7 @@ sg_herald:
   patience: 7
   temperament: [formal]
   interests: [Quxamba]
-  greeting: "I have the honour to bear a letter from King Quxamba of Ingouma to the King in this Hall, and to await his reply, and I have now been awaiting it for nine years."
+  greeting: "Good day. I have a letter here for the King."
   topics:
     - {id: letter, label: "What does Quxamba want?", need: 3, kind: info, text: "It is a proposal, of the most friendly kind. A road is being dug, under the lake, which wants hands, and His Majesty has a great many hands, all of them hungry, and would accept in exchange for the use of them some part of whatever the road may bring in. I am assured that the matter is being considered. I am assured of it every spring."}
 
@@ -3442,7 +3443,7 @@ ari_naar:
   patience: 7
   temperament: [dry]
   interests: [the rivers, Barjiy]
-  greeting: "Careful, that's a gauge you're about to lean on. Ari Naar, water-reeve to the King of Barjiy. If it's about killing the dragon, could you give me a quarter of an hour first? I've brought figures."
+  greeting: "Hello. Don't lean on that, please. I'm Ari Naar."
   topics:
     - {id: winter, label: "What is wrong with the river?", need: 2, kind: quest, starts: rivers_winter, text: "It's down by a third since spring, and it froze over at the ford in harvest month. Snow's going up on the ice cap and no water's coming off it, and that isn't weather, that's somebody. There's a white dragon at the top. I'd like someone to go and ask it why. I'd go myself, only there's the morning reading."}
     - {id: rivers, label: "What are you measuring?", need: 1, kind: info, sets: [ice_reeve_met], text: "How much comes off that ice. Four rivers start there, and about sixty thousand people farm along them. I read every gauge, every morning. In eleven years I've missed two days. I had a fever, for both."}
@@ -3465,7 +3466,7 @@ hohima:
   patience: 3
   temperament: [zealous]
   interests: [the Snow-Mother, spoons]
-  greeting: "Ooh, visitors! Did you bring spoons? Hohima! I'm chief! These are all my spoons! The Snow-Mother's coming down the mountain, and we go in front and get everything ready!"
+  greeting: "Ooh, visitors! Hello! I'm Hohima! I'm chief!"
   topics:
     - {id: winter, label: "Who rules the ice above you?", need: 3, kind: quest, starts: rivers_winter, text: "The Snow-Mother does! She's big and she's white and she's got wings! The giants think it's them, because they're tall. If you want to see her you have to beat my champion, and then I'll show you our secret way. It goes right under the giants, and they've never noticed, and they've got such big feet!"}
     - {id: mother, label: "Who is the Snow-Mother?", need: 1, kind: info, text: "She lives at the top, and she makes it snow! And when it snows on the farms the people all go away and leave us their pots! And their blankets! And their spoons! Every winter! We've never talked to her. We put the best ones outside her door, and we run!"}
@@ -3486,7 +3487,7 @@ miiansra:
   patience: 6
   temperament: [dignified]
   interests: [her people, the winter]
-  greeting: "Warm yourselves, if you can find anywhere warm. I am Miiansra. I am queen of what is left. If you have come to ask us to end the winter, sit first, and ask me last."
+  greeting: "I am Miiansra. I am queen here. Sit, if you like."
   topics:
     - {id: people, label: "How many of you are there?", need: 1, kind: info, text: "Seventy, and three children. My grandmother could walk for a month and not leave our halls. Then the world grew warm. The White gave us this mountain, and a winter that would last. We built it a fortress. It has kept its side. I keep ours."}
     - {id: rite, label: "We ask the guest-rite.", need: 4, kind: favor, once: true, sets: [ice_guest_rite], standing: {ice_giants: 15}, text: "Then sit, and drink this, and tell us a story. It has to be true. (The mead is very cold. You tell them something that happened to you, and nobody makes a sound until you've finished. Then the whole hall begins to stamp its feet.) That was a true one. You are our guests. The Long Stair is open to you."}
@@ -3506,7 +3507,7 @@ forge_master:
   patience: 6
   temperament: [gruff]
   interests: [steel, red iron]
-  greeting: "Come and stand by the anvil. It won't warm you, it's ice. Hoskelu. I make the best blades on this mountain. I have looked, and there are no others."
+  greeting: "Hello. I am Hoskelu. This is my forge."
   topics:
     - {id: steel, label: "What is rime-tempered steel?", need: 1, kind: info, text: "You heat it. You quench it in ice from the very middle of the glacier. Then it holds an edge for years, and it doesn't snap in the cold as yours does. Ice, I have. What I want is red iron, from the volcano valley. Bring me some and I will make you a blade."}
 white_npc:
@@ -3524,7 +3525,7 @@ white_npc:
   patience: 6
   temperament: [paranoid]
   interests: [news, the Ring, its sibling]
-  greeting: "Who sent you? ... Those are good boots. Who paid for them? Stand where I can see your hands."
+  greeting: "Who sent you?"
   topics:
     - {id: news, label: "We bring news from below.", need: 2, kind: info, sets: [ice_white_parley], standing: {ice_giants: 5}, text: "(It asks the price of wool in Tsitnii, and whether there's still fighting on the High Road, and who painted those trees.) Nobody has talked to me in five years. The Ring used to write, every month. I don't open them now. You didn't bring one, did you? Go on. What else?"}
     - {id: scale, label: "What is the Winter Scale?", need: 4, kind: info, requires: {flag: ice_white_parley}, text: "It's a scale. It's one of the first ones. The Ring gave it to me to mind, when they were still pleased with me. Somebody wants all of it back in one place, and they can't have that without this. So I sit on it. Did you hear something? ... You're quite sure you weren't followed?"}
@@ -3546,7 +3547,7 @@ shefewule:
   patience: 2
   temperament: [proud]
   interests: [the Ring]
-  greeting: "(His lips barely move behind the ice.) Please. I hear you. Out."
+  greeting: "(His lips barely move behind the ice.) Please. Out."
   topics:
     - {id: thaw, label: "Chip him free, with care.", need: 3, kind: favor, once: true, sets: [kept_thawed], text: "(It takes an hour, with knives and warm cloths. He slides out onto the floor and can't stop shaking.) What year is it? ... Courier. For the Ring of Scale. I came up in 9995, to fetch back a scale, and it said no, and I argued. I had a whole speech."}
     - {id: letter, label: "What is in the letter-case?", need: 6, kind: secret, requires: {flag: kept_thawed}, once: true, sets: [shefewule_letter], text: "(He looks at the case, and then at the block of ice, and he holds it out to you.) It was to go on to the Red, in the volcano valley. It's from the Eldest. You'd better read it. \"Your sibling has broken faith and will talk. Silence it, as it once silenced Ingouma for me.\" I carried that for a month. I thought it was accounts."}
@@ -3567,7 +3568,7 @@ ombuxe:
   patience: 9
   temperament: [solemn]
   interests: [the names, the songs]
-  greeting: "Sit with us, if you can be still. Ombuxe, who keeps the names. When the dark comes down we sing them, all of them, the great and the small of them, so that none of them is lost."
+  greeting: "Hello. I am Ombuxe. I keep the names."
   topics:
     - {id: names_back, label: "We read the bargain-tablet.", need: 3, kind: info, requires: {flag: ig_tablet_read}, once: true, sets: [ig_names_told], text: "(She puts her palm against the smooth place under the seventh king's name.) So he said no to it, and he sat among us all this while, and he never told us that he had said it. Leave it empty, he said to me, and I asked him why, and he said, leave it empty. Now he shall have his verse."}
     - {id: sing, label: "Let us sing the going-song for them.", need: 5, kind: favor, requires: {flag: [rest_rite_learned, ig_wall_names]}, once: true, sets: [ig_drowned_sung], standing: {ingouma_drowned: 15}, text: "(The Choir stops so that they can hear. You sing the going-song, and Ombuxe gives you the names, one after another. As each one is sung, somebody in the hall lies down in the silt and does not get up.) That was my sister, that one. That was the boy who kept the lamps. Go on, go on, please, and I will give you the next."}
@@ -3589,7 +3590,7 @@ edembe:
   patience: 3
   temperament: [proud]
   interests: [the raids, his captain]
-  greeting: "Ha! Live ones! You've got a nerve, coming down here. Edembe. I lead the raids. Give me one good reason not to bring you up for supper. Go on, I'll wait."
+  greeting: "Ha! Live ones! I'm Edembe."
   topics:
     - {id: raids, label: "Why raid the wall?", need: 2, kind: info, text: "We're hungry, and they've got food. And they come down here of a daytime, with sacks, and strip our houses. I've got a list. I've got it down to the spoons. I was their side of that wall a year ago, so I know what they say about us. I used to say it."}
     - {id: captain, label: "Who do you answer to?", need: 4, kind: info, text: "The King. Officially. But I served six years under Iyenxa, up there, back when I was ... before. She's the best officer I ever had. Every time we go over that wall I look out for her, so I can be somewhere else. If she came down here and gave me an order I'd take it. I'd take it like a shot."}
@@ -3609,7 +3610,7 @@ quxamba:
   patience: 4
   temperament: [courteous, hungry]
   interests: [the kings, the songs, the Sun]
-  greeting: "Good evening, and be very welcome to Ingouma, such as you find it. You must sit wherever you like, and forgive us the state of the hall, and I do beg you to eat nothing until I have eaten a little of it first, because I should never forgive myself."
+  greeting: "Good evening, and welcome to Ingouma."
   topics:
     - {id: witnesses, label: "Who else knows what you know?", need: 4, kind: quest, requires: {flag: ig_tablet_read}, starts: three_witnesses, text: "There are two others, I believe, if one can still call them so. Under the dunes there is a scholar, who lives among his books, and who would know how it began; and on the night that my city drowned there was something white, standing out upon the ice, which if it lives must know a great deal more of the matter than I do. I have often wished that I could ask it."}
     - {id: kings, label: "Tell us of the seven kings.", need: 1, kind: info, requires: {flag: quiwo_truce}, text: "Those are their chairs. The first is Umoqa's, who was afraid for the city, and who therefore came to an arrangement with the horned lady, by which she would send us guards, and we should send her children. Five kings after him went on sending. Then it came to be my turn, and I found, when the morning came, that I ... couldn't. That was the summer the lake froze."}
@@ -3635,7 +3636,7 @@ umuze:
   patience: 8
   temperament: [maternal]
   interests: [her children, bargains]
-  greeting: "Oh, look at you, you're soaked through. Come in, sweetheart. I can't cross that ring on the floor, so you needn't mind me. I only want a proper look at you."
+  greeting: "Oh, hello, sweetheart. Come in."
   topics:
     - {id: making, label: "What is the Making?", need: 1, kind: info, text: "It's only how I have my children, dear. Down they go under the warm water, and up they come, big and strong, with their lovely horns. The first ones were from Ingouma. They do forget their old names. I used to think that was the nice part."}
     - {id: curse, label: "Quxamba's hunger.", need: 3, kind: info, text: "That was me, love. I was cross. He'd promised me children, or his grandfathers had. So I made him hungry, and I made it so he'd never be full. But I never touched that lake. I've no more idea how to make ice than you have, and he won't hear it from me. You tell him. You've such an honest face."}
@@ -3656,7 +3657,7 @@ tithe_ghost:
   patience: 5
   temperament: [restless]
   interests: [home]
-  greeting: "Is it morning yet? They said we'd set off in the morning. I've tried waking everybody up, and they won't."
+  greeting: "Hello. Is it morning yet?"
   topics:
     - {id: morning, label: "Where are you going?", need: 1, kind: info, sets: [tithe_ghost_met], text: "Down the road, to the Mother's house, and she's going to make us big and strong. I wasn't scared. Some of the little ones were, so Ombeya went first, to show them it was all right. She's got the crown on. Have you seen her? She said she'd come back and get us."}
 
@@ -3675,7 +3676,7 @@ zhulu_mazhaze:
   patience: 7
   temperament: [moral]
   interests: [the First Slain, the faithful]
-  greeting: "Peace on you, travellers. I am Zhulu-Mazhaze, who keeps this temple. Is it to pray that you have come, or is it something in which I can help you?"
+  greeting: "Peace on you, travellers. I am Zhulu-Mazhaze."
   topics:
     - {id: temple, label: "What does the Temple ask?", need: 1, kind: info, text: "We are bringing the First Slain home. The heart is here, as you will have felt when you came up the stair, and if you should hear of a bone, or of a scale, I would ask you to tell me before you tell anyone. There are pilgrims, too, who walk to Ritromgago, and who want guards. And there is a third thing, which must stay between us, and it is that the Ibrati Lodge has somebody in this city, and I would very much like to know who."}
     - {id: jabiku, label: "Jabiku, your old novice, is digging at Ritromgago.", need: 5, kind: favor, once: true, sets: [zhulu_takes_jabiku], standing: {hegemony_temple: 5}, text: "Jabiku? He's alive? ... His was the best voice that I ever trained, and he stood up in the middle of a service, and said that we should stop singing to it and wake it up, and I sent him out, and I did it in front of everyone. Would you tell him that he can come home? There is nothing that he need say. I would only like to hear him sing."}
@@ -3695,7 +3696,7 @@ imri_javar:
   patience: 6
   temperament: [venal]
   interests: [the foundation, the old plans]
-  greeting: "Yes? The citadel isn't open to visitors. Imri Javar. I look after the foundations. It's mostly damp."
+  greeting: "Yes? The citadel isn't open to visitors."
   topics:
     - {id: footing, label: "What's under the keep?", need: 2, kind: info, text: "The first fort. And the skull, which you'll have heard about, because everyone has. What nobody asks about is the rope beside it. It's pearls and shells and knots, a great many knots, and they're too regular to be there for show. I think it's writing. I've never found anyone who could read it to me."}
     - {id: rubbing, label: "Let us take a rubbing of the knots.", need: 5, kind: favor, once: true, sets: [iitanii_knots_rubbed], takes_gold: 20, text: "I could lose my post for this. ... One night. One sheet of paper. The lower door will be unlocked, and I'll be at home in bed. Don't brush against the walls. The lime gets on your sleeves, and then somebody asks where you've been."}

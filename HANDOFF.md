@@ -18,7 +18,7 @@ HANDOFF-to-2026-11-29.md (git history).
 000. Blows (the user, 2026-12-25; ISSUES P25, T10, N10; melee BUILD): merged to main 2026-12-25. Wait on the
    user's play. Then: the AI readies (score a Ready against a foe
    closing), a readied blow shown on the map and timeline, then a tuning pass on `CONFIG.blowModes` (`duels.js`).
-00. Voices (the user, 2026-12-26; `docs/world/VOICES.md`, ISSUES D11, P26): merged to main 2026-12-26; wait on the user's read. No day or
+00. Voices (the user, 2026-12-26; `docs/world/VOICES.md`, ISSUES D11, P26): merged to main 2026-12-26. The user's first read: people rambled, lines made no sense. Openings are now a short hello (VOICES.md §0, tested), townsfolk's news and stock replies plain. Next, if the user agrees: re-read the written people's longer answers by the same rule (nine on the High Road read clear). No day or
    night inside dungeons (the user, 2026-12-26; `docs/world/CALENDAR.md`): done, validator holds it; Shegambea's pack are
    wolves at any hour, Moon Night dropped (change it in the bible too, where it is at hand); ISSUES F21 (16 people who never
    talk to a new party) waits on the user's ruling; ISSUES N11 (night

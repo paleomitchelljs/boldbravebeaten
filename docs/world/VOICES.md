@@ -3,6 +3,13 @@
 How people talk (the user, 2026-12-26: tighter writing, major figures rare, speakers told apart, history hinted at).
 Data: `voice`, `says` in `npcs.yaml`; `voices.yaml`; `assets/world/cities.yaml`. Counts: `tools/voices.js`.
 
+## 0. Rules (the user, 2026-12-26)
+| | |
+|---|---|
+| Opening line | A short, ordinary hello: "Good morning.", "Hello. I'm Ysa.", "Halt." Twelve words at most (`voices.test.js`). What they want or know waits to be asked. `{time}`, `{Time}`: morning, afternoon, evening |
+| First reading | A stranger to the place understands every line at once. No local thing (a cord, a tag, "the Bowl", "the Unslept") unless the line itself says what it is |
+| The player's questions | What a person would say: "Any news?" |
+
 ## 1. Source
 | | |
 |---|---|
@@ -53,36 +60,36 @@ Words a sentence, share of sentences of 18 words or more, contractions: `tools/v
 
 | Voice | Words | Long | n't | Marks |
 |---|---|---|---|---|
-| `karvar` | 8.6 | 10% | 94% | Plain, work words, jokes on themselves |
-| `lantern` | 9.5 | 14% | 96% | Tired, soft, hedges most (2.5 per 100 words) |
-| `hospice` | 14.0 | 31% | 97% | "I", "dear", "I'm afraid"; "finishing" for dying |
-| `barjiy` | 8.6 | 7% | 93% | Sums, water, receipts, conditions |
-| `assay` | 14.0 | 36% | 46% | Passive, no "I" for bad news |
-| `hegemony` | 8.6 | 9% | 38% | Object first, impersonal, dry; officials long, townsfolk clipped |
-| `gnome` | 8.4 | 13% | 69% | Exact numbers, piled clauses |
-| `orc` | 7.3 | 3% | 50% | Short, silver and years; the Valley-Born exclaim |
-| `gnoll` | 7.5 | 9% | 85% | Present tense for the past, body and food; daughters command, males whisper |
-| `ntaba` | 7.8 | 4% | 56% | Topic first, "we", counts by clutches |
-| `froglok` | 9.9 | 15% | 99% | Run-ons, repeats, name first, water |
-| `drowned` | 11.3 | 20% | 50% | Courtly periods, "one", hunger breaking them off |
-| `dead` | 11.8 | 19% | 82% | Host's manners, wandering, never "dead"; old soldiers short |
-| `goblin` | 7.4 | 8% | 90% | Patter, exclaims |
-| `rime` | 7.1 | 7% | 95% | Childlike, 72% exclaimed |
-| `kobold` | 6.4 | 4% | 96% | Whisper, unfinished; "the big ones" |
-| `giant` | 7.5 | 0 | 50% | Slow, one clause a sentence, craft |
-| `dragon` | 5.7 | 0 | 13% | Possession, accounts |
-| `dragonborn` | 7.9 | 5% | 73% | Bones, family, careful clerks |
-| `sarnak` | 6.8 | 2% | 78% | Report form, subject dropped |
-| `minotaur` | 7.9 | 8% | 77% | Old formal, inverted; the newly made lose words |
-| `elf` | 5.2 | 0 | 62% | "No." Few words; Thewe, long away, "darling" and a price |
-| `emagrip` | 7.7 | 1% | 92% | Politeness as threat, bells, papers; Ishamar a tired soldier |
-| `edhavab` | 8.0 | 6% | 98% | Spoken law, witnesses, distrust of paper |
-| `iitanii` | 7.4 | 1% | 97% | Proud, blunt, dry about walls and duels |
-| `sozhozengo` | 8.0 | 5% | 98% | Lush, prices, masks |
-| `muulau` | 8.1 | 6% | 97% | Gates, records, precedent |
-| `saltpans` | 8.1 | 4% | 100% | Working plain, pay and suppers; tributaries careful |
-| `free` | 8.0 | 11% | 100% | Dry soldier |
-| `xalgoz` | 12.1 | 22% | 11% | Examiner; "One. Two." |
+| `karvar` | 8.1 | 10% | 3% | Plain, work words, jokes on themselves |
+| `lantern` | 9.5 | 15% | 5% | Tired, soft, hedges most (2.5 per 100 words) |
+| `hospice` | 13.3 | 30% | 2% | "I", "dear", "I'm afraid"; "finishing" for dying |
+| `barjiy` | 7.6 | 8% | 3% | Sums, water, receipts, conditions |
+| `assay` | 12.0 | 31% | 2% | Passive, no "I" for bad news |
+| `hegemony` | 7.4 | 9% | 2% | Object first, impersonal, dry; officials long, townsfolk clipped |
+| `gnome` | 8.3 | 12% | 5% | Exact numbers, piled clauses |
+| `orc` | 6.9 | 3% | 4% | Short, silver and years; the Valley-Born exclaim |
+| `gnoll` | 7.3 | 9% | 4% | Present tense for the past, body and food; daughters command, males whisper |
+| `ntaba` | 8.0 | 4% | 6% | Topic first, "we", counts by clutches |
+| `froglok` | 8.7 | 14% | 3% | Run-ons, repeats, name first, water |
+| `drowned` | 10.5 | 18% | 6% | Courtly periods, "one", hunger breaking them off |
+| `dead` | 10.4 | 16% | 3% | Host's manners, wandering, never "dead"; old soldiers short |
+| `goblin` | 6.9 | 7% | 7% | Patter, exclaims |
+| `rime` | 6.7 | 7% | 11% | Childlike, 72% exclaimed |
+| `kobold` | 6.0 | 5% | 5% | Whisper, unfinished; "the big ones" |
+| `giant` | 7.0 | 0 | 2% | Slow, one clause a sentence, craft |
+| `dragon` | 6.1 | 0 | 0% | Possession, accounts |
+| `dragonborn` | 7.9 | 4% | 4% | Bones, family, careful clerks |
+| `sarnak` | 6.7 | 2% | 4% | Report form, subject dropped |
+| `minotaur` | 7.6 | 10% | 0 | Old formal, inverted; the newly made lose words |
+| `elf` | 5.3 | 0 | 3% | "No." Few words; Thewe, long away, "darling" and a price |
+| `emagrip` | 7.2 | 2% | 0 | Politeness as threat, bells, papers; Ishamar a tired soldier |
+| `edhavab` | 7.5 | 5% | 3% | Spoken law, witnesses, distrust of paper |
+| `iitanii` | 7.3 | 1% | 1% | Proud, blunt, dry about walls and duels |
+| `sozhozengo` | 7.6 | 8% | 1% | Lush, prices, masks |
+| `muulau` | 6.5 | 0 | 0% | Gates, records, precedent |
+| `saltpans` | 7.4 | 6% | 6% | Working plain, pay and suppers; tributaries careful |
+| `free` | 7.4 | 14% | 0 | Dry soldier |
+| `xalgoz` | 11.5 | 21% | 9% | Examiner; "One. Two." |
 | `white`, `umuze` | | | | Paranoid questions; endearments that don't answer |
 | `venril` | | | | §6 |
 
@@ -137,6 +144,7 @@ their own people do (`talk` in `cities.yaml`).
 | Before 2026-12-26 | 9% | 27% | 10.2 ± 1.5 |
 | Words rewritten | 10% | 32% | 8.0 ± 1.7 |
 | Shape rewritten | 23% | 36% | 10.4 ± 4.6 |
+| Openings cut to a hello, news and stock replies made plain (chance 6%, 17%) | 21% | 33% | 9.1 ± 3.0 |
 | Chance | 5% | 16% | |
 
 New speaker: pick a `voice`, write, run `node tools/voices.js --who <id>`; the nearest neighbours should be its people.

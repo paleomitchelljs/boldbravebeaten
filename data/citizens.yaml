@@ -8,7 +8,7 @@ zhomelonga_01_mugo:
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   voice: "hegemony"
-  look: "Green house-robe, a ring of numbered keys, and a slate with your name already on it."
+  look: "Green house-robe, a ring of numbered keys, and a slate with the guests' names on it."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -16,9 +16,9 @@ zhomelonga_01_mugo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A room within the walls is a privilege. Who sleeps where is written down, and the list is read."
+  greeting: "Good {time}. Do you need a room?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
   home: {place: "zhomelonga", location: "sovereigns_rest"}
 zhomelonga_02_muzhema:
   name: "Muzhema"
@@ -35,9 +35,9 @@ zhomelonga_02_muzhema:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Copper, glass, dye. The prices are fixed. It is not necessary to ask."
+  greeting: "Good {time}. What would you like?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities have been pruned in ten years. One does not say that they left."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Three cities have left the Hegemony in ten years. The correct word is \"pruned\"."}
 zhomelonga_03_malgo:
   name: "Malgo"
   title: "Stall-keeper"
@@ -53,9 +53,9 @@ zhomelonga_03_malgo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Dye from the river works. This green is permitted to everyone. That green is not."
+  greeting: "Welcome. Please look."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
 zhomelonga_04_mallu:
   name: "Mallu"
   title: "Stall-keeper"
@@ -71,9 +71,9 @@ zhomelonga_04_mallu:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "The Copper Scale has stamped it, so it is sound. If it breaks, it was sound when it was stamped."
+  greeting: "Yes? Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war, and every year it is entered as weather."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war. The reason given is always bad weather."}
 zhomelonga_05_thawalo:
   name: "Thawalo"
   title: "Priest of the Fire-Tongue"
@@ -89,9 +89,9 @@ zhomelonga_05_thawalo:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "There is one rite. Kneel in it, or keep walking."
+  greeting: "Peace to you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
 zhomelonga_06_buawekha:
   name: "Buawekha"
   title: "Priest of the Fire-Tongue"
@@ -107,9 +107,9 @@ zhomelonga_06_buawekha:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "There were other tongues, once. There is now this one. Kneel, please."
+  greeting: "Good {time}. Have you come to pray?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
 zhomelonga_07_sumaho:
   name: "Sumaho"
   title: "Scribe of the Hegemony"
@@ -125,9 +125,9 @@ zhomelonga_07_sumaho:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Name. People. Business. The tribute your lord pays. Slowly."
+  greeting: "Good {time}. One moment, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread has been found tied to the bridge again. It is taken down in the mornings."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Someone has tied red thread to the bridge again. The guards take it down every morning."}
 zhomelonga_08_muuyanzha:
   name: "Muuyanzha"
   title: "Scribe of the Hegemony"
@@ -143,9 +143,9 @@ zhomelonga_08_muuyanzha:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "That answer does not fit in the space. Please give another."
+  greeting: "Yes? What is it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron comes in by the sea gate, and swords go out by it. Ask a smelter where they go, and he looks at his feet."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Iron comes in by the sea gate, and swords go out by it. Nobody will say where they go."}
 zhomelonga_09_muunoga:
   name: "Muunoga"
   title: "Gate guard"
@@ -161,9 +161,9 @@ zhomelonga_09_muunoga:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Outsiders keep to the avenue and the market. Those who wander are asked why."
+  greeting: "Good {time}. Keep to the avenue, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the name was. That is not a thing to repeat."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The elves were living here before there was a city. Please do not repeat that."}
 zhomelonga_10_eshwekha:
   name: "Eshwekha"
   title: "Gate guard"
@@ -179,9 +179,9 @@ zhomelonga_10_eshwekha:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "You are not from Migbo. Good. That will be written down."
+  greeting: "Good {time}, traveller."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Resident for Sozhozengo has been packing for a month. The last one packed for a month as well."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The new Resident for Sozhozengo has been packing for a month. The last one packed for a month as well."}
 zhomelonga_11_yumnoga:
   name: "Yumnoga"
   title: "Palace guard"
@@ -197,9 +197,9 @@ zhomelonga_11_yumnoga:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Hegemon sees no one today."
+  greeting: "The palace is closed to visitors."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
 zhomelonga_12_lahahe:
   name: "Lahahe"
   title: "Palace guard"
@@ -215,9 +215,9 @@ zhomelonga_12_lahahe:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Hegemon saw someone yesterday. You may ask that person how it went, if you can find them."
+  greeting: "Yes? What is your business?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Three cities have been pruned in ten years. One does not say that they left."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Three cities have left the Hegemony in ten years. The correct word is \"pruned\"."}
 zhomelonga_13_enoho:
   name: "Enoho"
   title: "Smelter"
@@ -233,9 +233,9 @@ zhomelonga_13_enoho:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the slag. It goes where it likes."
+  greeting: "Good {time}. Careful, it is hot here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There is nobody in Shegambea. If somebody in Shegambea writes to you, the letter is to be handed in."}
 zhomelonga_14_mueho:
   name: "Mueho"
   title: "Smelter"
@@ -251,9 +251,9 @@ zhomelonga_14_mueho:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Copper for the roofs, copper for the ships, copper to be buried with. Who gets which is decided upstairs."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war, and every year it is entered as weather."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The copper is late from Migbo. It has been late every year since the war. The reason given is always bad weather."}
 zhomelonga_15_buazira:
   name: "Buazira"
   title: "Sailor"
@@ -268,9 +268,9 @@ zhomelonga_15_buazira:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "A week off the open sea, and the ground still goes up and down. Is it meant to?"
+  greeting: "Hello there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "A light was seen over the pyramid in spring. It has since been decided that there was not one."}
 zhomelonga_16_juwa:
   name: "Juwa"
   title: "Sailor"
@@ -285,16 +285,16 @@ zhomelonga_16_juwa:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "There is a line on the chart where the other ships turn round. We have orders for the other side of it."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Someone sang on the Temple stair, in the night, and the guards did not stop her until the end."}
 zhomelonga_17_buzhedma:
   name: "Buzhedma"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   voice: "hegemony"
-  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
+  look: "Clean linen, and eyes kept on the ground."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -302,16 +302,16 @@ zhomelonga_17_buzhedma:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You are not from a tribute city. It is how you look at the pyramid."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread has been found tied to the bridge again. It is taken down in the mornings."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Someone has tied red thread to the bridge again. The guards take it down every morning."}
 zhomelonga_18_nggawomra:
   name: "Nggawomra"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   voice: "hegemony"
-  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
+  look: "Clean linen, and eyes kept on the ground."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -319,16 +319,16 @@ zhomelonga_18_nggawomra:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Do not point at it, please. One does not point."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Iron comes in by the sea gate, and swords go out by it. Ask a smelter where they go, and he looks at his feet."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Iron comes in by the sea gate, and swords go out by it. Nobody will say where they go."}
 zhomelonga_19_muuzelo:
   name: "Muuzelo"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-alt", kind: "knight"}
   placeholder: true
   voice: "hegemony"
-  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
+  look: "Clean linen, and eyes kept on the ground."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -336,16 +336,16 @@ zhomelonga_19_muuzelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "My grandfather was moved here from Shegambea. He was very well treated. He always said so, and he always looked at the door first."
+  greeting: "Good {time}. Are you visiting?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The elves were here before the name was. That is not a thing to repeat."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The elves were living here before there was a city. Please do not repeat that."}
 zhomelonga_20_muze:
   name: "Muze"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   voice: "hegemony"
-  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
+  look: "Clean linen, and eyes kept on the ground."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -353,16 +353,16 @@ zhomelonga_20_muze:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You may sit. That step is for sitting. That one is not."
+  greeting: "Yes?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Resident for Sozhozengo has been packing for a month. The last one packed for a month as well."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The new Resident for Sozhozengo has been packing for a month. The last one packed for a month as well."}
 zhomelonga_21_yozhazba:
   name: "Yozhazba"
   title: "Townsfolk"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   voice: "hegemony"
-  look: "Clean linen, a tribute-tag, eyes kept down and to the left."
+  look: "Clean linen, and eyes kept on the ground."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -370,9 +370,9 @@ zhomelonga_21_yozhazba:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Is it true that in Karvar anyone may speak to anyone?"
+  greeting: "Hello. Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemon is in good health. It was announced twice."}
 zhomelonga_22_daap:
   name: "Daap"
   title: "Foreign merchant"
@@ -388,9 +388,9 @@ zhomelonga_22_daap:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "They let us keep the one post here. They count every coin of it, and then they count us."
+  greeting: "Hello! Good to see another foreigner."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "I've paid for this stall four times this year, and it's the one stall. I have four receipts. No two of them agree, and I've been advised not to add them up."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "I've paid for this stall four times this year. I have four receipts, and no two of them agree. I've been advised not to add them up."}
 zhomelonga_23_miyshen:
   name: "Miyshen"
   title: "Elder of the elves"
@@ -405,9 +405,9 @@ zhomelonga_23_miyshen:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Over the river, you are a guest. Here, a guest of guests."
+  greeting: "Good {time}. Sit, if you like."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wood came down as far as the second bend, once. They have another word for it now. Timber."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The forest came down to the river, once. The city has another word for forest. Timber."}
 zhomelonga_24_kongitonga:
   name: "Kongitonga"
   title: "Elf"
@@ -422,9 +422,9 @@ zhomelonga_24_kongitonga:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Not that name. Not on this bank."
+  greeting: "Yes?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Red thread, on the bridge? I have no thread."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Someone tied red thread to the bridge. I have no thread."}
 zhomelonga_25_sowekhur:
   name: "Sowekhur"
   title: "Elf"
@@ -439,9 +439,9 @@ zhomelonga_25_sowekhur:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "No. We don't cross after dark."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My aunt crossed over. On that side she is a number."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "My aunt went to live across the river. They gave her a number."}
 zhomelonga_26_thorthe:
   name: "Thorthe"
   title: "Elf"
@@ -456,9 +456,9 @@ zhomelonga_26_thorthe:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We were here. That is all. We were here."
+  greeting: "What do you want?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Listen. ... No. It has stopped."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There was singing on the Temple stair, last night. It stopped."}
 zhomelonga_27_jewami:
   name: "Jewami"
   title: "Elf"
@@ -473,9 +473,9 @@ zhomelonga_27_jewami:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Not for sale. That was my mother's."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One of the old trees is left. I won't say where."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "One of the old trees is left. I won't say where."}
 
 isdi_01_ishatm:
   name: "Ishatm"
@@ -492,9 +492,9 @@ isdi_01_ishatm:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Your cup, friend. Pour the last of it in the runnel, or I'll think you thought my water foul."
+  greeting: "Good {time}, friend. Do you need a room?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The river's risen higher every spring for twenty years. The priests call it a blessing. The King's water-reeve wrote him a letter about it, and nobody will say what was in it."}
   home: {place: "isdi", location: "iron_crown"}
 isdi_02_jomek:
   name: "Jomek"
@@ -511,9 +511,9 @@ isdi_02_jomek:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Grey wool, and it's been counted twice. Once by me and once by the sheep."
+  greeting: "Good {time}. What can I get you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Two men fought a duel this week, over who owned a well. It's always over a well."}
 isdi_03_betir:
   name: "Betir"
   title: "Stall-keeper"
@@ -529,9 +529,9 @@ isdi_03_betir:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Blue dye, river blue. It'll outlast the coat and whoever's in it."
+  greeting: "Hello! Have a look round."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Counting House lends money to strangers now. Read all of it before you sign."}
 isdi_04_naasjare:
   name: "Naasjare"
   title: "Stall-keeper"
@@ -547,9 +547,9 @@ isdi_04_naasjare:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Glass, all sound. Knock on it. If it sings you pay me, and if it cracks you pay me as well."
+  greeting: "{Time}. Buying, or just looking?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The King sends the Hegemony a gift every year. It's a funny thing, but it's the same weight every year."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The King sends the Hegemony a gift of silver every year. It's always exactly the same weight. I'd call that a tax."}
 isdi_05_sarrivta:
   name: "Sarrivta"
   title: "Priest of the Rite"
@@ -557,7 +557,7 @@ isdi_05_sarrivta:
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Bare feet in the runnel, blue to the ankles."
+  look: "Barefoot in the street's water channel, blue to the ankles."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -565,9 +565,9 @@ isdi_05_sarrivta:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Water that runs is clean. Stand where it runs and say it there."
+  greeting: "Peace to you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
 isdi_06_enta:
   name: "Enta"
   title: "Priest of the Rite"
@@ -575,7 +575,7 @@ isdi_06_enta:
   sprite: {art: "ambassador", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Bare feet in the runnel, blue to the ankles."
+  look: "Barefoot in the street's water channel, blue to the ankles."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -583,9 +583,9 @@ isdi_06_enta:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Have you said what you came to say? Then let it go down the river, and don't follow it."
+  greeting: "Good {time}. Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
 isdi_07_jamro:
   name: "Jamro"
   title: "Watchman"
@@ -593,7 +593,7 @@ isdi_07_jamro:
   sprite: {art: "barjiy-guard", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Blue-grey coat, a cudgel, a bunch of cut cords at the belt."
+  look: "Blue-grey coat, a cudgel, a ring of keys at the belt."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -601,9 +601,9 @@ isdi_07_jamro:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Your sponsor, stranger. And your cord."
+  greeting: "{Time}. Everything all right?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. If yours did, tip it out, and don't look in it first."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Never leave a bowl of water standing overnight, not in Isdi. If you have, tip it out, and don't look in it first."}
 isdi_08_sarmoglo:
   name: "Sarmoglo"
   title: "Watchman"
@@ -611,7 +611,7 @@ isdi_08_sarmoglo:
   sprite: {art: "barjiy-guard", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Blue-grey coat, a cudgel, a bunch of cut cords at the belt."
+  look: "Blue-grey coat, a cudgel, a ring of keys at the belt."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -619,9 +619,9 @@ isdi_08_sarmoglo:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "That cord's Counting House blue. Do they know how far you've walked on it?"
+  greeting: "Hello there. New in town?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a light on the old mole at Omomi again. We've had no boats in from there since."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There was a light on the old harbour wall at Omomi again. We've had no boats in from there since."}
 isdi_09_naar:
   name: "Naar"
   title: "Man-at-arms"
@@ -637,9 +637,9 @@ isdi_09_naar:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Spearhouse is shut to strangers. Say your business, or go down."
+  greeting: "Good {time}. No visitors past here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assayer has his scale tested every spring, with everyone looking. My cousin would like to test it in the autumn."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Assayer has his scales tested every spring, in front of everyone. My cousin says they should test them in the autumn, when he isn't expecting it."}
 isdi_10_javar:
   name: "Javar"
   title: "Man-at-arms"
@@ -655,9 +655,9 @@ isdi_10_javar:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "My brother went up the pass with the levy. You didn't meet a levy, did you, on your way?"
+  greeting: "Yes? What do you need?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The river's risen higher every spring for twenty years. The priests call it a blessing. The King's water-reeve wrote him a letter about it, and nobody will say what was in it."}
 isdi_11_farzilra:
   name: "Farzilra"
   title: "Smith"
@@ -673,9 +673,9 @@ isdi_11_farzilra:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Iron, and some steel, and a fire you're welcome to stand by for as long as you're buying."
+  greeting: "{Time}. What do you need?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two men met on the Duelling Steps at dawn. It was over a well. It's always over a well."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Two men fought a duel this week, over who owned a well. It's always over a well."}
 isdi_12_ensh:
   name: "Ensh"
   title: "Smith"
@@ -691,9 +691,9 @@ isdi_12_ensh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Shut the door. Cold hands make bad rivets."
+  greeting: "Hello. Come in, shut the door."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Counting House will sponsor any stranger, for a fee. It isn't the fee you want to ask about."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Counting House lends money to strangers now. Read all of it before you sign."}
 isdi_13_sartir:
   name: "Sartir"
   title: "Caravan hand"
@@ -708,9 +708,9 @@ isdi_13_sartir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every road north goes out by this yard. Sharjavar in ten days, if the pass holds. Eleven, if you get my mule."
+  greeting: "Hello! Going north?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The King sends the Hegemony a gift every year. It's a funny thing, but it's the same weight every year."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The King sends the Hegemony a gift of silver every year. It's always exactly the same weight. I'd call that a tax."}
 isdi_14_moelozil:
   name: "Moelozil"
   title: "Caravan hand"
@@ -725,16 +725,16 @@ isdi_14_moelozil:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "If you're stopping at Mir Well, don't play cards there."
+  greeting: "{Time}. Mind the mule."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody's been up past Tsitnii, painting the trees red."}
 isdi_15_moelom:
   name: "Moelom"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Good boots and a blue cord at the wrist, damp at the hem."
+  look: "Good boots, and a coat damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -742,16 +742,16 @@ isdi_15_moelom:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Step over the runnel. Over it. You'll learn."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "My grandfather used to say there's an army up the pass that nobody ever paid. He'd laugh, and then he'd go and bolt the door."}
 isdi_16_mirzil:
   name: "Mirzil"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Good boots and a blue cord at the wrist, damp at the hem."
+  look: "Good boots, and a coat damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -759,16 +759,16 @@ isdi_16_mirzil:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Twenty years the river's been good to us. My mother keeps a boat in the loft."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "No water stands overnight in Isdi. If yours did, tip it out, and don't look in it first."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Never leave a bowl of water standing overnight, not in Isdi. If you have, tip it out, and don't look in it first."}
 isdi_17_naarme:
   name: "Naarme"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Good boots and a blue cord at the wrist, damp at the hem."
+  look: "Good boots, and a coat damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -776,16 +776,16 @@ isdi_17_naarme:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Those are the Duelling Steps. They're washed every morning, needed or not."
+  greeting: "{Time}. Are you lost?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a light on the old mole at Omomi again. We've had no boats in from there since."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There was a light on the old harbour wall at Omomi again. We've had no boats in from there since."}
 isdi_18_kaslo:
   name: "Kaslo"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Good boots and a blue cord at the wrist, damp at the hem."
+  look: "Good boots, and a coat damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -793,16 +793,16 @@ isdi_18_kaslo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You've walked a long way to be this cold."
+  greeting: "Hello there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assayer has his scale tested every spring, with everyone looking. My cousin would like to test it in the autumn."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Assayer has his scales tested every spring, in front of everyone. My cousin says they should test them in the autumn, when he isn't expecting it."}
 isdi_19_besh:
   name: "Besh"
   title: "Townsfolk"
   sprite: {art: "old-man", kind: "knight"}
   placeholder: true
   voice: "barjiy"
-  look: "Good boots and a blue cord at the wrist, damp at the hem."
+  look: "Good boots, and a coat damp at the hem."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -810,16 +810,16 @@ isdi_19_besh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "If the Counting House pours you a cup, ask who's paying for the water."
+  greeting: "Good {time} to you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The river's come up every spring for twenty years. The Cantors call it favour. The reeve wrote the King a letter about it, and nobody will say what's in it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The river's risen higher every spring for twenty years. The priests call it a blessing. The King's water-reeve wrote him a letter about it, and nobody will say what was in it."}
 isdi_20_mualowomsa:
   name: "Mualowomsa"
   title: "Tributary"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   voice: "saltpans"
-  look: "A tail kept tucked in, and a hearth-tag worn where it can be seen."
+  look: "A patched coat, and a tail kept tucked in."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -827,16 +827,16 @@ isdi_20_mualowomsa:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We keep our counsel down here, and we carry no blades."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Upstream washes first and we drink after. The reeve says it's the same water. I asked him to try it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The rich wash in the river upstream, and then it comes down to us, and we drink it. I asked the reeve to try a cup."}
 isdi_21_buawera:
   name: "Buawera"
   title: "Tributary"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   voice: "saltpans"
-  look: "A tail kept tucked in, and a hearth-tag worn where it can be seen."
+  look: "A patched coat, and a tail kept tucked in."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -844,9 +844,9 @@ isdi_21_buawera:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "This is the Low Ward. The water gets to us last."
+  greeting: "Good {time}. Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wall going up at the end of our row. Nobody's said which side of it we'll be on."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They're building a wall at the end of our street. Nobody's said which side of it we'll be on."}
 
 iitanii_01_enhat:
   name: "Enhat"
@@ -863,9 +863,9 @@ iitanii_01_enhat:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A copper tag on your shoulder and your blade by the door. If it's longer than your forearm, it stays there."
+  greeting: "Good {time}. Swords by the door, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a great skull buried under the keep. My grandmother touched it once, and she said it was warm. She never talked about it again."}
   home: {place: "iitanii", location: "broken_yoke"}
 iitanii_02_sarmro:
   name: "Sarmro"
@@ -882,9 +882,9 @@ iitanii_02_sarmro:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Iitanii red, by the length. You'll see cheaper. You'll see it run, too."
+  greeting: "Good {time}. What are you after?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Dig a cellar here and you break into some old kitchen, from the city underneath. You put the pots back and dig somewhere else."}
 iitanii_03_mayzil:
   name: "Mayzil"
   title: "Stall-keeper"
@@ -900,9 +900,9 @@ iitanii_03_mayzil:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Bone-white. That's ten washings. Don't touch it."
+  greeting: "Hello. Look, but don't touch."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's buyers in the Lower Ring asking after bones. Good manners and no names. The militia walked one of them to the gate, and he thanked them for it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are people in the Lower Ring buying old bones, and they won't give their names. The militia threw one out, and he thanked them for it."}
 iitanii_04_naarm:
   name: "Naarm"
   title: "Stall-keeper"
@@ -918,9 +918,9 @@ iitanii_04_naarm:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "I don't haggle. My father didn't haggle, and there were two hundred at his funeral."
+  greeting: "{Time}. Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall's not finished on the plain side, and it never was. Ask a mason why, and he'll tell you he's only just started."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The city wall was never finished, on the side that faces the plain. Ask a mason why, and he'll tell you he's only just started."}
 iitanii_05_enmog:
   name: "Enmog"
   title: "Chaplain of the Watch"
@@ -936,9 +936,9 @@ iitanii_05_enmog:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "We name the Nine at supper. Can you? All of them? Then you're a guest, and not a stray."
+  greeting: "Good {time}, and welcome."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They speared the wicker dragon late this year. The man with the spear didn't want to."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "We spear a wicker dragon every year, for the festival. It was late this year. The man with the spear didn't want to do it."}
 iitanii_06_naashjare:
   name: "Naashjare"
   title: "Militia guard"
@@ -954,9 +954,9 @@ iitanii_06_naashjare:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Writ. You've thirty days, outlander, and then it's a citizen's word or the gate."
+  greeting: "{Time}. No trouble, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The warden of the footings buys his own candles. That's a great many candles, for damp."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The man who looks after the keep's cellars says there's nothing down there but damp. He gets through a great many candles, for damp."}
 iitanii_07_jora:
   name: "Jora"
   title: "Militia guard"
@@ -972,9 +972,9 @@ iitanii_07_jora:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "That tag goes on the shoulder. The shoulder. Are you ashamed of it?"
+  greeting: "Hello, outlander."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two brothers fought in the Yard over which of them was the elder. There was a sister. It was her."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Two brothers fought a duel over which of them was the eldest. It was their sister."}
 iitanii_08_arom:
   name: "Arom"
   title: "Militia guard"
@@ -990,9 +990,9 @@ iitanii_08_arom:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We're not the knights. We're the ones who are awake."
+  greeting: "Yes? What is it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemony sent an envoy to admire the dye works. He asked to be shown the cellars."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemony sent a man to admire our dye works. All he wanted to see was the cellars under the keep."}
 iitanii_09_ishatri:
   name: "Ishatri"
   title: "Knight of the Crown Ring"
@@ -1008,9 +1008,9 @@ iitanii_09_ishatri:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Crown Ring is for citizens. Those stairs go down as well."
+  greeting: "Good {time}. It's citizens only past here."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a great skull buried under the keep. My grandmother touched it once, and she said it was warm. She never talked about it again."}
 iitanii_10_shammoglo:
   name: "Shammoglo"
   title: "Knight of the Crown Ring"
@@ -1026,9 +1026,9 @@ iitanii_10_shammoglo:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "You can see the keep from there. That's as near as anyone needs to be."
+  greeting: "Yes?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Dig a cellar here and you break into some old kitchen, from the city underneath. You put the pots back and dig somewhere else."}
 iitanii_11_jammri:
   name: "Jammri"
   title: "Duellist"
@@ -1044,9 +1044,9 @@ iitanii_11_jammri:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "If you've an insult to settle, the Yard's at dawn. If you haven't, what are you looking at?"
+  greeting: "Hello. Have we met?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's buyers in the Lower Ring asking after bones. Good manners and no names. The militia walked one of them to the gate, and he thanked them for it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are people in the Lower Ring buying old bones, and they won't give their names. The militia threw one out, and he thanked them for it."}
 iitanii_12_mirhat:
   name: "Mirhat"
   title: "Duellist"
@@ -1062,9 +1062,9 @@ iitanii_12_mirhat:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "I've fought eleven. I liked nine of them."
+  greeting: "What are you looking at?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall's not finished on the plain side, and it never was. Ask a mason why, and he'll tell you he's only just started."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The city wall was never finished, on the side that faces the plain. Ask a mason why, and he'll tell you he's only just started."}
 iitanii_13_jammh:
   name: "Jammh"
   title: "Smith"
@@ -1079,9 +1079,9 @@ iitanii_13_jammh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Plain arms, patched armour. The good iron goes up the hill, and I take no pleasure in telling you."
+  greeting: "{Time}. What do you need?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They speared the wicker dragon late this year. The man with the spear didn't want to."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "We spear a wicker dragon every year, for the festival. It was late this year. The man with the spear didn't want to do it."}
 iitanii_14_jammzil:
   name: "Jammzil"
   title: "Dyer"
@@ -1096,9 +1096,9 @@ iitanii_14_jammzil:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Mind the vats. It doesn't wash off, and then you're one of us."
+  greeting: "Hello. Mind the vats."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The warden of the footings buys his own candles. That's a great many candles, for damp."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The man who looks after the keep's cellars says there's nothing down there but damp. He gets through a great many candles, for damp."}
 iitanii_15_itir:
   name: "Itir"
   title: "Dyer"
@@ -1113,9 +1113,9 @@ iitanii_15_itir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Look at these hands. My grandfather was buried with hands like these."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Two brothers fought in the Yard over which of them was the elder. There was a sister. It was her."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Two brothers fought a duel over which of them was the eldest. It was their sister."}
 iitanii_16_belo:
   name: "Belo"
   title: "Townsfolk"
@@ -1130,9 +1130,9 @@ iitanii_16_belo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Every street here's a stair. You get the knees for it."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemony sent an envoy to admire the dye works. He asked to be shown the cellars."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemony sent a man to admire our dye works. All he wanted to see was the cellars under the keep."}
 iitanii_17_ishattir:
   name: "Ishattir"
   title: "Townsfolk"
@@ -1147,9 +1147,9 @@ iitanii_17_ishattir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You've come to see the skull. You can't."
+  greeting: "Hello, outlander."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a skull in the footings of the keep. My grandmother said it was warm. She only said it the once."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a great skull buried under the keep. My grandmother touched it once, and she said it was warm. She never talked about it again."}
 iitanii_18_sham:
   name: "Sham"
   title: "Townsfolk"
@@ -1164,9 +1164,9 @@ iitanii_18_sham:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "I called you outlander because you are one. When I mean it badly, you'll know."
+  greeting: "{Time}. Mind the stairs."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Dig a cellar here and you'll come out in somebody's kitchen. You put the pots back and you dig somewhere else."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Dig a cellar here and you break into some old kitchen, from the city underneath. You put the pots back and dig somewhere else."}
 iitanii_19_marksh:
   name: "Marksh"
   title: "Townsfolk"
@@ -1181,9 +1181,9 @@ iitanii_19_marksh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "We built on it because it was there. Where would you have built?"
+  greeting: "Yes?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's buyers in the Lower Ring asking after bones. Good manners and no names. The militia walked one of them to the gate, and he thanked them for it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are people in the Lower Ring buying old bones, and they won't give their names. The militia threw one out, and he thanked them for it."}
 iitanii_20_arosh:
   name: "Arosh"
   title: "Townsfolk"
@@ -1198,16 +1198,16 @@ iitanii_20_arosh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "My boy wants to be a duellist and his mother wants him to be a dyer. They're meeting at dawn."
+  greeting: "Hello. Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wall's not finished on the plain side, and it never was. Ask a mason why, and he'll tell you he's only just started."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The city wall was never finished, on the side that faces the plain. Ask a mason why, and he'll tell you he's only just started."}
 iitanii_21_muuzehe:
   name: "Muuzehe"
   title: "Tributary"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   voice: "saltpans"
-  look: "A copper tag on the shoulder, and a hand held over it."
+  look: "A patched coat, and a copper badge half hidden by one hand."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1215,16 +1215,16 @@ iitanii_21_muuzehe:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We keep to the Lower Ring and we pay the hearth-due. Gently with the tag, please."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They need wicker for the dragon, every year, and we weave it. It's paid work."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They spear a wicker dragon here, every year, and we're the ones who weave it. It's paid work."}
 iitanii_22_muezezemu:
   name: "Muezezemu"
   title: "Tributary"
   sprite: {art: "lizardfolk-varanus-brown", kind: "knight"}
   placeholder: true
   voice: "saltpans"
-  look: "A copper tag on the shoulder, and a hand held over it."
+  look: "A patched coat, and a copper badge half hidden by one hand."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -1232,9 +1232,9 @@ iitanii_22_muezezemu:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Once a year they spear the wicker one, down at the river gate. We stay in, that day."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My gran won't walk past the keep. She goes round by the tannery, and it's twice as far."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "My gran won't walk past the keep. She goes round by the tannery, and it's twice as far."}
 
 sozhozengo_01_muuhu:
   name: "Muuhu"
@@ -1251,9 +1251,9 @@ sozhozengo_01_muuhu:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A mat, a meal off the barge, and for you, my treasure, the good mat. The night bell's for humans. Be in before it, and I never saw you late."
+  greeting: "Good {time}, my treasure! Do you need a room?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed up for a hundred years, and something in there still writes letters! Beautiful handwriting. No, I can't show you."}
   home: {place: "sozhozengo", location: "sozhozengo_inn"}
 sozhozengo_02_sozhoze:
   name: "Sozhoze"
@@ -1269,9 +1269,9 @@ sozhozengo_02_sozhoze:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "First price is an insult. Go on, insult me."
+  greeting: "Hello, friend! What would you like?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "A promise made on the Night of Masks doesn't count. I was married that night. We're very happy, and neither of us can prove it."}
 sozhozengo_03_sozholelo:
   name: "Sozholelo"
   title: "Stall-keeper"
@@ -1286,9 +1286,9 @@ sozhozengo_03_sozholelo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Look at those eyes, and in this light! For those eyes, nine. For the rest of you, twelve."
+  greeting: "Good {time}! Come and look."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemony's taxes go missing here every quarter, and always the same amount. Such a tidy thief!"}
 sozhozengo_04_buzhedba:
   name: "Buzhedba"
   title: "Stall-keeper"
@@ -1303,9 +1303,9 @@ sozhozengo_04_buzhedba:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "It fell off a royal barge, and I happened to be standing under it, and now here you are."
+  greeting: "Welcome, welcome! Buying?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say the Coil's master never tells a lie. Ask him the time, and he'll admire your shoes."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They say the master of the Coil never tells a lie. Ask him a straight question, and he'll admire your shoes."}
 sozhozengo_05_mume:
   name: "Mume"
   title: "Masked Hundred"
@@ -1321,9 +1321,9 @@ sozhozengo_05_mume:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The palace is the Queen's. The stalls are the Crown's. You're standing on the line, friend, and it's a thin one."
+  greeting: "Good {time}. Can we help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Queen's crown was cold, at the last swearing. They swore the contract on it anyway. I wouldn't buy that contract."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They swore the last treaty on the Queen's crown, and she said it was as cold as ice. I wouldn't trust that treaty."}
 sozhozengo_06_buawa:
   name: "Buawa"
   title: "Masked Hundred"
@@ -1339,9 +1339,9 @@ sozhozengo_06_buawa:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "(The mask is smiling.) Business?"
+  greeting: "(The mask is smiling.) Yes?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's buying keys. Old ones, Shegambea keys, and paying for them, too! What does he think he's going to open?"}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody's buying old house keys, from Shegambea, and paying well for them! What does he think he's going to open?"}
 sozhozengo_07_buzma:
   name: "Buzma"
   title: "Tally soldier"
@@ -1357,9 +1357,9 @@ sozhozengo_07_buzma:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "The Resident keeps order here. Keep yours."
+  greeting: "Good {time}. Move along, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The count for the quarter is short. A short count is not permitted. It has been entered as full."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The tax is short this quarter. That is not permitted. It has been written down as full."}
 sozhozengo_08_mutsa:
   name: "Mutsa"
   title: "Tally soldier"
@@ -1375,9 +1375,9 @@ sozhozengo_08_mutsa:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "That is a mask. It is to be taken off when you are speaking to me. Thank you."
+  greeting: "Yes? What is it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A mask cannot be required to give its name. This has been noted, with regret."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "A person in a mask does not have to give a name. That is the law here. Everyone in this city owns a mask."}
 sozhozengo_09_eshwelu:
   name: "Eshwelu"
   title: "Mask-maker"
@@ -1392,9 +1392,9 @@ sozhozengo_09_eshwelu:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A bargaining face, friend? Take it off when you mean to lose."
+  greeting: "Hello, friend. Come and look."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one more rower than it left with. They counted again, and the number was right, and now nobody will get back on it."}
 sozhozengo_10_mazhago:
   name: "Mazhago"
   title: "Mask-maker"
@@ -1409,9 +1409,9 @@ sozhozengo_10_mazhago:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "I've one here that looks exactly like you. No? That's what the last one said."
+  greeting: "Good {time}!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a man on the lagoon side selling tears of the First Slain. It's onion. It's very good onion, though."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a man by the lagoon selling dragon's tears. It's onion juice. It's very good onion juice, though."}
 sozhozengo_11_mongohuwa:
   name: "Mongohuwa"
   title: "Boatman"
@@ -1426,9 +1426,9 @@ sozhozengo_11_mongohuwa:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "South by the Lagoon Gate, north from the mole. Both cost, and I'm worth both."
+  greeting: "Hello, friend. Mind the ropes."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed since my grandmother's grandmother, and something in there still writes letters. A beautiful hand. No, I can't show you. Well, for six."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a wing of the Old Palace that's been sealed up for a hundred years, and something in there still writes letters! Beautiful handwriting. No, I can't show you."}
 sozhozengo_12_muuzelo:
   name: "Muuzelo"
   title: "Boatman"
@@ -1443,9 +1443,9 @@ sozhozengo_12_muuzelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "It's a quiet water tonight. If I were you I'd tip it."
+  greeting: "Good {time}!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "On the Night of Masks no oath binds. I was married on it. We're very happy, and neither of us can prove it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "A promise made on the Night of Masks doesn't count. I was married that night. We're very happy, and neither of us can prove it."}
 sozhozengo_13_muzha:
   name: "Muzha"
   title: "Returner"
@@ -1460,9 +1460,9 @@ sozhozengo_13_muzha:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Every key on that wall is a house in Shegambea. Mine's the one with the bent tooth."
+  greeting: "Hello, dear."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There was a man round asking after our keys, and he was ever so polite about it, so I told him that I'd lost mine. I'm afraid I haven't, dear."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "We fled Shegambea, dear, and we kept our house keys. There was a man round asking to buy them, and he was ever so polite, so I told him I'd lost mine. I'm afraid I haven't."}
 sozhozengo_14_mutwa:
   name: "Mutwa"
   title: "Returner"
@@ -1477,9 +1477,9 @@ sozhozengo_14_mutwa:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "My grandmother locked the door behind her. She was always careful. It'll be just as she left it."
+  greeting: "Good {time}. Do sit down, if you like."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My cousin did go back, you know, to see about the roof, and he said he'd write once he was settled. I expect he's been kept busy."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "My cousin went back to Shegambea, you know, to see about the roof of our old house, and he said he'd write once he was settled. I expect he's been kept busy."}
 sozhozengo_15_mongowomsa:
   name: "Mongowomsa"
   title: "Townsfolk"
@@ -1494,9 +1494,9 @@ sozhozengo_15_mongowomsa:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Bring me news, or bring me lunch."
+  greeting: "Hello, friend!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Resident's tally comes out short every quarter, and always by the same amount. Such tidy work, for a thief."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemony's taxes go missing here every quarter, and always the same amount. Such a tidy thief!"}
 sozhozengo_16_mazhe:
   name: "Mazhe"
   title: "Townsfolk"
@@ -1511,9 +1511,9 @@ sozhozengo_16_mazhe:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You've a stranger's face on. I like it. Who made it?"
+  greeting: "Good {time}!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They say the Coil's master never tells a lie. Ask him the time, and he'll admire your shoes."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They say the master of the Coil never tells a lie. Ask him a straight question, and he'll admire your shoes."}
 sozhozengo_17_mutluzgo:
   name: "Mutluzgo"
   title: "Townsfolk"
@@ -1528,9 +1528,9 @@ sozhozengo_17_mutluzgo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "I'd tell you, beloved, but then there'd be two of us poor."
+  greeting: "Hello, hello. Do I know you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Queen's crown was cold, at the last swearing. They swore the contract on it anyway. I wouldn't buy that contract."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They swore the last treaty on the Queen's crown, and she said it was as cold as ice. I wouldn't trust that treaty."}
 sozhozengo_18_mazze:
   name: "Mazze"
   title: "Townsfolk"
@@ -1545,9 +1545,9 @@ sozhozengo_18_mazze:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Is it true, what they say about you? No, don't tell me. It's better the way I heard it."
+  greeting: "Good {time}, beloved."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's buying keys. Old ones, Shegambea keys, and paying for them, too! What does he think he's going to open?"}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody's buying old house keys, from Shegambea, and paying well for them! What does he think he's going to open?"}
 sozhozengo_19_mutluzmu:
   name: "Mutluzmu"
   title: "Townsfolk"
@@ -1562,9 +1562,9 @@ sozhozengo_19_mutluzmu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Everyone here's a cousin of the Queen's. I'm quite a near one."
+  greeting: "Yes, my dear?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one oarsman too many. So they counted again, and it was right, and now nobody will get back on."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The barge from Zhomelonga came in with one more rower than it left with. They counted again, and the number was right, and now nobody will get back on it."}
 
 edhavab_01_jammri:
   name: "Jammri"
@@ -1580,9 +1580,9 @@ edhavab_01_jammri:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Your name, and three ancestors, and then there's a bed. Make them up if you have to, only say them out loud."
+  greeting: "Good {time}, and welcome. Do you need a bed?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down names. Dead people's names. They say the dead don't mind. I say, who asked them?"}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a house of people here writing down the names of the dead. They say the dead don't mind. I say, who asked them?"}
   home: {place: "edhavab", location: "edhavab_inn"}
 edhavab_02_naarlo:
   name: "Naarlo"
@@ -1598,9 +1598,9 @@ edhavab_02_naarlo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Beads, windows, blades. The blades are for skin. On plate they're only pretty."
+  greeting: "Hello. Mind the glass."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are doors under the fortress, and the lizardfolk there won't let anyone open them. They've been guarding them since before there was a city. Nobody guards an empty room that long."}
 edhavab_03_moelora:
   name: "Moelora"
   title: "Glassblower"
@@ -1615,9 +1615,9 @@ edhavab_03_moelora:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Hold it up to the sun. Now say you like it, so there's a witness."
+  greeting: "Good {time}. Have a look."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One day in the year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "One day every year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
 edhavab_04_betir:
   name: "Betir"
   title: "Speaker"
@@ -1633,9 +1633,9 @@ edhavab_04_betir:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Speak it in the Bowl and it's law. Write it down and it's a lie with a date on it."
+  greeting: "Good {time}! Speak up, I'm listening."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron rim still hangs over the Speakers' benches. Nobody's asked for it back, and nobody will say out loud why we've got it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's an iron rim hanging in our assembly that belongs to Muulautlu. They've never asked for it back, and nobody here will say how we got it."}
 edhavab_05_jamhat:
   name: "Jamhat"
   title: "Speaker"
@@ -1651,9 +1651,9 @@ edhavab_05_jamhat:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "You were talking to yourself. By custom, that makes me your witness."
+  greeting: "Hello, friend."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay's taken a house on the south street. They want books, by the weight. Who'd sell one, and who'd want to be heard doing it?"}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Assay's opened a house on the south street. They're buying books, by weight. Who'd sell one, and who'd want to be heard doing it?"}
 edhavab_06_sheri:
   name: "Sheri"
   title: "Rider"
@@ -1669,9 +1669,9 @@ edhavab_06_sheri:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Praise the horse first. Then we'll see about you."
+  greeting: "Hello there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A rider came in off the glass without a horse. He spoke in the Bowl for an hour, and it's been agreed that none of us heard it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "A rider came in off the glass desert without his horse. He spoke to the whole assembly for an hour, and we've all agreed that we didn't hear it."}
 edhavab_07_daap:
   name: "Daap"
   title: "Rider"
@@ -1687,9 +1687,9 @@ edhavab_07_daap:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "She's from the Muulau side, and she doesn't like your hat."
+  greeting: "{Time}. Have you come far?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a promise about the river, from the year of the freeing. Nobody left alive can say it through to the end."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "We made a promise about the river, the year this city was freed. It was never written down, and nobody left alive remembers the end of it."}
 edhavab_08_ishatvar:
   name: "Ishatvar"
   title: "Rider"
@@ -1705,9 +1705,9 @@ edhavab_08_ishatvar:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Is that how they sit, where you're from? And the horse lets them?"
+  greeting: "Hello. Mind the horse."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Hegemony sent us a treaty, on paper! It was read out, and it blew into the kiln."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Hegemony sent us a treaty, on paper! Somebody read it out, and then it blew into the kiln."}
 edhavab_09_naashra:
   name: "Naashra"
   title: "Voice"
@@ -1722,9 +1722,9 @@ edhavab_09_naashra:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Every tongue they put out can be lit again. Walk with us a way, and talk. It's the talking that does it."
+  greeting: "Good {time}, friend! Come and talk."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Rememberers are writing down names. Dead people's names. They say the dead don't mind. I say, who asked them?"}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a house of people here writing down the names of the dead. They say the dead don't mind. I say, who asked them?"}
 edhavab_10_enozema:
   name: "Enozema"
   title: "Foundation elder"
@@ -1739,9 +1739,9 @@ edhavab_10_enozema:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "These chambers are ours, by the oldest telling there is. The doors below stay shut. That's in the telling too."
+  greeting: "Good {time}. You may sit."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The seventh door knocked, in my great-grandfather's time. It is in the telling. The telling says not to knock back."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are seven doors under this fortress. In my great-grandfather's time, something knocked on the seventh. We were told not to knock back."}
 edhavab_11_shamrat:
   name: "Shamrat"
   title: "Townsfolk"
@@ -1756,9 +1756,9 @@ edhavab_11_shamrat:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Answer when you're asked. Quiet's an insult here."
+  greeting: "Good {time}!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There are doors under the fortress, and the Foundation Folk sit on them. They were sitting on them before there was a Free City. Nobody sits that long on a thing that's empty."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are doors under the fortress, and the lizardfolk there won't let anyone open them. They've been guarding them since before there was a city. Nobody guards an empty room that long."}
 edhavab_12_jamvar:
   name: "Jamvar"
   title: "Townsfolk"
@@ -1773,9 +1773,9 @@ edhavab_12_jamvar:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You said maybe. I heard you. In the Bowl that's a promise."
+  greeting: "Hello! Where are you from?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "One day in the year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "One day every year we all go and stand at the gate, and nobody says a word. I asked my mother what it was for. She didn't say a word."}
 edhavab_13_maylo:
   name: "Maylo"
   title: "Townsfolk"
@@ -1790,9 +1790,9 @@ edhavab_13_maylo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Who's your father? And his? There, now I know you."
+  greeting: "Hello to you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Muulau's iron rim still hangs over the Speakers' benches. Nobody's asked for it back, and nobody will say out loud why we've got it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's an iron rim hanging in our assembly that belongs to Muulautlu. They've never asked for it back, and nobody here will say how we got it."}
 edhavab_14_naastir:
   name: "Naastir"
   title: "Townsfolk"
@@ -1807,9 +1807,9 @@ edhavab_14_naastir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Don't write that down. What are you writing?"
+  greeting: "{Time}! Good to see you."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Assay's taken a house on the south street. They want books, by the weight. Who'd sell one, and who'd want to be heard doing it?"}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Assay's opened a house on the south street. They're buying books, by weight. Who'd sell one, and who'd want to be heard doing it?"}
 edhavab_15_farra:
   name: "Farra"
   title: "Townsfolk"
@@ -1824,9 +1824,9 @@ edhavab_15_farra:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "We've never been sacked. Not once. Say it with me, it's lucky."
+  greeting: "Yes? Speak up!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "A rider came in off the glass without a horse. He spoke in the Bowl for an hour, and it's been agreed that none of us heard it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "A rider came in off the glass desert without his horse. He spoke to the whole assembly for an hour, and we've all agreed that we didn't hear it."}
 
 insoma_01_mulema:
   name: "Mulema"
@@ -1842,9 +1842,9 @@ insoma_01_mulema:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "A bed over the water, and a net over the bed. They sing all night. After three nights you don't hear it, and after five you know the words."
+  greeting: "Hello, hello! Do you need a bed?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Reed Throne's nearly up. They'll burn the old one, and we'll all stand there and say it smells of reeds."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They've nearly finished weaving the King's new throne. They'll burn the old one, and there'll be a feast, a big one."}
   home: {place: "insoma", location: "insoma_inn"}
 insoma_02_erzima:
   name: "Erzima"
@@ -1860,9 +1860,9 @@ insoma_02_erzima:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Roofs, bells, name-plates. A name wants copper. Iron forgets."
+  greeting: "Good {time}. Come in, come in."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lanterns have a post out on the hummock, and a tablet nobody's to read. They asked me, could I read? I said no. They looked so pleased."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Lantern Order's guarding a stone tablet, out in the marsh, and nobody's to read it. They asked me, could I read? I said no. They looked so pleased."}
 insoma_03_lezhura:
   name: "Lezhura"
   title: "Coppersmith"
@@ -1877,9 +1877,9 @@ insoma_03_lezhura:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Green's not dirt. Green's how you know it's home."
+  greeting: "Hello. Careful, it's hot."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Inggomi's still burning, somebody said. Under the water, burning. I said how, and he said, well, that's what they'd like to know."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They say Inggomi's still burning. Under the water, burning. I said how, and they said, well, that's what everybody'd like to know."}
 insoma_04_mongoma:
   name: "Mongoma"
   title: "Throne guard"
@@ -1895,9 +1895,9 @@ insoma_04_mongoma:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "New reeds every generation. Same king. Step back, step back."
+  greeting: "Hello. That's close enough, that's close enough."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Stand under a tower at dusk, when the Chorus is up, and you'll hear every secret on the channel. It's mostly eels."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The frogs on the towers sing whatever they've heard that day. Stand under one at dusk and you'll get every secret in town. It's mostly eels."}
 insoma_05_sozholo:
   name: "Sozholo"
   title: "Throne guard"
@@ -1913,9 +1913,9 @@ insoma_05_sozholo:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "That's a step. That's another. That was the last one."
+  greeting: "Yes? What is it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a boat that comes by without lamps. It doesn't stop here. We take the washing in, the nights it doesn't stop."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a boat goes by at night with no lamps lit. It never stops here. We go indoors when it passes, all of us."}
 insoma_06_bukha:
   name: "Bukha"
   title: "Keeper of the Still Water"
@@ -1930,9 +1930,9 @@ insoma_06_bukha:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Softly, softly. They carry what you say down to the drowned. I wouldn't say that about your aunt."
+  greeting: "Hello. Softly, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My sister's girl went to Ixiumu for a host-knight, and she got one, and now he's under the lake. She still meets the barge."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "My niece went to Ixiumu and married a knight, and now he's drowned in the lake. She still goes down to meet his barge."}
 insoma_07_muehe:
   name: "Muehe"
   title: "Refugee"
@@ -1947,9 +1947,9 @@ insoma_07_muehe:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We came up from Inggomi with what floated."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a song with five kings in it, and a song with seven. It's the same tune. Don't sing them on the same night."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a song about five kings, and there's a song about seven kings, and it's the same song. Don't ask the old people which is right."}
 insoma_08_zhohaze:
   name: "Zhohaze"
   title: "Refugee"
@@ -1964,9 +1964,9 @@ insoma_08_zhohaze:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Did you come by Inggomi? Did you see a blue door? It has a blue door."
+  greeting: "Good {time}. Have you come far?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Keeper of the Still Water fell asleep in the middle of a verse, and when he woke up somebody had finished it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Our priest fell asleep in the middle of a hymn, down by the water, and when he woke up something was finishing it."}
 insoma_09_mazheze:
   name: "Mazheze"
   title: "Refugee"
@@ -1981,9 +1981,9 @@ insoma_09_mazheze:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Twenty to a raft, and we sang, so the small ones wouldn't count."
+  greeting: "Oh. Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The new Reed Throne's nearly up. They'll burn the old one, and we'll all stand there and say it smells of reeds."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They've nearly finished weaving the King's new throne. They'll burn the old one, and there'll be a feast, a big one."}
 insoma_10_mutluzle:
   name: "Mutluzle"
   title: "Boatman"
@@ -1998,9 +1998,9 @@ insoma_10_mutluzle:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Downriver to Inggomi, two days, two days. Past the old seal-line, if the lanterns let us."
+  greeting: "Hello, hello! Mind your feet."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Lanterns have a post out on the hummock, and a tablet nobody's to read. They asked me, could I read? I said no. They looked so pleased."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Lantern Order's guarding a stone tablet, out in the marsh, and nobody's to read it. They asked me, could I read? I said no. They looked so pleased."}
 insoma_11_mazhelo:
   name: "Mazhelo"
   title: "Boatman"
@@ -2015,9 +2015,9 @@ insoma_11_mazhelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Feet in, hands in, and mind what you promise the frogs."
+  greeting: "Good {time}, good {time}!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Inggomi's still burning, somebody said. Under the water, burning. I said how, and he said, well, that's what they'd like to know."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They say Inggomi's still burning. Under the water, burning. I said how, and they said, well, that's what everybody'd like to know."}
 insoma_12_zhomera:
   name: "Zhomera"
   title: "Townsfolk"
@@ -2032,9 +2032,9 @@ insoma_12_zhomera:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Firm ground's the Dry Quarter. Everywhere else, mind the plank. And the next plank."
+  greeting: "Hello, hello!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Stand under a tower at dusk, when the Chorus is up, and you'll hear every secret on the channel. It's mostly eels."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The frogs on the towers sing whatever they've heard that day. Stand under one at dusk and you'll get every secret in town. It's mostly eels."}
 insoma_13_yozhazlo:
   name: "Yozhazlo"
   title: "Townsfolk"
@@ -2049,9 +2049,9 @@ insoma_13_yozhazlo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "That frog on your step is somebody's grandfather. Go round him."
+  greeting: "Good {time}!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a boat that comes by without lamps. It doesn't stop here. We take the washing in, the nights it doesn't stop."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a boat goes by at night with no lamps lit. It never stops here. We go indoors when it passes, all of us."}
 insoma_14_munyoluzhu:
   name: "Munyoluzhu"
   title: "Townsfolk"
@@ -2066,9 +2066,9 @@ insoma_14_munyoluzhu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Eel, eel, hot eel! Or are you only looking?"
+  greeting: "Hello! Mind the plank."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "My sister's girl went to Ixiumu for a host-knight, and she got one, and now he's under the lake. She still meets the barge."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "My niece went to Ixiumu and married a knight, and now he's drowned in the lake. She still goes down to meet his barge."}
 insoma_15_mualozha:
   name: "Mualozha"
   title: "Townsfolk"
@@ -2083,9 +2083,9 @@ insoma_15_mualozha:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "King Oumooumo danced at my wedding. He fell in. It was very lucky."
+  greeting: "Hello there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a song with five kings in it, and a song with seven. It's the same tune. Don't sing them on the same night."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a song about five kings, and there's a song about seven kings, and it's the same song. Don't ask the old people which is right."}
 
 muulautlu_01_irat:
   name: "Irat"
@@ -2101,9 +2101,9 @@ muulautlu_01_irat:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Your gate-name, stranger? You'll have been given one. It's cut by now, so I hope it suits you."
+  greeting: "Good {time}. Do you need a room?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's four thousand, eight hundred and twenty years in the Ledger Hall, and a clerk told me one of the shelves is chained. It isn't locked. It's chained."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are four thousand, eight hundred and twenty years of records in the Ledger Hall. A clerk told me they keep one of the shelves in chains."}
   home: {place: "muulautlu", location: "muulautlu_inn"}
 muulautlu_02_naar:
   name: "Naar"
@@ -2119,9 +2119,9 @@ muulautlu_02_naar:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Petitions, letters, copies. Mind the doorway, it was cut for someone taller."
+  greeting: "Good {time}. Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue has a tooth in pawn, as long as your arm. Whoever pawned it has never missed a payment."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody pawned a tooth at the House of the Tongue. It's as long as your arm. He's never missed a payment."}
 muulautlu_03_tava:
   name: "Tava"
   title: "Scribe"
@@ -2136,9 +2136,9 @@ muulautlu_03_tava:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Do you want it written, or do you want it read? Those are different queues."
+  greeting: "Yes? One moment."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wardens don't sweep the tunnels under the Buried Quarter. They say it's been done. They say something does it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The wardens sweep the sand out of every street but the tunnels under the Buried Quarter. They say something else sweeps those."}
 muulautlu_04_jomezil:
   name: "Jomezil"
   title: "Shield guard"
@@ -2154,9 +2154,9 @@ muulautlu_04_jomezil:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Every face that comes through the Hot-Gate is put down. Smile, if you like. It has been tried."
+  greeting: "Good {time}. Move along, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a library out under the dunes, two days north-west, if you follow the letter cairns. We sent people to dig it up. It's written down who we sent."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a library buried under the dunes, two days north-west. Follow the cairns with letters on them. We sent people to dig it up. None of them have come back."}
 muulautlu_05_betirrat:
   name: "Betirrat"
   title: "Shield guard"
@@ -2172,9 +2172,9 @@ muulautlu_05_betirrat:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "You're very like somebody on the north wall. It's a good likeness. He was hanged."
+  greeting: "Hello. Keep to the street."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a preacher from Edhavab in the courtyard, teaching people to speak. I can speak. I didn't like to tell him."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a preacher from Edhavab in the courtyard, teaching people to speak up. I can speak up. I didn't like to tell him."}
 muulautlu_06_mongolelo:
   name: "Mongolelo"
   title: "Sand-warden"
@@ -2189,9 +2189,9 @@ muulautlu_06_mongolelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "We sweep at dawn. What the sand wants, it keeps. It wanted the Buried Quarter."
+  greeting: "{Time}. Mind the sand."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Gate-Holder had a line cut out of the east wall, at night. By morning everybody knew what it used to say, and not one of us had read it before."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Our ruler had a line of writing chiselled off the east wall, at night. Nobody had ever read it. By morning everybody knew what it said."}
 muulautlu_07_buma:
   name: "Buma"
   title: "Sand-warden"
@@ -2206,16 +2206,16 @@ muulautlu_07_buma:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "That isn't a hill. Come down off it. That's somebody's roof."
+  greeting: "Hello there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody's been seen on the lake road wearing one of our rings, on the wrong sort of hand."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody on the lake road is wearing one of our officials' rings. It wasn't an official wearing it."}
 muulautlu_08_mueluzemu:
   name: "Mueluzemu"
   title: "Bather"
   sprite: {art: "lizardfolk-warrior-tan", kind: "knight"}
   placeholder: true
   voice: "muulau"
-  look: "A towel, and an expression of great confidentiality."
+  look: "A towel, and the look of somebody with gossip."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2223,16 +2223,16 @@ muulautlu_08_mueluzemu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Shut the door, you're letting the politics out."
+  greeting: "Hello! Shut the door, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a gate-name nobody has answered to for fifty years. They still read it out every morning, and then they wait a bit."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They read out a list of names at the gate every morning. There's one that nobody's answered to for fifty years. They still read it, and then they wait a bit."}
 muulautlu_09_markh:
   name: "Markh"
   title: "Townsfolk"
   sprite: {art: "townsman", kind: "knight"}
   placeholder: true
   voice: "muulau"
-  look: "Lime dust on the shoulder from leaning on the law."
+  look: "Lime dust on one shoulder, from leaning on a carved wall."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2240,16 +2240,16 @@ muulautlu_09_markh:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Read the walls. It's all on there. The part you want is behind the fish-seller."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's four thousand, eight hundred and twenty years in the Ledger Hall, and a clerk told me one of the shelves is chained. It isn't locked. It's chained."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are four thousand, eight hundred and twenty years of records in the Ledger Hall. A clerk told me they keep one of the shelves in chains."}
 muulautlu_10_jammra:
   name: "Jammra"
   title: "Townsfolk"
   sprite: {art: "townswoman", kind: "knight"}
   placeholder: true
   voice: "muulau"
-  look: "Lime dust on the shoulder from leaning on the law."
+  look: "Lime dust on one shoulder, from leaning on a carved wall."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2257,16 +2257,16 @@ muulautlu_10_jammra:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "My house is older than your country, and so is the leak."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The House of the Tongue has a tooth in pawn, as long as your arm. Whoever pawned it has never missed a payment."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody pawned a tooth at the House of the Tongue. It's as long as your arm. He's never missed a payment."}
 muulautlu_11_arorat:
   name: "Arorat"
   title: "Townsfolk"
   sprite: {art: "old-woman", kind: "knight"}
   placeholder: true
   voice: "muulau"
-  look: "Lime dust on the shoulder from leaning on the law."
+  look: "Lime dust on one shoulder, from leaning on a carved wall."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2274,16 +2274,16 @@ muulautlu_11_arorat:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You'll be wanting the Ledger Hall. Everybody does, the once."
+  greeting: "Hello. Are you looking for something?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The wardens don't sweep the tunnels under the Buried Quarter. They say it's been done. They say something does it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The wardens sweep the sand out of every street but the tunnels under the Buried Quarter. They say something else sweeps those."}
 muulautlu_12_taratrat:
   name: "Taratrat"
   title: "Townsfolk"
   sprite: {art: "farmer", kind: "knight"}
   placeholder: true
   voice: "muulau"
-  look: "Lime dust on the shoulder from leaning on the law."
+  look: "Lime dust on one shoulder, from leaning on a carved wall."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: -1
   willingness: 3
@@ -2291,9 +2291,9 @@ muulautlu_12_taratrat:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "The sarnaks built it, and we dust it."
+  greeting: "{Time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a library out under the dunes, two days north-west, if you follow the letter cairns. We sent people to dig it up. It's written down who we sent."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a library buried under the dunes, two days north-west. Follow the cairns with letters on them. We sent people to dig it up. None of them have come back."}
 
 ixiumu_01_eryanzha:
   name: "Eryanzha"
@@ -2309,9 +2309,9 @@ ixiumu_01_eryanzha:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Only beds for dry-folk on the whole lake. Mind the floor, there's water under it. You'll hear knocking. That's only the water."
+  greeting: "Hello, hello! Do you need a dry bed?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "When there's no moon, a boat leaves from the Tithe Steps, and we stay indoors and we don't look out. You could, I suppose. You're a guest."}
   home: {place: "ixiumu", location: "ixiumu_inn"}
 ixiumu_02_musa:
   name: "Musa"
@@ -2327,9 +2327,9 @@ ixiumu_02_musa:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Salt by the thimble. It's come further than you have."
+  greeting: "Good {time}. After some salt?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Copper's up and salt's down, three seasons running. Either somebody's buying copper or somebody's afraid of it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Copper's up and salt's down, three seasons running. Either somebody's buying copper or somebody's afraid of it."}
 ixiumu_03_bulalelo:
   name: "Bulalelo"
   title: "Salt trader"
@@ -2344,9 +2344,9 @@ ixiumu_03_bulalelo:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Don't sneeze. Don't sneeze!"
+  greeting: "Hello. Have a look."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a brother with a barge who takes a block a week off me. Lime, too. He's never once haggled, and that worries me more than if he had."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a monk with a barge who buys salt off me, a whole block every week, and lime as well. He's never once haggled, and that worries me."}
 ixiumu_04_mazhaba:
   name: "Mazhaba"
   title: "Mourner"
@@ -2362,9 +2362,9 @@ ixiumu_04_mazhaba:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Every name on the Roll is somebody not brought home yet. Read one out. Go on, it doesn't take long."
+  greeting: "Hello. Have you lost someone?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The cannon on the wall all point the same way, all of them, and nobody's ever moved them. I've looked where they're pointing. There's nothing there but mountains."}
 ixiumu_05_muuzira:
   name: "Muuzira"
   title: "Mourner"
@@ -2380,9 +2380,9 @@ ixiumu_05_muuzira:
   patience: 5
   temperament: ["moral"]
   interests: []
-  greeting: "Whose name have you come for? Nobody's? Then borrow one of mine."
+  greeting: "Good {time}. Sit with us, if you like."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Some people go down to the Mourning Pool at night. They want to make peace with the drowned, and they bring them food."}
 ixiumu_06_lezhulu:
   name: "Lezhulu"
   title: "Host knight"
@@ -2390,7 +2390,7 @@ ixiumu_06_lezhulu:
   sprite: {art: "host-knight", kind: "knight"}
   placeholder: true
   voice: "froglok"
-  look: "Lily-pad plate, scrubbed, and a great deal of moustache-weed."
+  look: "Lily-pad plate, scrubbed clean, and a moustache of water-weed."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2398,9 +2398,9 @@ ixiumu_06_lezhulu:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "We hold upper Ingouma one more season, and then we push down. We held it last season as well."
+  greeting: "Good {time} to you!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Mourners say no salvage is ever sold. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Nothing from the drowned city's ever sold, that's the rule. There's a lovely bronze on the Assay's table, though, a lovely one. My neighbour knew the door it came off."}
 ixiumu_07_zhohe:
   name: "Zhohe"
   title: "Host knight"
@@ -2408,7 +2408,7 @@ ixiumu_07_zhohe:
   sprite: {art: "host-knight", kind: "knight"}
   placeholder: true
   voice: "froglok"
-  look: "Lily-pad plate, scrubbed, and a great deal of moustache-weed."
+  look: "Lily-pad plate, scrubbed clean, and a moustache of water-weed."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2416,9 +2416,9 @@ ixiumu_07_zhohe:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "You there, dry-folk. Which of us looks the more senior?"
+  greeting: "Hello, travellers!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The First Mourner sits in the Hall of Ancestors, and Grandmother Ixu does her hair, and nobody else goes in. I've heard two of them laughing."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Nobody goes into the Hall of Ancestors but old Grandmother Ixu, nobody. She goes in alone. I've heard two people laughing."}
 ixiumu_08_malhulu:
   name: "Malhulu"
   title: "Thunder crew"
@@ -2434,9 +2434,9 @@ ixiumu_08_malhulu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Load, run out, stand to, stand down. Every day of my life. Nobody's ever said what at."
+  greeting: "Hello! Speak up, I'm half deaf."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Host lost a captain, and then the raids got cleverer. I'm not saying anything. I'm only saying them one after the other."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "One of our captains drowned, and then the raids on us got cleverer. I'm not saying it's him. I'm only saying it happened in that order."}
 ixiumu_09_lahara:
   name: "Lahara"
   title: "Townsfolk"
@@ -2451,9 +2451,9 @@ ixiumu_09_lahara:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Fourteen castles, all in the one wall. That's ours, with the fish on. That's my grandmother's fish."
+  greeting: "Hello, hello!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "King Erengku asked the singers for the old song, the whole of it. They told him they don't have the whole of it. They'd gone quite pale."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The King asked the singers for an old song, the whole of it. They told him they've forgotten the end. They'd gone quite pale."}
 ixiumu_10_munle:
   name: "Munle"
   title: "Townsfolk"
@@ -2468,9 +2468,9 @@ ixiumu_10_munle:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "New-New-New-Frog-Castle. We'll stop when we get it right."
+  greeting: "Hello. Boots off, please!"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The tithe-boat goes from the Tithe Steps at the dark of the moon. We don't look out of the window. You could, I suppose. You're a guest."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "When there's no moon, a boat leaves from the Tithe Steps, and we stay indoors and we don't look out. You could, I suppose. You're a guest."}
 ixiumu_11_mulu:
   name: "Mulu"
   title: "Townsfolk"
@@ -2485,9 +2485,9 @@ ixiumu_11_mulu:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Did you come on the barge? Was there anybody on it for Ixiwa?"
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Thunders all point the one way, and nobody's moved them since they were set. I've looked along one. There's nothing there but mountains."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The cannon on the wall all point the same way, all of them, and nobody's ever moved them. I've looked where they're pointing. There's nothing there but mountains."}
 ixiumu_12_buzgo:
   name: "Buzgo"
   title: "Townsfolk"
@@ -2502,9 +2502,9 @@ ixiumu_12_buzgo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "Boots off, boots off, that's a lily."
+  greeting: "Hello. Did you come on the barge?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's some who meet at the Mourning Pool at night, the Waiting. They want to make it up with the Unslept. They bring food."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Some people go down to the Mourning Pool at night. They want to make peace with the drowned, and they bring them food."}
 
 moelra_01_shehat:
   name: "Shehat"
@@ -2512,7 +2512,7 @@ moelra_01_shehat:
   sprite: {art: "innkeeper", kind: "knight"}
   placeholder: true
   voice: "emagrip"
-  look: "Starched white, and a bell on the counter with its rope looped short."
+  look: "Starched white, and a bell on the counter."
   attrs: {WIS: 5, WIL: 5, CHA: 5, INT: 5}
   disposition: 0
   willingness: 3
@@ -2520,9 +2520,9 @@ moelra_01_shehat:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Papers first, if you'd be so good. Curfew's at the last bell. Any friends of yours without papers will be so much more comfortable on the Strand."
+  greeting: "Good {time}, and welcome. Do you need a room?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are lizards carved on the inside of the chapel doors. We plaster them over every spring, and every spring somebody picks the plaster off."}
   home: {place: "moelra", location: "moelra_inn"}
 moelra_02_sheleh:
   name: "Sheleh"
@@ -2538,9 +2538,9 @@ moelra_02_sheleh:
   patience: 5
   temperament: ["venal"]
   interests: []
-  greeting: "Salt Street lends against grants. You've no grant, sir? Then I do wonder what it is we're talking about."
+  greeting: "Good {time}. Do you have an appointment?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody chalks a number on the statue, at night. We wash it off, and the next one is always higher."}
 moelra_03_naasre:
   name: "Naasre"
   title: "Garrison soldier"
@@ -2556,9 +2556,9 @@ moelra_03_naasre:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Register at the Gate House. It's a short queue. It's longer if I walk you there."
+  greeting: "Good {time}. Move along, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He'd been moving it back, apparently."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He was putting it back where it used to be, apparently."}
 moelra_04_marvar:
   name: "Marvar"
   title: "Garrison soldier"
@@ -2574,9 +2574,9 @@ moelra_04_marvar:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Do you know which bell that was? Then you know where you ought to be."
+  greeting: "Yes? Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The hulk off the mole takes passengers, and the factor there never asks for papers. I mention it so that you'll know not to."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's an old ship in the harbour that takes passengers without papers. I only mention it so that you'll know not to use it."}
 moelra_05_jomemu:
   name: "Jomemu"
   title: "Garrison soldier"
@@ -2592,9 +2592,9 @@ moelra_05_jomemu:
   patience: 5
   temperament: ["loyal"]
   interests: []
-  greeting: "Nobody's in any trouble, sir. Would you stand over there?"
+  greeting: "Good {time}. No trouble, please."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Governor means to put farms at Shegambea. There were farms there before. One doesn't like to ask the Office how they got on."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Governor means to put farms at Shegambea. There were farms there before. One doesn't like to ask what became of them."}
 moelra_06_entir:
   name: "Entir"
   title: "Grant farmer"
@@ -2610,9 +2610,9 @@ moelra_06_entir:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "The river's never been higher, and the farms have never done better. Praise the Clearer."
+  greeting: "Good {time}! Lovely country, isn't it?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Roll of Grants is read aloud on Clearance Day, and it takes until dusk. There's a place about noon where the reader always coughs."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Once a year they read out who was given which land, and it takes all day. There's one name where the reader always coughs."}
 moelra_07_moelo:
   name: "Moelo"
   title: "Grant farmer"
@@ -2628,9 +2628,9 @@ moelra_07_moelo:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "It was empty land when we came. It says so on the grant."
+  greeting: "Hello there."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The Evening bell rang twice on market day. Nobody has mentioned it. I only wondered if you'd heard."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "The Evening bell rang twice on market day. Nobody has mentioned it. I only wondered if you'd heard."}
 moelra_08_malho:
   name: "Malho"
   title: "Strand dweller"
@@ -2645,9 +2645,9 @@ moelra_08_malho:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Out by the Evening bell, in by the Dawn one. My mother was born inside that wall. She says there was a lemon tree."
+  greeting: "Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "You can hear their bells from here. We keep our own time. It's the same time, but it's ours."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They ring a bell, in there, to tell us when to come and go. We've got our own bell now. It rings at the same time, but it's ours."}
 moelra_09_muzlonga:
   name: "Muzlonga"
   title: "Strand dweller"
@@ -2662,9 +2662,9 @@ moelra_09_muzlonga:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "We mend what they throw over. Do you need a chair?"
+  greeting: "Quietly, please. Hello."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They'll pay by the stone for anything with our carving on it. They burn it down for lime."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They're buying up any old stone with our carving on it. They burn it down for lime."}
 moelra_10_muezelo:
   name: "Muezelo"
   title: "Strand dweller"
@@ -2679,9 +2679,9 @@ moelra_10_muezelo:
   patience: 5
   temperament: ["fearful"]
   interests: []
-  greeting: "Keep your voice down. The wall's clean, but it isn't thick."
+  greeting: "Good {time}. Can I help you?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "There's a banker in my father's house. He keeps the roof up, I'll say that for him. I go by and look at the roof."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There's a banker living in my father's house. He looks after the roof, I'll say that for him. I go by and look at it."}
 moelra_11_maym:
   name: "Maym"
   title: "Townsfolk"
@@ -2696,9 +2696,9 @@ moelra_11_maym:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "You're a minute early. How nice."
+  greeting: "Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "The chapel's bronze doors came from Shegambea. There are lizards on the inside. They're plastered over every spring, and every spring one hears that somebody's been picking at it."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "There are lizards carved on the inside of the chapel doors. We plaster them over every spring, and every spring somebody picks the plaster off."}
 moelra_12_mirta:
   name: "Mirta"
   title: "Townsfolk"
@@ -2713,9 +2713,9 @@ moelra_12_mirta:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "We don't go down to the Strand. One hears it's quite lively."
+  greeting: "Good {time}. Are you visiting?"
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "Somebody chalks the statue's plinth at night. It's only ever a number. It goes up."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "Somebody chalks a number on the statue, at night. We wash it off, and the next one is always higher."}
 moelra_13_irivro:
   name: "Irivro"
   title: "Townsfolk"
@@ -2730,6 +2730,6 @@ moelra_13_irivro:
   patience: 5
   temperament: ["provincial"]
   interests: []
-  greeting: "That's the Clearer. He's pointing at where it was."
+  greeting: "Oh. Good {time}."
   topics:
-    - {id: "rumors", label: "What's the talk?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He'd been moving it back, apparently."}
+    - {id: "rumors", label: "Any news?", need: 1, kind: "info", text: "They hanged a man for moving a boundary stone. He was putting it back where it used to be, apparently."}

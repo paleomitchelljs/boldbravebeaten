@@ -277,7 +277,7 @@ function build(id, T) {
       const faction = R.faction && FACTIONS[R.faction] ? R.faction : undefined;
       const topics = [];
       const said = each((T.talk || {})[R.title], i) || (rumors.length ? rumors[rumor++ % rumors.length] : null);
-      if (said) topics.push({ id: 'rumors', label: "What's the talk?", need: 1, kind: 'info', text: said });
+      if (said) topics.push({ id: 'rumors', label: 'Any news?', need: 1, kind: 'info', text: said });
       citizens[nid] = {
         // `sprite` may be a list: each head takes the next (townsfolk of three looks).
         name: nm, title: R.title, faction, sprite: ((s) => ['knight', 'rogue', 'wizard'].includes(s) ? { kind: s } : { art: s, kind: 'knight' })([].concat(R.sprite)[i % [].concat(R.sprite).length]), placeholder: true,
@@ -285,7 +285,7 @@ function build(id, T) {
         look: each((T.looks || {})[R.title], i) || `${R.title} of ${town.name}.`,
         attrs: { WIS: 5, WIL: 5, CHA: 5, INT: 5 }, disposition: R.temper === 'provincial' ? -1 : 0, willingness: 3, courage: 4, patience: 5,
         temperament: [R.temper || 'provincial'], interests: [],
-        greeting: each(greet[R.title], i) || `${R.title}. What do you want?`,
+        greeting: each(greet[R.title], i) || 'Good {time}.',
         topics,
         home: R.home ? { place: id, location: R.home } : undefined,
       };

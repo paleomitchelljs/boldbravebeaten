@@ -62,6 +62,15 @@ test("Shegambea's pack is always the pack: Ishamar answers at any hour, and aski
   }
 });
 
+test('everyone opens with a short hello, by the time of day, and nothing else', () => {
+  const long = Object.entries(W.npcs).filter(([, n]) => (n.greeting || '').replace(/\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length > 12).map(([id]) => id);
+  assert.deepEqual(long, [], 'an opening line is twelve words at most: the rest waits to be asked');
+  const w = world(), say = (id, h) => { at(w, h); return Parley.start(w, id).lines[0].text; };
+  assert.equal(say('captain_hollis', 8), 'Good morning. Malo, Karvar Watch. What do you need?');
+  assert.match(say('captain_hollis', 14), /^Good afternoon\./); assert.match(say('captain_hollis', 23), /^Good evening\./);
+  for (const id of Object.keys(W.npcs)) assert.doesNotMatch(Parley.start(w, id).lines[0].text, /[{}]/, id);
+});
+
 test('nobody of the wilds turns a new party away: beasts keep no ledger', () => {
   for (const [id, n] of Object.entries(W.npcs)) if (n.faction === 'wilds') { const w = world(); assert.equal(Parley.start(w, id).ended, false, id); }
 });
