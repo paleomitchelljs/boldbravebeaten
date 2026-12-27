@@ -1140,7 +1140,7 @@ temple_deep:
   secrets: []
 
 
-# ---- The fire-goblin mine (prototype dungeon 2; plan in archive/docs/world/exeomo-build-notes.md). Maps laid out by
+# ---- The fire-goblin mine (prototype dungeon 2; plan in exeomo-build-notes.md (git history)). Maps laid out by
 # assets/wip/ember/layout.py, then hand-edited here; the Cinder Hall instead follows the flame goblins' half of a
 # published adventure's goblin map (assets/wip/ember/hall/ traces it; the PDF is local only). ---------------------
 # TUNED DOWN FOR TESTING (the user, 2026-11-04): every encounter and wanderer here is one foe, not a group. The groups

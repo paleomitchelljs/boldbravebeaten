@@ -3,8 +3,8 @@
 Last updated at commit: 3030270f
 
 After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this line, rewrite "Next step". Index:
-`docs/guide/FILES.md`. Before 2026-12-12: `archive/docs/plans-2026-12-12/` (track plans and handoffs),
-`archive/docs/HANDOFF-to-2026-11-29.md`.
+`docs/guide/FILES.md`. Before 2026-12-12: plans-2026-12-12/ (git history) (track plans and handoffs),
+HANDOFF-to-2026-11-29.md (git history).
 
 ## Docs
 | Doc | What |
@@ -24,7 +24,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
    caps from the plan's estimates. Open free: stump rule for terrace-edge fragments (artqa raised 392), the bz_7_8 view
    that hangs headless with `macro` on (ISSUES), W3 rounded outlines, W4 props. No figure remakes without the user.
 0a. Notes done 2026-12-20 (`docs/world/NOTES.md` Built): wait on P24 (the user tries the act/read squares and auto move).
-0b. The user's review0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
+0b. The user's review (2026-12-19 overnight run): ISSUES §0 D1-D10, Claude's calls on rulings and defaults (cold rule,
    XP 200 and split, Arvir dropped, Sharjavar and Moelra re-laid, blurbs, §6 levels, 6.7 closed, R22, F17). Each is its own
    commit; revert any not wanted. P19 (cold) and P8's new lines (bobbing, phone tree/orders/reaction card, walk pad,
    fight camera) want a real browser.

@@ -265,68 +265,6 @@
 
 
 
-  // ---- The odds (archive/docs/melee/history/PLAN-tuning.md step 7): Combat.foresee in words ------------------------------------------------
-  const pct = (x) => `${Math.round(Math.max(0, Math.min(1, x)) * 100)}%`;
-  // A number of points: whole from one up, one decimal under it (".4"), nothing under .15.
-  const pts = (x) => (x >= 0.95 ? String(Math.round(x)) : x >= 0.15 ? x.toFixed(1).replace(/^0/, '') : null);
-  const THEY = { block: 'block', parry: 'parry', dodge: 'dodge', offParry: 'catch it' };
-
-  // What the attacker's character could know of this blow (null when it can't be read: no target, no harm by these rules).
-  function foreseeBlow(enc, chars, attackerId, targetId, option) {
-    const a = chars[attackerId], t = chars[targetId];
-    if (!a || !t || !option) return null;
-    try {
-      return Combat.foresee(a, t, option, { enc, chars, distance: enc.pos[attackerId] && enc.pos[targetId] ? Combat.dist(enc.pos[attackerId], enc.pos[targetId]) : undefined });
-    } catch (e) { return null; }
-  }
-
-  // The harm of a landed blow in a few words: the likeliest worst wound (its severity's chance), then stamina.
-  function harmWords(hit) {
-    const parts = [];
-    const s = hit.sev || [1, 0, 0, 0];
-    let k = 1;
-    for (let i = 2; i <= 3; i++) if (s[i] > s[k]) k = i;
-    if (1 - s[0] >= 0.005) parts.push(`a wound ${pct(1 - s[0])} (severity ${k} ${pct(s[k])})`);
-    if (hit.stamina >= 0.5) parts.push(`${Math.round(hit.stamina)} stamina`);
-    return parts.length ? parts.join(', ') : 'stopped';
-  }
-
-  // The one line: lands (against which defence), what a hit takes, and the chance it drops them.
-  function oddsText(f) {
-    const best = f.best ? f.defences.find((d) => d.kind === f.best) : null;
-    const lands = best ? `Lands ${pct(f.lands)} (they ${THEY[best.kind] || best.kind}${best.through ? '; beats through' : ''})` : `Lands ${pct(1)} (${f.down ? 'down' : 'no defence'})`;
-    const end = f.down ? `${f.downP > 0.005 ? `down ${pct(f.downP)} · ` : ''}kills ${pct(f.kill)}` : `down ${pct(f.downP)} · drops them ${pct(f.drop)}`;
-    return `${f.spent ? 'Spent: ' : ''}${f.flank ? 'Flanked: ' : ''}${lands} · ${harmWords(f.hit)} · ${end}`;
-  }
-
-  const marginMean = (ms) => ms.reduce((n, x) => n + x.m * x.p, 0);
-
-  // The breakdown behind the line, a sentence a row.
-  function oddsBreakdown(f, t) {
-    const hit = f.hit;
-    const names = (G.CONFIG.locations && G.CONFIG.locations.names) || {};
-    const sevName = (i) => (i >= C.destroySev() ? 'destroyed' : i >= C.mortalSev() ? 'mortal' : `severity ${i}`);
-    const sev = hit.sev.map((p, i) => i).filter((i) => i > 0 && hit.sev[i] >= 0.005).map((i) => `${sevName(i)} ${pct(hit.sev[i])}`);
-    const where = Object.entries(hit.places || {}).sort((x, y) => y[1] - x[1]).filter(([, p]) => p >= 0.005).map(([l, p]) => `${(names[l] || l).toLowerCase()} ${pct(p)}`);
-    const rows = [];
-    rows.push(`If it lands untouched: ${sev.length ? `a wound: ${sev.join(', ')}` : 'no wound'}${where.length ? ` (at the ${where.join(', ')})` : ''}; bleeding ${hit.bleed.toFixed(1)}; ${hit.stamina.toFixed(1)} stamina; armor wear ${hit.wear.toFixed(1)}. A vital wound ${pct(hit.vital)}; ${f.down ? `kills ${pct(hit.kill)}` : `puts them down ${pct(hit.down)}${hit.collapse > 0.005 ? `, winds them to a collapse ${pct(hit.collapse)}` : ''}${hit.kill > 0.005 ? ` (kills ${pct(hit.kill)})` : ''}`}.`);
-    if (hit.through != null) rows.push(`Untouched, the point gets through the armor ${pct(hit.through)}; otherwise the armor turns it.`);
-    if (hit.margins && hit.margins.length) rows.push(`Its margin untouched: ${hit.margins[0].m} to ${hit.margins[hit.margins.length - 1].m}, ${marginMean(hit.margins).toFixed(1)} on average (more gets a point through armor, a vital wound, a gap).`);
-    if (f.spent) rows.push('Spent: you haven\'t the stamina, so it lands softer and is easier to meet.');
-    if (f.flank) rows.push(`Flanked: with a foe of theirs on the far side, ${t.name} defends at −${f.flank}.`);
-    for (const d of f.defences) {
-      const bits = [`${d.name}: stops it ${pct(d.odds)} (costs them ${d.ticks} ticks${d.stamina ? `, ${d.stamina} stamina${d.spent ? ', spent' : ''}` : ''})`];
-      if (d.absorb) bits.push(`a stopped blow still jars ${d.absorb} stamina out of them`);
-      if (d.through) bits.push(d.kind === 'block' ? `the power drives ${harmWords(d.through)} through the shield` : `${pct(d.carry)} of its force beats through (${harmWords(d.through)})`);
-      if (d.shieldBreak) bits.push(`the shield breaks ${pct(d.shieldBreak)}`);
-      rows.push(`${bits.join('; ')}. Against it: drops them ${pct(d.drop)}.`);
-    }
-    if (!f.defences.length) rows.push(f.down ? `${t.name} is down: no defence.` : `${t.name} has no defence against this blow.`);
-    rows.push('Not counted: feats that don\'t show, wards and illusions.');
-    return rows;
-  }
-
-
   // A wounded fighter's wounds, e.g. "torso 2, bleeding 2 (−4 stamina a beat); arms 1" (null when unhurt).
   function woundText(c) {
     const list = C.describeWounds(c).map((w) => `${w.text}${w.does ? ` (${w.does})` : ''}`);
@@ -352,37 +290,20 @@
       const a = chars[req.attacker];
       const what = req.hidden ? 'a blow you can\'t read' : req.decl.type === 'strike' ? req.decl.option.label : D.ACTIONS[req.decl.type].name;
       const prev = req.hidden ? null : blowPreview(enc, chars, req);
-      // What each choice risks (Combat.foresee from the attacker's side: the same dice): the defence's odds are the
-      // engine's own (req.options); if it fails, what the blow does to you after you have paid for it.
-      const f = !req.hidden && req.decl.type === 'strike' ? foreseeBlow(enc, chars, a.id, me.id, req.decl.option) : null;
-      const out = (d) => (d ? `${harmWords(d.failed)}${d.failed.drop >= 0.005 ? `, drops you ${pct(d.failed.drop)}` : ''}` : '');
-      const choice = (o) => {
-        const d = f ? f.defences.find((x) => x.kind === o.type) : null;
-        const held = d ? [d.absorb ? `still jars ${d.absorb} stamina` : null, d.through ? `${pct(d.carry)} beats through (${harmWords(d.through)})` : null, d.shieldBreak ? `shield breaks ${pct(d.shieldBreak)}` : null].filter(Boolean) : [];
-        const cost = `${o.ticks} ticks${o.stamina ? `, ${o.stamina} stamina${o.spent ? ' (spent)' : ''}` : ''}`;
-        return {
-          value: o.type, label: o.name, cost: `${o.ticks}t`, odds: o.odds != null ? pct(o.odds) : '?',
-          line: o.odds == null ? 'You can\'t read the blow' : `${o.stamina ? `${o.stamina} st · ` : ''}fails: ${d ? out(d) : prev ? prev.text : '?'}`,
-          hint: `${cost}${o.spent ? ': you haven\'t the stamina; it leaves you at 1 and the roll is harder' : ''}. ${o.odds != null ? `${pct(o.odds)} to stop it` : 'You can\'t read the blow'}${held.length ? ` (held: ${held.join('; ')})` : ''}.${d ? ` If it fails: ${out(d)}.` : ''}`,
-        };
-      };
-      const take = f ? `${harmWords(f.hit)}${f.hit.drop >= 0.005 ? `, drops you ${pct(f.hit.drop)}` : ''}` : prev ? prev.text : null;
       return {
-        title: `${a.name} → ${me.name}`, from: a.name, to: me.name, tag: what, sub: `${what}${take ? ` · if it lands: ${take}` : ''}`, ahead: ap,
-        choices: req.options.map(choice),
-        none: { label: 'Take it', note: 'keep the time', line: take ? `lands: ${take}` : null },
+        title: `${a.name} → ${me.name}`, from: a.name, to: me.name, tag: what, sub: `${what}${prev ? ` · if it lands: ${prev.text}` : ''}`, ahead: ap,
+        choices: req.options.map((o) => ({ value: o.type, label: o.name, cost: `${o.ticks}t`, odds: o.odds != null ? `${Math.round(o.odds * 100)}%` : '?',
+          hint: `${o.stamina ? `${o.stamina} stamina${o.spent ? ' (spent: you haven\'t it; it leaves you at 1 and the roll is harder)' : ''}. ` : ''}${o.odds != null ? `${Math.round(o.odds * 100)}% to stop it.` : 'You can\'t read the blow.'}` })),
+        none: { label: 'Take it', note: 'keep the time' },
       };
     }
     if (req.kind === 'cover') {
       const a = chars[req.attacker], t = chars[req.target];
       const o = req.options[0];
-      // What gets through to them if the cover fails (or is not tried): the blow, untouched.
-      const f = !o.hidden && req.decl && req.decl.type === 'strike' ? foreseeBlow(enc, chars, a.id, t.id, req.decl.option) : null;
-      const lands = f ? `${harmWords(f.hit)}${f.hit.drop >= 0.005 ? `, drops ${t.name} ${pct(f.hit.drop)}` : ''}` : null;
       return {
         title: `${me.name} covers ${t.name}`, from: me.name, to: t.name, sub: `${a.name} swings at ${t.name}, who isn't defending: block it for them with your shield (−${o.penalty != null ? o.penalty : G.CONFIG.defense.cover.penalty})`, ahead: ap,
-        choices: [{ value: 'cover', label: 'Cover', cost: `${o.ticks}t`, odds: o.odds != null ? pct(o.odds) : '?', line: `${o.stamina} st${lands ? ` · fails: ${lands}` : ''}`, hint: `${o.ticks} ticks, ${o.stamina} stamina; the blow lands on your shield${o.odds != null ? ` ${pct(o.odds)} of the time` : ''}.${lands ? ` If it fails: ${lands}.` : ''}` }],
-        none: { label: 'Let it land', note: 'keep the time', line: lands ? `${t.name} takes ${lands}` : null },
+        choices: [{ value: 'cover', label: 'Cover', cost: `${o.ticks}t`, odds: o.odds != null ? `${Math.round(o.odds * 100)}%` : '?', hint: `${o.stamina} stamina; the blow lands on your shield.` }],
+        none: { label: 'Let it land', note: 'keep the time' },
       };
     }
     const t = chars[req.target];
@@ -390,11 +311,7 @@
     const sub = req.why === 'riposte' ? `You parried ${t.name}: answer with a blow they may still defend.` : req.why === 'cleave' ? `Your blow dropped its foe: carry it on into ${t.name}, free.` : `${t.name} ${why} ${me.name}'s reach. A hit stops them.`;
     return {
       title: `${me.name} → ${t.name}`, from: me.name, to: t.name, tag: { closes: 'closing in', leaves: 'leaving', moves: 'moving', riposte: 'riposte', cleave: 'cleave' }[req.why] || 'leaving', sub, ahead: ap,
-      choices: req.options.map((o) => {
-        const f = foreseeBlow(enc, chars, req.actor, req.target, o);
-        const p = f ? null : blowPreview(enc, chars, { decl: { actor: req.actor, target: req.target, type: 'strike', option: o } });
-        return { value: o, label: o.label, cost: `${o.ticks}t`, odds: f ? pct(f.lands) : '', line: f ? `${harmWords(f.hit)} · ${f.down ? 'kills' : 'drops'} ${pct(f.down ? f.kill : f.drop)}` : p ? p.text : null, hint: f ? oddsBreakdown(f, t).join(' ') : p ? p.text : '' };
-      }),
+      choices: req.options.map((o) => { const p = blowPreview(enc, chars, { decl: { actor: req.actor, target: req.target, type: 'strike', option: o } }); return { value: o, label: o.label, cost: `${o.ticks}t`, odds: '', hint: p ? p.text : '' }; }),
       none: { label: 'Let go', note: 'keep the time' },
     };
   }
@@ -406,8 +323,8 @@
       const done = (v) => { closeModal(); resolve(v); };
       const box = h('div', { class: 'modal info-pop', role: 'dialog', 'aria-modal': 'true', onclick: (e) => e.stopPropagation() },
         h('span', { class: 'label' }, `Reaction · ${m.ahead} ticks ahead`), h('h2', null, m.title), h('p', { class: 'small muted' }, m.sub),
-        h('div', { class: 'stack tight' }, m.choices.map((c) => h('button', { class: 'act', title: c.hint || null, onclick: () => done(c.value) }, h('span', null, c.label), h('span', { class: 'small muted num' }, `${c.cost}${c.odds ? ` · ${c.odds}` : ''}`), c.line ? h('span', { class: 'small react-line' }, c.line) : null)),
-          h('button', { class: 'act', onclick: () => done(null) }, h('span', null, m.none.label), h('span', { class: 'small muted' }, m.none.note), m.none.line ? h('span', { class: 'small react-line' }, m.none.line) : null)));
+        h('div', { class: 'stack tight' }, m.choices.map((c) => h('button', { class: 'act', title: c.hint || null, onclick: () => done(c.value) }, h('span', null, c.label), h('span', { class: 'small muted num' }, `${c.cost}${c.odds ? ` · ${c.odds}` : ''}`))),
+          h('button', { class: 'act', onclick: () => done(null) }, h('span', null, m.none.label), h('span', { class: 'small muted' }, m.none.note))));
       const root = document.getElementById('modal-root');
       root.innerHTML = '';
       root.appendChild(h('div', { class: 'modal-backdrop' }, box));
@@ -1219,8 +1136,6 @@
       },
       h('span', { class: 'nm' }, c.name),
       h('span', { class: 'sub num' }, `${c.stamina}/${max}`, enc.clock && enc.clock[id] != null ? ` · +${Combat.ahead(enc, id)}` : ''),
-      downText(enc, c) ? h('span', { class: 'sub down-note' }, downText(enc, c)) : null,
-      woundText(c) ? h('span', { class: 'sub wound-note num' }, woundText(c)) : null,
       bar(c.stamina, max));
     }));
   }
@@ -1363,5 +1278,5 @@
 
   UI.Views.battle = view;
   // The pieces the game's own battle screen (src/ui/game/screens/battle.js) reuses.
-  UI.Views.battleParts = { barPalette, slotName, bui, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, autoAim, foreseeBlow, oddsText, woundText, downText, TILE_GLYPH };
+  UI.Views.battleParts = { barPalette, slotName, bui, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, autoAim, woundText, downText, TILE_GLYPH };
 })(globalThis.BBB);

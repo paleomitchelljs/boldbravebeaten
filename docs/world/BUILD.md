@@ -1,7 +1,7 @@
 # World build
 
 Goals: `docs/GOALS.md` "World". Open items: `docs/ISSUES.md`. Full step text to 2026-12-12:
-`archive/docs/plans-2026-12-12/world-PLAN.md`.
+world-PLAN.md (git history).
 
 ## Done
 | Phase | What | When | Reference |

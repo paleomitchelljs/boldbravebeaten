@@ -30,13 +30,13 @@
     delete it.magical;
   }
 
-  // Four hit locations (archive/docs/melee/OVERHAUL.md step A): an armor piece's hands are its arms, its feet its legs.
+  // Four hit locations (OVERHAUL.md (git history) step A): an armor piece's hands are its arms, its feet its legs.
   const FOLD = { hands: 'arms', feet: 'legs' };
   function foldCovers(it) {
     if (it && it.kind === 'armor' && Array.isArray(it.covers)) it.covers = [...new Set(it.covers.map((l) => FOLD[l] || l))];
   }
 
-  // An encounter saved with rounds and AP (before version 9: archive/docs/melee/OVERHAUL.md step F) goes onto the clock where everyone
+  // An encounter saved with rounds and AP (before version 9: OVERHAUL.md (git history) step F) goes onto the clock where everyone
   // stands: the old round's state dropped, phase 'setup' so the clock starts afresh (the game starts it by itself).
   function toClock(enc) {
     if (!enc || enc.clock) return enc;
