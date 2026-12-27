@@ -111,7 +111,7 @@
     c.stamina = C.maxStamina(c);
     c.status = Object.assign(C.freshStatus(), { dead: c.status.dead });
     C.updateCondition(c);
-    if (cost && service && service.faction) G.Factions.change(world, service.faction, 0.5, null, true);
+    if (cost && service && service.faction) { G.Factions.meet(world, service.faction); G.Factions.change(world, service.faction, 0.5, null, true); }
     W.logLine(world, `The healer tends ${c.name}${cost ? ` (${cost} gold)` : ''}.`, 'info');
     return { ok: true, cost };
   }

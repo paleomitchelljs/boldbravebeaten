@@ -99,11 +99,11 @@ test('after the fight: a dying body lives only if a friend standing mends the wo
   assert.ok(x.a.status.dead, 'no one standing: dies');
 });
 
-test('the giant: one landed club blow is mortal or worse on a plate knight of any level', () => {
+test('the giant: one landed club blow (plain or Powerful) is mortal or worse on a plate knight of any level', () => {
   const g = mon('hillGiant');
   for (const lvl of [1, 10]) {
     const k = mk('knight', { level: lvl });
-    for (const o of strikes(g).filter((x) => !x.unarmed && !x.ranged)) {
+    for (const o of strikes(g).filter((x) => !x.unarmed && !x.ranged && x.mode !== 'quick')) {
       const h = Combat.computeHit(g, k, o, { margins: Combat.marginsUndefended(g, k, o, null) });
       assert.ok(sevAt(h, 4) > 0.99, `${o.label} on a level-${lvl} knight: mortal ${sevAt(h, 4)}`);
       assert.ok(h.downP > 0.99);

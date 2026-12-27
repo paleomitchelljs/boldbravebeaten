@@ -59,12 +59,12 @@
     },
 
     // PROVISIONAL (the tuning plan's ruling R8, the user, 2026-11-11; sim/FINDINGS.md "Re-tuned on the new rules"): the
-    // swing's setting. A swung edge or head (a weapon's swing, two-handed or power blow; not a fist, a bash or a natural
+    // swing's setting. A swung edge or head (a weapon's swing, two-handed swing or Powerful blow; not a fist, a bash or a natural
     // weapon) that drops its target, or passes it (dodged, or the target already down when it lands), carries on into
     // one more foe within the blow's reach and beside the first (a square away), at `force` of its damage and punch
-    // (`heavy` for a two-handed or power blow). That foe defends against it as against any blow; it costs nothing more
+    // (`heavy` for a two-handed swing or Powerful blow). That foe defends against it as against any blow; it costs nothing more
     // and carries no further. null: off.
-    sweep: { force: 0.5, heavy: 0.75, motions: ['swing', 'twoHanded', 'power'] },
+    sweep: { force: 0.5, heavy: 0.75, motions: ['swing', 'twoHanded'] },
     // PROVISIONAL (PLAN-tuning.md (git history) step 9; the Reaper capstone, PROPOSALS.md (git history) 3.2 "a swing at every foe in reach"): the
     // Whirlwind feat adds to every swung edge or head of a two-handed weapon (a swing or two-handed blow, not a power
     // blow) a Whirlwind option at `ticks` times its ticks and `stamina` times its stamina: the blow lands as
@@ -88,7 +88,7 @@
     //             is data.js's (`lead` on a motion or an action; a bow's draw; a Strong spell's gathering). A committed
     //             fighter can be struck, shoved or stepped away from; knocked down, grappled, disarmed or put down,
     //             the action is spoiled (Combat.spoil).
-    //   exposes   a power blow, a drawn bow and a Strong spell leave the fighter unable to block or parry while
+    //   exposes   a Powerful blow, a drawn bow and a Strong spell leave the fighter unable to block or parry while
     //             they are committed (the lead)
     //   overreach a fighter whose clock is more than this many ticks past now can't react: a block, parry, dodge,
     //             cover, riposte or opportunity strike adds its ticks to the reactor's clock
@@ -109,7 +109,7 @@
       quick: { quick_thrust: 1, quick_parry: 1, quick_block: 1, quick_dodge: 1, quick_hands: 1, heavy_tempo: 2, quick_casting: 1, quick_draw: 1 },
       stretch: 5,
       min: 1,
-      exposes: { motions: ['power'], bows: true, strongSpells: true, guards: ['block', 'parry'] },
+      exposes: { modes: ['power'], bows: true, strongSpells: true, guards: ['block', 'parry'] },
       overreach: 10,
       beat: 14,
       surprise: 10,
@@ -127,10 +127,23 @@
     moveSpdDivisor: 4,
 
     // ---- Damage (Specifics) ----------------------------------------------
-    motionMultiplier: { thrust: 1.0, swing: 1.0, twoHanded: 1.3, power: 1.6 },
-    heavyMultiplierAdjust: { thrust: -0.2, swing: 0, twoHanded: 0.2, power: 0.2 },
+    // twoHanded: a swing with both hands on the weapon (a two-handed weapon, or a hand-and-a-half one with the off hand
+    // free): the Swing button takes it by itself.
+    motionMultiplier: { thrust: 1.0, swing: 1.0, twoHanded: 1.3 },
+    heavyMultiplierAdjust: { thrust: -0.2, swing: 0, twoHanded: 0.2 },
     // Slashing→blunt conversion by motion (Specifics)
-    conversion: { thrust: 0.2, swing: 0.33, twoHanded: 0.5, power: 0.66 },
+    conversion: { thrust: 0.2, swing: 0.33, twoHanded: 0.5 },
+    // PROVISIONAL (the user, 2026-12-25: two blows, Thrust and Swing, each Quick, plain or Powerful; best guess, not
+    // tuned): a mode scales a thrust's or swing's damage by type (blunt gains most from effort, a point least), its
+    // ticks and stamina (base, before speed and strain), its lead (quick: none, it happens now; power: + leadAdd of the
+    // ticks, and block and parry stay shut till it lands: clock.exposes), the defender's roll (attack: + is harder to
+    // meet), slashing's conversion to blunt, and a point's punch through armor (× damage.P). Power Swing (the feat)
+    // makes a Powerful blow's stamina `featStamina`. Shoot and fists have no mode.
+    blowModes: {
+      quick: { name: 'Quick', ticks: 0.6, stamina: 0.7, lead: 0, attack: 1, conversion: 0.5, damage: { P: 0.9, S: 0.75, B: 0.5 } },
+      normal: { name: '', ticks: 1, stamina: 1, attack: 0, conversion: 1, damage: { P: 1, S: 1, B: 1 } },
+      power: { name: 'Powerful', ticks: 1.5, stamina: 2, featStamina: 1.4, leadAdd: 0.2, attack: -1, conversion: 1.3, damage: { P: 1.1, S: 1.3, B: 1.6 } },
+    },
     // STR bonus: +floor((STR − 5)/2) to the main damage type
     strBonusPivot: 5,
     strBonusDivisor: 2,
@@ -639,7 +652,7 @@
       opposed: true,
       typicalAttacker: 2, // the AI's guess when it can't see who will attack
       offhandBonus: 1, // a parrying dagger is made to catch a blade
-      // PROVISIONAL (the user's call): a power blow can't be parried, only dodged or blocked.
+      // PROVISIONAL (the user's call): a Powerful swing can't be parried, only dodged or blocked (a Powerful thrust can: a point is turned aside with little force).
       noParryVsPower: true,
       // PROVISIONAL (the user's magic items: a shield that "can be used to block spells"): an ordinary shield can't
       // block a spell bolt, only dodge it; a shield enchanted with blockSpells can. (Before: any shield stopped a
@@ -667,9 +680,9 @@
       // PROVISIONAL (the user's idea): a parried swing whose force beats the parrying weapon's carries through,
       // weakened: share × (force − mine) / force of each face lands (rounded down). A parried thrust is stopped:
       // turning a point aside takes little force. motions: which blows can carry through a parry.
-      parryCarry: { share: 1, motions: ['swing', 'twoHanded', 'power', 'unarmed'] },
-      // Heavier motions are harder to parry/dodge
-      motionPenalty: { thrust: 0, swing: 0, twoHanded: 1, power: 2, unarmed: 0, maneuver: 0 },
+      parryCarry: { share: 1, motions: ['swing', 'twoHanded', 'unarmed'] },
+      // Heavier motions are harder to parry/dodge (a blow's mode adds blowModes.attack)
+      motionPenalty: { thrust: 0, swing: 0, twoHanded: 1, unarmed: 0, maneuver: 0 },
       // PROVISIONAL: a successful parry or dodge negates the strike fully
       parryNegates: 1.0,
       dodgeNegates: 1.0,
@@ -692,9 +705,9 @@
     // ---- Shields ----------------------------------------------------------
     // PROVISIONAL: wear per block is multiplied by this (fewer hits before a shield fails).
     shieldWearScale: 2,
-    // PROVISIONAL: a blocked power attack pushes through: force above the shield's break
+    // PROVISIONAL: a blocked Powerful blow pushes through: force above the shield's break
     // threshold reaches the bearer as blunt damage.
-    powerMotions: ['power'],
+    powerModes: ['power'],
     powerPushThrough: true,
     // PROVISIONAL: a blocked power attack breaks the shield outright when the weapon is at
     // least as hard as the shield (materials.yaml hardness), unless the shield's craft is unbreakable
@@ -813,11 +826,12 @@
 
   // Every PROVISIONAL choice, shown on the Rules tab so nothing is hidden.
   CONFIG.provisional = [
+    'Two blows, three modes (the user, 2026-12-25; best guess, untuned): Thrust and Swing, each Quick, plain or Powerful (CONFIG.blowModes). Quick: ×0.6 ticks, ×0.7 stamina, no lead, +1 to the attack\'s side of the contest, damage P ×0.9, S ×0.75, B ×0.5. Powerful: ×1.5 ticks, ×2 stamina (×1.4 with Power Swing), +20% lead with block and parry shut, −1, damage P ×1.1, S ×1.3, B ×1.6, pushes through a block. The power swing as a blow of its own is gone; a two-handed swing is the Swing of a weapon held in both hands. Ready: a wait with a blow set, struck free of asking at the first foe to step into reach, till the next beat.',
     'XP (R25; rules.yaml game.xpBase, xpShare; Claude 2026-12-19 on FEATS-AUDIT.md (git history) §5, to review): xpBase 200 (was 60; levels came fast, sim/FINDINGS.md); a party above three heroes splits XP, each 3 ÷ size of it (was the full amount at any size).',
     'Cold (World 5.2; rules.yaml game.cold; Claude 2026-12-19 on the plan\'s default, to review): a place\'s or ground\'s cold, less worn warmth (fur cloak, hood, mittens: 1 each; padding 1; mail or plate −1), adds 1/16 of fresh stamina an hour a point to weariness. Weariness only (its cap, a long rest cures): never a wound, no recovery ticks. Ice warrens and court 2, the Hold 1, snow and ice ground 1.',
     'The clock (OVERHAUL.md (git history) step F, the user, 2026-11-14: straight to the clock): no rounds, turns or AP. Every fighter has a clock in ticks; whoever\'s clock is lowest takes one action and its ticks go on their clock. Ties: higher SPD, gear\'s init, then a d10 rolled once at the start. A side caught off guard starts CONFIG.clock.surprise (10) ticks late (an ambusher doubles it). Waiting is an action: until the next thing happens (another\'s action, a blow landing, a beat), just after a named fighter has acted, or by n ticks; a waiting fighter can react.',
-    'Costs in ticks (step F): a one-handed swing at SPD 5 is 10 ticks. Base ticks (data.js): thrust 5, swing 10, two-handed 15, power 15, parry and dodge 5, a block by the shield (buckler 2.5, round and heater 5, tower 10), kick 5, punch 2.5; a bow\'s shot its shootTicks (shortbow 8, longbow 15). × the weapon\'s speed and strain × the SPD factor (3 + 2.5) / (3 + SPD/2) × gear\'s costMult ÷ a body\'s tempo, − Quick feats (a tick a rank; Heavy Tempo 2), + armor, gear, conditions (slowed +2), webs (3 a layer), an arm wound; then fatigue (+20% below half stamina, +40% below a quarter); rounded once.',
-    'Lead and recovery (step F): an action\'s ticks are split, `lead` before it takes effect: a thrust, a kick, a punch or a shove none; a swing 30%, a two-handed swing 40%, a power blow 50%, a bow its draw (shortbow 3, longbow 5), a cast 20%, a Strong (gathered) spell 50% and 2.5 ticks dearer, a bandage or standing up 50%. Committed, a fighter can be struck, shoved or stepped away from; knocked down, grappled, disarmed or put down, the action is spoiled. A power blow, a drawn bow and a gathered spell leave the fighter unable to block or parry until they land.',
+    'Costs in ticks (step F): a one-handed swing at SPD 5 is 10 ticks. Base ticks (data.js): thrust 5, swing 10, two-handed 15 (× the blow\'s mode: CONFIG.blowModes), parry and dodge 5, a block by the shield (buckler 2.5, round and heater 5, tower 10), kick 5, punch 2.5; a bow\'s shot its shootTicks (shortbow 8, longbow 15). × the weapon\'s speed and strain × the SPD factor (3 + 2.5) / (3 + SPD/2) × gear\'s costMult ÷ a body\'s tempo, − Quick feats (a tick a rank; Heavy Tempo 2), + armor, gear, conditions (slowed +2), webs (3 a layer), an arm wound; then fatigue (+20% below half stamina, +40% below a quarter); rounded once.',
+    'Lead and recovery (step F): an action\'s ticks are split, `lead` before it takes effect: a thrust, a kick, a punch or a shove none; a swing 30%, a two-handed swing 40% (a Quick blow none, a Powerful one 20% more), a bow its draw (shortbow 3, longbow 5), a cast 20%, a Strong (gathered) spell 50% and 2.5 ticks dearer, a bandage or standing up 50%. Committed, a fighter can be struck, shoved or stepped away from; knocked down, grappled, disarmed or put down, the action is spoiled. A Powerful blow, a drawn bow and a gathered spell leave the fighter unable to block or parry until they land.',
     'Rebound (step F, from the user\'s 2026-11-03 ruling): a blow blocked puts a third of its ticks on the attacker\'s clock, one parried a sixth (Beat: another sixth a rank). A dodge costs the attacker nothing.',
     'The beat (step F): every CONFIG.clock.beat ticks the timeline runs what happened each round: bleeding, a torso wound\'s drain, regeneration, conditions\' harm and durations (in beats), regrowth, weariness, a collapse running its course, hold upkeep, webs loosening, terrain\'s harm, Delayed spells breaking, conjured things fading, traps resetting, auras, groups joining and the getting-away check. TUNED: 14, started at 20 as the plan said: a round\'s AP was about 14 ticks of actions, so 14 keeps every per-round number at the rate per action it was tuned at (at 20 heroes ran out of breath; F-report.md (git history)). Durations kept their numbers (a 3-round condition lasts 3 beats).',
     'Command (step F): a friend within 4 acts CONFIG.clock.command (3) ticks sooner (never before now). Stunned: 5 ticks on the clock at once. A summons or a raised body comes onto the clock 10 ticks after it appears.',
@@ -834,7 +848,7 @@
     'Monsters\' CON (step E): every CON above 10 was cut to 10; big bodies keep their size (wound boxes and severity × size), hides their armor; the rest was padding. Small animals have a size under 1 (rat 0.5, dusk bat and fae drake 0.4, fire sprite 0.5). Regrowth mends a severity step a round; a constrictor\'s squeeze is a point of harm.',
     'Whirlwind (PLAN-tuning.md (git history) step 9, PROPOSALS.md (git history) 3.2): the Reaper capstone. A two-handed weapon\'s swung edge or head gains a Whirlwind option at the same ticks and 1.5 times the stamina that strikes every foe the blow reaches, the others at three quarters of its force, each defending for itself (CONFIG.whirlwind; null: the feat does nothing). The numbers are first guesses; sim/feats.js and a swarm crawl are the check.',
     'Standing orders for reactions (PLAN-tuning.md (git history) step 8, src/game/orders.js, rules.yaml game.orders): each hero blocks with a shield, parries thrusts, dodges when unarmored and takes a free blow at a foe passing, and the player is asked only for a blow whose chance of dropping that hero is 10% or more. Heroes can be set to be asked every time or never.',
-    'The swing\'s setting (PLAN-tuning.md (git history) R8, step 6): a swung edge or head that drops its target, or passes it (dodged, or the target already down), carries on into one more foe in its reach beside the first, at half force (three quarters for a two-handed or power blow); that foe defends as against any blow (CONFIG.sweep).',
+    'The swing\'s setting (PLAN-tuning.md (git history) R8, step 6): a swung edge or head that drops its target, or passes it (dodged, or the target already down), carries on into one more foe in its reach beside the first, at half force (three quarters for a two-handed swing or Powerful blow); that foe defends as against any blow (CONFIG.sweep).',
     'Aiming at what can still be covered (PLAN-tuning.md (git history) R6, step 4): against a defender who can still react (standing, free, aware) and defends, a blow aimed at the head costs 5 off the contest (rules.yaml locations.aim.guarded; arms and legs 1, the torso 0); against one prone, collapsed, held, caught off guard, not seeing the blow, or not defending, 3 (locations.aim.penalty; TUNED in step A from 2, when an aimed blow stopped missing its place: the head was 35% of located blows in sim/duels.js, now 21%). A thrust is one less either way. The AI sees the body and the clock (step F): a foe too far ahead to react is open; before step F it guessed a foe spent from an average pool less what it has watched it spend this round. The command panel shows the aimed place, its cost and why under the Aim menu.',
     'Head cover (PLAN-tuning.md (git history) R7, step 4): the foe templates (foes.yaml) wear half or partial armor with head cover of the same type (rules.yaml locations.coverage halfHead, partialHead), as do the humanoid monsters of level 2 and up that wear armor (goblins, goblin archers, the orc centurion and emissary, the kobold high shaman, the sarnak knight); Cyrus\'s gambeson has a padded cap. The kits already gave full padded armor, the head included. Magic items and loot tables are untouched; the clockwork gnome (a construct) is left as it is.',
     'Blunt on bare skin (PLAN-tuning.md (git history) R5, step 3): blunt that lands on a location with no armor breaks bone from 3 (CONFIG.impact.crushBare; armored, still crushAt 8): a point of a crushing wound per 2 over. An untrained punch or kick still only winds (the user, 2026-11-10).',
@@ -870,11 +884,11 @@
     'Preps (the user, 2026-12-10; docs/magic/OVERHAUL.md M3): no spell points, no slots. A prep is one casting made out of a fight from components (tier I 10 min, II 20, III 40, IV 60, cut by school feats, gear and a familiar), carried and cast only by its maker; a finer component standing in adds its boost (+magnitude, +beats). Backlash: d10 + Control against tier × 2. Overchannel casts an unprepped known spell for 2 harm a tier. Monsters carry preps by tier (I 3, II 2, III 1, IV 1) or as monsters.yaml says (M5).',
     'Time in a dungeon (the user, 2026-10-28): a step is 10 seconds and sneaking 20 (seeing the whole temple by the shortest route takes 2.8 h, walking every square about 12, tools/pace.js; a thorough exploration with searches should come close to a 16-hour day), a search 10 minutes. Every 20 minutes there is a 35% chance of drawing from the place\'s wandering table; loud things (forcing, a fight, a trap) count as extra minutes; a sneaking party can let wanderers pass on a stealth check.',
     'Quick feats (Quick Thrust, Parry, Block, Dodge, Hands, Heavy Tempo, Quick Casting) take a share off every such action: half at the top rank (Quick Thrust I–III: −1/6, −1/3, −1/2; Quick Parry I–II: −1/4, −1/2).',
-    'Reactions (step F): defences are not declared ahead. When a blow comes, the target may block, parry or dodge, its ticks going on their clock on the spot (shown with the odds). A fighter whose clock is more than CONFIG.clock.overreach (10) ticks past now can\'t react: its armor takes the blow. A fighter committed to a power blow, a drawn bow or a gathered spell can\'t block or parry until it lands.',
+    'Reactions (step F): defences are not declared ahead. When a blow comes, the target may block, parry or dodge, its ticks going on their clock on the spot (shown with the odds). A fighter whose clock is more than CONFIG.clock.overreach (10) ticks past now can\'t react: its armor takes the blow. A fighter committed to a Powerful blow, a drawn bow or a gathered spell can\'t block or parry until it lands.',
     'Ground on the map (for the temple, 2026-10-24): map letters with a fixed meaning (rules.yaml game.ground): grass and rubble to walk on, deep water no one can walk through (fliers cross it; it stops neither sight, missiles nor reach), shallow water that costs an extra square, plank bridges over the water. A fight on the map keeps its water. A well can be a one-way drop.',
     'Fights draw in their neighbours (for the open courtyard, 2026-10-24): when a fight starts on the map, every other group that is awake, within game.joinDistance (6) squares of the party or of the group it fights (with a clear line), and inside the slice the fight is played on joins it from where it stood. Sleepers sleep on. Beating them settles their squares too. Not simulated: set for the courtyard, to be tried in play.',
     'Opportunity strikes (the user\'s rulings, 2026-10-24 and 2026-11-02): coming up to the edge of a foe\'s melee reach is free; a foe may strike at a mover who steps from there to closer still, leaves its reach, or takes a second step within it in one move that brings them no closer (one guarded step is free). Once per foe per move, its ticks on the foe\'s clock; a hit stops the mover at the square they stepped from (AP for squares not walked is refunded). So two swordsmen meet at thrust range (2) and the one who steps in strikes first; closing from there to arm\'s length (1) provokes; a spearman holds a swordsman at 3, and each step nearer provokes again; nobody can step inside a dagger\'s or a fist\'s reach of 1, so coming up to one is free.',
-    'Points against armor (the user\'s call; reworked in OVERHAUL.md (git history) step A): punch = the mass behind the point (two hands ×1.5; a swung beak or spikes, the head\'s mass × the haft × 2.5) × the motion × (1 + 0.1 × STR bonus); a dagger 0.9, a rondel 1.4, a rapier 1.1 (its flexible blade bends past 1.2), a longsword 1.4, a spear 1.7, a greatsword thrust 3.75, a heavy spear 3.9, a warhammer beak 4 (5.2 two-handed, 6.4 a power blow); arrows by the bow (shortbow 0.8, longbow 1.8) × the head (bodkin 1.5, broadhead 0.7). Resistance: padded 0.75, leather 1, mail 1.3, plate 5 (× material and origin protection: bronze 0.85, steel 1.5, dwarven 1.2). A point gets through when punch ÷ resist + 0.13 × the blow\'s margin (+ Find the Gap 2, Spot Weakness 1, a prone target 3, a half-sword thrust 3) reaches 1, and the piercing past the P mitigation then goes in whole; otherwise the armor turns it (half its piercing as blunt, the weapon wears hard). A pinned body: always through, past the mitigation; a paralyzed one: always through, the mitigation still counting. So a rapier needs no margin against padding or leather and 2 against iron mail; a longsword none against iron mail, 2 against steel; a level-1 spear 7 against steel plate.',
+    'Points against armor (the user\'s call; reworked in OVERHAUL.md (git history) step A): punch = the mass behind the point (two hands ×1.5; a swung beak or spikes, the head\'s mass × the haft × 2.5) × the motion × (1 + 0.1 × STR bonus); a dagger 0.9, a rondel 1.4, a rapier 1.1 (its flexible blade bends past 1.2), a longsword 1.4, a spear 1.7, a greatsword thrust 3.75, a heavy spear 3.9, a warhammer beak 4 (5.2 two-handed, 6.4 a Powerful blow); arrows by the bow (shortbow 0.8, longbow 1.8) × the head (bodkin 1.5, broadhead 0.7). Resistance: padded 0.75, leather 1, mail 1.3, plate 5 (× material and origin protection: bronze 0.85, steel 1.5, dwarven 1.2). A point gets through when punch ÷ resist + 0.13 × the blow\'s margin (+ Find the Gap 2, Spot Weakness 1, a prone target 3, a half-sword thrust 3) reaches 1, and the piercing past the P mitigation then goes in whole; otherwise the armor turns it (half its piercing as blunt, the weapon wears hard). A pinned body: always through, past the mitigation; a paralyzed one: always through, the mitigation still counting. So a rapier needs no margin against padding or leather and 2 against iron mail; a longsword none against iron mail, 2 against steel; a level-1 spear 7 against steel plate.',
     'The user\'s armor research (2026-10-20): flexible mail passes 1.5× as much of a cut\'s leftover force as blunt (armor.yaml transmit), so a greatsword power cut breaks bones through it; padding and leather stop a cut unless it carries massive momentum: slashing left after their mitigation beyond 8 (× protection) cuts through (armor.yaml cutThrough); hardened steel protects ×1.5 (was 1.25). Padding is assumed under mail and plate (one piece, no layering).',
     'Plate spreads a blow it turns (the user\'s call): half of the blunt left after its mitigation from a cut or a point (converted cuts, turned points) never reaches stamina; a crushing blow (a mace, a hammer, a club, a fist) carries as before (armor.yaml dissipate {glancing: 0.5, crushing: 0}; less as the plate wears). Spreading crushing blows too left maces 2–13% against plate in the weapon sweep (sim/FINDINGS.md).',
     'Armor wear per hit is a third of (blunt + converted slashing); armor keeps at least 75% of its mitigation until destroyed.',
@@ -903,7 +917,7 @@
     'Monsters (draft): natural weapons are always ready and can\'t be dropped; natural armor can\'t be looted. Traits: knockdown bites, pack bonus (+1 damage per packmate beside the target), venom (Poisoned: up to 2 points of harm a round for 3 rounds, no more than the wound\'s severity; bandages don\'t stop it), rust (corrodes metal armor and shields), displacement (each attack first rolls a d10 to find the real creature: arrows miss on 1–5, blows on 1–2), springy chitin (a blow that lands costs the attacker 3 stamina), sticky webs (each layer adds 3 ticks and 3 stamina to every action, up to two layers; one layer comes loose each round; tear free with d10 + ⌊STR/2⌋ ≥ 8, or burn them), shield-crushing blows, regeneration (unless burned), tireless (undead and constructs: no stamina, blunt breaks the frame, no bleeding, shock or venom), finishes (the AI strikes foes that are down: beasts that feed, the cruel, the undead), resistances (skeletons: no piercing, half slashing), nimble, slippery, leaping, and boss multipliers on AP and stamina.',
     'Magic feat tiers count feats across all four magic sub-trees (otherwise Casting and Fire Affinity can never pass rank I).',
     'Plate: +1 stamina per action and −9 regeneration a round (Specifics: +2 and −4, before the ×3 was folded in), tuned in the arena.',
-    'Defense checks: parry and dodge are opposed rolls: defender d10 + Training + ⌊(DEX + SPD)/4⌋ (armor lowers both) against attacker d10 + ⌊(STR + SPD)/4⌋, +1 for a two-handed swing, +2 for a power swing. Ties go to the defender. A power blow can\'t be parried, only dodged or blocked. Blocks: see above.',
+    'Defense checks: parry and dodge are opposed rolls: defender d10 + Training + ⌊(DEX + SPD)/4⌋ (armor lowers both) against attacker d10 + ⌊(STR + SPD)/4⌋, +1 for a two-handed swing, +2 for a power swing. Ties go to the defender. A Powerful blow can\'t be parried, only dodged or blocked. Blocks: see above.',
     'Block, parry and dodge differ in kind (the user, 2026-11-03). Block: the best odds (the shield\'s size), and the blow rebounds: the attacker\'s clock takes a third of the blow\'s ticks (CONFIG.clock.rebound). Parry: no shield, so worse odds, by leverage: + 3 × x / (1 + |x|), rounded, x = log2(my weapon\'s best blow ÷ the blow\'s force), 0 between equal weapons, toward +3 (a heater\'s worth) as mine outweighs the blow, toward −3 as it is outweighed (this replaces the force term); the blow rebounds a sixth of its ticks (Beat, a new feat: another sixth per rank); and a successful parry opens a riposte, a blow of the parrying weapon at once for its ticks, which the attacker may defend (the Riposte feat makes it cost none; before, only the feat, a free undefended thrust). Dodge: melee blows only (no arrows or bolts), pays the armor\'s SPD and DEX penalties again (−2 dropped), negates the blow and costs the attacker nothing.',
     'Parrying dagger: held in the off hand (no shield, no two-handed weapon). It stabs (off-hand thrust) and gives an Off-hand parry (2.5 ticks, +1 to the roll) that meets thrusts only.',
     'A successful parry or dodge negates the strike\'s damage completely (a parry still costs stamina, see blocks).',

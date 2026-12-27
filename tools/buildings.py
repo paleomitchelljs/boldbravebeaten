@@ -11,9 +11,13 @@
 # wall's height: the picture covers d+2 rows, the roof above and the front wall below, as the map's squares do.
 # Doors: `single` (one square, the halves of the kit's two doorway pieces), `double` (both), `none`; a closed door from DOORS fills the opening. A kit's `roof` (a kit folder) takes the roof pieces from another kit. Windows are
 # painted on the front wall by the kit's style (`slit`, `arch`, `none`: the kit's own). City walls: `wall_h_l|m|r` (a run's west end, middle,
-# east end: the walk over a two-square face) and `wall_v_n|m` (a north-south run's north end and middle: the walk).
+# east end: the walk over a two-square face) and `wall_v_n|m` (a north-south run's north end and middle: the walk). A kit with a
+# `wallset` (a PixelLab cliff set of its wall) has them cut from that instead, with corners, a gate arch, towers and a keep
+# (tools/wallcut.py). A sprite with a `picture` is one PixelLab picture of the whole building (tools/housepic.py).
 import json, os, re, sys
 from PIL import Image, ImageDraw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import housepic, wallcut
 
 CELL, LIFT, FX, FY = 64, 128, 19, 163          # square size, wall height, floor origin on a piece's canvas
 # Piece indices (the kit's placement rules).
@@ -224,11 +228,7 @@ def building(kit, w, d, door, variant=0, storeys=1):
         out.paste(Image.new('RGBA', (out.width, base - h1)), (0, 0))
     if variant: roof = tone(roof, *TONES[variant % len(TONES)])
     out.alpha_composite(roof)
-    # Its shadow on the street at its foot.
-    sh = Image.new('RGBA', out.size); sd = ImageDraw.Draw(sh)
-    for i in range(7): sd.line([MX + 2, fb + i, MX + w * CELL - 3, fb + i], fill=(0, 0, 0, int(70 * (1 - i / 7))))
-    sh.alpha_composite(out)
-    return sh, MX, fb    # the footprint's left edge and bottom on this picture
+    return out, MX, fb   # the footprint's left edge and bottom on this picture
 
 def wall(kit, which):
     """A slice of city wall: a run three squares long drawn whole, then one square of it cut out."""
@@ -256,6 +256,11 @@ def wall(kit, which):
     if which == 'wall_v_n': dr.line([0, 0, CELL - 1, 0], fill=(30, 34, 30, 255), width=3)
     return img, 0, CELL
 
+wallsets = {}
+def foot(pic):
+    """Where the picture stands on the ground: the first and last column of its lowest rows (its roof may reach past them)."""
+    b = pic.crop((0, pic.height - 8, pic.width, pic.height)).getbbox(); return [b[0], b[2]]
+
 def main(spec_path):
     S = json.load(open(spec_path))
     art, kits = S['art'], S['kits']
@@ -263,8 +268,16 @@ def main(spec_path):
     props = []
     for name, sp in sorted(S['sprites'].items()):
         kit = kits[sp['kit']]
-        if 'wall' in sp:
-            img, left, bottom = wall(kit, sp['wall'])
+        if 'picture' in sp:                    # a whole building from one picture (tools/housepic.py), its door over the door's square
+            pic, dc = housepic.picture(S['pictures'][sp['picture']], S['doors'])
+            left, bottom = dc - sp['w'] * CELL // 2, pic.height; img = pic; box = (0, 0, img.width, img.height)
+        elif 'wall' in sp or sp.get('of') in ('tower', 'keep'):
+            if 'wallset' in kit:               # cut from a PixelLab set of the wall (tools/wallcut.py)
+                ws = wallsets[kit['wallset']] = wallsets.get(kit['wallset']) or wallcut.Set(kit['wallset'], kit.get('wallgain', 1))
+                door = Image.open(os.path.join(DOORS, 'double.png')).convert('RGBA')
+                pic = ws.keep(sp['w'], 192, door.crop(door.getbbox())) if sp.get('of') == 'keep' else ws.piece('wall_tower' if sp.get('of') else sp['wall'])
+                left, bottom = 0, pic.height; img = pic
+            else: img, left, bottom = wall(kit, sp['wall'])
             box = (0, 0, img.width, img.height)
         else:
             img, left, bottom = building(kit, sp['w'], sp['d'], sp.get('door', 'single'), sp.get('variant', 0), sp.get('storeys', 1))
@@ -275,7 +288,9 @@ def main(spec_path):
         # 4 px above its square's at dy 0).
         dx = box[0] - left
         dy = box[1] - (bottom - CELL) + 4
-        props.append(f'    {name}: [{S.get("propdir", "")}{name}.png, 0, 0, {img.width}, {img.height}, {dx}, {dy}]')
+        # Its shadow is the map's (mapview.js), cast from its foot: a wall piece's is as wide as the piece.
+        f = '' if 'wall' in sp else ', 1, 0, ' + ', '.join(map(str, foot(img)))
+        props.append(f'    {name}: [{S.get("propdir", "")}{name}.png, 0, 0, {img.width}, {img.height}, {dx}, {dy}{f}]')
     # The grounds: the kits' floors.
     floors = {'paving.png': 'saurian_house', 'planks.png': 'elven', 'stone.png': 'saurian_civic'}
     for f, k in floors.items():

@@ -104,7 +104,7 @@ goods:
   book_kobold_high:
     {name: The high shaman's storm-roll, kind: book, value: 600, rarity: very rare, teaches: {spells: [thunderbolt, ice_sheet, mending_circle]}, blurb: "One long roll, the ink crackling faintly."}
   book_venril:
-    {name: Venril's grave-book, kind: book, value: 500, rarity: very rare, teaches: {spells: [grave_chill, wither, raise_dead, ward_death, ward_fear]}, blurb: "Pages of something that is not paper."}
+    {name: A grey grave-book, kind: book, value: 500, rarity: very rare, teaches: {spells: [grave_chill, wither, raise_dead, ward_death, ward_fear]}, blurb: "Pages of something that is not paper. The hand is beautiful. One margin has a shopping list in it."}
   book_giant_magus:
     {name: The giants' magus's tome, kind: book, value: 500, rarity: very rare, teaches: {spells: [fireball, force_bolt]}, blurb: "A giant's book: each page a hand wide and an arm long."}
   book_necromancer:
@@ -252,29 +252,29 @@ goods:
     {name: Shade ash, kind: part, value: 40, rarity: rare, component: {kind: essence, grade: 3, traits: [grave, ember]}, blurb: "Red ash that drifts upward."}
   # The High Road pass (docs/world/dungeons/high_road_pass.md)
   slayer_hilt:
-    {name: "Tumbexa's hilt", kind: trinket, value: 80, rarity: rare, text: "A dragon-head hilt, the blade long gone. Eireirewa work.", blurb: "The slayer's hilt from the Silt Halls. The Lodge would know it."}
+    {name: "Tumbexa's hilt", kind: trinket, value: 80, rarity: rare, text: "A dragon-head hilt, the blade long gone. Eireirewa work.", blurb: "The Lodge would know it."}
   ingouma_crown:
     {name: "The crown of Ingouma's kings", kind: key, value: 1, rarity: rare, sets: [ig_crown_taken], text: "Green copper and river pearls.", blurb: "Seven kings wore it. The court will notice."}
   winter_scale:
-    {name: The Winter Scale, kind: key, value: 1, rarity: rare, sets: [winter_scale_taken], text: "A scale of the First Slain the size of a shield, gold, set in a Mujumbua governor's collar. Cold to the bone through three layers of cloth.", blurb: "The White's only lever. The body cannot be whole without it."}
+    {name: The Winter Scale, kind: key, value: 1, rarity: rare, sets: [winter_scale_taken], text: "A scale the size of a shield, gold, set in a governor's collar. Cold to the bone through three layers of cloth. It isn't the ice that's cold.", blurb: "Somebody wants it back in its place."}
   mother_culture:
-    {name: A jar of the mother-culture, kind: key, value: 1, rarity: rare, sets: [sg_culture_taken], text: "Wax-sealed. The plague's mother, warm through the glass.", blurb: "A weapon, or the start of a cure (not built)."}
+    {name: A jar of the mother-culture, kind: key, value: 1, rarity: rare, sets: [sg_culture_taken], text: "Wax-sealed. The plague's mother, warm through the glass.", blurb: "A weapon, or the start of a cure."}
   governor_seal:
-    {name: The Governor's seal, kind: key, value: 40, rarity: rare, text: "Green jade, Shegambea's nine rings cut round the rim. Hidden in a market drain the night before 9725.", blurb: "Zhaneyumba's; the key to a compact."}
+    {name: The Governor's seal, kind: key, value: 40, rarity: rare, text: "Green jade, Shegambea's nine rings cut round the rim. It was hidden in a market drain, by somebody who meant to come back for it in the morning.", blurb: "Zhaneyumba's. It has been looked for."}
   gauge_spoons:
     {name: A string of lowland spoons, kind: trinket, value: 6, rarity: common, blurb: "Pewter, horn, one silver. Every farm the winter takes gives the clan its spoons."}
   colony_journal:
     {name: A Keeping's quartering roll, kind: book, value: 1, rarity: uncommon, sets: [ng_fever_known], text: "Clay tablets strung on a cord: who slept where, year by year. 9949: three newcomers from the Hegemony's school, the east cut. 9950: the east cut's names scored through first, then everyone's.", blurb: "A colony's civic register, kept by the Keeping."}
   last_register:
-    {name: A census ledger, kind: book, value: 1, rarity: rare, sets: [ng_register_found], text: "Nine thousand names: the last people of Mujumbua. Between the lines, something reads you back.", blurb: "Warm to the touch. It binds Venril's soul."}
+    {name: A census ledger, kind: book, value: 1, rarity: rare, sets: [ng_register_found], text: "Nine thousand names, street by street. Mujumbua, the last page says, and nothing after it. While you're reading it, something between the lines is reading you.", blurb: "Warm to the touch, like a chair somebody has just got up from."}
   ward_primer:
-    {name: A primer of the warding script, kind: book, value: 30, rarity: rare, text: "The warding script of Mujumbua's archivists: lines that hold. No one living teaches it.", blurb: "A feat line no one else teaches (not built)."}
+    {name: A primer of the warding script, kind: book, value: 30, rarity: rare, text: "The warding script of Mujumbua's archivists: lines that hold. No one living teaches it.", blurb: "No one living teaches it."}
   ward_book:
-    {name: A Mujumbua book of wards, kind: book, value: 60, rarity: rare, text: "Swallowed by the Hourglass in 9951 with its cart. The glass kept it dry.", blurb: "The colony's last book-cart."}
+    {name: A Mujumbua book of wards, kind: book, value: 60, rarity: rare, text: "It went down with its cart, and the glass kept it dry.", blurb: "The colony's last book-cart."}
   lockstone:
     {name: The lockstone, kind: key, value: 1, rarity: rare, blurb: "A carved stone key from a kin grave, warm to the hand. Nzhola's. Turns the Nine-Lock Door, if you know the order."}
   jabiku_ledger:
-    {name: Jabiku's ledger, kind: book, value: 1, rarity: rare, sets: [rm_ledger_taken], text: "Every dead digger by name: family, shift, coin paid. Tenga's mother Ama on the first page. Paid in Venril's silver.", blurb: "Proof of the dig, for the Hegemony or anyone."}
+    {name: Jabiku's ledger, kind: book, value: 1, rarity: rare, sets: [rm_ledger_taken], text: "Every dead digger by name: family, shift, coin paid. Tenga's mother Ama is on the first page. The silver is old, all of one minting, and the face on it isn't the Hegemon's.", blurb: "Proof of the dig, for the Hegemony or anyone."}
   nzhola_notes:
     {name: Nzhola's notes, kind: book, value: 1, rarity: rare, sets: [rm_order_known], text: "A salt worker's scrawl: the nine verses of the raking song, and beside each a slayer's name and a mark like a key's turn. \"Song is the door. Door is the song.\"", blurb: "The raking song, written down by the man who found the door."}
   cellar_key:
@@ -282,7 +282,7 @@ goods:
   pen_key:
     {name: Pen-sergeant's key, kind: key, value: 1, rarity: common, blurb: "Iron, greasy, on a thong. Opens the slave pens and the cages at the mud pits."}
   contract_9741:
-    {name: The 9741 contract, kind: book, value: 1, rarity: rare, sets: [contract_found], text: "Forty years' service at the north end of the pass, against great beasts and froglok raiders, for the Moadab governor of this province. The last instalment, 12,000 silver, due in 9781. Sealed by the governor and by a captain whose name is Islag's grandfather's.", blurb: "Older than Barjiy. Whoever claims Moadab's rights to the road inherits Moadab's debt."}
+    {name: The 9741 contract, kind: book, value: 1, rarity: rare, sets: [contract_found], text: "Forty years' service at the north end of the pass, against great beasts and froglok raiders, for the Moadab governor of this province. The last instalment, 12,000 silver, due in 9781. Sealed by the governor and by a captain whose name is Islag's grandfather's.", blurb: "Older than Barjiy. Whoever has Moadab's road has Moadab's debt."}
   toll_receipt:
     {name: Stamped toll receipt, kind: trade, value: 10, rarity: common, blurb: "The Assay's brass seal pressed into wax on a strip of hide. Show it at Sharjavar's south gate and the guards let you through."}
   bone_ash:

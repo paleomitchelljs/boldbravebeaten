@@ -19,6 +19,7 @@ taught the new choice.
 | Compact pane: weapon chips at top, target strip, 2-column action grid (a tap does it; ▸ opens a list), no odds, armor or Do-it button; pane ≤46vh on a phone | 2026-12-15 |
 | Autopilot (replaces lead mode's party/lead switch): one hero the player's by default, the rest on autopilot; toggle per hero (pane chip, Take over, Autopilot and orders overlay; `settings.manual`, `Battle.manual`/`setAutopilot`/`runOnly`); Q runs only the next hero; one always stays the player's | 2026-12-15 |
 | Action bar (`ACTION-BAR.md`, A1-A8): 10 symbol slots a hero (blows, actions, spells, drinks, lists, Move), context slot (U), palette by right-click / long-press and the sheet's Bar tab, presets Default / Classic / Empty, Words setting; spells by element, school, shape, tier | 2026-12-19 |
+| Blows (the user): Thrust and Swing × Quick / plain / Powerful (`CONFIG.blowModes`; power motion gone, two-handed is the grip), Ready (a blow set for the first foe into reach, till the next beat), pane: toggles, fixed row (Thrust, Swing, Shoot, Cast, Move, Ready, context), the hero's slots under More; `tests/blows.test.js` | 2026-12-25 |
 
 ## Open (in order; step 0 waits on the user)
 | # | Step | Sims |

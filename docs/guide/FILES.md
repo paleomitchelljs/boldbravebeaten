@@ -18,7 +18,7 @@ Every doc, by category. Add new docs here.
 | `docs/guide/DATA.md` | `data/*.yaml` schema. |
 | `art/README.md`, `art/characters/pixellab/README.md`, `art/items/README.md` | Game art: sources, licences. |
 | `assets/README.md`, `assets/ideas/README.md` | Art scratch pad; `assets/ideas/refs/` images. |
-| `assets/wip/<set>/README.md` (28) | Per-set prompts, ids, build, spend. |
+| `assets/wip/<set>/README.md` (30) | Per-set prompts, ids, build, spend. |
 | `.claude/settings.local.json` | Local settings (ignored). |
 
 ## 2. World
@@ -28,15 +28,14 @@ Every doc, by category. Add new docs here.
 | `docs/world/CHECKS.md` | 3.8: W1 checks (tools, pace, reach, tiers, shots). |
 | `docs/world/OVERWORLD.md` | Phase 1: rulings, sites, tiers, roads, terrain, levels, entrances, followers, keep slots. |
 | `docs/world/AUDIT.md` | 1.10: existing world content v the bible. |
-| `docs/world/ART.md` | Phase 2: art list, estimates. |
+| `docs/world/ART.md` | Phase 2 (done): art list, wall stones by city, lessons. Live plan: `ART-PLAN.md`. |
 | `docs/world/ZONES.md` | EQ zone redesign (2026-12-16): zone to slots, grounds, props, density. |
 | `docs/world/region_plan.tex` | Region plan (2026-12-19, LaTeX): W1 terrain map by region from the bible GIS, 14 EQ-modelled terrain types, tiles, transitions, slot table. |
 | `docs/world/EQ-DUNGEONS.md` | EQ dungeon redraws (2026-12-17): zone to dungeon, tools, quests, linking narratives. |
+| `docs/world/VOICES.md` | How each people and major figure talks (2026-12-26): transcript counts, guarded answers, humor, lore rule, check. |
 | `docs/world/NOTES.md` | Notes audit (2026-12-20): read, look, event kinds and actions; who wrote each; unearned facts moved to sources; per-note fixes. |
-| `docs/world/ART-REVISION.md` | Art revision (2026-12-20): ground seams, ground families, village and town buildings, city walls; order, budget, decisions. |
-| `docs/world/ART-PLAN.md` | Art audit and consolidated plan (2026-12-22): world, figures, pipeline findings; rules review; phases B, R, W, G, F, H, P; rulings X1-X6. Supersedes the open items of ART-REVISION and ART-IMPROVEMENT. |
-| `docs/world/ART-IMPROVEMENT.md` | Art improvement plan (brief 2026-12-08): ground, cliffs, towns, renderer; items, budget, log. |
-| `assets/wip/artplan/notes.html` | Art pilot review notes (page built by `page.py` in that folder). |
+| `docs/world/ART-PLAN.md` | The live art plan: the user's rulings, standards, state, what makes what, open items, decisions, log. |
+| `assets/wip/rev/` | The 2026-12-26 art: PixelLab manifest (`sets.json`, `ids.json`), raw sheets, edges, decor. |
 | `assets/wip/pass2/README.md` | Tile pass 2 (ART.md 18): ids, log, what is wired. |
 | `docs/world/DUNGEONS.md` | Phases 4-5: order, status, template. |
 | `docs/world/dungeons/*.md` | Per-dungeon plans (phase 4). |
@@ -64,6 +63,7 @@ Every doc, by category. Add new docs here.
 
 ## Archive
 Superseded docs, plans and prompts are deleted; read one with `git show 7c86f780:archive/docs/<path>` (the last commit that has them).
+`ART-IMPROVEMENT.md`, `ART-REVISION.md` (code comments cite their items): `git show 5ce87dcf:docs/world/<file>`.
 `archive/sim-results/`, `archive/art/jungle-v1/README.md`.
 
 ## Claude memory (outside repo)

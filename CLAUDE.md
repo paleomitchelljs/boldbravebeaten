@@ -4,9 +4,11 @@ Browser party RPG: old first-person CRPG feel, tabletop rules. No dependencies, 
 `data/` (schema `docs/guide/DATA.md`).
 
 ## Start
+0. `git fetch`; merge `origin/main` if it is ahead, before any work. Cloud and local sessions share `main` (2026-12-27: two art plans
+   built side by side). A push that fails is the first line of the reply.
 1. `HANDOFF.md`: tracks, next step each, last commit.
 2. `docs/GOALS.md` (what each track is for), `docs/ISSUES.md` (every open item, all tracks), track `BUILD.md` (steps).
-   - World `docs/world/`: overworld, towns, followers, dungeons.
+   - World `docs/world/`: overworld, towns, followers, dungeons. Art: `ART-PLAN.md` only. Dialogue: `VOICES.md`.
    - Melee `docs/melee/`: combat rules, AI, tuning.
    - Magic and items `docs/magic/`: spells, healing, items, crafting, gear art.
 3. `docs/guide/`: `FILES.md` (every doc), `TOOLS.md` (commands), `PIXELLAB.md` (access, rules, budget), `DATA.md`,
@@ -44,6 +46,8 @@ Never end a session with `HANDOFF.md` stale. New doc: put it in guide or a track
   `CONFIG.provisional`, evidence in `sim/FINDINGS.md`. Specifics tests use `asWritten()`.
 - UI: intuitive over numerical (the user, 2026-10-25, restated 2026-12-23). No lines of odds, harm or breakdowns on
   screen; a number only where it decides a choice (a cost, one chance), detail on hover.
+- No unearned info dumps (the user, 2026-12-26): a screen, menu or start doesn't tell lore the player hasn't met. Show
+  it (a map, a picture, a name); what a place or person is comes from walking there and asking.
 - AI sees only what its character sees. Weapons via `Items.weaponStats`. Tune fundamentals, not single monsters.
 - PixelLab: never `create_character`; animate only per `docs/guide/ANIMATION-LEDGER.md`; spend only in a set budget.
 - Settlements are open-world clusters of buildings (kits, streets, walls), walked on the overworld itself: no separate

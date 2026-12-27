@@ -1,6 +1,6 @@
 # What weapons, armor and shields are made of. Every item carries one (its type's usual one if none is given).
 # An item is type + material + origin (origins.yaml) + craft (crafts.yaml) + enchantments (enchantments.yaml).
-#   hardness    what a blade meets: how fast it wears a weapon that strikes it, and whether a power blow can
+#   hardness    what a blade meets: how fast it wears a weapon that strikes it, and whether a Powerful blow can
 #               shatter a shield of it (CONFIG.weaponWear)
 #   toughness   durability multiplier (iron 1)
 #   weight      armor: multiplies its SPD, DEX, stamina and regeneration penalties; weapons: multiplies the mass,

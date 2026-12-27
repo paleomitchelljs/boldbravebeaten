@@ -106,6 +106,20 @@ test('factions: a change spreads to allies and, inverted, to enemies; kills cost
   assert.equal(Factions.standing(w, 'wilds'), 0, 'beasts keep no ledger');
 });
 
+test('factions: known by meeting them, heard of by way of a friend or foe, else not at all', () => {
+  const w = fresh();
+  assert.deepEqual(Object.keys(Factions.defs()).filter((id) => Factions.known(w, id)), [], 'a new party knows nobody');
+  Factions.change(w, 'town_watch', 20);
+  assert.equal(Factions.known(w, 'town_watch'), 'met', 'a deed for them');
+  assert.equal(Factions.known(w, 'cutthroats'), 'heard', 'their foe heard');
+  assert.equal(Factions.known(w, 'kobolds'), null);
+  const [npc, n] = Object.entries(B.Content.world.npcs).find(([, x]) => x.faction === 'kobolds');
+  Parley.start(w, npc);
+  assert.equal(Factions.known(w, n.faction), 'met', 'spoken with one of them');
+  const back = B.Save.deserialize(B.Save.serialize(w));
+  assert.equal(Factions.known(back, 'kobolds'), 'met', 'kept in a save');
+});
+
 // ---- Parley -------------------------------------------------------------------------------------------
 test('parley: willingness gates topics; a venal innkeeper can be bought', () => {
   const w = fresh(3);

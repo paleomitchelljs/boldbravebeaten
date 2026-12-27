@@ -35,6 +35,7 @@
     { file: 'items.yaml', key: 'items' },
     { file: 'skills.yaml', key: 'skills' },
     { file: 'factions.yaml', key: 'factions' },
+    { file: 'voices.yaml', key: 'voices' },
     { file: 'npcs.yaml', key: 'npcs' },
     // The townsfolk of the generated towns (tools/citygen.js), placeholders: merged over npcs.yaml's.
     { file: 'citizens.yaml', key: 'npcs', merge: true, optional: true },
@@ -278,6 +279,10 @@
       for (const a of c.any || []) condOk(where, a);
       if (c.not) condOk(where, c.not);
     };
+    // Day and night stop at a dungeon's door (the user, 2026-12-26): inside, who is there and what they'll say never
+    // turns on the hour or the moon. The open world may.
+    const byHour = (c) => !!c && (c.night != null || c.part != null || c.moon != null
+      || [].concat(c.calendar || []).some((e) => ((CAL.events || {})[e] || {}).night) || (c.any || []).some(byHour) || byHour(c.not));
 
     for (const [id, m] of Object.entries(G.Enemies.MONSTERS)) {
       if (m.group) { for (const k of m.group) if (!has(G.Enemies.MONSTERS, k)) err(`monsters.${id}: group member "${k}" is not a monster`); continue; }
@@ -364,7 +369,17 @@
     }
     for (const [id, t] of Object.entries(tables)) t.forEach((e, i) => gearSpecOk(`items.tables.${id}[${i}]`, e));
 
+    // The stock answers of each people (voices.yaml; docs/world/VOICES.md): `common` has every key, a voice what it says its own way.
+    const voices = W.voices || {}, VOICE_KEYS = Object.keys(voices.common || {});
+    if (!voices.common) err('voices.yaml: no `common`');
+    for (const [id, v] of Object.entries(voices)) for (const [k, l] of Object.entries(v || {})) {
+      if (!VOICE_KEYS.includes(k)) err(`voices.${id}: "${k}" is not one of common's answers`);
+      if (!Array.isArray(l) || !l.length || l.some((x) => typeof x !== 'string')) err(`voices.${id}.${k}: must be a list of lines`);
+    }
+
     for (const [id, n] of Object.entries(npcs)) {
+      if (n.voice && !has(voices, n.voice)) err(`npcs.${id}: voice "${n.voice}" is not in voices.yaml`);
+      for (const [k, l] of Object.entries(n.says || {})) if (!VOICE_KEYS.includes(k) || !Array.isArray(l) || !l.length) err(`npcs.${id}.says.${k}: must be a list of lines under one of voices.yaml common's keys`);
       if (n.faction && !has(factions, n.faction)) err(`npcs.${id}: faction "${n.faction}" is not in factions.yaml`);
       if (n.home && !((places[n.home.place] || {}).locations || []).some((l) => l.id === n.home.location)) err(`npcs.${id}.home: ${n.home.place}/${n.home.location} is not a location`);
       const seen = new Set();
@@ -401,6 +416,7 @@
         const b = E.blow;
         if (!Array.isArray(b.damage) || b.damage.length !== 3 || !b.damage.every(num)) err(`${at}: blow.damage is [P, S, B]`);
         if (b.motion && !has(D.MOTIONS, b.motion)) err(`${at}: blow.motion "${b.motion}" unknown`);
+        if (b.mode && !has(G.CONFIG.blowModes || {}, b.mode)) err(`${at}: blow.mode "${b.mode}" unknown (quick, normal, power)`);
         if (b.aim && !((G.CONFIG.locations || {}).order || []).includes(b.aim)) err(`${at}: blow.aim "${b.aim}" is not a location (rules.yaml locations.order)`);
         if (b.wound && !['P', 'S', 'B'].includes(b.wound.kind)) err(`${at}: blow.wound.kind is P, S or B`);
       }
@@ -447,6 +463,12 @@
           const at = `places.${id}.legend.${ch}`;
           if (def.kind === 'monster' && !(p.encounters && def.encounter in p.encounters) && !has(G.Enemies.MONSTERS, def.encounter)) err(`${at}: encounter "${def.encounter}" unknown`);
           if (def.kind === 'npc' && (def.npc != null || !def.services) && !has(npcs, def.npc)) err(`${at}: npc "${def.npc}" unknown`);
+          if (def.kind === 'npc' && def.when) condOk(at, def.when);
+          if (!p.open && (def.kind === 'npc' || def.kind === 'monster')) {
+            if (byHour(def.when) || byHour(def.requires)) err(`${at}: here only at some hours; inside a dungeon day and night don't matter (docs/world/CALENDAR.md)`);
+            const who = def.kind === 'npc' ? def.npc : ((p.encounters || {})[def.encounter] || {}).parley;
+            for (const t of (npcs[who] || {}).topics || []) if (byHour(t.requires) || byHour(t.hide)) err(`${at}: ${who}.${t.id} turns on the hour; inside a dungeon day and night don't matter (docs/world/CALENDAR.md)`);
+          }
           if (def.kind === 'enter') {
             const town = def.town ? places[def.town] : p;   // `town`: the record the door opens, when this place is the overworld
             if (def.town && (!town || town.kind !== 'town')) err(`${at}: door into unknown town "${def.town}"`);
@@ -520,7 +542,7 @@
         if (t.corners && (t.corners.some((c) => !/^[UL]{4}$/.test(c)) || new Set(t.corners).size !== 16)) err(`tilesets.${id}.${n}: corners must be codes of four U/L letters covering all 16 (repeats are variants)`);
         if (!t.color && !t.tile && !t.wang) err(`tilesets.${id}.${n}: needs a color, a tile or a wang sheet`);
       }
-      for (const [n, pr] of Object.entries(ts.props || {})) if (!Array.isArray(pr) || ![5, 7, 9].includes(pr.length)) err(`tilesets.${id}.props.${n}: expected [image, x, y, w, h], [.., dx, dy] or [.., dx, dy, frames, fps]`);
+      for (const [n, pr] of Object.entries(ts.props || {})) if (!Array.isArray(pr) || ![5, 7, 9, 11].includes(pr.length)) err(`tilesets.${id}.props.${n}: expected [image, x, y, w, h], [.., dx, dy], [.., dx, dy, frames, fps] or [.., dx, dy, frames, fps, foot0, foot1]`);
     }
     const S = W.start || {};
     if (!(S.starts || []).length) err('start.yaml: starts needs at least one start city');

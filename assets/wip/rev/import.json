@@ -1,0 +1,107 @@
+{
+ "grass": {
+  "sheet": "grass.png",
+  "lower": "water",
+  "upper": "grass"
+ },
+ "sand": {
+  "sheet": "sand.png",
+  "lower": "water",
+  "upper": "sand"
+ },
+ "savanna": {
+  "sheet": "savanna.png",
+  "lower": "grass",
+  "upper": "savanna"
+ },
+ "snow": {
+  "sheet": "snow.png",
+  "lower": "grass",
+  "upper": "snow"
+ },
+ "moss": {
+  "sheet": "moss.png",
+  "lower": "floor",
+  "upper": "moss"
+ },
+ "hill": {
+  "sheet": "hill.png",
+  "lower": "grass",
+  "upper": "hill"
+ },
+ "marsh": {
+  "sheet": "marsh.png",
+  "lower": "swampwater",
+  "upper": "marsh"
+ },
+ "badlands": {
+  "sheet": "badlands.png",
+  "lower": "savanna",
+  "upper": "badlands"
+ },
+ "limestone": {
+  "sheet": "limestone.png",
+  "lower": "floor",
+  "upper": "limestone"
+ },
+ "salt": {
+  "sheet": "salt.png",
+  "lower": "sand",
+  "upper": "salt"
+ },
+ "dunes": {
+  "sheet": "dunes.png",
+  "lower": "sand",
+  "upper": "dunes"
+ },
+ "tundra": {
+  "sheet": "tundra.png",
+  "lower": "snow",
+  "upper": "tundra"
+ },
+ "soil": {
+  "sheet": "soil.png",
+  "lower": "grass",
+  "upper": "soil"
+ },
+ "path": {
+  "sheet": "path.png",
+  "lower": "grass",
+  "upper": "path"
+ },
+ "swampgrass": {
+  "sheet": "swampgrass.png",
+  "lower": "marsh",
+  "upper": "swampgrass"
+ },
+ "ash": {
+  "sheet": "ash.png",
+  "lower": "grass",
+  "upper": "ash"
+ },
+ "charred": {
+  "sheet": "charred.png",
+  "lower": "grass",
+  "upper": "charred"
+ },
+ "lane": {
+  "sheet": "lane.png",
+  "lower": "grass",
+  "upper": "lane"
+ },
+ "heath": {
+  "sheet": "heath.png",
+  "lower": "grass",
+  "upper": "heath"
+ },
+ "erg": {
+  "sheet": "erg.png",
+  "lower": "sand",
+  "upper": "erg"
+ },
+ "glacier": {
+  "sheet": "glacier.png",
+  "lower": "snow",
+  "upper": "glacier"
+ }
+}

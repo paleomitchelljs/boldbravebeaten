@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const B = require('./load.js');
 const { Calendar: Cal, Cond, World, Content } = B;
 const cal = Content.world.calendar;
+// A full-moon night of the tests' own: no named one is in the data (Moon Night dropped, the user, 2026-12-26).
+cal.events.full_night = { name: 'Full night', rule: { moon: 'full' }, night: true };
 
 // A world at a day (1-based) and hour; the calendar reads only minutes and day.
 const at = (day, hour) => ({ day, minutes: (day - 1) * 1440 + (hour == null ? 12 : hour) * 60, flags: {}, quests: {}, rep: {}, gold: 0, partyIds: [], chars: {} });
@@ -12,7 +14,7 @@ const nightOf = (rule) => { for (let d = 1; d < 400; d++) if (Cal.ruleHolds(rule
 
 test('data: calendar.yaml validates and has the named events the plans use', () => {
   assert.deepEqual(Content.validate().filter((p) => /calendar/.test(p)), []);
-  for (const id of ['moon_night', 'new_moon_night', 'ihizingo_night_9', 'assay_sale']) assert.ok(cal.events[id], id);
+  for (const id of ['new_moon_night', 'ihizingo_night_9', 'assay_sale']) assert.ok(cal.events[id], id);
 });
 
 test('date: day 1 is the start date; months roll, years roll', () => {
@@ -51,12 +53,12 @@ test('parts of the day and night', () => {
 
 test('a night event runs from evening to dawn, across midnight; not by day', () => {
   const d = nightOf({ moon: 'full' });
-  assert.equal(Cal.event(at(d, 12), 'moon_night'), false);
-  assert.equal(Cal.event(at(d, 22), 'moon_night'), true);
-  assert.equal(Cal.event(at(d + 1, 2), 'moon_night'), true);   // the small hours belong to the evening's date
-  assert.equal(Cal.event(at(d + 1, 6), 'moon_night'), false);
-  assert.equal(Cal.event(at(d - 1, 22), 'moon_night'), false);
-  assert.equal(Cal.event(at(d - 1, 2), 'moon_night'), false);
+  assert.equal(Cal.event(at(d, 12), 'full_night'), false);
+  assert.equal(Cal.event(at(d, 22), 'full_night'), true);
+  assert.equal(Cal.event(at(d + 1, 2), 'full_night'), true);   // the small hours belong to the evening's date
+  assert.equal(Cal.event(at(d + 1, 6), 'full_night'), false);
+  assert.equal(Cal.event(at(d - 1, 22), 'full_night'), false);
+  assert.equal(Cal.event(at(d - 1, 2), 'full_night'), false);
 });
 
 test('every + offset: the eleven nights follow the day count', () => {
@@ -71,10 +73,10 @@ test('every + offset: the eleven nights follow the day count', () => {
 
 test('nextEvent counts days to the next night; 0 tonight, from the small hours too', () => {
   const d = nightOf({ moon: 'full' });
-  assert.equal(Cal.nextEvent(at(1), 'moon_night'), d - 1);
-  assert.equal(Cal.nextEvent(at(d, 12), 'moon_night'), 0);
-  assert.equal(Cal.nextEvent(at(d + 1, 3), 'moon_night'), 0);
-  assert.equal(Cal.nextEvent(at(d + 1, 12), 'moon_night'), cal.moon.cycle - 1);
+  assert.equal(Cal.nextEvent(at(1), 'full_night'), d - 1);
+  assert.equal(Cal.nextEvent(at(d, 12), 'full_night'), 0);
+  assert.equal(Cal.nextEvent(at(d + 1, 3), 'full_night'), 0);
+  assert.equal(Cal.nextEvent(at(d + 1, 12), 'full_night'), cal.moon.cycle - 1);
   assert.equal(Cal.nextEvent(at(1), 'no_such_event'), null);
 });
 
@@ -88,10 +90,10 @@ test('month/day rules', () => {
 
 test('Cond: calendar, night, moon, part, cycle keys; with not and any', () => {
   const d = nightOf({ moon: 'full' });
-  assert.equal(Cond.test(at(d, 22), { calendar: 'moon_night' }), true);
-  assert.equal(Cond.test(at(d, 12), { calendar: 'moon_night' }), false);
-  assert.equal(Cond.test(at(d, 22), { calendar: ['assay_sale', 'moon_night'] }), true);
-  assert.equal(Cond.test(at(d, 12), { not: { calendar: 'moon_night' } }), true);
+  assert.equal(Cond.test(at(d, 22), { calendar: 'full_night' }), true);
+  assert.equal(Cond.test(at(d, 12), { calendar: 'full_night' }), false);
+  assert.equal(Cond.test(at(d, 22), { calendar: ['assay_sale', 'full_night'] }), true);
+  assert.equal(Cond.test(at(d, 12), { not: { calendar: 'full_night' } }), true);
   assert.equal(Cond.test(at(d, 22), { night: true }), true);
   assert.equal(Cond.test(at(d, 12), { night: false }), true);
   assert.equal(Cond.test(at(d, 12), { moon: 'full' }), true);
@@ -100,7 +102,7 @@ test('Cond: calendar, night, moon, part, cycle keys; with not and any', () => {
   assert.equal(Cond.test(at(9, 12), { cycle: 'ihizingo_night:9' }), true);
   assert.equal(Cond.test(at(9, 12), { cycle: ['ihizingo_night:1', 'ihizingo_night:9'] }), true);
   assert.equal(Cond.test(at(9, 12), { cycle: 'ihizingo_night:3' }), false);
-  assert.equal(Cond.test(at(d, 22), { calendar: 'moon_night', flag: 'x' }), false);
+  assert.equal(Cond.test(at(d, 22), { calendar: 'full_night', flag: 'x' }), false);
 });
 
 test('validator: bad calendar data and conditions are reported', () => {
@@ -120,6 +122,25 @@ test('validator: bad calendar data and conditions are reported', () => {
     t.requires = { calendar: 'no_such_night' };
     try { assert.match(Content.validate().join('\n'), /calendar event "no_such_night"/); } finally { if (old === undefined) delete t.requires; else t.requires = old; }
   } finally { Content.world.calendar = saved; }
+});
+
+test('validator: inside a dungeon nobody comes, goes or talks by the hour; on the open world they may', () => {
+  const P = Content.world.places, N = Content.world.npcs, said = () => Content.validate().join('\n');
+  const V = Object.values(P.sg_hall.legend).find((d) => d.npc === 'venril_npc'), t = N.venril_npc.topics[0], old = t.requires;
+  const open = Object.values(P).find((p) => p.open && Object.values(p.legend || {}).some((d) => d.kind === 'npc'));
+  const O = Object.values(open.legend).find((d) => d.kind === 'npc');
+  const hourly = /day and night don't matter/;
+  assert.doesNotMatch(said(), hourly);
+  try {
+    for (const c of [{ part: 'night' }, { night: false }, { moon: 'full' }, { calendar: 'full_night' }, { any: [{ flag: 'x' }, { not: { night: true } }] }]) {
+      V.when = c; assert.match(said(), hourly, JSON.stringify(c));
+    }
+    V.when = { flag: 'x' }; assert.doesNotMatch(said(), hourly);
+    delete V.when;
+    t.requires = { night: true }; assert.match(said(), /venril_npc\.rest turns on the hour/);
+    t.requires = old;
+    O.when = { night: true }; assert.doesNotMatch(said(), hourly);
+  } finally { delete V.when; delete O.when; t.requires = old; }
 });
 
 test('the clock: a camp or inn rest advances the day; a long march does too', async () => {

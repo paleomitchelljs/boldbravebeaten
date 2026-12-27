@@ -291,20 +291,20 @@
       branch: reaper
       ranks: [apprentice, adept]
       requires: [["heavy_weapon_training:1"]]
-      effect: "Two-handed and power swings cost a quarter less AP per rank (half at rank II)"
+      effect: "Two-handed swings and Powerful blows take fewer ticks (one rank of a Quick feat, two at rank II)"
       auto: true
     weight_of_the_blow:
       name: Weight of the Blow
       branch: breaker
       ranks: [novice, apprentice]
       requires: []
-      effect: "+1 damage on two-handed and power swings per rank"
+      effect: "+1 damage on two-handed swings and Powerful blows per rank"
       auto: true
     power_swing:
       name: Power Swing
       ranks: [novice]
       requires: []
-      effect: Unlocks the power swing
+      effect: "Powerful blows cost less stamina (×1.4 of a plain blow, not ×2)"
       auto: true
     half_swording:
       name: Half-Swording
@@ -369,7 +369,7 @@
       capstone: true
       ranks: [master]
       requires: [["crushing_blow:1"], ["cleave:1"]]
-      effect: "Foes can't parry your power swings, only block or dodge them"
+      effect: "Foes can't parry your Powerful blows, only block or dodge them"
       auto: true
 - id: armorShields
   name: Armor and shields

@@ -28,7 +28,7 @@ Per-plan rulings: defaults, no asking (the user, 2026-12-05). World built and po
 | Item | Ruling |
 |---|---|
 | Water | `wading` (slow) or blocking only; swimming only if a plan needs it. |
-| Calendar | Plan one (PLAN 5.0). Named nights (Moon Night, Ihizingo's eleven, salvage sale) run on it, not on loose flags. |
+| Calendar | Plan one (PLAN 5.0). Named nights (Ihizingo's eleven, salvage sale) run on it, not on loose flags. |
 | Flags | Loose flags fine. Tidied 2026-12-12: `tools/flags.js` audits; every read flag has a setter. |
 | Factions | Add as many as the plans need. |
 | Balance | Broad strokes only. Retiers (minotaur, sarnak, venril, …) wait; spectre retune approved. |
@@ -57,7 +57,7 @@ Add each new flag at build. Set by / read by. Audit: `node tools/flags.js` (2026
 | `thread_named`, `howl_stones_learned`, `twelfth_foundation_seen`, `lessa_named`, `mourner_grandson`, `first_things_seen`, `compact_read` | Labyrinth 1-2 | the Centre, Karvar (Lessa) |
 | `raking_song_heard`, `rm_chips_known`, `rm_chips_source`, `rm_keeper_owes`, `rm_guard_told`, `rm_wage_promised`, `rm_strike_won`, `rm_ama_released`, `rm_lockstone_known`, `rm_lockstone_bought`, `enyo_ledger_known`, `enyo_doubts`, `yozha_shelter`, `lumbe_ring_known`, `nzhola_found`, `rm_order_known`, `ngoro_paid`, `ngoro_turned`, `rm_ledger_taken`, `rm_dig_flooded`, `rm_door_open`, `rm_nine_woken`, `rm_nine_named`, `rm_oath_read`, `rm_dream_seen` | Ritromgago | door, Ama, the Nine, Guard, later quests |
 | `ng_watch_pass`, `ng_rite_known`, `ng_colony_laid`, `ng_hourglass_led`, `ng_burynai_ways`, `ng_chit_seen`, `ng_fever_known`, `ng_cistern_found`, `ng_fever_dust`, `ng_ghost_freed_1`, `knows_letters_8896`, `knows_slaying_order`, `knows_ledger`, `ng_register_found`, `ewulonga_turned`, `ng_lectern_seen`, `ng_exam_ended`, `ng_exam_east`, `ng_exam_name`, `ng_examination_passed`, `ng_name_given` | Ngoumigami | Shegambea, Ritromgago, later quests |
-| `sg_moon_night`, `sg_patient_token`, `sg_thiwe_known`, `sg_gardens_known`, `sg_names_seen`, `sg_mulongas_known`, `sg_pardon_asked`, `sg_customs_known`, `sg_guest`, `sg_compact`, `sg_hoard_known`, `sg_marshal_right`, `sg_heir_named`, `sg_serves_venril`, `sg_register_named`, `sg_archive_read`, `sg_gardens_seen`, `sg_culture_taken` | Shegambea | later quests |
+| `sg_pack_peace`, `sg_patient_token`, `sg_thiwe_known`, `sg_gardens_known`, `sg_names_seen`, `sg_mulongas_known`, `sg_pardon_asked`, `sg_customs_known`, `sg_guest`, `sg_compact`, `sg_hoard_known`, `sg_marshal_right`, `sg_heir_named`, `sg_serves_venril`, `sg_register_named`, `sg_archive_read`, `sg_gardens_seen`, `sg_culture_taken` | Shegambea | later quests |
 | `ice_reeve_met`, `ice_gauge_books`, `ice_barjiy_pact`, `ice_lodge_found`, `rime_champion`, `ice_tunnel_known`, `ice_guest_rite`, `ice_song_read`, `ice_white_parley`, `ice_white_word`, `white_confession`, `ice_cap_held`, `kept_thawed`, `shefewule_letter`, `ice_vault_seen`, `ice_letters_read`, `winter_scale_taken` | Ice fortress | Drowned Ingouma (the Judgement), Exeomo (the Red), later quests |
 | `ig_wall_names`, `ig_choir_song`, `ig_wall_copied`, `ig_edembe_bested`, `ig_iyenja_found`, `ig_wenmar_orders`, `ig_crown_taken`, `ig_white_shape`, `ig_knots_read`, `ig_judgement`, `ig_king_rests`, `ig_tablet_read`, `ig_scouts_found` | Drowned Ingouma 3-4 | later quests |
 | `iitanii_knots_rubbed` | `imri_javar` `rubbing` (Iitanii, Frontier Post; stand-in for the citadel heist) | Quxamba `knots` |

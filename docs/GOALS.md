@@ -12,6 +12,12 @@ What each track is for. Game aims: `CLAUDE.md` "Aims". Steps: each track's `BUIL
 | 2026-12-05 | Take each plan's defaults without asking; world built and populated first, encounters and quests later |
 | 2026-12-07 | Hero art only on heroes (`docs/guide/SPRITES.md`) |
 | 2026-12-12 | Reagents: one trait each by default; rare and potent ones several |
+| 2026-12-19 | Levels join by slopes: no drops, no ropes; few text labels on the land |
+| 2026-12-20 | No temporary patches: a fix lands whole |
+| 2026-12-23 | Screens intuitive, not numerical (`CLAUDE.md` Rules). No figure remade without the user's call |
+| 2026-12-26 | People open with a short hello; each people talks its own way (`docs/world/VOICES.md`) |
+| 2026-12-26 | No day or night inside dungeons: people and monsters always there, always as they are. Overworld: vampires and werewolves only at night, more undead then (`docs/world/CALENDAR.md`). Shegambea counts as inside: its pack are wolves at any hour, no Moon Night |
+| 2026-12-26 | No unearned info dumps, at the start or anywhere: names and pictures first, lore met in play. Start cities are three names on a small map |
 
 ## World (`docs/world/`)
 - W1 drawn to the bible: regions, sites, roads, terrain from its GIS layers (`OVERWORLD.md`).
@@ -19,9 +25,10 @@ What each track is for. Game aims: `CLAUDE.md` "Aims". Steps: each track's `BUIL
 - Every dungeon from the bible, each area playable three ways: combat, sneaking, talking (`DUNGEONS.md`).
 - Then quests on the built places (the set-never-read flags are their hooks).
 
-## Art (`docs/world/ART-IMPROVEMENT.md`)
+## Art (`docs/world/ART-PLAN.md`)
 - Grounded, muted earthy mid-tones; chunky hand-painted clusters; clear elevation; figures read over the ground.
-- Anchors: the 8-direction figures, map-object trees and props, the Jiynaash kit.
+- Anchors: the Oct to mid-Nov figures (`docs/guide/SPRITES.md`), map-object trees and props, Isdi's whole-picture buildings.
+- Buildings and doors at a figure's scale; any two grounds meet cleanly; every ground has its own rock.
 - PixelLab: never `create_character`; spend only in a set budget (`docs/guide/PIXELLAB.md`).
 
 ## Melee (`docs/melee/`)

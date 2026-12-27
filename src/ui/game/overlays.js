@@ -94,23 +94,28 @@
   };
 
   // ---- Standing --------------------------------------------------------------------------------------------------------------
+  // Only the factions the party knows of (Factions.known): one it has only heard of is a name and a standing.
   UI.Overlays.factions = function (game) {
     const w = game.world;
     const defs = G.Factions.defs();
     const close = () => game.closeOverlay();
     const track = (v) => h('div', { class: 'track wide' }, h('span', { class: 'mark', style: { left: ((v + 100) / 2) + '%' } }), h('span', { class: 'zero' }));
     const rep = (label, v, hint) => h('div', { class: 'stack tight' }, h('div', { class: 'row spread' }, h('b', { title: hint }, label), h('span', { class: 'num' }, v)), bar(v, 100));
+    const known = Object.entries(defs).filter(([id]) => id !== 'wilds' && G.Factions.known(w, id));
+    const names = (ids) => (ids || []).filter((x) => defs[x] && G.Factions.known(w, x)).map((x) => defs[x].name).join(', ');
     return shell('Standing', h('div', { class: 'stack' },
       h('div', { class: 'grid-2' },
         rep('Renown', w.rep.renown, 'Your good name. Moral and starstruck people respond to it.'),
         rep('Notoriety', w.rep.notoriety, 'Your name for violence. The fearful yield to it; the moral shun it.')),
-      Object.entries(defs).filter(([id]) => id !== 'wilds').map(([id, f]) => {
-        const v = G.Factions.standing(w, id);
+      known.length ? null : h('p', { class: 'muted' }, 'Nobody knows you yet.'),
+      known.map(([id, f]) => {
+        const v = G.Factions.standing(w, id), met = G.Factions.known(w, id) === 'met';
+        const friends = names(f.allies), foes = names(f.enemies);
         return h('div', { class: 'faction panel stack tight' },
-          h('div', { class: 'row spread' }, h('b', { title: [f.blurb, (f.allies || []).length ? 'Friends: ' + f.allies.map((a) => defs[a].name).join(', ') : null, (f.enemies || []).length ? 'Foes: ' + f.enemies.map((a) => defs[a].name).join(', ') : null].filter(Boolean).join('\n') }, f.name), h('span', { class: 'chip' }, `${G.Factions.tier(w, id)} · ${v > 0 ? '+' : ''}${v}`)),
+          h('div', { class: 'row spread' }, h('b', { title: met ? [f.blurb, friends && 'Friends: ' + friends, foes && 'Foes: ' + foes].filter(Boolean).join('\n') : null }, f.name), h('span', { class: 'chip' }, `${G.Factions.tier(w, id)} · ${v > 0 ? '+' : ''}${v}`)),
           track(v),
-          G.Factions.rank(w, id) ? h('p', { class: 'small' }, 'Rank: ' + G.Factions.rank(w, id)) : null,
-          (f.perks || []).length ? h('div', { class: 'small stack tight' }, f.perks.map(([min, text]) => h('span', { style: { opacity: v >= min ? 1 : 0.5 } }, `${v >= min ? '✓' : '○'} ${text} (${min}+)`))) : null);
+          met && G.Factions.rank(w, id) ? h('p', { class: 'small' }, 'Rank: ' + G.Factions.rank(w, id)) : null,
+          met && (f.perks || []).length ? h('div', { class: 'small stack tight' }, f.perks.map(([min, text]) => h('span', { style: { opacity: v >= min ? 1 : 0.5 } }, `${v >= min ? '✓' : '○'} ${text} (${min}+)`))) : null);
       })), close, true);
   };
 
@@ -199,6 +204,16 @@
     return shell(G.Explore.place(w).name, h('div', { class: 'stack' }, tabs, h('div', { class: 'mapfull' }, mv.el)), close, true);
   };
 
+  // The overworld's regions and the frame they fill: the first row and column, how many of each, a region's squares.
+  function worldFrame() {
+    const regions = Object.entries(G.Content.world.places).filter(([, p]) => p.world && p.open && p.map);
+    if (!regions.length) return null;
+    const R = regions.map(([, p]) => p.world[0]), C = regions.map(([, p]) => p.world[1]);
+    const r0 = Math.min(...R), c0 = Math.min(...C), g0 = G.Explore.grid(regions[0][0]);
+    return { regions, r0, c0, rows: Math.max(...R) - r0 + 1, cols: Math.max(...C) - c0 + 1, RW: g0.w, RH: g0.h };
+  }
+  UI.worldFrame = worldFrame;
+
   // A region drawn square by square in its grounds' colours (tileset terrain colours; buildings a roof red, rock grey).
   const regionArt = {};
   function regionCanvas(id) {
@@ -224,11 +239,9 @@
 
   function worldMap(w) {
     const places = G.Content.world.places;
-    const regions = Object.entries(places).filter(([, p]) => p.world && p.open && p.map);
-    if (!regions.length) return h('p', { class: 'muted' }, 'No map of the world.');
-    const R = regions.map(([, p]) => p.world[0]), C = regions.map(([, p]) => p.world[1]);
-    const r0 = Math.min(...R), c0 = Math.min(...C), rows = Math.max(...R) - r0 + 1, cols = Math.max(...C) - c0 + 1;
-    const g0 = G.Explore.grid(regions[0][0]), RW = g0.w, RH = g0.h, K = 2;
+    const F = worldFrame();
+    if (!F) return h('p', { class: 'muted' }, 'No map of the world.');
+    const { regions, r0, c0, rows, cols, RW, RH } = F, K = 2;
     const cv = h('canvas', { class: 'worldcanvas', width: cols * RW * K, height: rows * RH * K, 'aria-label': 'Map of the regions you have been to' });
     const caption = h('p', { class: 'small muted' }, ' ');
     if (!cv.getContext) return h('div', { class: 'mapfull' }, cv);

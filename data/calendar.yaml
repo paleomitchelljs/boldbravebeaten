@@ -1,5 +1,5 @@
-# The calendar. PROVISIONAL: the bible fixes the year (10000 of the reckoning), "each new moon", "Moon Night at each full
-# moon", "the Night of ..." festivals, and no months or month names. Names, month lengths ruled fine (2026-11-30); start date a draft.
+# The calendar. PROVISIONAL: the bible fixes the year (10000 of the reckoning), "each new moon",
+# "the Night of ..." festivals, and no months or month names. Names, month lengths ruled fine (2026-11-30); start date a draft.
 # Schema: docs/guide/DATA.md. Model: docs/world/CALENDAR.md.
 era: the reckoning
 # world.day 1 is this date.
@@ -47,11 +47,6 @@ cycles:
 # moon (phase id), month (id or number), day (of the month), year. `night: true`: the night of that date, from dusk's end
 # (night part) to the first part's hour next morning.
 events:
-  moon_night:
-    name: Moon Night
-    note: Shegambea. The wolves are men for the full moon's night.
-    rule: { moon: full }
-    night: true
   new_moon_night:
     name: New-moon night
     note: Black barges sail to Shegambea, and Sharjavar holds Weighing Night.

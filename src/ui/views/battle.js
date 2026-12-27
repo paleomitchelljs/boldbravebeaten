@@ -400,7 +400,7 @@
 
   const ACTION_INFO = {
     block: 'Meets the next blow, arrow or bolt with the shield: a fixed roll against the shield\'s target number.',
-    parry: 'Meets the next blow with the weapon: your DEX/SPD against the attacker\'s STR/SPD, ties to you. No parry against arrows, spells or power blows; it waits for the next blow.',
+    parry: 'Meets the next blow with the weapon: your DEX/SPD against the attacker\'s STR/SPD, ties to you. No parry against arrows, spells or Powerful swings; it waits for the next blow.',
     dodge: 'Slips the next attack of any kind: your DEX/SPD against the attacker\'s STR/SPD, ties to you.',
     offParry: 'The off-hand dagger meets the next thrust only.',
     trip: 'Knocks a foe down: opposed roll.',
@@ -492,23 +492,39 @@
     // (two weapons' thrusts, the spells by school) lists them under the bar when chosen.
     const schools = G.CONFIG.magic.book.schools || {};
     for (const e of magic) e.group = schools[e.option.spell.school || ''] || 'Other';
-    const by = { thrust: [], swing: [], shoot: [], cast: magic, maneuver: [], gear: [], other: [] };
+    const by = { thrust: [], swing: [], shoot: [], cast: magic, maneuver: [], gear: [], other: [], ready: [] };
     for (const e of martial) {
       const m = e.option.motion;
       (e.option.unarmed ? by.maneuver : m === 'thrust' ? by.thrust : m === 'shoot' ? by.shoot : by.swing).push(e);
     }
+    // One Swing (the user, 2026-12-25): a weapon that can be swung two-handed now swings so; its one-handed swing goes.
+    const twoW = new Set(by.swing.filter((e) => e.option.motion === 'twoHanded' && e.weapon).map((e) => e.weapon.id));
+    by.swing = by.swing.filter((e) => !(e.option.motion === 'swing' && e.weapon && twoW.has(e.weapon.id)));
+    by.ready = by.ready.filter((e) => !(e.option.motion === 'swing' && e.weapon && twoW.has(e.weapon.id)));
     by.maneuver.push(...maneuver);
-    for (const e of other) (GEAR_ACTS.includes(e.type) ? by.gear : by.other).push(e);
+    for (const e of other) {
+      if (e.type === 'ready') {
+        // Ready: a blow set for the first foe to step into its reach, under the chosen weapon and mode like a blow.
+        const w = e.option.weaponId ? c.weapons.find((x) => x.id === e.option.weaponId) : null;
+        Object.assign(e, { weapon: w, label: `Ready: ${e.option.label}`, short: e.option.label, group: w ? Items.itemName(w) : 'Ready' });
+        by.ready.push(e);
+      } else (GEAR_ACTS.includes(e.type) ? by.gear : by.other).push(e);
+    }
     const ok = (list) => list.some((e) => e.affordable);
     // [key, label, icon, any affordable, how many]
     const types = BAR.map(([k, label, ic]) => (k === 'move' ? [k, label, ic, !!move, move ? 1 : 0] : [k, label, ic, ok(by[k]), by[k].length]));
     return { martial, maneuver, magic, other, move, by, types };
   }
   const BAR = [['thrust', 'Thrust', 'sword'], ['swing', 'Swing', 'sword'], ['shoot', 'Shoot', 'eye'], ['cast', 'Cast', 'star'],
-    ['maneuver', 'Maneuver', 'hand'], ['gear', 'Gear', 'pack'], ['other', 'Other', 'dots'], ['move', 'Move', 'boot']];
+    ['maneuver', 'Maneuver', 'hand'], ['gear', 'Gear', 'pack'], ['other', 'Other', 'dots'], ['move', 'Move', 'boot'], ['ready', 'Ready', 'hourglass']];
+  // The fixed row a hero's pane opens on (the user, 2026-12-25): the two blows (with the Quick and Powerful toggles
+  // over them), a bow's shot, Cast, Move and Ready; the hero's own slots fold under More.
+  const CORE = ['thrust', 'swing', 'shoot', 'cast', 'move', 'ready'];
+  // Blows struck Quick, plain or Powerful (CONFIG.blowModes): the toggles pick which the buttons strike.
+  const MODED = ['thrust', 'swing', 'ready'];
   const GEAR_ACTS = ['drawSidearm', 'readyPrimary', 'pickUp', 'dropWeapon', 'release', 'drink', 'bandage', 'cauterize'];
   // The weapons with blows (not fists), for the chips at the pane's top; a blow's weapon key.
-  const MARTIAL = ['thrust', 'swing', 'shoot'];
+  const MARTIAL = ['thrust', 'swing', 'shoot', 'ready'];
   const wkey = (e) => (e.weapon ? e.weapon.id : null);
   function weaponsOf(model) {
     const seen = new Map();
@@ -516,10 +532,14 @@
     return [...seen.values()];
   }
   // A button's ways: a blow's, only the chosen weapon's.
-  function bucket(model, k, weapon) {
-    const list = model.by[k] || [];
-    return MARTIAL.includes(k) && weapon ? list.filter((e) => !e.weapon || wkey(e) === weapon) : list;
+  function bucket(model, k, weapon, mode) {
+    let list = model.by[k] || [];
+    if (MARTIAL.includes(k) && weapon) list = list.filter((e) => !e.weapon || wkey(e) === weapon);
+    if (MODED.includes(k) && mode) list = list.filter((e) => !e.option || !e.option.mode || e.option.mode === mode);
+    return list;
   }
+  // The hero's blow mode (kept on the character, so it holds from blow to blow): quick, normal or power.
+  const modeOf = (c) => (c && G.CONFIG.blowModes && G.CONFIG.blowModes[c.blowMode] ? c.blowMode : 'normal');
   // A turn with no button chosen yet: a caster's on Cast, else the button of their first blow.
   function defaultType(model, c) {
     if (model.by.cast.length && C.skill(c, 'arcane')) return 'cast';
@@ -548,7 +568,8 @@
     model.weapons = weaponsOf(model);
     if (!model.weapons.some((w) => w.key === cmd.weapon)) cmd.weapon = model.weapons[0] ? model.weapons[0].key : null;
     if (cmd.weapon) (ui.lastWeapon || (ui.lastWeapon = {}))[id] = cmd.weapon;
-    model.list = (k) => bucket(model, k, cmd.weapon);
+    cmd.mode = modeOf(c);
+    model.list = (k) => bucket(model, k, cmd.weapon, cmd.mode);
     const has = (k) => (k === 'move' ? !!model.move : !!(model.by[k] && model.by[k].length));
     if (!cmd.type || !has(cmd.type)) cmd.type = defaultType(model, c);
     // Move is not kept: the next turn opens on the last kind of action.
@@ -763,13 +784,13 @@
     if (!k || k.startsWith('power:')) return null;
     return (G.Magic && G.Magic.parseKey ? G.Magic.parseKey(k).id : k).split(':')[0];
   };
-  function slotWays(ref, model, weapon) {
+  function slotWays(ref, model, weapon, mode) {
     const r = AB().parse(ref);
     if (!r) return null;
-    if (r.kind === 'group') return { group: r.id, ways: bucket(model, r.id, weapon) };
+    if (r.kind === 'group') return { group: r.id, ways: bucket(model, r.id, weapon, mode) };
     if (r.kind === 'move') return { move: true, ways: model.move ? [model.move] : [] };
     let ways = [];
-    if (r.kind === 'motion') ways = model.martial.filter((e) => !e.option.unarmed && e.option.motion === r.id && (!weapon || !e.weapon || e.weapon.id === weapon));
+    if (r.kind === 'motion') ways = (r.id === 'swing' ? model.by.swing : model.martial).filter((e) => !e.option.unarmed && (e.option.motion === r.id || (r.id === 'swing' && e.option.motion === 'twoHanded')) && (!weapon || !e.weapon || e.weapon.id === weapon) && (!mode || !e.option.mode || e.option.mode === mode));
     else if (r.kind === 'action') ways = model.martial.filter((e) => e.option.unarmed === r.id).concat(model.maneuver.filter((e) => e.type === r.id), model.other.filter((e) => e.type === r.id));
     else if (r.kind === 'spell') ways = model.magic.filter((e) => e.option && spellIdOf(e.option) === r.id);
     else if (r.kind === 'item') ways = model.other.filter((e) => e.type === 'drink' && e.option && e.option.good === r.id);
@@ -781,7 +802,7 @@
     if (!r) return '';
     if (r.kind === 'move') return 'Move';
     if (r.kind === 'group') return (model.types.find((t) => t[0] === r.id) || [])[1] || r.id;
-    if (r.kind === 'motion') return { thrust: 'Thrust', swing: 'Swing', twoHanded: 'Two-handed swing', power: 'Power blow', shoot: 'Shoot' }[r.id] || r.id;
+    if (r.kind === 'motion') return { thrust: 'Thrust', swing: 'Swing', twoHanded: 'Swing', shoot: 'Shoot' }[r.id] || r.id;
     if (r.kind === 'action') return (D.ACTIONS[r.id] || { name: r.id }).name;
     if (r.kind === 'spell') { const s = G.Magic && G.Magic.spellDef ? G.Magic.spellDef(r.id) : null; return (s && s.name) || r.id; }
     if (r.kind === 'item') { const g = G.World && G.World.goodDef ? G.World.goodDef(r.id) : null; return g ? 'Drink ' + g.name : r.id; }
@@ -825,7 +846,7 @@
   // or right-click sets it.
   function barView(app, enc, id, c, model, cmd, bar, resolved, entry, fn) {
     const labels = !!(app.state.settings && app.state.settings.barLabels);
-    const ctxE = contextWay(model, c);
+    const ctxE = fn.noCtx ? null : contextWay(model, c);
     const specificOn = resolved.some((r) => r && !r.group && !r.move && entry && r.ways.includes(entry));
     const slot = (ref, r, i) => {
       if (!ref) return h('button', { class: 'ab-slot pick-btn empty', type: 'button', title: `Empty: right-click or hold to set (${i === 9 ? 0 : i + 1})`,
@@ -862,7 +883,7 @@
       cost ? h('span', { class: 'cost num' }, cost) : null);
     };
     return h('div', { class: 'ab-row' + (labels ? ' labels' : '') },
-      h('div', { class: 'ab-ctx' },
+      fn.noCtx ? null : h('div', { class: 'ab-ctx' },
         ctxE ? h('button', { class: 'ab-slot stand-up' + (ctxE.affordable ? '' : ' dim'), type: 'button', 'aria-label': ctxE.label, title: `${ctxE.label} (U)${ctxE.affordable ? '' : ': ' + (ctxE.why || 'not possible now')}`, onclick: () => declareEntry(app, enc, id, ctxE, cmd) },
           h('span', { class: 'key' }, 'U'), UI.actionIcon ? UI.actionIcon('action:' + ctxE.type, labels ? 22 : 26) : null, h('span', { class: 'nm' }, ctxE.label), h('span', { class: 'cost num' }, costShort(ctxE)))
           : h('span', { class: 'ab-slot ctx-empty', 'aria-hidden': 'true' })),
@@ -887,7 +908,7 @@
     const head = paneHead(app, enc, id, legal, planAP);
     const rerender = () => app.render();
     const bar = usesBar(app, c) ? AB().barOf(c) : null;
-    const resolved = bar ? bar.map((ref) => (ref ? slotWays(ref, model, cmd.weapon) : null)) : null;
+    const resolved = bar ? bar.map((ref) => (ref ? slotWays(ref, model, cmd.weapon, cmd.mode) : null)) : null;
     // A slot with several ways opens them as a list keyed 'slot:<i>'.
     const list = (k) => (/^slot:/.test(k || '') ? ((resolved && resolved[+k.slice(5)]) || { ways: [] }).ways : model.list ? model.list(k) : model.by[k] || []);
     // Do a way, or (its target not chosen) choose its first target and wait for the next tap.
@@ -938,6 +959,26 @@
         ts.length > 1 ? h('button', { class: 'tgt-next small', type: 'button', title: 'Next target (Tab)', 'aria-label': 'Next target', onclick: () => step(1) }, '▶') : null));
     }
     const open = cmd.open && list(cmd.open).length > 1 ? cmd.open : null;
+    // A row of action buttons by kind ([key, label, icon]): one way does it, several open their list.
+    const grid = (types) => h('div', { class: 'cmd-grid', role: 'toolbar', 'aria-label': 'Actions' }, types.map(([k, label, ic], i) => {
+        const ways = k === 'move' ? (model.move ? [model.move] : []) : list(k);
+        const one = k !== 'move' && ways.length === 1 ? ways[0] : null;
+        const can = k === 'move' ? !!model.move : ways.some((e) => e.affordable || (e.targets && e.targets.some(approachable)));
+        return h('button', { class: 'cmd-tab pick-btn' + (cmd.type === k ? ' on' : '') + (can ? '' : ' dim'), disabled: !ways.length, 'aria-pressed': cmd.type === k ? 'true' : 'false',
+          title: `${one ? one.label : label} (${i + 1})${one && one.why ? `: ${one.why}` : ways.length > 1 ? `: ${ways.length} ways` : ''}`,
+          onmouseenter: () => hoverCost(one), onmouseleave: () => hoverCost(null),
+          onclick: () => press(k) },
+        UI.icon ? UI.icon(ic, 16) : null, h('span', { class: 'nm' }, label), h('span', { class: 'cost num' }, one ? costShort(one) : ways.length > 1 ? '▸' : ''), h('kbd', null, String(i + 1)));
+    }));
+    // Quick and Powerful (the user, 2026-12-25): toggles over the blows; neither on strikes a plain blow. Kept on the
+    // hero till changed (Z, X).
+    if (cmd.editing == null && model.martial.some((e) => e.option.mode)) {
+      const M = G.CONFIG.blowModes;
+      const tog = (m, key) => h('button', { class: `mode-tog mode-${m}` + (cmd.mode === m ? ' on' : ''), type: 'button', 'aria-pressed': cmd.mode === m ? 'true' : 'false',
+        title: `${M[m].name} blows (${key}): ${m === 'quick' ? 'sooner and harder to meet, lighter, blunt most of all' : 'slower, tiring and open till it lands; heavier, blunt most of all'}`,
+        onclick: () => { c.blowMode = cmd.mode === m ? 'normal' : m; cmd.act = null; if (app.save) app.save(); rerender(); } }, M[m].name);
+      rows.push(h('div', { class: 'mode-row', role: 'group', 'aria-label': 'Blow' }, tog('quick', 'Z'), tog('power', 'X')));
+    }
     if (bar && cmd.editing != null) {
       // Setting a slot (A7: free, mid-fight too).
       const i = cmd.editing;
@@ -948,19 +989,19 @@
         barPalette(c, app.state.goods || (G.UI.Game && G.UI.Game.world && G.UI.Game.world.pack && G.UI.Game.world.pack.goods) || {}, (ref) => { AB().set(c, i, ref); done(); }, (k) => { AB().usePreset(c, k); done(); })));
     } else if (bar && !open) {
       cmd.open = null;
-      rows.push(barView(app, enc, id, c, model, cmd, bar, resolved, entry, { press, doEntry, rerender, hoverCost, approachable }));
+      // The fixed row, then the hero's own slots under More (folded unless opened).
+      const more = !!(ui.more && ui.more[id]);
+      // The context slot (A6): what the hero's state calls for (stand up, draw, pick up), first.
+      const ctxE = contextWay(model, c);
+      if (ctxE) rows.push(h('button', { class: 'stand-up primary' + (ctxE.affordable ? '' : ' dim'), type: 'button', title: `${ctxE.label} (U)${ctxE.affordable ? '' : ': ' + (ctxE.why || 'not possible now')}`, onclick: () => declareEntry(app, enc, id, ctxE, cmd) },
+        h('span', null, ctxE.label), h('span', { class: 'cost' }, costShort(ctxE))));
+      rows.push(grid(model.types.filter((t) => CORE.includes(t[0]) && (t[0] === 'move' ? !!model.move : (model.by[t[0]] || []).length)).sort((a, b) => CORE.indexOf(a[0]) - CORE.indexOf(b[0]))));
+      rows.push(h('button', { class: 'ab-more small' + (more ? ' on' : ''), type: 'button', 'aria-expanded': more ? 'true' : 'false', title: 'Your own slots: maneuvers, feats, items, spells (M)',
+        onclick: () => { (ui.more || (ui.more = {}))[id] = !more; rerender(); } }, more ? 'Less ▴' : 'More ▾'));
+      if (more) rows.push(barView(app, enc, id, c, model, cmd, bar, resolved, entry, { press, doEntry, rerender, hoverCost, approachable, noCtx: true }));
     } else if (!open) {
       cmd.open = null;
-      rows.push(h('div', { class: 'cmd-grid', role: 'toolbar', 'aria-label': 'Actions' }, model.types.map(([k, label, ic], i) => {
-        const ways = k === 'move' ? (model.move ? [model.move] : []) : list(k);
-        const one = k !== 'move' && ways.length === 1 ? ways[0] : null;
-        const can = k === 'move' ? !!model.move : ways.some((e) => e.affordable || (e.targets && e.targets.some(approachable)));
-        return h('button', { class: 'cmd-tab pick-btn' + (cmd.type === k ? ' on' : '') + (can ? '' : ' dim'), disabled: !ways.length, 'aria-pressed': cmd.type === k ? 'true' : 'false',
-          title: `${one ? one.label : label} (${i + 1})${one && one.why ? `: ${one.why}` : ways.length > 1 ? `: ${ways.length} ways` : ''}`,
-          onmouseenter: () => hoverCost(one), onmouseleave: () => hoverCost(null),
-          onclick: () => press(k) },
-        UI.icon ? UI.icon(ic, 16) : null, h('span', { class: 'nm' }, label), h('span', { class: 'cost num' }, one ? costShort(one) : ways.length > 1 ? '▸' : ''), h('kbd', null, String(i + 1)));
-      })));
+      rows.push(grid(model.types));
     } else {
       const ways = list(open), label = /^slot:/.test(open) ? refName(bar[+open.slice(5)], model) : (model.types.find((t) => t[0] === open) || [])[1];
       const groups = [...new Set(ways.map((e) => e.group))];
@@ -1007,7 +1048,7 @@
         infoButton('The clock', () => [
           model.move ? h('p', null, `To move, tap a square on the map (up to ${model.move.move.maxSquares} squares in one move): a silhouette shows where you would stand and the ticks it takes; tap it again to go. The path goes round walls; rough ground costs more. Stepping into a foe's reach, out of it, or twice within it lets them strike at you; one step within it is free.`) : null,
           h('p', null, 'A button does its action at once, on the target shown; tapping a figure on the map picks it, and tapping it again does the chosen action. A button with ▸ opens its list.'),
-          h('p', null, 'Every fighter has a clock. Whoever\'s clock is lowest acts next, one action at a time; its ticks go on your clock. A heavy action (a two-handed or power blow, a drawn bow, a gathered spell) lands only when its lead is up, and others act in between.'),
+          h('p', null, 'Every fighter has a clock. Whoever\'s clock is lowest acts next, one action at a time; its ticks go on your clock. A heavy action (a two-handed swing or Powerful blow, a drawn bow, a gathered spell) lands only when its lead is up, and others act in between.'),
           h('p', null, `A reaction (a block, parry or dodge when a blow comes, a strike at a foe entering your reach, leaving it or stepping twice in it) puts its ticks on your clock too. More than ${G.CONFIG.clock.overreach} ticks ahead of now, you can't react at all.`),
           h('p', null, 'Wait lets time pass until the next thing happens (another\'s action, a blow landing, a beat); R repeats your last action.')])),
     ]);

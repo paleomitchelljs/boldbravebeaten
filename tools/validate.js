@@ -48,5 +48,22 @@ for (const [id, a] of Object.entries(B.Content.world.art || {})) {
   }
 }
 
+// Every person standing on the world map is somebody: a stamp's townsfolk ids and data/citizens.yaml come from one citygen
+// run, and an id with nobody behind it draws a stand-in.
+{
+  const people = B.Content.world.npcs || {}, lost = new Set();
+  const walk = (o) => { if (!o || typeof o !== 'object') return; if (o.kind === 'npc' && typeof o.npc === 'string' && !people[o.npc]) lost.add(o.npc); for (const v of Object.values(o)) walk(v); };
+  walk(B.Yaml.parse(fs.readFileSync(path.join(ROOT, 'data/outdoors.yaml'), 'utf8')));
+  if (lost.size) problems.push(`outdoors: ${lost.size} townsfolk not in npcs.yaml or citizens.yaml, e.g. ${[...lost][0]} (run tools/citygen.js, then tools/worldgen.js)`);
+}
+
+// The open world's grounds: every pair that touches has a sheet, every ground a terrain (tools/seams.js). A warning.
+{
+  B.UI = B.UI || {}; require(path.join(ROOT, 'src/ui/game/tilemap.js'));
+  const out = B.Yaml.parse(fs.readFileSync(path.join(ROOT, 'data/outdoors.yaml'), 'utf8')), c = require('./seams.js').census(B, out.places || out);
+  if (c.bad) console.warn(`warning: ${c.bad} ground edges have no sheet, e.g. ${c.pairs[0].pair} at ${c.pairs[0].eg[0]} (tools/seams.js)`);
+  if (c.bare.length) console.warn(`warning: grounds with no terrain: ${c.bare.join('; ')} (tools/seams.js)`);
+}
+
 if (problems.length) { console.error(problems.join('\n')); console.error(`\n${problems.length} problem(s).`); process.exit(1); }
 console.log('data/ is consistent.');

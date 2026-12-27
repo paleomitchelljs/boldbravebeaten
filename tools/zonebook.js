@@ -46,7 +46,7 @@ function npcCard(id) {
   const n = N[id]; if (!n) return '';
   const tops = (n.topics || []).filter((t) => t.label).slice(0, 4).map((t) => `<li>${esc(t.label)}</li>`).join('');
   return `<article class="card npc"><header>${pic(n.sprite)}<div><h4>${esc(n.name)}</h4><p class="kind">${esc(n.title || '')}</p></div></header>
-<p class="blurb">${esc(n.look || '')}</p><blockquote>${esc(n.greeting || '')}</blockquote>${tops ? `<p class="kind">Ask about</p><ul>${tops}</ul>` : ''}</article>`;
+<p class="blurb">${esc(n.look || '')}</p><blockquote>${esc((n.greeting || '').replace(/\{time\}/gi, 'day'))}</blockquote>${tops ? `<p class="kind">Ask about</p><ul>${tops}</ul>` : ''}</article>`;
 }
 function quest(id) {
   const q = Q[id]; if (!q) return '';

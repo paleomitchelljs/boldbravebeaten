@@ -3,7 +3,7 @@
 // one place per land slot of a grid laid over the raster, every walkable square that meets one across a shared edge a
 // way across, the layout's sites stamped on, roads between them, and the places written to data/outdoors.yaml.
 // It also writes a gap report (what the art still lacks) beside the layout.
-//   node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json] [--out data/outdoors.yaml]
+//   node tools/worldgen.js assets/world/w1-layout.yaml [--preview out.ppm] [--json out.json] [--out data/outdoors.yaml] [--census]
 // The world named by the layout is content: this tool names none.
 //
 // Every place draws from one tileset, so land runs on across a place's edge as it lies: each square's ground is its
@@ -718,7 +718,10 @@ for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (dx || dy) 
   }
 }
 const chOf = (i, k) => RG[REG[i]].chars[k] || RG[REG[i]].chars.ground;
-const groundCh = (i) => RG[REG[i]].chars.ground;
+const regionCh = (i) => RG[REG[i]].chars.ground;
+// Plain ground: the square's plan type's fill (ART-PLAN.md §3: never the region's grass back on the lava), else its region's.
+const planOf = (i) => (PLAN && PLANT[i] >= 0 ? PLAN.types[PTYPES[PLANT[i]]] : null);
+const groundCh = (i) => { const T = planOf(i); return T ? T.fill[1] : regionCh(i); };
 function letter(i, gx, gy) {
   const k = CLS[i];
   if (RIM[i]) return RG[REG[i]].chars.rim;
@@ -800,7 +803,7 @@ const isLegend = (gx, gy) => { const z = zoneAt(gx, gy); return !!(z && legendOf
 // buildings behind its wall: scenery nobody reaches).
 const walk = (gx, gy) => { const z = zoneAt(gx, gy); if (!z) return false; const c = CH[I(gx, gy)]; if (legendOf[z.key] && legendOf[z.key][c]) return !legendOf[z.key][c].sealed; return walkCh(c); };
 
-// Cliff sets (forest, jungle, red rock, a fort) draw only shapes made of whole 2x2 blocks on the even grid: no one-row
+// Cliff sets (forest, snow pines, jungle, red rock, a fort) draw only shapes made of whole 2x2 blocks on the even grid: no one-row
 // steps, no one-square spurs or strips. So a block is all one cliff letter or none: a block mostly cliff over plain
 // ground is filled, the rest cleared. Every later cut clears whole blocks (layPath), and nothing later lays a cliff
 // letter.
@@ -808,7 +811,7 @@ const walk = (gx, gy) => { const z = zoneAt(gx, gy); if (!z) return false; const
 // 2026-12-15 to 12-16). Tiers count as the rock they stand on (CG); a canyon's sealed walls are left as they are (a
 // canyon's floor is its own shape).
 const TIEREDGE = new Set(Object.values((L.tiers || {}).edges || {}));
-const cliffLetters = new Set(['}', ']', '▧', '@', '▵', '#', ...Object.values((L.tiers || {}).edges || {})]);
+const cliffLetters = new Set(['}', ']', '⍋', '▧', '@', '▵', '#', ...Object.values((L.tiers || {}).edges || {})]);
 const TIERS = { '(': '#', '?': '#', '▴': '▵' };
 const CG = (ch) => TIERS[ch] || ch;
 const isCliff = (i) => cliffLetters.has(CG(CH[i])) && !SEAL[i];
@@ -858,13 +861,45 @@ function alignCliffs() {
   return n;
 }
 
-// ---- Towns: a site's open cluster of a culture's buildings along streets, walled or open (OVERWORLD.md §3) -----------
-// Interim until citygen lays the kits' own buildings (PLAN 3.4). s.town: {kit, side (even; walled ≡ 2 mod 4), wall (a
-// wall terrain's tile, e.g. fort; none: open), gate (S, N, E, W: the wall's gateway and the road out), big (how many of
-// the kit's big buildings), hall (a letter for the building north of the square), marks ({letter: [dx, dy] or a list of them} from the
-// square's centre)}. Layout `kits`: {house: [...], big: [...], well, green, clutter: [...], gate, legend}. A main street
-// from the gate to the square, cross streets every four rows, buildings fronting them from the north three squares
-// apart, clutter beside the streets. Returns the site's stamp, legend and parity.
+// A caldera's rim (`▪`, a cliff set since 2026-12-26) closes a crater in, so it is filled out to whole blocks, not cut
+// back: the plain open ground in a block it touches becomes rim. Doors, people, water, roads and stamps stay.
+function fillRim() {
+  for (let by = 0; by < GH; by += 2) for (let bx = 0; bx < GW; bx += 2) {
+    if (!zoneAt(bx, by)) continue;
+    const q = blockOf(I(bx, by)); if (!q.some((i) => CH[i] === '▪')) continue;
+    for (const i of q) if (!FIX[i] && !SEAL[i] && !isLegend(i % GW, Math.floor(i / GW)) && walkCh(CH[i]) && !['stream', 'ford', 'bridge', 'road'].includes(CLS[i])) { CH[i] = '▪'; CLS[i] = 'rim'; }
+  }
+}
+// A way cut through it takes the whole block, of the open ground most of the squares round the block are.
+function cutRim(i) {
+  const q = blockOf(i), x0 = q[0] % GW, y0 = Math.floor(q[0] / GW), cnt = {};
+  for (let r = 1; r <= 4 && !Object.keys(cnt).length; r++) for (let y = y0 - r; y <= y0 + 1 + r; y++) for (let x = x0 - r; x <= x0 + 1 + r; x++) {
+    if (x < 0 || y < 0 || x >= GW || y >= GH || !zoneAt(x, y) || isLegend(x, y)) continue;
+    const j = I(x, y); if (!walkCh(CH[j]) || wetCh(CH[j]) || ['stream', 'ford', 'bridge', 'road', 'swamp', 'shoal'].includes(CLS[j])) continue;
+    const k = CH[j] + CLS[j]; (cnt[k] = cnt[k] || { n: 0, ch: CH[j], cl: CLS[j] }).n++;
+  }
+  const best = Object.values(cnt).sort((u, v) => v.n - u.n)[0] || { ch: groundCh(i), cl: 'ground' };
+  for (const j of q) if (CH[j] === '▪' && !FIX[j] && !SEAL[j]) { CH[j] = best.ch; CLS[j] = best.cl; }
+}
+
+// ---- Villages: a site's cluster of whole-picture houses round a green, a lane through it (OVERWORLD.md §3) -------------
+// s.town: {kit, side (squares wide, even), record, own: [{picture, label, door: letter, by: letter}], pictures: {location: picture},
+// by: {location: letter}, stand: letters}. The pictures
+// are the plan towns' (assets/world/cities.yaml `pictures`), each with its footprint (w x 4 squares) and its door where
+// it is drawn. Layout `kits`: {like: another kit's fields, inn, shop, healer, trainer, bounty: [pictures] for a location by
+// its first service kind, house: [pictures], well, clutter: [props], doorSprites}. Rows of houses facing south, a square or
+// more of open ground round every one, some set back a square; no two alike side by side; what a place is stands on the
+// ground beside its door (the user's rulings, ART-PLAN.md §1). `own`: a building the site brings, its door and whoever stands
+// by it letters of the site's legend. `by`: who stands by a location's door; `stand`: letters set about the green.
+function pictures() {
+  if (pictures.c) return pictures.c;
+  const PICS = pictures.c = {};
+  const dir = path.join(repo, 'assets/wip/cities');
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('-buildings.json')).sort()) for (const [sprite, v] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).sprites)) {
+    if (v.picture && !PICS[v.picture]) PICS[v.picture] = { sprite, w: v.w, double: v.door === 'double' };
+  }
+  return PICS;
+}
 function townRecord(id) {
   townRecord.c = townRecord.c || {};
   if (!townRecord.c.places) townRecord.c.places = G.Yaml.parse(fs.readFileSync(path.join(repo, 'data/places.yaml'), 'utf8'));
@@ -883,126 +918,113 @@ function doorSprite(K, t, loc) {
   return m[kind] || m.default || null;
 }
 function makeTown(s) {
-  const t = s.town, K = (L.kits || {})[t.kit]; if (!K) throw new Error(`site ${s.id}: no kit ${t.kit}`);
-  const n = t.side; if (n % 2) throw new Error(`site ${s.id}: town side ${n} is odd`);
-  const wallCh = t.wall ? Object.keys(GROUND).find((k) => GROUND[k].tile === t.wall && GROUND[k].wall) : null;
-  if (t.wall && !wallCh) throw new Error(`site ${s.id}: no wall terrain ${t.wall}`);
-  if (wallCh && n % 4 !== 2) throw new Error(`site ${s.id}: a walled town's side is 2 mod 4 (its gateway on the wall's blocks)`);
-  const h = (x, y, k) => hash(x, y, 300 + k + s.id.length * 7 + s.id.charCodeAt(0));
-  const g = Array.from({ length: n }, () => Array(n).fill('·'));
-  const mid = n / 2, sq = n >= 10;
-  const rowsSt = [mid]; for (let r = mid - 4; r >= 2; r -= 4) rowsSt.push(r); for (let r = mid + 4; r <= n - 2; r += 4) rowsSt.push(r);
-  for (const r of rowsSt) for (let x = 0; x < n; x++) g[r][x] = '+';
-  for (let y = mid; y < n; y++) { g[y][mid - 1] = '+'; g[y][mid] = '+'; }
-  if (sq) for (let y = mid - 1; y <= mid + 1; y++) for (let x = mid - 3; x <= mid + 2; x++) g[y][x] = '+';
-  // Buildings: fronting a street from the north, three apart; the big ones nearest the square.
-  const spots = [];
-  for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) if (g[y][x] === '·' && g[y + 1][x] === '+' && g[y][x + 1] === '·') spots.push([x, y]);
-  spots.sort((a, b) => Math.hypot(a[0] - mid + 0.5, a[1] - mid) - Math.hypot(b[0] - mid + 0.5, b[1] - mid));
-  const taken = [];
-  const free = (x, y) => taken.every(([a, b]) => b !== y || Math.abs(a - x) >= 3);
-  let nBig = t.big ?? (n >= 14 ? K.big.length : n >= 10 ? 2 : n >= 8 ? 1 : 0);
-  if (t.hall) { const x = mid - 1, y = mid - 2; if (g[y][x] === '·') { g[y][x] = t.hall; taken.push([x, y]); } }
-  for (const [x, y] of spots) {
-    if (!free(x, y)) continue;
-    const big = nBig > 0 && taken.length - (t.hall ? 1 : 0) < K.big.length;
-    g[y][x] = big ? K.big[(taken.length - (t.hall ? 1 : 0)) % K.big.length] : K.house[Math.floor(h(x, y, 1) * K.house.length)];
-    if (big) nBig--;
-    taken.push([x, y]);
+  const kit = (id) => { const k = (L.kits || {})[id]; if (!k) throw new Error(`site ${s.id}: no kit ${id}`); return k.like ? Object.assign({}, kit(k.like), k) : k; };
+  const t = s.town, K = kit(t.kit), W = t.side, BH = 4, si = (L.sites || []).findIndex((x) => x.id === s.id);
+  if (W % 2 || W < 10) throw new Error(`site ${s.id}: town side ${W} (even, 10 or more)`);
+  let seq = 0; const rnd = () => hash(si, ++seq, 311), pick = (a) => a[Math.floor(rnd() * a.length)];
+  // Letters of its own (a place's legend may hold several sites): CJK extension A, 64 a site.
+  const lg = Object.assign({}, s.legend || {}), byKey = {}; let nl = 0;
+  const letter = (d, key) => { if (key && byKey[key]) return byKey[key]; if (nl > 63) throw new Error(`site ${s.id}: more than 64 letters`); const c = String.fromCharCode(0x3400 + 64 * si + nl++); lg[c] = d; if (key) byKey[key] = c; return c; };
+  // What stands here: a building for each location, the site's own, then houses to fill the rows.
+  const rec = t.record ? townRecord(t.record) : null, used = {};
+  const picOf = (list, near) => {
+    const ok = [].concat(list).filter((p) => { if (!pictures()[p]) throw new Error(`kit ${t.kit}: no town draws "${p}"`); return !near.includes(p); }), few = Math.min(...ok.map((p) => used[p] || 0));
+    return ok.length ? pick(ok.filter((p) => (used[p] || 0) === few)) : null;
+  };
+  const must = (rec ? rec.locations : []).map((loc) => { const kind = ((loc.services || [])[0] || {}).kind, p = picOf((t.pictures || {})[loc.id] || K[kind] || K.house, []); used[p] = (used[p] || 0) + 1; return { loc, pic: p, w: pictures()[p].w }; });
+  for (const o of t.own || []) must.push({ own: o, pic: o.picture, w: pictures()[o.picture].w });
+  // The lane, two squares wide, where the rows beside it hold most houses; off the middle where that is as good.
+  const rows = t.rows || (W >= 22 ? 3 : 2), cap = (c) => Math.floor((c + 1) / 4);
+  let lane = 0, best = -1;
+  for (let x = 4; x <= W - 6; x++) { const v = cap(x - 1) + cap(W - x - 3) + 0.4 * hash(si, x, 312); if (v > best) { best = v; lane = x; } }
+  const green = W >= 16 ? 4 : 3, sqRow = rows > 2 ? 1 : 0, front = [BH];   // the green lies below row `sqRow`
+  for (let r = 1; r < rows; r++) front.push(front[r - 1] + 1 + (r - 1 === sqRow ? green : 2) + BH);
+  const H = front[rows - 1] + 2;
+  const segs = front.flatMap((f, r) => (r ? [[0, lane - 2], [lane + 3, W - 1]] : [[0, W - 1]]).map(([a, b]) => ({ r, f, a, b, list: [] }))).filter((q) => q.b - q.a >= 2);
+  const width = (q) => q.list.reduce((n, b) => n + b.w + 1, 0), room = (q) => q.b - q.a + 1 - width(q);
+  // Its places first: round the green (the row above it, then those below), the widest first where they fit.
+  const near = [...segs].sort((p, q) => Math.abs(p.r - sqRow) - Math.abs(q.r - sqRow) || (q.b - q.a) - (p.b - p.a));
+  for (const b of [...must].sort((p, q) => q.w - p.w)) {
+    const q = near.filter((z) => room(z) >= b.w).sort((x, y) => x.list.length - y.list.length || near.indexOf(x) - near.indexOf(y))[0];
+    if (!q) throw new Error(`site ${s.id}: no room for ${b.loc ? b.loc.id : b.own.label}; a wider side`);
+    q.list.push(b);
   }
-  // The square: a well (a green in a village) at its west end.
-  if (sq) g[mid][mid - 3] = n <= 10 && K.green ? K.green : K.well; else if (g[mid - 1][0] === '·') g[mid - 1][0] = K.well;
-  // (a mark may be a list of squares: a building's footprint round its door)
-  for (const [ch, at] of Object.entries(t.marks || {})) for (const [dx, dy] of Array.isArray(at[0]) ? at : [at]) { const x = mid + dx, y = mid + dy; if (g[y] && g[y][x] != null) g[y][x] = ch; }
-  // `record`: a town record of places.yaml (its locations, its people) laid in the streets. Each location's door is the
-  // street square in front of one building (the nearest the square first: the big ones for the inn, the market, the
-  // temple); the record's `at` is the square beside the well. Its citizens stand on street squares clear of the main
-  // street and the square.
-  const doors = [], folk = [];
-  let stubAt = null;
-  if (t.record) {
-    const rec = townRecord(t.record), base = 0x4e00 + 24 * (L.sites || []).findIndex((x) => x.id === s.id);
-    let nl = 0;
-    // The square beside the well, where the town's `at` stands: every door must be reached from it without crossing another.
-    const stub0 = sq ? [mid - 2, mid] : [mid, mid];
-    // No door may lie on a shortest way to another (stepping into a door opens it), so each is reached on its own.
-    const dist = (from) => {
-      const d = new Map([[from + '', 0]]), q = [from];
-      while (q.length) {
-        const [x, y] = q.shift();
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-          const a = x + dx, b = y + dy, c = (g[b] || [])[a];
-          if (c == null || d.has(a + ',' + b) || !(c === '·' || c === '+' || (K.legend[c] || {}).solid === false || doors.some((o) => o.ch === c))) continue;
-          d.set(a + ',' + b, d.get(x + ',' + y) + 1); q.push([a, b]);
-        }
-      }
-      return d;
-    };
-    const reachable = () => {
-      const from = dist(stub0), ds = doors.map((o) => dist(o.at));
-      return doors.every((o, i) => from.has(o.at + '') && doors.every((p, j) => i === j || !(from.has(p.at + '') && ds[j].has(o.at + '') && from.get(p.at + '') + ds[j].get(o.at + '') <= from.get(o.at + ''))));
-    };
-    rec.locations.forEach((loc, k) => {
-      // A door stands in front of its building's doorway (the street square below it) where every door stays reachable
-      // without crossing another; else it is the doorway beside a building (its east side, a dead end off the street),
-      // and past the buildings there are (a small town), a second door beside one.
-      const ch = String.fromCharCode(base + nl);
-      const doorDef = (at) => doors.push({ ch, loc, at, sprite: doorSprite(K, t, loc) });
-      const fb = taken[k];
-      if (fb && g[fb[1] + 1][fb[0]] === '+') {
-        doorDef([fb[0], fb[1] + 1]);
-        g[fb[1] + 1][fb[0]] = ch;
-        if (reachable()) { nl++; return; }
-        g[fb[1] + 1][fb[0]] = '+'; doors.pop();
-      }
-      let b = null, dx = 1;
-      for (let r = 0; r < taken.length * 6 && !b; r++) {
-        const c = taken[(k + r) % taken.length], d = [1, -1, 2, -2, 3, -3][Math.floor((k + r) / taken.length) % 6];
-        if (g[c[1]][c[0] + d] === '·' && g[c[1] + 1][c[0] + d] === '+' && !doors.some((o) => o.at[0] === c[0] + d && o.at[1] === c[1])) { b = c; dx = d; }
-      }
-      if (!b) { console.warn(`site ${s.id}: no building for ${loc.id}`); return; }
-      const [x, y] = b; nl++;
-      g[y][x + dx] = ch; doorDef([x + dx, y]);
-      // Stop the doorway being a way through: something solid behind it.
-      const solid = K.clutter.filter((c) => (K.legend[c] || {}).solid !== false);
-      if (y > 0 && g[y - 1][x + dx] === '·' && solid.length) g[y - 1][x + dx] = solid[Math.floor(h(x + dx, y, 4) * solid.length)];
-    });
-    stubAt = stub0;
-    // Citizens: up to three, on street squares west of the main street, off the square.
-    const sts = [];
-    for (let y = 0; y < n; y++) for (let x = 0; x < mid - 3; x++) if (g[y][x] === '+' && Math.abs(y - mid) > 1 && !doors.some((d) => Math.abs(d.at[0] - x) <= 1 && Math.abs(d.at[1] - y) <= 1)) sts.push([x, y]);
-    for (const [id, v] of townsfolk(t.record).slice(0, 3)) {
-      if (!sts.length) break;
-      const q = sts.splice(Math.floor(h(nl, 5, 7) * sts.length), 1)[0], ch = String.fromCharCode(base + nl++);
-      g[q[1]][q[0]] = ch; folk.push({ ch, id, name: v.name, title: v.title, at: q });
+  for (const q of segs) {
+    for (let r = room(q); r >= 3; r = room(q)) {
+      const fits = K.house.filter((p) => pictures()[p].w <= r), had = q.list.map((b) => b.pic), p = picOf(fits, had) || picOf(fits, had.slice(-1));
+      if (!p) break;
+      used[p] = (used[p] || 0) + 1; q.list.push({ pic: p, w: pictures()[p].w });
     }
+    // Shuffled, but never two alike side by side.
+    for (let k = 0; k < 12; k++) { for (let i = q.list.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [q.list[i], q.list[j]] = [q.list[j], q.list[i]]; } if (q.list.every((b, i) => !i || !b.pic || b.pic !== q.list[i - 1].pic)) break; }
   }
-  // Clutter beside the streets, not under a building's eaves (the square east of one).
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    if (g[y][x] !== '·' || taken.some(([a, b]) => b === y && a === x - 1) || doors.some((d) => Math.abs(d.at[0] - x) <= 1 && Math.abs(d.at[1] - y) <= 1)) continue;
-    const bySt = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (g[y + dy] || [])[x + dx] === '+');
-    if (bySt && h(x, y, 2) < 0.14) g[y][x] = K.clutter[Math.floor(h(x, y, 3) * K.clutter.length)];
+  const g = Array.from({ length: H }, () => Array(W).fill('·')), built = [], fronts = new Set();
+  const street = (x, y) => { if (g[y] && g[y][x] === '·') g[y][x] = '+'; };
+  for (const q of segs) {
+    let slack = q.b - q.a + 1 - width(q) + 1, x = q.a;
+    q.list.forEach((b, i) => {
+      const skip = Math.min(slack, Math.floor(rnd() * (slack + 1))); x += skip; slack -= skip;
+      // Set back a square now and then: the row's street still runs straight, a path to the door.
+      const f = q.f - (rnd() < 0.4 ? 1 : 0), P = pictures()[b.pic], mid = x + Math.floor(b.w / 2), cols = P.double ? [mid - 1, mid] : [mid];
+      const label = b.loc ? b.loc.name : b.own ? b.own.label : 'A house';
+      const body = letter({ kind: 'prop', sprite: 'none', label, on: '·' }, 'body ' + label);
+      for (let y = f - BH + 1; y <= f; y++) for (let k = 0; k < b.w; k++) g[y][x + k] = body;
+      g[f][x] = letter({ kind: 'prop', sprite: P.sprite, label, on: '·' }, 'house ' + P.sprite + label);
+      if (b.loc || b.own) {
+        const d = b.own ? b.own.door : letter({ kind: 'enter', location: b.loc.id, town: t.record, label, on: '·' });
+        for (const c of cols) g[f][c] = d;
+        const sign = b.loc && doorSprite(K, t, b.loc), at = cols[cols.length - 1] + 1;
+        if (sign && at < x + b.w) g[f][at] = letter({ kind: 'prop', sprite: sign, lift: -5, label, on: '·' });
+        const by = b.own ? b.own.by : (t.by || {})[b.loc.id];
+        if (by) { g[f + 1][cols[0] - 1] = by; fronts.add((cols[0] - 1) + ',' + (f + 1)); }
+      }
+      for (const c of cols) { fronts.add(c + ',' + (f + 1)); for (let y = f + 1; y <= q.f + 1; y++) street(c, y); }
+      built.push({ x, f, w: b.w, r: q.r, cols }); x += b.w + 1;
+    });
   }
-  // Wall (two squares thick, on the even blocks), a ring of plain ground, the gateway and the road out on the south.
-  const wt = wallCh ? 2 : 0, W = n + 2 * wt + 2;
-  let out = Array.from({ length: W }, (_, y) => Array.from({ length: W }, (_, x) => {
-    const ix = x - 1 - wt, iy = y - 1 - wt;
-    if (ix >= 0 && iy >= 0 && ix < n && iy < n) return g[iy][ix];
-    if (wt && x >= 1 && y >= 1 && x < W - 1 && y < W - 1) return wallCh;
-    return '·';
-  }));
-  for (let y = 1 + wt + n; y < W; y++) for (const x of [mid + wt, mid + 1 + wt]) out[y][x] = '+';
-  if (wt && K.gate) out[W - 2][mid + wt] = K.gate;
-  // Turn it so the gateway faces `gate`.
-  const turn = (a) => a[0].map((_, x) => a.map((r) => r[x]).reverse());   // a quarter turn clockwise
-  const turns = { S: 0, W: 1, N: 2, E: 3 }[t.gate || 'S'];
-  for (let k = turns; k > 0; k--) out = turn(out);
-  const mv = ([x, y]) => { for (let k = turns; k > 0; k--) [x, y] = [W - 1 - y, x]; return [x, y]; };   // a quarter turn clockwise, as `turn`
-  const lg = Object.assign({}, K.legend, s.legend || {});
-  for (const d of doors) lg[d.ch] = Object.assign({ kind: 'enter', location: d.loc.id, town: t.record, label: d.loc.name }, d.sprite ? { sprite: d.sprite } : {}, { on: '·' });
-  for (const f of folk) lg[f.ch] = { kind: 'npc', npc: f.id, label: f.title ? `${f.name}, ${f.title.toLowerCase()}` : f.name, on: '+' };
-  const here = ([x, y]) => mv([x + 1 + wt, y + 1 + wt]);
-  return { stamp: out.map((r) => r.join('')), legend: lg, parity: wt ? 1 : s.parity, gateSq: mv([mid + wt, W - 1]), stubTown: t.record, stubAt: stubAt && here(stubAt) };
+  // The streets: along each row's doors to the lane; the lane from the top row out to the south; a trodden square on it.
+  front.forEach((f, r) => { const c = built.filter((b) => b.r === r).flatMap((b) => b.cols).concat(lane, lane + 1); for (let x = Math.min(...c); x <= Math.max(...c); x++) street(x, f + 1); });
+  for (let y = front[0] + 1; y < H; y++) { street(lane, y); street(lane + 1, y); }
+  const gy = front[sqRow] + 2;
+  for (let y = gy; y < gy + (W >= 16 ? 2 : 1); y++) for (let x = Math.max(0, lane - 2); x <= Math.min(W - 1, lane + 3); x++) street(x, y);
+  // The well on the green, on the lane's wider side; then what people leave out: on the green's edges and at the ends of
+  // the rows, never before a door or in a gap one square wide.
+  const wide = lane + 1 < W / 2 ? 1 : -1, put = (x, y, sprite, label, solid) => { g[y][x] = letter(Object.assign({ kind: 'prop', sprite, label }, solid === false ? { solid } : {}, { on: '·' }), sprite); };
+  const wx = wide > 0 ? lane + 5 : lane - 4; if (K.well && g[gy + 1] && g[gy + 1][wx] === '·') put(wx, gy + 1, K.well.sprite, K.well.label);
+  const spots = [];
+  for (let y = 1; y < H; y++) for (let x = 0; x < W; x++) {
+    if (g[y][x] !== '·' || fronts.has(x + ',' + y) || fronts.has(x + ',' + (y - 1)) || (x >= lane - 1 && x <= lane + 2)) continue;
+    const beside = built.some((b) => (y === b.f || y === b.f - 1) && (x === b.x - 1 || x === b.x + b.w)), tight = [-1, 1].every((d) => !['·', '+', undefined].includes(g[y][x + d]));
+    const onGreen = y > gy && y < gy + green - 1;
+    if ((beside && !tight) || onGreen) spots.push([x, y]);
+  }
+  const laid = [], kinds = [...(K.clutter || [])];
+  for (let n = Math.round(built.length * 0.9); n > 0 && spots.length && kinds.length; n--) {
+    const [x, y] = spots.splice(Math.floor(rnd() * spots.length), 1)[0];
+    if (laid.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 3) || Math.abs(x - wx) + Math.abs(y - gy - 1) < 2) { n++; continue; }
+    const c = kinds.splice(Math.floor(rnd() * kinds.length), 1)[0]; if (!kinds.length) kinds.push(...K.clutter);
+    put(x, y, c.sprite, c.label, c.solid); laid.push([x, y]);
+  }
+  // Whoever the site itself sets about its green, two squares and more apart.
+  const about = [], set = []; for (let y = gy; y < gy + green - 1; y++) for (let x = 0; x < W; x++) if (g[y][x] === '·' && !fronts.has(x + ',' + y)) about.push([x, y]);
+  for (const c of t.stand || '') {
+    const free = about.filter(([x, y]) => g[y][x] === '·' && !set.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 3));
+    if (!free.length) throw new Error(`site ${s.id}: no room on the green for ${c}`);
+    const q = pick(free); g[q[1]][q[0]] = c; set.push(q);
+  }
+  // Its people: up to three, on the streets, off the lane and clear of the doors.
+  const stubAt = rec ? [lane, gy] : null, stand = [];
+  for (let y = 0; y < H - 1; y++) for (let x = 0; x < W; x++) if (g[y][x] === '+' && !fronts.has(x + ',' + y) && (x < lane - 1 || x > lane + 2)) stand.push([x, y]);
+  for (const [id, v] of rec ? townsfolk(t.record).slice(0, 3) : []) {
+    if (!stand.length) break;
+    const [x, y] = stand.splice(Math.floor(rnd() * stand.length), 1)[0];
+    g[y][x] = letter({ kind: 'npc', npc: id, label: v.title ? `${v.name}, ${v.title.toLowerCase()}` : v.name, on: '+' });
+    for (let i = stand.length - 1; i >= 0; i--) if (Math.abs(stand[i][0] - x) + Math.abs(stand[i][1] - y) < 3) stand.splice(i, 1);
+  }
+  // A ring of plain ground, the lane running out over it.
+  const ring = (row, y) => ['·', ...row, '·'], blank = Array(W).fill('·'), last = blank.map((c, x) => (x === lane || x === lane + 1 ? '+' : c));
+  const out = [blank, ...g, last].map(ring);
+  return { stamp: out.map((r) => r.join('')), legend: lg, parity: s.parity, stubTown: t.record, stubAt: stubAt && [stubAt[0] + 1, stubAt[1] + 1] };
 }
 
 // A town's plan (tools/citygen.js, assets/world/towns/<town>.yaml): `town: {plan: <town id>}` lays its streets and
@@ -1015,8 +1037,10 @@ function makePlan(s) {
   s.planGate = P.gate; s.planTown = P.town;
   const rec = townRecord(P.town), legend = Object.assign({}, P.legend, s.legend || {});
   for (const d of Object.values(legend)) {
-    const loc = d.kind === 'enter' && rec.locations.find((l) => l.id === d.location), sp = loc && doorSprite(null, s.town, loc);
-    if (sp && !d.sprite) d.sprite = sp;
+    if (!d.signFor) continue;             // the prop beside a location's door (tools/citygen.js)
+    const loc = rec.locations.find((l) => l.id === d.signFor); delete d.signFor;
+    d.sprite = (loc && doorSprite(null, s.town, loc)) || 'none';
+    d.lift = -5;                          // its foot out on the ground in front of the wall, not against the wall's (the user, 2026-12-26)
   }
   return { stamp: P.rows, legend, parity: undefined, street: P.street };
 }
@@ -1100,6 +1124,7 @@ function makeMaze(m) {
 
 // ---- Sites: stamps, rings' marks ---------------------------------------------------------------------------------------
 const recruits = [];
+const YARD = new Uint8Array(GW * GH);           // a town's yards: a road goes round them, or in by the town's own street
 const siteAnchor = {};                         // site id -> [gx, gy] squares the roads may start from
 const OWNER = [];                              // square -> the site whose stamp lies on it
 // The land gives way to a site (the bible places it; CLAUDE.md). Under its stamp's laid squares and a ring `fit`
@@ -1175,16 +1200,37 @@ function fitLand(s, x0, y0, w, h, st) {
   console.log(`site ${s.id}: a causeway to the shore`);
   return n;
 }
+// A site's legend entry with a `picture` (one of the plan towns', as in `kits`): its letter in the stamp is the picture's
+// bottom left square; the rest of its footprint (its width x 4 squares, plain ground in the stamp) is filled in here.
+function layPictures(s, stamp) {
+  const pics = Object.entries(s.legend || {}).filter(([, d]) => d.picture); if (!pics.length) return stamp;
+  const g = stamp.map((r) => [...r]), used = new Set(Object.keys(s.legend)), si = (L.sites || []).findIndex((x) => x.id === s.id);
+  let k = 0;
+  for (const [c, d] of pics) {
+    const list = [].concat(d.picture).map((p) => { if (!pictures()[p]) throw new Error(`site ${s.id}: no town draws "${p}"`); return pictures()[p]; });
+    const body = String.fromCharCode(0x3400 + 64 * si + 63 - k++); s.legend[body] = { kind: 'prop', sprite: 'none', label: d.label, on: d.on };
+    const letters = list.map((P, n) => { if (!n) return c; const e = String.fromCharCode(0x3400 + 64 * si + 63 - k++); s.legend[e] = Object.assign({}, d, { sprite: P.sprite }); delete s.legend[e].picture; return e; });
+    let n = 0;
+    stamp.forEach((row, y) => [...row].forEach((q, x) => {
+      if (q !== c) return;
+      const i = n++ % list.length, P = list[i];
+      for (let dy = 0; dy < 4; dy++) for (let dx = 0; dx < P.w; dx++) { if (!dx && !dy) continue; const was = (g[y - dy] || [])[x + dx]; if (was !== (d.on || '·')) throw new Error(`site ${s.id}: "${was}" stands in the ${d.label} at ${x + dx},${y - dy}`); g[y - dy][x + dx] = body; }
+      g[y][x] = letters[i];
+    }));
+    d.sprite = list[0].sprite; delete d.picture;
+  }
+  return g.map((r) => r.join(''));
+}
 function stampSite(s) {
   const z = zoneAt(...s.g); if (!z) throw new Error(`site ${s.id} is off the map`);
   // A site's legend and encounters go into its place; a canyon's, into each place a mark of it lands in (only the
   // letters that land there).
   const legendIn = (zz, k) => { const lgz = (legendOf[zz.key] = legendOf[zz.key] || {}), d = (s.legend || {})[k]; if (!d) return lgz;
     // (The same entry may stand on another ground where an earlier mark of it set `·` to its own.)
-    const same = (a, b) => JSON.stringify({ ...a, on: 0 }) === JSON.stringify({ ...b, on: 0 }) && (a.on === b.on || a.on === '·' || b.on === '·');
+    const same = (a, b) => JSON.stringify({ ...a, on: 0 }) === JSON.stringify({ ...b, on: 0 }) && (a.on === b.on || ['·', '+'].includes(a.on) || ['·', '+'].includes(b.on));
     if (lgz[k] && !same(lgz[k], d)) throw new Error(`site ${s.id}: legend "${k}" is taken in ${zz.id}`);
     if (!lgz[k]) lgz[k] = { ...d }; zz.encounters = Object.assign(zz.encounters || {}, s.encounters || {}); return lgz; };
-  const stamp = s.maze ? makeMaze(s.maze) : s.stamp;
+  const stamp = s.maze ? makeMaze(s.maze) : s.stamp && layPictures(s, s.stamp);
   // A stamp's letters go into the place each lands in (a stamp may run across a place's edge); a ring's or marks' into
   // the site's own place.
   if (!carvedBy[s.id] && !stamp) for (const k of Object.keys(s.legend || {})) legendIn(z, k);
@@ -1211,16 +1257,31 @@ function stampSite(s) {
     }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (st[y][x] !== ' ') OWNER[I(x0 + x, y0 + y)] = s.id;
     fitLand(s, x0, y0, w, h, st);
+    // `·` is one ground over the whole site: `yard` (the site's or its town's), else the fill most of its squares have.
+    const most = {}; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (st[y][x] !== ' ') { const g = groundCh(I(x0 + x, y0 + y)); most[g] = (most[g] || 0) + 1; }
+    const yard = s.yard || (s.town && s.town.yard) || (Object.entries(most).sort((a, b) => b[1] - a[1])[0] || [])[0];
+    // A village's lanes are one ground: the road's outside its lane's end, unless its yard is that ground too (sand).
+    if (s.town && !s.street) {
+      const ex = x0 + Math.max(0, st[h - 1].indexOf('+')), ch = chOf(I(ex, Math.min(GH - 1, y0 + h)), 'road'), tile = (c) => (GROUND[c] || {}).tile || c;
+      s.street = tile(ch) === tile(yard) ? '.' : ch;
+    }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const gx = x0 + x, gy = y0 + y, i = I(gx, gy), zz = zoneAt(gx, gy);
       let c = st[y][x]; if (c === ' ') continue;
       const lgz = legendIn(zz, c);
-      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: groundCh(i) });
+      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: yard });
       if (lgz[c] && lgz[c].on === '+') { lgz[c] = Object.assign({}, lgz[c], { on: s.street || chOf(i, 'road') }); CLS[i] = 'road'; }
       if (c === '+') { c = s.street || chOf(i, 'road'); anchors.push([gx, gy]); CLS[i] = 'road'; }   // `street`: the town's paving
-      else if (c === '·') c = groundCh(i);
-      if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: zz.id, at: [gx - zz.c * N, gy - zz.r * N] }); c = groundCh(i); }
+      else if (c === '·') c = yard;
+      // Past a town's walls (and round a village) its lawns and yards run out raggedly into the land's own ground, not to a ruled line.
+      if (s.town && (s.town.plan ? !lgz[c] && c !== s.street && walkCh(c) && c !== '=' : st[y][x] === '·')) {
+        const d = Math.min(x, w - 1 - x, y, h - 1 - y);
+        if (d < 4 && d < 4.5 * vnoise(gx / 2.6, gy / 2.6, 87) - 0.6) c = groundCh(i);
+      }
+      if (/[1-8]/.test(c)) { recruits.push({ n: +c, place: zz.id, at: [gx - zz.c * N, gy - zz.r * N] }); c = yard; }
+      if (s.town && st[y][x] === '·') YARD[i] = 1;
       CH[i] = c; FIX[i] = 1;
+      if (['lake', 'ocean', 'river', 'stream', 'swamp'].includes(CLS[i]) && !lgz[c] && c !== '=' && walkCh(c) && !wetCh(c)) CLS[i] = 'ground';   // dry ground laid over water is land (a ferry landed at one)
     }
   }
   for (const m of s.marks || []) { const gx = s.g[0] + m.at[0], gy = s.g[1] + m.at[1]; CH[I(gx, gy)] = m.char; FIX[I(gx, gy)] = 1; anchors.push([gx, gy]);
@@ -1233,9 +1294,9 @@ function stampSite(s) {
   if (cv) {
     for (const [gx, gy, c, litter] of cv.placed) {
       const i = I(gx, gy);
-      if (litter && CH[i] !== groundCh(i)) continue;
+      if (litter && CH[i] !== regionCh(i)) continue;          // (a canyon's floor is its region's, whatever the plan)
       const lgz = legendIn(zoneAt(gx, gy), c);
-      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: groundCh(i) });
+      if (lgz[c] && lgz[c].on === '·') lgz[c] = Object.assign({}, lgz[c], { on: regionCh(i) });
       CH[i] = c; FIX[i] = 1;
     }
     anchors.push(...cv.mouths);
@@ -1501,15 +1562,32 @@ if (PLAN) {
   }
   for (let h = 0; h < q.length; h++) { const i = q[h], x = i % GW, y = Math.floor(i / GW); if (EDGE[i] >= clear) continue;
     for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (EDGE[j] > EDGE[i] + 1) { EDGE[j] = EDGE[i] + 1; q.push(j); } } }
-  const count = {}, PICKED = new Uint8Array(GW * GH);
+  const count = {};
+  // Patches as blobs (ART-PLAN.md §3): the squares a patch may take (OPENSQ) and those its noise wants (WANT), then
+  // closed and opened (3x3, `passes` times: no notch, neck or spur under three wide), then pieces under `min` squares
+  // dropped. A square no patch may take counts as neither.
+  const OPENSQ = new Uint8Array(GW * GH), WANT = new Uint8Array(GW * GH);
+  const around = (A, i, v) => { const x = i % GW, y = Math.floor(i / GW); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const j = I(nx, ny); if (OPENSQ[j] && PLANT[j] === PLANT[i] && A[j] === v) return true; } return false; };
+  const morph = (v) => { const B = WANT.slice(); for (let i = 0; i < GW * GH; i++) if (OPENSQ[i] && B[i] !== v && around(B, i, v)) WANT[i] = v; };
+  const shapePatches = () => {
+    for (let n = 0; n < (PS.passes ?? 2); n++) { morph(1); morph(0); morph(0); morph(1); }   // close, then open
+    const seen = new Uint8Array(GW * GH); let cut = 0;
+    for (let s0 = 0; s0 < GW * GH; s0++) {
+      if (!WANT[s0] || seen[s0]) continue;
+      const comp = [s0]; seen[s0] = 1;
+      for (let h = 0; h < comp.length; h++) for (const [dx, dy] of NEAR4) { const x = comp[h] % GW + dx, y = Math.floor(comp[h] / GW) + dy; if (x < 0 || y < 0 || x >= GW || y >= GH) continue; const j = I(x, y); if (WANT[j] && !seen[j] && PLANT[j] === PLANT[s0]) { seen[j] = 1; comp.push(j); } }
+      if (comp.length < (PS.min ?? 8)) { for (const i of comp) WANT[i] = 0; cut++; }
+    }
+    for (let i = 0; i < GW * GH; i++) if (OPENSQ[i] && WANT[i]) { const T = PLAN.types[PTYPES[PLANT[i]]]; CLS[i] = T.patch[0]; CH[i] = T.patch[1]; }
+    return cut;
+  };
   for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
     const i = I(gx, gy), t = PLANT[i]; if (t < 0 || !zoneAt(gx, gy) || FIX[i] || SEAL[i] || RIM[i]) continue;
     const T = PLAN.types[PTYPES[t]], k = CLS[i];
     const fill = () => { CLS[i] = T.fill[0]; CH[i] = T.fill[1]; };
     const pick = () => {
-      if (T.patch && EDGE[i] >= clear && fbm(gx / scale, gy / scale, 700 + t, 2) < 0.5 + (T.patch[2] - 0.5) * (PS.spread ?? 0.45)) { CLS[i] = T.patch[0]; CH[i] = T.patch[1]; }
-      else fill();
-      PICKED[i] = 1;
+      fill();
+      if (T.patch && EDGE[i] >= clear) { OPENSQ[i] = 1; if (fbm(gx / scale, gy / scale, 700 + t, 2) < 0.5 + (T.patch[2] - 0.5) * (PS.spread ?? 0.45)) WANT[i] = 1; }
       count[PTYPES[t]] = (count[PTYPES[t]] || 0) + 1;
     };
     if (BLOCKS.has(k)) {
@@ -1520,41 +1598,12 @@ if (PLAN) {
     if (k === 'woods') { CH[i] = T.fill[1]; continue; }
     if (PLAIN[i]) { if (OPEN.has(k) || k === 'hill' || WET.has(k)) fill(); continue; }
     if ((k === 'sand' && COAST[i] <= 2) || (k === 'dune' && COAST[i] <= 6)) continue;
-    if (k === 'hill') { if (T.hill === 'fill') fill(); else CH[i] = T.hill || chOf(i, k); continue; }
+    if (k === 'hill') { if (T.hill === 'fill') fill(); else CH[i] = T.hill || RG[T.region].chars.hill; continue; }
     if (OPEN.has(k) || (!T.wet && WET.has(k))) pick();
     else if (WET.has(k)) CH[i] = chOf(i, k);
   }
-  console.log('plan: ' + Object.entries(count).map(([k, v]) => `${k} ${v}`).join(', '));
-  // Patch shape (ART-PLAN W2, REVISION T5): over the squares the plan picked, a patch square with at most `patch.keep`
-  // patch neighbours (of eight, same type) goes to the fill and a fill square with `patch.grow` or more goes to the
-  // patch (`patch.passes` rounds: necks and spurs out, notches filled); then patches under `terrain.minPatch` squares
-  // go to the fill.
-  {
-    const isP = (i) => { const T = PLAN.types[PTYPES[PLANT[i]]]; return T && T.patch && CH[i] === T.patch[1]; };
-    const keepN = PS.keep ?? 2, growN = PS.grow ?? 6, MINP = TER.minPatch ?? 8;
-    let shaved = 0, grown = 0, dropped = 0;
-    for (let pass = 0; pass < (PS.passes ?? 2); pass++) {
-      const flip = [];
-      for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
-        const i = I(gx, gy); if (!PICKED[i]) continue;
-        const T = PLAN.types[PTYPES[PLANT[i]]]; if (!T.patch) continue;
-        let np = 0;
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const j = I(gx + dx, gy + dy); if (PLANT[j] === PLANT[i] && isP(j)) np++; }
-        if (isP(i) && np <= keepN) flip.push([i, 0]);
-        else if (!isP(i) && np >= growN && EDGE[i] >= clear) flip.push([i, 1]);
-      }
-      for (const [i, on] of flip) { const T = PLAN.types[PTYPES[PLANT[i]]]; if (on) { CLS[i] = T.patch[0]; CH[i] = T.patch[1]; grown++; } else { CLS[i] = T.fill[0]; CH[i] = T.fill[1]; shaved++; } }
-    }
-    const seen = new Uint8Array(GW * GH);
-    for (let s0 = 0; s0 < GW * GH; s0++) {
-      if (seen[s0] || !PICKED[s0] || !isP(s0)) continue;
-      const comp = [s0], q = [s0]; seen[s0] = 1;
-      while (q.length) { const i = q.pop(), x = i % GW; for (const d of [1, -1, GW, -GW]) { const j = i + d; if (j < 0 || j >= GW * GH || seen[j] || Math.abs((j % GW) - x) > 1 || !isP(j) || PLANT[j] !== PLANT[s0]) continue; seen[j] = 1; comp.push(j); q.push(j); } }
-      if (comp.length >= MINP) continue;
-      for (const i of comp) { if (!PICKED[i]) continue; const T = PLAN.types[PTYPES[PLANT[i]]]; CLS[i] = T.fill[0]; CH[i] = T.fill[1]; dropped++; }
-    }
-    console.log(`plan patches: ${shaved} squares shaved, ${grown} filled in, ${dropped} in patches under ${MINP} dropped`);
-  }
+  const small = shapePatches();
+  console.log(`plan: ${small} small patches dropped; ` + Object.entries(count).map(([k, v]) => `${k} ${v}`).join(', '));
 }
 
 // ---- Falls: where a river or a stream drops `terrain.falls.drop` km or more from one cell to the next, flowing south (the
@@ -1647,6 +1696,7 @@ function layPath(p, how) {
   for (const i of p) {
     if (FIX[i]) continue;
     if (isCliff(i)) for (const j of blockOf(i)) if (!FIX[j] && isCliff(j)) clearSq(j);
+    if (CH[i] === '▪') { cutRim(i); RIM[i] = 0; if (how === 'ground') { if (!walkCh(CH[i])) CH[i] = groundCh(i); continue; } }
     const was = CLS[i];
     RIM[i] = 0;
     if (['river', 'lake', 'ocean'].includes(was) || wetCh(CH[i])) { CH[i] = BRIDGE_OVER[CH[i]] || chOf(i, 'bridge'); CLS[i] = 'bridge'; }
@@ -1660,22 +1710,34 @@ const siteById = Object.fromEntries(sites.map((s) => [s.id, s]));
 for (const s of sites) for (const t of s.road || []) {
   const T = siteById[t]; if (!T) throw new Error(`site ${s.id}: road to unknown site ${t}`);
   const goals = new Set(siteAnchor[t].map(([x, y]) => I(x, y)));
-  const p = search(siteAnchor[s.id], (x, y, i) => goals.has(i), stepCost);
+  const isGoal = (x, y, i) => goals.has(i), p = search(siteAnchor[s.id], isGoal, (x, y) => (YARD[I(x, y)] ? Infinity : stepCost(x, y))) || search(siteAnchor[s.id], isGoal, stepCost);
   if (!p) { console.warn(`no road from ${s.id} to ${t}`); continue; }
   layPath(p, 'road'); roadsLaid++;
 }
 
 // ---- Ferries: a landing at each end (a `stairs` to the other's place, arriving on its landing); OVERWORLD.md §4 -------
 const WATER = new Set(['river', 'lake', 'ocean']);
+// Open water, not a pool in the swamp: 60 squares or more in one piece.
+const poolSize = new Map();
+const openWater = (x, y) => {
+  if (!zoneAt(x, y) || !WATER.has(CLS[I(x, y)])) return false;
+  if (!poolSize.has(I(x, y))) {
+    const q = [I(x, y)], seen = new Set(q);
+    for (let h = 0; h < q.length; h++) { const cx = q[h] % GW, cy = Math.floor(q[h] / GW); for (const [dx, dy] of NEAR4) { const j = I(cx + dx, cy + dy); if (!seen.has(j) && zoneAt(cx + dx, cy + dy) && WATER.has(CLS[j])) { seen.add(j); q.push(j); } } }
+    for (const j of q) poolSize.set(j, q.length);
+  }
+  return poolSize.get(I(x, y)) >= 60;
+};
 for (const f of L.ferries || []) {
   const ends = f.ends.map((id, k) => {
     const s = siteById[id]; if (!s) throw new Error(`ferry: unknown site ${id}`);
-    // The walkable square nearest the site, outside every stamp, with water beside it.
+    // The walkable square nearest the site, outside every stamp, with open water south of it: the barge's picture is a
+    // dock with the boat below, so it hangs over the water (`lift`).
     const seen = new Set(), q = siteAnchor[id].map(([x, y]) => I(x, y));
     for (const i of q) seen.add(i);
     for (let h = 0; h < q.length; h++) {
       const i = q[h], x = i % GW, y = Math.floor(i / GW);
-      if (!FIX[i] && walk(x, y) && !isLegend(x, y) && CLS[i] !== 'road' && NEAR4.some(([dx, dy]) => WATER.has(CLS[I(x + dx, y + dy)]))) return { s, i, x, y, z: zoneAt(x, y), ch: f.letters[k] };
+      if (!FIX[i] && walk(x, y) && !isLegend(x, y) && x % N && y % N && x % N < N - 1 && y % N < N - 1 && CLS[i] !== 'road' && [[0, 1], [-1, 1], [1, 1], [0, 2], [-1, 2], [1, 2]].every(([dx, dy]) => openWater(x + dx, y + dy) && !FIX[I(x + dx, y + dy)])) return { s, i, x, y, z: zoneAt(x, y), ch: f.letters[k] };
       for (const [dx, dy] of NEAR4) { const nx = x + dx, ny = y + dy, j = I(nx, ny); if (!seen.has(j) && zoneAt(nx, ny) && (walk(nx, ny) || FIX[j])) { seen.add(j); q.push(j); } }
     }
     throw new Error(`ferry: no landing by water near ${id}`);
@@ -1683,10 +1745,19 @@ for (const f of L.ferries || []) {
   ends.forEach((e, k) => {
     const o = ends[1 - k], lg = (legendOf[e.z.key] = legendOf[e.z.key] || {});
     if (lg[e.ch]) throw new Error(`ferry: the letter ${e.ch} is taken in ${e.z.id}`);
-    lg[e.ch] = { kind: 'stairs', to: o.z.id, at: o.ch, sprite: f.sprite, label: f.label, on: CH[e.i] };
+    lg[e.ch] = { kind: 'stairs', to: o.z.id, at: o.ch, sprite: f.sprite, lift: f.lift, label: f.label, on: CH[e.i] };
     CH[e.i] = e.ch; FIX[e.i] = 1;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx || dy) FIX[I(e.x + dx, e.y + dy)] = FIX[I(e.x + dx, e.y + dy)] || 1;   // no tree in the landing's way
     console.log(`ferry: ${e.s.id} landing ${e.z.id} [${e.x % N},${e.y % N}]`);
   });
+}
+
+// ---- A lone stream square in the swamp (blue in the green water) is marsh -----------------------------------------------
+for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+  const i = I(gx, gy);
+  if (CH[i] !== '_' || FIX[i] || !zoneAt(gx, gy)) continue;
+  const near = NEAR4.map(([dx, dy]) => CH[I(gx + dx, gy + dy)]);
+  if (near.includes('≋') && !near.some((c) => c === '_' || c === '~')) CH[i] = '≈';
 }
 
 // ---- Dry buffers (ART-IMPROVEMENT.md G5) -------------------------------------------------------------------------------
@@ -1881,7 +1952,13 @@ const HOMES = L.homes || [L.home];   // the starts; connectivity grows from the 
 for (const h of HOMES) if (!siteById[h]) throw new Error(`home ${h} is not a site`);
 const homeSite = siteById[HOMES[0]];
 const CARVE = { thorn: 1, snow: 1.5, ice: 2, glacier: 6, dune: 1, salt: 1, cenote: 8, ground: 1, gorge: 1, dry: 1, sand: 1, woods: 1, hill: 1, swamp: 1, road: 1, bridge: 1, ford: 1, forest: 2.5, river: 6, lake: 10, mountain: 8, ledge: 30, summit: 200, ocean: 80 };
-const carveCost = (x, y) => { const z = zoneAt(x, y); if (!z) return Infinity; const i = I(x, y); if (SEAL[i]) return Infinity; if (FIX[i]) return walk(x, y) && !isLegend(x, y) ? 1 : Infinity; return walk(x, y) ? 1 : (CARVE[CLS[i]] ?? 3) + (RIM[i] ? 40 : 0); };
+// The rim a cave mouth is set in (an entrance drawn into the rock up to four squares above it): a way goes round it.
+const mouthRock = (gx, gy) => {
+  if (CH[I(gx, gy)] !== '▪') return false;
+  for (let dy = 1; dy <= 4; dy++) for (let dx = -3; dx <= 3; dx++) { const z = zoneAt(gx + dx, gy + dy), d = z && legendOf[z.key] && legendOf[z.key][CH[I(gx + dx, gy + dy)]]; if (d && d.kind === 'stairs' && !d.edge) return true; }
+  return false;
+};
+const carveCost = (x, y) => { const z = zoneAt(x, y); if (!z) return Infinity; const i = I(x, y); if (SEAL[i]) return Infinity; if (mouthRock(x, y)) return 1000; if (FIX[i]) return walk(x, y) && !isLegend(x, y) ? 1 : Infinity; return walk(x, y) ? 1 : (CARVE[CLS[i]] ?? 3) + (RIM[i] ? 40 : 0); };
 let carved = 0, filled = 0;
 // In each place, pieces cut off from its largest: a small one by water becomes water; the rest are joined to the
 // largest by the cheapest way within the place. Returns how many pieces it dealt with.
@@ -1972,6 +2049,7 @@ function alignCanyon(openOnly) {
 }
 applyOverlays();
 alignCanyon();
+fillRim();
 alignCliffs();
 // Each step can undo another's work (opening a block makes a corner elsewhere; a way cut leaves a piece): until still.
 let settle = 0;
@@ -2191,7 +2269,7 @@ for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
   if (sc[cl]) tables.push(sc[cl]);
   if (sc.shore && byWaterSq(gx, gy)) tables.push(sc.shore);
   if (cl === 'cenote') continue;               // a rim stands bare
-  const other = sc.edge && !FROST[i] && nearOther(gx, gy);   // no trees of another region above the Frost Line
+  const other = sc.edge && !FROST[i] && !['shoal', 'stream', 'pool'].includes(cl) && nearOther(gx, gy);   // no trees of another region above the Frost Line; no land plants in the water
   if (other && sc.edge[other]) tables.push(sc.edge[other]);
   if (!tables.length) continue;
   // A solid prop: nothing stamped or laid beside it (so trees stand a square apart), five of its eight neighbours open,
@@ -2260,6 +2338,21 @@ for (const z of Object.values(zones)) for (const [d, dx, dy] of [['E', 1, 0], ['
   for (const pr of pairs) if (!pr.skip) { CH[pr[0]] = pr.ch0; CH[pr[1]] = pr.ch1; (exitsOf[z.key] = exitsOf[z.key] || []).push(pr.ch0); (exitsOf[o.key] = exitsOf[o.key] || []).push(pr.ch1); }
 }
 checkKept();
+// A person, beast or sign standing where a wood's trees or a cliff were stands on the open ground beside it: its square is
+// drawn as that ground, not as a lone square of the cliff.
+for (let i = 0; i < GW * GH; i++) {
+  const x = i % GW, y = Math.floor(i / GW); if (!zoneAt(x, y) || !isLegend(x, y)) continue;
+  const lg = legendOf[zoneAt(x, y).key], d = lg[CH[i]], g = d.on && groundOf(d.on); if (!g || !g.wall || ['prop', 'enter', 'stairs'].includes(d.kind)) continue;
+  const cnt = {}; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const j = I(x + dx, y + dy); if (zoneAt(x + dx, y + dy) === zoneAt(x, y) && !isLegend(x + dx, y + dy) && walkCh(CH[j])) cnt[CH[j]] = (cnt[CH[j]] || 0) + 1; }
+  const best = Object.entries(cnt).sort((u, v) => v[1] - u[1])[0]; if (best) lg[CH[i]] = { ...d, on: best[0] };
+}
+// Nor does half a block of wood stand round one (the wood sets draw whole 2x2 blocks): its trees go.
+for (let i = 0; i < GW * GH; i++) {
+  if (!['}', ']', '⍋'].includes(CH[i])) continue;
+  const q = blockOf(i), at = q.find((j) => isLegend(j % GW, Math.floor(j / GW))); if (at == null) continue;
+  const d = legendOf[zoneAt(at % GW, Math.floor(at / GW)).key][CH[at]]; if (!['look', 'read', 'npc', 'monster'].includes(d.kind)) continue;
+  const wood = CH[i]; for (const j of q) if (CH[j] === wood) { CH[j] = wood === '⍋' ? '❄' : groundCh(j); CLS[j] = 'ground'; }
+}
 
 // ---- Names, levels, blurbs ---------------------------------------------------------------------------------------------
 { const starts = HOMES.map((h) => zoneAt(...siteById[h].g)), dist = {}, q = [];   // multi-source: places to the nearest start
@@ -2284,7 +2377,7 @@ checkKept();
 // record; the explore screen names the site the party stands in.
 for (const s of sites) {
   if (!s.origin || !s.size) continue;
-  const name = s.name || (s.town && s.town.record ? townRecord(s.town.record).name : null);
+  const rec = (s.town && s.town.record) || s.planTown, name = s.name || (rec ? townRecord(rec).name : null);
   if (!name) continue;
   const [x0, y0] = s.origin, [w, h] = s.size;
   for (const z of Object.values(zones)) {
@@ -2364,6 +2457,25 @@ const unnamed = [];
   }
 }
 for (const z of Object.values(zones)) for (const d of Object.values(legendOf[z.key] || {})) if (d.label && d.label.includes('{{name:')) d.label = d.label.replace(/\{\{name:([0-9,]+)\}\}/, (_, k) => zones[k].name);
+
+// ---- Census: the open ground that is neither its plan type's fill nor its patch (ART-PLAN.md §3) -------------------------
+if (PLAN && argv.includes('--census')) {
+  const n = {}, eg = {}, tot = {};
+  for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+    const i = I(gx, gy), t = PLANT[i], z = zoneAt(gx, gy); if (t < 0 || !z) continue;
+    const T = PLAN.types[PTYPES[t]], lg = (legendOf[z.key] || {})[CH[i]], ch = lg ? lg.on || '.' : CH[i], G1 = GROUND[ch];
+    if (!G1 || G1.wall || G1.walk === false || WATER.has(CLS[i]) || ['road', 'bridge', 'ford'].includes(CLS[i])) continue;
+    tot[PTYPES[t]] = (tot[PTYPES[t]] || 0) + 1;
+    if (ch === T.fill[1] || (T.patch && ch === T.patch[1]) || ch === T.hill) continue;
+    const k = `${PTYPES[t]} ${ch} ${G1.name} (${CLS[i]}${OWNER[i] ? ', site' : FIX[i] ? ', set' : ''}${PLAIN[i] ? ', margin' : ''})`;
+    n[k] = (n[k] || 0) + 1; (eg[k] = eg[k] || []).push(`${z.id}:${gx % N},${gy % N}`);
+  }
+  const own = {}; for (let i = 0; i < GW * GH; i++) { const T = OWNER[i] && planOf(i), z = T && zoneAt(i % GW, Math.floor(i / GW)); if (!z) continue; const lg = (legendOf[z.key] || {})[CH[i]], ch = lg ? lg.on || '.' : CH[i]; if (ch === ',' && T.fill[1] !== ',') own[OWNER[i]] = (own[OWNER[i]] || 0) + 1; }
+  console.log('census: grass laid by a site off the grassland: ' + Object.entries(own).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', '));
+  const all = Object.values(n).reduce((a, b) => a + b, 0), of = Object.values(tot).reduce((a, b) => a + b, 0);
+  console.log(`census: ${all} of ${of} open squares off their type's fill and patch (${Math.round(100 * all / of)}%)`);
+  for (const [k, v] of Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 70)) console.log(`  ${String(v).padStart(6)}  ${k}  ${eg[k][0]} ${eg[k][eg[k].length >> 1]}`);
+}
 
 // ---- Write ----------------------------------------------------------------------------------------------------------------
 const q = (s) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';

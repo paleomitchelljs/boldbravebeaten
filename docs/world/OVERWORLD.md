@@ -36,7 +36,8 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
   none added; the preview reads clean. Apply with 3.1, not before (old sites, `start.yaml` squares on the 40 grid).
 - Laid 2026-11-29 (3.1) at the bible's coordinates. Worldgen `fitLand`: water and rock under a stamp and a square
   round it become ground; an island gets a causeway (Ixiumu). Stamps may cross a slot edge (the temple's pyramids
-  are in bz_6_4 and bz_6_5). Moved for a reason: Ngoumigami (Muulautlu's cell: outside its west wall). The High Road
+  are in bz_6_4 and bz_6_5). Moved for a reason: Ngoumigami (Muulautlu's cell: outside its west wall). Seven more up to 1.5° for room round their
+  houses (2026-12-26): Ighumu, Shezheua, Eimouch, Muawea, Kajam, Inggomi, Namba; slots below are the bible points'. The High Road
   pass runs round the Rain Sea's east shore from Umu to the orc valley.
 - Falls: 0 at order 3. Falls need a 0.4 km drop between cells; check after 3.1, lower `falls.drop` if wanted.
 
@@ -64,12 +65,12 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | Umu | -70.25, -18.25 | bz_8_9 [18,6] | — | add |
 | Tsitnii | -79.25, -21.75 | bz_8_7 [26,34] | — | add |
 | Nombangom | -88.25, -15.25 | bz_7_5 [34,22] | — | add |
-| Shezheua | -81.75, 11.75 | bz_2_7 [6,6] | — | add |
-| Ighumu | -76.25, 9.25 | bz_2_8 [10,26] | — | add |
+| Shezheua | -81.25, 10.75 | bz_2_7 [6,6] | — | add |
+| Ighumu | -76.25, 8.25 | bz_2_8 [10,26] | — | add |
 | Muzhelula | -71.25, 6.75 | bz_3_9 [10,6] | — | add |
-| Muawea | -93.75, 10.25 | bz_2_4 [30,18] | menu (`muawi_city`) | keep |
+| Muawea | -94, 10 | bz_2_4 [30,18] | menu (`muawi_city`) | keep |
 | Migbo | -107.75, -23.75 | bz_9_1 [38,10] | menu (`emagshir_city`) | rename |
-| Kajam | -106.25, -23.75 | bz_9_2 [10,10] | — | add |
+| Kajam | -105.8, -23.75 | bz_9_2 [10,10] | — | add |
 | Chirtavi | -101.25, -6.75 | bz_5_3 [10,34] | — | add |
 | Jisrau | -101.25, -8.25 | bz_6_3 [10,6] | — | add |
 | Sutan | -98.25, -10.75 | bz_6_3 [34,26] | — | add |
@@ -87,7 +88,7 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | Nambawia | -92.25, 11.25 | bz_2_5 [2,10] | — | add |
 | Yumbazhane | -85.25, 9.75 | bz_2_6 [18,22] | — | add |
 | Mozhimonyo | -83.75, 11.25 | bz_2_6 [30,10] | — | add |
-| Eimouch | -86.25, -24.25 | bz_9_6 [10,14] | — | add |
+| Eimouch | -84.9, -24 | bz_9_6 [10,14] | — | add |
 
 ### Dungeons
 | # | Dungeon | Lon, lat | Slot [x,y] | Now | Action |
@@ -100,7 +101,7 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | 6 | Drowned Ingouma | -66.25, -4.5 | bz_5_10 [10,16] | — | add |
 | 7 | Ngoumigami | -108.25, -12.75 | overlay bz_7_1 (centre -109.3, -13.7) | — | built 2026-12-07 (D5: spectres as plague wailers) |
 | 8 | Shegambea | -73.75, 10.25 | overlay bz_2_8 (centre -73.9, 9.85) | — | built 2026-12-07 |
-| 9 | Inggomi | -106.75, -4.75 | bz_5_2 [6,18] | — | add |
+| 9 | Inggomi | -105.9, -4.5 | bz_5_2 [6,18] | — | add |
 | 10 | Ritromgago | -81.8, 9.8 | bz_2_7 [6,22] | — | add |
 | 11 | Ihizingo | -107.25, -2.25 | bz_4_2 [2,38] | — | add |
 | 12 | Salted fields | -97, -1.25 | bz_4_4 [4,30] | — | add |
@@ -111,7 +112,7 @@ Slot `bz_<row>_<col>`: row ⌊(22.5 − lat)/5⌋, col ⌊(lon + 117.5)/5⌋; 40
 | | Karvar cellars | -73.25, -21.25 | bz_8_8 [34,30] | `mill_cellars` | move (D3) |
 | | Nsouga camp-town | moving | bz_6_5/bz_7_5 | — | needs a moving-site rule |
 | | Chejeumu | -66.25, -7.25 | bz_5_10 [10,38] | `sarnak_fort` | recast (D4) |
-| | Namba (near Nambawia) | -92.25, 11.25 | bz_2_5 [2,10] | — | add; own door in the slot, not in the town (bible `dungeons_dead.md`, Namba; Tier II-IV). Nambawia site added at 3.1 (ruled 2026-11-29) |
+| | Namba (near Nambawia) | -91.2, 11.25 | bz_2_5 [2,10] | — | add; own door in the slot, not in the town (bible `dungeons_dead.md`, Namba; Tier II-IV). Nambawia site added at 3.1 (ruled 2026-11-29) |
 
 ### Marks
 - Eldest's lair, Eirenoumbe (-64.75, 0.75, bz_4_10): seen, not entered.

@@ -76,6 +76,7 @@
     if (!npc) throw new Error('Unknown NPC ' + npcId);
     const ps = persistent(world, npcId);
     if (ps.day !== world.day) { ps.day = world.day; ps.spent = 0; }
+    G.Factions.meet(world, npc.faction);
     const session = {
       npc: npcId, ctx: ctx || null, appeals: {}, willMod: 0, dispMod: 0, bribes: 0, side: null,
       patienceMax: npc.patience, patience: Math.max(0, npc.patience - ps.spent), last: false,
@@ -83,15 +84,15 @@
     };
     if (ps.refuseUntil > world.day) {
       session.ended = true; session.outcome = 'refused';
-      session.lines.push({ who: npc.name, text: 'I have nothing more to say to you today.', cls: 'npc' });
+      session.lines.push({ who: npc.name, text: reply(npc, 'refused'), cls: 'npc' });
     } else if (G.Factions.kos(world, npc.faction)) {
       session.ended = true; session.outcome = 'refused';
-      session.lines.push({ who: npc.name, text: 'You are not welcome here.', cls: 'npc' });
+      session.lines.push({ who: npc.name, text: reply(npc, 'unwelcome'), cls: 'npc' });
     } else {
       const base = baseDisposition(world, npc, ps, session);
       session.baseDisp = base.value; session.why = base.why;
       if (!ps.met) { ps.met = true; session.first = true; }
-      session.lines.push({ who: npc.name, text: npc.greeting || '...', cls: 'npc' });
+      session.lines.push({ who: npc.name, text: greeting(world, npc), cls: 'npc' });
     }
     world.parley = session;
     return session;
@@ -337,23 +338,15 @@
     return p;
   }
 
-  const REPLIES = {
-    warm: ['That helps.', 'You are more pleasant than most.', 'A smile, finally.'],
-    cold: ['Don\'t flatter me.', 'I\'ve heard prettier lies.'],
-    moved: ['Now that is a thing worth caring about.', 'Hm. You have a point.'],
-    maybe: ['I\'m not sure why that would matter to me.', 'Perhaps.'],
-    unmoved: ['I know my interest, thank you.'],
-    blank: ['What has that to do with anything?'],
-    afraid: ['All right. All right. Say what you want.', 'There\'s no need for that.'],
-    defiant: ['You\'ll have to do better than that.', 'Do your worst, and see what it costs you.'],
-    believes: ['If that\'s so, it changes things.', 'I hadn\'t heard.'],
-    catches: ['That is not what I heard.', 'Do I look like I fell off a cart yesterday?'],
-    bought: ['A fine day for it.', 'Very well. My ears are your ears.'],
-    enough: ['You have been generous enough.'],
-    insulted: ['I don\'t take coin for that. Take it back.'],
-  };
+  // The first thing anybody says: a short hello. {time} and {Time} are the part of the day.
+  function greeting(world, npc) {
+    const h = Math.floor((world.minutes % 1440) / 60), t = h >= 4 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : 'evening';
+    return (npc.greeting || 'Hello.').replace(/\{time\}/g, t).replace(/\{Time\}/g, t[0].toUpperCase() + t.slice(1));
+  }
+  // A stock answer: the speaker's own (`says`), else their people's (data/voices.yaml), else the common one.
   function reply(npc, key) {
-    const list = REPLIES[key] || ['...'];
+    const V = G.Content.world.voices || {};
+    const list = (npc.says || {})[key] || (V[npc.voice] || {})[key] || (V.common || {})[key] || ['...'];
     return list[Math.floor(R.rng() * list.length)];
   }
 
@@ -367,7 +360,7 @@
     const st = topicState(world, s, t);
     if (st === 'done' || st === 'hidden') return { ok: false, reason: 'Already settled' };
     if (st === 'locked') {
-      say(s, npc.name, 'I\'d rather not say.', 'npc');
+      say(s, npc.name, reply(npc, 'locked'), 'npc');
       return { ok: false, reason: 'locked' };
     }
     const lines = [];

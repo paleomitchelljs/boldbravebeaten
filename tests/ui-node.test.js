@@ -83,6 +83,13 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   Game.draft = null;
   Game.go('heroes');
   for (const id of ['beren', 'lorc', 'cyrus', 'jabiku']) card(id).click();
+  // The start cities: names on a map, no other words (the user, 2026-12-26); each stands at its own spot on it.
+  const map = fake.doc.querySelector('.start-map'), cities = [...map.querySelectorAll('[data-start]')];
+  assert.deepEqual(cities.map((b) => b.textContent), Content.world.start.starts.map((s) => s.name));
+  assert.equal(map.textContent, cities.map((b) => b.textContent).join(''));
+  const spots = cities.map((b) => [parseFloat(b.style.left), parseFloat(b.style.top)]);
+  assert.ok(spots.flat().every((v) => v > 0 && v < 100), 'on the map: ' + JSON.stringify(spots));
+  assert.equal(new Set(spots.map(String)).size, cities.length);
   fake.doc.querySelector('[data-start="iitanii"]').click();
   [...fake.doc.querySelectorAll('button')].find((b) => /^Begin$/.test(b.textContent)).click();
   assert.deepEqual(World.party(Game.world).map((c) => c.name), ['Beren', 'Lorc', 'Cyrus', 'Jabiku']);
@@ -150,7 +157,21 @@ test('ui: every overlay, and every slot picker on the sheet', () => {
   for (const tab of ['quests', 'known', 'log']) overlay('journal', { tab });
   World.startQuest(w, 'rats_in_cellars'); World.startQuest(w, 'lost_shipment'); World.startQuest(w, 'crates_for_corvin');
   overlay('journal', { tab: 'quests' });
-  overlay('factions'); overlay('menu'); Game.debug = true; overlay('menu'); Game.debug = false;
+  overlay('factions');
+  // Standing tells only of factions met (ISSUES: no unearned info dumps, the user, 2026-12-26).
+  const F = B.Factions, D = F.defs(), was = [Game.world.standing, Game.world.factionsMet];
+  const panels = () => [...fake.doc.querySelectorAll('.faction')].map((p) => [p.querySelector('b').textContent, p.querySelector('b').getAttribute('title') || '']);
+  Game.world.standing = {}; Game.world.factionsMet = {};
+  Game.openOverlay('factions');
+  assert.deepEqual(panels(), [], 'nobody met: nobody listed');
+  F.change(Game.world, 'town_watch', 20);
+  Game.openOverlay('factions');
+  const shown = Object.fromEntries(panels());
+  assert.ok(shown[D.town_watch.name].includes(D.town_watch.blurb), 'met: described');
+  assert.equal(shown[D.cutthroats.name], '', 'heard of: a name only');
+  assert.ok(!(D.kobolds.name in shown), 'not met: not listed');
+  [Game.world.standing, Game.world.factionsMet] = was;
+  overlay('menu'); Game.debug = true; overlay('menu'); Game.debug = false;
   overlay('text', { title: 't', text: 'a\nb' }); overlay('loot', { title: 'x', lines: ['a'] });
   overlay('recruit', { id: 'kalavar' }); overlay('recruit', { id: 'nobody' });
   Game.closeOverlay();

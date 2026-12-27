@@ -119,7 +119,7 @@
   function panPad(game) {
     const moved = !!game.ui.camAt;
     const b = (label, aria, dx, dy, cls) => h('button', { class: 'pan-btn ' + (cls || ''), type: 'button', 'aria-label': aria, title: aria, onclick: () => (dx || dy ? panBy(game, dx, dy) : recentre(game)) }, label);
-    return h('div', { class: 'pan-pad' + (moved ? ' off' : ''), role: 'group', 'aria-label': 'Move the view' },
+    return h('div', { class: 'pan-pad' + (moved ? ' off' : ''), role: 'group', 'aria-label': 'Move the view', ontouchend: UI.Bits.padTap },
       b('▲', 'Pan the view up (arrow key)', 0, -PAN_STEP, 'n'), b('◀', 'Pan the view left', -PAN_STEP, 0, 'w'),
       b('◎', 'Back to your hero (C)', 0, 0, 'c'), b('▶', 'Pan the view right', PAN_STEP, 0, 'e'), b('▼', 'Pan the view down', 0, PAN_STEP, 's'));
   }
@@ -433,7 +433,7 @@
     for (const l of enc.log.slice(prev.log)) {
       const id = who(l.text);
       if (!id) continue;
-      if (l.cls === 'defend') { const verb = (l.text.slice(chars[id].name.length + 1).split(' ')[0] || ''); if (DEFEND[verb]) mv.popup(id, /shield shatters|power blow breaks it|shield breaks|destroyed/.test(l.text) ? 'Shield broken' : DEFEND[verb], '#9fd1ff', delay[id] != null ? delay[id] : last); }
+      if (l.cls === 'defend') { const verb = (l.text.slice(chars[id].name.length + 1).split(' ')[0] || ''); if (DEFEND[verb]) mv.popup(id, /shield shatters|Powerful blow breaks it|shield breaks|destroyed/.test(l.text) ? 'Shield broken' : DEFEND[verb], '#9fd1ff', delay[id] != null ? delay[id] : last); }
       else if (l.cls === 'fizzle' && /astray|illusion/.test(l.text)) mv.popup(id, 'Miss', '#cfd6da', last);
     }
     // Numbers: stamina for those struck, wounds and falls for anyone.
@@ -708,6 +708,9 @@
       if (arrow) { e.preventDefault(); panBy(game, arrow[0], arrow[1]); return; }
       if (e.key === 'c' || e.key === 'C') { e.preventDefault(); recentre(game); return; }
       if (e.key === 'q' || e.key === 'Q') { e.preventDefault(); nextLead(game); return; }
+      if (e.key === 'z' || e.key === 'Z') { const b = document.querySelector('.battle-screen .mode-quick'); if (b) { e.preventDefault(); b.click(); return; } }
+      if (e.key === 'x' || e.key === 'X') { const b = document.querySelector('.battle-screen .mode-power'); if (b) { e.preventDefault(); b.click(); return; } }
+      if (e.key === 'm' || e.key === 'M') { const b = document.querySelector('.battle-screen .ab-more'); if (b) { e.preventDefault(); b.click(); return; } }
       if (e.key === 'u' || e.key === 'U') { const b = document.querySelector('.battle-screen .stand-up'); if (b) { e.preventDefault(); b.click(); return; } }
       if (e.key === 'Tab') { const b = document.querySelector(e.shiftKey ? '.battle-screen .tgt-prev' : '.battle-screen .tgt-next'); if (b) { e.preventDefault(); b.click(); return; } }
       if (e.key === 'e' || e.key === 'E') { const b = document.querySelector('.battle-screen .cmd-end .end'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }

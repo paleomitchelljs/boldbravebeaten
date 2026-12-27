@@ -2,7 +2,9 @@
 
 A hero's own bar of slots, set with base actions, spells and feat actions; symbols, not words. Replaces the 8 fixed
 buttons (`BAR`, `src/ui/views/battle.js`) as their default layout. Mockup: https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (HANDOFF "Links").
-Status: built (A1-A8 ruled as drafted, the user 2026-12-19). Code: `src/game/actionbar.js` (refs, presets, default,
+Status: built (A1-A8 ruled as drafted, the user 2026-12-19). Since 2026-12-25 (the user: simpler blows) the pane opens
+on a fixed row: Quick and Powerful toggles over Thrust, Swing, Shoot, Cast, Move, Ready and the context slot; the
+hero's 10 slots fold under More (M). A blow slot strikes in the mode the toggles set. Code: `src/game/actionbar.js` (refs, presets, default,
 palette), `src/ui/views/battle.js` (`slotWays`, `barView`, `contextWay`, `barPalette`), `src/ui/game/icons.js`
 (`actionIcon`, bitmaps), sheet tab `src/ui/game/charsheet.js` `barTab`. Data: `data/icons.yaml` `actions`, `elements`,
 `schools`, `shapes`. Tests: `tests/actionbar.test.js`, `tests/ui-lead.test.js`. gm.html keeps the 8 fixed buttons.
@@ -32,7 +34,7 @@ A slot is a ref, resolved each turn against `legal` (`commandModel`); nothing is
 
 | Ref | Example | Resolves to |
 |---|---|---|
-| `motion:<m>` | `motion:thrust` | that motion with the weapon chosen in the chips (power, two-handed are motions too) |
+| `motion:<m>` | `motion:thrust` | thrust, swing or shoot with the weapon chosen in the chips, in the toggles' mode (a two-handed swing is the swing) |
 | `action:<type>` | `action:shove`, `action:bandage` | `D.ACTIONS[type]` if legal |
 | `spell:<id>` | `spell:fire_bolt` | that spell (prepared, or castable from the book) |
 | `group:<k>` | `group:cast`, `group:maneuver`, `group:gear` | today's list for that kind (▸) |
@@ -46,7 +48,7 @@ hollow, not missing, so a planned bar survives a respec.
 
 | Kind | Tint | Symbols (draft names) |
 |---|---|---|
-| Blows | ink | thrust (point), swing (arc), power (heavy arc), shoot (bow), twohand (two-hand arc) |
+| Blows | ink | thrust (point), swing (arc), shoot (bow) |
 | Body | ink | punch (fist), kick, shove (two arrows), trip, grapple (hands), pin, throw, disarm, shield bash, clinch, break free |
 | Wits | brass | bait (mask), read intent (eye), demoralize (skull), name weakness (target), feign (lying figure), vanish (fading figure) |
 | Lead | brass | rally (banner), command (pointing hand), to your feet (up arrow) |
@@ -68,11 +70,11 @@ spell unique.) Symbol choice lives in data (`data/icons.yaml` `actions:`, `eleme
 | In a fight | long-press / right-click a slot → the palette as a pop-up; free (no ticks) |
 | Presets | Default (from the kit, below), Classic (today's 8 kinds), Empty |
 
-Default from the kit, in order: the chosen weapon's motions (thrust, swing or shoot, power), Cast group if Arcane, the
+Default from the kit, in order: the chosen weapon's blows (thrust, swing or shoot), Cast group if Arcane, the
 first 2 prepared spells, the hero's feat actions, Maneuver group, Gear group, Move. Filled up to 10.
 
 ## Keys
-1-9, 0: slots. Tab: next target. U: the context slot. E: Wait. R: Again. Esc: back from a list. Shift+1-0 (later): a
+1-9, 0: the row's buttons, then the slots when More is open. Z: Quick. X: Powerful. M: More. Tab: next target. U: the context slot. E: Wait. R: Again. Esc: back from a list. Shift+1-0 (later): a
 second bar.
 
 ## Build (done 2026-12-19)

@@ -221,7 +221,7 @@
 
   // What the timeline does to a blow's worth: its lead against the target's clock. A target that acts before it lands
   // may step away, strike first or knock me down (LEAD_RISK, melee); one that can't react when it lands meets it with
-  // nothing (OPEN), and one committed to a power blow, a drawn bow or a gathered spell has no block or parry.
+  // nothing (OPEN), and one committed to a Powerful blow, a drawn bow or a gathered spell has no block or parry.
   function timing(enc, c, target, opt) {
     if (!enc || !enc.clock || enc.clock[target.id] == null || !C.isActive(target)) return 1;
     const lands = enc.now + (opt.lead || 0);

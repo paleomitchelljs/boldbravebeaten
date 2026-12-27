@@ -256,7 +256,7 @@ function npcBlock(id, opts = {}) {
   if (n.faction) w(`\\item[Faction] ${tex(factionName(n.faction))}`);
   if (n.look) w(`\\item[Look] ${tex(n.look)}`);
   if (n.interests || n.temperament) w(`\\item[Manner] ${tex([...(n.temperament || []), ...(n.interests || [])].join(', '))}; disposition ${n.disposition ?? '?'}, willingness ${n.willingness ?? '?'}, courage ${n.courage ?? '?'}, patience ${n.patience ?? '?'}`);
-  if (n.greeting) w(`\\item[Greeting] \\emph{${tex(n.greeting)}}`);
+  if (n.greeting) w(`\\item[Greeting] \\emph{${tex(n.greeting.replace(/\{time\}/gi, 'day'))}}`);
   w(`\\end{description}`);
   for (const t of n.topics || []) {
     w(`\\begin{topic}{${tex(t.label)}}{${tex(t.kind || '')}}`);

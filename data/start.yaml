@@ -1,13 +1,13 @@
 # New game: where the party begins, what it carries, and the starter kits to choose from.
 # New Game's start city (the user, 2026-11-29): `starts` lists the cities to begin in (`town`: a town record that stands
-# on the overworld by its `at`; `go` optional, a place and arrival square, else the town's `at`); `start` is the one
-# picked by default. The chosen town is home: the party wakes there when left for dead, and leaving a dungeon with no
-# `from` leads there (world.home).
+# on the overworld by its `at`; `go` optional, a place and arrival square, else the town's `at`), shown by name on a small
+# map; `start` is the one picked by default. The chosen town is home: the party wakes there when left for dead, and
+# leaving a dungeon with no `from` leads there (world.home).
 start: isdi
 starts:
-  - {id: isdi, name: Isdi, town: isdi, blurb: "Barjiy's capital, a cold steep port at the High Road's foot. Papers, first debts, first fights; every road north starts in its caravan yard."}
-  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga, blurb: "The Hegemony's capital at the river mouth, a third of it elves. Marks, sponsors and ledgers; its own undercroft and the salt road."}
-  - {id: iitanii, name: Iitanii, town: iitanii, blurb: "The oldest living city, a citadel on its own rubble over a dragon's skull. Honour settled in the Yard; work under its streets and on the plain."}
+  - {id: isdi, name: Isdi, town: isdi}
+  - {id: zhomelonga, name: Zhomelonga, town: zhomelonga}
+  - {id: iitanii, name: Iitanii, town: iitanii}
 day: 1
 gold: 60
 supplies: {bandages: 4, arrows: 0, bodkins: 0}
@@ -24,8 +24,8 @@ kits:
   - {id: hammer, name: Warhammer, wield: warhammer, sidearm: dagger, armor: padded, shield: null, blurb: "Two hands, slow, and dents plate."}
   - {id: staff, name: Staff and ward, wield: staff, sidearm: null, armor: padded, shield: null, blurb: "A staff to lean on. Spend the feats on words."}
 # The heroes (the user, 2026-11-02): New Game shows every one of the presets and the recruits as a portrait; the
-# player picks some and begins with them as they are or edits them. Each has an `id`, a `blurb` for the portrait
-# card, and where those not picked wait to be recruited (with `pitch`): a home square in a place (`place`, `at`), or
+# player picks some and begins with them as they are or edits them. Each has an `id`, a `blurb` (on hover
+# over the card), and where those not picked wait to be recruited (with `pitch`): a home square in a place (`place`, `at`), or
 # `pool: true` (Beren, Cyrus, Lorc: any start; they wait near the chosen start town's square, World.recruits).
 # `join` (a condition map, game/conditions.js) must hold to recruit; `fee` gold is paid unless `feeFree` holds.
 # A new game begins with 1 to 6 of them (rules.yaml game.party.size).
@@ -127,7 +127,7 @@ recruits:
     name: Jadier
     blurb: "Dragonkin. Two blades, restless, spoiling for a fight."
     place: bz_2_7
-    at: [60, 32]
+    at: [59, 31]
     pitch: "I've been sitting in this village since the rains, and if I fight one more rat I'll start biting back. Take me somewhere that bleeds."
     kit: rapier
     level: 1

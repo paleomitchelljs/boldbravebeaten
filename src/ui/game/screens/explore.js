@@ -304,6 +304,7 @@
         const n = Math.min(3, Sprites.crowd(spec));
         SPREAD[n - 1].forEach(([dx, dy], i) => { const look = looks[i % looks.length]; sc.actors.push({ id: `m${b.x},${b.y},${i}`, x: b.x + dx, y: b.y + dy, kind: look.kind, tint: look.tint, size: look.size, art: look.art, artTint: look.artTint, artScale: look.artScale, artSize: look.artSize, tag: 'enemy', flip: ex.x < b.x, sleep: !!(b.def.asleep && !st.woken), ring: st.pacified ? 'rgba(120,230,160,0.7)' : null, phase: i * 2 + b.x }); });
       } else {
+        if (c.kind !== 'npc') continue; // not here now (`when`)
         const npc = G.Content.world.npcs[b.def.npc] || {};
         const look = Sprites.lookFor(b.def.sprite || npc.sprite || 'wizard', npc.name || b.def.label);
         sc.actors.push({ id: `n${b.x},${b.y}`, x: b.x, y: b.y, kind: look.kind, tint: look.tint, size: look.size, art: look.art, artTint: look.artTint, artScale: look.artScale, artSize: look.artSize, tag: 'npc', flip: ex.x < b.x, ring: 'rgba(120,190,255,0.55)', phase: b.y });
@@ -573,7 +574,7 @@
   function walkPad(game) {
     const b = (label, aria, dir, cls) => h('button', { class: 'pan-btn ' + cls, type: 'button', 'aria-label': aria, title: aria, onclick: () => { if (dir == null) { stopWalk(game); interact(game); } else press(game, dir); } }, label);
     const on = !!game.ui.auto;
-    return h('div', { class: 'pan-pad walk-pad', role: 'group', 'aria-label': 'Walk' },
+    return h('div', { class: 'pan-pad walk-pad', role: 'group', 'aria-label': 'Walk', ontouchend: Bits.padTap },
       b('▲', 'North', 0, 'n'), b('◀', 'West', 3, 'w'), b('✋', 'Deal with what is in front', null, 'c'), b('▶', 'East', 1, 'e'), b('▼', 'South', 2, 's'),
       h('button', { class: 'pan-btn auto' + (on ? ' on' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': 'Auto move (R)', title: 'Auto move (R)', onclick: () => toggleAuto(game) }, 'Auto'));
   }

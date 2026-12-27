@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
+__pycache__/
 data/bundle.js
 
 # ---- Art (see art/README.md and assets/README.md) -------------------------------------------------
@@ -52,3 +53,5 @@ assets/wip/zones/*.png
 assets/wip/bldgrade/
 assets/wip/opensets/
 assets/wip/artplan/shots/
+assets/wip/artpass/target/
+assets/wip/levels/

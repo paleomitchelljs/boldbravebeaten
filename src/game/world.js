@@ -140,7 +140,7 @@
       gold: S.gold != null ? S.gold : cfg().party.startGold,
       supplies: Object.assign({ bandages: 0, arrows: 0, bodkins: 0, components: {} }, S.supplies || {}),
       pack: { gear: [], goods: {} },
-      flags: {}, quests: {}, standing: {}, rep: { renown: 0, notoriety: 0 },
+      flags: {}, quests: {}, standing: {}, factionsMet: {}, rep: { renown: 0, notoriety: 0 },
       home: (startOf(opts.start) || {}).town, place: (startOf(opts.start) || {}).town, location: null, explore: null, maps: {}, npcs: {},
       battle: null, log: [], stats: { kills: 0, fights: 0, rests: 0, deaths: 0 },
       secrets: [], settings: { autoRoll: 'all', aiEnemies: true, gmView: false },

@@ -4,7 +4,7 @@
  * Terms (OVERHAUL.md (git history) step F; CONFIG.clock):
  *   Tick      the unit of time. Every fighter has a clock, in ticks; whoever's clock is lowest acts next.
  *   Action    one thing done: its ticks go on the actor's clock. Its lead passes before it takes effect (a quick
- *             thrust has next to none; a power blow, a drawn bow, a gathered spell a real one, in which others act and
+ *             thrust has next to none; a Powerful blow, a drawn bow, a gathered spell a real one, in which others act and
  *             the fighter is committed), its recovery after.
  *   Reaction  something done out of turn, its ticks on the reactor's clock: a block, parry or dodge when a blow comes,
  *             an opportunity strike at a foe entering, leaving or stepping within your reach, a riposte, a cover. A
@@ -354,6 +354,15 @@
     return C.attackOptions(f).filter((o) => (snap && o.ranged && !o.spell ? true : !o.ranged && !o.spell && !o.exposes) && C.inRange(o, dd) && !attackUnavailable(enc, f, o));
   }
 
+  // Ready (data ACTIONS.ready): the blow a waiting fighter has set, if it can be struck at a body at `at` now.
+  function readyOption(enc, chars, f, at) {
+    const w = enc.waits && enc.waits[f.id];
+    if (!w || !w.ready || !C.isActive(f) || f.status.prone || isGrappled(f) || C.inClinch(f)) return null;
+    if (enc.committed && enc.committed[f.id]) return null;
+    const dd = dist(at, enc.pos[f.id]);
+    return C.attackOptions(f).find((o) => C.optionKey(o) === w.ready && C.inRange(o, dd) && !attackUnavailable(enc, f, o)) || null;
+  }
+
   // A mover's step from `from` to `to` past foes' reach (CONFIG.opportunityStrikes, the user's ruling,
   // 2026-11-02): coming up to the edge of a foe's reach is free; a foe strikes at a mover who steps from within
   // its reach to closer still, leaves it, or takes a second step within it that brings them no closer. Each foe
@@ -366,10 +375,14 @@
       if (conditionForbids(enc, chars, reactor, { type: 'strike', target: m.id })) continue;
       const inFrom = opportunityOptions(enc, chars, reactor, from).length > 0;
       const inTo = opportunityOptions(enc, chars, reactor, to).length > 0;
-      if (!inFrom) continue;
-      const at = from;
+      // Ready: the set blow meets the first foe to step into its reach (a hit holds them off where they were).
+      const readied = readyOption(enc, chars, reactor, to);
+      if (!inFrom && !readied) continue;
+      // The blow meets them where they are struck: stepping in (Ready), at the square they step to.
+      const at = inFrom ? from : to;
       let why = '';
-      if (!inTo) why = 'leaves';
+      if (!inFrom) why = 'enters';
+      else if (!inTo) why = 'leaves';
       else if (dist(to, enc.pos[f]) < dist(from, enc.pos[f])) why = 'closes';
       else {
         state.within[f] = (state.within[f] || 0) + 1;
@@ -382,12 +395,15 @@
       if (C.rank(m, 'shadow_step') && G.Effects.has(m, 'unseen')) continue;
       const options = opportunityOptions(enc, chars, reactor, at);
       state.provoked[f] = true;
-      const pick = await react(enc, chars, { kind: 'opportunity', actor: f, target: m.id, options, ahead: ahead(enc, f), why }, io);
-      const opt = options.find((o) => o === pick || C.optionKey(o) === pick || (pick && C.optionKey(o) === C.optionKey(pick)));
+      let opt = readied || readyOption(enc, chars, reactor, at);
+      if (!opt) {
+        const pick = await react(enc, chars, { kind: 'opportunity', actor: f, target: m.id, options, ahead: ahead(enc, f), why }, io);
+        opt = options.find((o) => o === pick || C.optionKey(o) === pick || (pick && C.optionKey(o) === C.optionKey(pick)));
+      }
       if (!opt) continue;
       pushClock(enc, f, opt.ticks);
       const before = { stamina: m.stamina, load: C.woundLoad(m), active: C.isActive(m) };
-      log(enc, `${reactor.name} strikes at ${m.name} as they ${why === 'closes' ? 'close in' : why === 'leaves' ? 'go' : 'move'}.`, 'pass');
+      log(enc, `${reactor.name} strikes at ${m.name} as they ${why === 'enters' ? 'come in' : why === 'closes' ? 'close in' : why === 'leaves' ? 'go' : 'move'}.`, 'pass');
       const sd = { actor: f, type: 'strike', option: opt, target: m.id, ticks: opt.ticks, stamina: opt.stamina, n: ++enc.seq, opportunity: true, reaction: true, tick: enc.now, beat: enc.beat };
       enc.decls.push(sd);
       await resolveAction(enc, chars, sd, io, Object.assign({}, enc.pos, { [m.id]: at }));
@@ -591,17 +607,18 @@
   function waitFor(enc, chars, d) {
     const id = d.actor;
     const w = {};
-    if (d.ticks != null) w.until = enc.now + Math.max(1, Math.round(d.ticks));
+    if (d.ready) { w.ready = d.ready; w.until = Math.max(enc.now + 1, enc.nextBeat); }
+    else if (d.ticks != null) w.until = enc.now + Math.max(1, Math.round(d.ticks));
     else if (d.for && chars[d.for] && C.isActive(chars[d.for])) w.for = d.for;
     else w.next = true;
     w.from = enc.now;
-    w.why = d.why || (d.idle ? 'idle' : 'wait');
+    w.why = d.why || (d.ready ? 'ready' : d.idle ? 'idle' : 'wait');
     enc.waits[id] = w;
     enc.clock[id] = waitEnd(enc, chars, id, w);
     if (enc.clock[id] <= enc.now) enc.clock[id] = enc.now + 1;
     if (w.until == null && w.next) enc.clock[id] = Math.max(enc.clock[id], enc.now + 1);
     if (w.until != null && w.until <= enc.now) w.until = enc.now + 1;
-    enc.decls.push({ actor: id, type: 'wait', why: w.why, n: ++enc.seq, tick: enc.now, beat: enc.beat, done: true, wait: w, idle: !!d.idle, for: w.for || null, ticks: w.until != null ? w.until - enc.now : null });
+    enc.decls.push({ actor: id, type: d.ready ? 'ready' : 'wait', ready: w.ready || null, why: w.why, n: ++enc.seq, tick: enc.now, beat: enc.beat, done: true, wait: w, idle: !!d.idle, for: w.for || null, ticks: w.until != null ? w.until - enc.now : null });
   }
 
   // One entry point for a decision. An action that can't be taken returns the reason and the fighter waits for the
@@ -610,6 +627,18 @@
     if (enc.phase !== 'act' || currentActor(enc) !== d.actor) return 'Not now';
     // Afraid: a fighter can't wait before the step away it owes, while one can be taken.
     if ((d.type === 'wait' || d.type === 'concede') && mustFlee(enc, chars, chars[d.actor])) return `Afraid: first step away from ${fearSource(enc, chars, chars[d.actor]).name}`;
+    if (d.type === 'ready') {
+      const c = chars[d.actor];
+      const key = d.option ? (typeof d.option === 'string' ? d.option : C.optionKey(d.option)) : null;
+      const o = key && C.attackOptions(c).find((x) => C.optionKey(x) === key && !x.ranged && !x.spell);
+      if (!o) return 'No such blow to ready';
+      if (mustFlee(enc, chars, c)) return `Afraid: first step away from ${fearSource(enc, chars, c).name}`;
+      waitFor(enc, chars, { actor: d.actor, ready: key });
+      enc.released && delete enc.released[d.actor];
+      enc.phase = 'acting';
+      await advance(enc, chars, io);
+      return null;
+    }
     if (d.type === 'wait' || d.type === 'concede') {
       waitFor(enc, chars, d);
       enc.released && delete enc.released[d.actor];
@@ -866,6 +895,10 @@
       const patients = enc.ids.filter((o) => C.bleeding(chars[o]) > 0 && !chars[o].status.dead && (o === id || dist(me, enc.pos[o]) <= 1));
       if (patients.length) addOther('cauterize', { note: 'a burn', targets: patients.map((o) => ({ id: o, inReach: true })) });
     }
+    // Ready: a melee blow set to meet the first foe who steps into its reach (till the next beat). Not prone or held.
+    if (!c.status.prone && !grappled && !C.inClinch(c)) {
+      for (const o of out.attacks) if (!o.ranged && !o.spell && !o.unarmed && !o.flurry && !o.whirlwind) addOther('ready', { option: o, note: o.label });
+    }
     // Waiting (an action): until the next thing happens, until a named fighter has acted, or by a number of ticks.
     out.wait = { for: enc.ids.filter((o) => o !== id && chars[o] && C.isActive(chars[o])) };
     return out;
@@ -897,7 +930,7 @@
 
   function defenseUnavailable(c, kind, attackDecl, chars, enc) {
     if (C.isPinned(c)) return 'Pinned';
-    // Committed to a power blow, a drawn bow or a gathered spell (CONFIG.clock.exposes): no block or parry until it lands.
+    // Committed to a Powerful blow, a drawn bow or a gathered spell (CONFIG.clock.exposes): no block or parry until it lands.
     const held = enc && enc.committed && enc.committed[c.id];
     if (held && held.option && held.option.exposes && (CONFIG.clock.exposes.guards || []).includes(kind)) return 'Committed';
     const opt = attackDecl ? attackDecl.option : null;
@@ -907,7 +940,7 @@
     if (parry && opt && opt.spell && !(C.weaponStrike(parryingWeapon(c, kind)).parrySpells)) return "Can't parry a spell";
     if (parry && opt && !opt.spell && opt.ranged && !CONFIG.archery.parry) return "Can't parry an arrow";
     if (kind === 'block' && opt && opt.spell && CONFIG.defense.blockSpells === false && !(c.shield && Items.enchantsOf(c.shield).some((e) => e.blockSpells))) return "Can't block a spell";
-    if (parry && opt && opt.motion === 'power' && CONFIG.defense.noParryVsPower) return "Can't parry a power blow";
+    if (parry && opt && opt.mode === 'power' && opt.motion !== 'thrust' && CONFIG.defense.noParryVsPower) return "Can't parry a Powerful swing";
 
     if (kind === 'block' && !C.shieldReady(c)) return 'No ready shield';
     if (kind === 'offParry') {
@@ -917,7 +950,7 @@
     if (kind === 'parry') {
       if (!C.wieldedWeapon(c)) return 'No weapon';
       const atk = attackDecl ? chars[attackDecl.actor] : null;
-      if (opt && opt.motion === 'power' && atk && C.rank(atk, 'juggernaut')) return 'Juggernaut';
+      if (opt && opt.mode === 'power' && atk && C.rank(atk, 'juggernaut')) return 'Juggernaut';
     }
     if (kind === 'dodge' && c.status.prone) return 'Prone';
     if (kind === 'dodge' && opt && (opt.ranged || opt.spell) && CONFIG.defense.dodgeMeleeOnly) return opt.spell ? "Can't dodge a bolt" : "Can't dodge a missile";
@@ -1097,6 +1130,8 @@
   // the timeline moves on. io: { roller, react }. Returns an error string or null.
   async function act(enc, chars, decl, io) {
     if (enc.phase !== 'act') return 'Not now';
+    // Ready is a wait with a blow set: it goes through submit, as a wait does.
+    if (decl.type === 'ready') return submit(enc, chars, decl, io);
     const v = validate(enc, chars, decl);
     if (v.err) return v.err;
     const id = decl.actor;
@@ -1245,6 +1280,7 @@
     }
     if (d.type === 'move') return { text: `${a.name}: move to (${d.to.x + 1}, ${d.to.y + 1}) [${d.ticks} ticks]` };
     if (d.type === 'wait') return { text: `${a.name}: waits` };
+    if (d.type === 'ready') return { text: `${a.name}: readies a blow` };
     if (d.type === 'cast') return { text: `${a.name}: casts ${d.option.label} ${d.at ? `at (${d.at.x + 1}, ${d.at.y + 1})` : `on ${tn}`} [${d.ticks} ticks]` };
     return { text: `${a.name}: ${ACTIONS[d.type].name.toLowerCase()}${tn ? ' ' + tn : ''} [${d.ticks} ticks]` };
   }
@@ -1538,7 +1574,7 @@
       }
       res.point = Pr;
       // Flexible armor (mail: armor.yaml transmit) passes more of a cut's force to the bone.
-      res.converted = Math.round(Sc * Math.min(1, (CONFIG.conversion[motion] || 0) * (ai.transmit || 1)) * toBlunt);
+      res.converted = Math.round(Sc * Math.min(1, (CONFIG.conversion[motion] || 0) * ((C.modeOf(option) || {}).conversion || 1) * (ai.transmit || 1)) * toBlunt);
       res.blunt = Br + res.converted;
       // Plate spreads what is left of a blow over the whole body (armor.yaml dissipate): a cut or a point it
       // turns (glancing), less or nothing of a crushing blow (a mace, a hammer, a fist).
@@ -2074,15 +2110,21 @@
     return r;
   }
 
+  // The blow's side of the contest from its motion and its mode (CONFIG.blowModes: a quick blow is harder to meet).
+  function motionPen(motion, option) {
+    const M = C.modeOf(option);
+    return (CONFIG.defense.motionPenalty[motion] || 0) + ((M && M.attack) || 0);
+  }
+
   function defenseNumbersBase(defender, kind, motion, attacker, atkOption, enc) {
     const D = CONFIG.defense;
     const strikeBonus = () => (attacker ? Math.floor((C.attr(attacker, 'STR') + C.combatAttr(attacker, 'SPD')) / 4) : D.typicalAttacker);
-    if (kind === 'none') return { bonus: passiveNumber(defender, attacker, enc), attack: strikeBonus() + (D.motionPenalty[motion] || 0), opposed: true, passive: true };
+    if (kind === 'none') return { bonus: passiveNumber(defender, attacker, enc), attack: strikeBonus() + motionPen(motion, atkOption), opposed: true, passive: true };
     if (kind === 'block' && D.block.opposed) {
       // Contested: d10 + Shield Training + the shield's size + ⌊(STR + DEX)/4⌋ (bracing) against the blow.
       const size = defender.shield && D.block.bySize ? D.block.bySize[defender.shield.size] || 0 : 0;
       const bonus = G.Effects.sum(defender, 'block') + size + Math.floor((C.attr(defender, 'STR') + C.combatAttr(defender, 'DEX')) / 4) + skillEdge(defender, attacker, 'block', atkOption);
-      return { bonus, attack: strikeBonus() + (D.motionPenalty[motion] || 0), opposed: true };
+      return { bonus, attack: strikeBonus() + motionPen(motion, atkOption), opposed: true };
     }
     if (kind === 'block') {
       let tn = D.block.tn;
@@ -2102,7 +2144,7 @@
       }
       // A leg wound (wounds.places.legs.dodge).
       if (kind === 'dodge') bonus -= C.woundEffect(defender, 'legs', 'dodge');
-      let atk = D.motionPenalty[motion] || 0;
+      let atk = motionPen(motion, atkOption);
       bonus += skillEdge(defender, attacker, kind, atkOption);
       if (parry && D.leverage) {
         // A parry meets the blow with the parrying weapon's weight: nearer a shield the more it outweighs the blow.
@@ -2130,10 +2172,10 @@
     let bonus = 0, tn = D[parry ? 'parry' : kind].tn;
     if (parry) {
       bonus = G.Effects.sum(defender, 'parry') + half(C.combatAttr(defender, 'DEX'));
-      tn += D.motionPenalty[motion] || 0;
+      tn += motionPen(motion, atkOption);
     } else {
       bonus = G.Effects.sum(defender, 'dodge') + half(C.combatAttr(defender, 'SPD')) - C.armorInfo(defender).dex;
-      tn += D.motionPenalty[motion] || 0;
+      tn += motionPen(motion, atkOption);
     }
     return { bonus, tn };
   }
@@ -2162,12 +2204,13 @@
     return o && o.damage ? o.damage[0] + o.damage[1] + o.damage[2] : 0;
   }
 
-  // The force a parrying weapon can meet a blow with: its best blow in this wielder's hands.
+  // The force a parrying weapon can meet a blow with: its best plain blow in this wielder's hands.
   function parryForce(c, kind) {
     const w = parryingWeapon(c, kind);
     if (!w) return 0;
     let best = 0;
-    for (const o of C.attackOptions(c)) if (o.weaponId === w.id && !o.unarmed) best = Math.max(best, blowForce(o));
+    // A parry is met with a plain blow's force (not a Quick or Powerful one).
+    for (const o of C.attackOptions(c)) if (o.weaponId === w.id && !o.unarmed && (!o.mode || o.mode === 'normal')) best = Math.max(best, blowForce(o));
     return best;
   }
 
@@ -2457,10 +2500,10 @@
     }
     return best ? best.b : null;
   }
-  // The share of a blow's force a sweep carries (heavy for two-handed and power blows).
+  // The share of a blow's force a sweep carries (heavy for two-handed and Powerful blows).
   function sweepForce(o) {
     const S = CONFIG.sweep;
-    return S ? (o.motion === 'twoHanded' || o.motion === 'power' ? S.heavy : S.force) : 0;
+    return S ? (o.motion === 'twoHanded' || o.mode === 'power' ? S.heavy : S.force) : 0;
   }
   async function sweepOn(enc, chars, a, t, d, io, pos, how) {
     if (!sweeps(d.option) || !C.isActive(a)) return;
@@ -3001,7 +3044,7 @@
     let msg = `${t.name} blocks ${a.name}'s ${label} with the shield (durability −${wear})`;
     let force = v[0] + v[1] + v[2];
     if (C.rank(a, 'shield_breaker')) force *= 2;
-    const power = d.type === 'strike' && ((CONFIG.powerMotions || []).includes(d.option.motion) || d.option.shieldCrush);
+    const power = d.type === 'strike' && ((CONFIG.powerModes || []).includes(d.option.mode) || d.option.shieldCrush);
     const weapon = d.type === 'strike' && d.option.weaponType ? WEAPONS[d.option.weaponType] : null;
     const blade = d.type === 'strike' ? weaponItem(a, d.option) : null;
     const bladeMaterial = blade ? Items.weaponMaterial(blade) : weapon && weapon.material;
@@ -3009,7 +3052,7 @@
     if (power && weapon && bladeMaterial && !ss.unbreakable && Items.hardness(bladeMaterial) >= Items.hardness(s.material)) {
       s.durability = 0;
       broken = true;
-      msg += ', and the power blow breaks it';
+      msg += ', and the Powerful blow breaks it';
     } else if (force > ss.threshold) {
       const chance = Math.min(100, (force - ss.threshold) * CONFIG.shieldBreakPerPoint);
       const r = await rollDie(roller, a.id, 100, `${a.name}: Shield break`, `d100 ≤ ${chance} breaks it (force ${force} vs threshold ${ss.threshold})`);
@@ -3021,7 +3064,7 @@
     }
     if (s.durability <= 0 && !broken) msg += ', and the shield breaks';
     log(enc, msg + '.', 'defend');
-    // A blocked power blow still drives through: force above the threshold lands as blunt.
+    // A blocked Powerful blow still drives through: force above the threshold lands as blunt.
     if (power && CONFIG.powerPushThrough && force > ss.threshold && C.isActive(t)) {
       const excess = Math.round((force - ss.threshold) / (C.rank(a, 'shield_breaker') ? 2 : 1));
       const push = { kind: 'strike', motion: 'swing', weaponType: d.option.weaponType, damage: [0, 0, excess], label: 'push-through' };
@@ -3172,7 +3215,7 @@
     }
     if (t.status.prone || isGrappled(t) || C.inClinch(t) || !canReact(enc, chars, t.id)) return;
     const options = C.attackOptions(t)
-      .filter((o) => o.weaponId === w.id && !o.ranged && !o.spell && !o.exposes && o.motion !== 'power' && C.inRange(o, d0) && !attackUnavailable(enc, t, o))
+      .filter((o) => o.weaponId === w.id && !o.ranged && !o.spell && !o.exposes && o.mode !== 'power' && C.inRange(o, d0) && !attackUnavailable(enc, t, o))
       .map((o) => (free ? Object.assign({}, o, { ticks: 0 }) : o));
     if (!options.length) return;
     const pick = await react(enc, chars, { kind: 'opportunity', actor: t.id, target: a.id, options, ahead: ahead(enc, t.id), why: 'riposte' }, io);
@@ -3610,7 +3653,7 @@
 
   // One defence against this blow: its odds, its cost, and what the blow does if it fails (after the defender has paid
   // for it, at the margins that beat it) or if it holds (a stopped blow jars them; a heavy swing beats through a parry;
-  // a power blow drives through a shield, or breaks it: at the margins that held).
+  // a Powerful blow drives through a shield, or breaks it: at the margins that held).
   function defenceOutlook(attacker, target, o, kind, motion, enc, flags, open) {
     const cost = C.actionCost(target, kind);
     const spent = isSpent(target, cost.stamina);
@@ -3637,7 +3680,7 @@
       const ss = Items.shieldStats(target.shield);
       let force = blowForce(o);
       if (C.rank(attacker, 'shield_breaker')) force *= 2;
-      const power = (CONFIG.powerMotions || []).includes(o.motion) || o.shieldCrush;
+      const power = (CONFIG.powerModes || []).includes(o.mode) || o.shieldCrush;
       const weapon = o.weaponType ? WEAPONS[o.weaponType] : null;
       const blade = weaponItem(attacker, o);
       const mat = blade ? Items.weaponMaterial(blade) : weapon && weapon.material;

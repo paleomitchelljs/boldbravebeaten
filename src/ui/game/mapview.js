@@ -115,9 +115,13 @@
     lift();
     for (const c of tp.decor) if (c.face) Tilemap.paintTiles(ctx, c, ts, env, 'decor');
   }
+  // A square of the scene, or past its edge the next place's (else open water north of the edge counted as rock, and a
+  // piece of the shore was raised).
+  const cellAt = (sc, x, y) => (sc.outside && sc.w && (x < 0 || y < 0 || x >= sc.w || y >= sc.h) && sc.outside(x, y)) || sc.cell(x, y);
+  const isSolid = (c) => !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall));
   function liftFaces(ctx, sc, ts, x0, y0, ox, oy, size) {
     if (typeof document === 'undefined' || !ctx.canvas) return;
-    const solid = (x, y) => { const c = sc.cell(x, y); return !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall)); };
+    const solid = (x, y) => isSolid(cellAt(sc, x, y));
     const sloped = (x, y) => { const t = ts.terrains[Tilemap.terrainAt(sc, ts, x, y)]; return !!(t && ((t.wang && !t.cliffTiles) || t.lift === false)); };
     const L = Math.max(1, Math.round(size * 6 / 64)), half = Math.round(size / 2);
     if (!liftScratch) liftScratch = document.createElement('canvas');
@@ -138,7 +142,7 @@
   // Over water, foam instead (B3, R4).
   function baseShadows(ctx, sc, ts, x0, y0, ox, oy, size) {
     if (!ctx.canvas) return;
-    const solid = (x, y) => { const c = sc.cell(x, y); return !!c && (c.kind === 'wall' || c.kind === 'rock' || !!(c.def && c.def.wall)); };
+    const solid = (x, y) => isSolid(cellAt(sc, x, y));
     const cliff = (x, y) => { const t = ts.terrains[Tilemap.terrainAt(sc, ts, x, y)]; return !!(t && t.cliffTiles && t.lift !== false); };
     const h = Math.round(size * 0.24), half = Math.round(size / 2);
     // Water at a cliff's edge (the tileset's `foam`): a wet dark band at the foot of a face over water and a broken foam
@@ -156,7 +160,7 @@
     };
     for (let y = y0 - 1; y <= y0 + 1 + Math.ceil(ctx.canvas.height / size); y++) for (let x = x0 - 1; x <= x0 + 1 + Math.ceil(ctx.canvas.width / size); x++) {
       if (!solid(x, y) || !cliff(x, y)) continue;
-      const X = ox + x * size, Y0 = oy + y * size, Y = oy + (y + 1) * size + half, k = (x + HX) * 7919 + y + HY;
+      const X = ox + x * size, Y0 = oy + y * size, Y = oy + (y + 1) * size + half - Math.round(((ts.raw.foot || {})[Tilemap.terrainAt(sc, ts, x, y)] || 0) * size / ts.cell), k = (x + HX) * 7919 + y + HY;
       if (X + size < 0 || Y0 + 2 * size < 0 || X > ctx.canvas.width || Y0 - size > ctx.canvas.height) continue;
       if (fm) {
         const o = Math.round((fm.out || 0) * size);   // the drawn edge lies outside the square's (the sheet's lip)
@@ -198,7 +202,7 @@
   // above, then any tileset's (art drawn at its own cell size, so a 64-px tileset's well is as wide as a square).
   let placeTs = null;
   function propDef(key) {
-    const fromTs = (id) => { const ts = Tilemap.tileset(id), p = ts && ts.props[key]; const k = ((G.Content.world.tilesets[id] || {}).propScale || {})[key] || 1; return p ? [ts.dir + p[0], p[1], p[2], p[3], p[4], k * T / ts.cell, p[5], p[6], p[7], p[8]] : null; };
+    const fromTs = (id) => { const ts = Tilemap.tileset(id), p = ts && ts.props[key]; const k = ((G.Content.world.tilesets[id] || {}).propScale || {})[key] || 1; return p ? [ts.dir + p[0], p[1], p[2], p[3], p[4], k * T / ts.cell, p[5], p[6], p[7], p[8], p[9], p[10]] : null; };
     const own = placeTs && fromTs(placeTs);
     if (own) return own;
     if (PROPS[key]) return PROPS[key];
@@ -225,17 +229,20 @@
     // `w` wide, played at fps; `phase` staggers props of one kind so they don't move in step.
     const sx = p[8] > 1 ? p[1] + (Math.floor(clockNow() * (p[9] || 8) / 1000 + (opts.phase || 0)) % p[8]) * p[3] : p[1];
     // Ground shadows, one sun from the north-east (the user's critique, 2026-12-07): a building or wall piece (an offset
-    // prop over a square tall) casts a band south-west of its front wall, darkest at the base; a tall free prop (a tree,
+    // prop over a square tall) casts one south-west of its front wall, from its foot; a tall free prop (a tree,
     // a lamppost) a soft pool at its foot, set to the west; a short one (a boulder) a tight pool under it.
     const sq = T * S, hpx = p[4] * S * k;
     if (!opts.noShadow && opts.alpha == null && !opts.flipY) {
       if (p[6] != null && hpx > sq * 1.2) {
-        const L = Math.round(x - sq / 2 + p[6] * S * k), B = Math.round(y - sq + (p[7] + p[4]) * S * k), R = L + w;
-        const dx = sq * 0.3, dy = sq * 0.42;
-        ctx.fillStyle = 'rgba(12,16,26,0.26)';
-        ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(R, B); ctx.lineTo(R - dx, B + dy); ctx.lineTo(L - dx, B + dy); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(8,10,18,0.22)';
-        ctx.fillRect(L - 1, B, w + 2, Math.max(2, Math.round(sq * 0.1)));
+        // It starts under the wall's foot, darkest there, and fades out: a band of one shade a few pixels below the wall
+        // read as a gap, and the house as floating (the user, 2026-12-26).
+        const at = Math.round(x - sq / 2 + p[6] * S * k), B = Math.round(y - sq + (p[7] + p[4]) * S * k);
+        const L = at + (p[11] ? p[10] * S * k : 0), R = p[11] ? at + p[11] * S * k : at + w;
+        const up = 5 * S * k, dy = sq * 0.4, dx = sq * 0.22;
+        const g = ctx.createLinearGradient(0, B, 0, B + dy);
+        g.addColorStop(0, 'rgba(8,10,18,0.55)'); g.addColorStop(0.18, 'rgba(10,13,22,0.36)'); g.addColorStop(0.6, 'rgba(12,16,26,0.2)'); g.addColorStop(1, 'rgba(12,16,26,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(L, B - up); ctx.lineTo(R, B - up); ctx.lineTo(R, B); ctx.lineTo(R - dx, B + dy); ctx.lineTo(L - dx, B + dy); ctx.lineTo(L, B); ctx.closePath(); ctx.fill();
       } else if (p[6] == null && hpx > sq * 1.25) {
         ctx.fillStyle = 'rgba(12,16,26,0.24)';
         ctx.beginPath(); ctx.ellipse(x - sq * 0.22, y - sq * 0.04, Math.max(sq * 0.3, w * 0.42), sq * 0.17, 0, 0, Math.PI * 2); ctx.fill();
@@ -617,7 +624,7 @@
     function macroVary(c2, sc, m, X0, Y0, n, size) {
       const wx = sc.worldAt ? sc.worldAt.x : 0, wy = sc.worldAt ? sc.worldAt.y : 0;
       const scale = m.scale || 8, amp = m.amp == null ? 0.06 : m.amp, oct = m.octaves || 2, warm = m.warm || 0;
-      if (!macroScratch) macroScratch = { s: document.createElement('canvas'), t: document.createElement('canvas') };
+      if (!macroScratch) macroScratch = { s: document.createElement('canvas'), t: document.createElement('canvas'), u: document.createElement('canvas') };
       const s = macroScratch.s, t = macroScratch.t, k = n + 2;
       s.width = s.height = k;
       const sx = s.getContext('2d'), id = sx.createImageData(k, k);
@@ -635,8 +642,17 @@
       // Sample i sits at the centre of square X0 - 1 + i (canvas x (i - 0.5) * size): shift by one square.
       tx.drawImage(s, 0, 0, k, k, -size, -size, k * size, k * size);
       tx.globalCompositeOperation = 'destination-in';
-      tx.drawImage(c2.canvas, 0, 0);
-      c2.save(); c2.globalCompositeOperation = 'soft-light'; c2.drawImage(t, 0, 0); c2.restore();
+      // Blended on a solid copy (drawn over itself until its half-clear pixels are full), then given the chunk's own
+      // opacity back: blended straight on, a tint over moving water (the sea, a shoal, reeds) came out thicker and greyer.
+      const u = macroScratch.u;
+      u.width = u.height = n * size;
+      const ux = u.getContext('2d');
+      ux.drawImage(c2.canvas, 0, 0);
+      for (let i = 0; i < 6; i++) ux.drawImage(u, 0, 0);
+      tx.drawImage(u, 0, 0);
+      ux.globalCompositeOperation = 'soft-light'; ux.drawImage(t, 0, 0);
+      ux.globalCompositeOperation = 'destination-in'; ux.drawImage(c2.canvas, 0, 0);
+      c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalCompositeOperation = 'copy'; c2.drawImage(u, 0, 0); c2.restore();
     }
     // A new key (another place, a door opened) drops the painted chunks; into the place beside (view.shift) the chunks
     // already painted, past the old edge too, keep, renamed, so a crossing repaints nothing.
@@ -796,7 +812,8 @@
       for (const c of plan.ground) {
         const cc = sc.cell(c.x, c.y);
         // A prop with `over: true` hangs overhead (a bridge between two towers): drawn after everyone, who walk beneath.
-        if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind) || (['read', 'act'].includes(cc.kind) && cc.solid)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + 0.99, prop: { c: cc, x: c.x, y: c.y } });
+        // One with `flat: true` lies on the ground (a pyramid's steps): under anyone near it.
+        if (['chest', 'shrine', 'prop', 'enter'].includes(cc.kind) || (['read', 'act'].includes(cc.kind) && cc.solid)) (cc.def && cc.def.over ? overhead : list).push({ y: c.y + (cc.def && cc.def.flat ? 0 : 0.99), prop: { c: cc, x: c.x, y: c.y } });
       }
       // Tall and wide props standing just off the view (a house whose front is below the bottom edge, a wide hall
       // anchored past a side): drawn too, so they slide in with the camera instead of popping in.

@@ -1,5 +1,7 @@
 # Overworld art (phase 2)
 
+**Done; kept for the wall stones by city and the lessons. Live plan: `ART-PLAN.md`.**
+
 2026-11-29, list final (2.1). Generations: pro set 25, kit ≈10, 256-px object 10. Budget 745 (2.2). Existing:
 `assets/wip/w1/README.md` (sheets in `assets/wip/w1/sheets/`); gaps: `assets/world/w1-gaps.md`; old list:
 ART-WANTED-OLD.md (git history). Priority: A = Isdi ring (walked first), B = other start rings, C = rest.
@@ -136,7 +138,7 @@ Yield: 4 of 5 re-rolls kept (95 credits). Before/now: `assets/wip/artpass/before
 Next (roll-out): the other kit towns' walls if they read as grates; lake reed band; cenote limestone; a re-shoot at dusk and night for the tint.
 
 ## Ground overhaul (the user, 2026-12-07: "the current world tiling needs an overhaul")
-Continued in `ART-IMPROVEMENT.md` (2026-12-08): it replaces wave 3, the phase 2 tail and town items 1-5, 7.
+Closed: `ART-PLAN.md` holds what is left.
 
 The pilot patched sets; the fault is the family: each set has its own texture scale, outline weight, edge style and
 palette, and borders step in staircases. The overhaul re-makes the w1 ground chain as one family: every set from the
@@ -198,4 +200,4 @@ From the Gemini plan (2026-12-07, critiqued in session; its text not kept) and t
 | `flip` (h, hv): plain inside corners mirrored by position, only beside plain corners on that axis (no seam against edge tiles); also plain non-wang squares clear of other ground | done 2026-12-08: h on grass, floor, marsh, moss, savanna, heath, tundra, badlands, hill, jhill. Not snow, sand, dunes, sea, salt, limestone: grained textures mirror to chevrons. hv makes X marks where tufts meet. Gain small; `shots/flip`, `overhaul-flip.jpg` |
 | Third ground at a corner: which sheet wins (`pickSheet`) | open: check busy views for corners drawing the wrong pair |
 | Wet cliff base, foam where cliffs meet water | open: needs an overlay strip (art) |
-| Cliff elevation pass (east/west embankments) | open question (2026-12-15; `ART-IMPROVEMENT.md` Standards) |
+| Cliff elevation pass (east/west embankments) | see `ART-PLAN.md` "Mountains" |
