@@ -33,11 +33,10 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | What | ISSUES | Then |
 |---|---|---|
 | Towns, villages, ground, broad light and dark: walk them | P28 | `ART-PLAN.md` §4 from 5 on |
-| Art: drop the blending pilot; master palette | R50 | |
+| Art: master palette over the ground (re-shoot first) | R50 | |
 | Voices: read a few in play | P26, D11 | the longer answers of the people not yet re-read |
 | Entry lines and Standing | P27 | |
 | Blows: Thrust, Swing, Quick, Powerful, Ready | P25 | the AI readies; a readied blow on the map and timeline; tune `CONFIG.blowModes` (T10, N10) |
-| 16 people who never talk to a new party | F21 | |
 | Notes, signs, auto move | P24 | |
 | Claude's calls of 2026-12-19, each its own commit | §0 D1-D10, P19, P8 | |
 | EQ dungeons | P18 | |

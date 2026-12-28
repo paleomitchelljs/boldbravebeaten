@@ -9,7 +9,6 @@
 #             squares is that ground, so a ground ranked between two others draws no edge where they meet
 #   wet       the water grounds: a bridge runs across any of them; no dry shadow at a cliff's foot on them
 #   macro     {scale, amp, octaves, warm}: large-scale light and dark over the ground (docs/world/ART-PLAN.md R3)
-#   compose   true or {amp, fine, lip}: flat ground drawn from each ground's plain tile with noise borders (R2, pilot)
 #   foot      {cliff terrain: art pixels} how far above its square's bottom line a cliff's drawn foot ends: its ground
 #             shadow starts there (default 0)
 #   doorsInWall  doorways (and legend squares with `wall: true`) are drawn as wall, with the door prop for the side

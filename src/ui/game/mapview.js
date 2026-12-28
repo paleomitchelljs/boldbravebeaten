@@ -106,12 +106,8 @@
   let liftScratch = null;
   // A planTiles plan painted: ground, corners, floor decor, bridges, then `lift` (raising the wall faces, which copies
   // them upward), then the pieces hung on the faces, so the lift doesn't copy them a second time.
-  // `mid` (ART-PLAN R2, the compositor): run after the ground and corners, before decor.
-  function paintPlan(ctx, tp, ts, env, lift, mid) {
-    for (const k of ['base', 'corner', 'decor', 'over']) {
-      if (k === 'decor' && mid) mid();
-      for (const c of tp[k]) if (!(k === 'decor' && c.face)) Tilemap.paintTiles(ctx, c, ts, env, k);
-    }
+  function paintPlan(ctx, tp, ts, env, lift) {
+    for (const k of ['base', 'corner', 'decor', 'over']) for (const c of tp[k]) if (!(k === 'decor' && c.face)) Tilemap.paintTiles(ctx, c, ts, env, k);
     lift();
     for (const c of tp.decor) if (c.face) Tilemap.paintTiles(ctx, c, ts, env, 'decor');
   }
@@ -610,8 +606,7 @@
       const look = (n) => { const o = img(n); if (!o.ok && !o.failed) loading = true; return o; };
       const env2 = Object.assign({}, env, { ox: ox2, oy: oy2, img: look, imgAt: look });
       const tp = Tilemap.planTiles(sc, ts, X0 - 1, Y0 - 1, X0 + CHUNK + 2, Y0 + CHUNK + 2);
-      const mid = ts.raw.compose && G.UI.Compose ? () => G.UI.Compose.paint(c2, sc, ts, X0, Y0, CHUNK + 2, size, env2) : null;
-      paintPlan(c2, tp, ts, env2, () => { if (ts.raw.tallFaces !== false) liftFaces(c2, sc, ts, X0, Y0, ox2, oy2, size); baseShadows(c2, sc, ts, X0, Y0, ox2, oy2, size); }, mid);
+      paintPlan(c2, tp, ts, env2, () => { if (ts.raw.tallFaces !== false) liftFaces(c2, sc, ts, X0, Y0, ox2, oy2, size); baseShadows(c2, sc, ts, X0, Y0, ox2, oy2, size); });
       if (ts.raw.macro) macroVary(c2, sc, ts.raw.macro, X0, Y0, CHUNK + 2, size);
       return { canvas: cv, loading };
     }

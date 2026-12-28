@@ -56,7 +56,7 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 ### World and art
 | # | Item | Ref |
 |---|---|---|
-| R50 | Art plan X2: drop the blending pilot (`compose`, off)? Rec: yes, the clean edges do its job. X7: one master palette over the ground? Re-shoot on the new ground first | `docs/world/ART-PLAN.md` §5 |
+| R50 | Art plan X7: one master palette over the ground? Re-shoot on the new ground first | `docs/world/ART-PLAN.md` §5 |
 | R42 | 6.5 sprites rows 3-4 (unique bosses ~300, large/non-humanoid ~150-200) and the stock figures: rank and budget | SPRITES.md, bestiary |
 | R44 | Hero art? `warrior-woman`, `hooded-knight`, `hooded-thief`, `thief`, `spellblade`, `wolfpack-bandit` | SPRITES.md |
 | R45 | Bible: Benijim read as Beitjiir; "Naarar salt flats" not in the bible; Odem Sarm, Kasra Bet name collisions; Ingouma names v lexicon; second audit | `notes/bible/QUEUE.md` |
@@ -104,7 +104,6 @@ Who: **U** the user (ruling, play, art they make), **C** Claude (no ruling neede
 | F23 | `README.md` (public) describes the 2026-10 draft: one town, four dungeons, first-person, passes and AP, six factions. Rewrite to the game as it is | S |
 | F24 | Text left from before the no-night-in-dungeons rule: the Hospice's perk "Safe in Inggomi by day" (`factions.yaml` `patient`) | S |
 | F20 | Moving water never watched; ford stones and sewer still (floaters bob 2026-12-19, unwatched: P8) | S |
-| F21 | 16 people never talk to a new party (`kos: 0`, their faction starts at -20 or -30, and what would raise it is behind the same refusal): `grave_cult` (Zhaneyumba, Kazhoewu, the dead trader, Jabiku, Ama, Wenmar, Jabiku's buyer), `kobolds` 4, `cinder_goblins` 2 (Mboa, Thaada), `fire_giants` 3. Shuts Shegambea's guest-right and Compact and Thaada's toll. The user to rule: lower `kos` below each start (recommended), or a way in from outside. `wilds` fixed 2026-12-26 (Ishamar and five others) | S |
 
 ## 4. Not built
 | # | Area | Item |

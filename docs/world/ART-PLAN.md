@@ -98,13 +98,13 @@ rewrite committed sheets by hand order: not for new work.
 | 9 | Biome check against `ZONES.md`: peat, mangrove, bog; crust, obsidian; the glacier top's repeat | as needed |
 | 10 | B4: retire the in-place tools; the 161 w1 sheets no tileset names; prune `assets/wip/artpass/shots` | free |
 
-Waits on the user: X2, X7 (§5).
+Waits on the user: X7 (§5).
 
 ## 5. Decisions
 | # | Question | Answer |
 |---|---|---|
 | X1 | Ground-pure cut sheets the lasting render, not a stopgap? | Yes (2026-12-23) |
-| X2 | Blending renderer (`src/ui/game/compose.js`, off)? | Open. Rec: drop it; `clean` sheets do its job, and the pilot was shot on the old ground |
+| X2 | Blending renderer (`compose`)? | Dropped (2026-12-27): `clean` sheets do its job. Code in git at `2bf128f4` |
 | X3, X4, X5 | Figures, whole buildings, ground cap | §1 |
 | X6 | Phase caps | Claude sets each from its estimate, inside the 2500 |
 | X7 | One master palette over the ground (`tools/palette.py`, B2)? | Open. The pilot (round r5) used the old sheets: re-shoot on the new ground before judging |
