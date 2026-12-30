@@ -1,0 +1,11 @@
+{
+  "_": "Vox Machina book sprites, not game art. Pull: node tools/pixellab-pull.js --dir=assets/voxmachina/sprites",
+  "Vex": "ac7dbeb5-577b-42c5-8b27-99a205e175a7",
+  "Vax": "52ad3550-9d07-40f2-ae9b-7e6a266700e7",
+  "Percy": "2e5eeb65-e404-47b2-ba81-9e79f3c4d093",
+  "Keyleth": "e84c159a-d3db-45f2-b6cb-fc7378198200",
+  "Scanlan": "0f0999d3-a8a9-43f1-8047-6c1dc83d02b2",
+  "Grog": "e8f10845-74b3-4fd3-86d5-3a297d342e89",
+  "Pike": "3be376bb-c3c8-4c1c-ac38-78c1c47a4706",
+  "Trinket": "3d3b64a1-d30c-4236-bb9a-6346e4f72dae"
+}

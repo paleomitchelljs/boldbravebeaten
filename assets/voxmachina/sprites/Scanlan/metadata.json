@@ -1,0 +1,36 @@
+{
+  "group_id": "0957afbe-ca24-4f99-8406-74f1728052f5",
+  "states": [
+    {
+      "character": {
+        "id": "0f0999d3-a8a9-43f1-8047-6c1dc83d02b2",
+        "name": "Idle",
+        "prompt": "Cheerful gnome man bard, an adult about three feet tall, small and stocky, full body from head to boots, standing and facing the viewer with a happy, charming open smile and raised eyebrows. Warm tan skin, friendly round brown eyes, big round nose the same tan as his face, short swept-back brown hair, a short neat brown beard along his jaw. A fancy purple doublet with gold trim and puffed sleeves, open at the collar, purple trousers, shiny black boots. He holds a wooden shawm, a flared wooden horn, on a strap across his chest. A flute tucked in his belt.",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T02:28:41.460199+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T02:30:49.798771"
+}

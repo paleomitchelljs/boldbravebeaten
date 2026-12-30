@@ -53,6 +53,7 @@ Allowance 10,000 a cycle. Last reset 2026-12-24.
 | 2026-12-26 | Art revision (the user: ≤ 2500, no characters; stop 7500): clean ground and cliff sets, fills, 6 decor packs, Isdi's wall and 40 building pictures | 880 | 9120 |
 | 2026-12-26 | Same: Isdi's doors (24 tries into a wall, 9 doorways, 3 houses) | 36 | 9084 |
 | 2026-12-26 | Same: markers beside doors (notice board, votive candles, training post; 2 tries each) | 6 | 9078 |
+| 2026-12-30 | Vox Machina book sprites (the user: ≤ 100, new characters allowed for it; `assets/voxmachina/`): 8 characters | 75 | 8655 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
@@ -74,3 +75,4 @@ world and dungeons are built (stand-ins fine). Spend only on sets the map work s
 **EQ biome pass (the user, 2026-12-15):** ≤ 600 (stop at balance 479), `ART-IMPROVEMENT.md` E. Spent 175 (balance 904).
 **EQ dungeons (the user, 2026-12-17):** ≤ 500, `docs/world/EQ-DUNGEONS.md`. 10 pro sets, 91 objects, 14 doors: 347 spent (balance 528 → 181). Permafrost (2026-12-18, the remainder): 3 sets, 22 objects, 97 (balance 84). Door blends: 12 inpaints, 72; 2 repaints, 12 (balance 0; 12 over the ≈157 the user set). Refill 2026-12-24.
 **Art revision (the user, 2026-12-26):** ≤ 2500, world art and tiling only (no character or NPC sprites); stop at 7500. Spent 1195 (balance 8805); 1305 left (`ART-REVISION.md`).
+**Vox Machina books (the user, 2026-12-30):** ≤ 100, 8 base characters, standing only; `create_character` allowed for them. Spent 75 (balance 8655). Variants wait on the user's look and a new budget.

@@ -1,0 +1,36 @@
+{
+  "group_id": "b0c42d27-c175-4992-9969-4d9108044bdd",
+  "states": [
+    {
+      "character": {
+        "id": "52ad3550-9d07-40f2-ae9b-7e6a266700e7",
+        "name": "Idle",
+        "prompt": "Half-elf man rogue in his twenties, tall and lean, full body from head to boots, standing upright and facing the viewer with a calm, slightly sad youthful face. Lightly pointed ears, hazel eyes, fair skin, clean-shaven. Very long straight dark brown hair, the top half tied back, the rest spilling loose over the outside of his cloak down his chest and back. Close-fitting black leather armor under a gray-green elven cloak. A belt with a silver snake buckle, lined with several small sheathed daggers. Soft gray boots with a small silver clasp at each heel. A small short-bladed dagger held low in each hand. Realistic adult proportions, fantasy RPG hero.",
+        "size": {
+          "width": 88,
+          "height": 88
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T02:28:41.427673+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T02:30:49.475982"
+}

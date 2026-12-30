@@ -562,3 +562,6 @@ Yield: 12 of 12 characters kept first try; 1 of 6 deaths unused; 1 strike patche
 First cut off at the knees in every frame (missed on review). v3 64 again with "full body, head to feet" and robes "to
 the shins": fits (box [6, 1, 58, 64]). Character 2, walk ×5, strike ×5, death: 13. Old character left on PixelLab.
 Lesson: check the rotation bbox for a bottom edge row before animating (`bestiary` edge scan).
+
+## Vox Machina book sprites (the user, 2026-12-30)
+Not game art, not in `art.yaml`. 8 characters, standing only, 75 generations: `assets/voxmachina/README.md`.

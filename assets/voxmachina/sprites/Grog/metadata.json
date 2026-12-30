@@ -1,0 +1,36 @@
+{
+  "group_id": "771e7ae7-5a13-4dce-84db-8661c419d617",
+  "states": [
+    {
+      "character": {
+        "id": "e8f10845-74b3-4fd3-86d5-3a297d342e89",
+        "name": "Idle",
+        "prompt": "Gigantic goliath man barbarian, eight and a half feet tall and built like a wall, full body from head to boots, standing upright and facing the viewer with a big friendly toothy grin. Stone-gray skin, completely bald head, bare square jaw and chin with only a faint shadow of stubble, thick black brows. Dark jagged tribal tattoos over the top of his scalp, shoulders and chest, one big gnarled pale scar in the middle of his bare chest. A fur-trimmed leather shoulder strap, wide leather belt, patched brown hide trousers, huge fur-topped boots. A small plain cloth sack hangs from his belt. He holds a huge two-handed greataxe low across his body with both hands, a short iron chain hanging from its haft. Heroic muscular proportions with a small head, fantasy RPG hero.",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T02:27:03.529009+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T02:30:49.706628"
+}

@@ -1,0 +1,36 @@
+{
+  "group_id": "e10f511a-c738-40aa-adfc-d1f9cef85269",
+  "states": [
+    {
+      "character": {
+        "id": "3be376bb-c3c8-4c1c-ac38-78c1c47a4706",
+        "name": "Idle",
+        "prompt": "Young gnome woman cleric, an adult about three feet tall, small and sturdy, full body from head to boots, standing upright and facing the viewer. Cute, soft round feminine face with a happy smile, light skin, big bright blue eyes, one thin pale scar crossing her left eye. Fluffy snow-white hair with loose bangs, woven in thick braids and pinned into two round buns. Heavy silver plate armor with bright blue trim and a blue cloth tabard. A silver sun-shaped holy symbol on her chest. A spiked steel mace in her right hand, a round steel shield on her left arm.",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T02:28:41.413049+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T02:30:49.495644"
+}
