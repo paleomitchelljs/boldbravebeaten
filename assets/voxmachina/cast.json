@@ -1,0 +1,54 @@
+{
+  "_": "Vox Machina book sprites: prompts and sizes. One scale: about 14.2 px to the foot, Grog (8.5 ft) fills 128. Run: node assets/voxmachina/make.js launch NAME...",
+  "cap": 100,
+  "tags": [
+    "voxmachina",
+    "book-art",
+    "not-game"
+  ],
+  "view": "high top-down",
+  "cast": {
+    "Vex": {
+      "size": 84,
+      "height_ft": 5.75,
+      "description": "Half-elf woman ranger in her twenties, tall and slim, full body from head to boots, standing upright and facing the viewer with a sharp, amused smile. Lightly pointed ears, hazel eyes, fair skin. Very long dark brown hair in one thick braid that hangs down to her waist, two bright blue feathers tucked in by her ear. Fitted black leather armor over a deep blue tunic, a short blue capelet that ends at her elbows, tall black leather boots, leather archer's glove. In her left hand she holds a large ornate wooden longbow straight up and down beside her, its bowstring glowing ember orange. A full quiver of arrows on her back. Realistic adult proportions, fantasy RPG hero."
+    },
+    "Vax": {
+      "size": 88,
+      "height_ft": 5.92,
+      "description": "Half-elf man rogue in his twenties, tall and lean, full body from head to boots, standing upright and facing the viewer with a calm, slightly sad youthful face. Lightly pointed ears, hazel eyes, fair skin, clean-shaven. Very long straight dark brown hair, the top half tied back, the rest spilling loose over the outside of his cloak down his chest and back. Close-fitting black leather armor under a gray-green elven cloak. A belt with a silver snake buckle, lined with several small sheathed daggers. Soft gray boots with a small silver clasp at each heel. A small short-bladed dagger held low in each hand. Realistic adult proportions, fantasy RPG hero."
+    },
+    "Percy": {
+      "size": 88,
+      "height_ft": 5.92,
+      "description": "Young human nobleman of twenty-two, gunslinger and inventor, slim, full body from head to boots, standing with perfect posture and facing the viewer. Youthful smooth boyish face, pale skin, round thin wire glasses, thick tousled snow-white hair. A clean long dark blue coat with brass buttons and a high collar over a gray waistcoat and white shirt, dark trousers, tall black boots, brown leather gloves, tool pouches on his belt. In his right hand, pointed at the ground, a short fat brass and steel pepperbox pistol with a cluster of barrels. Strapped diagonally across his back, a thin straight bundle as long as he is tall, wrapped from end to end in plain tan canvas and bound with three dark cords, one end showing above his shoulder. Realistic adult proportions, fantasy RPG hero."
+    },
+    "Keyleth": {
+      "size": 96,
+      "height_ft": 6.0,
+      "description": "Half-elf woman druid about twenty years old, very tall and slender, full body from head to boots, standing upright and facing the viewer with a shy, kind face. Fair freckled skin, green eyes, lightly pointed ears, long loose bright red hair. On her head a circlet with two small wooden antlers. A long green and brown dress with a brown leather bodice stitched with leaf shapes, and a shoulder cape like layered autumn leaves in orange, gold and red. Bare arms, vine bracelets, soft brown boots. She holds a gnarled wooden staff, as tall as her shoulder, in her right hand. Realistic adult proportions, fantasy RPG hero."
+    },
+    "Scanlan": {
+      "size": 48,
+      "height_ft": 3.25,
+      "description": "Small adult gnome man, a charming bard, clean-shaven, warm brown skin, black hair slicked back with one loose lock, long pointed black sideburns, large pointed ears, small smirk. Muted purple sleeveless vest with an open collar over a pale lilac shirt with loose puffed sleeves, black wrist cuffs, black belt with a gold buckle, dark brown baggy breeches, dark grey cuffed boots.",
+      "ref": "scenes/raw/in-scanbase.png"
+    },
+    "Grog": {
+      "size": 128,
+      "height_ft": 8.5,
+      "description": "Gigantic goliath man barbarian, eight and a half feet tall and built like a wall, full body from head to boots, standing upright and facing the viewer with a big friendly toothy grin. Stone-gray skin, completely bald head, bare square jaw and chin with only a faint shadow of stubble, thick black brows. Dark jagged tribal tattoos over the top of his scalp, shoulders and chest, one big gnarled pale scar in the middle of his bare chest. A fur-trimmed leather shoulder strap, wide leather belt, patched brown hide trousers, huge fur-topped boots. A small plain cloth sack hangs from his belt. He holds a huge two-handed greataxe low across his body with both hands, a short iron chain hanging from its haft. Heroic muscular proportions with a small head, fantasy RPG hero."
+    },
+    "Pike": {
+      "size": 48,
+      "height_ft": 3.25,
+      "description": "Young gnome woman cleric, an adult about three feet tall, small and sturdy, full body from head to boots, standing upright and facing the viewer. Cute, soft round feminine face with a happy smile, light skin, big bright blue eyes, one thin pale scar crossing her left eye. Fluffy snow-white hair with loose bangs, woven in thick braids and pinned into two round buns. Heavy silver plate armor with bright blue trim and a blue cloth tabard. A silver sun-shaped holy symbol on her chest. A spiked steel mace in her right hand, a round steel shield on her left arm."
+    },
+    "Trinket": {
+      "size": 80,
+      "height_ft": 4.2,
+      "bear": true,
+      "description": "A huge, shaggy, fluffy brown grizzly bear standing on all four legs, facing the viewer, with a round friendly face, kind dark eyes and thick tufts of fur. He wears a fitted coat of dark brown leather and steel plates over his back, chest and shoulders, with a small bright blue ribbon tied on the collar. Fantasy RPG animal companion."
+    }
+  }
+}

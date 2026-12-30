@@ -1,0 +1,36 @@
+{
+  "group_id": "6ee6207b-01c0-4654-8938-6cff998bea90",
+  "states": [
+    {
+      "character": {
+        "id": "20f6d9a7-c119-4244-914b-828500a5cd81",
+        "name": "Idle",
+        "prompt": "Small adult gnome man, a charming bard, clean-shaven, warm brown skin, black hair slicked back with one loose lock, long pointed black sideburns, large pointed ears, small smirk. Muted purple sleeveless vest with an open collar over a pale lilac shirt with loose puffed sleeves, black wrist cuffs, black belt with a gold buckle, dark brown baggy breeches, dark grey cuffed boots.",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T03:19:52.716621+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T03:21:11.873926"
+}

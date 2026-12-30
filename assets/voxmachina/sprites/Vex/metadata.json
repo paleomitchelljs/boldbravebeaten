@@ -1,0 +1,36 @@
+{
+  "group_id": "47459cd7-f990-4f6e-98db-464fb5567906",
+  "states": [
+    {
+      "character": {
+        "id": "ac7dbeb5-577b-42c5-8b27-99a205e175a7",
+        "name": "Idle",
+        "prompt": "Half-elf woman ranger in her twenties, tall and slim, full body from head to boots, standing upright and facing the viewer with a sharp, amused smile. Lightly pointed ears, hazel eyes, fair skin. Very long dark brown hair in one thick braid that hangs down to her waist, two bright blue feathers tucked in by her ear. Fitted black leather armor over a deep blue tunic, a short blue capelet that ends at her elbows, tall black leather boots, leather archer's glove. In her left hand she holds a large ornate wooden longbow straight up and down beside her, its bowstring glowing ember orange. A full quiver of arrows on her back. Realistic adult proportions, fantasy RPG hero.",
+        "size": {
+          "width": 84,
+          "height": 84
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T02:27:04.053198+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T02:31:28.799620"
+}

@@ -3,6 +3,7 @@
 //   node tools/pixellab-pull.js                 every folder in art/characters/pixellab/exports.json
 //   node tools/pixellab-pull.js Gorilla Singe   just these (names from exports.json)
 //   node tools/pixellab-pull.js New=<id>        a character not in exports.json yet (add it there to keep it)
+//   node tools/pixellab-pull.js --dir=assets/voxmachina/sprites [...]   another folder with its own exports.json
 // Prints each state's size, standing views and animations (directions x frames): what art.yaml needs.
 // Needs `unzip` on the PATH (macOS and most Linux have it).
 'use strict';
@@ -11,7 +12,8 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const ROOT = path.join(__dirname, '..', 'art', 'characters', 'pixellab');
+const DIR = process.argv.find((a) => a.startsWith('--dir='));
+const ROOT = DIR ? path.resolve(DIR.slice(6)) : path.join(__dirname, '..', 'art', 'characters', 'pixellab');
 const URL = (id) => `https://api.pixellab.ai/mcp/characters/${id}/download`;
 const COMPASS = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'];
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -79,7 +81,7 @@ async function pull(name, id) {
 
 (async () => {
   let failed = 0;
-  for (const [name, id] of targets(process.argv.slice(2))) {
+  for (const [name, id] of targets(process.argv.slice(2).filter((a) => a !== DIR))) {
     try { await pull(name, id); } catch (e) { failed++; console.error(String(e.message || e)); }
   }
   if (failed) process.exit(1);

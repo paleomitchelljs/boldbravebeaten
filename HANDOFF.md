@@ -18,7 +18,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step (in order; none waits on the user)
-1. Art (`docs/world/ART-PLAN.md` §4; 1305 of the 2500 left, stop at balance 7500): ice doors and the drain (ISSUES F-EQ4, F-EQ3), F22, then
+1. Art (`docs/world/ART-PLAN.md` §4; 1305 of the 2500 left, but the stop at balance 7500 leaves 1100): ice doors and the drain (ISSUES F-EQ4, F-EQ3), F22, then
    F12 set by set, F11.
 2. Night on the overworld (ISSUES N11, free): `requires` read on standing monsters, night groups in the wandering tables.
 3. World BUILD 5.3: quests on the built places (`node tools/flags.js`: set-never-read flags are the hooks; plans' "Not built" lists). With it,
@@ -34,6 +34,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 |---|---|---|
 | Towns, villages, ground, broad light and dark: walk them | P28 | `ART-PLAN.md` §4 from 5 on |
 | Art: master palette over the ground (re-shoot first) | R50 | |
+| Vox Machina book (side project, not game art; `assets/voxmachina/README.md`): second look at the 27 Book 1 drafts | P29 | 7 scenes short of their brief (about 7 generations; 45 of the 100 left); gear variants and the next book need a budget |
 | Voices: read a few in play | P26, D11 | the longer answers of the people not yet re-read |
 | Entry lines and Standing | P27 | |
 | Blows: Thrust, Swing, Quick, Powerful, Ready | P25 | the AI readies; a readied blow on the map and timeline; tune `CONFIG.blowModes` (T10, N10) |
@@ -59,4 +60,4 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 - Action bar mockup (the draft, now built): https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (source `assets/wip/actionbar/action-bar.html`; `docs/melee/ACTION-BAR.md`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`; older than the 2026-12-26 towns).
 - Art pilot review (2026-12-23, on the old ground: out of date): https://claude.ai/artifact/Mspr17iCB7WHVPvLJHsaea.
-- PixelLab balance 8805 (2026-12-27; refill 2027-01-24); ledger `docs/guide/ANIMATION-LEDGER.md`.
+- PixelLab balance 8600 (2026-12-30; refill 2027-01-24); ledger `docs/guide/ANIMATION-LEDGER.md`.

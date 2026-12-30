@@ -1,0 +1,36 @@
+{
+  "group_id": "85a4b74c-8e71-4612-a77d-259e9abbe345",
+  "states": [
+    {
+      "character": {
+        "id": "e84c159a-d3db-45f2-b6cb-fc7378198200",
+        "name": "Idle",
+        "prompt": "Half-elf woman druid about twenty years old, very tall and slender, full body from head to boots, standing upright and facing the viewer with a shy, kind face. Fair freckled skin, green eyes, lightly pointed ears, long loose bright red hair. On her head a circlet with two small wooden antlers. A long green and brown dress with a brown leather bodice stitched with leaf shapes, and a shoulder cape like layered autumn leaves in orange, gold and red. Bare arms, vine bracelets, soft brown boots. She holds a gnarled wooden staff, as tall as her shoulder, in her right hand. Realistic adult proportions, fantasy RPG hero.",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T02:25:06.909626+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T02:30:49.497439"
+}
