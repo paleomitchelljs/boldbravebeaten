@@ -1,7 +1,7 @@
 /*
  * New game (the user, 2026-11-02): the portraits of every hero who can start (start.yaml presets and recruits); pick
  * one to six (rules.yaml game.party.size), then begin with them as they are or edit them first: name, attributes, feats, words and gear. Those
- * not picked wait in the village to be recruited.
+ * not picked wait to be recruited, but for those with no home (New Game only).
  */
 (function (G) {
   'use strict';
@@ -121,7 +121,7 @@
     const n = chosen.length;
     return h('div', { class: 'create' },
       h('div', { class: 'view-head compact' },
-        h('div', { class: 'row' }, h('h1', null, 'Choose your company'), tip(`Pick up to ${SIZE()}. Those you leave wait in reserve: you can take them on later, to fill a place or take a fallen friend's.`, 'Your company')),
+        h('div', { class: 'row' }, h('h1', null, 'Choose your company'), tip(`Pick up to ${SIZE()}. Most of those you leave wait in reserve: you can take them on later, to fill a place or take a fallen friend's.`, 'Your company')),
         h('button', { onclick: () => game.go('title') }, 'Back')),
       h('p', { class: 'muted small' }, n ? `${n} of ${SIZE()} chosen: ${chosen.map((x) => x.name).join(', ')}.` : `Pick 1 to ${SIZE()} heroes.`),
       h('div', { class: 'hero-grid' }, all.map((hero) => heroCard(game, st, hero))),

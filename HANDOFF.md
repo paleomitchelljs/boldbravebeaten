@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 90ca907c
+Last updated at commit: PENDING
 
 **First, every session:** `git fetch`; if `origin/main` is ahead, merge it before any work (cloud and local sessions share `main`). Push at
 the end; if the push fails, tell the user in the first line of the reply.
@@ -36,7 +36,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | Towns, villages, ground, broad light and dark: walk them | P28 | `ART-PLAN.md` §4 from 5 on |
 | Art: master palette over the ground (re-shoot first) | R50 | |
 | Vox Machina book (side project; scenes and text stay out of this public repo, `assets/voxmachina/README.md`) | P29 | gear variants |
-| Three new heroes on New Game: Kalazar Kavachi, Ishicktisha, Kreshina | P30 | their lines from the stories; tuning when the user asks |
+| Three new heroes, New Game only: Kalazar Kavachi (rogue), Ishicktisha (barbarian), Krishina (ranger) | P30 | tuning when the user asks |
 | Voices: read a few in play | P26, D11 | the longer answers of the people not yet re-read |
 | Entry lines and Standing | P27 | |
 | Blows: Thrust, Swing, Quick, Powerful, Ready | P25 | the AI readies; a readied blow on the map and timeline; tune `CONFIG.blowModes` (T10, N10) |

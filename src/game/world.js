@@ -436,7 +436,9 @@
   // too) who will join: to take a fallen member's place, or into an empty one.
   // PROVISIONAL (the user, 2026-11-09, for testing): a hero who falls is back at their home square, as their spec
   // stands, and can be recruited again, so play can go on for ever.
-  const recruitDefs = () => heroes().filter((r) => r.id && (r.place || r.pool));
+  // A hero with no home (neither `place` nor `pool`) is on New Game only: never waiting, unless they were picked and fell.
+  const recruitDefs = () => heroes().filter((r) => r.id);
+  const homeless = (r) => !r.place && !r.pool;
   const fallenHero = (world, id) => { const c = world.chars[(world.recruited || {})[id]]; return !!c && c.status.dead; };
   // A free walkable square near (x, y) in a place: nearest first, never the arrival square itself, none in `used`.
   function freeNear(placeId, x, y, used) {
@@ -461,7 +463,7 @@
   function recruits(world, placeId) {
     const taken = world.recruited || {}, used = [], out = [];
     for (const r of recruitDefs()) {
-      if (taken[r.id] && !fallenHero(world, r.id)) continue;
+      if (taken[r.id] ? !fallenHero(world, r.id) : homeless(r)) continue;
       const site = siteOf(world, r, used);
       used.push(site.at);
       if (!placeId || site.place === placeId) out.push(Object.assign({}, r, site, { canJoin: joinCheck(world, r).ok }));
@@ -475,7 +477,7 @@
   }
   function recruit(world, id, replaceId, opts) {
     const spec = recruitDefs().find((r) => r.id === id);
-    if (!spec) return { ok: false, reason: 'No one by that name.' };
+    if (!spec || (homeless(spec) && !(world.recruited || {})[id])) return { ok: false, reason: 'No one by that name.' };
     if ((world.recruited || {})[id] && !fallenHero(world, id)) return { ok: false, reason: `${spec.name} is already with you.` };
     const rising = opts && opts.rise;
     if (!rising) { const j = joinCheck(world, spec); if (!j.ok) return j; }

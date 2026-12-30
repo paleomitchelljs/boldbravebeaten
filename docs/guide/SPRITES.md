@@ -13,7 +13,7 @@ Character sprites wanted, and what stands in now. PixelLab rules and budget: `PI
 ## Rule (the user, 2026-12-07)
 - Hero art is one hero's own. No NPC, citizen, foe or monster wears it; no two heroes share it.
 - Hero art: `data/art.yaml` entries with `hero: <name>` (tevax, beren, cyrus, lorc, krump, spawnee, gowra, jabiku,
-  arvir, crusader, dragonborn-blue, orc-warrior, aela, kaladin, dovahkiin, kregon, sorkvild, vivec-alt, thysgnon, kalazar, ishicktisha, kreshina).
+  arvir, crusader, dragonborn-blue, orc-warrior, aela, kaladin, dovahkiin, kregon, sorkvild, vivec-alt, thysgnon, kalazar, ishicktisha, krishina).
   `tools/validate.js` fails on a breach.
 - The exceptions are the heroes themselves as NPCs (`arvir_npc`, `jabiku_dig`: same name).
 - A placeholder is a generic base: species art (`lizardfolk-warrior-tan`, `froglok-plain`, `sarnak-figure`, `goblin`,

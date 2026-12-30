@@ -128,11 +128,11 @@ ishicktisha:
   attack: {anim: Strike, frames: 7, dirs: [east, south-east, south, south-west, west, north, north-east]}
   death: {anim: Collapse, frames: 9, dirs: [south]}
   party: true
-kreshina:
-  hero: Kreshina
+krishina:
+  hero: Krishina
   type: pixellab
-  dir: art/characters/pixellab/Kreshina/Idle
-  name: Kreshina
+  dir: art/characters/pixellab/Krishina/Idle
+  name: Krishina
   size: 64
   box: [4, 2, 60, 62]
   height: 1.45

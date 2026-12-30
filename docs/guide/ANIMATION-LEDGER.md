@@ -582,13 +582,13 @@ Hand fixes saved back to PixelLab (`save_to_asset`): a re-pull keeps them.
 Lesson: `template_action: walking` beats a v3 walk for a figure holding something at 80 px, same price (1 a direction).
 
 ## Beren's companions (the user, 2026-12-30: "I'd like those three animated & added as selectable at the start")
-Kalazar Kavachi, Ishicktisha, Kreshina: the user's figures, 64 px. Balance 8563 → 8501 (62).
+Kalazar Kavachi, Ishicktisha, Krishina: the user's figures, 64 px. Balance 8563 → 8501 (62).
 
 | Figure | Clips | Re-rolled | Gens |
 |---|---|---|---|
 | Kalazar | `Gait` ×8, `Strike` ×8, `Death` S | N strike twice (his N view had no sword, so the tail became one: the sword was added to the N view by hand, then N walk and strike redone) | 20 |
 | Ishicktisha | `Slither` ×8 (pixminimax, 8 frames), `Strike` ×8 (NW not used), `Collapse` S | E and SW strike (white and green flashes); the first death | 20 |
-| Kreshina | `Glide` ×8 (pixminimax), `Strike` ×8, `Collapse` S | v3 slither S, E (the tail hardly moved); N and SW strike; the first death | 22 |
+| Krishina | `Glide` ×8 (pixminimax), `Strike` ×8, `Collapse` S | v3 slither S, E (the tail hardly moved); N and SW strike; the first death | 22 |
 
 By hand, saved back: flashes and loose specks, doubled blades, Ishicktisha's eyes shut in death. Idles: `tools/breathe.py`, free, not on PixelLab: run it again after a re-pull.
 Lessons: a snake's slither is pixminimax with a written loop, not v3. A death drawn toward the standing view laid on its side looks like just that: ask for a collapse onto its own coils.

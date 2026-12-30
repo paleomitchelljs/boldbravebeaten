@@ -7,7 +7,7 @@ const { World } = B;
 test('recruits: one takes a fallen member\'s place, not a living one\'s; a full party has no room', () => {
   const w = World.create(World.presetParty(), { log: false });
   w.gold = 500; World.setFlag(w, 'ibrati_lodge_standing');
-  assert.deepEqual(World.recruits(w).map((r) => r.id), ['kalavar', 'jadier', 'crusader', 'spawnee', 'kalazar', 'ishicktisha', 'kreshina']);
+  assert.deepEqual(World.recruits(w).map((r) => r.id), ['kalavar', 'jadier', 'crusader', 'spawnee']);
   assert.ok(World.recruit(w, 'jadier').ok && World.recruit(w, 'crusader').ok, 'four of six: room for two');
   assert.equal(World.recruit(w, 'kalavar').ok, false, 'six alive: no room');
   const lorc = w.partyIds[1];
@@ -18,7 +18,7 @@ test('recruits: one takes a fallen member\'s place, not a living one\'s; a full 
   assert.equal(w.partyIds[1], r.char.id, 'in the fallen member\'s slot');
   assert.equal(w.partyIds.length, 6);
   assert.ok(w.fallen.includes(lorc));
-  assert.deepEqual(World.recruits(w).map((x) => x.id).sort(), ['ishicktisha', 'kalazar', 'kreshina', 'lorc', 'spawnee'], 'Kalavar no longer waiting; the fallen Lorc is back at home');
+  assert.deepEqual(World.recruits(w).map((x) => x.id).sort(), ['lorc', 'spawnee'], 'Kalavar no longer waiting; the fallen Lorc is back at home');
   assert.ok(World.recruits(w, World.homePlace(w)).some((x) => x.id === 'lorc'));
   assert.equal(World.recruit(w, 'kalavar', lorc).ok, false, 'already joined');
 });
@@ -64,13 +64,14 @@ test('recruits: every one can be made into a character with their gear', () => {
   }
 });
 
-test('heroes: grown far enough, every one holds every feat in their plan (in order, within tier rules), and has an id, a blurb and a home', () => {
+test('heroes: grown far enough, every one holds every feat in their plan (in order, within tier rules), and has an id and a blurb', () => {
   const { Character: C } = B;
   for (const h of World.heroes()) {
     const c = World.makeCharacter(Object.assign({}, h, { level: 20 }));
     assert.equal(C.featCount(c), new Set(h.feats).size === h.feats.length ? h.feats.length : C.featCount(c), `${h.name}: a listed feat could not be taken`);
     for (const f of h.feats) assert.ok(C.rank(c, f), `${h.name}: ${f} could not be taken`);
-    assert.ok(h.id && h.blurb && (h.pool || (h.place && h.at)), `${h.name}: id, blurb, and a home or the pool`);
+    assert.ok(h.id && h.blurb && !(h.place && !h.at), `${h.name}: id, blurb, and a square in the home place, if any`);
+    assert.equal(!!h.pitch, !!(h.pool || h.place), `${h.name}: a pitch for those who wait somewhere, none for those on New Game only`);
   }
 });
 
@@ -98,16 +99,33 @@ test('homes (World 3.6): each placed follower stands on a free walkable square i
     assert.ok(!c.solid && !['enter', 'stairs', 'trap', 'door'].includes(c.kind), `${id} stands on open ground (${c.kind})`);
   }
   const town = B.Content.world.places.iitanii.at, seen = new Set();
-  for (const id of ['lorc', 'cyrus', 'kalazar', 'ishicktisha', 'kreshina']) {
+  for (const id of ['lorc', 'cyrus']) {
     assert.equal(by[id].place, town.place, id + ' waits in the start town');
     assert.ok(Math.abs(by[id].at[0] - town.x) <= 8 && Math.abs(by[id].at[1] - town.y) <= 8);
     assert.notDeepEqual(by[id].at, [town.x, town.y]);
     seen.add(by[id].at.join());
   }
-  assert.equal(seen.size, 5, 'not on one square');
+  assert.equal(seen.size, 2, 'not on one square');
   assert.equal(by.beren, undefined, 'Beren is picked');
   const z = World.create([World.presetParty()[0]], { log: false, start: 'zhomelonga' });
-  assert.equal(World.recruits(z, B.Content.world.places.zhomelonga.at.place).filter((r) => r.pool || ['lorc', 'cyrus'].includes(r.id)).length, 5);
+  assert.equal(World.recruits(z, B.Content.world.places.zhomelonga.at.place).filter((r) => r.pool || ['lorc', 'cyrus'].includes(r.id)).length, 2);
+});
+
+test('New Game only (the user, 2026-12-30): a hero with no home can start, waits nowhere if not picked, and comes back if they fall', () => {
+  const only = ['kalazar', 'ishicktisha', 'krishina'], by = Object.fromEntries(World.heroes().map((h) => [h.id, h]));
+  const w = World.create(World.presetParty(), { log: false });
+  for (const id of only) {
+    assert.ok(by[id], id + ' is on New Game');
+    assert.ok(!World.recruits(w).some((r) => r.id === id), id + ' waits nowhere');
+    assert.equal(World.recruit(w, id).ok, false, id + ' cannot be taken on later');
+  }
+  const p = World.create(only.map((id) => by[id]), { log: false });
+  const fell = p.partyIds[0];
+  p.chars[fell].status.dead = true;
+  assert.deepEqual(World.recruits(p, World.homePlace(p)).filter((r) => only.includes(r.id)).map((r) => r.id), ['kalazar'], 'the fallen waits at home');
+  assert.ok(World.recruit(p, 'kalazar', fell).ok);
+  for (const c of World.party(p)) c.status.dead = true;
+  assert.equal(World.respawnAll(p).length, 3, 'a wipe raises all three');
 });
 
 test('join conditions (World 3.6): a flag, a fee or a price gates the recruit; the fallen come back unasked', () => {
