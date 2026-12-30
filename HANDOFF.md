@@ -15,8 +15,9 @@ HANDOFF-to-2026-11-29.md (git history).
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step
-0000. Vox Machina book sprites (a side project, not game art; `assets/voxmachina/README.md`): 8 base characters made 2026-12-30,
-   75 of 100 generations. Wait on ISSUES P29 (the user's look, a budget); then the gear variants, table in that README.
+0000. Vox Machina book sprites (a side project, not game art; `assets/voxmachina/README.md`): 8 base characters (75
+   generations) and all 27 Book 1 scenes as drafts (39 of 100) made 2026-12-30. Wait on ISSUES P29 (the user's look, a budget); then
+   redo the scenes named, the gear variants (table in that README), the next book's scenes.
 000. Blows (the user, 2026-12-25; ISSUES P25, T10, N10; melee BUILD): merged to main 2026-12-25. Wait on the
    user's play. Then: the AI readies (score a Ready against a foe
    closing), a readied blow shown on the map and timeline, then a tuning pass on `CONFIG.blowModes` (`duels.js`).
@@ -65,4 +66,4 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 - Zone book (EQ dungeons): https://claude.ai/artifact/6gHnbbdg7u5YwVFRqp47m5 (`tools/zonebook.js notes/zonebook/book.js notes/zonebook/shots out.html`).
 - Action bar mockup (the draft, now built): https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (source `assets/wip/actionbar/action-bar.html`; `docs/melee/ACTION-BAR.md`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`).
-- PixelLab balance 8655 (2026-12-30); ledger `docs/guide/ANIMATION-LEDGER.md`.
+- PixelLab balance 8616 (2026-12-30); ledger `docs/guide/ANIMATION-LEDGER.md`.

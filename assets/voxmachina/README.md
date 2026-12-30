@@ -30,6 +30,30 @@ View high top-down (most of the game's figures). v3, but Trinket: Pro Flash, bea
 
 75 in all; 25 left of the 100. Vex's bow tip closed by hand in E and NE (saved back to PixelLab, so a re-pull keeps it).
 
+## Scenes: Book 1 trial (2026-12-30)
+The user: best drafts of as many scenes as possible for the fewest generations, up to 100. All 27 made for **39** (1.4 each;
+8655 to 8616). `scenes/art/<number>.png` (print size), `scenes/contact.jpg` (all of them).
+
+| What | Gens | Got |
+|---|---|---|
+| Backdrops, one per place | 10 | gate, city, street, tavern, tavern close, study, pits, quarry edge, quarry, smashed wall |
+| Sheets, 4 to 14 figures each | 5 | dwarves ×2, named dwarves, ogres + bear + eagle, props |
+| Naga | 1 | |
+| Hero poses (`edit_image_pixen` on a grid of our own sprites) | 7 | 2 to 6 poses each |
+| Close-up heroes (the same, on doubled sprites) | 9 | |
+| Repairs | 7 | sack, flowery barrel, lightning arrow, mouse at arm's length, limp naga heads, pat, goblin in a shirt |
+
+- `scenes/jobs.json` prompts, `made.json` ids, `raw/` what came back. `node assets/voxmachina/scenes/gen.js run NAME... | fetch NAME... | spent`.
+- `scenes/build.sh`: `cut.py` (sheets into pieces, hand repairs) then `scenes.py` (one function a scene), a few seconds. `sheet.py`: the contact sheet.
+- Free: shrinking a big figure to the shared scale, dyeing dwarves' hair and tunics, fog, lightning, glow, shadows, the game's goblins.
+
+Drafts short of their brief: 1.00 (Grog's axe low, not shouldered), 1.02 (Grog stands straight, not leaning in), 1.07 (the swat is
+only motion lines), 1.10 (Trinket sits calm), 1.15 (one pit, not three), 1.18 (backs to us, weapons not raised), 1.22 (Vax lunges,
+does not spin), 1.24 (not seen from high up). A pose each: 1 generation, two or three to a sheet.
+
+Lessons: one idea per edit; ask for limp heads and it may add a man under them. An open hand must be asked for, or a pat is a punch.
+A thing must already touch in the input picture: the edit does not move it. Save full colour: 256 colours turn Scanlan's purple grey.
+
 ## Prompt lessons
 - "Stained" gloves put rust spots all over the coat. "White hair" alone ages a face: give the age and "youthful smooth face".
 - "Sack" draws a round money bag, "rifle bag" a bare gun. A "thin straight bundle wrapped in canvas" works.
