@@ -27,7 +27,8 @@ kits:
 # player picks some and begins with them as they are or edits them. Each has an `id`, a `blurb` (on hover
 # over the card), and where those not picked wait to be recruited (with `pitch`): a home square in a place (`place`, `at`), or
 # `pool: true` (Beren, Cyrus, Lorc: any start; they wait near the chosen start town's square, World.recruits). With neither, a
-# hero is on New Game only.
+# hero is on New Game only. `companions` names a hero's own beasts (`beast`: a monster a rank of Animal Companion) and `familiar`
+# (rules.yaml game.companions.watchers).
 # `join` (a condition map, game/conditions.js) must hold to recruit; `fee` gold is paid unless `feeFree` holds.
 # A new game begins with 1 to 6 of them (rules.yaml game.party.size).
 presets:
@@ -203,10 +204,11 @@ recruits:
     skills: [{melee: 5, athletics: 3, intimidation: 2}, {melee: 7, athletics: 4, intimidation: 3}, {melee: 9, athletics: 5}, {melee: 10, intimidation: 5, evasion: 3}, {athletics: 8, evasion: 5, armor: 5, perception: 3}]
     feats: [power_swing, weight_of_the_blow, toughness, demoralize, strength, cleave, heavy_weapon_training, heavy_tempo, weight_of_the_blow, bull_rush, toughness, dread, strength, heavy_tempo]
     look: {sprite: "art:ishicktisha"}
-  # Krishina: a ranger. A dagger in each hand, at home outdoors, with a beast at heel.
+  # Krishina: a ranger. A dagger in each hand, at home outdoors, with Stripe (a winged tiger) beside her and a peregrine falcon overhead.
   - id: krishina
     name: Krishina
-    blurb: "A ranger, slim and green, with a curved dagger in each hand and a beast at heel."
+    blurb: "A ranger, slim and green, with a curved dagger in each hand. Stripe, her winged tiger, goes where she goes."
+    companions: {beast: [stripe, stripeGrown], familiar: peregrine}   # Stripe by Animal Companion's rank; the falcon scouts
     kit: rapier
     level: 1
     attrs: {STR: 4, CON: 5, DEX: 8, SPD: 7, INT: 3, WIL: 4, WIS: 6, CHA: 3}

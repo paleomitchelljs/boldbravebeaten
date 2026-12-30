@@ -128,6 +128,37 @@ rat:
   natural: [ratBite]
   traits: {size: 0.5, pack: 1, staminaMult: 0.35, finishes: true}
   feats: {}
+# Stripe, Krishina's winged tiger (start.yaml `companions`): hers alone, placed nowhere. The second is Stripe at Animal Companion II.
+stripe:
+  name: Stripe
+  blurb: "A winged tiger with a friendly face. Krishina's, and nobody else's."
+  faction: wilds
+  xp: 24
+  tier: 1
+  level: 1
+  glyph: "🐅"
+  sprite: {art: stripe, kind: orc, scale: 0.8, tint: "#e07a20"}
+  attrs: {STR: 6, CON: 6, DEX: 7, SPD: 8, INT: 3, WIS: 6, CHA: 5}
+  skills: {melee: 2, evasion: 2, perception: 3, stealth: 2}
+  natural: [wolfBite, claws]
+  armor: fur
+  traits: {flying: true, finishes: true}
+  feats: {}
+stripeGrown:
+  name: Stripe
+  blurb: "A winged tiger with a friendly face, grown broad in the chest. Krishina's, and nobody else's."
+  faction: wilds
+  xp: 60
+  tier: 2
+  level: 3
+  glyph: "🐅"
+  sprite: {art: stripe, artScale: 1.2, kind: orc, scale: 0.95, tint: "#e07a20"}
+  attrs: {STR: 8, CON: 8, DEX: 7, SPD: 8, INT: 3, WIS: 6, CHA: 5}
+  skills: {melee: 4, evasion: 3, perception: 4, stealth: 3}
+  natural: [alphaBite, claws]
+  armor: fur
+  traits: {size: 1.25, flying: true, finishes: true}
+  feats: {toughness: 1}
 duskBat:
   name: Dusk bat
   blurb: "A big bat that hunts at dusk: quick, frail, a nip and gone. Often a caster's familiar."

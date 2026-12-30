@@ -593,3 +593,13 @@ Kalazar Kavachi, Ishicktisha, Krishina: the user's figures, 64 px. Balance 8563 
 By hand, saved back: flashes and loose specks, doubled blades, Ishicktisha's eyes shut in death. Idles: `tools/breathe.py`, free, not on PixelLab: run it again after a re-pull.
 Lessons: a snake's slither is pixminimax with a written loop, not v3. A death drawn toward the standing view laid on its side looks like just that: ask for a collapse onto its own coils.
 "No flash, no sparks" helps but does not stop them. A view that hides the weapon gets one invented: put it in the view first.
+
+## Krishina's beasts (the user, 2026-12-30: "able to call her winged tiger companion (Stripe) ... and her peregrine falcon")
+The user's figures, 64 px, 5 directions (the west side mirrors). Balance 8481 → 8460 (21).
+
+| Figure | Clips | Notes | Gens |
+|---|---|---|---|
+| Stripe | `Walk` ×5, `Strike` ×5, `Collapse` S | `template_action: walking` lost the folded wings S, SE, N: pixminimax with the wings written in; S as 16 frames, 8 kept. Sparks and dust off, eyes shut in death: by hand | 16 |
+| Peregrine | `Fly` ×5 | pixminimax, 16 frames from the perched view: the wingbeat settles by frame 5 and repeats, so 5 frames a direction make the loop | 5 |
+
+Lesson: for a loop that starts from another pose, buy 16 frames and cut one cycle out of the end.

@@ -158,7 +158,7 @@
     const D = spellDef(id);
     if (!D) return null;
     const base = PREP().minutes[D.tier || 1] || PREP().minutes[1];
-    const fam = C().rank(c, 'familiar') && c.companion && c.companion.familiar && !c.companion.status.dead ? PREP().familiar * C().rank(c, 'familiar') : 0;
+    const fam = C().rank(c, 'familiar') && ((c.companion && c.companion.familiar && !c.companion.status.dead) || (G.Companions && G.Companions.watcher(c))) ? PREP().familiar * C().rank(c, 'familiar') : 0;
     const cut = G.Effects.sum(c, 'prepCut') + fam;
     const k = form ? (FORMS()[form] || {}).cost || 1 : 1;
     return Math.max(1, Math.round(k * base * Math.max(PREP().minFrac, 1 - cut) * Math.pow(PREP().quick, bonusOf(c, D).quick)));

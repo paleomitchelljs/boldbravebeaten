@@ -8,7 +8,10 @@
  *   familiar  prep time cut per Familiar rank while it lives (Magic.prepMinutes); its death costs the owner `death`
  *             attribute points (the bond tears)
  *   beast     a fighter at your side
- * A dead companion is gone until the party rests in town (a new one answers the call). DOM-free.
+ * A dead companion is gone until the party rests in town (a new one answers the call).
+ * A hero may have their own (start.yaml `companions`, kept as c.bonds): `beast`, a monster key a rank, known by its own
+ * name; and `familiar`, a watcher (rules.yaml game.companions.watchers) that never fights but lends its owner its
+ * `effects`. The owner can send either off and call it back (c.sentOff). DOM-free.
  */
 (function (G) {
   'use strict';
@@ -19,6 +22,8 @@
   // What this character's feats entitle them to: { kind, rank, options: [monster keys] } or null.
   function entitlement(c) {
     const fam = C.rank(c, 'familiar'), beast = C.rank(c, 'animal_companion');
+    const own = beast && c.bonds && c.bonds.beast;
+    if (own) return { kind: 'beast', rank: beast, own: true, options: [own[Math.min(beast, own.length) - 1]] };
     const pick = (kind, rank) => {
       const K = cfg()[kind] || {};
       const byRank = K.ranks || [];
@@ -32,7 +37,8 @@
   function make(c, ent) {
     const key = ent.options.includes(c.companionChoice) ? c.companionChoice : ent.options[ent.options.length - 1];
     const [b] = G.Enemies.makeMonster(key);
-    b.name = `${c.name.split(' ')[0]}'s ${G.Enemies.MONSTERS[key].name.toLowerCase()}`;
+    b.name = ent.own ? G.Enemies.MONSTERS[key].name : `${c.name.split(' ')[0]}'s ${G.Enemies.MONSTERS[key].name.toLowerCase()}`;
+    b.own = !!ent.own;
     b.side = 'party';
     b.control = 'auto';
     b.lootTable = null;
@@ -64,7 +70,27 @@
 
   // Companions who come into a fight: those of members still on their feet, themselves alive.
   function fighting(world) {
-    return G.World.active(world).map((c) => c.companion).filter((b) => b && C.isActive(b));
+    return G.World.active(world).filter((c) => !away(c, 'beast')).map((c) => c.companion).filter((b) => b && C.isActive(b));
+  }
+
+  // ---- Sent off and called back; the watcher ---------------------------------------------------------------------
+  const away = (c, kind) => !!(c.sentOff && c.sentOff[kind]);
+  // `kind`: 'beast' (whatever fights beside them) or 'familiar' (the watcher). True: it is with its owner now.
+  function call(c, kind, here) { (c.sentOff = c.sentOff || {})[kind] = !here; return here; }
+  // The watcher with this character: { id, name, art, effects }, or null (none, or sent off).
+  function watcher(c, any) {
+    const id = c && c.bonds && c.bonds.familiar, W = id && (cfg().watchers || {})[id];
+    return W && (any || !away(c, 'familiar')) ? Object.assign({ id }, W) : null;
+  }
+  // Who goes about with the party, for the map: { owner, beast } (a character) or { owner, watcher }.
+  function following(world) {
+    const out = [];
+    for (const c of G.World.active(world)) {
+      if (c.companion && !away(c, 'beast') && !c.companion.status.dead) out.push({ owner: c, beast: c.companion });
+      const w = watcher(c);
+      if (w) out.push({ owner: c, watcher: w });
+    }
+    return out;
   }
 
   // After a fight: a familiar that died tears at its owner (once).
@@ -77,7 +103,7 @@
       b.mourned = true;
       // An attribute named in `death` is harm where wounds.attrPlace puts it (WIL: the head).
       if (b.familiar) for (const [a, n] of Object.entries(D)) { C.harm(c, n, G.CONFIG.wounds.attrPlace[a] || 'torso', 'bond'); C.updateCondition(c); }
-      lines.push(b.familiar ? `${b.name} is dead; the torn bond costs ${c.name} ${Object.values(D).reduce((t, n) => t + n, 0)} harm.` : `${b.name} is dead.`);
+      lines.push(b.own ? `${b.name} is down, and out of it until the party rests in town.` : b.familiar ? `${b.name} is dead; the torn bond costs ${c.name} ${Object.values(D).reduce((t, n) => t + n, 0)} harm.` : `${b.name} is dead.`);
     }
     return lines;
   }
@@ -101,5 +127,5 @@
     }
   }
 
-  G.Companions = { entitlement, ensure, fighting, afterFight, rest, make };
+  G.Companions = { entitlement, ensure, fighting, afterFight, rest, make, away, call, watcher, following };
 })(typeof globalThis !== 'undefined' ? (globalThis.BBB = globalThis.BBB || {}) : {});

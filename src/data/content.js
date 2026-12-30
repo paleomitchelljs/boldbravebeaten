@@ -523,6 +523,11 @@
     const BT = (G.CONFIG.game || {}).bounty;
     if (BT) for (const k of ['on', 'payer']) if (BT[k] && !has(factions, BT[k])) err(`rules.yaml game.bounty.${k}: faction "${BT[k]}" unknown`);
     for (const [kind, K] of Object.entries((G.CONFIG.game || {}).companions || {})) for (const r of K.ranks || []) for (const m of r) if (!has(G.Enemies.MONSTERS, m)) err(`rules.yaml game.companions.${kind}: monster "${m}" unknown`);
+    const watchers = ((G.CONFIG.game || {}).companions || {}).watchers || {};
+    for (const [id, x] of Object.entries(watchers)) {
+      if (!x.name || !has(W.art || {}, x.art)) err(`rules.yaml game.companions.watchers.${id}: needs a name and art from art.yaml`);
+      for (const m of G.Effects.check('traits', x.effects, `rules.yaml game.companions.watchers.${id}`)) err(m);
+    }
     for (const [ch, gd] of Object.entries((G.CONFIG.game || {}).ground || {})) {
       if (ch.length !== 1 || '#. +'.includes(ch)) err(`rules.yaml game.ground: "${ch}" must be one character other than # . + and space`);
       if (gd.fight && !(G.CONFIG.terrain || {})[gd.fight]) err(`rules.yaml game.ground."${ch}": fight terrain "${gd.fight}" unknown`);
@@ -561,6 +566,9 @@
     }
     for (const p of [].concat(S.presets || [], S.recruits || [], ...(S.trials || []).map((t) => t.party || []))) {
       for (const f of p.feats || []) if (!has(D.FEATS, f)) err(`start: ${p.name}'s feat "${f}" unknown`);
+      const own = p.companions || {};
+      for (const m of own.beast || []) if (!has(G.Enemies.MONSTERS, m)) err(`start: ${p.name}'s beast "${m}" is not a monster`);
+      if (own.familiar && !has(((G.CONFIG.game || {}).companions || {}).watchers || {}, own.familiar)) err(`start: ${p.name}'s familiar "${own.familiar}" is not in rules.yaml game.companions.watchers`);
       for (const x of p.spells || []) spellOk(`start: ${p.name}`, x);
       for (const x of p.spells || []) {
         const sp = spellIds[x];

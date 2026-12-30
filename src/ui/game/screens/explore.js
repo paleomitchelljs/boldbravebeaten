@@ -84,7 +84,7 @@
     const before = { x: ex.x, y: ex.y };
     let moved = false;
     const ok = act(game, () => { const r = Explore.go(game.world, d); moved = r.moved; return r; });
-    if (moved) { const t = trail(game); t.unshift(before); t.length = Math.min(t.length, 6); }
+    if (moved) { const t = trail(game); t.unshift(before); t.length = Math.min(t.length, 12); }
     return ok && moved;
   }
 
@@ -384,7 +384,8 @@
     // Before the party has walked far enough to string out, each follower takes its own open square behind or beside
     // the leader (figures stacked on one square clip: the critique of 2026-12-07); a tight cluster only when none is open.
     const taken = new Set([ex.x + ',' + ex.y]);
-    for (let j = 0; j < members.length - 1; j++) if (tr[j]) taken.add(Math.round(tr[j].x) + ',' + Math.round(tr[j].y));
+    const following = G.Companions ? G.Companions.following(w) : [], beasts = following.filter((f) => f.beast);
+    for (let j = 0; j < members.length - 1 + beasts.length; j++) if (tr[j]) taken.add(Math.round(tr[j].x) + ',' + Math.round(tr[j].y));
     const open = (x, y) => { if (taken.has(x + ',' + y) || solid(x, y)) return false; const c = Explore.peek(w, x, y); return !c.solid && c.kind !== 'water' && c.kind !== 'stairs' && c.kind !== 'npc' && c.kind !== 'monster'; };
     const NEAR = [[0, 1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, 2], [-1, 2], [1, 2], [0, -1]];
     const spot = (i) => {
@@ -397,6 +398,13 @@
       const L = Sprites.look(m);
       sc.actors.push({ id: m.id, x: at.x, y: at.y, kind: L.kind, tint: L.tint, size: L.size, art: L.art, artTint: L.artTint, artScale: L.artScale, artSize: L.artSize, tag: 'party', speed: GLIDE, phase: i, ring: i === 0 && ex.sneak ? 'rgba(150,200,255,0.8)' : null, alpha: ex.sneak ? 0.8 : 1, who: m.id });
     });
+    // Beasts walk behind the party; a watcher (Krishina's falcon) keeps at its owner's shoulder.
+    const pet = (id, at, L, phase) => sc.actors.push({ id, x: at.x, y: at.y, kind: L.kind, tint: L.tint, size: L.size, art: L.art, artTint: L.artTint, artScale: L.artScale, artSize: L.artSize, tag: 'party', speed: GLIDE, phase, alpha: ex.sneak ? 0.8 : 1 });
+    beasts.forEach((f, k) => { const i = members.length + k; pet(f.beast.id, tr[i - 1] || spot(i), Sprites.look(f.beast), i); });
+    for (const f of following.filter((x) => x.watcher)) {
+      const o = sc.actors.find((a) => a.id === f.owner.id), side = solid(Math.round(o.x) + 1, Math.round(o.y)) ? -1 : 1;
+      pet('watcher-' + f.owner.id, { x: o.x + 0.55 * side, y: o.y + 0.08 }, { kind: 'rogue', tint: '', size: 0.6, art: f.watcher.art, artScale: 1 }, 3);
+    }
     drawBodies(game, sc, ex);
     for (const m of milling(game, sc)) {
       const L = Sprites.look({ look: m.r.look, name: m.r.name });

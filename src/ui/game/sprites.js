@@ -426,15 +426,15 @@
       if (L.art) {
         const p = artPick(L.art, 'stand', 0, false); // a standing view (pixellab), or the idle sheet
         if (p) {
-          // The head and shoulders: the top of the figure's box, as a square.
+          // The head and shoulders: the top of the figure's box, as a square; or the art's own `face`, for a body longer than tall.
           const box = p.def.box || [0, 0, p.sw, p.sh];
-          const side = Math.min(box[2] - box[0], (box[3] - box[1]) * 0.55);
-          const cx = (box[0] + box[2]) / 2;
+          const face = p.def.face, side = face ? face[2] - face[0] : Math.min(box[2] - box[0], (box[3] - box[1]) * 0.55);
+          const cx = face ? (face[0] + face[2]) / 2 : (box[0] + box[2]) / 2, top = face ? face[1] : box[1];
           x0.clearRect(0, 0, size, size);
           x0.imageSmoothingEnabled = true;
           x0.save();
           if (p.mirror) { x0.translate(size, 0); x0.scale(-1, 1); }
-          x0.drawImage(artTinted(p.s, L.artTint), p.sx + cx - side / 2 - (p.ox || 0), p.sy + box[1] - (p.oy || 0), side, side, 0, 0, size, size);
+          x0.drawImage(artTinted(p.s, L.artTint), p.sx + cx - side / 2 - (p.ox || 0), p.sy + top - (p.oy || 0), side, side, 0, 0, size, size);
           x0.restore();
           return true;
         }

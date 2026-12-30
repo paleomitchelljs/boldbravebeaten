@@ -123,3 +123,5 @@ standing views only; none of these has an idle animation yet.
 | Kalazar | `kalazar` | bc262598-9d42-4c3b-ad8f-a127f094bf1f | 64 | walk ×8 (`Gait`), slash ×8, death, breathing ×8 (`tools/breathe.py`) (2026-12-30: the user's figure, Claude's clips; the sword added to the north view) | — |
 | Ishicktisha | `ishicktisha` | c2869a95-28fb-466c-a57b-d47ebcd7cf20 | 64 | slither ×8, chop ×7 (NW mirrors NE), death (`Collapse`), breathing ×8 (`tools/breathe.py`) (2026-12-30) | — |
 | Krishina | `krishina` | e7cc1aa6-1240-4d20-9001-2fdd7728d2e3 | 64 | slither ×8 (`Glide`), two-dagger cut ×8, death (`Collapse`, 8 of 9 frames), breathing ×8 (`tools/breathe.py`) (2026-12-30) | — |
+| Stripe | `stripe` (`stripe`, `stripeGrown`) | 13420dcd-d962-4249-ad0d-64a9e0ab745c | 64 | walk ×5, pounce ×5, death (`Collapse`), breathing ×8 (`tools/breathe.py`) (2026-12-30: the user's figure, Claude's clips) | — |
+| Peregrine | `peregrine` (a watcher: rules.yaml `game.companions`) | 75e42faf-5b5b-419d-a710-378d93637aed | 64 | flight ×5 (`Fly`, a 5-frame loop), breathing ×8 (`tools/breathe.py`) (2026-12-30) | — |

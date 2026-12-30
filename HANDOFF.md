@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 31e57c6c
+Last updated at commit: PENDING
 
 **First, every session:** `git fetch`; if `origin/main` is ahead, merge it before any work (cloud and local sessions share `main`). Push at
 the end; if the push fails, tell the user in the first line of the reply.
@@ -18,7 +18,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step (in order; none waits on the user)
-1. Art (`docs/world/ART-PLAN.md` §4; 1305 of the 2500 left, but the stop at balance 7500 leaves 1001): ice doors and the drain (ISSUES F-EQ4, F-EQ3), F22, then
+1. Art (`docs/world/ART-PLAN.md` §4; 1305 of the 2500 left, but the stop at balance 7500 leaves 960): ice doors and the drain (ISSUES F-EQ4, F-EQ3), F22, then
    F12 set by set, F11.
 2. Night on the overworld (ISSUES N11, free): `requires` read on standing monsters, night groups in the wandering tables.
 3. World BUILD 5.3: quests on the built places (`node tools/flags.js`: set-never-read flags are the hooks; plans' "Not built" lists). With it,
@@ -62,4 +62,4 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 - Action bar mockup (the draft, now built): https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (source `assets/wip/actionbar/action-bar.html`; `docs/melee/ACTION-BAR.md`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`; older than the 2026-12-26 towns).
 - Art pilot review (2026-12-23, on the old ground: out of date): https://claude.ai/artifact/Mspr17iCB7WHVPvLJHsaea.
-- PixelLab balance 8501 (2026-12-30; refill 2027-01-24); ledger `docs/guide/ANIMATION-LEDGER.md`.
+- PixelLab balance 8460 (2026-12-30; refill 2027-01-24); ledger `docs/guide/ANIMATION-LEDGER.md`.

@@ -362,6 +362,41 @@ test('companions: a familiar cuts prep time and fights; its death tears at its o
   assert.ok(!ysolde.companion.status.dead, 'a new one answers in town');
 });
 
+test("Krishina's own (the user, 2026-12-30): Stripe fights beside her by name; the falcon never fights, but lends her its eyes; either can be sent off", () => {
+  const W = B.World, K = B.Companions, H = Object.fromEntries(W.heroes().map((h) => [h.id, h]));
+  const w = W.create([H.krishina, H.beren], { log: false }), [k, beren] = W.party(w);
+  assert.equal(k.companion.name, 'Stripe');
+  assert.equal(K.watcher(k).name, 'Peregrine falcon');
+  assert.ok(!beren.companion && !K.watcher(beren), 'nobody else has them');
+  assert.deepEqual(K.following(w).map((f) => (f.beast ? f.beast.name : f.watcher.name)), ['Stripe', 'Peregrine falcon']);
+  const eyes = C.skill(k, 'perception');
+  K.call(k, 'familiar', false);
+  assert.equal(C.skill(k, 'perception'), eyes - 2, 'no falcon, no far sight');
+  K.call(k, 'familiar', true);
+  assert.equal(C.skill(k, 'perception'), eyes);
+  w.explore = null;
+  const fight = () => B.Battle.start(w, { foes: [{ monster: 'rat' }], arena: { w: 9, h: 5 } }).enc.ids;
+  let ids = fight();
+  assert.ok(ids.includes(k.companion.id), 'Stripe fights');
+  assert.equal(ids.length, 4, 'two heroes, Stripe and the rat: no falcon');
+  w.battle = null;
+  K.call(k, 'beast', false);
+  const stripe = k.companion.id;
+  ids = fight();
+  assert.ok(!ids.includes(stripe) && k.companion.id === stripe, 'sent off: not in the fight, but not lost');
+  w.battle = null;
+  K.call(k, 'beast', true);
+  k.companion.status.dead = true;
+  assert.match(K.afterFight(w).join(' '), /Stripe is down/);
+  assert.equal(K.following(w).filter((f) => f.beast).length, 0);
+  K.ensure(w, { town: true });
+  assert.ok(k.companion.name === 'Stripe' && !k.companion.status.dead, 'back after a rest in town');
+  k.feats.animal_companion = 2;
+  K.ensure(w);
+  assert.equal(k.companion.companionKind, 'stripeGrown');
+  assert.equal(k.companion.name, 'Stripe', 'grown, and still Stripe');
+});
+
 test('data: the relic cache rolls named magic gear and worn things; every power makes a spell', () => {
   const t = B.Content.world.items.tables.relic_cache;
   for (const e of t) {

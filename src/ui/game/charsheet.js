@@ -271,6 +271,19 @@
       P.barPalette(c, w.pack && w.pack.goods, (ref) => { AB.set(c, pick, ref); o.barPick = Math.min(9, pick + 1); redraw(); }, (k) => { AB.usePreset(c, k); redraw(); }, `Slot ${pick === 9 ? 0 : pick + 1}: ${bar[pick] ? P.slotName(bar[pick]) : 'empty'}`));
   }
 
+  // A hero's own beast and watcher (game/companions.js): with them, or sent off till called.
+  function companionRow(game, o, c, editable) {
+    const K = G.Companions, W = K && K.watcher(c, true), b = c.companion, rows = [];
+    if (b && b.own) rows.push(['beast', b.name, UI.Sprites.portrait(b, 28), b.status.dead]);
+    if (W) rows.push(['familiar', W.name, UI.Sprites.portrait({ side: 'foe', monster: W.id, sprite: { art: W.art }, name: W.name }, 28), false]);
+    if (!rows.length) return null;
+    return h('div', { class: 'row small companions' }, rows.map(([kind, name, face, down]) => {
+      const off = K.away(c, kind);
+      return h('span', { class: 'row' }, face, h('span', null, name),
+        down ? h('span', { class: 'chip warn' }, 'Down') : h('button', { class: 'small', disabled: !editable, 'data-call': kind, onclick: () => { K.call(c, kind, off); if (game.save) game.save(); game.openOverlay('sheet', o); game.render(); } }, off ? 'Call' : 'Send off'));
+    }));
+  }
+
   UI.Overlays.sheet = function (game, o) {
     const w = game.world;
     const members = World.party(w);
@@ -302,6 +315,7 @@
           h('div', { class: 'row small' }, h('span', { class: 'num', title: c.weary ? `Wearied: ${C.freshStamina(c)} after a long rest` : null }, `Stamina ${c.stamina}/${max}${c.weary ? ` (−${c.weary} weary)` : ''}`), apLine ? h('span', { class: 'num muted' }, apLine) : null, h('span', { class: 'num' }, `CON ${C.attr(c, 'CON')}/${C.attrMax(c, 'CON')}`)),
           bar(c.stamina, max),
           UI.Cards.statusChips(c).length ? h('div', { class: 'chips' }, UI.Cards.statusChips(c)) : null,
+          mine ? companionRow(game, o, c, editable) : null,
           foe && foe.monster && G.Enemies.MONSTERS[foe.monster] && G.Enemies.MONSTERS[foe.monster].blurb ? h('p', { class: 'small muted' }, G.Enemies.MONSTERS[foe.monster].blurb) : null)),
       h('div', { class: 'tabs' }, tabList),
       h('div', { class: 'sheet-body' }, body));

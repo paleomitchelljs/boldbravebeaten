@@ -1,0 +1,129 @@
+{
+  "group_id": "399bece9-b52b-4b03-afeb-776710f50d10",
+  "states": [
+    {
+      "character": {
+        "id": "75e42faf-5b5b-419d-a710-378d93637aed",
+        "name": "Idle",
+        "prompt": "Peregrine falcon",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "custom",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-30T18:48:11.989166+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Fly": {
+            "north": [
+              "Idle/animations/Fly/north/frame_000.png",
+              "Idle/animations/Fly/north/frame_001.png",
+              "Idle/animations/Fly/north/frame_002.png",
+              "Idle/animations/Fly/north/frame_003.png",
+              "Idle/animations/Fly/north/frame_004.png",
+              "Idle/animations/Fly/north/frame_005.png",
+              "Idle/animations/Fly/north/frame_006.png",
+              "Idle/animations/Fly/north/frame_007.png",
+              "Idle/animations/Fly/north/frame_008.png",
+              "Idle/animations/Fly/north/frame_009.png",
+              "Idle/animations/Fly/north/frame_010.png",
+              "Idle/animations/Fly/north/frame_011.png",
+              "Idle/animations/Fly/north/frame_012.png",
+              "Idle/animations/Fly/north/frame_013.png",
+              "Idle/animations/Fly/north/frame_014.png",
+              "Idle/animations/Fly/north/frame_015.png"
+            ],
+            "north-east": [
+              "Idle/animations/Fly/north-east/frame_000.png",
+              "Idle/animations/Fly/north-east/frame_001.png",
+              "Idle/animations/Fly/north-east/frame_002.png",
+              "Idle/animations/Fly/north-east/frame_003.png",
+              "Idle/animations/Fly/north-east/frame_004.png",
+              "Idle/animations/Fly/north-east/frame_005.png",
+              "Idle/animations/Fly/north-east/frame_006.png",
+              "Idle/animations/Fly/north-east/frame_007.png",
+              "Idle/animations/Fly/north-east/frame_008.png",
+              "Idle/animations/Fly/north-east/frame_009.png",
+              "Idle/animations/Fly/north-east/frame_010.png",
+              "Idle/animations/Fly/north-east/frame_011.png",
+              "Idle/animations/Fly/north-east/frame_012.png",
+              "Idle/animations/Fly/north-east/frame_013.png",
+              "Idle/animations/Fly/north-east/frame_014.png",
+              "Idle/animations/Fly/north-east/frame_015.png"
+            ],
+            "south": [
+              "Idle/animations/Fly/south/frame_000.png",
+              "Idle/animations/Fly/south/frame_001.png",
+              "Idle/animations/Fly/south/frame_002.png",
+              "Idle/animations/Fly/south/frame_003.png",
+              "Idle/animations/Fly/south/frame_004.png",
+              "Idle/animations/Fly/south/frame_005.png",
+              "Idle/animations/Fly/south/frame_006.png",
+              "Idle/animations/Fly/south/frame_007.png",
+              "Idle/animations/Fly/south/frame_008.png",
+              "Idle/animations/Fly/south/frame_009.png",
+              "Idle/animations/Fly/south/frame_010.png",
+              "Idle/animations/Fly/south/frame_011.png",
+              "Idle/animations/Fly/south/frame_012.png",
+              "Idle/animations/Fly/south/frame_013.png",
+              "Idle/animations/Fly/south/frame_014.png",
+              "Idle/animations/Fly/south/frame_015.png"
+            ],
+            "east": [
+              "Idle/animations/Fly/east/frame_000.png",
+              "Idle/animations/Fly/east/frame_001.png",
+              "Idle/animations/Fly/east/frame_002.png",
+              "Idle/animations/Fly/east/frame_003.png",
+              "Idle/animations/Fly/east/frame_004.png",
+              "Idle/animations/Fly/east/frame_005.png",
+              "Idle/animations/Fly/east/frame_006.png",
+              "Idle/animations/Fly/east/frame_007.png",
+              "Idle/animations/Fly/east/frame_008.png",
+              "Idle/animations/Fly/east/frame_009.png",
+              "Idle/animations/Fly/east/frame_010.png",
+              "Idle/animations/Fly/east/frame_011.png",
+              "Idle/animations/Fly/east/frame_012.png",
+              "Idle/animations/Fly/east/frame_013.png",
+              "Idle/animations/Fly/east/frame_014.png",
+              "Idle/animations/Fly/east/frame_015.png"
+            ],
+            "south-east": [
+              "Idle/animations/Fly/south-east/frame_000.png",
+              "Idle/animations/Fly/south-east/frame_001.png",
+              "Idle/animations/Fly/south-east/frame_002.png",
+              "Idle/animations/Fly/south-east/frame_003.png",
+              "Idle/animations/Fly/south-east/frame_004.png",
+              "Idle/animations/Fly/south-east/frame_005.png",
+              "Idle/animations/Fly/south-east/frame_006.png",
+              "Idle/animations/Fly/south-east/frame_007.png",
+              "Idle/animations/Fly/south-east/frame_008.png",
+              "Idle/animations/Fly/south-east/frame_009.png",
+              "Idle/animations/Fly/south-east/frame_010.png",
+              "Idle/animations/Fly/south-east/frame_011.png",
+              "Idle/animations/Fly/south-east/frame_012.png",
+              "Idle/animations/Fly/south-east/frame_013.png",
+              "Idle/animations/Fly/south-east/frame_014.png",
+              "Idle/animations/Fly/south-east/frame_015.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T18:53:00.997648"
+}

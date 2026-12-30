@@ -57,6 +57,7 @@
     if (spec.bonusFeats) c.bonusFeats = spec.bonusFeats;
     const taken = growAlongPlan(c, spec);
     c.spells = (spec.spells || []).slice();
+    if (spec.companions) c.bonds = JSON.parse(JSON.stringify(spec.companions));
     // A hero sets out with CONFIG.magic.prep.start preps of each spell they know (OVERHAUL.md M3 D).
     if (G.Magic) G.Magic.stockPreps(c, G.CONFIG.magic.prep.start);
     c.look = Object.assign({ skin: 1, hair: 1, cloth: 0, build: 1, sprite: null, tint: 0 }, spec.look || {}, { kit: spec.kit || (spec.look && spec.look.kit) || null });
@@ -71,7 +72,7 @@
   // Also what a hero who has levelled does in town along the same plan (sim/crawl.js --campaign). Returns the feats
   // held from the plan, in order.
   function growAlongPlan(c, spec) {
-    for (const stage of [].concat(spec.skills || {})) for (const [k, n] of Object.entries(stage)) while (C.skill(c, k) < n && C.canRaiseSkill(c, k).ok) C.raiseSkill(c, k);
+    for (const stage of [].concat(spec.skills || {})) for (const [k, n] of Object.entries(stage)) while (((c.skills || {})[k] || 0) < n && C.canRaiseSkill(c, k).ok) C.raiseSkill(c, k); // points put in, not what gear or a familiar adds
     const taken = [], seen = {};
     for (const f of spec.feats || []) {
       seen[f] = (seen[f] || 0) + 1; // the plan names a feat once a rank: its k-th mention is rank k
@@ -157,6 +158,7 @@
       // A hero who starts in the party is not also waiting in the village to be recruited.
       if (spec.id) (world.recruited = world.recruited || {})[spec.id] = c.id;
     }
+    if (G.Companions) G.Companions.ensure(world);
     for (const id of Object.keys(content().factions || {})) G.Factions.standing(world, id);
     if (opts.log !== false) logLine(world, `Your party arrives at ${((content().places || {})[(opts.go && opts.go.to) || (startGo(opts.start) || {}).to || world.place] || {}).name || world.place}.`, 'info');
     return world;
@@ -505,6 +507,7 @@
     if (spec.arrows) world.supplies.arrows += spec.arrows;
     world.gold -= fee;
     (world.recruited = world.recruited || {})[id] = c.id;
+    if (G.Companions) G.Companions.ensure(world);
     return { ok: true, char: c };
   }
 

@@ -158,6 +158,8 @@
     if (G.Conditions) for (const x of G.Conditions.list(c)) { const d = (G.CONFIG.conditions || {})[x.key]; if (d) out.push({ from: x, effects: d, mag: x.mag || 1 }); }
     // A feat's effects count once per rank (feats.yaml `effects`).
     const F = G.DATA && G.DATA.FEATS;
+    const watcher = c.bonds && c.bonds.familiar && G.Companions && G.Companions.watcher(c);   // a familiar's eyes
+    if (watcher && watcher.effects) out.push({ from: watcher, effects: watcher.effects, mag: 1 });
     if (F) for (const id in c.feats || {}) { const f = F[id]; if (f && f.effects && c.feats[id] > 0) out.push({ from: f, effects: f.effects, mag: c.feats[id] }); }
     return out;
   }
