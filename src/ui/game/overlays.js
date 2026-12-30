@@ -138,6 +138,11 @@
     const w = game.world;
     const close = () => game.closeOverlay();
     const slots = G.Save.list().filter((s) => ['1', '2', '3'].includes(s.slot));
+    // Who the player runs in a fight (Battle.manual), changed at any time, mid-fight too.
+    const modeBtn = (mode, label, title) => {
+      const on = (mode === 'turn') === G.Battle.turnMode(w);
+      return h('button', { class: 'mode-btn' + (on ? ' selected' : ''), 'aria-pressed': on ? 'true' : 'false', title, onclick: () => { G.Battle.setMode(w, mode); game.save(); game.render(); } }, label);
+    };
     return shell('Menu', h('div', { class: 'stack' },
       h('section', { class: 'stack tight' }, h('h3', null, 'Save'),
         slots.map((s) => h('div', { class: 'row spread' }, h('span', null, `Slot ${s.slot}: ${s.info ? s.info.place + ', day ' + s.info.day : 'empty'}`),
@@ -148,7 +153,10 @@
       h('section', { class: 'stack tight' }, h('h3', null, 'Play'),
         h('label', { class: 'inline', for: 'hero-mode', title: 'The party hits harder, takes less from each blow and gets its breath back faster. No one in it can die: a blow that would kill knocks them out instead.' },
           h('input', { id: 'hero-mode', type: 'checkbox', checked: !!w.hero, onchange: (e) => { w.hero = e.target.checked; World.syncHero(w); game.save(); toast(w.hero ? 'Hero mode on' : 'Hero mode off'); } }), 'Hero mode (easier: no one in the party can die)'),
-        h('button', { onclick: () => game.openOverlay('orders'), title: 'Which heroes the AI runs in a fight' }, 'Autopilot and reaction orders')),
+        h('div', { class: 'row', role: 'group', 'aria-label': 'Fights' }, h('span', { class: 'label' }, 'Fights'),
+          modeBtn('single', 'Single character', 'You play one hero; everyone else acts in real time between your turns.'),
+          modeBtn('turn', 'Turn mode', 'You play every hero, turn by turn.')),
+        h('button', { onclick: () => game.openOverlay('orders') }, 'Reaction orders')),
       h('section', { class: 'stack tight' }, h('h3', null, 'Other'),
         h('div', { class: 'row' },
           h('button', { onclick: () => { game.save(); game.closeOverlay(); game.go('title'); } }, 'Save and go to title'),
@@ -287,13 +295,13 @@
     const O = G.Orders;
     const close = () => game.closeOverlay();
     const heroes = World.party(w).filter((c) => !c.status.dead);
-    // Autopilot (Battle.manual): the AI runs the hero in a fight. One hero always stays the player's.
+    // Single mode: which hero the player plays (Battle.lead).
     const t = (game.ui.bs && game.ui.bs.app && game.ui.bs.app.state) || w;
-    const autoBtn = (c) => {
-      if (c.control === 'auto') return null;
-      const on = G.Battle.aiRuns(t, c);
-      return h('button', { class: 'small' + (on ? ' selected' : ''), 'aria-pressed': on ? 'true' : 'false', title: on ? 'The AI runs this hero in a fight. Click to run them yourself.' : 'You run this hero in a fight. Click to hand them to the AI.',
-        onclick: () => { if (!G.Battle.setAutopilot(t, c.id, !on)) toast('One hero stays yours.'); game.save(); game.render(); game.openOverlay('orders', o); } }, 'Autopilot');
+    const playBtn = (c) => {
+      if (c.control === 'auto' || G.Battle.turnMode(t)) return null;
+      const on = G.Battle.lead(t) === c.id;
+      return h('button', { class: 'small' + (on ? ' selected' : ''), 'aria-pressed': on ? 'true' : 'false', title: `Play ${c.name} in a fight`,
+        onclick: () => { G.Battle.runOnly(t, c.id); game.save(); game.render(); } }, 'Play');
     };
     const card = (c) => {
       const cur = O.of(c);
@@ -303,13 +311,13 @@
       return h('section', { class: 'panel stack tight orders-card' },
         h('div', { class: 'row spread' }, h('h3', null, c.name),
           h('span', { class: 'row' },
-            autoBtn(c),
+            playBtn(c),
             h('button', { class: 'small' + (every ? ' selected' : ''), 'aria-pressed': every ? 'true' : 'false', title: 'A prompt for every blow, every foe that passes', onclick: () => { O.set(c, 'ask', every ? 'matters' : 'every'); game.save(); game.openOverlay('orders', o); } }, 'Ask every time'),
             h('button', { class: 'small', title: 'Back to the party\'s starting orders', onclick: () => { O.reset(c, false); game.save(); game.openOverlay('orders', o); } }, 'Defaults'))),
         h('p', { class: 'small muted' }, O.describe(c) + '.'),
         every ? null : h('div', { class: 'orders-grid' }, ['block', 'parry', 'dodge', 'opportunity', 'ask'].map(pick), cur.ask === 'matters' ? pick('drop') : null));
     };
-    return shell('Autopilot and orders', h('div', { class: 'stack' },
+    return shell('Reaction orders', h('div', { class: 'stack' },
       heroes.map(card)), close, 'wide');
   };
 

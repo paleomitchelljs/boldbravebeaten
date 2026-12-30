@@ -15,7 +15,7 @@
     return app.ui.battle || (app.ui.battle = { mode: null, pending: null, placeSel: null, lootTo: '', removeDefeated: true });
   }
 
-  // The AI runs a fighter set to auto, and every hero on autopilot (Battle.aiRuns).
+  // The AI runs a fighter set to auto, and in single mode every hero but the player's (Battle.aiRuns).
   function aiControlled(app, c) {
     if (!app.state.settings.aiEnemies) return false;
     return c.control === 'auto' || !!(G.Battle && G.Battle.aiRuns && G.Battle.aiRuns(app.state, c));
@@ -732,17 +732,8 @@
           sp != null ? h('span', { class: 'small num muted', title: `${sp} preps carried` }, ` · ${sp} preps`) : null)),
       legal ? h('div', { class: 'cmd-ap', title: `Tick ${enc.now}: beat ${enc.beat + 1}, the next beat at ${enc.nextBeat}` }, clockMeter(enc, id, plan)) : null,
       gearWarn(c),
-      autopilotBtn(app, c),
       c.status.prone ? h('span', { class: 'chip prone-chip', title: 'Knocked down: blows and defences are weaker until you stand up' }, 'Prone') : null,
       woundChip(c));
-  }
-
-  // Hand a hero the player runs to the AI; not the last one.
-  function autopilotBtn(app, c) {
-    const B = G.Battle;
-    if (!B || !B.manual || c.side !== 'party' || c.control === 'auto' || B.aiRuns(app.state, c) || B.manual(app.state).length < 2) return null;
-    return h('button', { type: 'button', class: 'chip autopilot-chip', title: `Put ${c.name} on autopilot: the AI runs them until you take over`,
-      onclick: () => { if (B.setAutopilot(app.state, c.id, true)) { app.save(); app.render(); } } }, 'Autopilot');
   }
 
   // Wounds in the pane's head: boxes filled of boxes, coloured by how near down; every wound and what it does on hover
@@ -896,10 +887,8 @@
     const id = Combat.currentActor(enc);
     const c = chars[id];
     if (aiControlled(app, c)) {
-      const mine = c.side === 'party' && c.control !== 'auto';
       return pane('waiting ' + (c.side === 'party' ? 'party' : 'enemy'), paneHead(app, enc, id, c.side === 'party' || app.state.settings.gmView ? legal : null),
-        [h('p', { class: 'muted small' }, c.side === 'party' ? 'Deciding…' : 'Their move. The game asks if one of yours can react.'),
-          mine ? h('button', { class: 'take-over', title: `Take ${c.name} off autopilot: you run them too (Q runs only the next hero)`, onclick: () => { G.Battle.setAutopilot(app.state, id, false); app.save(); app.render(); } }, `Take over ${c.name}`) : null]);
+        h('p', { class: 'muted small' }, c.side === 'party' ? 'Deciding…' : 'Their move. The game asks if one of yours can react.'));
     }
     const { model, entry } = sync;
     const cmd = ui.cmd;
@@ -1022,6 +1011,7 @@
           }),
         ])));
     }
+    const shown = rows.slice();
     // What the map waits for.
     let hint = null;
     if (cmd.moveTo && moveAP != null) {
@@ -1041,7 +1031,7 @@
         body.onscroll = () => { ui.scroll = { key: scrollKey, top: body.scrollTop }; };
       }, 0);
     }
-    return pane('', head, rows, [
+    const foot = [
       h('div', { class: 'cmd-end' },
         h('button', { class: 'end', title: 'Let time pass until the next thing happens; you can still react (E)', onclick: () => finishTurn(app, enc, id) }, 'Wait'),
         repeatButton(app, enc, id),
@@ -1051,7 +1041,18 @@
           h('p', null, 'Every fighter has a clock. Whoever\'s clock is lowest acts next, one action at a time; its ticks go on your clock. A heavy action (a two-handed swing or Powerful blow, a drawn bow, a gathered spell) lands only when its lead is up, and others act in between.'),
           h('p', null, `A reaction (a block, parry or dodge when a blow comes, a strike at a foe entering your reach, leaving it or stepping twice in it) puts its ticks on your clock too. More than ${G.CONFIG.clock.overreach} ticks ahead of now, you can't react at all.`),
           h('p', null, 'Wait lets time pass until the next thing happens (another\'s action, a blow landing, a beat); R repeats your last action.')])),
-    ]);
+    ];
+    ui.held = { id, rows: shown, foot };
+    return pane('', head, rows, foot);
+  }
+
+  // Single mode, while the others act: the player's hero keeps the pane, their last turn's buttons dimmed and dead.
+  function heldPane(app, enc) {
+    const ui = bui(app), id = G.Battle.lead(app.state);
+    if (!id) return pane('waiting', null, null);
+    const held = ui.held && ui.held.id === id ? ui.held : { rows: [], foot: null };
+    for (const el of held.rows.concat(held.foot || [])) for (const b of el.localName === 'button' ? [el] : el.querySelectorAll('button')) b.disabled = true;
+    return pane('waiting held', paneHead(app, enc, id, true), held.rows, held.foot);
   }
 
   // Repeat the fighter's last action (the R key), if it can still be taken as it was.
@@ -1094,7 +1095,9 @@
           } }, 'Begin'),
           h('button', { class: ui.mode === 'place' ? 'selected' : '', onclick: () => { ui.mode = ui.mode === 'place' ? null : 'place'; ui.placeSel = null; app.render(); } }, ui.mode === 'place' ? 'Done placing' : 'Move tokens')));
     }
-    if (enc.phase === 'act' && legal && !ui.busy) return declarePanel(app, enc, legal, sync);
+    const up = enc.phase === 'act' && legal && !ui.busy;
+    if (realTime(app) && (enc.phase === 'act' || enc.phase === 'acting') && !(up && sync)) return heldPane(app, enc);
+    if (up) return declarePanel(app, enc, legal, sync);
     if (enc.phase === 'act' || enc.phase === 'acting') {
       const id = Combat.currentActor(enc) || enc.actor;
       if (!id || !chars[id]) return pane('waiting', h('div', { class: 'who' }, 'Resolving'), null);
@@ -1258,9 +1261,15 @@
   }
 
   // ---- Computer-run actions -------------------------------------------------
-  // ms before a computer-run fighter's action when it follows another fighter's (the banner plays for 1.1 s), and when
-  // it follows its own.
+  // Turn mode: ms before a computer-run fighter's action when it follows another fighter's (the banner plays for 1.1 s),
+  // and when it follows its own.
   const AI_PACE = { first: 1250, next: 900 };
+  // Single mode in the game: how fast the others act (rules.yaml game.realtime); null in turn mode and at the GM table.
+  const realTime = (app) => (G.Battle && app.hooks && !G.Battle.turnMode(app.state) && (G.CONFIG.game || {}).realtime) || null;
+  const paused = (app) => !!(app.hooks && app.hooks.paused && app.hooks.paused());
+  // Whether it is this fighter's turn, and the AI's to take (the player may have taken the hero over meanwhile).
+  const aiUp = (app, enc, id) => !!id && app.state.encounter === enc && enc.phase === 'act' && Combat.currentActor(enc) === id && aiControlled(app, app.state.characters[id]);
+
   function scheduleAI(app, enc) {
     const chars = app.state.characters;
     if (app.hooks && app.hooks.autoStart && enc.phase === 'setup' && !app.ui.starting) {
@@ -1276,19 +1285,55 @@
     }
     if (enc.phase !== 'act') return;
     const id = Combat.currentActor(enc);
-    if (!id || !aiControlled(app, chars[id]) || app.ui.aiPending || bui(app).busy) return;
+    if (!id || app.ui.aiPending || bui(app).busy) return;
+    if (!aiControlled(app, chars[id])) { app.ui.paceAt = enc.now; return; }
+    if (paused(app)) return;   // a menu over the fight stops the clock; closing it draws the screen again
     app.ui.aiPending = true;
+    if (realTime(app)) { playOn(app, enc); return; }
     // Paced so it can be watched (the user, 2026-11-09): a computer-run turn's first action waits for the turn
     // banner to clear (AI_PACE.first), each after it AI_PACE.next, so the banner never hides what they do.
     const first = app.ui.aiTurn !== id;
     app.ui.aiTurn = id;
     setTimeout(async () => {
-      // The player may have taken this hero over meanwhile (lead mode).
-      if (app.state.encounter !== enc || enc.phase !== 'act' || Combat.currentActor(enc) !== id || !aiControlled(app, chars[id])) { app.ui.aiPending = false; app.render(); return; }
-      try { await Combat.submit(enc, chars, G.AI.choose(enc, chars, id), ioFor(app)); } finally { app.ui.aiPending = false; }
+      try {
+        if (aiUp(app, enc, id) && !paused(app)) await Combat.submit(enc, chars, G.AI.choose(enc, chars, id), ioFor(app));
+      } finally { app.ui.aiPending = false; }
       app.save();
-      app.render();
+      if (!paused(app)) app.render();
     }, first ? AI_PACE.first : AI_PACE.next);
+  }
+
+  // Single mode (the user, 2026-12-30): from one of the player's turns to the next, the others act in real time, a tick
+  // of the clock `tick` ms, no banner and no pause between turns: those whose clocks lie close move together. A figure
+  // all but finishes the walk or blow it is in before its next, and before it is struck. A wait shows nothing and takes
+  // no time.
+  async function playOn(app, enc) {
+    const chars = app.state.characters;
+    const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+    try {
+      await sleep(0);   // called while the screen is being drawn
+      let drawn = Date.now();
+      for (;;) {
+        const id = Combat.currentActor(enc), R = realTime(app);
+        if (!R || paused(app) || !aiUp(app, enc, id)) break;
+        const d = G.AI.choose(enc, chars, id);
+        if (d.type !== 'wait') {
+          const ticks = enc.now - (app.ui.paceAt == null ? enc.now : app.ui.paceAt);
+          app.ui.paceAt = enc.now;
+          await sleep(Math.max(R.min, Math.min(R.max, ticks * R.tick)));
+          const left = app.hooks.motion ? app.hooks.motion([id, d.target].filter(Boolean)) - R.overlap : 0;
+          if (left > 0) await sleep(Math.min(left, R.max));
+          if (paused(app) || !realTime(app) || !aiUp(app, enc, id)) break;
+          drawn = Date.now();
+        } else if (Date.now() - drawn > 12) { await sleep(0); drawn = Date.now(); }   // thinking over: let the page draw
+        const lines = enc.log.length;
+        await Combat.submit(enc, chars, d, ioFor(app));
+        app.save();
+        if (!aiUp(app, enc, Combat.currentActor(enc))) break;
+        if (d.type !== 'wait' || enc.log.length !== lines) app.render();
+      }
+    } finally { app.ui.aiPending = false; }
+    if (!paused(app)) app.render();
   }
 
   function view(app) {
@@ -1319,5 +1364,5 @@
 
   UI.Views.battle = view;
   // The pieces the game's own battle screen (src/ui/game/screens/battle.js) reuses.
-  UI.Views.battleParts = { barPalette, slotName, bui, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, autoAim, woundText, downText, TILE_GLYPH };
+  UI.Views.battleParts = { barPalette, slotName, bui, realTime, mapState, cellClick, declarePanel, phasePanel, scheduleAI, syncCommand, aiControlled, openInfo, closeModal, declare, declareMove, declareEntry, finishTurn, repeatDecl, clockMeter, ioFor, reactionModel, blowPreview, autoAim, woundText, downText, TILE_GLYPH };
 })(globalThis.BBB);

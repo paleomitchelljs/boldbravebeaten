@@ -182,7 +182,9 @@ canvas.portrait { width: auto; max-width: 100%; height: auto; image-rendering: p
 .battle-screen .tgt-strip { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .battle-screen .tgt-strip .tgt-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.86rem; }
 .battle-screen .tgt-strip button { padding: 2px 6px; min-height: 0; }
-.battle-screen .take-over { align-self: start; }
+/* Single mode, the others acting: the hero's buttons wait, dimmed. */
+.battle-screen .cmd.held .cmd-body, .battle-screen .cmd.held .cmd-foot { opacity: 0.45; pointer-events: none; }
+.battle-screen .cmd.held button:disabled { opacity: 1; }
 .command-chip.on { color: var(--accent); border-color: var(--accent); }
 .battle-screen .cmd-body { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
 .battle-screen .pick, .battle-screen .cmd-preview { display: grid; grid-template-columns: 44px minmax(0, 1fr) 17px; align-items: center; gap: 6px; }

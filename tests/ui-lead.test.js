@@ -1,4 +1,5 @@
-// The action grid (fixed buttons, 1-8; a tap does it) and autopilot: the player runs one hero, the AI the rest (the user, 2026-12-14/15).
+// The action grid (fixed buttons, 1-8; a tap does it) and who the player runs: one hero, the others in real time, or, in
+// turn mode, every hero (the user, 2026-12-14/30).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fake = require('./fakedom.js');
@@ -11,23 +12,23 @@ const Game = UI.Game;
 const all = (sel) => fake.doc.getElementById('app').querySelectorAll(sel);
 const find = (sel) => fake.doc.getElementById('app').querySelector(sel);
 
-test('autopilot: one hero is the player\'s by default, the rest the AI\'s; toggles; the last stays the player\'s', () => {
+test('modes: single, the player runs one hero (the first, or the one chosen) and the AI the rest; turn, every hero', () => {
   const chars = { a: { id: 'a', side: 'party', control: 'manual', status: {} }, b: { id: 'b', side: 'party', control: 'manual', status: {} }, c: { id: 'c', side: 'party', control: 'manual', status: {} }, pet: { id: 'pet', side: 'party', control: 'auto', status: {} }, f: { id: 'f', side: 'enemy', control: 'auto', status: {} } };
   for (const c of Object.values(chars)) Object.assign(c, { stamina: 10, wounds: [] });
   const t = { characters: chars, order: ['a', 'b', 'c', 'pet', 'f'], settings: {} };
+  assert.equal(Battle.turnMode(t), false, 'single by default');
   assert.deepEqual(Battle.manual(t), ['a'], 'default: the first hero');
   assert.equal(Battle.aiRuns(t, chars.a), false);
   assert.equal(Battle.aiRuns(t, chars.b), true);
-  assert.equal(Battle.aiRuns(t, chars.pet), false, 'companions are control: auto, not autopilot\'s');
+  assert.equal(Battle.aiRuns(t, chars.pet), false, 'companions are control: auto, not the mode\'s');
   assert.equal(Battle.aiRuns(t, chars.f), false, 'foes are not the rule\'s');
-  assert.equal(Battle.setAutopilot(t, 'c', false), true);
-  assert.deepEqual(Battle.manual(t), ['a', 'c']);
-  assert.equal(Battle.setAutopilot(t, 'a', true), true);
-  assert.equal(Battle.setAutopilot(t, 'c', true), false, 'the last one stays');
-  assert.deepEqual(Battle.manual(t), ['c']);
   Battle.runOnly(t, 'b');
   assert.equal(Battle.lead(t), 'b');
   assert.equal(Battle.aiRuns(t, chars.c), true);
+  Battle.setMode(t, 'turn');
+  assert.deepEqual(Battle.manual(t), ['a', 'b', 'c'], 'turn mode: every hero');
+  assert.ok(['a', 'b', 'c'].every((id) => !Battle.aiRuns(t, chars[id])));
+  Battle.setMode(t, 'single');
   const was = B.Character.isActive;
   B.Character.isActive = (c) => (c.id === 'b' ? false : was(c));
   try { assert.deepEqual(Battle.manual(t), ['a'], 'a hero down passes control to the first up'); } finally { B.Character.isActive = was; }
@@ -117,7 +118,7 @@ test('ui: the action bar: a right-click opens the palette, a symbol sets the slo
   assert.ok(done);
 });
 
-test('ui: autopilot — the player is asked only for their hero; the AI acts for the others; taking over switches', async () => {
+test('ui: single mode: the player is asked only for their hero, no banner; the AI acts for the others; Q\'s switch works', async () => {
   Rand.seed(7);
   Game.newGame(World.presetParty());
   const w = Game.world;
@@ -129,6 +130,7 @@ test('ui: autopilot — the player is asked only for their hero; the AI acts for
   await fight(null, (app, enc, id) => {
     asked.add(id);
     assert.equal(id, Battle.lead(app.state), 'only the lead is the player\'s');
+    assert.equal(find('.turn-banner'), null, 'no name card');
     if (!switched && heroes[1] && World.party(w).find((c) => c.id === heroes[1])) {
       Battle.runOnly(w, heroes[1]);
       switched = true;
@@ -144,11 +146,60 @@ test('ui: autopilot — the player is asked only for their hero; the AI acts for
   for (const id of never) assert.ok(!asked.has(id), 'and was never the player\'s');
 });
 
+test('ui: single mode: while the others act the pane keeps the player\'s hero, its buttons dead; a menu stops the clock', async () => {
+  Rand.seed(7);
+  Game.newGame(World.presetParty());
+  const w = Game.world;
+  for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
+  const lead = w.chars[Battle.lead(w)].name, wait = (n) => new Promise((r) => setTimeout(r, n));
+  let turns = 0, checked = null;
+  await fight(null, (app, enc) => {
+    find('.cmd-foot .end').click();
+    if (++turns < 2) return;
+    checked = enc;
+    return 'stop';
+  }, 4000);
+  assert.ok(checked);
+  // From here at its real pace.
+  let pane = null;
+  for (let i = 0; i < 200 && !pane; i++) { await wait(5); pane = find('.cmd.held'); }
+  assert.ok(pane, 'the pane is held');
+  assert.match(pane.textContent, new RegExp(lead));
+  assert.ok(pane.querySelectorAll('.cmd-body button').length && pane.querySelectorAll('.cmd-body button').every((b) => b.disabled));
+  Game.openOverlay('menu');
+  await wait(500);   // an action already begun may end
+  const at = checked.decls.length, tick = checked.now;
+  await wait(900);
+  assert.deepEqual([checked.decls.length, checked.now], [at, tick], 'nothing moves behind the menu');
+  Game.closeOverlay();
+  await wait(1200);
+  assert.ok(checked.now > tick || !w.battle || Combat.currentActor(checked) === Battle.lead(w), 'the fight goes on');
+  Game.go('title');
+});
+
+test('ui: turn mode, from the menu: the player is asked for every hero, with a name card a turn', async () => {
+  Rand.seed(7);
+  Game.newGame(World.presetParty());
+  const w = Game.world;
+  for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; }
+  Game.openOverlay('menu');
+  const btn = (text) => fake.doc.getElementById('modal-root').querySelectorAll('.mode-btn').find((b) => b.textContent === text);
+  assert.equal(btn('Single character').getAttribute('aria-pressed'), 'true');
+  btn('Turn mode').click();
+  assert.equal(btn('Turn mode').getAttribute('aria-pressed'), 'true');
+  Game.closeOverlay();
+  const asked = new Set();
+  let banner = false;
+  await fight(null, (app, enc, id) => { asked.add(id); banner = banner || !!find('.turn-banner'); if (asked.size >= 4) return 'stop'; find('.cmd-foot .end').click(); }, 4000);
+  assert.equal(asked.size, World.party(w).length, 'every hero');
+  assert.ok(banner);
+});
+
 test('ui: a prone hero has Stand up at the pane\'s top; wounds are one short chip', async () => {
   Rand.seed(9);
   Game.newGame(World.presetParty());
   const w = Game.world;
-  w.settings.manual = World.party(w).map((c) => c.id);
+  w.settings.mode = 'turn';
   for (const c of World.party(w)) { c.control = 'manual'; c.orders = { ask: 'never' }; B.Character.addWound(c, { place: 'arms', sev: 2 }); }
   let seen = false;
   await fight((ww) => { for (const c of World.party(ww)) c.status.prone = true; UI.Views.battleParts.bui(Game.ui.bs.app).cmd = null; }, (app, enc, id, c, ui) => {

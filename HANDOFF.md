@@ -40,10 +40,10 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | Voices: read a few in play | P26, D11 | the longer answers of the people not yet re-read |
 | Entry lines and Standing | P27 | |
 | Blows: Thrust, Swing, Quick, Powerful, Ready | P25 | the AI readies; a readied blow on the map and timeline; tune `CONFIG.blowModes` (T10, N10) |
-| Notes, signs, auto move | P24 | |
+| Notes, signs, auto move, crossing zones | P24, P2 | |
 | Claude's calls of 2026-12-19, each its own commit | §0 D1-D10, P19, P8 | |
 | EQ dungeons | P18 | |
-| Action bar, autopilot | P21, P11 | a bar outside fights; companion AI (N7) |
+| Fight modes (single character, turn), action bar | P11, P21 | pace; a bar outside fights; companion AI (N7) |
 | Region plan, tiers, zones | P22, P23, P16 | oasis strips, lava pools |
 | Rulings: R1 (level-8 spell damage) first, then R33 (darkness) | §1 | |
 
@@ -51,7 +51,7 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | Track | Build | State |
 |---|---|---|
 | World | `docs/world/BUILD.md` | Phases 1-5.2 done; art 6.11 doing; 5.3 quests next; 6.5, 6.9, 6.10 wait on the user |
-| Melee | `docs/melee/BUILD.md` | Blows, action bar, autopilot built; step 0 rulings wait on the user |
+| Melee | `docs/melee/BUILD.md` | Blows, action bar, fight modes built; step 0 rulings wait on the user |
 | Magic | `docs/magic/BUILD.md` | Overhaul, reagents, ranges done; rulings wait (R1-R12) |
 
 Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objectives) serves sneaking and talking.

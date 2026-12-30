@@ -353,6 +353,8 @@
     view.burst = (x, y, el, delay) => view.fx.push({ k: 'burst', x, y, colour: fxColour(el), t0: clock() + (delay || 0), dur: 860 });
     view.shudder = (id, delay) => view.fx.push({ k: 'shudder', id, t0: clock() + (delay || 0), dur: 300 });
     // A hit: the figure washes red and fades back (longer for a wound).
+    // How long (ms) until these figures are still: a walk under way (advance), a blow or a shot not yet played out.
+    view.motion = (ids) => ids.reduce((m, id) => Math.max(m, (view.vis[id] || {}).left || 0, ...view.fx.filter((f) => f.id === id && f.k === 'lunge').map((f) => f.t0 + f.dur - clock())), 0);
     view.hurt = (id, delay, wound, color) => view.fx.push({ k: 'hurt', id, t0: clock() + (delay || 0), dur: wound ? 520 : 360, color });
     const scene = () => opts.scene();
 
@@ -397,10 +399,11 @@
           v.dir = Sprites.dirOf(dx, dy);
           v.travel = (v.travel || 0) + step;
           v.run = true; v.walked = clockNow(); moving = true;
+          v.left = (d - step) / (a.speed || 7.5) * 1000;
         } else {
           // Arrived. A walk along a path pauses a moment at each square before the next step; the walk keeps playing
           // through that pause (WALK_HOLD ms) rather than snapping to the standing pose and back.
-          v.x = a.x; v.y = a.y;
+          v.x = a.x; v.y = a.y; v.left = 0;
           if (v.run && clockNow() - (v.walked || 0) > WALK_HOLD) v.run = false;
           if (a.flip != null) v.flip = !!a.flip;
           if (a.face && (a.face.x !== a.x || a.face.y !== a.y)) v.dir = Sprites.dirOf(a.face.x - a.x, a.face.y - a.y);

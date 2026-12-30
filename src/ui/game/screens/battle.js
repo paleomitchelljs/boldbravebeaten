@@ -38,6 +38,8 @@
         // At the start and each beat: groups the fight comes near join (Battle.reinforce), and a party no foe can come
         // at has got away (the fight stops, phase 'away').
         onBeat: Battle.onBeat(w, { away: true }),
+        paused: () => !!game.overlay,
+        motion: (ids) => (game.ui.mv && game.ui.mv.motion ? game.ui.mv.motion(ids) : 0),
       },
     };
     game.ui.battleApp = app;
@@ -101,7 +103,7 @@
     return vs ? { w: vs.cols, h: vs.rows } : G.CONFIG.game.arena || { w: 15, h: 10 };
   };
   // The camera (the user, 2026-12-18): it stays where the player puts it. By default it is centred on the player's own
-  // hero (Battle.lead) and moves only with that hero; the pad or the arrow keys fix it at a square (game.ui.camAt,
+  // hero (Battle.lead; in turn mode the hero who acts, or last did) and moves only with that hero; the pad or the arrow keys fix it at a square (game.ui.camAt,
   // arena squares), where it stays, whoever acts, until ◎ (C) sends it back to the hero. A new fight starts centred.
   const PAN_STEP = 3;
   function panBy(game, dx, dy) {
@@ -140,7 +142,7 @@
     // A foe none of the party's standing fighters can see (the dark, Combat.litAt; Vanish) is not drawn.
     const eyes = enc.ids.filter((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]);
     const hidden = (id) => chars[id] && chars[id].side !== 'party' && eyes.length > 0 && eyes.every((e) => Combat.unseenBy(enc, chars, chars[id], chars[e]));
-    const lead = G.Battle.lead(w);
+    const lead = Battle.turnMode(w) ? game.ui.turnHero : Battle.lead(w);
     const heroId = lead && chars[lead] && C.isActive(chars[lead]) && enc.pos[lead] ? lead
       : enc.ids.find((id) => chars[id] && chars[id].side === 'party' && C.isActive(chars[id]) && enc.pos[id]);
     const home = heroId && enc.pos[heroId] ? enc.pos[heroId] : { x: 0, y: 0 };
@@ -577,12 +579,12 @@
         game.ui.finalLog ? ibtn('scroll', 'The last of it', () => game.openOverlay('text', { title: 'The last of it', text: game.ui.finalLog.map((l) => l.text).join('\n') })) : null));
   }
 
-  // A banner across the map when a new beat begins or another fighter comes up to act. It is part of each render, so its animation is set
+  // Turn mode: a banner across the map when a new beat begins or another fighter comes up to act. It is part of each render, so its animation is set
   // back by the time already gone and it simply stops being drawn once it has played.
   const BANNER_MS = 1100; // the CSS animation's length (pixel.css .turn-banner); AI_PACE.first in views/battle.js waits it out
   function turnBanner(game, enc, chars) {
     const id = (enc.phase === 'act' || enc.phase === 'acting') && enc.actor;
-    if (!id || !chars[id]) return null;
+    if (!id || !chars[id] || !Battle.turnMode(game.world)) return null;
     const key = id;
     const b = game.ui.banner;
     const now = Date.now();
@@ -597,9 +599,8 @@
       h('span', { class: 'tb-who' }, c.name));   // the name only (the user, 2026-12-18: no "they act" line)
   }
 
-  // ---- Who the player runs: one hero, the rest on autopilot (Battle.manual; the user, 2026-12-15) ----------------------
+  // ---- Who the player runs in single mode (Battle.manual) ----------------------------------------------------------------
   const table = (game) => game.ui.bs && game.ui.bs.app && game.ui.bs.app.state;
-  // Run only this hero; the rest go on autopilot.
   function takeOver(game, id) {
     const t = table(game) || game.world;
     Battle.runOnly(t, id);
@@ -609,7 +610,7 @@
   // Q: run only the next hero on their feet.
   function nextLead(game) {
     const t = table(game);
-    if (!t) return;
+    if (!t || Battle.turnMode(t)) return;
     const heroes = t.order.filter((id) => t.characters[id] && t.characters[id].side === 'party' && t.characters[id].control !== 'auto' && C.isActive(t.characters[id]));
     if (heroes.length < 2) return;
     const cur = heroes.indexOf(Battle.lead(t));
@@ -618,9 +619,8 @@
   }
   function commandChip(game, app) {
     const t = app && app.state;
-    const mine = t ? Battle.manual(t).map((id) => t.characters[id].name.split(' ')[0]) : [];
-    return h('button', { class: 'chip command-chip on', title: 'Who you run; the rest are on autopilot. Q runs only the next hero; click to set each hero.',
-      onclick: () => game.openOverlay('orders') }, mine.length ? mine.join(', ') : 'Autopilot');
+    const id = t && !Battle.turnMode(t) ? Battle.lead(t) : null;
+    return id ? h('button', { class: 'chip command-chip on', title: 'The hero you play. Q: the next hero.', onclick: () => game.openOverlay('orders') }, t.characters[id].name.split(' ')[0]) : null;
   }
 
   // ---- The screen ------------------------------------------------------------------------------------------------------
@@ -640,6 +640,7 @@
       if (enc.phase !== 'over') P().scheduleAI(app, enc);
       human = !!(legal && !P().aiControlled(app, chars[Combat.currentActor(enc)]));
       sync = human ? P().syncCommand(app, enc, legal) : null;
+      if (human) game.ui.turnHero = Combat.currentActor(enc);
       const bu = P().bui(app);
       if (legal && !human && bu.mode !== 'place') { bu.mode = null; bu.pending = null; }
       game.ui.bs = { app, enc, chars, legal, sync, arena: w.battle.arena, map: legal && human ? P().mapState(app, enc, legal) : null };

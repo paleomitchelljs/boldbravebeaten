@@ -209,6 +209,10 @@ game:
   # px a square (the art's own size), between the bounds; a screen too narrow for minCols at that size shrinks the
   # squares instead and shows more rows. chromeW/chromeH: px of the window the map can't have (gutters; top bar and log); maxW: the page's own width (css .game).
   view: {cell: 64, minCols: 11, maxCols: 21, minRows: 8, maxRows: 16, chromeW: 24, chromeH: 140, maxW: 1150}
+  # Single-character mode (src/ui/views/battle.js playOn): the others act in real time, `tick` ms a tick of the fight's
+  # clock (a 10-tick blow about as long as its picture), `min` to `max` between one action and the next; a figure's next
+  # may start `overlap` ms before its last walk or blow has played out. PROVISIONAL.
+  realtime: {tick: 45, min: 45, max: 400, overlap: 100}
   # Standing orders for reactions (PLAN-tuning.md (git history) step 8, src/game/orders.js): every hero's start. A hero's own c.orders
   # (set on the battle screen or the sheet) override these key by key. PROVISIONAL.
   #   block "on"|"off" (quoted: YAML reads a bare on or off as a boolean) · parry thrusts|all|off · dodge unarmored|always|off · opportunity strike|ask|off
