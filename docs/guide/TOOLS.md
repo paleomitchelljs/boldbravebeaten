@@ -55,7 +55,7 @@
   history; new steps go in `artbuild`.
 - Art helpers: `tools/seatint.py CUT OUT` (the sea's tint sheet over the moving lake water, from a cut sheet; `--soft OUT`: a stepped tint a whole square wide, for the sea, shoals and reeds), `tools/wallsheet.py` (city wall sheets), `tools/cutsheet.py`, `plaingrounds.py`, `grade.py`, `reground.py`, `squarewalls.js`, `labyrinth.js`,
   `pixellab-pull.js`.
-- `node tools/pixellab-pull.js [--dir=FOLDER] [Name...]`: PixelLab characters (default `art/characters/pixellab/`; `--dir=assets/voxmachina/sprites` the book sprites). `node assets/voxmachina/make.js`: that set's launcher. `assets/voxmachina/scenes/build.sh`: its scenes (python3 with Pillow, numpy).
+- `node tools/pixellab-pull.js [--dir=FOLDER] [Name...]`: PixelLab characters (default `art/characters/pixellab/`; `--dir=assets/voxmachina/sprites` the book sprites). `node assets/voxmachina/make.js`: that set's launcher.
 
 ## Sims (results to `sim/FINDINGS.md`; tuning party = 3)
 - `node tools/tiers.js` (M per monster; `--enc place/id`).

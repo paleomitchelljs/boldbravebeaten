@@ -55,3 +55,5 @@ assets/wip/opensets/
 assets/wip/artplan/shots/
 assets/wip/artpass/target/
 assets/wip/levels/
+# The book scenes and text stay out of this public repo (the user, 2026-12-30).
+assets/voxmachina/scenes/

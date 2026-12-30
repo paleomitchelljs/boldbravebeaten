@@ -54,11 +54,12 @@ Allowance 10,000 a cycle. Last reset 2026-12-24, next 2027-01-24. The open budge
 | 2026-12-26 | Same: Isdi's doors (24 tries into a wall, 9 doorways, 3 houses) | 36 | 9084 |
 | 2026-12-26 | Same: markers beside doors (notice board, votive candles, training post; 2 tries each) | 6 | 9078 |
 | 2026-12-26 | Same: Isdi's shrine and kings (2), eight towns' buildings, doors and walls (271) | 273 | 8805 |
-| 2026-12-27 to 12-30 | Not logged: source unknown | 75 | 8730 |
+| 2026-12-27 to 12-30 | The user's three new heroes: Kalazar Kavachi, Ishicktisha, Kreshina | 75 | 8730 |
 | 2026-12-30 | Vox Machina book sprites (the user: ≤ 100, new characters allowed for it; `assets/voxmachina/`): 8 characters | 75 | 8655 |
-| 2026-12-30 | Vox Machina Book 1 scenes (the user: ≤ 100; `assets/voxmachina/scenes/`): 27 drafts, extras and Scanlan redone | 55 | 8600 |
+| 2026-12-30 | Vox Machina Book 1 scenes (the user: ≤ 100; kept outside this repo): 27 drafts, extras and Scanlan redone | 55 | 8600 |
 | 2026-12-30 | Ogre made by the user (not logged: by the balance) | 10 | 8590 |
 | 2026-12-30 | Ogre animated (the user; ledger) | 26 | 8564 |
+| 2026-12-30 | Vox Machina book: Grog's cheerful faces (56 of its 100) | 1 | 8563 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
