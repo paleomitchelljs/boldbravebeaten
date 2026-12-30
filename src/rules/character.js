@@ -336,11 +336,12 @@
   }
 
   // ---- Attributes --------------------------------------------------------
+  // The feat that raises each attribute (its id kept: this is asked thousands of times a turn).
+  const conditions = {};
   function conditioning(c, attr) {
-    for (const id in FEATS) {
-      if (FEATS[id].attr === attr) return Math.min(CONFIG.conditioningCap, rank(c, id));
-    }
-    return 0;
+    let id = conditions[attr];
+    if (!id || !FEATS[id] || FEATS[id].attr !== attr) id = conditions[attr] = Object.keys(FEATS).find((k) => FEATS[k].attr === attr) || null;
+    return id ? Math.min(CONFIG.conditioningCap, rank(c, id)) : 0;
   }
 
   // Natural attribute: base + Conditioning + gear, and conditions (enfeebled, deft, resolute…) on all but CON.

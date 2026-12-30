@@ -994,7 +994,7 @@
     const key = [tp.x, tp.y, c.id, Object.keys(enc.tiles).length, [...block].sort().join(';')].join(',');
     const held = fields && fields.get(enc);
     if (held && held.key === key) return held.map;
-    const map = G.Terrain.costMap(enc, tp, c, null, block);
+    const map = G.Terrain.costMap(enc, tp, c, null, block, { lazy: true });
     if (fields) fields.set(enc, { key, map });
     return map;
   }
@@ -1073,14 +1073,20 @@
     // Opportunity strikes: a route that steps inside a foe's reach (past its edge), leaves it, or takes two
     // steps within it gives that foe a free blow (about half its worth; none from one too far ahead to react).
     const wary = wariness(enc, chars);
-    const provokers = G.CONFIG.opportunityStrikes ? foes.map((f) => {
-      const foe = chars[f];
+    // Each foe's reach and the worst its blade could do me, reckoned once for both questions below.
+    const blades = {};
+    const blade = (f) => {
+      if (blades[f]) return blades[f];
       let reach = 0, worst = 0;
-      for (const o of C.attackOptions(foe)) {
+      for (const o of C.attackOptions(chars[f])) {
         if (o.ranged || o.spell || o.exposes) continue;
         reach = Math.max(reach, o.maxRange || 1);
-        worst = Math.max(worst, hitValue(foe, c, o, Math.min(o.maxRange || 1, 2)));
+        worst = Math.max(worst, hitValue(chars[f], c, o, Math.min(o.maxRange || 1, 2)));
       }
+      return (blades[f] = { reach, worst });
+    };
+    const provokers = G.CONFIG.opportunityStrikes ? foes.map((f) => {
+      const { reach, worst } = blade(f);
       return { at: Combat.projectedPos(enc, f), reach, cost: worst * (Combat.canReact(enc, chars, f) ? 0.5 : 0) * wary };
     }).filter((p) => p.reach) : [];
     // The approach budget (PLAN-tuning.md (git history) step 5): a move that ends inside the reach of a foe leaves the mover its
@@ -1088,14 +1094,8 @@
     // time to meet it. What the mover sees: the foes' reach and clocks.
     const defT = cheapestDefence(enc, chars, c);
     const threats = avoid || !isFinite(defT) ? [] : foes.map((f) => {
-      const foe = chars[f];
-      let reach = 0, worst = 0;
-      for (const o of C.attackOptions(foe)) {
-        if (o.ranged || o.spell || o.exposes) continue;
-        reach = Math.max(reach, o.maxRange || 1);
-        worst = Math.max(worst, hitValue(foe, c, o, Math.min(o.maxRange || 1, 2)));
-      }
-      return { at: Combat.projectedPos(enc, f), reach, worst: C.isActive(foe) ? worst : 0 };
+      const { reach, worst } = blade(f);
+      return { at: Combat.projectedPos(enc, f), reach, worst: C.isActive(chars[f]) ? worst : 0 };
     }).filter((p) => p.reach && p.worst > 0);
     const bareAt = (x, y) => threats.reduce((m, p) => (Combat.dist({ x, y }, p.at) <= p.reach ? Math.max(m, p.worst) : m), 0);
     // Standing where a foe out-reaches me (in its reach, it out of mine) costs a blow a round I can't answer: weighed
@@ -1117,7 +1117,9 @@
     const terrain = G.Terrain && enc.tiles && Object.keys(enc.tiles).length;
     // Foes stand in the way: a route goes round them (Combat.foeSquares), and so does the reckoning of how far it is.
     const block = Combat.foeSquares(enc, chars, c);
-    const map = terrain ? G.Terrain.costMap(enc, from, c, null, block) : null;
+    const map = terrain ? G.Terrain.costMap(enc, from, c, null, block, { limit: step + 1 }) : null;
+    const dangers = {};
+    const dangerAt = (q) => { const k = q.x + ',' + q.y; return dangers[k] != null ? dangers[k] : (dangers[k] = G.Terrain.danger(enc, q.x, q.y, c.side, c)); };
     // Closing to blade's reach, distance is how far there is to walk, not as the crow flies: a foe across a canal is
     // far off if the way round is long (one on a bridge drew skinks to the bank, staring). A shot crosses water, so
     // a goal beyond 2 keeps the straight line.
@@ -1126,7 +1128,7 @@
     const far = (x, y) => {
       const d = Combat.dist({ x, y }, tp);
       if (!walk || d <= goal) return d;
-      const k = walk.cost[walk.idx(x, y)];
+      const k = walk.costAt(walk.idx(x, y));
       return k === Infinity ? d + 50 : Math.max(d, Math.round(k));
     };
     let best = null;
@@ -1141,9 +1143,9 @@
           const k = map.cost[map.idx(x, y)];
           if (k === Infinity) continue;
           squares = Math.round(k);
-          for (const q of G.Terrain.trace(map, from, x, y)) hazard += G.Terrain.danger(enc, q.x, q.y, c.side, c);
         }
         if (squares > step) continue;
+        if (map) for (const q of G.Terrain.trace(map, from, x, y)) hazard += dangerAt(q);
         const need = C.moveTicks(c, squares);
         const dd = far(x, y);
         let score = Math.abs(dd - goal) * 10 + need / RATE + hazard;

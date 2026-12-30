@@ -86,7 +86,10 @@
   // Other hazards they can see (a pit, fire, a foe's rune) are crossed only when there is no way round. `cost` is the
   // true squares walked; the detours only steer which way is taken.
   // The search runs over (square, diagonals so far odd or even), so a walk's second diagonal is charged wherever it falls.
-  function costMap(enc, from, c, to, block) {
+  // opts, for the AI, which asks this of a whole region many times a second: `limit`, only squares up to this cost are
+  // wanted (the rest stay Infinity; with a hazard to go round in sight the whole map is searched after all, since the way
+  // round may cost more than the way across); `lazy`, the search goes only as far as costAt(square) needs.
+  function costMap(enc, from, c, to, block, opts) {
     const W = enc.grid.w, H = enc.grid.h, N = W * H;
     const idx = (x, y) => y * W + x;
     const cost = new Array(N).fill(Infinity);
@@ -96,6 +99,15 @@
     const prevS = new Int32Array(2 * N).fill(-1);
     const done = new Uint8Array(2 * N);
     const shun = new Array(N);
+    const limit = opts && opts.limit != null ? opts.limit : Infinity;
+    // Looked up once a search: whether the walker flies or walks free, and each square's cost to step onto (-1: no way in).
+    const fly = flies(c), free = fly || !!(c && G.Effects.has(c, 'freedom'));
+    const onto = new Array(N);
+    const enterCost = (v, x, y) => {
+      if (onto[v] !== undefined) return onto[v];
+      const open = (passable(enc, x, y) || (fly && !has(enc, x, y, 'solid'))) && !(block && block.has(key(x, y)));
+      return (onto[v] = !open ? -1 : free ? 1 : stepCost(enc, x, y, null));
+    };
     const s0 = idx(from.x, from.y) * 2;
     rank[s0] = sCost[s0] = 0;
     const heap = [[0, s0]];
@@ -118,31 +130,38 @@
       }
       return top;
     };
-    while (heap.length) {
-      const [r, s] = pop();
-      if (done[s] || r > rank[s]) continue;
-      done[s] = 1;
-      const u = s >> 1, odd = s & 1;
-      if (best[u] < 0) { best[u] = s; cost[u] = sCost[s]; }
-      const ux = u % W, uy = (u - ux) / W;
-      if (to && ux === to.x && uy === to.y) break;
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue;
-        const nx = ux + dx, ny = uy + dy;
-        if (!passable(enc, nx, ny) && !(flies(c) && inGrid(enc, nx, ny) && !has(enc, nx, ny, 'solid'))) continue;
-        if (block && block.has(key(nx, ny))) continue;
-        const v = idx(nx, ny);
-        const diag = dx && dy;
-        // The second diagonal of a pair counts two; a hair's preference for straight steps keeps paths tidy.
-        const sc = stepCost(enc, nx, ny, c) + (diag ? (odd ? 1 : 0) + 0.001 : 0);
-        if (shun[v] === undefined) shun[v] = avoid(enc, nx, ny, c);
-        if (shun[v] === Infinity) continue;
-        const t = v * 2 + (diag ? 1 - odd : odd);
-        const nr = rank[s] + sc + shun[v];
-        if (nr < rank[t]) { rank[t] = nr; sCost[t] = sCost[s] + sc; prevS[t] = s; push(nr, t); }
+    let detours = false;
+    const run = (want) => {
+      while (heap.length) {
+        if ((want != null && best[want] >= 0) || (heap[0][0] > limit && !detours)) return;
+        const [r, s] = pop();
+        if (done[s] || r > rank[s]) continue;
+        done[s] = 1;
+        const u = s >> 1, odd = s & 1;
+        if (best[u] < 0) { best[u] = s; cost[u] = sCost[s]; }
+        const ux = u % W, uy = (u - ux) / W;
+        if (to && ux === to.x && uy === to.y) return;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nx = ux + dx, ny = uy + dy;
+          if (!inGrid(enc, nx, ny)) continue;
+          const v = idx(nx, ny), on = enterCost(v, nx, ny);
+          if (on < 0) continue;
+          const diag = dx && dy;
+          // The second diagonal of a pair counts two; a hair's preference for straight steps keeps paths tidy.
+          const sc = on + (diag ? (odd ? 1 : 0) + 0.001 : 0);
+          if (shun[v] === undefined) shun[v] = avoid(enc, nx, ny, c);
+          if (shun[v] === Infinity) continue;
+          if (shun[v]) detours = true;
+          const t = v * 2 + (diag ? 1 - odd : odd);
+          const nr = rank[s] + sc + shun[v];
+          if (nr < rank[t]) { rank[t] = nr; sCost[t] = sCost[s] + sc; prevS[t] = s; push(nr, t); }
+        }
       }
-    }
-    return { cost, best, prevS, start: s0, W, idx, shun };
+    };
+    const lazy = !!(opts && opts.lazy);
+    if (!lazy) run();
+    return { cost, best, prevS, start: s0, W, idx, shun, costAt: (i) => { if (lazy && best[i] < 0) run(i); return cost[i]; } };
   }
 
   // How hard a walker steers clear of (x, y): Infinity for deadly ground it can see (never entered), a large detour for

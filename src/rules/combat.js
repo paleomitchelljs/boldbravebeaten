@@ -1452,8 +1452,8 @@
   }
 
   // loc null: nowhere in particular (no locations, or a spell that doesn't land on a place): the armor is the
-  // piece over all of it. m: the blow's margin. memo keeps armorHit's work for a place and a way (through or turned)
-  // within one computeHit or hitOutcomes.
+  // piece over all of it. m: the blow's margin. memo keeps the armor over each place, and armorHit's work for a place and a
+  // way (through or turned), within one computeHit or hitOutcomes.
   function hitAt(attacker, target, option, base, loc, m, memo) {
     const { v, prone, pinned, open, weapon, coupDeGrace, maxSev } = base;
     const L = CONFIG.locations;
@@ -1461,7 +1461,10 @@
     const piece = armorLoc ? C.armorAt(target, armorLoc) : target.armor;
     // A body down or collapsed keeps its armor; Coup de Grace finds the gap in it.
     const armored = !!(piece && piece.durability > 0 && !coupDeGrace);
-    const ctx = { v, prone, pinned, open, weapon, armored, piece, loc, ai: armorLoc ? C.armorInfo(target, armorLoc) : C.armorInfo(target) };
+    const worn = 'armor|' + (armorLoc || '');
+    let ai = memo ? memo.get(worn) : null;
+    if (!ai) { ai = armorLoc ? C.armorInfo(target, armorLoc) : C.armorInfo(target); if (memo) memo.set(worn, ai); }
+    const ctx = { v, prone, pinned, open, weapon, armored, piece, loc, ai };
     const need = pierceNeed(attacker, option, ctx);
     const way = need == null ? null : m >= need ? 'through' : 'turned';
     const key = (loc || '') + '|' + way;
