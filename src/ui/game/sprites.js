@@ -113,9 +113,16 @@
     const s = artSheets[k] = { img: null, ok: false, failed: !def, tinted: {} };
     if (!HAS_IMG || !def) return s;
     s.img = new Image();
-    s.img.onload = () => { if (def.recolor) s.img = recolored(s.img, def.recolor); s.ok = true; for (const f of waiting.splice(0)) f(); };
+    s.img.onload = () => { s.raw = !!def.recolor; s.ok = true; for (const f of waiting.splice(0)) f(); };
     s.img.onerror = () => { s.failed = true; };
     s.img.src = artFile(key, def, anim);
+    return s;
+  }
+
+  // A loaded sheet's recolour (`recolor`) is painted when the picture is first drawn, not as it loads: a place's people
+  // load all their frames at once, and painting them all held up the walk into it.
+  function ripe(def, s) {
+    if (s.raw) { s.img = recolored(s.img, def.recolor); s.raw = false; }
     return s;
   }
 
@@ -197,6 +204,7 @@
   // place the file's top-left on that canvas.
   function framed(def, s, mirror) {
     if (!s.ok) return null;
+    ripe(def, s);
     const [w, h] = Array.isArray(def.size) ? def.size : [def.size, def.size];
     return { def, s, sx: 0, sy: 0, sw: s.img.width, sh: s.img.height, ox: (w - s.img.width) / 2, oy: (h - s.img.height) / 2, mirror };
   }
@@ -239,6 +247,7 @@
     const want = anim === 'run' ? (anims.includes('walk') ? 'walk' : anims.includes('fly') ? 'fly' : 'idle') : anims.includes(anim) ? anim : 'idle';
     const s = artSheet(key, want);
     if (!s.ok) return s.failed && want !== 'idle' ? artPick(key, 'idle', frame, flip) : null;
+    ripe(def, s);
     const fw = def.frame ? def.frame[0] : s.img.width / 2, fh = def.frame ? def.frame[1] : s.img.height;
     // Two frames: idle sways slowly; walks and blows alternate faster.
     const f = anim === 'idle' ? Math.floor(frame / 3) % 2 : ((frame % 2) + 2) % 2;

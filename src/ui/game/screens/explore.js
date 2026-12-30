@@ -32,7 +32,8 @@
         // A door in a town's streets: straight in.
         case 'enter': stopWalk(game); game.ui.prompt = null; game.enterLocation(e.def.location, e.def.town); return false;
         // Off the edge of an open-world place: straight into the next, no question asked.
-        case 'cross': stopWalk(game); game.ui.prompt = null; game.takeStairs(e.def, { cross: true }); return false;
+        // A walk under way goes on there (takeStairs has drawn it).
+        case 'cross': game.ui.prompt = null; game.takeStairs(e.def, { cross: true }); return 'crossed';
         case 'fall': stopWalk(game); game.ui.prompt = null; game.takeStairs(e.def); return false;
         case 'note': game.openOverlay('text', { title: e.title || 'You read', text: e.text }); break;
         case 'loot': game.openOverlay('loot', { title: e.title, lines: e.lines }); break;
@@ -59,9 +60,9 @@
     const out = fn();
     const events = out && out.events ? out.events : [];
     if (out && out.pending) out.pending.then((more) => { if (more && more.length && handle(game, more)) game.render(); }).catch((e) => { game.error = e; });
-    if (!handle(game, events)) return false;
-    game.render();
-    return true;
+    const done = handle(game, events);
+    if (done === true) game.render();
+    return done;
   }
 
   const locked = (game) => game.ui.prompt && game.ui.prompt.type === 'encounter' && game.ui.prompt.aware;
@@ -74,6 +75,7 @@
     return game.ui.trail;
   }
 
+  const TRAIL = 12;
   function step(game, d) {
     if (locked(game)) { toast('They have seen you. Fight or talk.'); return false; }
     game.ui.prompt = null;
@@ -84,8 +86,9 @@
     const before = { x: ex.x, y: ex.y };
     let moved = false;
     const ok = act(game, () => { const r = Explore.go(game.world, d); moved = r.moved; return r; });
-    if (moved) { const t = trail(game); t.unshift(before); t.length = Math.min(t.length, 12); }
-    return ok && moved;
+    if (moved) { const t = trail(game); t.unshift(before); t.length = Math.min(t.length, TRAIL); }
+    if (moved || ok === 'crossed') game.ui.steppedAt = Date.now();
+    return ok === 'crossed' || (ok && moved);
   }
 
   function stopWalk(game) { if (game.ui.walk) { clearTimeout(game.ui.walk.timer); game.ui.walk = null; } }
@@ -118,14 +121,16 @@
     return true;
   }
 
-  // Auto move (game.ui.auto): with it on, a direction walks that way, a step every STEP_MS, until another direction,
-  // auto move turned off, a click elsewhere, or anything that stops a walk (a wall, a prompt, an overlay).
+  // Auto move (settings.autoMove): with it on, a direction walks that way, a step every STEP_MS, on through the edge of
+  // one open place into the next, until another direction, auto move turned off, a click elsewhere, or anything that
+  // stops a walk (a wall, a prompt, an overlay).
+  const auto = (game) => !!game.world.settings.autoMove;
   function autoWalk(game, d) {
     stopWalk(game);
     const run = { timer: null };
     game.ui.walk = run;
     const next = () => {
-      if (game.ui.walk !== run || !game.ui.auto || game.screen !== 'explore' || game.overlay) { if (game.ui.walk === run) game.ui.walk = null; return; }
+      if (game.ui.walk !== run || !auto(game) || game.screen !== 'explore' || game.overlay) { if (game.ui.walk === run) game.ui.walk = null; return; }
       const moved = step(game, d);
       if (game.ui.walk !== run) return;
       if (!moved || game.ui.prompt) { game.ui.walk = null; return; }
@@ -134,16 +139,28 @@
     next();
   }
 
-  // A direction from the keys or the pad: one step, or with auto move on, a walk that way.
-  function press(game, d) {
+  // A direction from the keys or the pad: one step, or with auto move on, a walk that way. The figures take STEP_MS a
+  // square, so a press that comes sooner waits for the step under way (the latest press only), and a held key's repeats
+  // (`held`) are let go till then: the party never runs ahead of its picture.
+  function press(game, d, held) {
+    const go = () => { if (auto(game)) autoWalk(game, d); else step(game, d); };
+    const due = (game.ui.steppedAt || 0) + STEP_MS - Date.now();
+    if (due > 0 && held) return;
     stopWalk(game);
-    if (game.ui.auto) autoWalk(game, d); else step(game, d);
+    if (due <= 0) { go(); return; }
+    const run = { timer: null };
+    game.ui.walk = run;
+    run.timer = setTimeout(() => {
+      if (game.ui.walk !== run) return;
+      game.ui.walk = null;
+      if (game.screen === 'explore' && !game.overlay) go();
+    }, due);
   }
 
   function toggleAuto(game) {
-    game.ui.auto = !game.ui.auto;
-    if (!game.ui.auto) stopWalk(game);
-    toast(game.ui.auto ? 'Auto move on' : 'Auto move off');
+    game.world.settings.autoMove = !auto(game);
+    if (!auto(game)) stopWalk(game);
+    toast(auto(game) ? 'Auto move on' : 'Auto move off');
     game.render();
   }
 
@@ -581,7 +598,7 @@
   // the middle deals with what is in front, as F; the corner turns auto move on and off, as R.
   function walkPad(game) {
     const b = (label, aria, dir, cls) => h('button', { class: 'pan-btn ' + cls, type: 'button', 'aria-label': aria, title: aria, onclick: () => { if (dir == null) { stopWalk(game); interact(game); } else press(game, dir); } }, label);
-    const on = !!game.ui.auto;
+    const on = auto(game);
     return h('div', { class: 'pan-pad walk-pad', role: 'group', 'aria-label': 'Walk', ontouchend: Bits.padTap },
       b('▲', 'North', 0, 'n'), b('◀', 'West', 3, 'w'), b('✋', 'Deal with what is in front', null, 'c'), b('▶', 'East', 1, 'e'), b('▼', 'South', 2, 's'),
       h('button', { class: 'pan-btn auto' + (on ? ' on' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': 'Auto move (R)', title: 'Auto move (R)', onclick: () => toggleAuto(game) }, 'Auto'));
@@ -597,7 +614,7 @@
       if (document.querySelector('#modal-root .modal-backdrop')) return;
       const k = e.key.toLowerCase();
       const dir = { w: 0, arrowup: 0, d: 1, arrowright: 1, s: 2, arrowdown: 2, a: 3, arrowleft: 3 }[k];
-      if (dir != null) { e.preventDefault(); if (!e.repeat || !game.ui.auto) press(game, dir); return; }
+      if (dir != null) { e.preventDefault(); if (!e.repeat || !auto(game)) press(game, dir, e.repeat); return; }
       const map = { f: () => interact(game), ' ': () => interact(game), x: () => search(game), c: () => camp(game), h: () => toggleSneak(game), m: () => game.openOverlay('map'), r: () => toggleAuto(game), v: () => Bits.toggleCleanMap(game), escape: () => { stopWalk(game); if (game.ui.prompt && !locked(game)) { game.ui.prompt = null; game.render(); } } };
       if (map[k]) { e.preventDefault(); map[k](); return; }
       const n = Number(k);
@@ -623,5 +640,5 @@
     });
   }
 
-  UI.ExploreActions = { step, walkTo, interact, search, viewShape, press, toggleAuto };
+  UI.ExploreActions = { TRAIL, step, walkTo, interact, search, viewShape, press, toggleAuto };
 })(globalThis.BBB);

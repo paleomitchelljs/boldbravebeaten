@@ -174,7 +174,8 @@
   }
 
   // A place's seen squares ({"x,y": 1}, thousands of keys outdoors) go into a save as a bitset: {w, h, b: base64},
-  // a square a bit, row by row (3 MB of keys to 50 KB once the land is walked).
+  // a square a bit, row by row (3 MB of keys to 50 KB once the land is walked). A place seen whole (`allSeen`: every open
+  // place) is only its size, {w, h, all}: packing the regions walked froze a phone at each autosave.
   function packSeen(seen) {
     let w = 0, h = 0;
     const at = [];
@@ -191,8 +192,10 @@
     return { w, h, b: btoa(str) };
   }
   function unpackSeen(p) {
+    const seen = {};
+    if (p && p.all) { for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) seen[x + ',' + y] = 1; return seen; }
     if (!p || typeof p.b !== 'string') return p || {};
-    const str = atob(p.b), seen = {};
+    const str = atob(p.b);
     for (let n = 0; n < p.w * p.h; n++) if (str.charCodeAt(n >> 3) & (1 << (n & 7))) seen[(n % p.w) + ',' + Math.floor(n / p.w)] = 1;
     return seen;
   }
@@ -202,7 +205,10 @@
       if (k[0] === '_') return undefined;
       if (k === 'maps' && this === world && v) {
         const out = {};
-        for (const [id, ms] of Object.entries(v)) out[id] = ms && ms.seen ? Object.assign({}, ms, { seen: packSeen(ms.seen) }) : ms;
+        for (const [id, ms] of Object.entries(v)) {
+          const g = ms && ms.allSeen && G.Explore ? G.Explore.grid(id) : null;
+          out[id] = ms && ms.seen ? Object.assign({}, ms, { seen: g ? { w: g.w, h: g.h, all: 1 } : packSeen(ms.seen) }) : ms;
+        }
         return out;
       }
       return v;

@@ -85,12 +85,16 @@
   // ---- Saving ---------------------------------------------------------------------------------
   // The game saves itself only at a rest (a camp, the inn, Rest and repair), on going to another place, and when the
   // app is put away (the user, 2026-11-01: a save on every step made walking stutter on an iPhone).
-  // A crossing between open places saves once the walk pauses, not on the step (a save is tens of ms: the walk hitched
-  // at every edge).
+  // A crossing between open places saves once the walk pauses, not on the step (a save is tens of ms on a phone: the
+  // walk hitched after every edge).
+  const SAVE_PAUSE = 1500;
   let saveTimer = null;
   function saveSoon() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => { saveTimer = null; save(); }, 1500);
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      if (Game.ui.walk || Date.now() - (Game.ui.steppedAt || 0) < SAVE_PAUSE) saveSoon(); else save();
+    }, SAVE_PAUSE);
   }
 
   function save(slot) {
@@ -145,7 +149,8 @@
       const g = Explore.grid(from.place), dx = (was.world[1] - to.world[1]) * g.w, dy = (was.world[0] - to.world[0]) * g.h;
       Game.ui.mv.shift(dx, dy);
       if (Game.ui.mv.el.setAttribute) Game.ui.mv.el.setAttribute('aria-label', `Map of ${to.name}`);
-      Game.ui.trail = (Game.ui.trail || []).map((t) => ({ x: t.x + dx, y: t.y + dy })); Game.ui.trailAt = w.place;
+      // The square just left heads the line: the first follower steps onto it, as on any step.
+      Game.ui.trail = [from].concat(Game.ui.trail || []).slice(0, UI.ExploreActions.TRAIL).map((t) => ({ x: t.x + dx, y: t.y + dy })); Game.ui.trailAt = w.place;
       Game.ui.prompt = null;
       render();
     } else go('explore');

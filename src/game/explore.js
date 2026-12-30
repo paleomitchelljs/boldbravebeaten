@@ -310,7 +310,9 @@
       const nx = at.x + DIRS[d][0], ny = at.y + DIRS[d][1];
       if (!cell(world, nx, ny).solid && cell(world, nx, ny).kind !== 'wall') { dir = d; break; }
     }
-    world.explore = { x: at.x, y: at.y, dir, sneak: false, clock: world.minutes, danger: 0 };
+    // From one open-world place into the next is one walk: the way the party faces and its sneaking go on.
+    const was = from && p.world && (places()[from.place] || {}).world ? world.explore : null;
+    world.explore = { x: at.x, y: at.y, dir: was ? was.dir : dir, sneak: was ? was.sneak : false, clock: world.minutes, danger: 0 };
     if (!W.mapState(world, placeId).visited) { W.mapState(world, placeId).visited = true; W.logLine(world, `You enter ${p.name}.${p.blurb ? ' ' + p.blurb : ''}`, 'info'); }
     markSeen(world);
   }

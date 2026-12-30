@@ -22,14 +22,17 @@ test('ui: crossing into the next open-world place keeps the view; the party and 
   Game.go('explore');
   const mv = Game.ui.mv;
   Game.ui.trail = [{ x: g.w - 2, y }, { x: g.w - 3, y }];
+  w.explore.dir = 1; w.explore.sneak = true;
   const def = g.legend[g.rows[y][g.w - 1]];
   Game.error = null;
   Game.takeStairs(def, { cross: true });
   assert.equal(Game.error, null);
   assert.notEqual(w.place, 'bz_7_2');
   assert.equal(Game.ui.mv, mv, 'the same view');
-  assert.deepEqual(Game.ui.trail, [{ x: -2, y }, { x: -3, y }], 'the trail one place west');
+  assert.deepEqual(Game.ui.trail, [{ x: -1, y }, { x: -2, y }, { x: -3, y }], 'the square just left, then the trail, one place west');
   assert.equal(w.explore.x, 0);
+  assert.equal(w.explore.dir, 1, 'still facing east');
+  assert.equal(w.explore.sneak, true, 'still sneaking');
 });
 
 test('ui: through a door into another place the line starts again (no followers at the old place\'s squares)', () => {

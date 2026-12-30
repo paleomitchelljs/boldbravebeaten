@@ -32,7 +32,7 @@ function start() {
 test('ui: auto move off, a direction is one step', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { w, x } = start();
-  Game.ui.auto = false;
+  Game.world.settings.autoMove = false;
   A.press(Game, 1);
   wait(t, 2000);
   assert.equal(w.explore.x, x + 1);
@@ -41,9 +41,9 @@ test('ui: auto move off, a direction is one step', (t) => {
 test('ui: auto move on, a direction walks on until turned off', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { w, x } = start();
-  Game.ui.auto = false;
+  Game.world.settings.autoMove = false;
   A.toggleAuto(Game);
-  assert.equal(Game.ui.auto, true);
+  assert.equal(w.settings.autoMove, true);
   A.press(Game, 1);
   wait(t, 1000);
   const walked = w.explore.x - x;
@@ -58,7 +58,7 @@ test('ui: auto move on, a direction walks on until turned off', (t) => {
 test('ui: auto move, another direction changes the walk', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { w, x } = start();
-  Game.ui.auto = true;
+  Game.world.settings.autoMove = true;
   A.press(Game, 1);
   wait(t, 500);
   const east = w.explore.x;
@@ -66,6 +66,55 @@ test('ui: auto move, another direction changes the walk', (t) => {
   A.press(Game, 3);
   wait(t, 500);
   assert.ok(w.explore.x < east, 'walking west now');
-  Game.ui.auto = false;
+  Game.world.settings.autoMove = false;
   wait(t, 1000);
+});
+
+// Six squares short of an open east edge, the way across clear on both sides.
+function nearEdge() {
+  Rand.seed(5);
+  Game.newGame(World.presetParty());
+  const w = Game.world;
+  w.peaceful = true;
+  const clear = (id, x, y) => { const g = Explore.grid(id), ch = g.rows[y][x], gr = Explore.groundOf(ch); return gr ? gr.walk !== false && !gr.wall : !!Explore.edgeWay(id, x, y); };
+  for (const [id, p] of Object.entries(B.Content.world.places)) {
+    if (!p.open || !p.world || !p.map) continue;
+    const g = Explore.grid(id);
+    for (let y = 3; y < g.h - 3; y++) {
+      const way = Explore.edgeWay(id, g.w - 1, y);
+      if (!way || way.dx !== 1) continue;
+      const to = g.legend[g.rows[y][g.w - 1]].to;
+      if ([0, 1, 2, 3, 4, 5, 6, 7].every((k) => clear(id, g.w - 1 - k, y) && clear(to, k, y))) { Explore.enter(w, id, { x: g.w - 4, y }); Game.go('explore'); return { w, id, to }; }
+    }
+  }
+  throw new Error('no open edge');
+}
+
+test('ui: auto move walks on over the edge into the next place', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const { w, to } = nearEdge();
+  w.settings.autoMove = true;
+  A.press(Game, 1);
+  wait(t, 1500);
+  assert.equal(w.place, to);
+  assert.ok(w.explore.x >= 2, `walked on to ${w.explore.x}`);
+  assert.ok(Game.ui.walk, 'still walking');
+  A.toggleAuto(Game);
+  assert.equal(Game.ui.walk, null);
+  Game.save();   // the crossing's save, before its timer outlives this test's clock
+});
+
+test('ui: a held key steps at the walking pace, and a quick second press waits for the step under way', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const { w, x } = start();
+  A.press(Game, 1);
+  for (let i = 0; i < 33; i++) { t.mock.timers.tick(30); A.press(Game, 1, true); }
+  const held = w.explore.x - x;
+  assert.ok(held >= 4 && held <= 5, `${held} squares in a second`);
+  wait(t, 1000);
+  assert.equal(w.explore.x - x, held, 'let go, it stops');
+  A.press(Game, 1); A.press(Game, 1);
+  assert.equal(w.explore.x - x, held + 1, 'the second waits');
+  wait(t, 300);
+  assert.equal(w.explore.x - x, held + 2, 'then is taken');
 });

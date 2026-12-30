@@ -99,3 +99,15 @@ test('save: a version-8 save (rounds and AP) comes onto the clock: a fight in pr
   assert.deepEqual(c2.status.conds[0].beats, 2);
   assert.equal(c2.status.windUp, undefined);
 });
+
+test('save: a place seen whole is saved as its size, a dungeon as the squares seen', () => {
+  const w = fresh();
+  const open = Object.entries(B.Content.world.places).find(([, p]) => p.open && p.world && p.map)[0];
+  B.Explore.enter(w, open, '<');
+  B.Explore.enter(w, 'temple_maze', '<');
+  const json = JSON.parse(Save.serialize(w)).world.maps;
+  assert.deepEqual(Object.keys(json[open].seen).sort(), ['all', 'h', 'w']);
+  assert.equal(typeof json.temple_maze.seen.b, 'string');
+  const back = Save.deserialize(Save.serialize(w));
+  for (const id of [open, 'temple_maze']) assert.deepEqual(back.maps[id].seen, w.maps[id].seen, id);
+});
