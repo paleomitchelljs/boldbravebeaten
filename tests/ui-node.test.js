@@ -36,7 +36,7 @@ test('ui: title, the heroes\' portraits, editing the chosen, and a new game', ()
   Game.draft = null;
   show('heroes');
   const all = World.heroes();
-  assert.equal(all.length, 8, 'the four presets and the four recruits');
+  assert.equal(all.length, 11, 'the four presets and the seven recruits');
   for (const hero of all) assert.match(text(), new RegExp(hero.name));
   // Pick seven: the seventh is refused (a party is 1 to 6).
   const card = (id) => fake.doc.querySelector(`[data-hero=${id}]`);

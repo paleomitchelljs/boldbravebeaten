@@ -13,7 +13,7 @@ Character sprites wanted, and what stands in now. PixelLab rules and budget: `PI
 ## Rule (the user, 2026-12-07)
 - Hero art is one hero's own. No NPC, citizen, foe or monster wears it; no two heroes share it.
 - Hero art: `data/art.yaml` entries with `hero: <name>` (tevax, beren, cyrus, lorc, krump, spawnee, gowra, jabiku,
-  arvir, crusader, dragonborn-blue, orc-warrior, aela, kaladin, dovahkiin, kregon, sorkvild, vivec-alt, thysgnon).
+  arvir, crusader, dragonborn-blue, orc-warrior, aela, kaladin, dovahkiin, kregon, sorkvild, vivec-alt, thysgnon, kalazar, ishicktisha, kreshina).
   `tools/validate.js` fails on a breach.
 - The exceptions are the heroes themselves as NPCs (`arvir_npc`, `jabiku_dig`: same name).
 - A placeholder is a generic base: species art (`lizardfolk-warrior-tan`, `froglok-plain`, `sarnak-figure`, `goblin`,
@@ -76,10 +76,6 @@ ranking: 6 western townsfolk, 6 recurring monsters; ledger). `tools/bestiary.js`
 | archive | Giant constrictor | giant snake (was `snake` sheet) | stock |
 | archive | Giant rat | giant rat (was `rat` sheet) | stock |
 | archive | ~~Ogre~~ `ogre` (the user's figure, 2026-12-30) | ogre (was `ogre` sheet, cut off) | `hill-giant` small |
-
-## New heroes (the user, 2026-12-30)
-Kalazar Kavachi (`bc262598-9d42-4c3b-ad8f-a127f094bf1f`), Ishicktisha (`c2869a95-28fb-466c-a57b-d47ebcd7cf20`), Kreshina (`e7cc1aa6-1240-4d20-9001-2fdd7728d2e3`): 64 px, 8 views,
-no clips. Playable, companions of Beren the Bold. Not pulled or wired: ISSUES P30.
 
 ## For the user to make (ISSUES P9)
 | Plan | Who | Want | Stand-in |

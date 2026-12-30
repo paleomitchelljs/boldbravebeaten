@@ -56,6 +56,7 @@
 - Art helpers: `tools/seatint.py CUT OUT` (the sea's tint sheet over the moving lake water, from a cut sheet; `--soft OUT`: a stepped tint a whole square wide, for the sea, shoals and reeds), `tools/wallsheet.py` (city wall sheets), `tools/cutsheet.py`, `plaingrounds.py`, `grade.py`, `reground.py`, `squarewalls.js`, `labyrinth.js`,
   `pixellab-pull.js`.
 - `node tools/pixellab-pull.js [--dir=FOLDER] [Name...]`: PixelLab characters (default `art/characters/pixellab/`; `--dir=assets/voxmachina/sprites` the book sprites). `node assets/voxmachina/make.js`: that set's launcher.
+- `~/.venvs/worldsim/bin/python tools/breathe.py FOLDER:ROW...`: a breathing idle ×8 from a figure's standing views, free (ROW: its belt).
 
 ## Sims (results to `sim/FINDINGS.md`; tuning party = 3)
 - `node tools/tiers.js` (M per monster; `--enc place/id`).

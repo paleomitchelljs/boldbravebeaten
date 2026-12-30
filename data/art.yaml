@@ -95,6 +95,55 @@ cyrus:
   thrust: {anim: Thrust2, frames: 7}
   death: {anim: Death, frames: 7, dirs: [south]}
   party: true
+# Beren the Bold's companions (the user's figures, 2026-12-30). All 8 directions drawn, so a blade never changes hands. Breathe is
+# made from the standing views (tools/breathe.py: run it again after a re-pull).
+kalazar:
+  hero: Kalazar Kavachi
+  type: pixellab
+  dir: art/characters/pixellab/Kalazar/Idle
+  name: Kalazar Kavachi
+  size: 64
+  box: [4, 2, 56, 62]
+  height: 1.4
+  walk: Gait
+  walkFrames: 8
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  idle: {anim: Breathe, frames: 5, pingpong: true}
+  attack: {anim: Strike, frames: 7}
+  death: {anim: Death, frames: 7, dirs: [south]}
+  party: true
+ishicktisha:
+  hero: Ishicktisha
+  type: pixellab
+  dir: art/characters/pixellab/Ishicktisha/Idle
+  name: Ishicktisha
+  size: 64
+  box: [5, 3, 57, 60]
+  height: 1.5
+  walk: Slither
+  walkFrames: 8
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  idle: {anim: Breathe, frames: 5, pingpong: true}
+  # North-west plays north-east mirrored: seen from there the sword arm is hidden.
+  attack: {anim: Strike, frames: 7, dirs: [east, south-east, south, south-west, west, north, north-east]}
+  death: {anim: Collapse, frames: 9, dirs: [south]}
+  party: true
+kreshina:
+  hero: Kreshina
+  type: pixellab
+  dir: art/characters/pixellab/Kreshina/Idle
+  name: Kreshina
+  size: 64
+  box: [4, 2, 60, 62]
+  height: 1.45
+  walk: Glide
+  walkFrames: 8
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  idle: {anim: Breathe, frames: 5, pingpong: true}
+  attack: {anim: Strike, frames: 7}
+  # Eight of the nine frames: in the last the head comes up again.
+  death: {anim: Collapse, frames: 8, dirs: [south]}
+  party: true
 lorc:
   hero: Lorc
   type: pixellab

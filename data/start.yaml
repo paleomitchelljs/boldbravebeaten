@@ -174,6 +174,55 @@ recruits:
     spells: [fire_bolt, fireball, kindle, ward_fire]
     look: {sprite: "art:spawnee"}
 
+  # Beren the Bold's companions (the user, 2026-12-30; from the stories). They wait where he does (`pool`). Built from their figures:
+  # nothing of the stories is written down here yet, so the lines are plain ones to replace.
+  # Kalazar: a hooded lizardfolk swordsman. Out of sight first, then one cut from the wrong side.
+  - id: kalazar
+    name: Kalazar Kavachi
+    blurb: "Hood up, gold-hilted cutlass. Out of sight, then behind you."
+    pool: true
+    pitch: "Beren goes in by the front and they all look at him. I go round. It has worked so far."
+    kit: sword
+    level: 1
+    attrs: {STR: 5, CON: 5, DEX: 7, SPD: 6, INT: 4, WIL: 5, WIS: 5, CHA: 3}
+    armorItem: {armor: leather}
+    weaponItems: [{weapon: shortsword, material: steel, name: Cutlass}, {weapon: dagger}]
+    shieldItem: null
+    skills: [{melee: 4, stealth: 4, evasion: 2}, {melee: 6, stealth: 5, evasion: 3}, {melee: 7, perception: 3, stealth: 7, evasion: 5}, {anticipation: 4, melee: 9}, {stealth: 9, evasion: 7, armor: 3}]
+    feats: [vanish, backstab, light_touch, ambusher, quickness, shadow_step, precision, riposte, ambusher, precision, quick_parry, light_touch, agility, quick_dodge]
+    look: {sprite: "art:kalazar"}
+  # Ishicktisha: a python, and a wrestler. Takes hold, puts them down and pins them; the short sword works in the clinch.
+  - id: ishicktisha
+    name: Ishicktisha
+    blurb: "A python as broad as a door. Takes hold and doesn't let go."
+    pool: true
+    pitch: "I hold them. That's most of it. If you have someone with a knife, bring them along."
+    kit: sword
+    level: 1
+    attrs: {STR: 8, CON: 7, DEX: 5, SPD: 5, INT: 3, WIL: 5, WIS: 4, CHA: 3}
+    armorItem: {armor: leather}
+    weaponItems: [{weapon: shortsword, material: steel}, {weapon: dagger}]
+    shieldItem: null
+    skills: [{athletics: 5, melee: 4, armor: 1}, {athletics: 7, melee: 6, armor: 2}, {athletics: 9, melee: 7, evasion: 3}, {athletics: 10, melee: 9}, {armor: 5, evasion: 5, perception: 3, intimidation: 5}]
+    feats: [pin, brawlers_wind, trip, strength, joint_lock, toughness, human_shield, iron_grip, dogpile, brawlers_wind, strength, toughness, light_armor_training, heavy_weapon_training]
+    look: {sprite: "art:ishicktisha"}
+  # Kreshina: a vine snake, a dagger in each hand. In close and never still; Coup de Grâce goes through the armor of anyone
+  # Ishicktisha has pinned.
+  - id: kreshina
+    name: Kreshina
+    blurb: "A slim green vine snake, a curved dagger in each hand. Quick, and close."
+    pool: true
+    pitch: "Ishicktisha holds them still and I find the gap. We're better as a pair, but I'll come alone if that's all you have room for."
+    kit: rapier
+    level: 1
+    attrs: {STR: 4, CON: 4, DEX: 8, SPD: 8, INT: 4, WIL: 4, WIS: 4, CHA: 4}
+    armorItem: {armor: leather}
+    weaponItems: [{weapon: dagger, material: steel}, {weapon: parryingDagger}]
+    shieldItem: null
+    skills: [{melee: 5, evasion: 4, anticipation: 1}, {melee: 6, evasion: 5, anticipation: 3}, {melee: 7, evasion: 7, anticipation: 5}, {melee: 9, stealth: 3}, {evasion: 9, anticipation: 6, perception: 3, athletics: 4, stealth: 5}]
+    feats: [quick_thrust, offhand_dagger, precision, coup_de_grace, precision, quickness, find_the_gap, quick_thrust, fleet_foot, slip_through, quick_dodge, lunge, quick_thrust, agility]
+    look: {sprite: "art:kreshina"}
+
 # Trial starts (title screen): a small or one-person party for trying out art and movement. `look` is the character's
 # look (sprite: "art:<key>" draws data/art.yaml art); `go` travels there at once (a place and its arrival square).
 trials:

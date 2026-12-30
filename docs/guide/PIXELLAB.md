@@ -60,6 +60,7 @@ Allowance 10,000 a cycle. Last reset 2026-12-24, next 2027-01-24. The open budge
 | 2026-12-30 | Ogre made by the user (not logged: by the balance) | 10 | 8590 |
 | 2026-12-30 | Ogre animated (the user; ledger) | 26 | 8564 |
 | 2026-12-30 | Vox Machina book: Grog's cheerful faces (56 of its 100) | 1 | 8563 |
+| 2026-12-30 | Beren's three companions animated (the user; ledger) | 62 | 8501 |
 
 **Open budget (the user, 2026-11-30):** in order: (1) all needed world tiles; (2) animate needed sprites (ledger);
 (3) list sprites for the user to generate, then animate them; (4) animate the White. Step 1 estimate ≈ 270: city walls
