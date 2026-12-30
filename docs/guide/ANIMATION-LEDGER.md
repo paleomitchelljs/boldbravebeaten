@@ -565,3 +565,18 @@ Lesson: check the rotation bbox for a bottom edge row before animating (`bestiar
 
 ## Vox Machina book sprites (the user, 2026-12-30)
 Not game art, not in `art.yaml`. 8 characters, standing only, 75 generations: `assets/voxmachina/README.md`.
+
+## Ogre (the user, 2026-12-30: "animate this ogre sprite for use in the game", and for the book's scenes)
+The user's figure (`Ogre`, 80 px). All 8 directions, no mirrors: the maul stays in the right hand. Balance 8590 → 8564 (26).
+
+| Clip | How | Notes | Gens |
+|---|---|---|---|
+| `Strike` ×8 | v3, 6 frames | N grew a gold mace, W ended behind the neck, NE and NW never landed: re-rolled with `direction_prompts` (where the club goes in the picture). By hand: SW frame 5 dust, NW frame 6 handle | 8 + 4 |
+| `Gait` ×8 | `template_action: walking` (pixminimax, 8 frames) | both legs step, maul kept; a few tusk-coloured specks mended by hand | 8 |
+| v3 walk S, E | v3, 6 frames | S stepped with one leg only: deleted | 2 |
+| `Death` S | v3, 8 frames | good | 2 |
+| `Hurt` W | v3, 6 frames | book scene 1.22; the game has no hurt clip | 1 |
+| `Breathe` ×8 | v3 S flashed red eyes: replaced by the standing views with belly and up raised 1 px, made by hand | free after the first | 1 |
+
+Hand fixes saved back to PixelLab (`save_to_asset`): a re-pull keeps them.
+Lesson: `template_action: walking` beats a v3 walk for a figure holding something at 80 px, same price (1 a direction).

@@ -119,3 +119,4 @@ standing views only; none of these has an idle animation yet.
 | Ice_Goblin | `ice-goblin` | ab228893-f7ac-43ff-a155-08d2bd252467 | 48 | idle ×8, walk ×5, thrust ×5, death (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
 | Frost_Beast | `frost-beast` | ab0ba398-bb12-46ed-8c1a-0cd3e78a0862 | 64 | idle ×8, walk ×5, bite ×5, death (Pro Flash, dog) (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
 | Salt_Crab | `salt-crab` | af4f245f-f360-45e8-b7f0-f64b4a72a16f | 64 | idle ×8, walk ×5, pinch ×5 (Pro Flash, custom; death unused) (2026-12-11, Claude: SPRITES.md rows 1-2) | — |
+| Ogre | `ogre` | 83cd6a29-586b-4658-a34b-0fd1cd4e1488 | 80 | walk ×8 (`Gait`), smash ×8, breathing ×8 (made from the standing views), death; `Hurt` west (book scenes only) (2026-12-30: the user's figure, Claude's clips) | — |

@@ -41,7 +41,7 @@ first look, redone: 16. **55** in all (2 a scene; 8655 to 8600). `scenes/art/<nu
 | Backdrops, one per place | 10 | gate, city, street, tavern, tavern close, study, pits, quarry edge, quarry, smashed wall |
 | Props sheet | 1 | |
 | Naga | 3 | alive; dead in a heap; its last raised head hung limp |
-| Extras (`extras.py`) | 5 | three sheets of plain dwarves; the game's own ogre in 3 poses; low-res bear and eagle |
+| Extras (`extras.py`) | 5 | three sheets of plain dwarves; a hill-giant ogre in 3 poses (replaced 2026-12-30, below); low-res bear and eagle |
 | Scanlan without the beard | 3 | big front view, 12 small poses on one sheet, 8 standing views |
 | Hero poses (`edit_image_pixen` on a grid of our own sprites) | 5 | 2 to 6 poses each |
 | Close-up heroes (the same, on doubled sprites) | 6 | |
@@ -52,7 +52,8 @@ first look, redone: 16. **55** in all (2 a scene; 8655 to 8600). `scenes/art/<nu
 ### Rulings (the user, 2026-12-30)
 - Vox Machina and the big bosses carry the most detail; nobody else is finer than they are. Dwarves, guards, ogres, Keyleth's animals:
   low resolution, plain calm faces, no caricature, few generations.
-- Ogres are the game's ogre (Hill Giant with its tint). The game's townspeople are not a base for anyone.
+- Ogres are the game's ogre: the user's own figure, `art/characters/pixellab/Ogre` (the hill giant didn't fit). 1.19 its death (frame 5), 1.20 its smash (S, 3), 1.22 its stagger
+  (`Hurt` W, 6); its clips are on the game's ledger, not this budget. The game's townspeople are not a base for anyone.
 - A dead body has a real death pose (collapsed) or is left out: never a standing sprite turned on its side.
 - Scanlan has no beard.
 

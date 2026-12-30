@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: 3032c413
+Last updated at commit: PENDING
 
 **First, every session:** `git fetch`; if `origin/main` is ahead, merge it before any work (cloud and local sessions share `main`). Push at
 the end; if the push fails, tell the user in the first line of the reply.
@@ -18,15 +18,16 @@ After every push: update the track `BUILD.md` and `docs/ISSUES.md`, set this lin
 | `docs/guide/TOOLS.md` | Commands, pipelines |
 
 ## Next step (in order; none waits on the user)
-1. Art (`docs/world/ART-PLAN.md` §4; 1305 of the 2500 left, but the stop at balance 7500 leaves 1100): ice doors and the drain (ISSUES F-EQ4, F-EQ3), F22, then
+1. Art (`docs/world/ART-PLAN.md` §4; 1305 of the 2500 left, but the stop at balance 7500 leaves 1064): ice doors and the drain (ISSUES F-EQ4, F-EQ3), F22, then
    F12 set by set, F11.
 2. Night on the overworld (ISSUES N11, free): `requires` read on standing monsters, night groups in the wandering tables.
 3. World BUILD 5.3: quests on the built places (`node tools/flags.js`: set-never-read flags are the hooks; plans' "Not built" lists). With it,
    from the 2026-12-21 review, in voice: quest completions (peaceful ends for the lake fortress and the goblin king, closing scenes for
    Asmshara, Xalgoz, the Red).
 4. Cold leftovers: warm food and fire as warmth, cold-resist on monsters (`dungeons/ice_fortress.md`).
-5. ISSUES §3: F23 (README), F24, F15 (30 town records, content from the bible), F20 (watch moving water).
-6. The bible (local) to match rulings of 2026-12-26: Moon Night dropped; no day or night in dungeons (`dungeons_dead.md`, `part4.md`,
+5. Place the ogre, trolls and hill giants (ISSUES N12): by region and tier, in the hills and mountains first.
+6. ISSUES §3: F23 (README), F24, F15 (30 town records, content from the bible), F20 (watch moving water).
+7. The bible (local) to match rulings of 2026-12-26: Moon Night dropped; no day or night in dungeons (`dungeons_dead.md`, `part4.md`,
    `art_raw.md`). Ask before editing it: it has no git history.
 
 ## Waits on the user
@@ -60,4 +61,4 @@ Links: world 5.3 = melee 10 re-tune = magic 5.2 loot. Melee 5 (morale, XP, objec
 - Action bar mockup (the draft, now built): https://claude.ai/artifact/JnvPyJcoAHt4UGyH6zxbka (source `assets/wip/actionbar/action-bar.html`; `docs/melee/ACTION-BAR.md`).
 - World preview: https://claude.ai/artifact/PndLzWQm8YhdDx1c34ev1z (`tools/worldpage.js`; older than the 2026-12-26 towns).
 - Art pilot review (2026-12-23, on the old ground: out of date): https://claude.ai/artifact/Mspr17iCB7WHVPvLJHsaea.
-- PixelLab balance 8600 (2026-12-30; refill 2027-01-24); ledger `docs/guide/ANIMATION-LEDGER.md`.
+- PixelLab balance 8564 (2026-12-30; refill 2027-01-24); ledger `docs/guide/ANIMATION-LEDGER.md`.

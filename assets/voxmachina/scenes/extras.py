@@ -1,5 +1,5 @@
 # Everyone but the heroes, on the heroes' pixel grid and simpler than them: dwarves (dwA, dwB, dwC), the game's own ogre
-# (gOgre, from Hill_Giant with the game's tint) and small animals (gBeasts), doubled with clean edges. Also Scanlan's poses.
+# (art/characters/pixellab/Ogre: frames of its smash, death and stagger) and small animals (gBeasts), doubled with clean edges. Also Scanlan's poses.
 #   python3 assets/voxmachina/scenes/extras.py    -> cut/x-NAME.png
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
@@ -78,7 +78,6 @@ if __name__ == '__main__':
             r, g, b, _ = p[x, y]
             if r > 90 and r > g * 1.9 and (y < 21 or 13 < x < 26): p[x, y] = ((240, 178, 148) if y < 25 else (206, 140, 116)) + (255,)
     S('adra', im)
-    for k, n in enumerate(('club', 'reel', 'hurt')):
-        im = lit(alone(cell('gOgre', 84, 96, k, 0)), (1.35, 1.35, 1.3)); S('ogre-' + n, epx(im)); S('far-' + n, im)
+    for n, f in (('club', 'Strike/south/frame_003'), ('reel', 'Death/south/frame_005'), ('hurt', 'Hurt/west/frame_006')): S('ogre-' + n, epx(game('Ogre', 'Idle/animations/' + f)))
     S('bear', epx(alone(cell('gBeasts', 128, 96, 0, 0)))); S('eagle', epx(alone(cell('gBeasts', 128, 96, 1, 0))))
     for k, n in enumerate(('flute', 'sing', 'hold', 'salute', 'wipe', 'left', 'grin', 'worry', 'north', 'north2', 'walk', 'run')): S('scan-' + n, trim(cell('gScanPose', 64, 64, k % 4, k // 4)))

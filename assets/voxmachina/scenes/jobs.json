@@ -208,13 +208,6 @@
    "description": "Redraw in crisp fine pixel detail at the same size and place, keep the big grey barbarian and his raised greataxe exactly. The small green goblin wears a ragged brown shirt and dangles in the air from the axe: the back collar of its shirt is hooked on the tip of the lower axe blade, shirt pulled up tight, arms and legs hanging and kicking, surprised face with round eyes."
   }
  },
- "gOgre": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-gOgre.png",
-   "description": "The same ogre three times, keep his cap, tunic, beard and colors. Left: he stands facing the viewer and raises a big plain wooden club above his head in one hand. Middle: he is knocked off balance and spun half round, one foot off the ground, both arms flung out. Right: seen from the side facing left, he flinches and doubles over, one hand pressed to his ribs, the wooden club dropping from the other hand. Keep the small size, the few-pixel faces, the calm closed-mouth expressions, the muted colors and the dark outlines of this game sprite style. No big noses, no grins, no exaggerated faces, no symbols."
-  }
- },
  "gBeasts": {
   "tool": "edit_image_pixen",
   "args": {

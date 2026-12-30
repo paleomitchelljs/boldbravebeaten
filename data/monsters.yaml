@@ -259,11 +259,11 @@ trollChieftain:
   parts: {troll_blood: 2}
 ogre:
   name: Ogre
-  blurb: "Bigger than a troll and smarter about it. A tree-trunk club and a hand that pins a man to the ground."
+  blurb: "Bigger than a troll and smarter about it. It swings a spiked maul in one hand and pins a man to the ground with the other."
   faction: wilds
   xp: 140
   glyph: "👹"
-  sprite: {art: hill-giant, artScale: 0.8, kind: orc_warrior, scale: 1.4, tint: "#b0a080"}
+  sprite: {art: ogre, kind: orc_warrior, scale: 1.4, tint: "#b0a080"}
   loot: troll_hoard
   level: 8
   attrs: {STR: 23, CON: 10, DEX: 4, SPD: 5, INT: 3, WIL: 5, WIS: 4, CHA: 3}

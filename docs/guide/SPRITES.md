@@ -75,7 +75,7 @@ ranking: 6 western townsfolk, 6 recurring monsters; ledger). `tools/bestiary.js`
 | archive | Wyvern | wyvern (was `coatl` sheet) | stock |
 | archive | Giant constrictor | giant snake (was `snake` sheet) | stock |
 | archive | Giant rat | giant rat (was `rat` sheet) | stock |
-| archive | Ogre | ogre (was `ogre` sheet, cut off) | `hill-giant` small |
+| archive | ~~Ogre~~ `ogre` (the user's figure, 2026-12-30) | ogre (was `ogre` sheet, cut off) | `hill-giant` small |
 
 ## For the user to make (ISSUES P9)
 | Plan | Who | Want | Stand-in |

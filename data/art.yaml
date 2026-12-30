@@ -699,6 +699,20 @@ hill-giant:
   maxWidth: 2.2
   attack: {anim: Sweep, frames: 7}
   death: {anim: Death, frames: 7, dirs: [south]}
+# The user's ogre (2026-12-30), a spiked maul in his right hand in every view: all 8 directions drawn, none mirrored.
+ogre:
+  type: pixellab
+  dir: art/characters/pixellab/Ogre/Idle
+  name: Ogre
+  size: 80
+  box: [13, 5, 63, 75]
+  height: 1.85
+  walk: Gait
+  walkFrames: 8
+  walks: [east, south-east, south, south-west, west, north-west, north, north-east]
+  idle: {anim: Breathe, frames: 5, pingpong: true}
+  attack: {anim: Strike, frames: 7}
+  death: {anim: Death, frames: 9, dirs: [south]}
 lizardfolk-skeleton:
   type: pixellab
   dir: art/characters/pixellab/Lizardfolk_Skeleton/Idle
