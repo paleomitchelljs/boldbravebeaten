@@ -21,14 +21,16 @@ const anchor = () => fs.readFileSync(at('style-anchor.png')).toString('base64');
 (async () => {
 if (cmd === 'launch') {
   if (ids.start == null) { ids.start = balance(); save(); }
-  const price = (n) => { const c = cast.cast[n]; if (!c) throw new Error(`no ${n} in cast.json`); return c.bear ? flash(c.size) : v3(c.size); };
-  const more = names.reduce((s, n) => s + price(n), 0), spent = Math.max(ids.made.reduce((s, m) => s + m.cost, 0), ids.start - balance());
+  const price = (n) => { const c = cast.cast[n]; if (!c) throw new Error(`no ${n} in cast.json`); return c.ref ? 1 : c.bear ? flash(c.size) : v3(c.size); };
+  const more = names.reduce((s, n) => s + price(n), 0), spent = ids.made.reduce((s, m) => s + m.cost, 0); // by price: scenes/gen.js spends from the same balance under its own cap
   if (spent + more > cast.cap) { console.log(`${more} more would pass the cap of ${cast.cap} (spent ${spent})`); process.exit(1); }
   await Promise.all(names.map(async (n) => {
     const c = cast.cast[n];
     const r = c.bear
       ? await callAsync('create_character_pro_flash', { description: c.description, name: `VM ${n}`, template_id: 'bear', seed: ids.made.length, width: c.size, height: c.size, view: cast.view, style_image: { base64: anchor() }, style_options: { color_palette: false, outline: true, detail: true, shading: true } })
-      : await callAsync('create_character', { description: c.description, name: `VM ${n}`, mode: 'v3', size: c.size, view: cast.view, outline: 'selective outline', detail: 'high detail' });
+      : await callAsync('create_character', c.ref // a front view already drawn: kept as the south view, the rest drawn from it
+        ? { description: c.description, name: `VM ${n}`, mode: 'v3', view: cast.view, reference_image_base64: fs.readFileSync(at(c.ref)).toString('base64') }
+        : { description: c.description, name: `VM ${n}`, mode: 'v3', size: c.size, view: cast.view, outline: 'selective outline', detail: 'high detail' });
     // The bear's reply names its job first: take the character's id where it is labelled.
     const id = (new RegExp(`character_id\\W+(${UUID})`).exec(r.text) || new RegExp(`(${UUID})`).exec(r.text) || [])[1];
     console.log(`${n}: ${r.error || !id ? 'ERROR ' + r.text : id}`);

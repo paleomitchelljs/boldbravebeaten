@@ -193,5 +193,80 @@
   "name": "fixHang",
   "tool": "edit_image_pixen",
   "id": "6df829b6-8aad-48ab-94a9-1e07df168553"
+ },
+ {
+  "name": "gOgre",
+  "tool": "edit_image_pixen",
+  "id": "9e91901a-0ca0-401e-96d0-6aaf23dce0e6"
+ },
+ {
+  "name": "gNaga",
+  "tool": "create_image_pixen",
+  "id": "48e849fc-c8e7-429d-a3b7-b98955332f5b"
+ },
+ {
+  "name": "gScan",
+  "tool": "create_image_pixen",
+  "id": "55eff0f1-b08d-4377-979c-f79b9ac066fd"
+ },
+ {
+  "name": "gBeasts",
+  "tool": "edit_image_pixen",
+  "id": "6aeb9804-ce0f-475c-8768-fb9db8d29113"
+ },
+ {
+  "name": "gBalgus",
+  "tool": "edit_image_pixen",
+  "id": "e90b2de6-3ebe-4686-a1d6-da9f621c420d"
+ },
+ {
+  "name": "gNamed",
+  "tool": "edit_image_pixen",
+  "id": "52745bcc-0d54-4e2a-b9aa-04b2a583d1f4"
+ },
+ {
+  "name": "gTavern",
+  "tool": "edit_image_pixen",
+  "id": "e0b6592b-1700-4378-bb13-d61896b40d42"
+ },
+ {
+  "name": "dwA",
+  "tool": "create_image_pixen",
+  "id": "0a991f81-cfb8-4663-9a78-72bd0cea1821"
+ },
+ {
+  "name": "dwB",
+  "tool": "create_image_pixen",
+  "id": "70f89497-5ede-43a6-9d10-5e3e6d2c96c7"
+ },
+ {
+  "name": "dwC",
+  "tool": "create_image_pixen",
+  "id": "e272bf58-cb93-4ea7-a7ba-1e2188b19217"
+ },
+ {
+  "name": "gScanPose",
+  "tool": "edit_image_pixen",
+  "id": "f3450790-38c6-417b-8aac-3263c7aed7df"
+ },
+ {
+  "name": "gNagaFlat",
+  "tool": "edit_image_pixen",
+  "id": "122fa953-5070-48ff-bfe8-e99a3fac5dd8"
+ },
+ {
+  "name": "nagaDead",
+  "tool": "create_image_pixen",
+  "id": "332054cf-1c31-4643-bdda-0b25577c8552"
+ },
+ {
+  "name": "nagaFlank",
+  "tool": "create_image_pixen",
+  "id": "993d059c-af60-49a5-b99f-7b270c345254"
+ },
+ {
+  "name": "nagaDrop",
+  "tool": "edit_image_pixen",
+  "id": "5a7548bc-4a83-4b6d-9419-56354b8f698a"
  }
 ]

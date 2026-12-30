@@ -54,6 +54,9 @@ import random, colorsys
 import numpy as np
 def cut(n): return load(os.path.join(HERE, 'cut', n + '.png'))
 def x2(im): return im.resize((im.width * 2, im.height * 2), 0)
+def coarse(im):
+    """The same size on doubled pixels."""
+    s = im.resize((im.width // 2, im.height // 2), Image.LANCZOS); s.putalpha(s.getchannel('A').point(lambda a: 255 if a > 110 else 0)); return s.resize(im.size, 0)
 def lit(im, m):
     a = np.asarray(im).astype(float); a[..., :3] = np.clip(a[..., :3] * np.array(m), 0, 255); return Image.fromarray(a.astype('uint8'), 'RGBA')
 def recolour(im, moves):
@@ -79,8 +82,9 @@ BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
 def stepped(v, n):
     h, w = v.shape; return np.clip(np.floor(v * n + (np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w] - .5) * .55 + .5) / n, 0, 1)
 class Scene:
-    def __init__(s, bg, crop=None, light=(1, 1, 1)):
-        s.im = (raw(bg) if isinstance(bg, str) else bg).copy(); s.im = s.im.crop(crop) if crop else s.im; s.light = light; s.w, s.h = s.im.size
+    def __init__(s, bg, crop=None, light=(1, 1, 1), close=False):
+        """close: the figures are doubled, so the backdrop goes on the same doubled pixels."""
+        s.im = (raw(bg) if isinstance(bg, str) else bg).copy(); s.im = s.im.crop(crop) if crop else s.im; s.im = coarse(s.im) if close else s.im; s.light = light; s.w, s.h = s.im.size
     def over(s, layer, at=(0, 0)):
         t = Image.new('RGBA', s.im.size); t.paste(layer, at); s.im = Image.alpha_composite(s.im, t); return s
     def shadow(s, x, y, w, k=.45):

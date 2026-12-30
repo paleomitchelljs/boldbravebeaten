@@ -25,33 +25,47 @@ View high top-down (most of the game's figures). v3, but Trinket: Pro Flash, bea
 | Vax | 88 | 83 | 5 | 4 | 10 |
 | Vex | 84 | 81 | 3 | 2 | 6 |
 | Trinket | 80 | 56 (60 side on) | 2 | 2 | 13 |
-| Scanlan | 48 | 44 | 5 | 4 | 10 |
+| Scanlan | 48 | 46 | 6 | 6 | 11 |
 | Pike | 48 | 44 | 5 | 4 | 10 |
 
-75 in all; 25 left of the 100. Vex's bow tip closed by hand in E and NE (saved back to PixelLab, so a re-pull keeps it).
+75 of the 100, and Scanlan's sixth try (1, on the scenes' budget): clean-shaven, black hair, purple vest (the user's guide picture,
+described in words, never uploaded). It was drawn large once, shrunk to 46 px and given to `create_character` v3 as its front view
+(`ref` in `cast.json`): 1 generation for all 8 views, not 2-3. Vex's bow tip closed by hand in E and NE (saved back to PixelLab, so a re-pull keeps it).
 
 ## Scenes: Book 1 trial (2026-12-30)
-The user: best drafts of as many scenes as possible for the fewest generations, up to 100. All 27 made for **39** (1.4 each;
-8655 to 8616). `scenes/art/<number>.png` (print size), `scenes/contact.jpg` (all of them).
+The user: best drafts of as many scenes as possible for the fewest generations, up to 100. First drafts of all 27: 39. The user's
+first look, redone: 16. **55** in all (2 a scene; 8655 to 8600). `scenes/art/<number>.png` (print size), `scenes/contact.jpg` (all of them).
 
 | What | Gens | Got |
 |---|---|---|
 | Backdrops, one per place | 10 | gate, city, street, tavern, tavern close, study, pits, quarry edge, quarry, smashed wall |
-| Sheets, 4 to 14 figures each | 5 | dwarves ×2, named dwarves, ogres + bear + eagle, props |
-| Naga | 1 | |
-| Hero poses (`edit_image_pixen` on a grid of our own sprites) | 7 | 2 to 6 poses each |
-| Close-up heroes (the same, on doubled sprites) | 9 | |
-| Repairs | 7 | sack, flowery barrel, lightning arrow, mouse at arm's length, limp naga heads, pat, goblin in a shirt |
+| Props sheet | 1 | |
+| Naga | 3 | alive; dead in a heap; its last raised head hung limp |
+| Extras (`extras.py`) | 5 | three sheets of plain dwarves; the game's own ogre in 3 poses; low-res bear and eagle |
+| Scanlan without the beard | 3 | big front view, 12 small poses on one sheet, 8 standing views |
+| Hero poses (`edit_image_pixen` on a grid of our own sprites) | 5 | 2 to 6 poses each |
+| Close-up heroes (the same, on doubled sprites) | 6 | |
+| Repairs | 5 | sack, flowery barrel, lightning arrow, limp naga heads, goblin in a shirt |
+| Dropped | 17 | caricature dwarves and ogres, bearded Scanlan, dwarves made from the game's townspeople, three dead nagas that looked asleep or alive |
 
 - `scenes/jobs.json` prompts, `made.json` ids, `raw/` what came back. `node assets/voxmachina/scenes/gen.js run NAME... | fetch NAME... | spent`.
-- `scenes/build.sh`: `cut.py` (sheets into pieces, hand repairs) then `scenes.py` (one function a scene), a few seconds. `sheet.py`: the contact sheet.
+### Rulings (the user, 2026-12-30)
+- Vox Machina and the big bosses carry the most detail; nobody else is finer than they are. Dwarves, guards, ogres, Keyleth's animals:
+  low resolution, plain calm faces, no caricature, few generations.
+- Ogres are the game's ogre (Hill Giant with its tint). The game's townspeople are not a base for anyone.
+- A dead body has a real death pose (collapsed) or is left out: never a standing sprite turned on its side.
+- Scanlan has no beard.
+
+### Build
+- `scenes/build.sh`: `cut.py` (sheets into pieces, hand repairs), `extras.py` (everyone but the heroes), `naga_dead.py`, then `scenes.py` (one function a scene), a few seconds. `sheet.py`: the contact sheet.
+- One pixel grid a scene: in a close-up the heroes, extras, props and backdrop are all doubled (`X`, `coarse`, `close=True`).
 - Free: shrinking a big figure to the shared scale, dyeing dwarves' hair and tunics, fog, lightning, glow, shadows, the game's goblins.
 
-Drafts short of their brief: 1.00 (Grog's axe low, not shouldered), 1.02 (Grog stands straight, not leaning in), 1.07 (the swat is
-only motion lines), 1.10 (Trinket sits calm), 1.15 (one pit, not three), 1.18 (backs to us, weapons not raised), 1.22 (Vax lunges,
+Drafts short of their brief: 1.00 (Grog's axe low, not shouldered), 1.02 (Grog stands straight, not leaning in), 1.10 (Trinket sits calm), 1.15 (one pit, not three), 1.18 (backs to us, weapons not raised), 1.22 (Vax lunges,
 does not spin), 1.24 (not seen from high up). A pose each: 1 generation, two or three to a sheet.
 
-Lessons: one idea per edit; ask for limp heads and it may add a man under them. An open hand must be asked for, or a pat is a punch.
+Lessons: "tiny two-dot eyes, no mouth visible, no expression, almost no texture" gives plain extras; ask for "dwarves" alone and
+they come back finer than the heroes and mugging. "Dead" draws a sleeping or live snake: shut the eyes by hand. One idea per edit; ask for limp heads and it may add a man under them. An open hand must be asked for, or a pat is a punch.
 A thing must already touch in the input picture: the edit does not move it. Save full colour: 256 colours turn Scanlan's purple grey.
 
 ## Prompt lessons

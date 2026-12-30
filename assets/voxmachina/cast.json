@@ -31,7 +31,8 @@
     "Scanlan": {
       "size": 48,
       "height_ft": 3.25,
-      "description": "Cheerful gnome man bard, an adult about three feet tall, small and stocky, full body from head to boots, standing and facing the viewer with a happy, charming open smile and raised eyebrows. Warm tan skin, friendly round brown eyes, big round nose the same tan as his face, short swept-back brown hair, a short neat brown beard along his jaw. A fancy purple doublet with gold trim and puffed sleeves, open at the collar, purple trousers, shiny black boots. He holds a wooden shawm, a flared wooden horn, on a strap across his chest. A flute tucked in his belt."
+      "description": "Small adult gnome man, a charming bard, clean-shaven, warm brown skin, black hair slicked back with one loose lock, long pointed black sideburns, large pointed ears, small smirk. Muted purple sleeveless vest with an open collar over a pale lilac shirt with loose puffed sleeves, black wrist cuffs, black belt with a gold buckle, dark brown baggy breeches, dark grey cuffed boots.",
+      "ref": "scenes/raw/in-scanbase.png"
     },
     "Grog": {
       "size": 128,

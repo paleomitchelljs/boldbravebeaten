@@ -7,14 +7,6 @@
    "description": "Pixel art RPG game background, high top-down three-quarter view, an empty dwarven tavern hall carved in dark stone, no people. Low heavy timber beams along the top. On the left a long wooden bar with kegs, shelves of bottles and mugs behind it. In the middle of the flagstone floor a round sunken fighting ring edged with rope and posts. Sturdy wooden tables and stools around the edges, a stone staircase at the right, iron lanterns giving smoky warm orange light, a stone hearth with a fire. Detailed, crisp pixels, dark outlines."
   }
  },
- "dwarves": {
-  "tool": "create_image_pixen",
-  "args": {
-   "width": 512,
-   "height": 512,
-   "description": "Pixel art character sprite sheet on a plain flat bright magenta background, 4 columns and 3 rows of separate full-body fantasy dwarf men and women with big beards, evenly spaced, not touching, each facing the viewer in high top-down RPG view, dark outlines. Row 1: four tavern dwarves staring in shock, ale mugs halfway to their mouths. Row 2: four cheering dwarves throwing their mugs up in the air, laughing. Row 3: two dwarf gate guards in dark crimson and brass chest plates with a long scar carved across the front, holding halberds; a dwarf miner with a pickaxe running in fear; a dwarf barmaid with braided red hair and a towel over one arm."
-  }
- },
  "city": {
   "tool": "create_image_pixen",
   "args": {
@@ -37,22 +29,6 @@
    "width": 624,
    "height": 416,
    "description": "Pixel art RPG game background, high top-down three-quarter view, the floor of a deep underground dwarven stone quarry in a cavern. Wide empty floor of dark grey stone dust in the middle. At the back a tall cut rock wall in blocky ledges with one big black tunnel mouth framed in timber. A sloping stone walkway comes down along the left side. Wooden scaffolds, mine carts on rails, piles of cut stone blocks at the edges, glowing crimson crystals in the rock giving red light. No people. Detailed, crisp pixels, dark outlines."
-  }
- },
- "named": {
-  "tool": "create_image_pixen",
-  "args": {
-   "width": 512,
-   "height": 512,
-   "description": "Pixel art character sprite sheet on a plain flat bright cyan background without shadows, 3 columns and 3 rows of separate drawings, evenly spaced, not touching, high top-down RPG view, dark outlines. All are the same huge muscular old dwarf brawler with a wild grey-black beard, bald head, broken nose, arms like tree trunks, brown leather vest, except the last two. Row 1: he sleeps face down with his head and arms flopped on a wooden table; he sits behind a wooden table with big arms crossed, glaring; he sits peering into a metal cup held in his hand. Row 2: he stands grinning wickedly with one fist gripping the air beside him; he is doubled over laughing holding his belly; he stands rubbing his chin and grinning. Row 3: a brown-bearded dwarf storyteller with both hands raised as hooked claws, spooky face; a stern rich dwarf lord with a neat black beard and dark red robe sitting behind a heavy desk drinking from a golden goblet; a red-bearded dwarf guard in a dark crimson and brass chest plate biting a gold coin."
-  }
- },
- "monsters": {
-  "tool": "create_image_pixen",
-  "args": {
-   "width": 512,
-   "height": 512,
-   "description": "Pixel art sprite sheet on a plain flat bright cyan background without shadows, 2 columns and 2 rows of separate drawings, evenly spaced, not touching, high top-down RPG view, dark outlines. Top left: a huge fat ugly ogre with yellow-brown skin and a hide loincloth, roaring and raising a big wooden club. Top right: the same ogre knocked half round, staggering backwards in surprise. Bottom left: a giant shaggy brown bear without armor, completely upside down in the middle of a happy cartwheel, front paws on the ground, back legs in the air. Bottom right: a big brown eagle with green eyes flying with wide spread wings, seen from the side."
   }
  },
  "naga": {
@@ -78,13 +54,6 @@
    "description": "Change only the poses, keep each character's face, clothes, colors and size. Top left woman with the blue feathers: drawing her longbow fully, aiming an arrow to the right, bow held out in front, calm face. Top right man in the grey-green cloak: lunging fast to the right, cloak flying, a dagger thrust forward in each hand. Bottom left man in the grey-green cloak: right arm stretched straight out to the left holding a dagger by the blade, face shocked and alarmed. Bottom right woman with the blue feathers: running to the left with one open hand stretched out, shouting, no bow."
   }
  },
- "poseC": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-poseC.png",
-   "description": "Change only the poses, keep each character's face, clothes, colors and size. Six poses of the same little gnome bard in purple. Top left: playing a flute held to his mouth, facing left, innocent. Top middle: singing with mouth wide open, one arm thrown out to the right with open hand. Top right: both arms stretched out in front of him cupping his hands, face screwed up in disgust. Bottom left: one hand on his heart, looking up, saluting. Bottom middle: looking up hopefully with big eyes, hands clasped together. Bottom right: arms spread wide, big happy grin, playing to a crowd."
-  }
- },
  "poseD": {
   "tool": "edit_image_pixen",
   "args": {
@@ -97,13 +66,6 @@
   "args": {
    "image_base64": "@raw/in-poseE.png",
    "description": "Change only the poses, keep each character's face, clothes, colors and size. Two poses of the same huge grey-skinned bald barbarian. Left: no axe, stooping low with hunched shoulders and bent neck and knees as if under a low ceiling, glaring from side to side, fists clenched. Right: roaring with mouth wide open, swinging his greataxe in a huge sideways circle with both hands, body twisted."
-  }
- },
- "poseG": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-poseG.png",
-   "description": "Change only the poses, keep each character's face, clothes, colors and size. Two poses of the same huge grey-skinned bald barbarian. Left: no axe, shocked face with wide eyes and round open mouth, crouching and jamming a big wooden barrel with gold trim into a small brown cloth sack that is stretched around its end. Right: no axe, smiling, holding a big wooden barrel with gold trim in both arms against his chest."
   }
  },
  "poseF": {
@@ -175,40 +137,11 @@
    "description": "Redraw in crisp fine detail at exactly the same size and place, keep each character's face, hair, clothes and colors. Left red-haired druid woman: snatching both hands back to her chest, eyes wide. Right woman with the blue feathers: hands clasped together, a much too big forced smile showing her teeth."
   }
  },
- "bigC": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-bigC.png",
-   "description": "Redraw in crisp fine detail at exactly the same size and place, keep each character's face, hair, clothes and colors. The bald bearded dwarf on the right has grabbed the wrist of the man on the left with his big fist and turns his face to him with a huge wicked grin. The man in the grey-green cloak holds a dagger in the grabbed hand, his face alarmed, mouth open, leaning back."
-  }
- },
  "bigD": {
   "tool": "edit_image_pixen",
   "args": {
    "image_base64": "@raw/in-bigD.png",
    "description": "Redraw in crisp fine detail at exactly the same size and place, keep each character's face, hair, clothes and colors. The huge grey-skinned bald barbarian has no axe. He leans forward with his hands on his knees, squinting suspiciously with one eye almost shut, head tilted."
-  }
- },
- "bigE": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-bigE.png",
-   "description": "Redraw in crisp fine detail at exactly the same size and place, keep each character's face, hair, clothes and colors. Left woman with the blue feathers: holds a tiny brown mouse wearing tiny armor in her two cupped hands in front of her chest and looks down at it with pure love, blushing, eyes shining. Middle gnome in purple: wiping his hands on his shirt, disgusted face. Right gnome in purple: plays a flute held to his mouth, facing right, innocent."
-  }
- },
- "bigF": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-bigF.png",
-   "description": "Redraw in crisp fine detail at exactly the same size and place, keep each character's face, hair, clothes and colors. Left gnome in purple looks up hopefully at the dwarf beside him. Right brown-bearded dwarf smiles kindly and pats the gnome on the shoulder with one hand, no claws."
-  }
- },
- "dwarves2": {
-  "tool": "create_image_pixen",
-  "args": {
-   "width": 512,
-   "height": 512,
-   "description": "Pixel art character sprite sheet on a plain flat bright cyan background without shadows, 4 columns and 3 rows of separate full-body fantasy dwarves, evenly spaced, not touching, high top-down RPG view, dark outlines, each with different hair color (black, grey, blond, brown, white) and differently colored tunics (brown, mustard, purple, rust, blue). Row 1: four tavern dwarves seen from behind, backs to the viewer, holding up mugs. Row 2: four tavern dwarves in side view facing right: one staring with his mug halfway to his mouth, one poking forward with a finger, one laughing and slapping his knee, one leaning forward to look. Row 3: two dwarf miners with helmets running toward the viewer in terror, one dwarf miner limping toward the viewer, one nervous dwarf guard swallowing hard and looking sideways."
   }
  },
  "edge": {
@@ -261,13 +194,6 @@
    "description": "Redraw in crisp fine pixel detail at the same size and place, keep the character's face, hair, clothes and colors. The woman with the blue feathers draws her longbow fully, facing right. The arrow and her fingers crackle with thin bright blue-white lightning, small sparks; the blue light shines on her face and chest."
   }
  },
- "fixCatch": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-fixCatch.png",
-   "description": "Redraw in crisp fine pixel detail at the same size and place, keep the character's face, hair, clothes and colors. The small bearded gnome in purple faces left and stretches both arms straight out to the left, holding a tiny brown mouse in tiny steel armor as far away from himself as possible between two fingertips, face screwed up in disgust, head turned away."
-  }
- },
  "fixHeads": {
   "tool": "edit_image_pixen",
   "args": {
@@ -275,18 +201,89 @@
    "description": "Redraw in crisp fine pixel detail at the same size and place, keep the character's face, hair, clothes and colors. The big grey-green snake head in the middle throws its head back in pain, jaws open. The five extra stitched-on snake heads, red, white, blue, yellow and grey, hang limp and floppy downward with eyes as white crosses, tongues out, black stitches bursting and loose threads flying."
   }
  },
- "fixPat": {
-  "tool": "edit_image_pixen",
-  "args": {
-   "image_base64": "@raw/in-fixPat.png",
-   "description": "Redraw in crisp fine pixel detail at the same size and place, keep faces, hair, clothes and colors. The brown-bearded dwarf, friendly with soft eyes and a warm smile, rests his open bare hand flat on the small gnome's shoulder in a proud fatherly pat. No fists, no gloves. The small bearded gnome in purple looks up at him, hopeful, shy smile."
-  }
- },
  "fixHang": {
   "tool": "edit_image_pixen",
   "args": {
    "image_base64": "@raw/in-fixHang.png",
    "description": "Redraw in crisp fine pixel detail at the same size and place, keep the big grey barbarian and his raised greataxe exactly. The small green goblin wears a ragged brown shirt and dangles in the air from the axe: the back collar of its shirt is hooked on the tip of the lower axe blade, shirt pulled up tight, arms and legs hanging and kicking, surprised face with round eyes."
+  }
+ },
+ "gOgre": {
+  "tool": "edit_image_pixen",
+  "args": {
+   "image_base64": "@raw/in-gOgre.png",
+   "description": "The same ogre three times, keep his cap, tunic, beard and colors. Left: he stands facing the viewer and raises a big plain wooden club above his head in one hand. Middle: he is knocked off balance and spun half round, one foot off the ground, both arms flung out. Right: seen from the side facing left, he flinches and doubles over, one hand pressed to his ribs, the wooden club dropping from the other hand. Keep the small size, the few-pixel faces, the calm closed-mouth expressions, the muted colors and the dark outlines of this game sprite style. No big noses, no grins, no exaggerated faces, no symbols."
+  }
+ },
+ "gBeasts": {
+  "tool": "edit_image_pixen",
+  "args": {
+   "image_base64": "@raw/in-gBeasts.png",
+   "description": "Left: a big brown bear in the middle of a cartwheel, upside down, its two front paws on the ground, belly toward the viewer, hind legs spread in the air. Right: a large all-brown eagle flying away, seen from behind and a little above, wings spread wide in mid-flap, brown tail feathers, no lion tail, no legs. Keep the small size, simple shading, muted colors and dark outlines of this game sprite style. Plain animal faces."
+  }
+ },
+ "gScan": {
+  "tool": "create_image_pixen",
+  "args": {
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "view": "high top-down",
+   "direction": "south",
+   "description": "Full-body pixel art RPG character sprite, a small adult gnome man, a charming bard, clean-shaven smooth chin and jaw, warm brown skin, black hair slicked back with one loose lock over the forehead, long pointed black sideburns, large pointed ears, one eyebrow raised, small closed-mouth smirk. Muted purple sleeveless vest with a wide open collar over a pale lilac shirt with loose puffed sleeves, black wrist cuffs, black belt with a gold buckle, dark brown baggy breeches gathered at the knee, dark grey cuffed boots. Stocky adult proportions about five heads tall, hands on hips. Standing, facing the viewer. Muted colors, dark outlines, crisp pixels."
+  }
+ },
+ "dwA": {
+  "tool": "create_image_pixen",
+  "args": {
+   "width": 256,
+   "height": 256,
+   "no_background": true,
+   "view": "high top-down",
+   "description": "Sprite sheet, 4 columns and 4 rows of plain fantasy dwarves in drab tunics, brown, ochre, dull green, dull blue, rust, grey, beards black, grey, brown, red, blond, white. Row 1: standing facing the viewer, holding a mug. Row 2: facing the viewer, one arm raised with a mug. Row 3: side view facing right, one arm reaching forward. Row 4: seen from behind, plain hair and tunic. Low-resolution 16-bit RPG background villagers: simple blocky shapes, flat muted colors with one shadow tone, dark outline, tiny two-dot eyes, no other facial detail, no mouth visible under the beard, no expression, almost no texture. Short and stout, big beard, short legs. Evenly spaced, not touching, no text, no symbols, no shadows."
+  }
+ },
+ "dwB": {
+  "tool": "create_image_pixen",
+  "args": {
+   "width": 256,
+   "height": 128,
+   "no_background": true,
+   "view": "high top-down",
+   "description": "Sprite sheet, 4 columns and 2 rows, the same one dwarf in every cell: bald, long dark grey beard, bare thick arms, plain brown vest, dark trousers. Row 1: arms crossed; drinking from a small grey cup; one hand on his chin; bent forward laughing with hands on his knees. Row 2: hands on hips; side view facing left with one arm stretched forward, fist closed; side view facing left slapping down with one hand; sleeping, head down on his folded arms. Low-resolution 16-bit RPG background villagers: simple blocky shapes, flat muted colors with one shadow tone, dark outline, tiny two-dot eyes, no other facial detail, no mouth visible under the beard, no expression, almost no texture. Short and stout, big beard, short legs. Evenly spaced, not touching, no text, no symbols, no shadows."
+  }
+ },
+ "dwC": {
+  "tool": "create_image_pixen",
+  "args": {
+   "width": 256,
+   "height": 192,
+   "no_background": true,
+   "view": "high top-down",
+   "description": "Sprite sheet, 4 columns and 3 rows of plain fantasy dwarves. Row 1: two guards in dark crimson armor with brass trim holding spears; a red-bearded guard in the same crimson armor holding up a gold coin; a dwarf woman with red braids, no beard, green dress, white apron. Row 2: an old dwarf in a dark red robe; two miners in round grey helmets running; a miner in a round grey helmet leaning on a stick. Row 3: a brown-bearded dwarf with both hands raised like claws; a brown-bearded dwarf in side view facing left reaching out one open hand; a white-bearded miner in a round grey helmet, hands together; a miner in a round grey helmet seen from behind. Low-resolution 16-bit RPG background villagers: simple blocky shapes, flat muted colors with one shadow tone, dark outline, tiny two-dot eyes, no other facial detail, no mouth visible under the beard, no expression, almost no texture. Short and stout, big beard, short legs. Evenly spaced, not touching, no text, no symbols, no shadows."
+  }
+ },
+ "gScanPose": {
+  "tool": "edit_image_pixen",
+  "args": {
+   "image_base64": "@raw/in-gScanPose.png",
+   "description": "The same small clean-shaven gnome bard in every cell, same size, same slicked black hair, sideburns, big pointed ears, purple vest, lilac puffed sleeves, dark breeches, grey boots. No beard. Give each cell its own pose. Row 1: playing a small wooden flute, facing right; singing with both arms thrown wide; facing left, both arms stretched out in front at arm's length, leaning back; one hand raised to his brow in salute, other hand on his heart. Row 2: wiping his hands on his vest, looking down; looking up to the right, hopeful; walking toward the viewer, smiling; standing with folded arms, worried. Row 3: seen from behind, standing; seen from behind, walking away; seen from behind turned to the right; side view facing right, running."
+  }
+ },
+ "nagaDead": {
+  "tool": "create_image_pixen",
+  "args": {
+   "width": 320,
+   "height": 204,
+   "no_background": true,
+   "description": "A gigantic stitched-together serpent monster lying dead in a heap on the ground, thick coiled snake body with grey-green scales, broad pale green ribbed belly plates, covered in crude black surgical stitches. The tall body has toppled over sideways and sagged into a low, wide pile of slack coils, one loop rolled over belly up. Six fanged snake heads on long limp necks, its own grey-green one and five sewn on, red, blue, white, black and yellow, have flopped down and lie on the ground in front of the pile in a tangle, some upside down, jaws hanging open, tongues out on the floor, eyes shut. Nothing stands upright. Wide low shape. High top-down RPG view, detailed pixel art, dark outline."
+  }
+ },
+ "nagaDrop": {
+  "tool": "edit_image_pixen",
+  "args": {
+   "image_base64": "@raw/in-nagaDrop.png",
+   "description": "Clean up the green snake head at the upper left: it is dead and hangs limp straight down from the bend of its scaly green neck, snout pointing at the ground, eyes closed, jaw slack, red tongue dangling. Smooth neck bend with a continuous dark outline. Keep everything else exactly as it is, same place, same size, same colors, same crisp pixel detail."
   }
  }
 }
