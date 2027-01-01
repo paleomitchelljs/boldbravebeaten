@@ -224,7 +224,7 @@
   }
 
   // The ways out on a place's edge (a stairs square, or words marked `end: true`, in its first or last row or column), each with the way it leads
-  // off the map: [{x, y, dx, dy}]. The map draws the ground running on past the edge there, and a click beyond the
+  // off the map: [{x, y, dx, dy, d}] (`d`: that way in DIRS). The map draws the ground running on past the edge there, and a click beyond the
   // edge walks to the nearest.
   const exitCache = {};
   function exits(placeId) {
@@ -238,8 +238,12 @@
       const def = g.legend[g.rows[y][x]];
       // A road's end marked with words (`end: true`) counts too (the way runs on past the edge).
       if (!def || !(def.kind === 'stairs' || (WORDS.has(def.kind) && def.end))) continue;
-      const d = x === 0 ? [-1, 0] : x === g.w - 1 ? [1, 0] : y === 0 ? [0, -1] : y === g.h - 1 ? [0, 1] : null;
-      if (d) list.push({ x, y, dx: d[0], dy: d[1] });
+      const d = x === 0 ? 3 : x === g.w - 1 ? 1 : y === 0 ? 0 : y === g.h - 1 ? 2 : -1;
+      if (d >= 0) list.push({ x, y, dx: DIRS[d][0], dy: DIRS[d][1], d });
+    }
+    // The open world's corners: a way off on each side that can be walked.
+    for (const y of [0, g.h - 1]) for (const x of [0, g.w - 1]) for (let d = 0; d < 4; d++) {
+      if (wayOff(placeId, x, y, d) && !list.some((e) => e.x === x && e.y === y && e.d === d)) list.push({ x, y, dx: DIRS[d][0], dy: DIRS[d][1], d });
     }
     exitCache[placeId] = { map, list };
     return list;
@@ -264,7 +268,9 @@
 
   // Where you come in. Off one place's edge into the next (`from`: the place and square you left by), the square across
   // from it: of the ways back on the facing edge, the one nearest the same distance along. Else the first `arrive`.
+  // A square given outright ({x, y}) is that square.
   function arrival(placeId, arrive, from) {
+    if (arrive && typeof arrive === 'object') return { x: arrive.x, y: arrive.y };
     const g = grid(placeId), fg = from && from.place && grid(from.place);
     if (g && fg) {
       const d = from.x === 0 ? 'W' : from.x === fg.w - 1 ? 'E' : from.y === 0 ? 'N' : from.y === fg.h - 1 ? 'S' : null;
@@ -281,7 +287,6 @@
         if (best) return best;
       }
     }
-    if (arrive && typeof arrive === 'object') return { x: arrive.x, y: arrive.y };
     const at = findChar(placeId, arrive || '<');
     if (at || !g) return at;
     // No such square (a debug jump to a place with no '<'): its first way in or out.
@@ -391,11 +396,8 @@
     const nx = ex.x + DIRS[d][0], ny = ex.y + DIRS[d][1];
     const ev = [];
     // Off the map's edge from a way across: into the next place.
-    const way = edgeWay(world.place, ex.x, ex.y);
-    if (way && way.dx === DIRS[d][0] && way.dy === DIRS[d][1]) {
-      const g = here(world);
-      if (nx < 0 || ny < 0 || nx >= g.w || ny >= g.h) return { moved: false, events: [{ type: 'cross', def: g.legend[g.rows[ex.y][ex.x]] }] };
-    }
+    const off = wayOff(world.place, ex.x, ex.y, d);
+    if (off) return { moved: false, events: [{ type: 'cross', def: off }] };
     const c = cell(world, nx, ny);
     if (c.kind === 'wall' || c.kind === 'rock') return { moved: false, events: [{ type: 'bump', text: c.ground ? `${c.ground.name}.` : 'A wall.' }] };
     if (c.kind === 'water') return { moved: false, events: [{ type: 'bump', text: `${c.ground.name}: no way across here.` }] };
@@ -489,6 +491,26 @@
     const to = places()[def.to];
     if (!to || !to.open || !(places()[placeId] || {}).open) return null;
     return x === 0 ? { dx: -1, dy: 0 } : x === g.w - 1 ? { dx: 1, dy: 0 } : y === 0 ? { dx: 0, dy: -1 } : y === g.h - 1 ? { dx: 0, dy: 1 } : null;
+  }
+
+  // The way across taken by a step in direction d from an edge square off the map: a stairs record ({to, at}), or null.
+  // The square's own mark (edgeWay); in the open world also any square with open ground facing it in the place beside:
+  // a corner lies on two edges, and a mark leads one way.
+  function wayOff(placeId, x, y, d) {
+    const g = grid(placeId), [dx, dy] = DIRS[d], nx = x + dx, ny = y + dy;
+    if (!g || (nx >= 0 && ny >= 0 && nx < g.w && ny < g.h)) return null;
+    const way = edgeWay(placeId, x, y);
+    if (way && way.dx === dx && way.dy === dy) return g.legend[g.rows[y][x]];
+    const p = places()[placeId], to = p.world && placeAt(p.world[0] + dy, p.world[1] + dx), o = to && grid(to);
+    if (!o || !p.open || !places()[to].open) return null;
+    const at = { x: dx ? (dx > 0 ? 0 : o.w - 1) : x, y: dy ? (dy > 0 ? 0 : o.h - 1) : y };
+    return bare(g, x, y) && bare(o, at.x, at.y) ? { kind: 'stairs', to, at, edge: true, sprite: 'none' } : null;
+  }
+  // Ground that can be walked with nothing on it but, at most, a way across.
+  function bare(g, x, y) {
+    const ch = (g.rows[y] || '')[x], gr = groundOf(ch), def = g.legend[ch];
+    if (gr) return gr.walk !== false && !gr.wall;
+    return def ? def.kind === 'stairs' && !!def.edge : ch === '.';
   }
 
   // ---- The open world: the places round this one ----------------------------------------------------------
@@ -1125,7 +1147,7 @@
   G.Explore = {
     serviceList,
     trapOf, live, learn, springTrap,
-    DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, lights, litSquares, outdoors, litThroughout, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, across, origin, placeAt,
+    DIRS, DIR_NAMES, grid, groundOf, place, lightRadius, lights, litSquares, outdoors, litThroughout, here, cell, state, tileKey, opaque, lineClear, dist, markSeen, findChar, exits, beyond, edgeWay, wayOff, across, origin, placeAt,
     enter, leave, townStand, fall, front, turn, move, go, peek, path, search, facing, describe, act, scan, wake,
     levelAt, siteAt, scaleFoes, encounterSpec, docile, foeAwareness, resolveSquare, wanderingFor, minutesPerStep, noise, settleClock, wanderCheck, coldHere,
   };

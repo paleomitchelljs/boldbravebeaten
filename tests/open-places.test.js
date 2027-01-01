@@ -36,6 +36,7 @@ test('the open world: every way across has one back, square for square', () => {
     const g = Explore.grid(id);
     for (const e of Explore.exits(id)) {
       const def = g.legend[g.rows[e.y][e.x]];
+      if (!def) continue;   // a corner: the next test
       if (!places[def.to].world) continue;
       const o = Explore.grid(def.to);
       const x = e.dx ? (e.dx === 1 ? 0 : o.w - 1) : e.x, y = e.dy ? (e.dy === 1 ? 0 : o.h - 1) : e.y;
@@ -46,19 +47,47 @@ test('the open world: every way across has one back, square for square', () => {
   }
 });
 
+test('the open world: open ground facing open ground over an edge crosses, corners too, onto the square facing it', () => {
+  const places = Content.world.places, w = World.create(World.presetParty(), { log: false });
+  const open = (id, x, y) => { const g = Explore.grid(id), gr = Explore.groundOf(g.rows[y][x]), def = g.legend[g.rows[y][x]]; return gr ? gr.walk !== false && !gr.wall : !!def && def.kind === 'stairs' && !!def.edge; };
+  let corners = 0;
+  for (const [id, p] of Object.entries(places)) {
+    if (!p.world || !p.open) continue;
+    const g = Explore.grid(id);
+    for (let d = 0; d < 4; d++) {
+      const [dx, dy] = Explore.DIRS[d], to = Explore.placeAt(p.world[0] + dy, p.world[1] + dx);
+      if (!to) continue;
+      for (let k = 0; k < g.w; k++) {
+        const x = dx ? (dx > 0 ? g.w - 1 : 0) : k, y = dy ? (dy > 0 ? g.h - 1 : 0) : k;
+        const tx = (x + dx + g.w) % g.w, ty = (y + dy + g.h) % g.h;
+        if (!open(id, x, y) || !open(to, tx, ty)) continue;
+        const off = Explore.wayOff(id, x, y, d);
+        assert.ok(off && off.to === to, `${id} (${x},${y}) crosses into ${to}`);
+        if (k && k < g.w - 1) continue;
+        corners++;
+        Explore.enter(w, to, off.at, { place: id, x, y });
+        assert.deepEqual([w.place, w.explore.x, w.explore.y], [to, tx, ty], `${id} (${x},${y})`);
+        assert.ok(Explore.wayOff(to, tx, ty, (d + 2) % 4), 'and back');
+        assert.ok(Explore.exits(id).some((e) => e.x === x && e.y === y && e.d === d), 'a click past it finds it');
+      }
+    }
+  }
+  assert.ok(corners > 100, `${corners} corners`);
+});
+
 test('the open world: off an edge you come in across from where you left, not at the first way back', () => {
   const w = World.create(World.presetParty(), { log: false });
   Explore.enter(w, home, 'I');
-  const g = Explore.here(w), ex = Explore.exits(home).filter((e) => e.dy === -1);
+  const ex = Explore.exits(home).filter((e) => e.dy === -1);
   for (const e of [ex[0], ex[ex.length - 1]]) {
     Explore.enter(w, home, 'I');
-    const def = g.legend[g.rows[e.y][e.x]];
+    const def = Explore.wayOff(home, e.x, e.y, e.d);
     Explore.enter(w, def.to, def.at, { place: home, x: e.x, y: e.y });
     assert.equal(w.place, def.to);
     assert.deepEqual([w.explore.x, w.explore.y], [e.x, Explore.here(w).h - 1]);
   }
   // Without where you came from, the first square of the arrival letter.
-  const def = g.legend[g.rows[ex[0].y][ex[0].x]];
+  const def = Explore.wayOff(home, ex[0].x, ex[0].y, ex[0].d);
   Explore.enter(w, def.to, def.at);
   assert.deepEqual([w.explore.x, w.explore.y], [Explore.findChar(def.to, def.at).x, Explore.findChar(def.to, def.at).y]);
 });

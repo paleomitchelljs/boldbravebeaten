@@ -187,10 +187,10 @@ test('outside: from the green before Karvar the open world leads to the orc vall
   };
   // Off the edge into the place next door: you come in on the square across from the one you left by.
   const cross = (to) => {
-    const ex = Explore.exits(w.place).filter((e) => { const g = Explore.here(w), d = g.legend[g.rows[e.y][e.x]]; return d.to === to; });
+    const ex = Explore.exits(w.place).filter((e) => (Explore.wayOff(w.place, e.x, e.y, e.d) || {}).to === to);
     assert.ok(ex.length, `${w.place} has a way across to ${to}`);
-    const e = ex[Math.floor(ex.length / 2)], g = Explore.here(w);
-    go(g.legend[g.rows[e.y][e.x]], { place: w.place, x: e.x, y: e.y });
+    const e = ex[Math.floor(ex.length / 2)];
+    go(Explore.wayOff(w.place, e.x, e.y, e.d), { place: w.place, x: e.x, y: e.y });
     const h = Explore.here(w), a = w.explore;
     assert.equal(e.dx ? a.y : a.x, e.dx ? e.y : e.x, 'came in across from where it left');
     assert.equal(e.dx ? a.x : a.y, e.dx === 1 || e.dy === 1 ? 0 : (e.dx ? h.w : h.h) - 1, 'on the facing edge');

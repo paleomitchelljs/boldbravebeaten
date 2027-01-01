@@ -2317,7 +2317,7 @@ const groundAt = (i) => { const z = zoneAt(i % GW, Math.floor(i / GW)), d = lege
 for (const z of Object.values(zones)) for (const [d, dx, dy] of [['E', 1, 0], ['S', 0, 1]]) {
   const o = zoneOf(z.r + dy, z.c + dx); if (!o || z.kept || o.kept) continue;
   const pairs = [];
-  for (let t = 1; t < N - 1; t++) {   // not the corners: each belongs to two edges
+  for (let t = 1; t < N - 1; t++) {   // not the corners: each belongs to two edges (Explore.wayOff crosses there)
     const gx = z.c * N + (dx ? N - 1 : t), gy = z.r * N + (dy ? N - 1 : t), ox = gx + dx, oy = gy + dy;
     if (walk(gx, gy) && walk(ox, oy) && !isLegend(gx, gy) && !isLegend(ox, oy)) pairs.push([I(gx, gy), I(ox, oy)]);
   }

@@ -104,6 +104,24 @@ test('ui: auto move walks on over the edge into the next place', (t) => {
   Game.save();   // the crossing's save, before its timer outlives this test's clock
 });
 
+test('ui: auto move walks on over the edge from a corner square (the user, 2027-01-01: Isdi, 63,0, north)', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  Rand.seed(5);
+  Game.newGame(World.presetParty());
+  const w = Game.world;
+  w.peaceful = true;
+  Explore.enter(w, 'bz_8_8', { x: 63, y: 4 }); Game.go('explore');
+  w.settings.autoMove = true;
+  A.press(Game, 0);
+  wait(t, 1500);
+  assert.equal(w.place, 'bz_7_8');
+  assert.equal(w.explore.x, 63);
+  assert.ok(w.explore.y <= 62, `walked on to ${w.explore.y}`);
+  assert.ok(Game.ui.walk, 'still walking');
+  A.toggleAuto(Game);
+  Game.save();
+});
+
 test('ui: a held key steps at the walking pace, and a quick second press waits for the step under way', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   const { w, x } = start();

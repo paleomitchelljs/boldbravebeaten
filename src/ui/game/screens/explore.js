@@ -484,8 +484,7 @@
       let best = Explore.beyond(w.place, x, y), bd = best ? 0 : 4;
       if (!best) for (const e of Explore.exits(w.place)) { const d = Math.abs(e.x - cx) + Math.abs(e.y - cy); if (d < bd) { bd = d; best = e; } }
       // In the open world, on along the way off the edge into the next place.
-      const on = best && Explore.edgeWay(w.place, best.x, best.y);
-      const out = on ? (on.dx === 1 ? 1 : on.dx === -1 ? 3 : on.dy === 1 ? 2 : 0) : null;
+      const out = best && Explore.wayOff(w.place, best.x, best.y, best.d) ? best.d : null;
       if (best && w.explore.x === best.x && w.explore.y === best.y) { if (out != null) step(game, out); return; }
       if (best && !walkTo(game, best.x, best.y, out)) toast('No way through to there.');
       return;
