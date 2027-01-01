@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated at commit: b0611153
+Last updated at commit: 1f2b66fa
 
 **First, every session:** `git fetch`; if `origin/main` is ahead, merge it before any work (cloud and local sessions share `main`). Push at
 the end; if the push fails, tell the user in the first line of the reply.
