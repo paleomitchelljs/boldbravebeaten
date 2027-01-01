@@ -96,7 +96,8 @@ presets:
     # (Medicine).
     skills: [{arcane: 5, medicine: 3, anticipation: 3, nature: 2, perception: 2, evasion: 1}, {arcane: 7, medicine: 5}, {arcane: 9, anticipation: 5, medicine: 7}, {arcane: 10, evasion: 3}, {medicine: 9, anticipation: 6, perception: 4}]
     feats: [necromancer, quick_necromancy, grave_touch, control, quick_casting, mending_hands, control, grave_touch, mending_hands, wide_mercy, steady_mind, control]
-    spells: [heal, mending_circle, drain_life, lifegift]
+    spells: [heal, mending_circle, drain_life, lifegift, raise_dead]
+    preps: {raise_dead: 3}   # a skeleton from a body in the fight (the user, 2027-01-01)
     look: {sprite: "art:jabiku"}
 
 # Recruits (the user, 2026-11-01): heroes milling about the village (place, home square `at`; they wander a few squares

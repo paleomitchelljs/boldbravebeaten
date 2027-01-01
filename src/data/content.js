@@ -574,6 +574,10 @@
         const sp = spellIds[x];
         if (sp && sp.signature && !(p.feats || []).some((f) => (D.FEATS[f] || {}).school === sp.school)) err(`start: ${p.name} knows the signature "${x}" without the ${sp.school} school feat`);
       }
+      for (const [x, n] of Object.entries(p.preps || {})) {
+        if (!(p.spells || []).includes(x)) err(`start: ${p.name}'s preps of "${x}", a spell they don't know`);
+        if (!Number.isInteger(n) || n < 0) err(`start: ${p.name}'s preps.${x}: a whole number`);
+      }
       skillsOk(`start: ${p.name}'s skills`, p.skills);
     }
     // A caster whose first weapon takes both hands cannot cast (a spell needs a free hand) without Battle Casting,

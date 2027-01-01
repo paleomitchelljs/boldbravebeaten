@@ -58,8 +58,10 @@
     const taken = growAlongPlan(c, spec);
     c.spells = (spec.spells || []).slice();
     if (spec.companions) c.bonds = JSON.parse(JSON.stringify(spec.companions));
-    // A hero sets out with CONFIG.magic.prep.start preps of each spell they know (OVERHAUL.md M3 D).
-    if (G.Magic) G.Magic.stockPreps(c, G.CONFIG.magic.prep.start);
+    // A hero sets out with CONFIG.magic.prep.start preps of each spell they know (OVERHAUL.md M3 D), or the spec's own
+    // count (`preps`: {spell: n}).
+    const own = spec.preps || {};
+    if (G.Magic) for (const id of G.Magic.known(c)) { const n = own[id] != null ? own[id] : G.CONFIG.magic.prep.start; if (n > 0) G.Magic.addPrep(c, id, 0, n); }
     c.look = Object.assign({ skin: 1, hair: 1, cloth: 0, build: 1, sprite: null, tint: 0 }, spec.look || {}, { kit: spec.kit || (spec.look && spec.look.kit) || null });
     c.xp = xpFor(c.level || 1);
     c.control = 'manual';

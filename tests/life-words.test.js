@@ -32,14 +32,24 @@ const spell = (c, label) => Magic.spellOptions(c).find((o) => o.label === label)
 const teach = (c) => { c.spells = c.spells.concat('blight_touch'); Magic.addPrep(c, 'blight_touch', 0, 3); };
 const cast = (enc, chars, jab, o, where) => Clock.act(enc, chars, Object.assign({ actor: jab.id, type: o.kind === 'strike' ? 'strike' : 'cast', option: o }, where), io(jab.id));
 
-test('life words: Jabiku knows Heal, Mending Circle, Drain Life and Lifegift', () => {
+test('life words: Jabiku knows Heal, Mending Circle, Drain Life, Lifegift and Raise Dead (three preps)', () => {
   const w = World.create(World.presetParty(), { log: false });
   const jab = World.active(w).find((c) => c.name === 'Jabiku');
   const labels = Magic.spellOptions(jab).map((o) => o.label).sort();
-  assert.deepEqual(labels, ['Drain Life', 'Heal', 'Lifegift', 'Mending Circle']);
+  assert.deepEqual(labels, ['Drain Life', 'Heal', 'Lifegift', 'Mending Circle', 'Raise Dead']);
+  assert.deepEqual([Magic.prepCount(jab, 'raise_dead'), Magic.prepCount(jab, 'heal')], [3, B.CONFIG.magic.prep.start]);
   assert.equal(C.skill(jab, 'arcane'), 5);
   teach(jab);
   assert.deepEqual([spell(jab, 'Blight Touch').minRange, spell(jab, 'Blight Touch').maxRange], [1, 1]);
+});
+
+test('life words: Jabiku raises a fallen foe as a skeleton on the party\'s side', async () => {
+  const { enc, chars, jab, foes } = await table([{ x: 6, y: 2 }, { x: 8, y: 4 }]);
+  foes[0].status.dead = true;
+  assert.equal(await cast(enc, chars, jab, spell(jab, 'Raise Dead'), { at: { x: 6, y: 2 } }), null);
+  const risen = Object.values(enc.extra || {})[0];
+  assert.ok(risen && risen.monster === 'skeleton' && risen.side === jab.side);
+  assert.equal(Magic.prepCount(jab, 'raise_dead'), 2);
 });
 
 test('life words: Drain Life withers the target and mends the caster by what it took', async () => {
